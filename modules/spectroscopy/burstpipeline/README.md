@@ -135,7 +135,7 @@ Fit entry:
  "reject_lo": 0, "reject_hi": 250, "tail_start": -1}
 ```
 
-- `irf` and `background` are the fitted halves (`2 * fit_stop` long) in the form `Fit2x` hands to the model.
+- `irf` and `background` are the fitted halves (`2 * fit_stop` long) in the form ChiSurf's `DecayMLE` hands to the model.
 - `x0` is the full parameter vector, and `link` holds the constraint codes (-1 = fixed).
 - `set_burst_backgrounds(k, matrix)` gives fit entry `k` one background per burst.
 - The tail estimate needs no IRF.

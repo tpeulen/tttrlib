@@ -84,7 +84,7 @@ std::mutex &factory_mutex() {
 void ensure_builtin_models() {
     static std::once_flag once;
     std::call_once(once, [] {
-        register_decay_fit_models_fit2x();
+        register_decay_fit_models_mle();
         register_decay_fit_models_nexp();
         // And whatever a plugin brought. After the built-ins, so a plugin
         // cannot take a name the library itself uses -- the registrar refuses

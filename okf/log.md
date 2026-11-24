@@ -1,5 +1,13 @@
 # Bundle update log
 
+## 2026-11-24 — the Fit2x layer renamed; the compatibility shim removed
+
+- Owner: "too many adaptors, fit2x is legacy, rename and clean up": `DecayFitModelMle.cpp`,
+  `MleDecayModelBase`, `fit_setup/mle`; `Fit2xCompat.py` and its test removed, its last users
+  (`bench_decayfit23_ad.py`, `compare_flimkit_lifetime.py`, the imaging_mle notebook) ported to
+  `DecayFit2` (identical fits); the docs' "Deprecated API" sections say removed. ChiSurf's
+  `fit2x.py` became `decay_mle.py` (`DecayMLE`) the same day.
+
 ## 2026-11-22 — tttrlib.BVA retired: BurstVariance is the burst variance
 
 - `BVA.h`, `BVA.cpp`, `ext/python/BVA.i` and `test/python/bva/test_bva.py` removed (owner: no

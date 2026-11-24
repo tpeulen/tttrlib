@@ -489,16 +489,14 @@ Related decay tools
    Phasor coordinates for decay histograms — fast, model-free lifetime screening
    and FLIM inspection.
 
-Deprecated API
---------------
+Removed API
+-----------
 
 The former per-estimator classes (``Fit23``/``Fit24``/``Fit25``/``Fit26``, the
-``fit23``-style helpers, ``DecayFitData`` and the per-model ``fit_matrix``) are
-kept as a **Python-only** compatibility layer that warns on use and will be
-**removed in 0.29**. They are reconstructed on top of the interface above and
-return the same numbers. Port to ``DecayFit2``: the parameter, setup and result
-layouts then come from the registry instead of from a per-model convention, and
-the same code works for every model.
+``fit23``-style helpers, ``DecayFitData`` and the per-model ``fit_matrix``) and the
+Python compatibility layer that rebuilt them were removed in 0.28. Use ``DecayFit2``
+with ``setup_vector``: the parameter, setup and result layouts come from the registry,
+and the same code works for every model.
 
 Examples
 --------

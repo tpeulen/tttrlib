@@ -120,7 +120,7 @@ public:
     /*!
      * First bin of each channel included in the objective.
      *
-     * One concept replacing three that meant almost the same thing: Fit2x's
+     * One concept replacing three that meant almost the same thing: fit23's
      * `convolution_stop` buried in `corrections`, `DecayFitNExp`'s `tail_start`,
      * and the time-range selection a Fourier-domain model applies before
      * comparing to data. A tail fit is `fit_start > 0`.

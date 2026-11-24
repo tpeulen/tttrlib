@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*!
  * \file DecayFitContext.h
- * \brief What the Fit2x objective kernels read while an optimiser runs.
+ * \brief What the MLE decay-model objective kernels read while an optimiser runs.
  *
- * Internal to the Fit2x family. The optimiser takes a `void*` user pointer and
+ * Internal to the MLE decay models. The optimiser takes a `void*` user pointer and
  * hands it back to the objective on every evaluation; this is what that pointer
  * points at, replacing the `DecayFitData` the kernels used to be handed.
  *
@@ -35,7 +35,7 @@
 
 #include "DecayFitProblem.h"
 
-/*! \brief Borrowed pointers the Fit2x objective needs; owns nothing. */
+/*! \brief Borrowed pointers the MLE decay-model objective needs; owns nothing. */
 struct DecayFitContext {
 
     /*! The measurement; `model` is written on every evaluation. */
@@ -91,7 +91,7 @@ struct DecayFitContext {
      * \brief Which statistic the kernel minimises (DecayObjective code:
      *        0 poisson_mle, 1 p2s_mle, 2 neyman_lsq, 3 gehrels_lsq).
      *
-     * Set by the Fit2x model adapter from the setup's `objective`; the packed
+     * Set by the MLE decay-model adapter from the setup's `objective`; the packed
      * parameter vector's legacy p2s flag still selects 1 for direct kernel
      * callers.
      */

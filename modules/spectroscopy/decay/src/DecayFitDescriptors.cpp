@@ -6,7 +6,7 @@
 #include <mutex>
 
 // Declared next to the entries they register (see DecayFitDescriptors.h).
-void register_fit_descriptors_fit2x();
+void register_fit_descriptors_mle();
 void register_fit_descriptors_nexp();
 namespace tttrlib { void register_prior_descriptors(); }
 
@@ -64,7 +64,7 @@ namespace { void register_decay_operations(); }
 void register_decay_descriptors() {
     static std::once_flag once;
     std::call_once(once, [] {
-        register_fit_descriptors_fit2x();
+        register_fit_descriptors_mle();
         register_fit_descriptors_nexp();
         register_objective_descriptors();
         register_prior_descriptors();
@@ -150,7 +150,7 @@ const char* const kMleGreenEntry = R"JSON({
     "method": "fit",
     "api": ["DecayFit2", "DecayFit23", "Fit23"],
   "label": "MLE lifetime fitting (green channel)",
-  "summary": "Burst-wise maximum-likelihood estimation of fluorescence lifetime and anisotropy on the green (donor) detector channel using Fit2x. Failed fits produce NaN in all result columns and MLE Fitted = 0.",
+  "summary": "Burst-wise maximum-likelihood estimation of fluorescence lifetime and anisotropy on the green (donor) detector channel using the MLE decay models. Failed fits produce NaN in all result columns and MLE Fitted = 0.",
   "operation_type": "burst_lifetime_fitting",
   "data_format": "dstore",
   "row_grain": "burst",
@@ -256,7 +256,7 @@ const char* const kMleRedEntry = R"JSON({
     "method": "fit",
     "api": ["DecayFit2", "DecayFit23", "Fit23"],
   "label": "MLE lifetime fitting (red channel)",
-  "summary": "Burst-wise Fit2x MLE on the red (acceptor) detector channel. Same contract as mle_green.",
+  "summary": "Burst-wise MLE on the red (acceptor) detector channel. Same contract as mle_green.",
   "operation_type": "burst_lifetime_fitting",
   "data_format": "dstore",
   "row_grain": "burst",

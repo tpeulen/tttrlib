@@ -168,10 +168,10 @@ def test_no_registry_literal_remains_in_the_tree():
 def test_fit_parameter_order_is_the_declared_order(registry):
     """The flattening rule: `params_schema.properties` order IS the flat
     initial_values layout. The entries are registered next to the models
-    (DecayFitModelFit2x.cpp); a round trip through a sorting JSON type would
+    (DecayFitModelMle.cpp); a round trip through a sorting JSON type would
     silently reorder them, so pin the order here."""
     assert list(registry["fit"]["fit23"]["params_schema"]["properties"]) == ["tau", "gamma", "r0", "rho"]
-    assert list(registry["fit_setup"]["fit2x"]["params_schema"]["properties"])[:2] == ["dt", "period"]
+    assert list(registry["fit_setup"]["mle"]["params_schema"]["properties"])[:2] == ["dt", "period"]
 
 
 def test_operation_names_are_unique_across_both_sources(registry):

@@ -9,7 +9,7 @@ Iterative reconvolution fitting algorithms and maximum likelihood estimation for
 - **`DecayFitModel.h` / `DecayFitModel.cpp`** — the model interface and the factory
   (`make_decay_fit`), plus `DecayFitModelRegistration.h`, which is why a model
   survives being linked out of a static archive.
-- **`DecayFitModelFit2x.cpp`** — the Fit2x family (`fit23`, `fit24`, `fit25`,
+- **`DecayFitModelMle.cpp`** — the MLE decay models (`fit23`, `fit24`, `fit25`,
   `fit26`) and their registry entries.
 - **`DecayFitModelNExp.cpp`** — the n-exponential model and its registry entry.
 - **`DecayFitPlugin.cpp`** — a model a plugin contributed, wrapped so the
@@ -227,9 +227,9 @@ Two things not to undo:
   and are never minimised, and changing them would move numbers the reference
   tests pin for no benefit to any optimiser.
 
-## Fit2x state between fits: nothing carries from one fit to the next
+## MLE decay-model state between fits: nothing carries from one fit to the next
 
-The Fit2x kernels keep their corrections (gamma among them), settings and signal integrals in
+The MLE decay-model kernels keep their corrections (gamma among them), settings and signal integrals in
 `thread_local` state, and a worker thread fits burst after burst. A value read from that state
 must therefore be set from the current fit first. Three were not (found 2026-11-05):
 
@@ -258,7 +258,7 @@ Not fixed, and recorded there too: fit24's `correct_input` never sets the correc
 so its `Bexpected` stays 0 and its soft-BIFL term is never applied. This is deterministic, but
 it is not what the flag says.
 
-`test/python/decayfit/test_fit2x_order_independence.py` checks fit23 through fit26 for soft
+`test/python/decayfit/test_mle_order_independence.py` checks fit23 through fit26 for soft
 BIFL × P+2S: a single fit, a score and a batch. The batch rows must be bit-identical at 1, 4
 and 8 threads, in a shuffled order, and alone; and a fit must leave the caller's IRF unchanged.
 

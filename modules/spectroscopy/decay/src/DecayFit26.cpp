@@ -65,7 +65,7 @@ double DecayFit26::targetf(double* x, void* pv)
 /*!
  * Score `x` without optimising.
  *
- * Unlike the other Fit2x models this one needs no preamble: its objective
+ * Unlike the other MLE decay models this one needs no preamble: its objective
  * derives the scale from the data itself and reads no thread-local state, so it
  * is already a complete evaluation. The entry point exists so every model is
  * reached the same way.

@@ -88,7 +88,7 @@ public:
      * \brief Optimise \p x in place; returns 2I* at the optimum.
      *
      * \param x ``[tau, gamma, r0, rho, softbifl_flag, p2s_flag, r_scatter,
-     *        r_experimental]``; the last two are outputs, named as legacy fit2x
+     *        r_experimental]``; the last two are outputs, named as the original fit23
      *        named them: ``r_scatter`` is the anisotropy of the scatter- and
      *        background-corrected fluorescence (``DecayFitIntegrateSignals::r()``
      *        from Fp, Fs), ``r_experimental`` the anisotropy of the raw signals

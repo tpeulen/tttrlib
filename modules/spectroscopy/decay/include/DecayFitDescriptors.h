@@ -9,7 +9,7 @@
  * There is a single registry (`register_algorithm` / `algorithms_json`,
  * module `algorithm`) and no hand-authored registry literal. The decay fit
  * models declare their `fit` and `fit_setup` entries next to their code
- * (`DecayFitModelFit2x.cpp`, `DecayFitModelNExp.cpp`), the objectives their
+ * (`DecayFitModelMle.cpp`, `DecayFitModelNExp.cpp`), the objectives their
  * `objective` entries next to theirs (`DecayStatistics.cpp`), and the burst
  * pipeline operations this module performs (`tcspc_calibration`, `mle_*`) in
  * `DecayFitDescriptors.cpp`. This header only exposes the one call that makes

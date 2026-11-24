@@ -95,23 +95,20 @@ def main():
         raise RuntimeError("polarization split did not conserve photons")
     stack = pooled.reshape(side, side, args.bins)
 
-    fit23 = tttrlib.Fit23(
-        dt=args.dt_ns,
-        irf=np.concatenate((irf, irf)),
-        background=np.zeros(2 * args.bins),
-        period=args.bins * args.dt_ns,
-        g_factor=1.0,
-        l1=0.0,
-        l2=0.0,
-        convolution_stop=args.bins - 1,
-        soft_bifl_scatter_flag=False,
-        p2s_twoIstar_flag=False,
-    )
-    x0 = np.array([args.tau_ns, 0.0, 0.0, 1.0])
-    fixed = np.array([0, 1, 1, 1], dtype=np.int16)
+    setup = tttrlib.setup_vector("fit23", dt=args.dt_ns, period=args.bins * args.dt_ns,
+                                 g_factor=1.0, l1=0.0, l2=0.0, convolution_stop=args.bins - 1,
+                                 soft_bifl_scatter_flag=False, objective="poisson_mle")
+    fit23 = tttrlib.DecayFit2("fit23", setup, np.concatenate((irf, irf)).tolist())
+    problem = tttrlib.DecayFitProblem(2, args.bins, args.dt_ns)
+    problem.irf = tttrlib.VectorDouble(np.concatenate((irf, irf)).tolist())
+    problem.background = tttrlib.VectorDouble([0.0] * (2 * args.bins))
+    x0 = [args.tau_ns, 0.0, 0.0, 1.0]
+    held = tttrlib.DecayFitConstraints(tttrlib.VectorInt32([0, -1, -1, -1]))
 
     def run_tttrlib():
-        return fit23.fit_many(jordi, x0, fixed=fixed)[:, 0]
+        batch = fit23.fit_many(problem, jordi.ravel().tolist(), int(jordi.shape[0]),
+                               int(jordi.shape[1]), x0, held)
+        return np.asarray(batch.parameters).reshape(jordi.shape[0], -1)[:, 0]
 
     flimkit_common = dict(
         stack=stack,

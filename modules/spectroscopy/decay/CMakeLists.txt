@@ -24,7 +24,7 @@ tttrlib_add_module(
              "${CMAKE_CURRENT_SOURCE_DIR}/src/DecayFit26.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/DecayFitDFA.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/DecayFitModel.cpp"
-             "${CMAKE_CURRENT_SOURCE_DIR}/src/DecayFitModelFit2x.cpp"
+             "${CMAKE_CURRENT_SOURCE_DIR}/src/DecayFitModelMle.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/DecayFitModelNExp.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/DecayFitPlugin.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/DecayFitDescriptors.cpp"

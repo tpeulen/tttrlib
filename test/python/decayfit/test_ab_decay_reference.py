@@ -383,7 +383,7 @@ class TestPileUpAgainstCoates(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------
-# The Fit2x objectives and optima
+# The MLE decay-model objectives and optima
 # ---------------------------------------------------------------------------
 
 class _PolarisedProblem:
@@ -581,7 +581,7 @@ class TestFit26AgainstNumpyAndScipy(unittest.TestCase):
         self.assertAlmostEqual(out.parameters[0], 0.3, delta=0.02)
 
 
-class TestFit2xLeastSquaresObjectives(unittest.TestCase):
+class TestMleLeastSquaresObjectives(unittest.TestCase):
     """``objective = neyman_lsq`` / ``gehrels_lsq`` in the fit23 setup: the
     registry advertised both since the objective category existed, but every
     kernel scored the Poisson likelihood (only p2s_mle was honoured) until

@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- **Changed: the Fit2x layer is the MLE decay models.** `DecayFitModelFit2x.cpp` is
+  `DecayFitModelMle.cpp` (`MleDecayModelBase`, `register_decay_fit_models_mle`), the shared setup
+  entry `fit_setup/fit2x` is `fit_setup/mle`; the model ids fit23/24/25/26 are unchanged.
+- **Removed: the Python compatibility layer of the pre-interface fit API** (`tttrlib.Fit23` ...
+  `Fit26`, `DecayFit23.modelf`, the per-model `fit_matrix`), announced for 0.29. Use
+  `DecayFit2` with `setup_vector` (`DecayFit2.model_curve` for a model curve).
+
 - **Added: SymPhoTime configurations (`.pus`) read as PTU headers.** A `.pus` (magic
   `PQDEFLT`) is the PTU tag layout with no records: `tttrlib.TTTR("PIE.pus")` gives a header of
   zero records with SymPhoTime's defaults as tags (`MultiHarp_Ch1_TrgLevel`,

@@ -436,7 +436,7 @@ def test_a_plugin_cannot_take_a_builtin_fit_name(plugin_dir, tmp_path, plugin_so
     out = run_in_subprocess("""
         import json, tttrlib
         reg = tttrlib.registry("fit")
-        # fit23 must still be the built-in: it carries a setup link to fit2x,
+        # fit23 must still be the built-in: it carries a setup link to mle,
         # which a plugin entry does not.
         print(json.dumps({"fit23_provider": reg["fit23"].get("provider"),
                           "fit23_has_setup": "setup" in reg["fit23"]}))

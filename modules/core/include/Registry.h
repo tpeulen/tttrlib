@@ -109,7 +109,7 @@ std::string registry_json();
  * \brief The lifetime fit models (`fit` category), as a JSON string.
  *
  * Assembled from the entries the decay module registered about its models
- * (the entries in `DecayFitModelFit2x.cpp` / `DecayFitModelNExp.cpp`), plus a plugin's. Each
+ * (the entries in `DecayFitModelMle.cpp` / `DecayFitModelNExp.cpp`), plus a plugin's. Each
  * carries `params_schema` in `initial_values` order and a `setup` link to the
  * shared construction inputs.
  */

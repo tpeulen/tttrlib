@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*!
- * \file DecayFitModelFit2x.cpp
+ * \file DecayFitModelMle.cpp
  * \brief The Fit2x estimators, presented through the common fit interface.
  *
  * Each class here is a thin wrapper: it decodes the flat, registry-described
@@ -38,11 +38,11 @@ namespace {
  * \brief Slots of the shared `fit2x` setup block.
  *
  * Must match the declaration order of the `fit_setup/fit2x` entry registered
- * at the end of this file (kFit2xEntry),
+ * at the end of this file (kMleSetupEntry),
  * which is what the flattening rule makes normative. A test compares the two so
  * a reordering of the JSON cannot silently mean something else here.
  */
-enum Fit2xSetup {
+enum MleSetup {
     kDt = 0,
     kPeriod,
     kGFactor,
@@ -53,7 +53,7 @@ enum Fit2xSetup {
     kObjective,
     kFitStart,
     kFitStop,
-    kFit2xSetupSize
+    kMleSetupSize
 };
 
 /*! Objective indices, in the declared order of the `objective` category. */
@@ -73,7 +73,7 @@ double setup_at(const std::vector<double> &setup, int slot, double fallback) {
  * Holds the immutable setup and builds the `[period, g, l1, l2,
  * convolution_stop]` corrections array the kernels take, once, at construction.
  */
-class Fit2xModelBase : public DecayFitModel {
+class MleDecayModelBase : public DecayFitModel {
 
 protected:
     std::vector<double> setup_;
@@ -84,7 +84,7 @@ protected:
 
 public:
 
-    Fit2xModelBase(const std::vector<double> &setup, const std::vector<double> & /*irf*/)
+    MleDecayModelBase(const std::vector<double> &setup, const std::vector<double> & /*irf*/)
         : setup_(setup) {
         const double objective = setup_at(setup_, kObjective, kPoissonMle);
         corrections_ = {
@@ -206,9 +206,9 @@ public:
 
 
 /*! \brief One lifetime plus a time-resolved anisotropy. */
-class Fit23Model : public Fit2xModelBase {
+class Fit23Model : public MleDecayModelBase {
 public:
-    using Fit2xModelBase::Fit2xModelBase;
+    using MleDecayModelBase::MleDecayModelBase;
 
     const char *name() const override { return "fit23"; }
     int n_parameters(const DecayFitProblem &) const override { return 4; }
@@ -288,9 +288,9 @@ public:
 
 
 /*! \brief Two lifetimes with a mixing fraction, scatter and an offset. */
-class Fit24Model : public Fit2xModelBase {
+class Fit24Model : public MleDecayModelBase {
 public:
-    using Fit2xModelBase::Fit2xModelBase;
+    using MleDecayModelBase::MleDecayModelBase;
 
     const char *name() const override { return "fit24"; }
     int n_parameters(const DecayFitProblem &) const override { return 5; }
@@ -343,9 +343,9 @@ public:
 
 
 /*! \brief Picks whichever of four fixed lifetimes best describes the decay. */
-class Fit25Model : public Fit2xModelBase {
+class Fit25Model : public MleDecayModelBase {
 public:
-    using Fit2xModelBase::Fit2xModelBase;
+    using MleDecayModelBase::MleDecayModelBase;
 
     const char *name() const override { return "fit25"; }
     int n_parameters(const DecayFitProblem &) const override { return 6; }
@@ -394,9 +394,9 @@ public:
 
 
 /*! \brief Mixing fraction between two fixed reference patterns. */
-class Fit26Model : public Fit2xModelBase {
+class Fit26Model : public MleDecayModelBase {
 public:
-    using Fit2xModelBase::Fit2xModelBase;
+    using MleDecayModelBase::MleDecayModelBase;
 
     const char *name() const override { return "fit26"; }
     int n_parameters(const DecayFitProblem &) const override { return 1; }
@@ -451,7 +451,7 @@ public:
 
 
 /*!
- * \brief Register the Fit2x family.
+ * \brief Register the MLE decay models.
  *
  * Named and called explicitly rather than run from a static initialiser: an
  * unreferenced initialiser lets the linker drop this whole object file out of
@@ -475,7 +475,7 @@ const char* const kFit23Entry = R"JSON({
   "description": "The single-molecule burst-MLE workhorse. Fits one lifetime to a polarization-resolved (Jordi VV|VH) decay by maximum likelihood, jointly modelling the anisotropy decay so the parallel and perpendicular channels are described together. Scatter (gamma) and anisotropy (r0, rho) are barely identifiable from a short burst decay against an auto-extracted background, so only tau is free by default; free the others when a measured IRF/background makes them meaningful. tau, gamma, r0, rho map to initial_values in that order.",
   "setup": {
     "category": "fit_setup",
-    "name": "fit2x"
+    "name": "mle"
   },
   "params_schema": {
     "type": "object",
@@ -570,7 +570,7 @@ const char* const kFit24Entry = R"JSON({
   "description": "Two-lifetime maximum-likelihood fit for a decay that a single exponential cannot describe — a mixture of two states (e.g. FRET and no-FRET donor populations) with distinct lifetimes. The second component's amplitude fraction A2, a scatter fraction gamma and a constant offset are fit alongside the two lifetimes. Parameters map to initial_values as [tau1, gamma, tau2, A2, offset].",
   "setup": {
     "category": "fit_setup",
-    "name": "fit2x"
+    "name": "mle"
   },
   "params_schema": {
     "type": "object",
@@ -675,7 +675,7 @@ const char* const kFit25Entry = R"JSON({
   "description": "A discrete selection rather than a continuous fit: the four lifetimes are held fixed, each is scored against the data, and the one best describing the decay is returned (with its scatter fraction). Useful when the sample is known to occupy one of a few discrete states and the goal is to classify rather than to measure a continuous lifetime. Parameters map to initial_values as [tau1, tau2, tau3, tau4, gamma, r0]; the four lifetimes are always fixed.",
   "setup": {
     "category": "fit_setup",
-    "name": "fit2x"
+    "name": "mle"
   },
   "params_schema": {
     "type": "object",
@@ -797,7 +797,7 @@ const char* const kFit26Entry = R"JSON({
   "description": "A one-parameter mixture: the model is a linear combination of two fixed reference decay patterns and only their mixing fraction x1 is fit. Used for species fractioning when the pure-component decays are known (e.g. two conformational states measured separately). The single parameter maps to initial_values as [x1].",
   "setup": {
     "category": "fit_setup",
-    "name": "fit2x"
+    "name": "mle"
   },
   "params_schema": {
     "type": "object",
@@ -840,13 +840,13 @@ const char* const kFit26Entry = R"JSON({
   }
 })JSON";
 
-const char* const kFit2xEntry = R"JSON({
-  "name": "fit2x",
+const char* const kMleSetupEntry = R"JSON({
+  "name": "mle",
   "operation_type": "tcspc_fitting",
   "api": ["DecayFitProblem", "DecayFitConstraints", "DecayFitOutcome", "DecayFitBatchOutcome", "DecayFitLinkedOutcome", "fit_linked", "fit_names", "result_names", "results_as_dict", "parameter_vector", "setup_vector", "default_links", "decay_fit_names", "decay_fit_parameter_names", "decay_fit_result_names", "decay_fit_setup_names", "decay_fit_setup_vector", "decay_fit_default_links", "decay_fit_is_registered", "install_plugin_decay_fits"],
-  "label": "Fit2x construction inputs",
-  "summary": "Inputs set once when a Fit2x model is built (not optimised).",
-  "description": "The instrument description and correction factors shared by every Fit2x model (Fit23/24/25/26). Supplied to the model constructor; the IRF and background are Jordi (VV|VH) histograms the same length as the data. Referenced from each fit entry's 'setup' link.",
+  "label": "MLE decay-model construction inputs",
+  "summary": "Inputs set once when an MLE decay model is built (not optimised).",
+  "description": "The instrument description and correction factors shared by every MLE decay model (fit23/24/25/26). Supplied to the model constructor; the IRF and background are Jordi (VV|VH) histograms the same length as the data. Referenced from each fit entry's 'setup' link.",
   "params_schema": {
     "type": "object",
     "required": [
@@ -960,15 +960,15 @@ const char* const kFit2xEntry = R"JSON({
 }  // namespace
 
 /// Register the Fit2x registry entries (fit23..fit26 and the fit2x setup block). Idempotent.
-void register_fit_descriptors_fit2x() {
+void register_fit_descriptors_mle() {
     tttrlib::register_algorithm_json("fit", "fit23", kFit23Entry);
     tttrlib::register_algorithm_json("fit", "fit24", kFit24Entry);
     tttrlib::register_algorithm_json("fit", "fit25", kFit25Entry);
     tttrlib::register_algorithm_json("fit", "fit26", kFit26Entry);
-    tttrlib::register_algorithm_json("fit_setup", "fit2x", kFit2xEntry);
+    tttrlib::register_algorithm_json("fit_setup", "mle", kMleSetupEntry);
 }
 
-void register_decay_fit_models_fit2x() {
+void register_decay_fit_models_mle() {
     register_decay_fit("fit23", [](const std::vector<double> &s, const std::vector<double> &irf) {
         return std::make_shared<const Fit23Model>(s, irf);
     });

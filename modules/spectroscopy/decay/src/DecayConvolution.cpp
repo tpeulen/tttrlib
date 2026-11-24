@@ -1082,7 +1082,7 @@ const char* const kDecayConvolutionEntry = R"JSON({
   "name": "decay_convolution",
   "label": "Decay-model kernels: IRF convolution, periodicity, pile-up, lamp shift and rescaling",
   "summary": "The building blocks every decay model is assembled from: convolution of a lifetime spectrum with the IRF (single-shot and periodic, per-channel, SIMD), pile-up correction, lamp shift, and scaling to the data.",
-  "description": "`fconv` and its periodic / per-channel / SIMD variants compute the reconvolution integral of an exponential lifetime spectrum with the measured IRF on the micro-time axis (Fit2x's kernels), `dfa_*` the anisotropy (VV/VH) forms, `add_pile_up_to_model` Coates' pile-up correction, `shift_lamp` a fractional-channel IRF shift, `rescale*` the maximum-likelihood scaling of a model to counts with or without a background pattern. These are the primitives; the models in the `fit` category compose them.",
+  "description": "`fconv` and its periodic / per-channel / SIMD variants compute the reconvolution integral of an exponential lifetime spectrum with the measured IRF on the micro-time axis (the MLE decay models' kernels), `dfa_*` the anisotropy (VV/VH) forms, `add_pile_up_to_model` Coates' pile-up correction, `shift_lamp` a fractional-channel IRF shift, `rescale*` the maximum-likelihood scaling of a model to counts with or without a background pattern. These are the primitives; the models in the `fit` category compose them.",
   "operation_type": "analysis",
   "method": "fconv",
   "params_schema": {

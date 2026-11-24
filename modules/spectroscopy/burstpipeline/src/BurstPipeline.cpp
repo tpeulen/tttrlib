@@ -10,7 +10,7 @@
 //   decays         plugins/burst/burst_mle_analysis/_mp_worker.py (burst_counts)
 //   strict bg      core/fluorescence/burst/irf_bg.py (strict_background_mask)
 //   fits           _mp_worker.py (decay_rows, _fit_chunk, reject_reason, tail_lifetimes)
-//                  and core/fluorescence/mle/fit2x.py (Fit2xSettings.to_fitted)
+//                  and core/fluorescence/mle/decay_mle.py (DecayMLESettings.to_fitted)
 // test/python/burstpipeline/ checks each against them.
 #include "BurstPipeline.h"
 
@@ -285,7 +285,7 @@ struct FitScratch {
 
 /*!
  * Fit burst \p b of \p e from its CSR row. Mirrors `_fit_chunk` + `decay_rows` +
- * `Fit2xSettings.to_fitted(score_only=True)`: VV in [sb, eb), VH in [vh_sb, vh_eb)
+ * `DecayMLESettings.to_fitted(score_only=True)`: VV in [sb, eb), VH in [vh_sb, vh_eb)
  * rolled by the shift, every half cut at the window's stop and zero before its start.
  */
 void fit_one(const FitEntry &e, const CsrView &v, long long local_row, long long burst,

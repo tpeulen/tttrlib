@@ -25,7 +25,7 @@
  */
 
 /// Register fit23 / fit24 / fit25 / fit26. Idempotent.
-void register_decay_fit_models_fit2x();
+void register_decay_fit_models_mle();
 
 /// Register fit_nexp. Idempotent.
 void register_decay_fit_models_nexp();

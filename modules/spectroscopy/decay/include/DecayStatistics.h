@@ -196,7 +196,7 @@ double twoIstar(const int* C, double* M, int Nchannels);
 double Wcm(const int* C, double* M, int Nchannels);
 
 /*!
- * \brief Objective codes shared by the Fit2x kernels and DecayFitContext.
+ * \brief Objective codes shared by the MLE decay-model kernels and DecayFitContext.
  *
  * In the declared order of the registry's `objective` category:
  * 0 poisson_mle (Wcm / 2I*), 1 p2s_mle (Wcm_p2s on P + 2S), 2 neyman_lsq,
@@ -218,7 +218,7 @@ double chi2_neyman(const int* C, double* M, int Nchannels);
 double chi2_gehrels(const int* C, double* M, int Nchannels);
 
 /*!
- * \brief The statistic a Fit2x kernel minimises for \p objective, and the one
+ * \brief The statistic an MLE decay-model kernel minimises for \p objective, and the one
  *        it reports (`report = true`: 2I* for the likelihoods, the reduced
  *        chi-square chi2 / (2 Nchannels) for least squares). The kernels' own
  *        target value is the unreported form divided by Nchannels, as for Wcm.

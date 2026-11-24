@@ -4,8 +4,7 @@ PRD-010 (okf/prds/PRD-010-neural-net-and-surrogate-models.md) converted
 DecayFit23's general (tau/gamma) BFGS branch to an exact forward-mode gradient
 (`decay23_gradient`, DecayFit23.cpp) in place of i_lbfgs's central-difference
 default. This measures the whole-fit cost through the same path a caller
-actually uses -- `tttrlib.Fit23`, the deprecated-but-still-exercised shim
-`test_fit2x_compat.py` pins -- not just the gradient in isolation, and checks
+actually uses -- `tttrlib.DecayFit2("fit23")` -- not just the gradient in isolation, and checks
 that the fitted parameters are unchanged, not only that the fit is faster.
 
 The A/B needs two builds, so this script only *measures* one build at a time.
@@ -20,7 +19,6 @@ see PRD-010's "Phase 6" section for the recorded result.
 from __future__ import division
 
 import time
-import warnings
 
 import numpy as np
 
@@ -54,24 +52,40 @@ def cpu_ms(fn, reps):
     return best * 1e3
 
 
+def _fitter():
+    """fit23 through the interface, and its fit at an x0 and a held mask (1 = held)."""
+    setup = tttrlib.setup_vector("fit23", dt=DT, period=2.0 * FN, g_factor=1.0, l1=0.1, l2=0.1,
+                                 convolution_stop=FN // 2 - 1)
+    fit = tttrlib.DecayFit2("fit23", setup, _irf().tolist())
+    problem = tttrlib.DecayFitProblem(2, FN, DT)
+    problem.irf = tttrlib.VectorDouble(_irf().tolist())
+    problem.background = tttrlib.VectorDouble([0.0] * (2 * FN))
+    problem.data = tttrlib.VectorDouble(DATA.tolist())
+
+    def run(x0, fixed):
+        out = fit.fit(list(x0), tttrlib.DecayFitConstraints(
+            tttrlib.VectorInt32([-1 if f else 0 for f in fixed])), problem)
+        named = tttrlib.results_as_dict("fit23", list(out.results))
+        return {"x": list(out.parameters), "twoIstar": out.objective,
+                "r_scatter": named["r_scatter"], "r_experimental": named["r_experimental"]}
+    return run
+
+
 def main():
-    warnings.simplefilter("ignore", DeprecationWarning)
-    kwargs = dict(dt=DT, irf=_irf(), period=2.0 * FN, g_factor=1.0,
-                  l1=0.1, l2=0.1, convolution_stop=FN // 2 - 1)
-    fit = tttrlib.Fit23(background=np.zeros(2 * FN), **kwargs)
+    fit = _fitter()
 
     # fixed=[0,0,1,1]: tau AND gamma free -- the general BFGS branch
     # decay23_gradient is registered on (r0/rho stay fixed either way, see
-    # DecayFit23::fit). This is the exact case test_fit2x_compat.py pins.
+    # DecayFit23::fit).
     def run_once():
-        return fit(DATA, initial_values=[1.0, 0.01, 0.38, 1.2], fixed=[0, 0, 1, 1])
+        return fit([1.0, 0.01, 0.38, 1.2], [0, 0, 1, 1])
 
     r = run_once()
     print("tau         = %.6f" % r["x"][0])
     print("gamma (x1)  = %.6f" % r["x"][1])
     print("twoIstar    = %.6f" % r["twoIstar"])
-    print("r_scatter   = %.6f" % r["x"][6])
-    print("r_exp (x7)  = %.6f" % r["x"][7])
+    print("r_scatter   = %.6f" % r["r_scatter"])
+    print("r_exp       = %.6f" % r["r_experimental"])
 
     reps = 3000
     t_ms = cpu_ms(run_once, reps)
@@ -81,7 +95,7 @@ def main():
     # change -- included as a sanity check that it still agrees and that the
     # comparison above isn't accidentally exercising it instead.
     def run_tau_only():
-        return fit(DATA, initial_values=[1.0, 0.0, 0.0, 1.2], fixed=[0, 1, 1, 1])
+        return fit([1.0, 0.0, 0.0, 1.2], [0, 1, 1, 1])
 
     r2 = run_tau_only()
     t2_ms = cpu_ms(run_tau_only, reps)

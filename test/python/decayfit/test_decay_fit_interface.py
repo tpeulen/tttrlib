@@ -172,7 +172,7 @@ class TestFit23Reference(unittest.TestCase):
 
 
 class TestCrossLanguageReference(unittest.TestCase):
-    """The published reference values for all four Fit2x models.
+    """The published reference values for all four MLE decay models.
 
     These numbers were the cross-language contract: the same IRF, counts and
     starting values fitted through Python, R and Java had to agree to 1e-3. They

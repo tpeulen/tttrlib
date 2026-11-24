@@ -12,7 +12,7 @@
  * Parameter layout, per the rule (declaration order, arrays expanded
  * contiguously): `[lifetime_0 … lifetime_{n-1}, amplitude_0 … amplitude_{n-1}]`.
  *
- * Unlike the Fit2x family this model does not search over amplitudes: at every
+ * Unlike the MLE decay models this model does not search over amplitudes: at every
  * lifetime trial the nonnegative amplitudes and the background fraction are
  * profiled by expectation-maximisation. The amplitudes in the parameter vector
  * are therefore starting values on the way in and profiled results on the way
@@ -188,7 +188,7 @@ public:
 namespace {
 
 // registry("fit")["fit_nexp"] and registry("fit_setup")["nexp"], next to the
-// model; see the note in DecayFitModelFit2x.cpp.
+// model; see the note in DecayFitModelMle.cpp.
 const char* const kFitNexpEntry = R"JSON({
   "name": "fit_nexp",
   "operation_type": "tcspc_fitting",

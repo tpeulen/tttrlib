@@ -9,7 +9,7 @@
  * `BayesianFisherScoring.h` and `FitStatistics.h` (2026-09-15, tpeulen: "poisson
  * score tttrlib - also used in fit2x"), arithmetic unchanged.
  *
- * **Relation to fit2x's statistic** (`DecayStatistics.h`): `twoIstar(C, M, N)` is
+ * **Relation to the MLE decay models' statistic** (`DecayStatistics.h`): `twoIstar(C, M, N)` is
  * `-(1/N) sum C log(M/C)` over the `2N` channels, the multinomial form. When the
  * model's total equals the data's (`sum M = sum C`) the deviance's `2 sum (M - C)`
  * term vanishes and `twoIstar = poisson_deviance / (2N)` (checked in
