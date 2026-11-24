@@ -128,6 +128,19 @@ public:
     int fit_start = 0;
 
     /*!
+     * Expected background photons of this decay (background rate x duration), or 0.
+     *
+     * With fit23's soft BIFL on, a positive value turns the soft-BIFL term into a
+     * Poisson prior on the decay's background photons: `gamma N` ~ Poisson(this),
+     * `mu - gamma N ln mu + lnGamma(gamma N + 1)` added to the negative log
+     * likelihood, which holds gamma at the background the rate predicts. At 0 the
+     * legacy term `Bexp ln Bexp - lnGamma(Bexp + 1)` (`Bexp = gamma` times the
+     * pattern's sum) is kept; it is no count prior: with a real count for B it pushes
+     * gamma up, and with an area-normalised pattern its weight is one photon.
+     */
+    double background_count = 0.0;
+
+    /*!
      * One past the last bin of each channel included in the objective; negative
      * means "to the end of the channel".
      */

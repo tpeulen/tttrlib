@@ -262,6 +262,24 @@ it is not what the flag says.
 BIFL × P+2S: a single fit, a score and a batch. The batch rows must be bit-identical at 1, 4
 and 8 threads, in a shuffled order, and alone; and a fit must leave the caller's IRF unchanged.
 
+## Soft BIFL in fit23: the legacy term and the background count prior
+
+The soft-BIFL term `Bexp ln Bexp - lnGamma(Bexp + 1)`, `Bexp = gamma B` with B the background
+pattern's sum, is not a prior on the background count. Handed an area-normalised pattern (as
+ChiSurf does, so gamma is a fraction) it weighs one photon. Handed a real count it pushes gamma
+*up*: on the pipeline parity fixture with gamma 0.09-0.19, B = 0.15 N gave gamma 0.19-0.55 and
+B = 0.30 N gave 0.32-0.70.
+
+`DecayFitProblem::background_count` (the burst pipeline's per-row `background_counts`) is the
+expected number of background photons of the decay, background rate x duration. When it is
+positive and soft BIFL is on, fit23 replaces the legacy term by a Poisson prior on the decay's
+background photons, `gamma N` ~ Poisson(mu): `mu - gamma N ln mu + lnGamma(gamma N + 1)` on the
+negative log likelihood (gradient `N (psi(gamma N + 1) - ln mu)`, in both `decay23_cost` and
+`targetf`). On the same fixture gamma then follows mu / N: about 0.05, 0.15 and 0.27 for
+mu = 0.05, 0.15 and 0.30 N. Without a count nothing changes (pinned by
+`test/python/decayfit/test_fit23_background_count.py`). PhotonMLE has the same prior as
+`background_count_prior` (`okf/design/photon-mle.md`).
+
 ## Bounds in `DecayFit23`: one mechanism, and why the clamps stay
 
 A bound and a prior are the same object: minimising `−log L + p(x)` is MAP

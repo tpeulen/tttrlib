@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- **Added: fit23 soft BIFL with an expected background count.** `DecayFitProblem.background_count`
+  (the burst pipeline's per-row `background_counts`) makes soft BIFL a Poisson prior on the
+  decay's background photons, `gamma N` ~ Poisson(rate x duration). The legacy term pushes gamma
+  up when handed a real count and weighs one photon with an area-normalised pattern. Test:
+  `test/python/decayfit/test_fit23_background_count.py`.
+
 - **Changed: the Fit2x layer is the MLE decay models.** `DecayFitModelFit2x.cpp` is
   `DecayFitModelMle.cpp` (`MleDecayModelBase`, `register_decay_fit_models_mle`), the shared setup
   entry `fit_setup/fit2x` is `fit_setup/mle`; the model ids fit23/24/25/26 are unchanged.

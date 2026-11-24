@@ -202,6 +202,39 @@ inline T decay23_rho_ad(const T& tau, const T& r0, const T& r_value) {
     return rh;
 }
 
+/*! The expected background photons the problem carries (0: legacy soft BIFL). */
+inline double background_count_of(const DecayFitContext *p) {
+    return (p != nullptr && p->problem != nullptr) ? p->problem->background_count : 0.0;
+}
+
+/*! psi(x), x > 0: recurrence to x >= 6, then the asymptotic series. */
+inline double digamma23(double x) {
+    double r = 0.0;
+    while (x < 6.0) { r -= 1.0 / x; x += 1.0; }
+    const double f = 1.0 / (x * x);
+    return r + std::log(x) - 0.5 / x - f * (1.0 / 12 - f * (1.0 / 120 - f * (1.0 / 252 - f / 240)));
+}
+
+/*!
+ * The background count prior of soft BIFL with an expected count \p mu: the
+ * `gamma N` background photons of the decay are Poisson(mu),
+ * `mu - x ln mu + lnGamma(x + 1)`, x = gamma N, relative to its value at x = mu.
+ */
+inline double bifl_prior_value(double gamma, double n, double mu) {
+    const double x = std::max(gamma, 0.0) * n;
+    return (mu - x * std::log(mu) + std::lgamma(x + 1.0))
+         - (mu - mu * std::log(mu) + std::lgamma(mu + 1.0));
+}
+
+template <class G>
+tttrlib::Dual<G> bifl_prior(const tttrlib::Dual<G>& gamma, double n, double mu) {
+    const double x = std::max(gamma.val, 0.0) * n;
+    G grad = gamma.grad;
+    grad *= n * (digamma23(x + 1.0) - std::log(mu));
+    return tttrlib::Dual<G>(bifl_prior_value(gamma.val, n, mu), grad);
+}
+inline double bifl_prior(double gamma, double n, double mu) { return bifl_prior_value(gamma, n, mu); }
+
 /*! `Bexpected*log(Bexpected) - loggammaf(Bexpected+1)`, 0 for no background. */
 inline double softbifl_value(double bexpected) {
     return bexpected > 0. ? bexpected * std::log(bexpected) - loggammaf(bexpected + 1.) : 0.;
@@ -261,7 +294,7 @@ T decay23_cost(const T param[4], bool fixedrho,
                double Sp, double Ss, double Bp, double Bs,
                const int* counts, const double* irf, const double* bg,
                int Nchannels, double dt, const double* corrections,
-               bool softbifl, double B) {
+               bool softbifl, double B, double mu = 0.0) {
     const T tau = soft_floor_ad(param[0], kMinTau);
     const T gamma = clamp_value_ad(param[1], kMinGamma, kMaxGamma);
     const T r0 = param[2];
@@ -312,7 +345,10 @@ T decay23_cost(const T param[4], bool fixedrho,
     for (int i = 0; i < 2 * Nchannels; i++) model[i] *= Sexp;
 
     T w = Wcm_ad(counts, model.data(), Nchannels);
-    if (softbifl) w = w - softbifl_term(gamma, B);
+    if (softbifl) {
+        if (mu > 0.) w = w + bifl_prior(gamma, Sp + Ss, mu);   // count prior (background_count)
+        else w = w - softbifl_term(gamma, B);                    // legacy term
+    }
     return w / double(Nchannels);
 }
 
@@ -349,7 +385,7 @@ double decay23_gradient(double* x, double* grad_out, void* pv) {
             xd, fit_settings.fixedrho != 0,
             fit_signals.Sp, fit_signals.Ss, fit_signals.Bp, fit_signals.Bs,
             p->counts, irf, bg, Nchannels, p->dt, corrections,
-            fit_settings.softbifl != 0, fit_signals.B);
+            fit_settings.softbifl != 0, fit_signals.B, background_count_of(p));
 
     for (int j = 0; j < 4; ++j) grad_out[j] = r.grad[j];
     return r.val;
@@ -529,7 +565,10 @@ double DecayFit23::targetf(double *x, void *pv) {
                           : (fit_settings.p2s_twoIstar ? kObjP2sMle : kObjPoissonMle);
     w = decay_objective_score(objective, expdata, M, Nchannels, false);
 
-    if (fit_settings.softbifl && (fit_signals.Bexpected > 0.)) {
+    const double mu = background_count_of(p);
+    if (fit_settings.softbifl && mu > 0.) {
+        w += bifl_prior(fit_corrections.gamma, fit_signals.Sp + fit_signals.Ss, mu);
+    } else if (fit_settings.softbifl && (fit_signals.Bexpected > 0.)) {
         w -= fit_signals.Bexpected * log(fit_signals.Bexpected) - loggammaf(fit_signals.Bexpected + 1.);
     }
     double v = w / Nchannels + fit_settings.penalty;

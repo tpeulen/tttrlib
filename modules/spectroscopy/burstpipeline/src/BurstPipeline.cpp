@@ -222,6 +222,8 @@ struct FitEntry {
     int reject_lo = 0, reject_hi = 0;
     std::vector<double> burst_backgrounds;   // per-burst background, n_rows * (2 * nf)
     int burst_background_rows = 0;
+    //! Expected background photons per row (`background_counts`): soft BIFL's count prior.
+    std::vector<double> background_counts;
 };
 
 struct FitOutputs {
@@ -342,6 +344,8 @@ void fit_one(const FitEntry &e, const CsrView &v, long long local_row, long long
         p.background.assign(e.burst_backgrounds.begin() + burst * len,
                             e.burst_backgrounds.begin() + (burst + 1) * len);
     }
+    p.background_count = burst < static_cast<long long>(e.background_counts.size())
+                             ? e.background_counts[burst] : 0.0;
     p.reset_model();
     w.x.assign(e.x0.begin(), e.x0.end());
     w.res.assign(static_cast<size_t>(std::max(e.n_res, 0)), kNaN);
@@ -1304,6 +1308,12 @@ std::vector<FitEntry> parse_fits(const json &fits, const BurstPipelineResult &re
     int k = 0;
     for (const auto &f : fits) {
         FitEntry e = fit_entry_from(f, res);
+        if (f.contains("background_counts")) {
+            e.background_counts = f.at("background_counts").get<std::vector<double>>();
+            if (static_cast<long long>(e.background_counts.size()) != res.n_bursts_)
+                throw std::invalid_argument("BurstPipeline: background_counts of " + e.detector +
+                                            " needs one expected background count per burst");
+        }
         auto it = bgs.find(k);
         if (it != bgs.end()) {
             if (it->second.size() != static_cast<size_t>(bg_rows.at(k)) * 2 * e.nf)

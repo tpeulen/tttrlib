@@ -1,5 +1,13 @@
 # Bundle update log
 
+## 2026-11-24 — fit23 soft BIFL: an expected background count makes it a count prior
+
+- Owner: "then fix fit23!" -- after fit23's soft BIFL, handed a real expected count, pushed gamma
+  up (0.15 N gave 0.19-0.55). `DecayFitProblem.background_count` / pipeline `background_counts`
+  turns soft BIFL into a Poisson count prior (gamma then follows mu / N: 0.05, 0.15, 0.27 for
+  0.05, 0.15, 0.30 N); without a count the legacy term stays
+  (`modules/spectroscopy/decay/README.md`, "Soft BIFL in fit23").
+
 ## 2026-11-24 — the Fit2x layer renamed; the compatibility shim removed
 
 - Owner: "too many adaptors, fit2x is legacy, rename and clean up": `DecayFitModelMle.cpp`,
