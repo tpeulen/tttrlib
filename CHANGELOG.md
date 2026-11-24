@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- **Added: SymPhoTime configurations (`.pus`) read as PTU headers.** A `.pus` (magic
+  `PQDEFLT`) is the PTU tag layout with no records: `tttrlib.TTTR("PIE.pus")` gives a header of
+  zero records with SymPhoTime's defaults as tags (`MultiHarp_Ch1_TrgLevel`,
+  `MultiHarp_SyncDivider`, `TCSPC_LastUsed_SN`, `SEPIA2_LastUsed_SN`, ...); the container is
+  inferred from the magic. Test: `test/python/tttr/test_pus_header.py`.
+
 - **Added: `AlternationFold` and `TTTR.get_folded_macro_times`, folding the µs-ALEX laser
   alternation out of the macro-time clock.**
   - Every alternation period is mapped onto one excitation slot and the slots are overlaid, so

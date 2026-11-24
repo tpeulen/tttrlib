@@ -45,7 +45,11 @@ if (is_verbose()) {
 
     // read the header
     fread(&Magic, 1, sizeof(Magic), fpin);
-    if (strncmp(Magic, "PQTTTR", 6) != 0) {
+    // A SymPhoTime configuration (.pus, "PQDEFLT") is the same tagged header with
+    // no records after Header_End: SymPhoTime's defaults (MultiHarp_Ch1_TrgLevel,
+    // SEPIA2_LastUsed_SN, ...). It reads as a header of zero records.
+    const bool settings_only = strncmp(Magic, "PQDEFLT", 7) == 0;
+    if (strncmp(Magic, "PQTTTR", 6) != 0 && !settings_only) {
         throw std::string("\nWrong Magic, this is not a PTU file.");
     }
 
@@ -158,7 +162,8 @@ if (is_verbose()) {
     ) {
         tttr_record_type = PQ_RECORD_TYPE_HHT3v2;
     } else {
-        std::cerr << "PTU file with undefined TTTRTagTTTRRecType." << std::endl;
+        if (!settings_only)  // a .pus has no records, so no record type
+            std::cerr << "PTU file with undefined TTTRTagTTTRRecType." << std::endl;
         tttr_record_type = PQ_RECORD_TYPE_HHT3v2;
     }
 

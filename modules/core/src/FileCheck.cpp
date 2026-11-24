@@ -112,7 +112,8 @@ bool isPTUFile(const std::string& filename) {
         return false;
     }
 
-    bool ok = (std::strncmp(Magic, "PQTTTR", 6) == 0);
+    // "PQDEFLT": a SymPhoTime configuration (.pus) -- the PTU tag header, no records.
+    bool ok = (std::strncmp(Magic, "PQTTTR", 6) == 0) || (std::strncmp(Magic, "PQDEFLT", 7) == 0);
     std::fclose(file);
     return ok;
 }
