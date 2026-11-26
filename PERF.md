@@ -653,6 +653,30 @@ The point is the shape, not the ratio: the cost no longer grows with the length
 of the acquisition. What is left is dominated by the per-photon Python call
 (~0.011 s of the 0.060 s here).
 
+## Streaming a PTU — record encoders (2026-11-26)
+
+ChiSurf's live recording streams 6 MHz to a PTU through `RecordStreamWriter`
+(MultiHarp T3, 300 k-event chunks = 50 ms). `python benchmarks/bench_tttrlib.py
+bench_write` (12 M synthetic events, best of 5, macOS arm64 M-series):
+
+| encoder | 12 M events | per event |
+|---|---|---|
+| one `fwrite` per record, a TTTR copy per chunk (0.27.0) | 512 ms | 43 ns |
+| 64 KiB blocks, from the caller's arrays (default) | 56 ms | 4.6 ns |
+
+Block size (`TTTRLIB_WRITE_BLOCK_BYTES`, clamped 4 KiB .. 64 MiB):
+
+| block | 16 KiB | 64 KiB | 256 KiB | 1 MiB | 4 MiB |
+|---|---|---|---|---|---|
+| 12 M events | 78 ms | 56 ms | 52 ms | 59 ms | 69 ms |
+
+Bigger is not better past ~256 KiB (the block leaves the cache before it is
+written); 64 KiB stays the default within 7 % of the best. Two causes, both
+fixed: `fwrite` per 4-byte record takes the C runtime's stream lock every time
+(worse under MSVCRT -- ~60 ns/event on the TimeHarp PC), and every chunk was
+copied into a `TTTR` (plus `get_macro_time_at`'s bounds check and branch per
+event) before it was encoded. Bytes identical to 0.27.0's.
+
 ## Fused burst pipeline
 
 `BurstPipeline` (`modules/spectroscopy/burstpipeline`) is ChiSurf's burst pipeline as three

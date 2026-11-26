@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
+#include "RecordEncoders.h"
+#include "info.h"
 #include "TTTR.h"
 
 #include <nlohmann/json.hpp>
@@ -2607,12 +2609,12 @@ namespace {
  */
 class RecordBuffer {
 public:
-    explicit RecordBuffer(FILE* fp) : fp_(fp), buf_(kBlock) {}
+    explicit RecordBuffer(FILE* fp) : fp_(fp), block_(block_bytes()), buf_(block_) {}
     ~RecordBuffer() { flush(); }
     RecordBuffer(const RecordBuffer&) = delete;
     RecordBuffer& operator=(const RecordBuffer&) = delete;
     void put(const void* data, size_t size) {
-        if (used_ + size > kBlock) flush();
+        if (used_ + size > block_) flush();
         std::memcpy(buf_.data() + used_, data, size);   // a record: 4 to 12 bytes
         used_ += size;
     }
@@ -2620,15 +2622,58 @@ public:
         if (used_ != 0 && fp_ != nullptr) fwrite(buf_.data(), 1, used_, fp_);
         used_ = 0;
     }
+    /// TTTRLIB_WRITE_BLOCK_BYTES, else 64 KiB; clamped to 4 KiB .. 64 MiB.
+    static size_t block_bytes() {
+        char env[64];
+        const char* v = tttrlib::cpu_features::safe_getenv("TTTRLIB_WRITE_BLOCK_BYTES", env, sizeof(env));
+        size_t bytes = kDefaultBlock;
+        if (v != nullptr) {
+            char* end = nullptr;
+            const unsigned long long parsed = std::strtoull(v, &end, 10);
+            if (end != v && parsed > 0) bytes = static_cast<size_t>(parsed);
+        }
+        return std::min<size_t>(std::max<size_t>(bytes, 4096), size_t(64) << 20);
+    }
 private:
-    static constexpr size_t kBlock = 1 << 16;
+    static constexpr size_t kDefaultBlock = 1 << 16;
     FILE* fp_;
+    size_t block_;
     std::vector<char> buf_;
     size_t used_ = 0;
 };
+
+/*!
+ * The events an encoder reads: four arrays, or a TTTR. A TTTR whose macro
+ * times are stored compressed is read through get_macro_time_at; otherwise the
+ * arrays are read directly -- RecordStreamWriter hands its caller's arrays
+ * straight in, with no TTTR copy of every chunk.
+ */
+struct EventView {
+    const unsigned long long* macro = nullptr;
+    const unsigned short* micro = nullptr;
+    const signed char* channel = nullptr;
+    const signed char* type = nullptr;
+    size_t n = 0;
+    const TTTR* tttr = nullptr;           // only for compressed macro times
+    unsigned spcqc_shift = BH_SPCQC_CH_SHIFT;
+    unsigned long long macro_at(size_t i) const {
+        return macro != nullptr ? macro[i] : tttr->get_macro_time_at(i);
+    }
+};
 } // namespace
 
-void TTTR::write_spc132_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+// a TTTR member fills the view: the arrays are TTTR's private members
+#define TTTR_EVENT_VIEW(ev, t, shift)                                          \
+    EventView ev;                                                              \
+    ev.n = (t)->size();                                                        \
+    ev.micro = (t)->micro_times;                                               \
+    ev.channel = (t)->routing_channels;                                        \
+    ev.type = (t)->event_types;                                                \
+    ev.spcqc_shift = (shift);                                                  \
+    if ((t)->macro_time_compression_enabled) ev.tttr = (t); else ev.macro = (t)->macro_times;
+
+namespace {
+void encode_spc132(FILE* fp, const EventView& ev, uint64_t* MT_ov_state){
     RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
@@ -2643,8 +2688,8 @@ void TTTR::write_spc132_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
     overflow.bits.invalid = 1;
 
     const uint64_t MT_WRAP = 4096;
-    for (size_t n = 0; n < tttr->size(); n++) {
-        uint64_t MT = tttr->get_macro_time_at(n);
+    for (size_t n = 0; n < ev.n; n++) {
+        uint64_t MT = ev.macro_at(n);
         // overflows needed before this event and remaining in-record time
         uint64_t MT_target = MT / MT_WRAP;
         uint64_t MT_ov_needed = MT_target > MT_ov ? MT_target - MT_ov : 0;
@@ -2659,23 +2704,22 @@ void TTTR::write_spc132_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         bh_spc130_record_t record;
         record.allbits = 0;
         record.bits.mt = (unsigned) dMT;
-        record.bits.rout = tttr->routing_channels[n];
+        record.bits.rout = ev.channel[n];
         // a single pending overflow is carried by the record's mtov bit
         record.bits.mtov = (MT_ov_needed == 1);
         MT_ov += MT_ov_needed;
-        if (tttr->event_types[n] == RECORD_MARKER) {
+        if (ev.type[n] == RECORD_MARKER) {
             // markers: invalid=1, mark=1, marker bits in rout
             record.bits.invalid = 1;
             record.bits.mark = 1;
         } else {
-            record.bits.adc = 4095 - std::min<unsigned short>(tttr->micro_times[n], 4095);
+            record.bits.adc = 4095 - std::min<unsigned short>(ev.micro[n], 4095);
         }
         out.put(&record, 4);
     }
 }
 
-void TTTR::write_spcqc_events(FILE* fp, TTTR* tttr, bool six_channel,
-                              uint64_t* MT_ov_state){
+void encode_spcqc(FILE* fp, const EventView& ev, bool six_channel, uint64_t* MT_ov_state){
     RecordBuffer out(fp);
     uint64_t MT_ov_local = 0;
     uint64_t& MT_ov = MT_ov_state ? *MT_ov_state : MT_ov_local;
@@ -2687,12 +2731,12 @@ void TTTR::write_spcqc_events(FILE* fp, TTTR* tttr, bool six_channel,
     // Undo the split the reader made: the input channel sits above the routing
     // bits actually in use (see compact_spcqc_routing_channels).
     const unsigned channel_mask = six_channel ? 0x7u : 0x3u;
-    const unsigned shift = tttr->spcqc_routing_shift();
+    const unsigned shift = ev.spcqc_shift;
     const unsigned routing_mask = (1u << shift) - 1;
 
     const uint64_t MT_WRAP = BH_SPCQC_MT_WRAP;
-    for (size_t n = 0; n < tttr->size(); n++) {
-        uint64_t MT = tttr->get_macro_time_at(n);
+    for (size_t n = 0; n < ev.n; n++) {
+        uint64_t MT = ev.macro_at(n);
         uint64_t MT_target = MT / MT_WRAP;
         for (; MT_ov < MT_target; MT_ov++) {
             out.put(&overflow, 4);
@@ -2700,27 +2744,27 @@ void TTTR::write_spcqc_events(FILE* fp, TTTR* tttr, bool six_channel,
         bh_spcqc_record_t record;
         record.allbits = 0;
         record.bits.mt = (unsigned) (MT % MT_WRAP);
-        if (tttr->event_types[n] == RECORD_MARKER) {
+        if (ev.type[n] == RECORD_MARKER) {
             // Markers carry their type in the routing field; channel and micro
             // time are zero by definition.
-            record.bits.rout = (unsigned) (tttr->routing_channels[n] & 0xF);
+            record.bits.rout = (unsigned) (ev.channel[n] & 0xF);
             record.bits.type = six_channel ? BH_SPCQC_X06_TYPE_MARKER
                                            : (BH_SPCQC_X04_TYPE_MARKER << 2);
         } else {
-            const unsigned ch = (unsigned) tttr->routing_channels[n];
+            const unsigned ch = (unsigned) ev.channel[n];
             record.bits.rout = ch & routing_mask;
             // photon selector bits are zero, so the channel is the whole field
             record.bits.type = (ch >> shift) & channel_mask;
             // Micro times are stored the way they are histogrammed (no reverse
             // start-stop).
             record.bits.adc = std::min<unsigned short>(
-                    tttr->micro_times[n], BH_SPCQC_N_MICRO_TIMES - 1);
+                    ev.micro[n], BH_SPCQC_N_MICRO_TIMES - 1);
         }
         out.put(&record, 4);
     }
 }
 
-void TTTR::write_spc600_256_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+void encode_spc600_256(FILE* fp, const EventView& ev, uint64_t* MT_ov_state){
     RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
@@ -2736,8 +2780,8 @@ void TTTR::write_spc600_256_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
 
     // 17-bit macro time field; overflows account for 2**17 units each
     const uint64_t MT_WRAP = 131072;
-    for (size_t n = 0; n < tttr->size(); n++) {
-        uint64_t MT = tttr->get_macro_time_at(n);
+    for (size_t n = 0; n < ev.n; n++) {
+        uint64_t MT = ev.macro_at(n);
         uint64_t MT_target = MT / MT_WRAP;
         uint64_t MT_ov_needed = MT_target > MT_ov ? MT_target - MT_ov : 0;
         while (MT_ov_needed > 0) {
@@ -2749,13 +2793,13 @@ void TTTR::write_spc600_256_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         bh_spc600_256_record_t record;
         record.allbits = 0;
         record.bits.mt = (unsigned) (MT % MT_WRAP);
-        record.bits.adc = 255 - std::min<unsigned short>(tttr->micro_times[n], 255);
-        record.bits.rout = tttr->routing_channels[n] & 0x7;
+        record.bits.adc = 255 - std::min<unsigned short>(ev.micro[n], 255);
+        record.bits.rout = ev.channel[n] & 0x7;
         out.put(&record, 4);
     }
 }
 
-void TTTR::write_spc600_4096_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+void encode_spc600_4096(FILE* fp, const EventView& ev, uint64_t* MT_ov_state){
     RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
@@ -2768,8 +2812,8 @@ void TTTR::write_spc600_4096_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state)
     const uint64_t MT_WRAP = 16777216;
     const size_t RECORD_SIZE = 6;
     unsigned char buffer[RECORD_SIZE];
-    for (size_t n = 0; n < tttr->size(); n++) {
-        uint64_t MT = tttr->get_macro_time_at(n);
+    for (size_t n = 0; n < ev.n; n++) {
+        uint64_t MT = ev.macro_at(n);
         uint64_t MT_target = MT / MT_WRAP;
         uint64_t MT_ov_needed = MT_target > MT_ov ? MT_target - MT_ov : 0;
         bh_spc600_4096_record_t record;
@@ -2787,14 +2831,14 @@ void TTTR::write_spc600_4096_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state)
         record.bits.mt1 = (dMT >> 0) & 0xFF;
         record.bits.mt2 = (dMT >> 8) & 0xFF;
         record.bits.mt3 = (dMT >> 16) & 0xFF;
-        record.bits.adc = 4095 - std::min<unsigned short>(tttr->micro_times[n], 4095);
-        record.bits.rout = 255 - tttr->routing_channels[n];
+        record.bits.adc = 4095 - std::min<unsigned short>(ev.micro[n], 4095);
+        record.bits.rout = 255 - ev.channel[n];
         std::memcpy(buffer, &record, RECORD_SIZE);
         out.put(buffer, RECORD_SIZE);
     }
 }
 
-void TTTR::write_hht3v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+void encode_hht3v2(FILE* fp, const EventView& ev, uint64_t* MT_ov_state){
     RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
@@ -2804,8 +2848,8 @@ void TTTR::write_hht3v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
     uint64_t MT_ov_local = 0;
     uint64_t& MT_ov = MT_ov_state ? *MT_ov_state : MT_ov_local;
     const uint64_t T3WRAPAROUND = 1024;
-    for (size_t n = 0; n < tttr->size(); n++) {
-        uint64_t MT = tttr->get_macro_time_at(n);
+    for (size_t n = 0; n < ev.n; n++) {
+        uint64_t MT = ev.macro_at(n);
         uint64_t MT_target = MT / T3WRAPAROUND;
         uint64_t MT_ov_needed = MT_target > MT_ov ? MT_target - MT_ov : 0;
         // overflow records carry the overflow count in n_sync (10 bit)
@@ -2821,15 +2865,15 @@ void TTTR::write_hht3v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         }
         pq_hh_t3_record_t rec;
         rec.allbits = 0;
-        rec.bits.special = tttr->event_types[n];
-        rec.bits.channel = tttr->routing_channels[n];
+        rec.bits.special = ev.type[n];
+        rec.bits.channel = ev.channel[n];
         rec.bits.n_sync = (unsigned) (MT % T3WRAPAROUND);
-        rec.bits.dtime = tttr->micro_times[n];
+        rec.bits.dtime = ev.micro[n];
         out.put(&rec, 4);
     }
 }
 
-void TTTR::write_hht3v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+void encode_hht3v1(FILE* fp, const EventView& ev, uint64_t* MT_ov_state){
     RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
@@ -2840,8 +2884,8 @@ void TTTR::write_hht3v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
     uint64_t& MT_ov = MT_ov_state ? *MT_ov_state : MT_ov_local;
     // HHT3v1: every overflow record advances the macro time by exactly 1024
     const uint64_t T3WRAPAROUND = 1024;
-    for (size_t n = 0; n < tttr->size(); n++) {
-        uint64_t MT = tttr->get_macro_time_at(n);
+    for (size_t n = 0; n < ev.n; n++) {
+        uint64_t MT = ev.macro_at(n);
         uint64_t MT_target = MT / T3WRAPAROUND;
         uint64_t MT_ov_needed = MT_target > MT_ov ? MT_target - MT_ov : 0;
         while (MT_ov_needed > 0) {
@@ -2855,15 +2899,15 @@ void TTTR::write_hht3v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         }
         pq_hh_t3_record_t rec;
         rec.allbits = 0;
-        rec.bits.special = tttr->event_types[n];
-        rec.bits.channel = tttr->routing_channels[n];
+        rec.bits.special = ev.type[n];
+        rec.bits.channel = ev.channel[n];
         rec.bits.n_sync = (unsigned) (MT % T3WRAPAROUND);
-        rec.bits.dtime = tttr->micro_times[n];
+        rec.bits.dtime = ev.micro[n];
         out.put(&rec, 4);
     }
 }
 
-void TTTR::write_sf_ht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+void encode_sf_ht3(FILE* fp, const EventView& ev, uint64_t* MT_ov_state){
     RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
@@ -2879,8 +2923,8 @@ void TTTR::write_sf_ht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
     // by (1 + count) * 1024).
     const uint64_t T3WRAPAROUND = 1024;
     const uint64_t MAX_PER_RECORD = 0x1000000; // 1 + 24-bit count
-    for (size_t n = 0; n < tttr->size(); n++) {
-        uint64_t MT = tttr->get_macro_time_at(n);
+    for (size_t n = 0; n < ev.n; n++) {
+        uint64_t MT = ev.macro_at(n);
         uint64_t MT_target = MT / T3WRAPAROUND;
         uint64_t MT_ov_needed = MT_target > MT_ov ? MT_target - MT_ov : 0;
         while (MT_ov_needed > 0) {
@@ -2893,15 +2937,15 @@ void TTTR::write_sf_ht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         }
         pq_hh_t3_record_t rec;
         rec.allbits = 0;
-        rec.bits.special = tttr->event_types[n];
-        rec.bits.channel = tttr->routing_channels[n];
+        rec.bits.special = ev.type[n];
+        rec.bits.channel = ev.channel[n];
         rec.bits.n_sync = (unsigned) (MT % T3WRAPAROUND);
-        rec.bits.dtime = tttr->micro_times[n];
+        rec.bits.dtime = ev.micro[n];
         out.put(&rec, 4);
     }
 }
 
-void TTTR::write_hht2v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+void encode_hht2v2(FILE* fp, const EventView& ev, uint64_t* MT_ov_state){
     RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
@@ -2912,8 +2956,8 @@ void TTTR::write_hht2v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
     uint64_t& MT_ov = MT_ov_state ? *MT_ov_state : MT_ov_local;
     // T2 records carry no micro time; micro times are dropped
     const uint64_t T2WRAPAROUND_V2 = 33554432;
-    for (size_t n = 0; n < tttr->size(); n++) {
-        uint64_t MT = tttr->get_macro_time_at(n);
+    for (size_t n = 0; n < ev.n; n++) {
+        uint64_t MT = ev.macro_at(n);
         uint64_t MT_target = MT / T2WRAPAROUND_V2;
         uint64_t MT_ov_needed = MT_target > MT_ov ? MT_target - MT_ov : 0;
         // overflow records carry the overflow count in timetag (25 bit)
@@ -2933,19 +2977,19 @@ void TTTR::write_hht2v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         // special record with channel field 0); markers are special records
         // with the marker number in the channel field; regular T2 inputs are
         // stored shifted down by one (PicoQuant numbers T2 inputs from 1).
-        if (tttr->event_types[n] == RECORD_MARKER || tttr->routing_channels[n] == 0) {
+        if (ev.type[n] == RECORD_MARKER || ev.channel[n] == 0) {
             rec.bits.special = 1;
-            rec.bits.channel = (unsigned) tttr->routing_channels[n];
+            rec.bits.channel = (unsigned) ev.channel[n];
         } else {
             rec.bits.special = 0;
-            rec.bits.channel = (unsigned) (tttr->routing_channels[n] - 1);
+            rec.bits.channel = (unsigned) (ev.channel[n] - 1);
         }
         rec.bits.timetag = (unsigned) (MT % T2WRAPAROUND_V2);
         out.put(&rec, 4);
     }
 }
 
-void TTTR::write_hht2v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+void encode_hht2v1(FILE* fp, const EventView& ev, uint64_t* MT_ov_state){
     RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
@@ -2956,8 +3000,8 @@ void TTTR::write_hht2v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
     uint64_t& MT_ov = MT_ov_state ? *MT_ov_state : MT_ov_local;
     // HHT2v1: every overflow record advances the time tag by exactly 33552000
     const uint64_t T2WRAPAROUND_V1 = 33552000;
-    for (size_t n = 0; n < tttr->size(); n++) {
-        uint64_t MT = tttr->get_macro_time_at(n);
+    for (size_t n = 0; n < ev.n; n++) {
+        uint64_t MT = ev.macro_at(n);
         uint64_t MT_target = MT / T2WRAPAROUND_V1;
         uint64_t MT_ov_needed = MT_target > MT_ov ? MT_target - MT_ov : 0;
         while (MT_ov_needed > 0) {
@@ -2974,19 +3018,19 @@ void TTTR::write_hht2v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         // Inverse of the reader (see write_hht2v2_events): routing channel 0
         // is the sync input, markers keep their number, regular T2 inputs
         // are stored shifted down by one.
-        if (tttr->event_types[n] == RECORD_MARKER || tttr->routing_channels[n] == 0) {
+        if (ev.type[n] == RECORD_MARKER || ev.channel[n] == 0) {
             rec.bits.special = 1;
-            rec.bits.channel = (unsigned) tttr->routing_channels[n];
+            rec.bits.channel = (unsigned) ev.channel[n];
         } else {
             rec.bits.special = 0;
-            rec.bits.channel = (unsigned) (tttr->routing_channels[n] - 1);
+            rec.bits.channel = (unsigned) (ev.channel[n] - 1);
         }
         rec.bits.timetag = (unsigned) (MT % T2WRAPAROUND_V1);
         out.put(&rec, 4);
     }
 }
 
-void TTTR::write_pht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+void encode_pht3(FILE* fp, const EventView& ev, uint64_t* MT_ov_state){
     RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
@@ -2999,8 +3043,8 @@ void TTTR::write_pht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
     // in dtime (dtime 0 on channel 15 is the overflow record); a photon keeps
     // its channel and dtime, 0 included.
     const uint64_t T3WRAPAROUND = 65536;
-    for (size_t n = 0; n < tttr->size(); n++) {
-        uint64_t MT = tttr->get_macro_time_at(n);
+    for (size_t n = 0; n < ev.n; n++) {
+        uint64_t MT = ev.macro_at(n);
         uint64_t MT_target = MT / T3WRAPAROUND;
         uint64_t MT_ov_needed = MT_target > MT_ov ? MT_target - MT_ov : 0;
         // overflow record: channel 0xF and dtime 0, advances by 65536
@@ -3015,24 +3059,24 @@ void TTTR::write_pht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         pq_ph_t3_record_t rec;
         rec.allbits = 0;
         rec.bits.n_sync = (unsigned) (MT % T3WRAPAROUND);
-        if (tttr->event_types[n] == RECORD_MARKER) {
+        if (ev.type[n] == RECORD_MARKER) {
             // marker bits: the micro time as the reader stores them; a marker
             // that arrived through another format (bits in the channel) and
             // has micro time 0 takes its channel as the bits, never 0 (that
             // would read back as an overflow)
-            unsigned bits = tttr->micro_times[n] & 0xFFF;
-            if (bits == 0) bits = std::max<unsigned>(1, tttr->routing_channels[n] & 0xF);
+            unsigned bits = ev.micro[n] & 0xFFF;
+            if (bits == 0) bits = std::max<unsigned>(1, ev.channel[n] & 0xF);
             rec.bits.channel = 0xF;
             rec.bits.dtime = bits;
         } else {
-            rec.bits.channel = std::min<unsigned>(tttr->routing_channels[n] & 0xF, 0xE);
-            rec.bits.dtime = std::min<unsigned short>(tttr->micro_times[n], 4095);
+            rec.bits.channel = std::min<unsigned>(ev.channel[n] & 0xF, 0xE);
+            rec.bits.dtime = std::min<unsigned short>(ev.micro[n], 4095);
         }
         out.put(&rec, 4);
     }
 }
 
-void TTTR::write_pht2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+void encode_pht2(FILE* fp, const EventView& ev, uint64_t* MT_ov_state){
     RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
@@ -3044,8 +3088,8 @@ void TTTR::write_pht2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
     // PicoHarp T2; no micro time. Markers use channel 0xF with the marker
     // bits in the lowest 4 bits of the time tag (time tag loses 4 bits).
     const uint64_t T2WRAPAROUND = 210698240;
-    for (size_t n = 0; n < tttr->size(); n++) {
-        uint64_t MT = tttr->get_macro_time_at(n);
+    for (size_t n = 0; n < ev.n; n++) {
+        uint64_t MT = ev.macro_at(n);
         uint64_t MT_target = MT / T2WRAPAROUND;
         uint64_t MT_ov_needed = MT_target > MT_ov ? MT_target - MT_ov : 0;
         // overflow record: channel 0xF, marker bits zero
@@ -3060,25 +3104,25 @@ void TTTR::write_pht2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         pq_ph_t2_record_t rec;
         rec.allbits = 0;
         uint64_t dMT = MT % T2WRAPAROUND;
-        if (tttr->event_types[n] == RECORD_MARKER) {
+        if (ev.type[n] == RECORD_MARKER) {
             rec.bits.channel = 0xF;
-            rec.bits.time = (unsigned) ((dMT & ~0xFULL) | (tttr->routing_channels[n] & 0xF));
+            rec.bits.time = (unsigned) ((dMT & ~0xFULL) | (ev.channel[n] & 0xF));
         } else {
-            rec.bits.channel = tttr->routing_channels[n] & 0xF;
+            rec.bits.channel = ev.channel[n] & 0xF;
             rec.bits.time = (unsigned) dMT;
         }
         out.put(&rec, 4);
     }
 }
 
-void TTTR::write_cz_events(FILE* fp, TTTR* tttr, uint64_t* carried){
+void encode_cz(FILE* fp, const EventView& ev, uint64_t* carried){
     RecordBuffer out(fp);
     // CZ ConfoCor3 raw records store 32-bit macro time deltas; micro times,
     // channel numbers (header carries a single channel) and event types drop.
     uint64_t local = 0;
     uint64_t& previous = carried != nullptr ? *carried : local;
-    for (size_t n = 0; n < tttr->size(); n++) {
-        uint64_t MT = tttr->get_macro_time_at(n);
+    for (size_t n = 0; n < ev.n; n++) {
+        uint64_t MT = ev.macro_at(n);
         cz_confocor3_raw_record_t rec;
         rec.allbits = (uint32_t) (MT - previous);
         previous = MT;
@@ -3086,21 +3130,130 @@ void TTTR::write_cz_events(FILE* fp, TTTR* tttr, uint64_t* carried){
     }
 }
 
-void TTTR::write_sm_events(FILE* fp, TTTR* tttr, bool with_trailer){
+void encode_sm(FILE* fp, const EventView& ev, bool with_trailer){
     RecordBuffer out(fp);
     // SM records: 8-byte big-endian macro time + 4-byte big-endian channel.
     // Micro times drop. The file ends with a 26-byte trailer.
-    for (size_t n = 0; n < tttr->size(); n++) {
-        uint64_t MT = tttr->get_macro_time_at(n);
+    for (size_t n = 0; n < ev.n; n++) {
+        uint64_t MT = ev.macro_at(n);
         unsigned char rec[12];
         for (int b = 0; b < 8; b++) rec[b] = (MT >> (8 * (7 - b))) & 0xFF;
-        uint32_t channel = (uint32_t) tttr->routing_channels[n];
+        uint32_t channel = (uint32_t) ev.channel[n];
         for (int b = 0; b < 4; b++) rec[8 + b] = (channel >> (8 * (3 - b))) & 0xFF;
         out.put(rec, sizeof(rec));
     }
     out.flush();   // the records before the trailer that ends the file
-    if (with_trailer) write_sm_trailer(fp);
+    if (with_trailer) TTTR::write_sm_trailer(fp);
 }
+} // namespace
+
+void TTTR::write_spc132_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    TTTR_EVENT_VIEW(ev, tttr, BH_SPCQC_CH_SHIFT);
+    encode_spc132(fp, ev, MT_ov_state);
+}
+
+void TTTR::write_spcqc_events(FILE* fp, TTTR* tttr, bool six_channel,
+                              uint64_t* MT_ov_state){
+    TTTR_EVENT_VIEW(ev, tttr, tttr->spcqc_routing_shift());
+    encode_spcqc(fp, ev, six_channel, MT_ov_state);
+}
+
+void TTTR::write_spc600_256_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    TTTR_EVENT_VIEW(ev, tttr, BH_SPCQC_CH_SHIFT);
+    encode_spc600_256(fp, ev, MT_ov_state);
+}
+
+void TTTR::write_spc600_4096_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    TTTR_EVENT_VIEW(ev, tttr, BH_SPCQC_CH_SHIFT);
+    encode_spc600_4096(fp, ev, MT_ov_state);
+}
+
+void TTTR::write_hht3v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    TTTR_EVENT_VIEW(ev, tttr, BH_SPCQC_CH_SHIFT);
+    encode_hht3v2(fp, ev, MT_ov_state);
+}
+
+void TTTR::write_hht3v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    TTTR_EVENT_VIEW(ev, tttr, BH_SPCQC_CH_SHIFT);
+    encode_hht3v1(fp, ev, MT_ov_state);
+}
+
+void TTTR::write_sf_ht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    TTTR_EVENT_VIEW(ev, tttr, BH_SPCQC_CH_SHIFT);
+    encode_sf_ht3(fp, ev, MT_ov_state);
+}
+
+void TTTR::write_hht2v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    TTTR_EVENT_VIEW(ev, tttr, BH_SPCQC_CH_SHIFT);
+    encode_hht2v2(fp, ev, MT_ov_state);
+}
+
+void TTTR::write_hht2v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    TTTR_EVENT_VIEW(ev, tttr, BH_SPCQC_CH_SHIFT);
+    encode_hht2v1(fp, ev, MT_ov_state);
+}
+
+void TTTR::write_pht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    TTTR_EVENT_VIEW(ev, tttr, BH_SPCQC_CH_SHIFT);
+    encode_pht3(fp, ev, MT_ov_state);
+}
+
+void TTTR::write_pht2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    TTTR_EVENT_VIEW(ev, tttr, BH_SPCQC_CH_SHIFT);
+    encode_pht2(fp, ev, MT_ov_state);
+}
+
+void TTTR::write_cz_events(FILE* fp, TTTR* tttr, uint64_t* carried){
+    TTTR_EVENT_VIEW(ev, tttr, BH_SPCQC_CH_SHIFT);
+    encode_cz(fp, ev, carried);
+}
+
+void TTTR::write_sm_events(FILE* fp, TTTR* tttr, bool with_trailer){
+    TTTR_EVENT_VIEW(ev, tttr, BH_SPCQC_CH_SHIFT);
+    encode_sm(fp, ev, with_trailer);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+namespace tttrlib {
+bool encode_records(FILE* fp, int record_type,
+                    const unsigned long long* macro_times, const unsigned short* micro_times,
+                    const signed char* routing_channels, const signed char* event_types,
+                    std::size_t n, uint64_t* state) {
+    EventView ev;
+    ev.macro = macro_times; ev.micro = micro_times; ev.channel = routing_channels;
+    ev.type = event_types; ev.n = n;
+    switch (record_type) {
+        case BH_RECORD_TYPE_SPC130: encode_spc132(fp, ev, state); return true;
+        case BH_RECORD_TYPE_SPCQC_X04: encode_spcqc(fp, ev, false, state); return true;
+        case BH_RECORD_TYPE_SPCQC_X06: encode_spcqc(fp, ev, true, state); return true;
+        case BH_RECORD_TYPE_SPC600_256: encode_spc600_256(fp, ev, state); return true;
+        case BH_RECORD_TYPE_SPC600_4096: encode_spc600_4096(fp, ev, state); return true;
+        case PQ_RECORD_TYPE_HHT3v2:
+        case PQ_RECORD_TYPE_GENERIC_T3: encode_hht3v2(fp, ev, state); return true;
+        case PQ_RECORD_TYPE_HHT3v1: encode_hht3v1(fp, ev, state); return true;
+        case PQ_RECORD_TYPE_SF_HT3: encode_sf_ht3(fp, ev, state); return true;
+        case PQ_RECORD_TYPE_HHT2v2:
+        case PQ_RECORD_TYPE_GENERIC_T2: encode_hht2v2(fp, ev, state); return true;
+        case PQ_RECORD_TYPE_HHT2v1: encode_hht2v1(fp, ev, state); return true;
+        case PQ_RECORD_TYPE_PHT3: encode_pht3(fp, ev, state); return true;
+        case PQ_RECORD_TYPE_PHT2: encode_pht2(fp, ev, state); return true;
+        case CZ_RECORD_TYPE_CONFOCOR3: encode_cz(fp, ev, state); return true;
+        case SM_RECORD_TYPE: encode_sm(fp, ev, false); return true;   // the trailer ends the file, not a chunk
+        default: return false;
+    }
+}
+} // namespace tttrlib
 
 void TTTR::write_sm_trailer(FILE* fp){
     unsigned char trailer[26];

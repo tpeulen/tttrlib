@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- **Changed: `RecordStreamWriter` encodes from the caller's arrays** (no TTTR copy per chunk),
+  and the encoder block size is `TTTRLIB_WRITE_BLOCK_BYTES` (default 64 KiB). Streaming a PTU
+  43 -> 4.6 ns per event (PERF.md, `bench_tttrlib.py bench_write`).
 - **Changed: the record encoders write in 64 KiB blocks.** One `fwrite` per 4-byte record took
   the C runtime's stream lock for every event; `TTTR::write_*_events` (and so `TTTR.write` and
   `RecordStreamWriter`) now collect records and write a block at a time. Same bytes; streaming

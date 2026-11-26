@@ -343,12 +343,62 @@ def bench_simulation():
                    "tttrlib_wall_s": fixed_best}, fh)
 
 
+def bench_write(n_events=12_000_000, chunk=300_000,
+                blocks=(16 << 10, 64 << 10, 256 << 10, 1 << 20, 4 << 20)):
+    """Streaming a live acquisition to a PTU: RecordStreamWriter, MultiHarp T3
+    records, 6 MHz in 50 ms chunks (what ChiSurf's live recording submits), at
+    several encoder block sizes (TTTRLIB_WRITE_BLOCK_BYTES). Synthetic events:
+    no data file needed."""
+    import tempfile
+    rng = np.random.default_rng(1)
+    macro = np.cumsum(rng.integers(1, 9, n_events)).astype(np.uint64)
+    micro = rng.integers(0, 2000, n_events).astype(np.uint16)
+    chan = rng.integers(0, 4, n_events).astype(np.int8)
+    kind = np.zeros(n_events, np.int8)
+    probe = tttrlib.TTTR()
+    probe.append_events(macro[:1], micro[:1], chan[:1], kind[:1])
+    header = probe.header
+    header.set_tag("MeasDesc_GlobalResolution", 2.5e-8, 0x20000008)
+    header.set_tag("MeasDesc_Resolution", 1e-11, 0x20000008)
+    header.set_tag("TTResultFormat_TTTRRecType", 0x00010304, 0x10000008)
+    header.set_tag("MeasDesc_RecordingMode", 3, 0x10000008)
+    folder = tempfile.mkdtemp()
+    path = os.path.join(folder, "stream.ptu")
+
+    def stream():
+        w = tttrlib.RecordStreamWriter(0)
+        assert w.create(path, header, "bench")
+        for a in range(0, n_events, chunk):
+            assert w.submit_events(macro[a:a + chunk], micro[a:a + chunk],
+                                   chan[a:a + chunk], kind[a:a + chunk])
+        w.close() if hasattr(w, "close") else w.finish()
+
+    before = os.environ.get("TTTRLIB_WRITE_BLOCK_BYTES")
+    try:
+        for block in blocks:
+            os.environ["TTTRLIB_WRITE_BLOCK_BYTES"] = str(block)
+            bench("ptu_write", f"tttrlib (block {block >> 10} KiB)",
+                  "stream T3 records to a PTU (RecordStreamWriter, 300k-event chunks)",
+                  stream, repeat=5, n_items=n_events, unit="events",
+                  dataset="synthetic 12 M events", extra={"block_bytes": block})
+    finally:
+        if before is None:
+            os.environ.pop("TTTRLIB_WRITE_BLOCK_BYTES", None)
+        else:
+            os.environ["TTTRLIB_WRITE_BLOCK_BYTES"] = before
+        import shutil
+        shutil.rmtree(folder, ignore_errors=True)
+
+
 def main():
+    import sys
     print("=" * 70)
     print("tttrlib benchmarks (base env)")
     print("=" * 70)
-    for fn in [bench_read, bench_clsm_intensity, bench_lifetime_image,
-               bench_fit_curve, bench_burst, bench_correlation, bench_simulation]:
+    sections = [bench_read, bench_clsm_intensity, bench_lifetime_image,
+                bench_fit_curve, bench_burst, bench_correlation, bench_simulation, bench_write]
+    only = set(sys.argv[1:])   # e.g. `python bench_tttrlib.py bench_write`
+    for fn in [f for f in sections if not only or f.__name__ in only]:
         try:
             fn()
         except Exception as e:

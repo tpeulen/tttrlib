@@ -1,4 +1,4 @@
-"""The record encoders write in 64 KiB blocks, not one fwrite per record.
+"""The record encoders write in blocks, not one fwrite per record, straight from the arrays.
 
 One fwrite per 4-byte record took the C runtime's stream lock every time: about
 50 ns an event (worse on Windows), the bulk of streaming a 6 MHz acquisition to
@@ -47,7 +47,13 @@ def _stream(path, events, cuts):
     return w
 
 
-def test_chunks_around_the_block_size_write_the_same_records(tmp_path):
+import pytest
+
+
+@pytest.mark.parametrize("block", [None, "4096", str(1 << 20)])
+def test_chunks_around_the_block_size_write_the_same_records(tmp_path, monkeypatch, block):
+    if block is not None:   # TTTRLIB_WRITE_BLOCK_BYTES: the block, never the bytes
+        monkeypatch.setenv("TTTRLIB_WRITE_BLOCK_BYTES", block)
     events = _events(200_000)
     one = str(tmp_path / "one.ptu")
     _stream(one, events, [])

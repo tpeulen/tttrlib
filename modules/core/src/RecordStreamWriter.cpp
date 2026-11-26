@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: BSD-3-Clause
+#include "RecordEncoders.h"
 #include "RecordStreamWriter.h"
 
 #include "TTTR.h"
@@ -198,66 +199,19 @@ bool RecordStreamWriter::write_chunk(const std::uint64_t* macro_times,
     if (m.fp == nullptr) return fail("this stream is not open");
 
     if (n > 0) {
-        // A TTTR over the chunk, so the encoders are reached exactly as
-        // TTTR::write reaches them -- one encoder, not a second copy of one.
-        TTTR chunk;
-        chunk.append_events(
-                const_cast<unsigned long long*>(
-                        reinterpret_cast<const unsigned long long*>(macro_times)),
-                static_cast<int>(n),
-                const_cast<unsigned short*>(
-                        reinterpret_cast<const unsigned short*>(micro_times)),
-                static_cast<int>(n),
-                const_cast<signed char*>(
-                        reinterpret_cast<const signed char*>(routing_channels)),
-                static_cast<int>(n),
-                const_cast<signed char*>(
-                        reinterpret_cast<const signed char*>(event_types)),
-                static_cast<int>(n), false, 0);
-
         // ftell64: `long` is 32 bits on Windows, so past 2 GiB these positions
         // truncate or come back -1, and the record count derived from them
         // goes wrong on exactly the long acquisitions this writer exists for.
         const std::int64_t before = ftell64(m.fp);
-        TTTR w;
-        switch (m.record) {
-            case BH_RECORD_TYPE_SPC130:
-                w.write_spc132_events(m.fp, &chunk, &m.mt_ov); break;
-            case BH_RECORD_TYPE_SPCQC_X04:
-                w.write_spcqc_events(m.fp, &chunk, false, &m.mt_ov); break;
-            case BH_RECORD_TYPE_SPCQC_X06:
-                w.write_spcqc_events(m.fp, &chunk, true, &m.mt_ov); break;
-            case BH_RECORD_TYPE_SPC600_256:
-                w.write_spc600_256_events(m.fp, &chunk, &m.mt_ov); break;
-            case BH_RECORD_TYPE_SPC600_4096:
-                w.write_spc600_4096_events(m.fp, &chunk, &m.mt_ov); break;
-            case PQ_RECORD_TYPE_HHT3v2:
-            case PQ_RECORD_TYPE_GENERIC_T3:
-                w.write_hht3v2_events(m.fp, &chunk, &m.mt_ov); break;
-            case PQ_RECORD_TYPE_HHT3v1:
-                w.write_hht3v1_events(m.fp, &chunk, &m.mt_ov); break;
-            case PQ_RECORD_TYPE_SF_HT3:
-                w.write_sf_ht3_events(m.fp, &chunk, &m.mt_ov); break;
-            case PQ_RECORD_TYPE_HHT2v2:
-            case PQ_RECORD_TYPE_GENERIC_T2:
-                w.write_hht2v2_events(m.fp, &chunk, &m.mt_ov); break;
-            case PQ_RECORD_TYPE_HHT2v1:
-                w.write_hht2v1_events(m.fp, &chunk, &m.mt_ov); break;
-            case PQ_RECORD_TYPE_PHT3:
-                w.write_pht3_events(m.fp, &chunk, &m.mt_ov); break;
-            case PQ_RECORD_TYPE_PHT2:
-                w.write_pht2_events(m.fp, &chunk, &m.mt_ov); break;
-            case CZ_RECORD_TYPE_CONFOCOR3:
-                w.write_cz_events(m.fp, &chunk, &m.mt_ov); break;
-            case SM_RECORD_TYPE:
-                // No trailer per chunk: it ends the file, not a block of
-                // records, and one in the middle shifts everything after it.
-                // close_target writes the single one this file gets.
-                w.write_sm_events(m.fp, &chunk, false); break;
-            default:
-                return fail("record type " + std::to_string(m.record) +
-                            " has no encoder");
-        }
+        // the caller's arrays straight into the encoders (TTTR::write's own, not a
+        // copy of them): no TTTR copy of every chunk
+        if (!encode_records(m.fp, m.record,
+                            reinterpret_cast<const unsigned long long*>(macro_times),
+                            reinterpret_cast<const unsigned short*>(micro_times),
+                            reinterpret_cast<const signed char*>(routing_channels),
+                            reinterpret_cast<const signed char*>(event_types),
+                            n, &m.mt_ov))
+            return fail("record type " + std::to_string(m.record) + " has no encoder");
         const std::int64_t after = ftell64(m.fp);
         if (after < before) return fail("the record encoder did not advance the file");
         // Records, not events: an overflow record is written and is not a photon.
