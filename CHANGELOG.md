@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- **Changed: the record encoders write in 64 KiB blocks.** One `fwrite` per 4-byte record took
+  the C runtime's stream lock for every event; `TTTR::write_*_events` (and so `TTTR.write` and
+  `RecordStreamWriter`) now collect records and write a block at a time. Same bytes; streaming
+  a PTU 47 -> 9-11 ns per event on macOS arm64, more on Windows. Test:
+  `test/python/tttr/test_record_writer_blocks.py`.
+
 - **Added: fit23 soft BIFL with an expected background count.** `DecayFitProblem.background_count`
   (the burst pipeline's per-row `background_counts`) makes soft BIFL a Poisson prior on the
   decay's background photons, `gamma N` ~ Poisson(rate x duration). The legacy term pushes gamma

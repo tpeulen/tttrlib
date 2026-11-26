@@ -2594,7 +2594,42 @@ void compute_intensity_trace(
 // event type), not on the raw byte stream.
 // ============================================================================
 
+namespace {
+/*!
+ * Records collected into blocks before they reach the file.
+ *
+ * A record is 4 to 8 bytes; one fwrite per record takes the C runtime's
+ * stream lock every time, which made the encoders cost ~60 ns per event on
+ * Windows (MSVCRT) -- the bulk of writing a 6 MHz stream. The records, their
+ * order and the overflow bookkeeping are unchanged; only the writes are
+ * batched. The block is flushed when the encoder returns, so a caller that
+ * reads ftell afterwards (RecordStreamWriter) sees every record.
+ */
+class RecordBuffer {
+public:
+    explicit RecordBuffer(FILE* fp) : fp_(fp), buf_(kBlock) {}
+    ~RecordBuffer() { flush(); }
+    RecordBuffer(const RecordBuffer&) = delete;
+    RecordBuffer& operator=(const RecordBuffer&) = delete;
+    void put(const void* data, size_t size) {
+        if (used_ + size > kBlock) flush();
+        std::memcpy(buf_.data() + used_, data, size);   // a record: 4 to 12 bytes
+        used_ += size;
+    }
+    void flush() {
+        if (used_ != 0 && fp_ != nullptr) fwrite(buf_.data(), 1, used_, fp_);
+        used_ = 0;
+    }
+private:
+    static constexpr size_t kBlock = 1 << 16;
+    FILE* fp_;
+    std::vector<char> buf_;
+    size_t used_ = 0;
+};
+} // namespace
+
 void TTTR::write_spc132_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
     // record from the beginning -- the reader then accumulates them on
@@ -2617,7 +2652,7 @@ void TTTR::write_spc132_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         // write overflow records; each can carry up to 2**28 - 1 overflows
         while (MT_ov_needed > 1) {
             overflow.bits.cnt = (unsigned) std::min((uint64_t) 0x0FFFFFFF, MT_ov_needed);
-            fwrite(&overflow, 4, 1, fp);
+            out.put(&overflow, 4);
             MT_ov += overflow.bits.cnt;
             MT_ov_needed -= overflow.bits.cnt;
         }
@@ -2635,12 +2670,13 @@ void TTTR::write_spc132_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         } else {
             record.bits.adc = 4095 - std::min<unsigned short>(tttr->micro_times[n], 4095);
         }
-        fwrite(&record, 4, 1, fp);
+        out.put(&record, 4);
     }
 }
 
 void TTTR::write_spcqc_events(FILE* fp, TTTR* tttr, bool six_channel,
                               uint64_t* MT_ov_state){
+    RecordBuffer out(fp);
     uint64_t MT_ov_local = 0;
     uint64_t& MT_ov = MT_ov_state ? *MT_ov_state : MT_ov_local;
     // The QC modules emit one bare overflow word per wrap of the 12 bit macro
@@ -2659,7 +2695,7 @@ void TTTR::write_spcqc_events(FILE* fp, TTTR* tttr, bool six_channel,
         uint64_t MT = tttr->get_macro_time_at(n);
         uint64_t MT_target = MT / MT_WRAP;
         for (; MT_ov < MT_target; MT_ov++) {
-            fwrite(&overflow, 4, 1, fp);
+            out.put(&overflow, 4);
         }
         bh_spcqc_record_t record;
         record.allbits = 0;
@@ -2680,11 +2716,12 @@ void TTTR::write_spcqc_events(FILE* fp, TTTR* tttr, bool six_channel,
             record.bits.adc = std::min<unsigned short>(
                     tttr->micro_times[n], BH_SPCQC_N_MICRO_TIMES - 1);
         }
-        fwrite(&record, 4, 1, fp);
+        out.put(&record, 4);
     }
 }
 
 void TTTR::write_spc600_256_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
     // record from the beginning -- the reader then accumulates them on
@@ -2705,7 +2742,7 @@ void TTTR::write_spc600_256_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         uint64_t MT_ov_needed = MT_target > MT_ov ? MT_target - MT_ov : 0;
         while (MT_ov_needed > 0) {
             overflow.bits.cnt = (unsigned) std::min((uint64_t) 0x0FFFFFFF, MT_ov_needed);
-            fwrite(&overflow, 4, 1, fp);
+            out.put(&overflow, 4);
             MT_ov += overflow.bits.cnt;
             MT_ov_needed -= overflow.bits.cnt;
         }
@@ -2714,11 +2751,12 @@ void TTTR::write_spc600_256_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         record.bits.mt = (unsigned) (MT % MT_WRAP);
         record.bits.adc = 255 - std::min<unsigned short>(tttr->micro_times[n], 255);
         record.bits.rout = tttr->routing_channels[n] & 0x7;
-        fwrite(&record, 4, 1, fp);
+        out.put(&record, 4);
     }
 }
 
 void TTTR::write_spc600_4096_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
     // record from the beginning -- the reader then accumulates them on
@@ -2740,7 +2778,7 @@ void TTTR::write_spc600_4096_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state)
         record.bits.mtov = 1;
         while (MT_ov_needed > 0) {
             std::memcpy(buffer, &record, RECORD_SIZE);
-            fwrite(buffer, RECORD_SIZE, 1, fp);
+            out.put(buffer, RECORD_SIZE);
             MT_ov += 1;
             MT_ov_needed -= 1;
         }
@@ -2752,11 +2790,12 @@ void TTTR::write_spc600_4096_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state)
         record.bits.adc = 4095 - std::min<unsigned short>(tttr->micro_times[n], 4095);
         record.bits.rout = 255 - tttr->routing_channels[n];
         std::memcpy(buffer, &record, RECORD_SIZE);
-        fwrite(buffer, RECORD_SIZE, 1, fp);
+        out.put(buffer, RECORD_SIZE);
     }
 }
 
 void TTTR::write_hht3v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
     // record from the beginning -- the reader then accumulates them on
@@ -2776,7 +2815,7 @@ void TTTR::write_hht3v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
             rec.bits.special = 1;
             rec.bits.channel = 0x3F;
             rec.bits.n_sync = (unsigned) std::min((uint64_t) 1023, MT_ov_needed);
-            fwrite(&rec, 4, 1, fp);
+            out.put(&rec, 4);
             MT_ov += rec.bits.n_sync;
             MT_ov_needed -= rec.bits.n_sync;
         }
@@ -2786,11 +2825,12 @@ void TTTR::write_hht3v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         rec.bits.channel = tttr->routing_channels[n];
         rec.bits.n_sync = (unsigned) (MT % T3WRAPAROUND);
         rec.bits.dtime = tttr->micro_times[n];
-        fwrite(&rec, 4, 1, fp);
+        out.put(&rec, 4);
     }
 }
 
 void TTTR::write_hht3v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
     // record from the beginning -- the reader then accumulates them on
@@ -2809,7 +2849,7 @@ void TTTR::write_hht3v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
             rec.allbits = 0;
             rec.bits.special = 1;
             rec.bits.channel = 0x3F;
-            fwrite(&rec, 4, 1, fp);
+            out.put(&rec, 4);
             MT_ov += 1;
             MT_ov_needed -= 1;
         }
@@ -2819,11 +2859,12 @@ void TTTR::write_hht3v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         rec.bits.channel = tttr->routing_channels[n];
         rec.bits.n_sync = (unsigned) (MT % T3WRAPAROUND);
         rec.bits.dtime = tttr->micro_times[n];
-        fwrite(&rec, 4, 1, fp);
+        out.put(&rec, 4);
     }
 }
 
 void TTTR::write_sf_ht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
     // record from the beginning -- the reader then accumulates them on
@@ -2846,7 +2887,7 @@ void TTTR::write_sf_ht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
             uint64_t count = std::min(MAX_PER_RECORD, MT_ov_needed);
             // special=1, channel=0x3F, payload = count - 1
             uint32_t rec = 0xFE000000u | (uint32_t) (count - 1);
-            fwrite(&rec, 4, 1, fp);
+            out.put(&rec, 4);
             MT_ov += count;
             MT_ov_needed -= count;
         }
@@ -2856,11 +2897,12 @@ void TTTR::write_sf_ht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
         rec.bits.channel = tttr->routing_channels[n];
         rec.bits.n_sync = (unsigned) (MT % T3WRAPAROUND);
         rec.bits.dtime = tttr->micro_times[n];
-        fwrite(&rec, 4, 1, fp);
+        out.put(&rec, 4);
     }
 }
 
 void TTTR::write_hht2v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
     // record from the beginning -- the reader then accumulates them on
@@ -2881,7 +2923,7 @@ void TTTR::write_hht2v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
             rec.bits.special = 1;
             rec.bits.channel = 0x3F;
             rec.bits.timetag = (unsigned) std::min((uint64_t) 0x1FFFFFF, MT_ov_needed);
-            fwrite(&rec, 4, 1, fp);
+            out.put(&rec, 4);
             MT_ov += rec.bits.timetag;
             MT_ov_needed -= rec.bits.timetag;
         }
@@ -2899,11 +2941,12 @@ void TTTR::write_hht2v2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
             rec.bits.channel = (unsigned) (tttr->routing_channels[n] - 1);
         }
         rec.bits.timetag = (unsigned) (MT % T2WRAPAROUND_V2);
-        fwrite(&rec, 4, 1, fp);
+        out.put(&rec, 4);
     }
 }
 
 void TTTR::write_hht2v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
     // record from the beginning -- the reader then accumulates them on
@@ -2922,7 +2965,7 @@ void TTTR::write_hht2v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
             rec.allbits = 0;
             rec.bits.special = 1;
             rec.bits.channel = 0x3F;
-            fwrite(&rec, 4, 1, fp);
+            out.put(&rec, 4);
             MT_ov += 1;
             MT_ov_needed -= 1;
         }
@@ -2939,11 +2982,12 @@ void TTTR::write_hht2v1_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
             rec.bits.channel = (unsigned) (tttr->routing_channels[n] - 1);
         }
         rec.bits.timetag = (unsigned) (MT % T2WRAPAROUND_V1);
-        fwrite(&rec, 4, 1, fp);
+        out.put(&rec, 4);
     }
 }
 
 void TTTR::write_pht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
     // record from the beginning -- the reader then accumulates them on
@@ -2964,7 +3008,7 @@ void TTTR::write_pht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
             pq_ph_t3_record_t rec;
             rec.allbits = 0;
             rec.bits.channel = 0xF;
-            fwrite(&rec, 4, 1, fp);
+            out.put(&rec, 4);
             MT_ov += 1;
             MT_ov_needed -= 1;
         }
@@ -2984,11 +3028,12 @@ void TTTR::write_pht3_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
             rec.bits.channel = std::min<unsigned>(tttr->routing_channels[n] & 0xF, 0xE);
             rec.bits.dtime = std::min<unsigned short>(tttr->micro_times[n], 4095);
         }
-        fwrite(&rec, 4, 1, fp);
+        out.put(&rec, 4);
     }
 }
 
 void TTTR::write_pht2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
+    RecordBuffer out(fp);
     // Resumable: a streaming writer calls this once per chunk, and an
     // overflow counter that restarts at zero re-emits every overflow
     // record from the beginning -- the reader then accumulates them on
@@ -3008,7 +3053,7 @@ void TTTR::write_pht2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
             pq_ph_t2_record_t rec;
             rec.allbits = 0;
             rec.bits.channel = 0xF;
-            fwrite(&rec, 4, 1, fp);
+            out.put(&rec, 4);
             MT_ov += 1;
             MT_ov_needed -= 1;
         }
@@ -3022,11 +3067,12 @@ void TTTR::write_pht2_events(FILE* fp, TTTR* tttr, uint64_t* MT_ov_state){
             rec.bits.channel = tttr->routing_channels[n] & 0xF;
             rec.bits.time = (unsigned) dMT;
         }
-        fwrite(&rec, 4, 1, fp);
+        out.put(&rec, 4);
     }
 }
 
 void TTTR::write_cz_events(FILE* fp, TTTR* tttr, uint64_t* carried){
+    RecordBuffer out(fp);
     // CZ ConfoCor3 raw records store 32-bit macro time deltas; micro times,
     // channel numbers (header carries a single channel) and event types drop.
     uint64_t local = 0;
@@ -3036,11 +3082,12 @@ void TTTR::write_cz_events(FILE* fp, TTTR* tttr, uint64_t* carried){
         cz_confocor3_raw_record_t rec;
         rec.allbits = (uint32_t) (MT - previous);
         previous = MT;
-        fwrite(&rec, 4, 1, fp);
+        out.put(&rec, 4);
     }
 }
 
 void TTTR::write_sm_events(FILE* fp, TTTR* tttr, bool with_trailer){
+    RecordBuffer out(fp);
     // SM records: 8-byte big-endian macro time + 4-byte big-endian channel.
     // Micro times drop. The file ends with a 26-byte trailer.
     for (size_t n = 0; n < tttr->size(); n++) {
@@ -3049,8 +3096,9 @@ void TTTR::write_sm_events(FILE* fp, TTTR* tttr, bool with_trailer){
         for (int b = 0; b < 8; b++) rec[b] = (MT >> (8 * (7 - b))) & 0xFF;
         uint32_t channel = (uint32_t) tttr->routing_channels[n];
         for (int b = 0; b < 4; b++) rec[8 + b] = (channel >> (8 * (3 - b))) & 0xFF;
-        fwrite(rec, sizeof(rec), 1, fp);
+        out.put(rec, sizeof(rec));
     }
+    out.flush();   // the records before the trailer that ends the file
     if (with_trailer) write_sm_trailer(fp);
 }
 
