@@ -141,7 +141,7 @@ def bench_burstml():
         vals = out[2:]
     OUT["burstml_nll"] = np.array([float(v) for v in vals])
     rec("burstml", "FRET_burstML MEX (native)", f"BurstML NLL, {n_b} bursts x {params.shape[0]} parameter sets (2 states, 2 colours, jmax {jmax})",
-        min(times), times, params.shape[0], "evaluation", {"impl": "mlhDiffNTRbkg_MT.cpp (Hoffmann et al.), GSL"})
+        min(times), times, params.shape[0], "evaluation", {"impl": "mlhDiffNTRbkg_MT.cpp (Gopich, Kim & Chung 2023), GSL"})
 
 
 # --------------------------------------------------------------------------- 2CDE

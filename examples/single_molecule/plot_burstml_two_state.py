@@ -1,7 +1,8 @@
 """BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts
 =====================================================================
 
-FRET_burstML (T. Hoffmann et al.) fits the *photon sequences* of freely
+FRET_burstML (burstML; I. V. Gopich, J.-Y. Kim, H. S. Chung,
+J. Chem. Phys. 159(2), 2023) fits the *photon sequences* of freely
 diffusing molecules with a joint model of diffusion through the focus,
 conformational kinetics and photon counting: the radial coordinate is
 discretised, the combined evolution operator (diffusion + kinetics −

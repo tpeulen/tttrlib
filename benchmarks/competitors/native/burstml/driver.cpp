@@ -1,4 +1,4 @@
-// Timing driver for the FRET_burstML MEX likelihood (mlhDiffNTRbkg_MT, Hoffmann et al.),
+// Timing driver for the FRET_burstML MEX likelihood (mlhDiffNTRbkg_MT, Gopich, Kim & Chung 2023),
 // built with the shims in test/cpp/burstml_mex_shim. Same stdin layout as
 // test/cpp/ab_burstml_mex_driver.cpp plus a trailing repeat count:
 //   numP numEval numC numS qmax t_th N_th nBursts nPhotons

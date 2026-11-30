@@ -546,3 +546,11 @@ bool register_burstml_entries() {
 }
 const bool kBurstMLRegistered = register_burstml_entries();
 }  // namespace
+    {
+      "type": "journal",
+      "authors": "Gopich, I. V., Kim, J.-Y., Chung, H. S.",
+      "title": "Analysis of photon trajectories from diffusing single molecules",
+      "journal": "J Chem Phys",
+      "year": 2023,
+      "volume": "159"
+    },

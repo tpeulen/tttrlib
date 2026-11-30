@@ -905,7 +905,7 @@ def _mex_nll(binary, param_sets, lb, ub, n_colours, jmax, qmax, t_th, n_th, t100
 
 class TestBurstMLAgainstTheOriginalMex(unittest.TestCase):
     """``BurstML::neg_log_likelihood`` vs the FRET_burstML MEX it was ported
-    from (`mlhDiffNTRbkg_MT.cpp`, Hoffmann et al.), compiled natively from the
+    from (`mlhDiffNTRbkg_MT.cpp`, Gopich, Kim & Chung 2023), compiled natively from the
     archive in junk/ with GSL. Same bursts, same parameters, same grid: the
     negative log-likelihood must agree to rounding. Photon times are quantised
     to 100 ns because that is the MEX's input unit."""

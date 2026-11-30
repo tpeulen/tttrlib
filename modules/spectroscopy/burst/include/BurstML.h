@@ -3,7 +3,7 @@
  * \file BurstML.h
  * \brief Maximum-likelihood analysis of multi-state FRET bursts with diffusion.
  *
- * Ports the FRET_burstML algorithm (Hoffmann et al.) from MATLAB/MEX (GSL-based)
+ * Ports the FRET_burstML algorithm (burstML, Gopich, Kim & Chung 2023) from MATLAB/MEX (GSL-based)
  * to std-only C++17. The method models burst photon sequences from freely
  * diffusing molecules using a combined diffusion-kinetics-photon observation
  * operator, eigendecomposed once per parameter set.
@@ -25,9 +25,9 @@
  * propagation is then a diagonal scaling in the eigenbasis. The log-likelihood
  * of all bursts is minimised via Nelder-Mead simplex.
  *
- * Reference: T. Hoffmann et al., "Maximum-likelihood analysis of single-
- * molecule fluorescence burst data using a combined diffusion and photon
- * counting model", unpublished; see Manual_FRET_burstML.pdf.
+ * Reference: I. V. Gopich, J.-Y. Kim, H. S. Chung, "Analysis of photon
+ * trajectories from diffusing single molecules", J. Chem. Phys. 159(2) (2023)
+ * (burstML); see also Manual_FRET_burstML.pdf.
  */
 #ifndef TTTRLIB_BURSTML_H
 #define TTTRLIB_BURSTML_H
@@ -57,7 +57,7 @@ struct BurstMLFitResult {
 
 /*!
  * \brief Maximum-likelihood analysis of single-molecule FRET bursts from freely
- *        diffusing molecules (FRET_burstML, Hoffmann et al.).
+ *        diffusing molecules (FRET_burstML, Gopich, Kim & Chung 2023).
  *
  * The likelihood of every burst's photon sequence is evaluated under a joint
  * model of (i) diffusion through the 3D-Gaussian focus on a discretised radial

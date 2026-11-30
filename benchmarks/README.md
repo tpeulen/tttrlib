@@ -43,7 +43,7 @@ every competitor), so the wall-clock numbers are directly comparable.
 | Phasor | `DecayPhasor.compute_phasor_bincounts_batch` | phasorpy | 100k decays × 256 bins — **identical** |
 | File reading (PTU / HT3 / SPC-130) | `TTTR(...)` | [phconvert](https://github.com/Photon-HDF5/phconvert) readers (and ptufile for PTU) | real files, 0.2–15.6 M photons — **photon-for-photon identical** |
 | PDA histogram | `Pda.s1s2` | PAM `PDA_histogram.cpp` (Schrimpf 2018), compiled natively | nmax 180, 3 species — **identical** |
-| BurstML likelihood | `BurstML.neg_log_likelihood` | the original FRET_burstML MEX (Hoffmann et al.), compiled natively with GSL | 187 bursts × 20 parameter sets — **identical** |
+| BurstML likelihood | `BurstML.neg_log_likelihood` | the original FRET_burstML MEX (Gopich, Kim & Chung 2023), compiled natively with GSL | 187 bursts × 20 parameter sets — **identical** |
 | FRET-2CDE | `TwoCDE` | FRETBursts `phrates.kde_laplace` + Tomov's formula | 200 bursts × 120 photons — **identical** |
 | 2D-FDC | `fdc_scan_log` | Toru Kondo's `TK_Create2DFDC_04.m` in Octave | 4000 photons × 3 lags — **identical** |
 | CUSUM burst search | `TTTR.burst_search_cusum_sprt` | PAM `CUSUM_burstsearch` in Octave | 3.3k photons — behavioural (Jaccard ≥ 0.85) |
