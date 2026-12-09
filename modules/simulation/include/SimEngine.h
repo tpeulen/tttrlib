@@ -95,6 +95,18 @@ public:
     /// A documented default configuration as a JSON string (template for editing).
     static std::string default_json();
 
+    /// Dipole-orientation tensors of the fields, from a vectorial optics model (Richards-Wolf focus,
+    /// dipole-resolved detection through a pinhole and polarizers). `exc6`: 6 grids, the components
+    /// xx yy zz xy xz yz of the photoselection tensor M = Re(E E*) per voxel. `det6`: n_channels x 6
+    /// grids (channel-major), the collection tensors C_j. When set, a species with anisotropy (r0, D_rot,
+    /// l1 or l2 non-zero) under laser 0 is excited at rate 3 o.M.o (isotropic mean tr M) and each photon
+    /// goes to channel j with weight q_j 3 e.C_j.e (isotropic mean tr C_j); unassigned weight is lost
+    /// (exact thinning). The l1/l2 factors are not used then: the polarization mixing of the objective,
+    /// its dependence on the pupil fill and the pinhole, and the polarizer leakage are in the tensors.
+    /// The scalar excitation / detection grids should be tr M and tr C_j (isotropic species use them).
+    void set_dipole_tensors(std::vector<SimGrid> exc6, std::vector<SimGrid> det6);
+    bool has_dipole_tensors() const { return !texc_.empty(); }
+
     /// Advance the simulation until `n_ph_max` (or `max_windows`) is reached.
     void run();
 
@@ -670,8 +682,29 @@ private:
                 // by rotational diffusion over the excited-state (micro-time) delay — so the
                 // anisotropy depolarises with the fluorescence lifetime (Perrin). The l1/l2
                 // factors give the parallel(ch0)/perp(ch1) split. D_rot is in rad²/ns.
-                const double pf = 3.0 * m.ox * m.ox;
-                const double lambda = Iex * qtot_by_laser_[laser][i] * pf;
+                // Dipole tensors (vectorial optics) under laser 0: photoselection 3 o.M.o, channel weights
+                // q_j 3 e.C_j.e, thinned against the bound Wb = sum_j q_j 3 tr C_j (e.C.e <= tr C, C >= 0).
+                const bool tens = !texc_.empty() && laser == 0 && nchan <= kMaxTensorChannels;
+                double Ct[kMaxTensorChannels * 6];
+                double Wb = 0.0;
+                double lambda;
+                if (tens) {
+                    const double X = m.x - beam_x_, Y = m.y - beam_y_, Z = m.z;
+                    double Mx[6];
+                    for (int k = 0; k < 6; ++k) Mx[k] = texc_[k].at(X, Y, Z);
+                    const double oMo = Mx[0]*m.ox*m.ox + Mx[1]*m.oy*m.oy + Mx[2]*m.oz*m.oz
+                        + 2.0 * (Mx[3]*m.ox*m.oy + Mx[4]*m.ox*m.oz + Mx[5]*m.oy*m.oz);
+                    const auto& qi = q_by_laser_[laser][i];
+                    for (int j = 0; j < nchan; ++j) {
+                        double qij = (j < int(qi.size())) ? qi[j] : 0.0;
+                        for (int k = 0; k < 6; ++k) Ct[j * 6 + k] = (qij > 0.0) ? qij * tdet_[j * 6 + k].at(X, Y, Z) : 0.0;
+                        Wb += 3.0 * (Ct[j * 6] + Ct[j * 6 + 1] + Ct[j * 6 + 2]);
+                    }
+                    lambda = (oMo > 0.0 ? 3.0 * oMo : 0.0) * Wb;
+                } else {
+                    const double pf = 3.0 * m.ox * m.ox;
+                    lambda = Iex * qtot_by_laser_[laser][i] * pf;
+                }
                 if (lambda > kEps) {
                     const double l1 = sample_.species()[i].l1, l2 = sample_.species()[i].l2;
                     const double f = l1l2f_[i], tg = tg_th0_[i];
@@ -715,10 +748,21 @@ private:
                                 xe *= nr; ye *= nr; ze *= nr;
                             }
                         }
-                        double pp = f * ((1.0 - l1) * xe*xe + l1 * ye*ye);   // parallel (ch 0)
-                        double ps = f * (l2 * xe*xe + (1.0 - l2) * ye*ye);   // perpendicular (ch 1)
-                        double r = rng.random0e1e();
-                        int j = (r < pp) ? 0 : (r < pp + ps ? 1 : -1);
+                        int j = -1;
+                        if (tens) {
+                            double r = rng.random0e1e() * Wb;
+                            for (int c = 0; c < nchan; ++c) {
+                                const double* C = Ct + c * 6;
+                                const double w = 3.0 * (C[0]*xe*xe + C[1]*ye*ye + C[2]*ze*ze
+                                    + 2.0 * (C[3]*xe*ye + C[4]*xe*ze + C[5]*ye*ze));
+                                if (w > 0.0) { r -= w; if (r < 0.0) { j = c; break; } }
+                            }
+                        } else {
+                            double pp = f * ((1.0 - l1) * xe*xe + l1 * ye*ye);   // parallel (ch 0)
+                            double ps = f * (l2 * xe*xe + (1.0 - l2) * ye*ye);   // perpendicular (ch 1)
+                            double r = rng.random0e1e();
+                            j = (r < pp) ? 0 : (r < pp + ps ? 1 : -1);
+                        }
                         if (j >= 0) {
                             uint16_t micro = 0;
                             if (delay > 0.0) {
@@ -879,6 +923,9 @@ private:
     SimSystem sample_;
     std::vector<SimGrid> exc_;                         ///< one excitation grid per ALEX laser
     std::vector<SimGrid> det_;
+    std::vector<SimGrid> texc_;                        ///< dipole tensors (6) of laser 0, or empty
+    std::vector<SimGrid> tdet_;                        ///< n_channels x 6 collection tensors, or empty
+    static constexpr int kMaxTensorChannels = 16;
     SimIntegrator set_;
     SimRandom rng_diff_, rng_emit_;
 

@@ -263,6 +263,18 @@ void SimEngine::init_orientation(Mol& m) {
     m.ox = std::cos(phi) * r; m.oy = std::sin(phi) * r; m.oz = z;
 }
 
+void SimEngine::set_dipole_tensors(std::vector<SimGrid> exc6, std::vector<SimGrid> det6) {
+    if (exc6.empty() && det6.empty()) { texc_.clear(); tdet_.clear(); return; }
+    if (exc6.size() != 6)
+        throw std::invalid_argument("set_dipole_tensors: exc6 needs 6 grids (xx yy zz xy xz yz)");
+    if (int(det6.size()) != 6 * set_.n_channels)
+        throw std::invalid_argument("set_dipole_tensors: det6 needs 6 grids per channel (channel-major)");
+    if (set_.n_channels > kMaxTensorChannels)
+        throw std::invalid_argument("set_dipole_tensors: too many channels");
+    texc_ = std::move(exc6);
+    tdet_ = std::move(det6);
+}
+
 double SimEngine::detection_eff(int ch, double x, double y, double z) const {
     if (det_.empty()) return 1.0;                       // uniform detection
     if (ch < 0 || ch >= int(det_.size())) return 0.0;
