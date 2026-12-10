@@ -65,7 +65,9 @@ okf_version: "0.2"
 ucfret (`/Users/tpeulen/dev/ucfret/investigation/n_pulse_model`, CBM56 data) found the same problems independently:
 - The red water IRFs are about 70 % flat baseline.
 - A free ns tail on the red response put 29–33 % of molecules at false short distances.
-- Fitting with the other real water measurement biased the mean distance by 14 % on a realistic twin.
+- On a realistic twin, the mean distance was biased by −14 % with all three twin difficulties together. The wrong
+  water acquisition alone moved it by only +0.4 %, but the fit failed (D/dof 1.38). Details:
+  `/Users/tpeulen/dev/ucfret/okf/investigation-instrument-response.md`.
 
 Two points the short form above misses:
 - **The green-pulse tail is real.** Every response after the green pulse has a 16–21 % tail beyond 1 ns, and it must
