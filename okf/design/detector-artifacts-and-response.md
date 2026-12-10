@@ -60,6 +60,25 @@ okf_version: "0.2"
      cutting at PIE window edges gave τD0 5.1 instead of 4.0 ns.
    - The acceptor pulse reaches the red detectors only.
 
+## Same findings on CBM56 (ucfret), and where they differ
+
+ucfret (`/Users/tpeulen/dev/ucfret/investigation/n_pulse_model`, CBM56 data) found the same problems independently:
+- The red water IRFs are about 70 % flat baseline.
+- A free ns tail on the red response put 29–33 % of molecules at false short distances.
+- Fitting with the other real water measurement biased the mean distance by 14 % on a realistic twin.
+
+Two points the short form above misses:
+- **The green-pulse tail is real.** Every response after the green pulse has a 16–21 % tail beyond 1 ns, and it must
+  be kept. Only a *free* tail is dangerous.
+- **15–20 % of p(R) stays below 42 Å** even with the response tied to water. Only the red detectors after the green
+  pulse ask for it, and it is unexplained.
+
+Contradiction to resolve: ucfret's production settings still cut the water IRF (15 bins before, 150 after the peak).
+This page says keep it uncut.
+
+Hypothesis worth one test (unchecked): the reproducible Rh110 VH misfit in ucfret may be the count-rate-dependent
+detector timing shift measured above.
+
 ## Open
 
 - Dead time (80 ns) in the likelihood.
