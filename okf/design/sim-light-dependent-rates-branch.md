@@ -95,3 +95,33 @@ Related:
 - [sim-integration-notes.md](sim-integration-notes.md)
 - The SimEngine memory leak fix `24decd29b` (`%newobject` for `from_json` engines) is on `dev`. It is recorded in
   `/Users/tpeulen/dev/chisurf/okf/log.md`.
+
+## Review 2026-12-10 (before landing)
+
+- **Silent physics conflict with dev:** dev commit a1b610d11 (dipole tensors) is read only by the legacy anisotropy loop.
+  The branch's new loop (`photophysics_general`) has its own copy of the anisotropy code without the tensors. With
+  tensors set and any new key in use (pie, k_light/transitions, I_sat, decay_by_laser, pulse_delays), the tensors are
+  ignored without an error. git merges this cleanly. Fix before merging: port the tensor block into the new loop or
+  raise when both are set, with a test.
+- **dev moved 51 commits** since the base ec1104585. A trial `git merge-tree` conflicts only in CHANGELOG.md,
+  okf/index.md and okf/log.md. The merged SimEngine.cpp passes `clang++ -fsyntax-only`.
+- **Gaps:**
+  - unused locals `kr`, `kn`, `nsp` (`-Wall` warnings)
+  - the dead-time unit is undocumented (ms)
+  - dead time is tested only in window mode, without background
+  - no Python object-API test, no `k_light` + ALEX test
+  - perf obligations not done (benchmark, PERF.md, module README, plots); the CHANGELOG label should be "Performance:"
+- **The stale lightsim build** fails to import in the current arm64 env; rebuild before testing.
+- **Steps:**
+  1. Claim on the agent board.
+  2. Rebase in the lightsim worktree.
+  3. Fix the tensor conflict, with a test.
+  4. Clean the warnings.
+  5. Rebuild and run test/python/simulation; check that old configs still give identical output.
+  6. Add the missing tests.
+  7. Do the perf paperwork.
+  8. Merge into dev once its worktree is clean.
+  9. Switch the prototype's `tttrlib_pie.py`, keeping the sub-species path selectable so old results stay reproducible.
+- **Users:** 11 prototype files import `tttrlib_pie.py`; about 11 more reuse the 0.5 µs dead-time workaround.
+- **Stale branch:** worktree-agent-ad3175317f74c01ce has no own commits (it points at origin/main a5db74b02) and can
+  be deleted with `git branch -D` once the owner agrees.
