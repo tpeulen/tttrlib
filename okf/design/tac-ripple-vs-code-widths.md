@@ -79,3 +79,21 @@ From one measurement the counts only fix the product `w_c · ρ(t_c)`, as follow
 
 Related: [detector artifacts and response](detector-artifacts-and-response.md); chisurf's TAC
 linearisation concept (`docs/concepts/tac_linearization.md`).
+
+## Measured on real data (2026-12-11)
+
+hGBP1 SPC-130, three days, Rh110 in water, 73.5 MHz, code width 3.7 ps. The LUT was built
+from one binomial half of Rh110 with τ fixed at 4.0 ns. The other half was fitted globally
+(VV/VH, H₂O response): ±16 against ±128 under the peak.
+
+| day | window | τ [ns] | ρ [ps] | dev/dof |
+|---|---|---|---|---|
+| Q344C | ±16 / ±128 | 4.01 / 4.01 | 143 / 150 | 2.23 / 2.31 |
+| Q525C | ±16 / ±128 | 4.06 / 4.06 | 175 / 196 | 1.73 / 1.75 |
+| Q344C.Q525C | ±16 / ±128 | 3.98 / 3.99 | 119 / 148 | 1.68 / 1.72 |
+
+On every day absorbing the waves into the LUT made the fit slightly worse and the
+rotational correlation time longer (expected ≈ 120 ps). This is consistent with a
+response-side (convolutive) ripple, which the measured IRF already carries. ±16 stays the
+default. The dev/dof above 1 is the LUT's own counting noise, ≈ 1 + N_data/N_ref, not the
+ripple.
