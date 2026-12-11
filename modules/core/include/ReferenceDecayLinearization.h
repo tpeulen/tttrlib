@@ -102,6 +102,16 @@ public:
      */
     void set_free_edges(int start_codes, int end_codes);
     /*!
+     * \brief Half-width (codes) of the local fit that gives the widths between the windows.
+     *
+     * Between the pre-pulse window and the tail the instrument response is not modelled, but
+     * it is smooth on a longer scale than most of the differential non-linearity. There d is
+     * the counts over a count-weighted local quadratic of log(counts) over +-\p codes,
+     * normalised to local mean 1. Structure slower than about the half-width
+     * stays in the response there: from one measurement it cannot be told from an instrumental ripple locked to the pulse, which must not go into a LUT (okf/design/tac-ripple-vs-code-widths.md). Where the response is steep the window is halved until the residual is what DNL and Poisson noise explain. These widths are not flagged in get_covered. Default 16 (65 ps at 4 ps codes); 0 leaves the gap at d = 1.
+     */
+    void set_gap_window(int codes);
+    /*!
      * \brief Order p (0..3) of the slow non-linearity S. Default 1.
      *
      * 0 corrects the differential non-linearity only. 1 adds an exponential-shaped
@@ -162,6 +172,8 @@ private:
     double _dt, _period;
     int _lo, _hi, _p, _window, _max_iter, _active;
     int _fs = 0, _fe = 0;  ///< free-width zones at the start / end of the range
+    int _gap_window = 16;  ///< half-width of the local fit between the windows
+    void fill_gaps();
     int core_lo() const { return _lo + _fs; }
     int core_hi() const { return _hi - _fe; }
     bool is_free(int c) const { return (c >= _lo && c < core_lo()) || (c >= core_hi() && c < _hi); }

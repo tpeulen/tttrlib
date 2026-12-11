@@ -143,6 +143,29 @@ def test_a_widening_tac_end_is_fitted_in_a_free_edge_zone():
         _estimate([{"ch": 0, "y": y}], set_free_edges=(N, 0))  # no core left
 
 
+def test_between_the_windows_code_to_code_widths_are_estimated_slow_structure_is_left():
+    """Under the response peak: random code widths corrected; a slow wave stays in the response.
+
+    A wave slower than the gap window cannot be told from an instrumental ripple in one
+    measurement (okf/design/tac-ripple-vs-code-widths.md), so it must not go into the LUT.
+    """
+    rnd = _norm(DNL["random_5_percent"])
+    y = _simulate(rnd, seed=17)
+    r = _estimate([{"ch": 0, "y": y}], p=0)
+    (t0, _), (_, p1) = _windows(y)
+    gap = slice(int(np.argmax(y)) + 10, t0)  # after the peak, before the tail window
+    w = np.asarray(r.get_widths(0))
+    truth = rnd / rnd.mean()
+    assert not np.any(np.asarray(r.get_covered(0), bool)[gap])  # a local fit, not the decay model
+    assert np.std(w[gap] / truth[gap] - 1) < 0.015  # was 0.029 (the full +-5 %) with d = 1
+    off = _estimate([{"ch": 0, "y": y}], p=0, set_gap_window=(0,))
+    assert np.std(np.asarray(off.get_widths(0))[gap] / truth[gap] - 1) > 0.025
+    wave = _norm(1 + 0.08 * np.sin(2 * np.pi * CODES / 150.0))
+    rw = _estimate([{"ch": 0, "y": _simulate(wave, seed=18)}], p=0)
+    ratio = np.asarray(rw.get_widths(0))[gap] / (wave / wave.mean())[gap]
+    assert np.std(ratio - 1) > 0.03  # the 150-code wave is not taken into the widths
+
+
 def test_a_fixed_lifetime_is_used_as_given():
     w_true = _norm(DNL["ripple"])
     r = _estimate([{"ch": 0, "y": _simulate(w_true, seed=5)}], p=0, set_fixed_lifetime=(3.5,))

@@ -88,3 +88,5 @@ detector timing shift measured above.
 - A C++ home for the kernels: measurement from twin-detector pairs, per-photon TAC correction, and the afterpulse
   intensity.
 - Whether older real-data analyses that used the raw IRF and buffer histogram are affected.
+- Waves after the response peak: uneven TAC codes or an instrumental ripple locked to the pulse? Open for
+  discussion in [tac-ripple-vs-code-widths](tac-ripple-vs-code-widths.md).

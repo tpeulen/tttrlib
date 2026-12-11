@@ -123,6 +123,78 @@ void ReferenceDecayLinearization::set_free_edges(int start_codes, int end_codes)
     _fe = end_codes;
 }
 
+void ReferenceDecayLinearization::set_gap_window(int codes) {
+    if (codes < 0) throw std::invalid_argument("the gap window cannot be negative");
+    _gap_window = codes;
+}
+
+void ReferenceDecayLinearization::fill_gaps() {
+    if (_gap_window <= 0) return;
+    const int W = _gap_window;
+    for (auto& kv : _d) {
+        const int ch = kv.first;
+        std::vector<double> cnt(_n, 0.0);
+        for (const auto& h : _hists)
+            if (h.channel == ch && !h.flat)
+                for (int c = 0; c < _n; ++c) cnt[c] += h.y[c];
+        auto& d = kv.second;
+        auto& cov = _covered[ch];
+        auto& sig = _sigma[ch];
+        std::vector<char> gap(_n, 0);
+        std::vector<double> e(_n, 0.0);
+        // the scatter of d the fitted windows show: what a local fit may leave as residual
+        double vd = 0.0, nd = 0.0;
+        for (int c = core_lo(); c < core_hi(); ++c)
+            if (cov[c] && d[c] > 0) { vd += (d[c] - 1.0) * (d[c] - 1.0); nd += 1.0; }
+        vd = nd > 0 ? vd / nd : 0.0;
+        for (int c = _lo; c < _hi; ++c) {
+            if (cov[c] || is_free(c) || cnt[c] <= 0) continue;
+            // count-weighted quadratic of log(counts) in x = (j - c) / W, value at x = 0. Where
+            // the response is steep (the rise) a wide quadratic does not follow it: halve the
+            // window until the residual is what DNL and Poisson noise explain.
+            bool done = false;
+            for (int Wc = W; Wc >= 6 && !done; Wc /= 2) {
+                double A[9] = {0}, b[3] = {0};
+                for (int j = std::max(_lo, c - Wc); j < std::min(_hi, c + Wc + 1); ++j) {
+                    if (cnt[j] <= 0) continue;
+                    const double x = static_cast<double>(j - c) / Wc, wt = cnt[j];
+                    const double v[3] = {1.0, x, x * x}, ly = std::log(cnt[j]);
+                    for (int r = 0; r < 3; ++r) {
+                        b[r] += wt * v[r] * ly;
+                        for (int q = 0; q < 3; ++q) A[3 * r + q] += wt * v[r] * v[q];
+                    }
+                }
+                std::vector<double> q;
+                if (!solve(std::vector<double>(A, A + 9), std::vector<double>(b, b + 3), q)) break;
+                double res = 0.0, expect = 0.0, m = 0.0;
+                for (int j = std::max(_lo, c - Wc); j < std::min(_hi, c + Wc + 1); ++j) {
+                    if (cnt[j] <= 0) continue;
+                    const double x = static_cast<double>(j - c) / Wc;
+                    const double r = std::log(cnt[j]) - (q[0] + q[1] * x + q[2] * x * x);
+                    res += r * r;
+                    expect += 1.0 / cnt[j] + vd;
+                    m += 1.0;
+                }
+                if (res <= 2.0 * expect || Wc / 2 < 6) {
+                    e[c] = cnt[c] / std::exp(q[0]);
+                    gap[c] = 1;
+                    done = true;
+                }
+            }
+        }
+        // missing codes inside the gap stay zero and count in the local mean, as elsewhere
+        std::vector<char> pool(_n, 0);
+        for (int c = 0; c < _n; ++c) pool[c] = gap[c] || (!cov[c] && !is_free(c) && d[c] == 0.0 && c >= _lo && c < _hi);
+        const std::vector<double> m = local_mean(e, pool, _window);
+        for (int c = 0; c < _n; ++c)
+            if (gap[c] && m[c] > 0) {
+                // a width from the local fit, not from the decay model: get_covered stays false
+                d[c] = e[c] / m[c];
+                sig[c] = d[c] / std::sqrt(cnt[c]);
+            }
+    }
+}
+
 void ReferenceDecayLinearization::set_inl_order(int p) {
     if (p < 0 || p > 3) throw std::invalid_argument("the INL order must be between 0 and 3");
     _p = p;
@@ -433,6 +505,8 @@ void ReferenceDecayLinearization::compute() {
         update_widths();
         if (worst < _tol && it > 1) break;
     }
+    fill_gaps();
+    update_widths();
 }
 
 std::vector<int> ReferenceDecayLinearization::get_channels() const {

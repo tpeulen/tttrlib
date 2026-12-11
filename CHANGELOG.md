@@ -14,6 +14,10 @@
   hundred codes) instead of cutting it off: those widths are estimated alone from the decay the
   rest predicts and stay out of the lifetime fit (+60 % over the last 300 codes: 3.39 ns fitted
   with the rest, 4.00 ns free, end widths at 0.5 % rms).
+  Between the windows (under the response) the code-to-code widths come from a local quadratic of
+  log(counts) (`set_gap_window`, default +-16 codes); slower structure stays in the response, since
+  from one measurement it cannot be told from an instrumental ripple locked to the pulse (open:
+  `okf/design/tac-ripple-vs-code-widths.md`).
   Test: `test/python/tttr/test_reference_decay_linearization.py`; example
   `examples/single_molecule/plot_reference_decay_linearization.py`.
 
