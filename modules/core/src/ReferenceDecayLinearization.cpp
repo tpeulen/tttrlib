@@ -558,17 +558,88 @@ std::vector<double> ReferenceDecayLinearization::get_ntac_fract(int channel, int
     return out;
 }
 
-std::vector<double> ReferenceDecayLinearization::get_time_lut(int channel, int ntac_required) const {
+std::vector<double> ReferenceDecayLinearization::smoothed_widths(int channel, int window) const {
+    check_channel(channel);
+    const auto& w = _w.at(channel);
+    if (window <= 0) return w;
+    std::vector<double> k(2 * window + 1), out(w);
+    for (int i = 0; i <= 2 * window; ++i) k[i] = 0.5 - 0.5 * std::cos(2.0 * M_PI * (i + 1) / (2.0 * window + 2.0));
+    for (int c = _lo; c < _hi; ++c) {
+        double num = 0.0, den = 0.0;
+        for (int j = -window; j <= window; ++j) {
+            const int q = c + j;
+            if (q < _lo || q >= _hi) continue;
+            num += k[j + window] * w[q];
+            den += k[j + window];
+        }
+        out[c] = den > 0 ? num / den : w[c];
+    }
+    // same total as the widths: the smoothed LUT keeps the stretch onto the period exactly
+    double s0 = 0.0, s1 = 0.0;
+    for (int c = _lo; c < _hi; ++c) { s0 += w[c]; s1 += out[c]; }
+    if (s1 > 0) for (int c = _lo; c < _hi; ++c) out[c] *= s0 / s1;
+    return out;
+}
+
+std::vector<double> ReferenceDecayLinearization::get_time_lut(int channel, int ntac_required, int smooth_window) const {
     check_channel(channel);
     if (ntac_required <= 0) throw std::invalid_argument("ntac_required must be positive");
     if (!(_period > 0)) throw std::invalid_argument("a time axis needs the laser period");
-    const auto& w = _w.at(channel);
+    const std::vector<double> w = smoothed_widths(channel, smooth_window);
     const double scale = _dt / (_period / ntac_required);  // widths are in code units, mean 1
     std::vector<double> out(_n, 0.0);
     double acc = 0.0;
     for (int c = _lo; c < _n; ++c) out[c] = (acc += (c < _hi ? w[c] : 0.0)) * scale;
     if (out[_hi - 1] > ntac_required * (1.0 + 1e-9))
         throw std::runtime_error("the recorded range is longer than one laser period: the code width is too large");
+    return out;
+}
+
+std::vector<double> ReferenceDecayLinearization::get_linearization(int channel, int ntac_required, int smooth_window,
+                                                                   int lin_window) const {
+    const std::vector<double> lut = get_time_lut(channel, ntac_required, smooth_window);
+    const std::vector<double> w1 = smoothed_widths(channel, smooth_window);
+    const auto& w = _w.at(channel);
+    const double scale = _dt / (_period / ntac_required);
+    // centre of each raw code on the corrected axis, and the part of its width stage 1 left out
+    std::vector<double> xc, rc;
+    for (int c = _lo; c < _hi; ++c) {
+        if (!(w1[c] > 0)) continue;
+        xc.push_back(lut[c] - 0.5 * w1[c] * scale);
+        rc.push_back(w[c] / w1[c]);
+    }
+    std::vector<double> lin(ntac_required, 1.0);
+    std::vector<char> in(ntac_required, 0);
+    if (xc.size() < 2) return lin;
+    size_t j = 0;
+    for (int k = 0; k < ntac_required; ++k) {
+        const double x = k + 0.5;
+        if (x < xc.front() || x > xc.back()) continue;
+        while (j + 1 < xc.size() && xc[j + 1] < x) ++j;
+        const double f = (x - xc[j]) / std::max(xc[j + 1] - xc[j], 1e-12);
+        lin[k] = rc[j] + f * (rc[j + 1] - rc[j]);
+        in[k] = 1;
+    }
+    std::vector<double> out(lin);
+    if (lin_window > 0) {
+        std::vector<double> kw(2 * lin_window + 1);
+        for (int i = 0; i <= 2 * lin_window; ++i) kw[i] = 0.5 - 0.5 * std::cos(2.0 * M_PI * (i + 1) / (2.0 * lin_window + 2.0));
+        for (int k = 0; k < ntac_required; ++k) {
+            if (!in[k]) continue;
+            double num = 0.0, den = 0.0;
+            for (int q = -lin_window; q <= lin_window; ++q) {
+                const int m = k + q;
+                if (m < 0 || m >= ntac_required || !in[m]) continue;
+                num += kw[q + lin_window] * lin[m];
+                den += kw[q + lin_window];
+            }
+            out[k] = den > 0 ? num / den : lin[k];
+        }
+    }
+    double mean = 0.0;
+    int n = 0;
+    for (int k = 0; k < ntac_required; ++k) if (in[k]) { mean += out[k]; ++n; }
+    if (n > 0 && mean > 0) for (int k = 0; k < ntac_required; ++k) out[k] = in[k] ? out[k] * n / mean : 1.0;
     return out;
 }
 

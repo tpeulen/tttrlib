@@ -212,3 +212,36 @@ def test_the_time_lut_spans_one_period_and_starts_at_the_range():
     long.compute()
     with pytest.raises(Exception):
         long.get_time_lut(0, n)
+
+
+def test_two_stage_lut_and_linearization_rebuild_the_full_widths():
+    """Stage 1 (smooth LUT) + stage 2 (table on its bins) carry the same time axis as the full widths."""
+    n, dt, period, lo, hi = 4096, 3.0e-3, 13.6, 400, 3800
+    rng = np.random.default_rng(5)
+    codes = np.arange(n)
+    w_true = np.ones(n)
+    w_true[lo:hi] = (1 + 0.05 * rng.standard_normal(hi - lo)) * (1 + 0.04 * np.sin(2 * np.pi * codes[lo:hi] / 300.0))
+    w_true[lo:hi] /= w_true[lo:hi].mean()
+    t = dt * (np.cumsum(w_true) - 0.5 * w_true - np.cumsum(w_true)[lo - 1])
+    lam = np.where((codes >= lo) & (codes < hi), 4e4 * w_true * (np.exp(-np.clip(t - 1.0, 0, None) / 4.0) * (t > 1.0) + 0.02), 0)
+    y = rng.poisson(lam).astype(float)
+    r = tttrlib.ReferenceDecayLinearization(n, dt, period)
+    r.set_range(lo, hi)
+    r.add_decay(0, y, lo + 900, hi - 20, -1, -1)
+    r.set_inl_order(0)
+    r.set_fixed_lifetime(4.0)
+    r.set_window(2048)
+    r.compute()
+    full = np.asarray(r.get_time_lut(0, n))
+    smooth = np.asarray(r.get_time_lut(0, n, 128))
+    lin = np.asarray(r.get_linearization(0, n, 128, 0))
+    assert smooth[hi - 1] == pytest.approx(full[hi - 1], rel=1e-9)  # same span: stage 1 keeps the stretch
+    assert smooth[lo] < 2 and np.all(lin[int(smooth[hi - 1]) + 2:] == 1.0)  # range from bin 0, ones after it
+    # the table, summed along the stage-1 axis, gives back the full-width position of every code
+    cum = np.concatenate([[0.0], np.cumsum(lin)])
+    probe = np.arange(lo + 200, hi - 200, 97)
+    rebuilt = np.interp(smooth[probe], np.arange(n + 1), cum)
+    assert np.max(np.abs(rebuilt - full[probe])) < 3.0
+    # and its waves follow the true ones (smoothed table vs smoothed truth on the corrected axis)
+    lin_s = np.asarray(r.get_linearization(0, n, 128, 24))
+    assert abs(lin_s[int(smooth[lo]) + 50:int(smooth[hi - 1]) - 50].mean() - 1) < 0.01

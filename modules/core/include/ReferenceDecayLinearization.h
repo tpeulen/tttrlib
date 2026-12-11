@@ -156,9 +156,22 @@ public:
      * bin 0. The recorded part of the TAC then lies at its true times from bin 0, and the
      * part of the period it did not record is the empty bins at the end, so a model that
      * wraps at ntac_required bins wraps at the period. Codes below the range map to 0;
-     * a range longer than one period throws (the code width is wrong).
+     * a range longer than one period throws (the code width is wrong). \p smooth_window > 0
+     * builds it from the widths smoothed with a Hann window of that half-width (codes): stage 1
+     * of a two-stage correction (see get_linearization).
      */
-    std::vector<double> get_time_lut(int channel, int ntac_required) const;
+    std::vector<double> get_time_lut(int channel, int ntac_required, int smooth_window = 0) const;
+    /*!
+     * \brief Stage 2 of a two-stage correction: the linearization table on the bins of
+     * get_time_lut(channel, ntac_required, smooth_window). A decay model multiplied by it
+     * gives the expected counts of photons re-binned with that LUT: it is the part of the
+     * widths the smoothed LUT left out (code-to-code DNL, waves), w / smoothed w, carried to
+     * the corrected bins and smoothed with a Hann window of half-width \p lin_window bins
+     * (the reference's counting noise). Mean one over the recorded bins, one elsewhere.
+     * The photons then carry only the smooth LUT's noise; the rest goes into the model,
+     * where it adds no noise to the data.
+     */
+    std::vector<double> get_linearization(int channel, int ntac_required, int smooth_window, int lin_window) const;
 
     double get_lifetime() const { return _tau; }
     /*! \brief Fisher standard error of the lifetime, from the last joint fit (the widths held fixed: a lower bound). */
@@ -183,6 +196,7 @@ private:
     int _fs = 0, _fe = 0;  ///< free-width zones at the start / end of the range
     int _gap_window = 16;  ///< half-width of the local fit between the windows
     void fill_gaps();
+    std::vector<double> smoothed_widths(int channel, int window) const;
     int core_lo() const { return _lo + _fs; }
     int core_hi() const { return _hi - _fe; }
     bool is_free(int c) const { return (c >= _lo && c < core_lo()) || (c >= core_hi() && c < _hi); }
