@@ -150,6 +150,15 @@ public:
      * table the stochastic re-binning of a flat-light LUT takes.
      */
     std::vector<double> get_ntac_fract(int channel, int ntac_required) const;
+    /*!
+     * \brief The NTAC_fract table on a time axis: \p ntac_required bins span one laser
+     * period, each period / ntac_required wide, and the first code of the range starts
+     * bin 0. The recorded part of the TAC then lies at its true times from bin 0, and the
+     * part of the period it did not record is the empty bins at the end, so a model that
+     * wraps at ntac_required bins wraps at the period. Codes below the range map to 0;
+     * a range longer than one period throws (the code width is wrong).
+     */
+    std::vector<double> get_time_lut(int channel, int ntac_required) const;
 
     double get_lifetime() const { return _tau; }
     /*! \brief Fisher standard error of the lifetime, from the last joint fit (the widths held fixed: a lower bound). */

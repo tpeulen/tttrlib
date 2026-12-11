@@ -184,3 +184,31 @@ def test_inconsistent_input_is_refused():
         r.compute()  # no decay
     with pytest.raises(ValueError):
         tttrlib.ReferenceDecayLinearization(N, -1.0, PERIOD)
+
+
+def test_the_time_lut_spans_one_period_and_starts_at_the_range():
+    """ntac bins = one laser period; the range's first code starts bin 0; a too-long range throws."""
+    n, dt, period, lo, hi = 4096, 2.8e-3, 13.6, 500, 3600
+    rng = np.random.default_rng(3)
+    t = (np.arange(n) - lo + 0.5) * dt
+    lam = np.where((np.arange(n) >= lo) & (np.arange(n) < hi), 2e3 * np.exp(-np.clip(t - 1.0, 0, None) / 4.0) + 20, 0)
+    y = rng.poisson(lam).astype(float)
+    r = tttrlib.ReferenceDecayLinearization(n, dt, period)
+    r.set_range(lo, hi)
+    r.add_decay(0, y, lo + 600, hi - 50, -1, -1)
+    r.set_inl_order(0)
+    r.set_fixed_lifetime(4.0)
+    r.compute()
+    lut = np.asarray(r.get_time_lut(0, n))
+    assert np.all(lut[:lo] == 0)
+    bins_per_ns = n / period
+    assert lut[hi - 1] == pytest.approx((hi - lo) * dt * bins_per_ns, rel=1e-6)
+    assert lut[-1] == lut[hi - 1]
+    long = tttrlib.ReferenceDecayLinearization(n, 4.5e-3, period)  # 3100 codes * 4.5 ps > 13.6 ns
+    long.set_range(lo, hi)
+    long.add_decay(0, y, lo + 600, hi - 50, -1, -1)
+    long.set_inl_order(0)
+    long.set_fixed_lifetime(4.0)
+    long.compute()
+    with pytest.raises(Exception):
+        long.get_time_lut(0, n)

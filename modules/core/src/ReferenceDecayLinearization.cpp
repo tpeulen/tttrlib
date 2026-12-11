@@ -558,6 +558,20 @@ std::vector<double> ReferenceDecayLinearization::get_ntac_fract(int channel, int
     return out;
 }
 
+std::vector<double> ReferenceDecayLinearization::get_time_lut(int channel, int ntac_required) const {
+    check_channel(channel);
+    if (ntac_required <= 0) throw std::invalid_argument("ntac_required must be positive");
+    if (!(_period > 0)) throw std::invalid_argument("a time axis needs the laser period");
+    const auto& w = _w.at(channel);
+    const double scale = _dt / (_period / ntac_required);  // widths are in code units, mean 1
+    std::vector<double> out(_n, 0.0);
+    double acc = 0.0;
+    for (int c = _lo; c < _n; ++c) out[c] = (acc += (c < _hi ? w[c] : 0.0)) * scale;
+    if (out[_hi - 1] > ntac_required * (1.0 + 1e-9))
+        throw std::runtime_error("the recorded range is longer than one laser period: the code width is too large");
+    return out;
+}
+
 std::vector<double> ReferenceDecayLinearization::get_amplitudes() const {
     std::vector<double> out;
     for (const auto& h : _hists) out.push_back(h.a);
