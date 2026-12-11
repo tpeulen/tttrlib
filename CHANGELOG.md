@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+- **Added: `ReferenceDecayLinearization`, TAC code widths from a reference-dye decay** for data
+  without a flat-light (room-light) measurement. Per routing channel the widths are a slow
+  non-linearity `S` (exp of a Legendre polynomial of order 0..3) times a fast part `d` (local mean
+  one); decays of one dye share a lifetime, a pre-pulse window ties the slow part to it through
+  the laser period, flat histograms (buffer, dark counts) join the same likelihood. `get_ntac_fract`
+  returns the table the flat-light stochastic re-binning takes. Synthetic: ripple, every 16th code
+  missing and random +-5 % widths recovered at chi2/n 1.0-1.5, missing codes at zero; an
+  exponential INL with order 1 gives the lifetime within 0.7 % (2.96 ns instead of 4 without it).
+  Test: `test/python/tttr/test_reference_decay_linearization.py`; example
+  `examples/single_molecule/plot_reference_decay_linearization.py`.
+
 - **Changed: `RecordStreamWriter` encodes from the caller's arrays** (no TTTR copy per chunk),
   and the encoder block size is `TTTRLIB_WRITE_BLOCK_BYTES` (default 64 KiB). Streaming a PTU
   43 -> 4.6 ns per event (PERF.md, `bench_tttrlib.py bench_write`).

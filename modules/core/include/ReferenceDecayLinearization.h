@@ -1,0 +1,166 @@
+// SPDX-License-Identifier: BSD-3-Clause
+#ifndef TTTRLIB_REFERENCE_DECAY_LINEARIZATION_H
+#define TTTRLIB_REFERENCE_DECAY_LINEARIZATION_H
+
+#include <map>
+#include <vector>
+
+/*!
+ * \brief TAC code widths from reference-dye decays, for when no flat-light
+ * measurement exists.
+ *
+ * The usual TAC linearisation (Felekyan et al., Rev. Sci. Instrum. 76, 083104,
+ * 2005) histograms uncorrelated light: every code then collects photons in
+ * proportion to its width. This class obtains the same widths from decays of a
+ * reference dye of unknown single lifetime, recorded with the same TAC
+ * settings, and optionally from flat histograms (buffer, dark counts).
+ *
+ * Model. For routing channel \f$ch\f$ the width of code \f$c\f$ (in units of
+ * the nominal code width \f$\Delta\f$) is
+ * \f[ w_c = S(t_c)\, d_c, \qquad S(t) = \exp\Big(\sum_{j=1}^{p} \kappa_j P_j(x)\Big), \f]
+ * with \f$P_j\f$ the Legendre polynomials of the position \f$x\in[-1,1]\f$ in
+ * the usable range. \f$S\f$ is the slow (integral) non-linearity, smooth across
+ * the codes under the instrument response; \f$d\f$ is the fast differential
+ * non-linearity, normalised to a local mean of one over a Hann window. A
+ * decay histogram \f$k\f$ is Poisson with mean
+ * \f$\Delta\, w_c\, (a_k e^{-t'/\tau} + b_k)\f$, where \f$t_c\f$ is the corrected
+ * time of the code centre and \f$t' = t_c\f$ after the pulse or
+ * \f$t' = t_c + T\f$ in the pre-pulse block, which holds the tail of the
+ * previous pulse. A flat histogram has \f$a_k = 0\f$. One lifetime \f$\tau\f$ is
+ * shared by every decay (one dye); \f$S\f$, \f$\tau\f$, \f$a_k\f$ and \f$b_k\f$
+ * are fitted jointly by Poisson maximum likelihood (Fisher scoring), then
+ * \f$d\f$ is updated from the data, until \f$d\f$ moves by less than a fraction
+ * of its Poisson error.
+ *
+ * What is identifiable. The pre-pulse block, tied to the tail by the laser
+ * period, and flat histograms are what fix the slow part: with the tail alone,
+ * an exponential-shaped integral non-linearity is degenerate with
+ * \f$\tau\f$ and is absorbed by it. The fast part is identified on scales
+ * shorter than the curvature of the decay. Codes under the instrument response
+ * are not covered by any decay: there \f$d = 1\f$ and only \f$S\f$ is known,
+ * unless another reference whose peak sits elsewhere, or a flat histogram,
+ * covers them. A covered code without counts has width zero (a missing ADC
+ * code), as does an uncovered code with no counts where its neighbours expect
+ * more than twenty.
+ *
+ * The widths are normalised to a mean of one over the usable range
+ * [range_start, range_stop): the nominal code width holds for the range as a
+ * whole, and normalising over the covered codes only would rescale the time
+ * axis whenever \f$S\f$ has a slope. Codes outside the range get width one.
+ *
+ * Synthetic validation (3e8 photons, tau = 4 ns, IRF sigma 80 ps, 4.069 ps
+ * codes, period 13.596 ns): sinusoidal ripple, every 16th code missing and
+ * random +-5 % widths are recovered at chi2/n 1.0-1.5 of their Poisson errors
+ * with p = 0; an exponential INL with p = 1 and tail + pre-pulse at chi2/n 1.5
+ * with tau within 0.7 %; missing codes come out at exactly zero. A given code
+ * pattern also projects onto the lifetime: over four random +-5 % patterns the
+ * lifetime scattered by -0.026..+0.007 ns (half that at +-2 %), whatever the
+ * photon draw, so the lifetime this returns is a by-product, not a calibration.
+ */
+class ReferenceDecayLinearization {
+public:
+    /*!
+     * \param n_codes number of raw TAC codes of every histogram
+     * \param code_width nominal width of one code, in the unit of \p period
+     * \param period laser period (same unit)
+     */
+    ReferenceDecayLinearization(int n_codes, double code_width, double period);
+
+    /*!
+     * \brief Add the decay histogram of a reference dye.
+     *
+     * \param channel routing channel; each channel gets its own widths
+     * \param counts photons per raw code (length n_codes)
+     * \param tail_start, tail_stop codes after the instrument response, where
+     *        only the decay and the background remain
+     * \param pre_start, pre_stop codes before the rise (the previous pulse's
+     *        tail); -1 when the TAC window has none
+     * \return index of the histogram
+     */
+    int add_decay(int channel, const std::vector<double>& counts, int tail_start, int tail_stop,
+                  int pre_start = -1, int pre_stop = -1);
+
+    /*!
+     * \brief Add a flat histogram (uncorrelated light: buffer, dark counts,
+     * room light) of the same channel and TAC settings over [start, stop).
+     */
+    int add_flat(int channel, const std::vector<double>& counts, int start, int stop);
+
+    /*! \brief Usable range [start, stop): Legendre coordinate and normalisation. Default: all codes. */
+    void set_range(int start, int stop);
+    /*!
+     * \brief Order p (0..3) of the slow non-linearity S. Default 1.
+     *
+     * 0 corrects the differential non-linearity only. 1 adds an exponential-shaped
+     * INL, identified through the pre-pulse window (without one it is degenerate
+     * with the lifetime and the fit returns the lifetime of the uncorrected data).
+     * Higher orders are fitted by continuation from the order below; on real
+     * Rh110 data (BH SPC-130, three days) p = 1 was stable across days and
+     * usable-range stops, p >= 2 was not.
+     */
+    void set_inl_order(int p);
+    /*! \brief Half-width of the Hann window that defines the local mean of d, in codes. Default 128 (64 aliases against a missing code every 16 codes: chi2/n 3.8 instead of 1.2). */
+    void set_window(int codes);
+    /*! \brief Fix the lifetime (an external input, used as given); a value <= 0 fits it. */
+    void set_fixed_lifetime(double tau);
+    /*! \brief Starting value of the lifetime fit. Default 3 (unit of the period). */
+    void set_initial_lifetime(double tau);
+    /*! \brief Iteration limit and the convergence threshold on d in units of its Poisson error. */
+    void set_iterations(int max_iter, double tolerance);
+
+    /*! \brief Run the estimate; throws std::invalid_argument on inconsistent input. */
+    void compute();
+
+    std::vector<int> get_channels() const;
+    /*! \brief Code widths w (mean one over the usable range). */
+    std::vector<double> get_widths(int channel) const;
+    /*! \brief Poisson error of w; zero where the code is not covered. */
+    std::vector<double> get_width_errors(int channel) const;
+    /*! \brief 1 where a decay or flat histogram covers the code, else 0. */
+    std::vector<int> get_covered(int channel) const;
+    /*! \brief The slow non-linearity S per code. */
+    std::vector<double> get_inl(int channel) const;
+    /*! \brief Legendre coefficients kappa_1..kappa_p of S. */
+    std::vector<double> get_inl_coefficients(int channel) const;
+    /*!
+     * \brief Cumulative widths scaled to \p ntac_required bins: the NTAC_fract
+     * table the stochastic re-binning of a flat-light LUT takes.
+     */
+    std::vector<double> get_ntac_fract(int channel, int ntac_required) const;
+
+    double get_lifetime() const { return _tau; }
+    /*! \brief Fisher standard error of the lifetime, from the last joint fit (the widths held fixed: a lower bound). */
+    double get_lifetime_error() const { return _tau_error; }
+    /*! \brief a_k per histogram (zero for flat ones). */
+    std::vector<double> get_amplitudes() const;
+    /*! \brief b_k per histogram, counts per unit time. */
+    std::vector<double> get_backgrounds() const;
+    int get_iterations() const { return _iterations; }
+
+private:
+    struct Hist {
+        int channel;
+        std::vector<double> y;
+        std::vector<char> cov, pre;
+        bool flat;
+        double a, b;
+    };
+    int _n;
+    double _dt, _period;
+    int _lo, _hi, _p, _window, _max_iter, _active;
+    double _tol, _tau_fixed, _tau0;
+    double _tau, _tau_error;
+    int _iterations;
+    std::vector<Hist> _hists;
+    std::map<int, std::vector<double>> _d, _w, _sigma;
+    std::map<int, std::vector<char>> _covered;
+    std::map<int, std::vector<double>> _kappa;
+    std::vector<std::vector<double>> _legendre;  // [code][j-1]
+
+    void check_channel(int channel) const;
+    std::vector<double> slow(int channel) const;
+    void update_widths();
+    void fit();
+};
+
+#endif  // TTTRLIB_REFERENCE_DECAY_LINEARIZATION_H

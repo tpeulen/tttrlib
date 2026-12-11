@@ -41,6 +41,7 @@ tttrlib_add_module(
              "${CMAKE_CURRENT_SOURCE_DIR}/src/Channel.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/FileCheck.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/MicrotimeLinearization.cpp"
+             "${CMAKE_CURRENT_SOURCE_DIR}/src/ReferenceDecayLinearization.cpp"
     HEADERS  "${CMAKE_CURRENT_SOURCE_DIR}/include"
     DEPENDS  io plugin io_ps io_sm io_cz io_bh io_pq io_be io_fl io_hdf5 util
     EXTERNAL_DEPS tttrlib::json ptolib::ptolib
