@@ -89,6 +89,19 @@ public:
     /*! \brief Usable range [start, stop): Legendre coordinate and normalisation. Default: all codes. */
     void set_range(int start, int stop);
     /*!
+     * \brief Free widths in the first \p start_codes and the last \p end_codes of the range.
+     *
+     * The ends of a TAC often widen steeply (the decay curves up over the last few hundred
+     * codes of an SPC-130), faster than S can follow and too broad for d, which is held to
+     * local mean 1. In these zones every width is estimated alone, counts over the decay
+     * the rest of the range predicts there: w_c = sum_k y_kc / sum_k dt lambda_k(t_c). They
+     * are left out of the lifetime / INL fit -- a free width per code carries no
+     * information on tau -- so they cannot pull it, and S and its Legendre coordinate cover
+     * the core between them. The widths are still normalised over the whole range. Default
+     * 0, 0.
+     */
+    void set_free_edges(int start_codes, int end_codes);
+    /*!
      * \brief Order p (0..3) of the slow non-linearity S. Default 1.
      *
      * 0 corrects the differential non-linearity only. 1 adds an exponential-shaped
@@ -148,6 +161,10 @@ private:
     int _n;
     double _dt, _period;
     int _lo, _hi, _p, _window, _max_iter, _active;
+    int _fs = 0, _fe = 0;  ///< free-width zones at the start / end of the range
+    int core_lo() const { return _lo + _fs; }
+    int core_hi() const { return _hi - _fe; }
+    bool is_free(int c) const { return (c >= _lo && c < core_lo()) || (c >= core_hi() && c < _hi); }
     double _tol, _tau_fixed, _tau0;
     double _tau, _tau_error;
     int _iterations;

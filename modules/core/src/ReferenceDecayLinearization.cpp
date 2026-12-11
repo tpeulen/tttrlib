@@ -117,6 +117,12 @@ void ReferenceDecayLinearization::set_range(int start, int stop) {
     _hi = stop;
 }
 
+void ReferenceDecayLinearization::set_free_edges(int start_codes, int end_codes) {
+    if (start_codes < 0 || end_codes < 0) throw std::invalid_argument("free edge zones cannot be negative");
+    _fs = start_codes;
+    _fe = end_codes;
+}
+
 void ReferenceDecayLinearization::set_inl_order(int p) {
     if (p < 0 || p > 3) throw std::invalid_argument("the INL order must be between 0 and 3");
     _p = p;
@@ -146,7 +152,7 @@ void ReferenceDecayLinearization::check_channel(int channel) const {
 std::vector<double> ReferenceDecayLinearization::slow(int channel) const {
     std::vector<double> S(_n, 1.0);
     const auto& k = _kappa.at(channel);
-    for (int c = _lo; c < _hi; ++c) {
+    for (int c = core_lo(); c < core_hi(); ++c) {
         double e = 0.0;
         for (int j = 0; j < _p; ++j) e += k[j] * _legendre[c][j];
         S[c] = std::exp(e);
@@ -211,9 +217,9 @@ void ReferenceDecayLinearization::fit() {
             const auto& t = tc[h.channel];
             const double a = t_[1 + p * nc + 2 * k], b = t_[2 + p * nc + 2 * k];
             for (int c = 0; c < _n; ++c) {
-                if (!h.cov[c] || d[c] <= 0) continue;
+                if (!h.cov[c] || d[c] <= 0 || is_free(c)) continue;
                 double e = 0.0;
-                if (c >= _lo && c < _hi)
+                if (c >= core_lo() && c < core_hi())
                     for (size_t j = 0; j < p; ++j) e += t_[1 + ci * p + j] * _legendre[c][j];
                 const double base = _dt * d[c] * std::exp(e);
                 const double tt = h.pre[c] ? t[c] + _period : t[c];
@@ -223,7 +229,7 @@ void ReferenceDecayLinearization::fit() {
                 if (!g) continue;
                 std::fill(J.begin(), J.end(), 0.0);
                 J[0] = base * a * E * tt / tau;
-                if (c >= _lo && c < _hi)
+                if (c >= core_lo() && c < core_hi())
                     for (size_t j = 0; j < p; ++j) J[1 + ci * p + j] = mu * _legendre[c][j];
                 J[1 + p * nc + 2 * k] = base * E;
                 J[2 + p * nc + 2 * k] = base;
@@ -321,8 +327,9 @@ void ReferenceDecayLinearization::compute() {
         _kappa[h.channel] = std::vector<double>(_p, 0.0);
     }
     _legendre.assign(_n, std::vector<double>(_p, 0.0));
-    for (int c = _lo; c < _hi; ++c) {
-        const double x = 2.0 * (c - _lo + 0.5) / (_hi - _lo) - 1.0;
+    if (core_hi() - core_lo() < 2) throw std::invalid_argument("the free edge zones leave no core range");
+    for (int c = core_lo(); c < core_hi(); ++c) {
+        const double x = 2.0 * (c - core_lo() + 0.5) / (core_hi() - core_lo()) - 1.0;
         double pm = 1.0, pj = x;
         for (int j = 1; j <= _p; ++j) {
             _legendre[c][j - 1] = pj;
@@ -394,15 +401,18 @@ void ReferenceDecayLinearization::compute() {
                     cov[c] = 1;
                     d[c] = num[c] / den[c];
                 }
-            const std::vector<double> m = local_mean(d, cov, _window);
+            // free-zone codes keep their absolute width and stay out of the local mean
+            std::vector<char> core(_n, 0);
+            for (int c = 0; c < _n; ++c) core[c] = cov[c] && !is_free(c);
+            const std::vector<double> m = local_mean(d, core, _window);
             for (int c = 0; c < _n; ++c)
-                if (cov[c]) d[c] /= (m[c] > 0 ? m[c] : 1.0);
+                if (core[c]) d[c] /= (m[c] > 0 ? m[c] : 1.0);
             // missing codes the decays cannot see: none counted where the neighbours expect plenty
             const std::vector<char> all(_n, 1);
             const std::vector<double> cm = local_mean(cnt, all, 8);
             std::vector<char> uncov(_n, 0);
             for (int c = 0; c < _n; ++c) {
-                uncov[c] = !cov[c];
+                uncov[c] = !cov[c] && !is_free(c);
                 if (!cov[c] && cnt[c] == 0 && cm[c] > 20.0) d[c] = 0.0;
             }
             // the codes around a missing one share its time: local mean 1, as for covered codes

@@ -124,6 +124,25 @@ def test_ntac_fract_is_the_flat_light_lut_format():
     assert f[-1] == pytest.approx(256.0)
 
 
+def test_a_widening_tac_end_is_fitted_in_a_free_edge_zone():
+    """The last ~300 codes widen (+60 %): fitted with the rest it pulls tau; free, it is recovered."""
+    up = 1 + 0.6 * np.exp(-(N - 1 - CODES) / 100.0)
+    w_true = _norm(DNL["ripple"] * np.exp(-0.04 * CODES * DT) * up)
+    y = _simulate(w_true, seed=13)
+    tied = _estimate([{"ch": 0, "y": y}], p=1)
+    free = _estimate([{"ch": 0, "y": y}], p=1, set_free_edges=(0, 344))
+    assert tied.get_lifetime() < 3.6  # the upturn went into the lifetime and the trend
+    assert abs(free.get_lifetime() - 4.0) < 0.03
+    assert _chi2(free, 0, w_true) < 2.0
+    # the end zone itself: every width from its own counts, within Poisson error
+    w = np.asarray(free.get_widths(0))
+    truth = w_true / w_true[5:N - 5].mean() * np.mean(w[5:N - 5])
+    end = slice(N - 344, N - 5)
+    assert np.all(np.abs(w[end] / truth[end] - 1) < 0.05)
+    with pytest.raises(ValueError):
+        _estimate([{"ch": 0, "y": y}], set_free_edges=(N, 0))  # no core left
+
+
 def test_a_fixed_lifetime_is_used_as_given():
     w_true = _norm(DNL["ripple"])
     r = _estimate([{"ch": 0, "y": _simulate(w_true, seed=5)}], p=0, set_fixed_lifetime=(3.5,))

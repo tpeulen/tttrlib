@@ -10,6 +10,10 @@
   returns the table the flat-light stochastic re-binning takes. Synthetic: ripple, every 16th code
   missing and random +-5 % widths recovered at chi2/n 1.0-1.5, missing codes at zero; an
   exponential INL with order 1 gives the lifetime within 0.7 % (2.96 ns instead of 4 without it).
+  `set_free_edges(start, end)` fits a widening TAC end (the decay curving up over the last few
+  hundred codes) instead of cutting it off: those widths are estimated alone from the decay the
+  rest predicts and stay out of the lifetime fit (+60 % over the last 300 codes: 3.39 ns fitted
+  with the rest, 4.00 ns free, end widths at 0.5 % rms).
   Test: `test/python/tttr/test_reference_decay_linearization.py`; example
   `examples/single_molecule/plot_reference_decay_linearization.py`.
 
