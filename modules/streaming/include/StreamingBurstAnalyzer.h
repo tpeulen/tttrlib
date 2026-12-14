@@ -13,6 +13,7 @@
 #include <cmath>
 #include <cstdint>
 #include <deque>
+#include <functional>
 #include <limits>
 #include <stdexcept>
 #include <string>
@@ -50,6 +51,15 @@ namespace tttrlib {
 //     what the batch selects with `get_tttr_by_channel`). Photons of detectors
 //     outside the search channels are counted when their macro time lies within
 //     the burst. DCBS is declared but not implemented yet (it raises).
+//   * Block search (`set_block_search`): any search that needs to see the
+//     photons around a burst (max-tree, Bayesian blocks, ...) instead of the
+//     sliding window. The photons are kept for a moment and searched block by
+//     block, each block together with the photons of a short context before and
+//     after it; everything after the search -- counting, quantities,
+//     histograms -- is the same code. A burst appears at most block + context
+//     after it was measured. A burst belongs to the block it starts in, or, when
+//     it crosses the block's beginning and was not found there, to the next one;
+//     the bursts are disjoint. Memory: the photons of block + 2 contexts.
 //   * Quantities: a small declarative set evaluated per burst — `add_ratio`,
 //     `add_corrected_fret` (accurate FRET, Hellenkamp 2018), `add_anisotropy`
 //     (DecayFit's steady-state anisotropy), `add_mean_microtime` — each a column
@@ -147,6 +157,24 @@ public:
                 "use the all-photon search, optionally on chosen channels (set_search_channels)");
         throw std::invalid_argument("StreamingBurstAnalyzer: unknown search mode '" + mode + "'");
     }
+
+    /// Finds the bursts of a piece of the search photons: macro times in, inclusive
+    /// [start, stop] index pairs out, sorted (e.g. `burst_search_on_times`).
+    using BlockSearch = std::function<std::vector<long long>(const std::vector<int64_t>&)>;
+
+    /// Search blocks of `block` seconds, seen with `context` seconds of photons on
+    /// both sides, with `search`. The bursts still need `min_photons` (set_search);
+    /// the window rule is not used. An empty function returns to the sliding window.
+    void set_block_search(BlockSearch search, double block, double context) {
+        require_setup_phase("set_block_search");
+        if (search && (!(block > 0.0) || !(context >= 0.0)))
+            throw std::invalid_argument(
+                "StreamingBurstAnalyzer: the block must be > 0 s and the context >= 0 s");
+        block_search_ = std::move(search);
+        block_ticks_ = std::max<uint64_t>(1, static_cast<uint64_t>(block / dt_));
+        context_ticks_ = static_cast<uint64_t>(context / dt_);
+    }
+    bool has_block_search() const { return static_cast<bool>(block_search_); }
 
     /// The routing channels the search runs on. Default (empty): every detector
     /// channel, or every photon when no detector is declared.
@@ -267,9 +295,11 @@ public:
         p.dmask = detector_mask(micro_time, channel);
         p.wmask = window_mask(macro_time, micro_time);
         p.index = n_accepted_++;
+        p.search = is_search;
         if (p.index == 0) first_macro_ = macro_time;
         last_macro_ = macro_time;
         observe(p);
+        if (block_search_) return push_block(p);
 
         bool closed = false;
         if (is_search) {
@@ -288,8 +318,15 @@ public:
                         channels ? channels[i] : 0);
     }
 
-    /// Close a burst still open at the end of the stream.
+    /// Close a burst still open at the end of the stream (block search: search
+    /// the photons that still wait for theirs).
     void flush() {
+        if (block_search_) {
+            search_block(std::numeric_limits<uint64_t>::max());
+            buffer_.clear();
+            block_open_ = false;
+            return;
+        }
         if (!in_burst_) return;
         in_burst_ = false;
         close_burst();
@@ -303,6 +340,8 @@ public:
         first_macro_ = last_macro_ = 0;
         rows_.clear();
         buffer_.clear();
+        block_open_ = false;
+        block_start_ = block_done_ = 0;
         burst_decays_.clear();
         for (auto& h : histograms_) std::fill(h.counts.begin(), h.counts.end(), 0.0);
         revision_++;
@@ -428,7 +467,7 @@ public:
 private:
     struct Detector { std::string name; std::vector<int> channels; std::vector<std::pair<int, int>> ranges; };
     struct Window { std::string name; bool phase; uint64_t lo, hi, period; };
-    struct Photon { uint64_t macro = 0; uint16_t micro = 0; uint32_t dmask = 0, wmask = 0; uint64_t index = 0; };
+    struct Photon { uint64_t macro = 0; uint16_t micro = 0; uint32_t dmask = 0, wmask = 0; uint64_t index = 0; bool search = false; };
     enum QKind { Q_RATIO, Q_FRET, Q_ANISO, Q_MICRO };
     struct Quantity { QKind kind; std::vector<std::string> names; std::vector<int> a, b; std::vector<double> p; bool bg = false; };
     struct Histogram {
@@ -444,6 +483,8 @@ private:
     std::vector<Detector> detectors_;
     std::vector<Window> windows_;
     std::vector<int> search_channels_;
+    BlockSearch block_search_;
+    uint64_t block_ticks_ = 1, context_ticks_ = 0;
     std::vector<Quantity> quantities_;
     std::vector<double> fixed_bg_;
     std::vector<Histogram> histograms_;
@@ -458,7 +499,11 @@ private:
 
     // state
     std::vector<Photon> ring_;                 // last m search photons
-    std::deque<Photon> buffer_;                // non-search detector photons not yet past
+    std::deque<Photon> buffer_;                // non-search detector photons not yet past;
+                                               // block search: every photon not yet past
+    bool block_open_ = false;                  // block search: a block is being collected
+    uint64_t block_start_ = 0;                 // its first tick
+    uint64_t block_done_ = 0;                  // index after the last photon of the last burst
     uint64_t n_accepted_ = 0, n_search_ = 0, first_macro_ = 0, last_macro_ = 0;
     bool in_burst_ = false;
     std::vector<int64_t> total_, in_bursts_;   // per stream
@@ -647,6 +692,59 @@ private:
         return closed;
     }
 
+    // Photons kept at most while a block is collected; a brighter stream is
+    // searched earlier, in shorter blocks.
+    static constexpr size_t kMaxBlockPhotons = 4000000;
+
+    bool push_block(const Photon& p) {
+        bool closed = false;
+        if (!block_open_) { block_open_ = true; block_start_ = p.macro; }
+        while (p.macro >= block_start_ + block_ticks_ + context_ticks_) {
+            closed = search_block(block_start_ + block_ticks_) || closed;
+            block_start_ += block_ticks_;
+            // a gap in the stream: go on at this photon, not through empty blocks
+            if (buffer_.empty() || buffer_.back().macro < block_start_)
+                block_start_ = std::max(block_start_, p.macro - (p.macro - block_start_) % block_ticks_);
+            const uint64_t keep = block_start_ > context_ticks_ ? block_start_ - context_ticks_ : 0;
+            while (!buffer_.empty() && buffer_.front().macro < keep) buffer_.pop_front();
+        }
+        buffer_.push_back(p);
+        if (buffer_.size() >= kMaxBlockPhotons) {
+            closed = search_block(p.macro) || closed;
+            block_start_ = p.macro;
+            buffer_.clear();
+        }
+        return closed;
+    }
+
+    // Record the bursts of the buffered photons that start before `end`.
+    bool search_block(uint64_t end) {
+        std::vector<int64_t> times;
+        std::vector<size_t> at;                // buffer position of each search photon
+        times.reserve(buffer_.size()); at.reserve(buffer_.size());
+        for (size_t i = 0; i < buffer_.size(); ++i) {
+            if (!buffer_[i].search) continue;
+            times.push_back(static_cast<int64_t>(buffer_[i].macro));
+            at.push_back(i);
+        }
+        if (times.empty() || buffer_.back().macro < block_start_) return false;
+        const std::vector<long long> found = block_search_(times);
+        bool closed = false;
+        for (size_t b = 0; b + 1 < found.size(); b += 2) {
+            const long long lo = std::max<long long>(found[b], 0);
+            const long long hi = std::min<long long>(found[b + 1], static_cast<long long>(at.size()) - 1);
+            if (hi < lo) continue;
+            const Photon& first = buffer_[at[static_cast<size_t>(lo)]];
+            const Photon& last = buffer_[at[static_cast<size_t>(hi)]];
+            if (first.macro >= end) break;
+            if (last.macro < block_start_ || first.index < block_done_) continue;
+            open_burst();
+            for (long long k = lo; k <= hi; ++k) add_search(buffer_[at[static_cast<size_t>(k)]]);
+            if (close_burst()) { block_done_ = last.index + 1; closed = true; }
+        }
+        return closed;
+    }
+
     // Non-search photons can still fall in a burst that opens later, as far
     // back as the oldest search photon of the current window (or the open
     // burst's start); older ones are dropped.
@@ -700,8 +798,10 @@ private:
     bool close_burst() {
         // photons of detectors outside the search that fall within the burst
         std::vector<Photon> extra;
-        for (const auto& p : buffer_)
-            if (p.macro >= b_t0_ && p.macro <= b_t1_) extra.push_back(p);
+        for (auto p = std::lower_bound(buffer_.begin(), buffer_.end(), b_t0_,
+                                       [](const Photon& q, uint64_t t) { return q.macro < t; });
+             p != buffer_.end() && p->macro <= b_t1_; ++p)
+            if (!p->search) extra.push_back(*p);
         if (b_search_n_ < L_ || b_search_n_ <= 0) return false;
         for (const auto& p : extra) add_photon_to_burst(p);
 

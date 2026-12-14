@@ -14,6 +14,7 @@
 #include "StreamingDecayHistogram.h"
 #include "StreamingIntensityTrace.h"
 #include "StreamingBurstAnalyzer.h"
+#include "BurstSearchOnTimes.h"
 %}
 
 // Map exception translations.
@@ -78,6 +79,9 @@
 %include "StreamingBurstDetector.h"
 %include "StreamingDecayHistogram.h"
 %include "StreamingIntensityTrace.h"
+// The search function is C++; Python names it (set_block_search_named below).
+%ignore tttrlib::StreamingBurstAnalyzer::set_block_search;
+%ignore tttrlib::StreamingBurstAnalyzer::BlockSearch;
 %include "StreamingBurstAnalyzer.h"
 
 %extend tttrlib::StreamingCorrelator {
@@ -301,8 +305,40 @@
             st_n_macro_times);
     }
 
+    // A registered search by name, its parameters as two lists of equal length.
+    void set_block_search_named(const std::string& algorithm,
+                                const std::vector<std::string>& names,
+                                const std::vector<double>& values,
+                                double block, double context) {
+        if (names.size() != values.size())
+            throw std::invalid_argument("set_block_search: names and values differ in length");
+        std::map<std::string, double> p;
+        for (size_t i = 0; i < names.size(); ++i) p[names[i]] = values[i];
+        tttrlib::check_burst_search_on_times(algorithm, p);
+        const double dt = $self->macro_time_resolution();
+        $self->set_block_search([=](const std::vector<int64_t>& times) {
+            return tttrlib::burst_search_on_times(algorithm, p, times, dt);
+        }, block, context);
+    }
+
 #ifdef SWIGPYTHON
     %pythoncode %{
+    #: the searches a live analysis can run (`from_setup(search=...)`)
+    SEARCHES = ("sliding_window", "maxtree", "bayesian_blocks", "cusum_sprt")
+
+    def set_block_search(self, algorithm, parameters=None, block=0.5, context=0.25):
+        """Search the stream in blocks of `block` seconds with a registered search.
+
+        `algorithm` and `parameters` are those of `TTTR.burst_search_by_name`
+        (one of :attr:`SEARCHES`). Each block is searched together with `context`
+        seconds of photons on both sides, so a burst shows at most block +
+        context after it was measured. The minimum photons of `set_search`
+        still apply; its window rule does not.
+        """
+        p = dict(parameters or {})
+        self.set_block_search_named(str(algorithm), [str(k) for k in p],
+                                    [float(v) for v in p.values()], float(block), float(context))
+
     PRESETS = ("single_color", "two_color", "pie", "alex", "mfd", "three_color_pie")
 
     def push_np(self, macro_times, micro_times=None, channels=None):
@@ -321,7 +357,8 @@
                    donor="green", acceptor="red", prompt="prompt", delay="delayed",
                    colors=("blue", "green", "red"), factors=None, subtract_background=False,
                    alex_period=None, alex_windows=None, search_channels=None,
-                   histograms=True, trace=None, decays=None):
+                   histograms=True, trace=None, decays=None,
+                   search="sliding_window", search_parameters=None, block=(0.5, 0.25)):
         """An analyzer configured from a ChiSurf/CMC channel definition.
 
         `setup` is the shared detector-setup dict: ``detectors`` (name ->
@@ -355,6 +392,12 @@
           ``Proximity Ratio (BG)``, ``(BR)``, ``(GR)`` and stoichiometries
           ``Stoichiometry (BG)``, ``(GR)``.
 
+        `search` is the burst search: ``sliding_window`` (photon by photon, with
+        `window_photons` and `window_time`) or another of :attr:`SEARCHES`, run on
+        blocks of the stream (`block`: its length and context in seconds, see
+        :meth:`set_block_search`) with `search_parameters`; `min_photons` is the
+        search's minimum too.
+
         `factors` is ``{"gamma", "beta", "alpha", "delta"}`` for the corrected
         two-colour E/S; `search_channels` restricts the burst search; `trace`
         is ``(bin_width_s, max_bins)``; `decays` is ``(n_bins, micro_range,
@@ -385,6 +428,12 @@
             for name, (lo, hi) in windows.items():
                 a.add_window(str(name), int(lo), int(hi))
         a.set_search(int(min_photons), int(window_photons), float(window_time))
+        if search != "sliding_window":
+            p = dict(search_parameters or {})
+            p.setdefault("min_photons" if search == "cusum_sprt" else "L", int(min_photons))
+            a.set_block_search(search, p, float(block[0]), float(block[1]))
+        elif search_parameters:
+            raise ValueError("the sliding window takes min_photons, window_photons and window_time")
         if search_channels is not None:
             a.set_search_channels([int(c) for c in search_channels])
         bg = bool(subtract_background)

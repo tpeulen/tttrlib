@@ -13,6 +13,7 @@ tttrlib_add_module(
             "${CMAKE_CURRENT_SOURCE_DIR}/src/RecurrenceAnalysis.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/BurstSearchMaxTree.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/BurstSearchRegistry.cpp"
+             "${CMAKE_CURRENT_SOURCE_DIR}/src/BurstSearchOnTimes.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/BurstFilter.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/BurstFeature.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/BurstFeatureExtractor.cpp"
