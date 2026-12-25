@@ -162,6 +162,7 @@ registry
 case                                             Python  R  Java  JavaScript
 ===============================================  ======  =  ====  ==========
 registry.categories                              ✓       ✓  ✓     ✓
+registry.live_algorithm_categories               ✓       ✓  ✓     ✓
 registry.whole_blob_names_its_categories         ✓       ✓  ✓     ✓
 registry.file_container_category                 ✓       ✓  ✓     ✓
 registry.burst_search_category                   ✓       ✓  ✓     ✓
@@ -195,6 +196,22 @@ stream.a_container_that_cannot_be_read_in_pieces_says_so            ✓       �
 stream.the_set_sidecar_parses_into_sections                         ✓       ✓  ✓     ✓
 stream.the_whole_set_sidecar_not_five_tags                          ✓       ✓  ✓     ✓
 ==================================================================  ======  =  ====  ==========
+
+table
+-----
+
+============================================  ======  =  ====  ==========
+case                                          Python  R  Java  JavaScript
+============================================  ======  =  ====  ==========
+table.read_dstore                             ✓       ✓  ✓     ✓
+table.read_hdf5                               ✓       ✓  ✓     ✓
+table.read_pto                                ✓       ✓  ✓     ✓
+table.row_window_is_the_same_in_every_format  ✓       ✓  ✓     ✓
+table.content_beats_the_extension             ✓       ✓  ✓     ✓
+table.write_then_read_in_every_format         ✓       ✓  ✓     ✓
+table.csv_refuses_the_knobs_it_does_not_have  ✓       ✓  ✓     ✓
+table.the_queries_are_silent_on_anything      ✓       ✓  ✓     ✓
+============================================  ======  =  ====  ==========
 
 tiff
 ----
@@ -237,9 +254,9 @@ Totals
 ==========  ======  ======  =======  ===========
             passed  failed  skipped  unsupported
 ==========  ======  ======  =======  ===========
-Python      87      0       0        0
-R           87      0       0        0
-Java        87      0       0        0
-JavaScript  87      0       0        0
+Python      94      0       0        0
+R           94      0       0        0
+Java        94      0       0        0
+JavaScript  94      0       0        0
 ==========  ======  ======  =======  ===========
 
