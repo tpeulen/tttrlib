@@ -130,6 +130,16 @@ PLUMBING = {
     "random sampling primitives (used by the simulator and PDA, not analyses)": {
         "sample_from_cdf", "weighted_choice",
     },
+    "raw kernels behind tttrlib.ndimage / .signal / .interpolate / KDTree (scipy-shaped Python API)": {
+        "ndi_binary_erosion", "ndi_correlate", "ndi_correlate1d", "ndi_euclidean_feature_transform",
+        "ndi_find_objects", "ndi_label", "ndi_map_coordinates", "ndi_min_or_max_filter",
+        "ndi_min_or_max_filter1d", "ndi_rank_filter", "ndi_shift", "ndi_spline_filter1d",
+        "ndi_uniform_filter1d", "signal_curfit_fixed", "signal_lfilter", "signal_splev",
+        "kdtree_query", "kdtree_query_ball_point", "kdtree_query_pairs",
+    },
+    "MAT-file and TIFF plumbing (tttrlib.matfile, imwrite)": {
+        "MatFile", "mat_data_type_size", "zlib_deflate", "zlib_inflate", "imappend",
+    },
     "accurate-FRET value and result types (inputs and outputs of corrections/accurate_fret)": {
         "FretFactors", "EsResult", "MixtureResult", "MixtureNdResult", "FretPopulationSplit", "FretDimensionOutliers",
         "LifetimeGamma", "AutoCalibrateOptions", "AutoCalibration", "EfficiencyUncertainty",

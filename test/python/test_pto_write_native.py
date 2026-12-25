@@ -153,7 +153,7 @@ class TestASecondWriteAppends:
     def test_writing_twice_keeps_both(self, ptu, tmp_path):
         out = str(tmp_path / "multi.pto")
         assert ptu.write(out + "/green")
-        assert ptu.write(out + "|red")
+        assert ptu.write(out + "/red")
 
         f = tttrlib.PtoFile()
         f.open(out)
@@ -163,7 +163,7 @@ class TestASecondWriteAppends:
     def test_the_selector_names_the_object_and_reads_it_back(self, ptu, tmp_path):
         out = str(tmp_path / "multi.pto")
         ptu.write(out + "/green")
-        ptu.write(out + "|red")
+        ptu.write(out + "/red")
 
         green = tttrlib.TTTR(out + "/green")
         assert len(green) == len(ptu)

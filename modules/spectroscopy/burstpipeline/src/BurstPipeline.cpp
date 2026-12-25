@@ -13,6 +13,7 @@
 //                  and core/fluorescence/mle/decay_mle.py (DecayMLESettings.to_fitted)
 // test/python/burstpipeline/ checks each against them.
 #include "BurstPipeline.h"
+#include "Registry.h"
 
 #include <algorithm>
 #include <chrono>
@@ -1932,3 +1933,59 @@ StrictBackgroundResult StrictBackground::keep_at(double threshold_khz) {
 }
 
 }  // namespace tttrlib
+
+// ---- registry entries (Registry.h, core): registered when this library loads.
+namespace {
+const char* const kBurstPipelineEntry = R"JSON({
+  "name": "burst_pipeline",
+  "label": "Fused burst pipeline",
+  "summary": "Burst search, burst table, decay histograms and per-burst fits in one pass over the photons.",
+  "description": "Runs the steps of a burst analysis on one shared photon stream without copying photons between them: search, per-burst counts, durations and rates, micro-time histograms per detector, and the lifetime fit of every burst. The columns equal those of the separate steps. The companion strict background selection keeps only photons whose local count rate stays under a threshold taken from the Poisson tail of the inter-photon gaps, and repeats until the background rate converges.",
+  "operation_type": "analysis",
+  "method": "BurstPipeline",
+  "params_schema": {
+    "type": "object",
+    "properties": {
+      "n_threads": {
+        "type": "integer",
+        "title": "Threads (0 = all)",
+        "default": 0,
+        "minimum": 0
+      }
+    }
+  },
+  "inputs": {
+    "required": [
+      "tttr_photon_stream"
+    ]
+  },
+  "outputs": {
+    "columns": [
+      "burst table"
+    ]
+  },
+  "row_grain": "burst",
+  "references": [
+    {
+      "type": "article",
+      "authors": "Eggeling, C.; Fries, J. R.; Brand, L.; Günther, R.; Seidel, C. A. M.",
+      "title": "Monitoring conformational dynamics of a single molecule by selective fluorescence spectroscopy",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "year": 1998,
+      "doi": "10.1073/pnas.95.4.1556"
+    }
+  ],
+  "api": [
+    "BurstPipeline",
+    "BurstPipelineResult",
+    "StrictBackground",
+    "StrictBackgroundResult"
+  ],
+  "can_replay": false
+})JSON";
+bool register_burstpipeline_entries() {
+    tttrlib::register_algorithm_json("burst", "burst_pipeline", kBurstPipelineEntry);
+    return true;
+}
+const bool kBurstPipelineRegistered = register_burstpipeline_entries();
+}  // namespace

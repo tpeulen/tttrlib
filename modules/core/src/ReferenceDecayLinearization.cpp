@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "ReferenceDecayLinearization.h"
+#include "Registry.h"
 
 #include <algorithm>
 #include <cmath>
@@ -654,3 +655,65 @@ std::vector<double> ReferenceDecayLinearization::get_backgrounds() const {
     for (const auto& h : _hists) out.push_back(h.b);
     return out;
 }
+
+// ---- registry entries (Registry.h, core): registered when this library loads.
+namespace {
+const char* const kReferenceDecayEntry = R"JSON({
+  "name": "reference_decay_linearization",
+  "label": "TAC linearisation from a reference-dye decay",
+  "summary": "Time widths of the TAC codes from decays of a reference dye, for data without a flat-light measurement.",
+  "description": "Each routing channel gets a slow non-linearity, a smooth polynomial over the TAC range, times a fast width per code with a local mean of one. All decays share the single lifetime of the dye, and the block before the pulse ties the slow part to that lifetime through the laser period. Everything is fitted by Poisson maximum likelihood. Codes under the instrument response are not determined by a decay, so their fast widths come from a local fit or stay at one. The dye must decay with one lifetime.",
+  "operation_type": "calibration",
+  "method": "compute",
+  "params_schema": {
+    "type": "object",
+    "properties": {
+      "inl_order": {
+        "type": "integer",
+        "title": "Order of the slow part",
+        "default": 1,
+        "minimum": 0,
+        "maximum": 3
+      },
+      "window": {
+        "type": "integer",
+        "title": "Averaging window",
+        "unit": "codes",
+        "default": 128,
+        "minimum": 1
+      }
+    }
+  },
+  "inputs": {
+    "required": [
+      "reference_decay_histograms"
+    ]
+  },
+  "outputs": {
+    "columns": [
+      "code width",
+      "lifetime"
+    ]
+  },
+  "row_grain": "micro-time code",
+  "references": [
+    {
+      "type": "article",
+      "authors": "Felekyan, S.; Kühnemuth, R.; Kudryavtsev, V.; Sandhagen, C.; Becker, W.; Seidel, C. A. M.",
+      "title": "Full correlation from picoseconds to seconds by time-resolved and time-correlated single photon detection",
+      "journal": "Review of Scientific Instruments",
+      "year": 2005,
+      "doi": "10.1063/1.1946088"
+    }
+  ],
+  "api": [
+    "ReferenceDecayLinearization"
+  ],
+  "can_replay": false
+})JSON";
+bool register_referencedecay_entries() {
+    tttrlib::register_algorithm_json("calibration", "reference_decay_linearization", kReferenceDecayEntry);
+    return true;
+}
+const bool kReferenceDecayRegistered = register_referencedecay_entries();
+}  // namespace

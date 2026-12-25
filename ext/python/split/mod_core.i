@@ -24,6 +24,7 @@ _tttrlib = _core   # hand-written helpers below call the C module by this name
 %include "TTTRHeader.i"
 %include "TTTRRange.i"
 %include "TTTRSelection.i"
+%include "AlternationFold.i"
 %include "TTTR.i"
 %include "TTTRMask.i"
 %include "Channel.i"
@@ -32,6 +33,7 @@ _tttrlib = _core   # hand-written helpers below call the C module by this name
 %include "BurstSearchMaxTree.i"
 #endif
 %include "MicrotimeLinearization.i"   // its global %exception governs everything below, as in the monolith
+%include "ReferenceDecayLinearization.i"
 %include "Histogram.i"
 %include "HistogramNd.i"
 %include "DataStore.i"

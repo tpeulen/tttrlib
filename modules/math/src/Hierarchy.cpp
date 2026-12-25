@@ -5,6 +5,7 @@
 // developers). See Hierarchy.h.
 
 #include "Hierarchy.h"
+#include "Registry.h"
 
 #include <algorithm>
 #include <cmath>
@@ -478,3 +479,133 @@ void hierarchy_fcluster_flat(const double* Z, int n_Z, const std::string& criter
 }
 
 }  // namespace tttrlib
+
+// ---- registry entries (Registry.h, core): registered when this library loads.
+namespace {
+const char* const kHierarchyEntry = R"JSON({
+  "name": "hierarchical_clustering",
+  "label": "Hierarchical clustering",
+  "summary": "Agglomerative clustering of points or a distance matrix, and the cuts that turn the dendrogram into labels.",
+  "description": "Merges the two closest clusters until one is left (single, complete, average, weighted or Ward linkage) and cuts the dendrogram by distance, cluster count, inconsistency or a monotone criterion. The dendrogram and the cluster numbers follow scipy.cluster.hierarchy. Suited to a few thousand points, since the condensed distance matrix is held in memory.",
+  "operation_type": "analysis",
+  "method": "linkage",
+  "params_schema": {
+    "type": "object",
+    "properties": {
+      "method": {
+        "type": "string",
+        "title": "Linkage",
+        "enum": [
+          "single",
+          "complete",
+          "average",
+          "weighted",
+          "ward"
+        ],
+        "default": "single"
+      },
+      "criterion": {
+        "type": "string",
+        "title": "Cut criterion",
+        "enum": [
+          "inconsistent",
+          "distance",
+          "maxclust",
+          "monocrit",
+          "maxclust_monocrit"
+        ],
+        "default": "inconsistent"
+      },
+      "t": {
+        "type": "number",
+        "title": "Cut threshold"
+      }
+    }
+  },
+  "inputs": {
+    "required": [
+      "points"
+    ]
+  },
+  "outputs": {
+    "columns": [
+      "cluster label"
+    ]
+  },
+  "row_grain": "point",
+  "references": [
+    {
+      "type": "article",
+      "authors": "Müllner, D.",
+      "title": "fastcluster: Fast hierarchical, agglomerative clustering routines for R and Python",
+      "journal": "Journal of Statistical Software",
+      "year": 2013,
+      "doi": "10.18637/jss.v053.i09"
+    },
+    {
+      "type": "article",
+      "authors": "Ward, J. H.",
+      "title": "Hierarchical grouping to optimize an objective function",
+      "journal": "Journal of the American Statistical Association",
+      "year": 1963,
+      "doi": "10.1080/01621459.1963.10500845"
+    }
+  ],
+  "api": [
+    "pdist",
+    "linkage",
+    "fcluster",
+    "inconsistent",
+    "hierarchy_linkage_flat",
+    "hierarchy_fcluster_flat",
+    "hierarchy_inconsistent_flat"
+  ],
+  "can_replay": false
+})JSON";
+const char* const kHierarchyEntry1 = R"JSON({
+  "name": "convex_hull_2d",
+  "label": "Convex hull in two dimensions",
+  "summary": "The smallest convex polygon around a set of points, with its area and perimeter.",
+  "description": "Sorts the points and walks the lower and upper chain once, which gives the hull vertices in counter-clockwise order together with the edge equations, the enclosed area and the perimeter. Used to outline a selected population in a two-dimensional histogram or the extent of a localisation cluster. The result is shaped like scipy.spatial.ConvexHull.",
+  "operation_type": "analysis",
+  "method": "ConvexHull2D",
+  "params_schema": {
+    "type": "object",
+    "properties": {}
+  },
+  "inputs": {
+    "required": [
+      "points"
+    ]
+  },
+  "outputs": {
+    "columns": [
+      "vertex index",
+      "area",
+      "perimeter"
+    ]
+  },
+  "row_grain": "polygon",
+  "references": [
+    {
+      "type": "article",
+      "authors": "Andrew, A. M.",
+      "title": "Another efficient algorithm for convex hulls in two dimensions",
+      "journal": "Information Processing Letters",
+      "year": 1979,
+      "doi": "10.1016/0020-0190(79)90072-3"
+    }
+  ],
+  "api": [
+    "ConvexHull2D",
+    "convex_hull_2d_flat"
+  ],
+  "can_replay": false
+})JSON";
+bool register_hierarchy_entries() {
+    tttrlib::register_algorithm_json("math", "hierarchical_clustering", kHierarchyEntry);
+    tttrlib::register_algorithm_json("math", "convex_hull_2d", kHierarchyEntry1);
+    return true;
+}
+const bool kHierarchyRegistered = register_hierarchy_entries();
+}  // namespace

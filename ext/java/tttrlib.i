@@ -89,6 +89,7 @@
    typemap at any rank. They are in the R and JavaScript lists, whose array
    typemaps cover ranks 1-3. See tools/binding_parity_exceptions.txt. */
 %include "MicrotimeLinearization.i"
+%include "ReferenceDecayLinearization.i"
 #ifndef TTTRLIB_WITHOUT_KINETICS
 %include "GopichSzabo.i"
 #endif

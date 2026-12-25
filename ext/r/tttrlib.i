@@ -161,6 +161,7 @@ TTTRLIB_R_UINT64_TYPEMAPS
 %include "Sampling.i"
 #endif
 %include "MicrotimeLinearization.i"
+%include "ReferenceDecayLinearization.i"
 #ifndef TTTRLIB_WITHOUT_KINETICS
 %include "GopichSzabo.i"
 #endif

@@ -4,6 +4,7 @@
 // (Copyright (c) 2019 Peter M. Larsen; BSD-3-Clause). See Lsap.h.
 
 #include "Lsap.h"
+#include "Registry.h"
 
 #include <algorithm>
 #include <cmath>
@@ -145,3 +146,57 @@ void lsap_solve(const double* cost, int n_rows, int n_cols, int maximize, long l
 }
 
 }  // namespace tttrlib
+
+// ---- registry entries (Registry.h, core): registered when this library loads.
+namespace {
+const char* const kLsapEntry = R"JSON({
+  "name": "linear_sum_assignment",
+  "label": "Linear sum assignment",
+  "summary": "Pairs rows with columns of a cost matrix so that the total cost is minimal.",
+  "description": "The rectangular assignment problem solved by the shortest augmenting path method, a line-for-line port of scipy.optimize.linear_sum_assignment, so tied costs give the same pairs. Used to match species, bursts or localisations between two sets when each may be used once. The cost matrix may be rectangular; a cost of infinity forbids a pair.",
+  "operation_type": "analysis",
+  "method": "linear_sum_assignment",
+  "params_schema": {
+    "type": "object",
+    "properties": {
+      "maximize": {
+        "type": "boolean",
+        "title": "Maximise instead of minimise",
+        "default": false
+      }
+    }
+  },
+  "inputs": {
+    "required": [
+      "cost_matrix"
+    ]
+  },
+  "outputs": {
+    "columns": [
+      "row index",
+      "column index"
+    ]
+  },
+  "row_grain": "pair",
+  "references": [
+    {
+      "type": "article",
+      "authors": "Crouse, D. F.",
+      "title": "On implementing 2D rectangular assignment algorithms",
+      "journal": "IEEE Transactions on Aerospace and Electronic Systems",
+      "year": 2016,
+      "doi": "10.1109/TAES.2016.140952"
+    }
+  ],
+  "api": [
+    "linear_sum_assignment",
+    "lsap_solve"
+  ],
+  "can_replay": false
+})JSON";
+bool register_lsap_entries() {
+    tttrlib::register_algorithm_json("math", "linear_sum_assignment", kLsapEntry);
+    return true;
+}
+const bool kLsapRegistered = register_lsap_entries();
+}  // namespace

@@ -113,6 +113,7 @@
 %include "Sampling.i"
 #endif
 %include "MicrotimeLinearization.i"
+%include "ReferenceDecayLinearization.i"
 #ifndef TTTRLIB_WITHOUT_KINETICS
 %include "GopichSzabo.i"
 #endif

@@ -1960,7 +1960,7 @@ def test_a_set_stays_tied_to_its_spc(tmp_path):
     g.close()
 
     # And the stream reads out of the container exactly as it reads on its own.
-    inside = tttrlib.pto_events(path + "|raw/bh_spcqc004.spc")
+    inside = tttrlib.pto_events(path + "/raw/bh_spcqc004.spc")
     outside = tttrlib.TTTR(str(folder / "raw" / "bh_spcqc004.spc"))
     assert len(inside) == len(outside)
     assert np.array_equal(inside.macro_times, outside.macro_times)

@@ -141,7 +141,7 @@ def test_every_registry_entry_with_a_method_is_dispatchable(data):
 
 # --- one registration path --------------------------------------------------
 #
-# The seven built-ins used to be described in a JSON literal
+# The built-ins used to be described in a JSON literal
 # (`kBurstSearchRegistry`) and dispatched from a separate table in another file.
 # Two lists of the same algorithms, with nothing keeping them in step — and they
 # did drift: `bocpd` and `coincident` were advertised with a `method` the
@@ -153,7 +153,7 @@ def test_every_registry_entry_with_a_method_is_dispatchable(data):
 # structure is exactly what a later refactor quietly gives up.
 
 BUILTIN_SEARCHES = {"sliding_window", "cusum_sprt", "kalman", "bocpd",
-                    "coincident", "maxtree", "bayesian_blocks"}
+                    "coincident", "maxtree", "bayesian_blocks", "lee"}
 
 # Searches whose `method` carries a hand-written docstring, which replaces the
 # signature SWIG would otherwise emit. Their schemas cannot be checked against
@@ -169,7 +169,7 @@ def _builtin_entries():
             if e.get("provider", "builtin") == "builtin"}
 
 
-def test_the_builtin_searches_are_exactly_the_seven():
+def test_the_builtin_searches_are_exactly_these():
     """A search added to the dispatch table but not described, or described but
     not dispatchable, is the failure this migration removes. Both halves come
     from one call now, so the set is one set."""
@@ -183,9 +183,9 @@ def test_each_entry_identifies_itself_consistently(name):
     is the original bug wearing a different hat.
 
     `operation_type` is a different thing and is deliberately NOT the key: it
-    is mmfdb's term for what the search *performs*, and all seven perform
+    is mmfdb's term for what the search *performs*, and they all perform
     `burst_selection` (that is what a `.pto` records and what a pipeline
-    document exports). Keying dispatch on it once made six of the seven
+    document exports). Keying dispatch on it once made all but one
     unreachable."""
     e = _builtin_entries()[name]
     assert e["name"] == name

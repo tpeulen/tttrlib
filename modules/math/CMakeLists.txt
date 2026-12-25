@@ -47,11 +47,17 @@ tttrlib_add_module(
 # because each is a bit-exact port of a Python implementation whose correctness
 # depends on one unit in the last place (a tied mutual-reachability edge for
 # Cluster.cpp, a restart-ranked inertia for KMeans.cpp, an interpolated
-# contour endpoint for Watershed.cpp). A compile flag was tried first and
-# rejected: `if(NOT MSVC)` silently skipped Windows, so the contract lived in
-# the build instead of the code. The pragma is portable across clang, gcc and
-# MSVC and needs no build-system support, so no per-file COMPILE_OPTIONS here.
-# no per-file COMPILE_OPTIONS here.
+# contour endpoint for Watershed.cpp). clang and MSVC honour the pragma; GCC
+# ignores it (-Wunknown-pragmas) and contracts across statements by default, so
+# for GCC the same contract is given as a flag. The pragma stays the source of
+# truth: a file listed here must carry it.
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    foreach(_f Cluster KMeans Kalman Watershed)
+        set_source_files_properties(
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/${_f}.cpp"
+            PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
+    endforeach()
+endif()
 
 # HmmLattice.cpp must not be compiled with fast math.
 #

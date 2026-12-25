@@ -91,7 +91,7 @@ What the document states
   every step, so a result can be traced to the build that produced it.
 * ``operation`` — the tttrlib registry key; ``operation_type`` — the mmfdb
   controlled-vocabulary term for what the step *does*. They differ where they
-  must: seven burst searches are all ``burst_selection``, and ``mle_green`` and
+  must: the burst searches are all ``burst_selection``, and ``mle_green`` and
   ``mle_red`` are both ``burst_lifetime_fitting``. Every registry entry's
   ``operation_type`` is a defined mmfdb term (enforced by
   ``test/python/test_registry_matches_mmfdb.py``).

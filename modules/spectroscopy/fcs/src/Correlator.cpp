@@ -1375,3 +1375,70 @@ void Correlator::species_matrix_correlation(
         }
     }
 }
+
+// ---- registry entries (Registry.h, core): registered when this library loads.
+namespace {
+const char* const kFilteredFcsEntry = R"JSON({
+  "name": "filtered_fcs",
+  "label": "Filtered FCS (species correlation)",
+  "summary": "Weights every photon by species-specific filters from its channel and micro time, then correlates the weighted streams.",
+  "description": "Each species has a decay pattern per detection channel. Filters built from the patterns give every photon one weight per species, so that correlating the weighted streams yields species auto- and cross-correlations from one mixed measurement. The filters assume that the patterns are complete: a missing component is spread over the others. Filters are stored as .ffcs.json, and the .jef files of the legacy SoftCorr program are read.",
+  "operation_type": "fcs_correlation",
+  "method": "ffcs_correlation",
+  "params_schema": {
+    "type": "object",
+    "properties": {
+      "n_bins": {
+        "type": "integer",
+        "title": "Bins per cascade",
+        "default": 8,
+        "minimum": 1
+      },
+      "n_casc": {
+        "type": "integer",
+        "title": "Cascades",
+        "default": 25,
+        "minimum": 1
+      },
+      "method": {
+        "type": "string",
+        "title": "Correlation method",
+        "default": "wahl"
+      }
+    }
+  },
+  "inputs": {
+    "required": [
+      "tttr_photon_stream",
+      "species_filters"
+    ]
+  },
+  "outputs": {
+    "columns": [
+      "lag time",
+      "correlation"
+    ]
+  },
+  "row_grain": "lag",
+  "references": [
+    {
+      "type": "article",
+      "authors": "Felekyan, S.; Kalinin, S.; Sanabria, H.; Valeri, A.; Seidel, C. A. M.",
+      "title": "Filtered FCS: Species auto- and cross-correlation functions highlight binding and dynamics in biomolecules",
+      "journal": "ChemPhysChem",
+      "year": 2012,
+      "doi": "10.1002/cphc.201100897"
+    }
+  ],
+  "api": [
+    "FfcsFilter",
+    "ffcs_correlation"
+  ],
+  "can_replay": false
+})JSON";
+bool register_filteredfcs_entries() {
+    tttrlib::register_algorithm_json("fcs", "filtered_fcs", kFilteredFcsEntry);
+    return true;
+}
+const bool kFilteredFcsRegistered = register_filteredfcs_entries();
+}  // namespace

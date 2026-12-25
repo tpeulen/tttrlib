@@ -166,6 +166,11 @@ SETTINGS = {
     "maxtree": dict(L=20, m=10, background_window=0.05, min_contrast=2.0,
                     min_significance=4.0, significance_mode=2),
 
+    # the smoothed inter-photon time: 1-6 us inside a burst, 20 us in the
+    # background. m = 5 averages 11 gaps, a fraction of the 60-200 photons of a
+    # transit (the registry's m = 30 was chosen for bursts of hundreds).
+    "lee": dict(L=20, m=5, threshold=1e-5, s0=1e-2, plus_minus=5),
+
     # registry defaults throughout, including `pad_photons`.
     "bayesian_blocks": dict(L=20, m=5),
 }

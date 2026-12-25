@@ -337,3 +337,63 @@ bool register_microtimelinearization_entries() {
 }
 const bool kMicrotimeLinearizationRegistered = register_microtimelinearization_entries();
 }  // namespace
+
+// ---- registry entries (Registry.h, core): registered when this library loads.
+namespace {
+const char* const kAlternationFoldEntry = R"JSON({
+  "name": "alternation_fold",
+  "label": "Alternation fold (µs-ALEX)",
+  "summary": "Removes the laser alternation from the macro times of µs-ALEX data.",
+  "description": "In µs-ALEX the lasers take turns, so photons of one excitation arrive only during their slot, which imprints the alternation on burst searches and correlations. The fold maps every macro time onto a clock that counts only one slot per alternation period, using the slot starts of the measurement, so the streams of all excitations run on the same time base. The mapping is monotonic and keeps the number of photons; times then have the duration of one slot per period.",
+  "operation_type": "calibration",
+  "method": "fold",
+  "params_schema": {
+    "type": "object",
+    "properties": {
+      "period": {
+        "type": "integer",
+        "title": "Alternation period",
+        "unit": "macro-time ticks",
+        "minimum": 1
+      },
+      "slot_starts": {
+        "type": "array",
+        "title": "Slot starts",
+        "items": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "inputs": {
+    "required": [
+      "tttr_photon_stream"
+    ]
+  },
+  "outputs": {
+    "columns": [
+      "folded macro times"
+    ]
+  },
+  "row_grain": "photon",
+  "references": [
+    {
+      "type": "article",
+      "authors": "Kapanidis, A. N.; Lee, N. K.; Laurence, T. A.; Doose, S.; Margeat, E.; Weiss, S.",
+      "title": "Fluorescence-aided molecule sorting: Analysis of structure and interactions by alternating-laser excitation of single molecules",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "year": 2004,
+      "doi": "10.1073/pnas.0401690101"
+    }
+  ],
+  "api": [
+    "AlternationFold"
+  ],
+  "can_replay": false
+})JSON";
+bool register_alternationfold_entries() {
+    tttrlib::register_algorithm_json("calibration", "alternation_fold", kAlternationFoldEntry);
+    return true;
+}
+const bool kAlternationFoldRegistered = register_alternationfold_entries();
+}  // namespace

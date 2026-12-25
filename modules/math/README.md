@@ -43,6 +43,9 @@ The `math` module houses tttrlib's shared numerical infrastructure: dense linear
   distance matrix (single, complete, average/UPGMA, weighted, ward) and the
   `fcluster` cuts (distance, maxclust, inconsistent, monocrit,
   maxclust_monocrit), producing scipy's `Z` and scipy's cluster numbers.
+- **`Signal.h` / `Signal.cpp`**: `lfilter` (direct form II transposed) and the
+  fixed-knot least-squares B-spline (`splrep` with given knots, `splev`), ports
+  of scipy's C and FITPACK. Python: `tttrlib.signal`, `tttrlib.interpolate`.
 - **`ConvexHull.h`**: the 2-D convex hull (monotone chain), shaped like
   `scipy.spatial.ConvexHull` (`vertices`, `equations`, `volume`, `area`).
 - **`SpatialOps.h`**: batch k-d tree queries -- k nearest neighbours,

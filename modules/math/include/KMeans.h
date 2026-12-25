@@ -20,8 +20,8 @@
 //
 // Exactness caveat, honest version: bit-for-bit agreement is a source-level
 // contract, not a build-level one. The translation unit opens with the
-// standard `#pragma STDC FP_CONTRACT OFF` — clang and gcc honor it on their
-// default builds, and a build that ever contracts `acc += diff*diff` into a
+// standard `#pragma STDC FP_CONTRACT OFF`, which clang and MSVC honor; GCC
+// ignores it, so the CMakeLists adds `-ffp-contract=off` there. A build that ever contracts `acc += diff*diff` into a
 // fused multiply-add rounds once instead of twice and the ranked inertia —
 // the number restarts are selected on — drifts by one ulp while centres and
 // labels stay identical; the fixture test fails loudly if that happens. A

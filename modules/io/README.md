@@ -32,6 +32,7 @@ rather than below it — the arrow runs `io_table_* → core → io_* → io`:
 | [`hdf5/`](hdf5) | `tttrlib_io_hdf5_table` | Columnar HDF5 — one dataset per column |
 | [`store/`](store) | `tttrlib_io_store` | The native `.dstore` file: fidelity, no dependency |
 | [`pto/`](pto) | `tttrlib_io_pto` | PTO, the PhoTon cOntainer — EBML, DocType `pto` |
+| [`mat/`](mat) | `tttrlib_io_mat` | MATLAB Level-5 MAT-files (`-v6`/`-v7`), read and written; `tttrlib.matfile` |
 | [`table/`](table) | `tttrlib_io_table` | One vocabulary over the four above: `read_table` / `write_table` / `table_columns` |
 
 `hdf5/` is the one directory with a target in each group, because HDF5 is used

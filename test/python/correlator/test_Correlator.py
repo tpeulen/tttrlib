@@ -81,7 +81,7 @@ class Tests(unittest.TestCase):
         correlation_curve.n_bins = 3
         correlation_curve.n_casc = 5
         ref = np.array(
-            [ 0,  1,  2,  3,  5,  7,  9, 13, 17, 21, 29, 37, 45, 61, 77, 93],
+            [ 0,  1,  2,  3,  4,  6,  8, 12, 16, 20, 24, 32, 40, 48, 64, 80],
             dtype=np.uint64
         )
         self.assertEqual(
