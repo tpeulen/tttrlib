@@ -78,7 +78,7 @@ def simulate(lifetimes_ns, diffusion, k_exchange=0.0, n_photons=1_200_000, seed=
             "dt": DT, "n_ph_max": int(n_photons), "n_channels": 1,
             "n_microtime_channels": N_MT, "microtime_resolution": MT_RES,
             "laser_period": LASER, "fast_grid_bbox": True, "active_margin": 1.0,
-            "seed": int(seed),
+            "seed_diffusion": int(seed), "seed_emission": int(seed) + 1,
         },
         "box": {"xy": 1.5, "z": 3.0},
         "species": [

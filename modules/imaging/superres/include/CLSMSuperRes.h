@@ -14,7 +14,8 @@
  *  - Array-detector (ISM) reconstructions: shift-vector estimation by phase
  *    cross-correlation, adaptive pixel reassignment, and focus-ISM background
  *    rejection. Reference: BrightEyes-ISM (APR_lib.py, FocusISM_lib.py);
- *    Tortarolo et al., Nat. Commun. 13, 7929 (2022).
+ *    Castello et al., Nat. Methods 16, 175 (2019) (pixel reassignment);
+ *    Tortarolo et al., Nat. Commun. 13, 7723 (2022) (focus-ISM).
  *
  * License: Same as tttrlib (see LICENSE)
  */

@@ -59,6 +59,15 @@ PROJECT_LOGO           =
 OUTPUT_DIRECTORY       = .
 HTML_OUTPUT            = _build/api
 
+# The library is under modules/ (doxygen runs in doc/). Without INPUT doxygen
+# reads the current directory only, that is conf.py. The module READMEs are the
+# prose of the C++ pages; ptolib is the vendored PTO container and data store.
+INPUT                  = ../README.md ../modules ../thirdparty/ptolib/include
+RECURSIVE              = YES
+FILE_PATTERNS          = *.h *.md
+EXCLUDE_PATTERNS       = */build/* */src/*
+USE_MDFILE_AS_MAINPAGE = ../README.md
+
 
 # The HTML_FILE_EXTENSION tag can be used to specify the file extension for each
 # generated HTML page (for example: .htm, .php, .asp).
@@ -876,7 +885,7 @@ XML_OUTPUT             = xml
 # The default value is: YES.
 # This tag requires that the tag GENERATE_XML is set to YES.
 
-XML_PROGRAMLISTING     = YES
+XML_PROGRAMLISTING     = NO
 
 # If the XML_NS_MEMB_FILE_SCOPE tag is set to YES, doxygen will include
 # namespace members in file scope as well, matching the HTML output.

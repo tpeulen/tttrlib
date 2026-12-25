@@ -12,7 +12,7 @@ with the scatter shot noise alone gives.
 * **SVA**: the stoichiometry; excess scatter is bleaching, blinking or two
   molecules in the focus.
 
-`tttrlib.BurstVariance` is the engine for both: any two photon streams A and B,
+``tttrlib.BurstVariance`` is the engine for both: any two photon streams A and B,
 photon slices or (period-aligned) time windows, and a **per-burst static bound**,
 the quantile of the slice SD of binomial simulations with the burst's own slice
 photon numbers. The mean shot-noise line :math:`\\sqrt{p(1-p)/n}` is not a

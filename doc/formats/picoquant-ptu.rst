@@ -40,7 +40,7 @@ tagged header carries arbitrary metadata forward.
 Reference data
 --------------
 
-`Sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/pq/ptu>`_ in the ``tttr-data`` repository.
+`Sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/master/pq/ptu>`_ in the ``tttr-data`` repository.
 
 .. seealso::
 

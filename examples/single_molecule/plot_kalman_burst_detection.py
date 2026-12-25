@@ -17,11 +17,11 @@ measurement noise :math:`R_t = \\mathrm{diag}(r\\,\\hat x_{t|t-1}/\\Delta t)` is
 Poisson: the variance of a rate estimated from a bin is the rate itself divided
 by the bin width.
 
-`tttrlib.kalman_filter` runs the recursion over a whole trace in one call and
+``tttrlib.kalman_filter`` runs the recursion over a whole trace in one call and
 returns the filtered state, its covariance and :math:`D_t`; it is a bit-exact
 port of ChiSurf's ``_kalman_filter_loop`` (the closed-form 2×2 inverse included)
 and agrees with filterpy's ``KalmanFilter`` to rounding.
-`TTTR.burst_search_kalman` wraps the same recursion into a photon-index burst
+``TTTR.burst_search_kalman`` wraps the same recursion into a photon-index burst
 search (bin the photons, filter, threshold :math:`D`, extract runs, merge gaps).
 """
 import numpy as np

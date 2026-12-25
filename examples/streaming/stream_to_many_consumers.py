@@ -1,11 +1,14 @@
-"""One photon stream, one file, and live analysis — in a single pass.
+"""
+One photon stream, one file, and live analysis in a single pass
+===============================================================
+
 
 A live measurement usually has to be *both* recorded and looked at. Reading the
 file back to analyse it costs a second pass over data that may be larger than
 RAM, and cannot show anything until the run ends.
 
-`PhotonStreamHub` fans one stream out to every consumer. The file writer is a
-consumer like any other, which is what makes this one pass instead of two.
+``PhotonStreamHub`` fans one stream out to every consumer. The file writer is a
+consumer like any other, which is what makes this one pass instead of two::
 
     source ─▶ PhotonStreamHub ─┬─▶ RecordStreamWriter / PtoPhotonStream  (file)
                                ├─▶ your correlator
@@ -20,11 +23,19 @@ no later stage can detect.
 """
 import glob
 import os
+import sys
 import tempfile
+from pathlib import Path
 
 import numpy as np
 
 import tttrlib
+
+# Make the `examples` package importable when this script is run directly,
+# from any working directory.
+sys.path[:0] = [str(_p) for _p in Path(__file__).resolve().parents
+                if (_p / "examples" / "_example_data.py").is_file()][:1]
+from examples._example_data import get_data_root
 
 PQ_HT3 = 1
 
@@ -78,7 +89,7 @@ class MicroTimeHistogram(tttrlib.PhotonSink):
 
 
 def main():
-    hits = sorted(glob.glob("tttr-data/**/*.ht3", recursive=True))
+    hits = sorted(glob.glob(str(get_data_root() / "**" / "*.ht3"), recursive=True))
     if not hits:
         raise SystemExit("no test data; run test/download_test_data.py first")
     src = tttrlib.TTTR(hits[0])

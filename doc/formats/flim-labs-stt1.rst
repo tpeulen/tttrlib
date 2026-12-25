@@ -15,6 +15,8 @@ What it is
 The time taggers written by the FLIM LABS acquisition software: ``STT1`` from
 the Spectroscopy application, ``ITT1`` from Intensity Tracing and FCS.
 
+.. snippet-skip: there is no public file with photons
+
 .. code-block:: python
 
    import tttrlib
@@ -22,7 +24,7 @@ the Spectroscopy application, ``ITT1`` from Intensity Tracing and FCS.
    data = tttrlib.TTTR("acquisition.bin")          # the magic is enough
    data = tttrlib.TTTR("acquisition.bin", "FLIMLABS-STT1")   # or say so
 
-FLIM LABS write *five* different ``.bin`` formats and only these two are photon
+FLIM LABS write *six* different ``.bin`` formats and only these two are photon
 streams. ``SP01`` (binned decay curves), ``SPF1`` (phasors), ``IT02`` (intensity
 traces) and ``FCS1`` (correlation curves) are analysis products -- there are no
 photons left in them, so tttrlib has nothing to read them into. They share the
@@ -33,7 +35,7 @@ Layout
 
 Four ASCII magic bytes, a little-endian ``uint32`` header length, a UTF-8 JSON
 header carrying the enabled channels and the laser period in nanoseconds, then
-fixed-size records to the end of the file. All five FLIM LABS formats share this
+fixed-size records to the end of the file. All six FLIM LABS formats share this
 envelope.
 
 ============  ===========================================================
@@ -134,7 +136,7 @@ has seen real data.
 Reference data
 --------------
 
-`Sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/flimlabs>`_ in
+`Sample files <https://www.peulen.xyz/downloads/tttr-data/flimlabs/>`_ in
 the ``tttr-data`` repository: the format specification, the vendor manuals, the
 vendor reader scripts, and the four published non-time-tagger samples
 (``SP01``, ``SPF1``, ``IT02``, ``FCS1``). Those four verify the envelope the

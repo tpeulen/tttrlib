@@ -238,10 +238,12 @@ inter-photon times:
 
 .. code-block:: python
 
+    sim = tttrlib.SimEngine.from_dict(config)
+    sim.run()
     tttr = sim.to_tttr(dt=0.01, n_channels=2, laser_period=32.0)
     starts_stops = tttr.burst_search_cusum_sprt(
         min_photons=20,               # discard bursts smaller than this
-        background_cps=sum(cfg["background"]) * 1000.0,  # sim's known background (counts/s)
+        background_cps=sum(config["background"]) * 1000.0,  # sim's known background (counts/s)
         signal_to_background_ratio=4.0,   # how many times brighter a burst is than background
         alpha=0.01,                   # false-positive rate (background called a burst)
         beta=0.01,                    # false-negative rate (a real burst missed)
@@ -321,8 +323,12 @@ model per ``excitation["type"]``:
 .. code-block:: python
 
     import numpy as np, tttrlib
+    r, z = np.arange(40) * 0.05, (np.arange(121) - 60) * 0.05               # µm
+    rz_2d = np.exp(-2 * r[:, None]**2 / 0.3**2) * np.exp(-2 * z[None, :]**2 / 2.0**2)
     field = tttrlib.SimGrid.numeric_from_numpy(rz_2d, r_step=0.05, z_step=0.05)
-    # or load a measured/vectorial PSF (e.g. a PyBroMo .mat):
+
+    # or load a measured or calculated PSF (.npy, or .mat from PyBroMo):
+    np.save("psf.npy", rz_2d)
     field = tttrlib.SimGrid.numeric_from_file("psf.npy", r_step=0.05, z_step=0.05)
 
 *Implication:* the observation volume shape sets the FCS diffusion-time and the

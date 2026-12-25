@@ -18,8 +18,8 @@
 
 **tttrlib** is a **high-performance, cross-platform, cross-language**,
 file-format-agnostic library for reading, processing, and writing time-tagged
-time-resolved (TTTR) photon data. It reads PicoQuant, Becker & Hickl, and
-Photon-HDF5 files through one vendor-independent API.
+time-resolved (TTTR) photon data. It reads PicoQuant, Becker & Hickl, Zeiss,
+Photon-HDF5 and other files through one vendor-independent API.
 
 The core is written in **C++** for speed and exposed through **one shared SWIG
 interface** to four languages, all from the same engine:
@@ -130,12 +130,13 @@ cases where other tools win.
 ### pip
 
 ```bash
-pip install tttrlib
+pip install tttrlib            # the latest release
+pip install --pre tttrlib      # the latest pre-release
 ```
 
 Pre-built wheels are available on [PyPI](https://pypi.org/project/tttrlib/) for
-Linux x86_64, macOS arm64/x86_64, and Windows x86_64 across supported Python
-versions.
+Linux x86_64 (glibc 2.28 or newer), macOS 26 or newer (arm64, x86_64) and Windows
+x86_64, for Python 3.9 to 3.13. Use conda for older macOS versions and Linux ARM64.
 
 ### Conda / Mamba
 
@@ -247,7 +248,7 @@ intensity_image = clsm.intensity
 
 The array-based APIs speak NumPy directly — burst boundaries come back as a
 flat `[start, stop, start, stop, ...]` NumPy int64 array (no conversion
-needed) and feed straight into the burst-consuming analyses (BVA, H2MM):
+needed) and feed straight into the burst-consuming analyses:
 
 ```python
 import tttrlib
@@ -256,7 +257,7 @@ tttr = tttrlib.TTTR("photon_stream.ptu")
 
 L, m, T = 30, 10, 1e-3  # min photons, window photons, window time [s]
 ranges = tttr.burst_search(L=L, m=m, T=T)  # NumPy int64 array
-bursts = ranges.reshape(-1, 2)  # one [start, stop) row per burst
+bursts = ranges.reshape(-1, 2)  # first and last photon of each burst
 
 # Burst variance analysis on the same boundaries (NumPy array in/out): the proximity ratio
 # n_A / (n_A + n_D) over slices of 5 photons, classified against each burst's static bound
@@ -299,18 +300,19 @@ Windows, so no extra setup is needed. Full instructions and usage:
 
 | Format | Extension | Read | Write | Identified from contents | Notes · sample data |
 |---|---|:--:|:--:|:--:|---|
-| [PicoQuant PTU](doc/formats/picoquant-ptu.rst) | `.ptu` | 🟢 | 🟢 | 🟢 | PicoHarp, TimeHarp, HydraHarp; 8 T2/T3 record encodings · [files](https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/pq/ptu) |
-| [PicoQuant HT3](doc/formats/picoquant-ht3.rst) | `.ht3` | 🟢 | 🟢 | 🟢 | HydraHarp v1/v2, plus SF macro-time compression · [files](https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/pq/ht3) |
-| [Becker & Hickl SPC-130](doc/formats/becker-hickl-spc.rst) | `.spc` | 🟢 | 🟢 | 🟢 | [files](https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/bh) |
-| [Becker & Hickl SPC-600 (256)](doc/formats/becker-hickl-spc.rst) | `.spc` | 🟢 | 🟢 | 🟡 | must be named: not distinguishable from other `.spc` by content · [files](https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/bh) |
-| [Becker & Hickl SPC-600 (4096)](doc/formats/becker-hickl-spc.rst) | `.spc` | 🟢 | 🟢 | 🟡 | as above · [files](https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/bh) |
-| [Becker & Hickl SPC-QC](doc/formats/becker-hickl-spc.rst) | `.spc` | 🟢 | 🟢 | 🟢 | QC-x04 and QC-x06; reads the `.set` sidecar for TAC range and imaging geometry · [files](https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/bh) |
-| [Photon-HDF5](doc/formats/photon-hdf5.rst) | `.h5` `.hdf5` | 🟢 | 🟢 | 🟢 | stores decoded arrays, so any record encoding is acceptable · [files](https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/hdf) |
-| [Zeiss ConfoCor3](doc/formats/zeiss-confocor3.rst) | `.raw` | 🟢 | 🟢 | 🟢 | [files](https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/cz) |
-| [Single-molecule (SM)](doc/formats/single-molecule-sm.rst) | `.sm` | 🟢 | 🟢 | 🟢 | · [files](https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/sm) |
-| [Photonscore LINCam](doc/formats/photonscore-lincam.rst) | `.photons` | 🟢 | 🟢 | 🟢 | D7; `x`/`y` positions are carried as marker events · [files](https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/photonscore) |
-| [BrightEyes-TTM](doc/formats/brighteyes-ttm.rst) | `.ttr` | 🟢 | 🟢 | 🔴 | must be named: a bare `uint16` stream with no header or magic, so it can never be identified from contents. Micro times are 8-bit TDC codes, uncalibrated · [files](https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/brighteyes) |
-| [FLIM LABS `STT1`](doc/formats/flim-labs-stt1.rst) | `.bin` | 🟡 | 🔴 | 🟡 | planned. The format is fully specified, but **no example file is published anywhere**, so a reader cannot be verified against real data — see below · [files](https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/flimlabs) |
+| [PicoQuant PTU](doc/formats/picoquant-ptu.rst) | `.ptu` | 🟢 | 🟢 | 🟢 | PicoHarp, TimeHarp, HydraHarp; 8 T2/T3 record encodings · [files](https://www.peulen.xyz/downloads/tttr-data/pq/ptu/) |
+| [PicoQuant HT3](doc/formats/picoquant-ht3.rst) | `.ht3` | 🟢 | 🟢 | 🟢 | HydraHarp v1/v2, plus SF macro-time compression · [files](https://www.peulen.xyz/downloads/tttr-data/pq/ht3/) |
+| [Becker & Hickl SPC-130](doc/formats/becker-hickl-spc.rst) | `.spc` | 🟢 | 🟢 | 🟢 | [files](https://www.peulen.xyz/downloads/tttr-data/bh/) |
+| [Becker & Hickl SPC-600 (256)](doc/formats/becker-hickl-spc.rst) | `.spc` | 🟢 | 🟢 | 🟡 | must be named: not distinguishable from other `.spc` by content · [files](https://www.peulen.xyz/downloads/tttr-data/bh/) |
+| [Becker & Hickl SPC-600 (4096)](doc/formats/becker-hickl-spc.rst) | `.spc` | 🟢 | 🟢 | 🟡 | as above · [files](https://www.peulen.xyz/downloads/tttr-data/bh/) |
+| [Becker & Hickl SPC-QC](doc/formats/becker-hickl-spc.rst) | `.spc` | 🟢 | 🟢 | 🟢 | QC-x04 and QC-x06; reads the `.set` sidecar for TAC range and imaging geometry · [files](https://www.peulen.xyz/downloads/tttr-data/bh/) |
+| [Photon-HDF5](doc/formats/photon-hdf5.rst) | `.h5` `.hdf5` | 🟢 | 🟢 | 🟢 | stores decoded arrays, so any record encoding is acceptable · [files](https://www.peulen.xyz/downloads/tttr-data/hdf/) |
+| [Zeiss ConfoCor3](doc/formats/zeiss-confocor3.rst) | `.raw` | 🟢 | 🟢 | 🟢 | [files](https://www.peulen.xyz/downloads/tttr-data/cz/) |
+| [Single-molecule (SM)](doc/formats/single-molecule-sm.rst) | `.sm` | 🟢 | 🟢 | 🟢 | · [files](https://www.peulen.xyz/downloads/tttr-data/sm/) |
+| [Photonscore LINCam](doc/formats/photonscore-lincam.rst) | `.photons` | 🟢 | 🟢 | 🟢 | D7; `x`/`y` positions are carried as marker events |
+| [BrightEyes-TTM](doc/formats/brighteyes-ttm.rst) | `.ttr` | 🟢 | 🟢 | 🔴 | must be named: a bare `uint16` stream with no header or magic, so it can never be identified from contents. Micro times are 8-bit TDC codes, uncalibrated · [files](https://www.peulen.xyz/downloads/tttr-data/brighteyes/) |
+| [FLIM LABS `STT1`, `ITT1`](doc/formats/flim-labs-stt1.rst) | `.bin` | 🟡 | 🔴 | 🟢 | written from the published layout; **not tested with a file from the instrument**, because none is published — see below |
+| [PTO container](doc/formats/pto.rst) | `.pto` | 🟢 | 🟢 | 🟢 | photon streams, tables, images and metadata together in one file |
 
 Every supported container round-trips: writing photons into any of them and
 reading them back returns identical arrival times. Micro times survive only
@@ -328,23 +330,13 @@ file with an unhelpful name, or no extension at all, is still identified.
 
 ### FLIM LABS
 
-FLIM LABS writes four different `.bin` formats and only one of them is a photon
-stream. `SP01` (binned decay curves), `SPF1` (phasors), `IT02` (intensity
+FLIM LABS writes six different `.bin` formats and two of them are photon
+streams: `STT1` (spectroscopy) and `ITT1` (intensity tracing). `SP01` (binned decay curves), `SPF1` (phasors), `IT02` (intensity
 traces) and `FCS1` (correlation curves) are analysis products — there are no
-photons left in them, so tttrlib has nothing to read them into. Only `STT1`, the
-spectroscopy time tagger, is a TTTR container.
+photons left in them, so tttrlib has nothing to read them into.
 
-Its layout is known exactly: `STT1` magic, a little-endian `u32` header length,
-a JSON header carrying the enabled channels and the laser period, then 17-byte
-records of `{u8 event, f64 micro time (ns), f64 macro time (ns)}` which are
-**not** sorted by arrival time. Event codes 70, 76 and 80 are ASCII `F`, `L` and
-`P` for frame, line and pixel; anything else is a channel index.
-
-What is missing is data. No `STT1` file is published in any FLIM LABS
-repository, and the PyPI package that writes them is a Windows-only driver for
-their FPGA hardware. If you have an `STT1` file and can share it, please open an
-issue — that is the one thing standing between the specification and a tested
-reader.
+The reader follows the published layout and is tested with files made from it. If
+you have a file from an instrument and can share it, please open an issue.
 
 ## Feedback and contributions
 

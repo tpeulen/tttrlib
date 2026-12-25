@@ -70,6 +70,7 @@ namespace tttrlib {
 // tells CLSMImage the scan geometry and marker layout, so a live consumer needs
 // the same one the file reader would have used.
 //
+//! \brief Live scanned image: the frame being scanned, the last complete frame, or the sum of all frames.
 class StreamingCLSMImage {
 public:
     enum Mode { LIVE = 0, INTEGRATING = 1 };

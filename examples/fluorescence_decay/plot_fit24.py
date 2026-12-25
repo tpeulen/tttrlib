@@ -1,9 +1,9 @@
 r"""
 ==================================
-Fit24: bi-exponential decay model
+fit24: bi-exponential decay model
 ==================================
 
-``Fit24`` fits a bi-exponential fluorescence decay model in Jordi format. Use it
+``fit24`` fits a bi-exponential fluorescence decay model in Jordi format. Use it
 when the data contain two lifetime components and anisotropy is not part of the
 model.
 
@@ -15,7 +15,7 @@ The optimized parameter vector is:
    ``offset`` is a constant background term.
 
 This example creates deterministic synthetic data, fits it with the reusable
-``Fit24`` class, and prints the recovered parameters.
+model ``"fit24"`` of :class:`tttrlib.DecayFit2`, and prints the recovered parameters.
 """
 
 import matplotlib.pyplot as plt
@@ -71,7 +71,7 @@ plt.ylabel("counts")
 plt.legend()
 plt.show()
 
-print("Fit24 recovered parameters")
+print("fit24 recovered parameters")
 print("==========================")
 print(f"tau1:   {result['x'][0]:.3f} ns")
 print(f"gamma:  {result['x'][1]:.4f}")

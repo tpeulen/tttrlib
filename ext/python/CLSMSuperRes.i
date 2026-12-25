@@ -245,8 +245,9 @@ def _s2ism_reconstruction(data, psf, max_iter=100, threshold=1e-3,
 
 def _fourier_reweight(image, otf, epsilon=1e-3):
     """
-    Wiener-type Fourier reweighting of a SOFISM image (Sroda et al., Eq. 3):
-    multiply the spectrum by W(k) = 1 / (OTF(k)^2 + epsilon).
+    Wiener-type Fourier reweighting of a SOFISM image: multiply the spectrum by
+    W(k) = 1 / (OTF(k)^2 + epsilon). (Sroda et al., Optica 7, 1308, use another
+    filter: 1 / (MTF(k) + epsilon k / k_max), cut off at k_max.)
 
     `otf` is the modulus of the ISM optical transfer function on the same grid,
     normalised to 1 at zero frequency -- in practice measured on a calibration

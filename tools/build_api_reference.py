@@ -1,0 +1,348 @@
+#!/usr/bin/env python
+# SPDX-License-Identifier: BSD-3-Clause
+"""Write the Python API reference (doc/reference/) from the built module and the C++ comments.
+
+The names come from the module itself, so the reference lists what ``import tttrlib`` really
+offers. The descriptions of the C++ classes and functions come from the Doxygen XML (doc/xml,
+made by running ``doxygen`` in doc/): a SWIG proxy's own docstring says only which class it
+wraps. Without the XML the pages are still written, with the docstrings alone.
+
+doc/conf.py calls :func:`write_reference` when a documentation build starts. By hand::
+
+    cd doc && doxygen && cd .. && python tools/build_api_reference.py
+"""
+from __future__ import annotations
+
+import inspect
+import pathlib
+import re
+import sys
+import textwrap
+import xml.etree.ElementTree as ET
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+#: page -> (title, one sentence, module directories below modules/)
+PAGES = {
+    "core": ("Photon streams, headers, selections, setups",
+             "The ``TTTR`` container, its header, masks and ranges, the detector setup reader, "
+             "data stores, histograms and the registry.", ["core"]),
+    "io": ("Files and tables",
+           "Readers, writers, the PTO container, CSV, HDF5, MAT and TIFF.", ["io"]),
+    "tables": ("Data stores and PTO containers",
+               "Columns, stores, paths, links and the container file, from the vendored ptolib.",
+               ["thirdparty/ptolib"]),
+    "burst": ("Burst search and burst statistics",
+              "Burst searches, filters, features, variance, 2CDE, recurrence, BurstML, PhotonMLE "
+              "and the fused burst pipeline.", ["spectroscopy/burst", "spectroscopy/burstpipeline"]),
+    "fret": ("Accurate FRET and corrections",
+             "Correction factors, calibration, uncertainties, cross-talk and background.",
+             ["spectroscopy/corrections"]),
+    "decay": ("Fluorescence decays",
+              "Decay models, priors, convolution, phasors, pattern fits and linearization.",
+              ["spectroscopy/decay"]),
+    "fcs": ("Correlation and fluctuations",
+            "FCS, 2D fluorescence decay correlation, filtered FCS, PCH and FIDA.",
+            ["spectroscopy/fcs", "spectroscopy/fluctuation"]),
+    "hmm": ("Hidden Markov models and kinetics",
+            "The photon-by-photon HMM, state decoding, posterior sampling and rate matrices.",
+            ["spectroscopy/hmm", "spectroscopy/kinetics"]),
+    "pda": ("Photon distribution analysis", "PDA histograms and burst-wise likelihoods.",
+            ["spectroscopy/pda"]),
+    "imaging": ("Images", "CLSM reconstruction, super-resolution and localization.", ["imaging"]),
+    "streaming": ("Live analysis", "Consumers that take photons while they are measured.",
+                  ["streaming"]),
+    "simulation": ("Simulation", "The photon simulator and its samplers.", ["simulation"]),
+    "math": ("Numerical kernels",
+             "Clustering, embedding, image filters, deconvolution, HMM lattices and statistics.",
+             ["math", "util", "plugin"]),
+}
+OTHER = "other"
+
+#: Python-only helpers: the file that defines them -> page
+PY_FILES = {
+    "ChannelSetup.py": "core", "registry_access.py": "core", "pipeline_support.py": "core",
+    "hist_support.py": "core", "TTTR.py": "core",
+    "PtoMfdb.py": "tables", "Pto.i": "tables", "StoreFile.i": "tables", "datastore_support.py": "tables",
+    "Hdf5Table.i": "io", "Table.i": "io",
+    "CsvReader.i": "io", "CsvWriter.i": "io", "Tiff.i": "io", "BhSet.i": "io",
+    "RecordStream.i": "io", "tttrlib.i": "core",
+    "DecayFitPython.py": "decay", "FitNExpWrapper.py": "decay",
+    "FfcsFilter.py": "fcs", "Embedding.py": "math", "NdImage.i": "math", "ImageOps.i": "math",
+    "Watershed.i": "math", "Cluster.i": "math", "ImageLocalizer.py": "imaging",
+    "TwoCDE.i": "burst", "BurstPipeline.i": "burst",
+}
+#: C++ container templates and SWIG helpers: usable, but nothing to read about
+HELPER = re.compile(r"^(Vector|Map|Pair|Set|Shared|std_)|(Vector|Map|Pair|List)$|^SwigPy|^(cdata|memmove)$")
+
+
+def _text(node):
+    """The text of a Doxygen XML node as reStructuredText (paragraphs joined by blank lines)."""
+    if node is None:
+        return ""
+
+    def esc(s):
+        return re.sub(r"([\\*`|_])", r"\\\1", s or "")
+
+    def inline(n):
+        out = esc(n.text)
+        for c in n:
+            if c.tag == "computeroutput":
+                code = "".join(c.itertext()).strip().replace("`", "'")
+                out += f" ``{code}`` " if code else ""
+            elif c.tag == "ref":
+                out += f"``{''.join(c.itertext())}``"
+            elif c.tag == "formula":
+                out += " :math:`" + "".join(c.itertext()).strip("$ ") + "` "
+            elif c.tag in ("parameterlist", "simplesect", "itemizedlist", "orderedlist",
+                           "programlisting", "table", "verbatim"):
+                pass
+            elif c.tag in ("ndash", "mdash"):
+                out += " -- "
+            else:
+                out += inline(c)
+            out += esc(c.tail)
+        return out
+
+    paras = []
+    for p in (node.iter("para") if node.tag != "para" else [node]):
+        t = re.sub(r"\s+", " ", inline(p)).strip()
+        t = re.sub(r" ([.,;:)])", r"\1", t).replace("( ``", "(``")
+        # inline markup needs a separator on both sides
+        t = re.sub(r"((?::math:`[^`]+`)|(?:``[^`]+``))(?=[A-Za-z0-9(])", r"\1\\ ", t)
+        t = re.sub(r"(?<=[A-Za-z0-9])(``[^`]+``)", r"\\ \1", t)
+        if t:
+            paras.append(t)
+            break
+    return paras[0] if paras else ""
+
+
+def _describe(node):
+    return _text(node.find("briefdescription")) or _text(node.find("detaileddescription"))
+
+
+def _module_of(path):
+    if "thirdparty/ptolib/" in (path or ""):
+        return "thirdparty/ptolib"
+    m = re.search(r"modules/(.+?)/(?:include|src)/", path or "")
+    return m.group(1) if m else ""
+
+
+def _page_of(module):
+    for page, (_t, _s, dirs) in PAGES.items():
+        if any(module == d or module.startswith(d + "/") for d in dirs):
+            return page
+    return OTHER
+
+
+def read_doxygen(xml_dir):
+    """``(classes, functions)``: name -> description, module, html page, members."""
+    classes, functions = {}, {}
+    if not (xml_dir / "index.xml").is_file():
+        return classes, functions
+    for f in sorted(xml_dir.glob("*.xml")):
+        if f.name in ("index.xml", "Doxyfile.xml"):
+            continue
+        for cd in ET.parse(f).getroot().iter("compounddef"):
+            kind = cd.get("kind")
+            loc = cd.find("location")
+            module = _module_of(loc.get("file") if loc is not None else "")
+            if kind in ("class", "struct"):
+                name = cd.findtext("compoundname", "").split("::")[-1]
+                members = {}
+                for md in cd.iter("memberdef"):
+                    if md.get("prot") == "public":
+                        text = _describe(md)
+                        key = md.findtext("name", "")
+                        if key not in members or (text and not members[key]):
+                            members[key] = text
+                # the first paragraph of the details says more than a repeated name
+                entry = {"text": _describe(cd), "module": module, "html": cd.get("id") + ".html",
+                         "members": members}
+                if name not in classes or (entry["text"] and not classes[name]["text"]):
+                    classes[name] = entry
+            elif kind in ("namespace", "file"):
+                for md in cd.iter("memberdef"):
+                    if md.get("kind") != "function":
+                        continue
+                    loc = md.find("location")
+                    text, key = _describe(md), md.findtext("name", "")
+                    if key not in functions or (text and not functions[key]["text"]):
+                        functions[key] = {
+                            "text": text, "module": _module_of(loc.get("file") if loc is not None else ""),
+                            "html": cd.get("id") + ".html"}
+    return classes, functions
+
+
+def python_sources():
+    """name -> page, for functions and classes written in Python."""
+    out = {}
+    for f in list((ROOT / "ext/python").glob("*.py")) + list((ROOT / "ext/python").glob("*.i")):
+        page = PY_FILES.get(f.name)
+        if page is None and f.name.startswith("AccurateFret"):
+            page = "fret"
+        if page is None:
+            continue
+        for name in re.findall(r"^[ ]{0,4}(?:def|class) ([A-Za-z]\w*)", f.read_text(encoding="utf-8"), re.M):
+            out.setdefault(name, page)
+    return out
+
+
+def _first_paragraph(doc):
+    """The first descriptive paragraph of a docstring; "" for SWIG's generated text."""
+    doc = inspect.cleandoc(doc or "")
+    if not doc or doc.startswith("Proxy of C++"):
+        return ""
+    for para in re.split(r"\n\s*\n", doc):
+        p = para.strip()
+        if re.match(r"^\w+\(.*\)?(\s*->.*)?$", p.split("\n")[0]) or p.startswith(
+                ("Parameters\n", "Returns\n", "Overload")):
+            continue
+        p = re.sub(r"\s+", " ", p)
+        p = re.sub(r":(?:func|class|meth|mod|attr|data):`~?([^`<]+)`", r"``\1``", p)
+        # keep ``literal`` as it is, escape the rest
+        parts = re.split(r"(``.+?``)", p)
+        return "".join(s if s.startswith("``") else re.sub(r"([\\*|`])|(?<=\w)(_)(?=\W|$)", r"\\\g<0>", s)
+                       for s in parts)
+    return ""
+
+
+def _signature(obj, name):
+    doc = inspect.cleandoc(getattr(obj, "__doc__", "") or "")
+    m = re.match(rf"{re.escape(name)}\((.*?)\)(?:\s*->\s*(.+))?$", doc.split("\n")[0]) if doc else None
+    if m:
+        return f"{name}({m.group(1)})"
+    try:
+        return f"{name}{inspect.signature(obj)}"
+    except (TypeError, ValueError):
+        return f"{name}(...)"
+
+
+def _short(text, width=78):
+    return textwrap.shorten(text, width, placeholder=" ...")
+
+
+def _table(rows, widths):
+    out = [".. list-table::", f"   :widths: {widths}", ""]
+    for a, b in rows:
+        out += [f"   * - {a}", f"     - {b}" if b else "     -"]
+    return out + [""]
+
+
+def _class_block(name, cls, cxx):
+    info = cxx.get(name, {})
+    text = info.get("text") or _first_paragraph(cls.__doc__)
+    out = [f".. _api-{name}:", "", name, "~" * len(name), ""]
+    if text:
+        out += [text, ""]
+    rows = []
+    members = dict(info.get("members", {}))
+    for key in sorted(vars(cls)):
+        if key.startswith("_") or key in ("this", "thisown"):
+            continue
+        value = inspect.getattr_static(cls, key)
+        plain = value.__func__ if isinstance(value, (staticmethod, classmethod)) else value
+        doc = _first_paragraph(getattr(plain, "__doc__", "")) if not isinstance(plain, property) else \
+            _first_paragraph(getattr(plain.fget, "__doc__", "") if plain.fget else "")
+        if doc.strip() in (key, ""):
+            doc = ""
+        rows.append((f"``{key}``" + ("" if isinstance(plain, property) else "\\ ()"),
+                     doc or members.get(key, "")))
+    if rows:
+        out += _table(rows, "30 70")
+    if info.get("html"):
+        out += [f"`C++ page of {name} <../api/{info['html']}>`__", ""]
+    return out
+
+
+def write_reference(out_dir=None, xml_dir=None, module=None):
+    """Write the reference pages; returns the number of names and of names without a description."""
+    out_dir = pathlib.Path(out_dir or ROOT / "doc" / "reference")
+    xml_dir = pathlib.Path(xml_dir or ROOT / "doc" / "xml")
+    if module is None:
+        try:
+            import tttrlib as module
+        except ImportError:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "index.rst").write_text(
+                ".. _api_reference:\n\nPython API reference\n====================\n\n"
+                "Not in this build: the reference is made from the installed ``tttrlib`` module.\n")
+            return 0, []
+    classes, functions = read_doxygen(xml_dir)
+    py = python_sources()
+    pages = {p: {"classes": [], "functions": [], "helpers": []} for p in list(PAGES) + [OTHER]}
+    missing = []
+    n = 0
+    for name in sorted(vars(module), key=str.lower):
+        obj = vars(module)[name]
+        origin = getattr(obj, "__module__", None)
+        if name.startswith("_") or inspect.ismodule(obj):
+            continue
+        if origin is not None and not str(origin).startswith(module.__name__):
+            continue
+        if inspect.isclass(obj):
+            page = py.get(name) or _page_of(classes.get(name, {}).get("module", ""))
+            if HELPER.search(name) and not classes.get(name, {}).get("text"):
+                pages[page if page != OTHER else "core"]["helpers"].append(name)
+                continue
+            pages[page]["classes"].append(name)
+            described = classes.get(name, {}).get("text") or _first_paragraph(obj.__doc__)
+        elif inspect.isroutine(obj):
+            if name.endswith("_swigregister"):
+                continue
+            page = py.get(name) or _page_of(functions.get(name, {}).get("module", ""))
+            pages[page]["functions"].append(name)
+            described = _first_paragraph(obj.__doc__) or functions.get(name, {}).get("text")
+        else:
+            continue
+        n += 1
+        if not described:
+            missing.append(name)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    texts = {}
+    toc = []
+    for page, content in pages.items():
+        if not any(content.values()):
+            continue
+        title, sentence, _dirs = PAGES.get(page, ("Other names", "Names without a module of their own.", []))
+        toc.append(page)
+        body = [f".. _api_reference_{page}:", "", title, "=" * len(title), "", sentence, ""]
+        if content["functions"]:
+            body += ["Functions", "---------", ""]
+            for name in content["functions"]:
+                obj = getattr(module, name)
+                text = _first_paragraph(obj.__doc__) or functions.get(name, {}).get("text", "")
+                sig = _signature(obj, name).replace("\\", "\\\\")
+                body += [f".. _api-{name}:", "", f"``{sig}``", *textwrap.indent(text or "", "   ").split("\n"), ""]
+        if content["classes"]:
+            body += ["Classes", "-------", ""]
+            body += _table([(f":ref:`{c} <api-{c}>`", _short(classes.get(c, {}).get("text")
+                             or _first_paragraph(getattr(module, c).__doc__)) if "``" not in
+                             _short(classes.get(c, {}).get("text") or "") else
+                             (classes.get(c, {}).get("text") or "")) for c in content["classes"]], "30 70")
+            for name in content["classes"]:
+                body += _class_block(name, getattr(module, name), classes)
+        if content["helpers"]:
+            body += ["Containers of the binding", "-------------------------", "",
+                     "Typed C++ vectors, maps and pairs that some calls take or return: "
+                     + ", ".join(f"``{h}``" for h in content["helpers"]) + ".", ""]
+        texts[f"{page}.rst"] = "\n".join(body) + "\n"
+    index = [".. _api_reference:", "", "Python API reference", "====================", "",
+             f"Every class and function of ``tttrlib`` {getattr(module, '__version__', '')}, made from the",
+             "installed module when the documentation is built. Descriptions come from the C++",
+             "headers; the `C++ reference <../api/index.html>`__ has the full comments, equations and",
+             "parameters. The R, Java and JavaScript bindings carry the same names (:doc:`../languages`).",
+             "", "Parameter units, ranges and defaults of the algorithms are data, not prose: read them",
+             "with ``tttrlib.registry()`` and ``tttrlib.describe(name)`` (:doc:`../pipelines`).", "",
+             ".. toctree::", "   :maxdepth: 1", ""] + [f"   {p}" for p in toc] + [""]
+    texts["index.rst"] = "\n".join(index)
+    for fname, text in texts.items():
+        path = out_dir / fname
+        if not path.is_file() or path.read_text(encoding="utf-8") != text:
+            path.write_text(text, encoding="utf-8")
+    return n, missing
+
+
+if __name__ == "__main__":
+    total, without = write_reference(*sys.argv[1:3])
+    print(f"{total} names, {len(without)} without a description: {', '.join(without)}")

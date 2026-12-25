@@ -25,8 +25,8 @@ reconstructing confocal (CLSM) FLIM data.
 Install
 -------
 
-Download ``tttrlib_imagej-<version>.jar`` from the
-`GitHub releases <https://github.com/Fluorescence-Tools/tttrlib/releases>`__ page.
+From version 0.27.0 on, ``tttrlib_imagej-<version>.jar`` is attached to the
+`GitHub release <https://github.com/Fluorescence-Tools/tttrlib/releases>`__.
 It bundles the native library for **Linux, macOS (Intel + Apple Silicon), and
 Windows**, so no compilation or ``java.library.path`` setup is required.
 
@@ -44,8 +44,8 @@ Windows**, so no compilation or ``java.library.path`` setup is required.
 Fiji update site
 ~~~~~~~~~~~~~~~~
 
-Releases are published to a self-hosted update site, so Fiji can install and then
-keep the plugin up to date on its own:
+From release 0.27.0 on (not for pre-releases) an update site lets Fiji install the
+plugin and keep it up to date on its own:
 
 *Help ▸ Update… ▸ Manage update sites ▸ Add unlisted site*, then
 
@@ -70,8 +70,6 @@ locally:
 a relative path is resolved against ``Fiji.app`` and silently writes the site
 into the install instead. The updater fills in the checksum, timestamp,
 description, author and the plugin's jar dependencies by itself.
-
-The release JAR remains attached to each GitHub release for manual installation.
 
 Commands
 --------
@@ -346,4 +344,4 @@ Python and R (``test/java/``), and the plugin has headless JUnit tests under
 
 See :doc:`languages` for a side-by-side comparison of the three languages.
 
-Source: `ext/java/imagej/ <https://github.com/Fluorescence-Tools/tttrlib/tree/main/ext/java/imagej>`__.
+Source: ``ext/java/imagej/`` in the repository.

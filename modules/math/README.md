@@ -15,7 +15,7 @@ The `math` module houses tttrlib's shared numerical infrastructure: dense linear
 - **`Dual.h`**: Forward-mode dual number, `val + eps*grad` with `eps^2 = 0`, templated on what sits in the derivative slot. `Dual<double>` is one directional derivative; `Dual<GradVec<N>>` is a whole gradient from one pass. See below.
 - **`GradVec.h`**: Fixed-size vector of doubles used as the *derivative part* of a vectorized forward-mode dual number, so one pass through an objective yields all N partial derivatives. See below.
 - **`HmmLattice.h` / `HmmLattice.cpp`**: The log-domain HMM recursions over a **caller-supplied** `log_frameprob` (T×K) — `hmm_forward_log`, a fused `hmm_backward_posteriors_xi` sweep, `hmm_viterbi_log`, a standalone `hmm_backward_log` for tests, and `hmm_estep_log` for concatenated sequences. Emissions belong to the caller, which is what lets one lattice serve a Gaussian mixture, a Poisson rate and a lookup table. Not to be confused with `spectroscopy/hmm`: that is a photon-stream model with Δt-dependent transitions and a *scaled* recursion, and it stays. Two contracts worth knowing before calling: `xi_sum` is **accumulated** (`+=`, never zeroed inside) because a fit sums it across sequences, and `-inf` is a value — an impossible sequence returns `-inf` with no `nan` and contributes zero transition counts. That is also why the CMakeLists pins fast math **off** on that translation unit.
-- **`Random.h`**: Centralised counter-based RNG (Philox / PCG / SplitMix64 / MT19937) with thread-safe deterministic parallel draws.
+- **`Random.h`**: Centralised RNG: counter-based engines (Philox / PCG / SplitMix64) for thread-safe deterministic parallel draws, and MT19937 for sequential draws.
 - **`Cluster.h` / `Cluster.cpp`**: Single-linkage bundling on a mutual-reachability
   MST (the reader and the union-find in one pass, sorted edge list in, node
   counts out), plus the whole of HDBSCAN downstream of it: condensed tree,
@@ -289,7 +289,8 @@ once, and none of their benchmarks would say which kernel did it:
 ```bash
 c++ -std=c++17 -O3 -I modules/math/include \
     benchmarks/bench_linalg.cpp -o benchmarks/bench_linalg
-./benchmarks/bench_linalg --check benchmarks/results/linalg_baseline.tsv
+./benchmarks/bench_linalg --write baseline.tsv         # before the change
+./benchmarks/bench_linalg --check baseline.tsv         # after it
 ```
 
 Properties (residual, orthogonality, minimum norm, rank detection,

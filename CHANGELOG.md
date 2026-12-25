@@ -1,6 +1,25 @@
 # Changelog
 
-## [Unreleased]
+## [0.27.0a1]
+
+The first pre-release of 0.27.0; the last release is 0.26.2. What a user needs to know, with
+a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
+
+- **Results that change**: PDA histograms are no longer mirrored; the lag times of correlation
+  curves from the second cascade on; T2 input channels count from 1, channel 0 is the sync;
+  SPC-600/630 macro times; frames of Leica SP5 and PicoHarp images; `BurstFilter` returns
+  `(n, 2)` arrays; a file of unknown format raises an error.
+- **Removed**: the classes of the old decay fits (`Fit23` to `Fit26`, `DecayFit23` to
+  `DecayFit26` and their settings) for `DecayFit2`, `setup_vector` and `DecayFitProblem`;
+  `fconv_avx` for `fconv`; `CLSMISM` for `CLSMSuperRes`; the header constants of Python.
+- **New**: live analysis, burst table in one pass, eight burst searches, accurate FRET, hidden
+  Markov models and burst variance, one interface for decay fits, photon simulator,
+  super-resolution, tables and the PTO container, five more file formats, JavaScript, and the
+  command line program `tttr`.
+- **Faster**: confocal images need a third of the time and less memory.
+
+The entries below are the development log, newest first. An entry may describe something that
+a later one changed or removed.
 
 - **Added: `ReferenceDecayLinearization`, TAC code widths from a reference-dye decay** for data
   without a flat-light (room-light) measurement. Per routing channel the widths are a slow
@@ -4845,7 +4864,7 @@
   even.
 
 
-## [0.27.0] - 2026-07-17
+### State of 2026-07-17 (planned as 0.27.0, never tagged)
 
 A **performance and memory** release. Confocal (CLSM/FLIM) reconstruction is
 faster and much lighter on memory, single-detector lifetime fitting and

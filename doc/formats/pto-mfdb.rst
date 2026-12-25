@@ -428,22 +428,22 @@ Rules
 
 1. The first object is a plain-ASCII README describing the container and how to
    recover the instrument file from it.
-11. The instrument file is the first *payload* object, is stored verbatim, and is
+2. The instrument file is the first *payload* object, is stored verbatim, and is
    never updated or removed.
-2. Every object carries ``artifact_id``, ``checksum`` and ``checksum_algorithm``.
+3. Every object carries ``artifact_id``, ``checksum`` and ``checksum_algorithm``.
    Extraction verifies the checksum and fails on mismatch.
-3. Opening a file never hashes a payload. Verification is explicit.
-4. Every controlled value resolves to an enumeration in the loaded dictionaries.
-5. Every tabular object declares ``row_grain``.
-6. No relation is expressed by row position; an edge joining rows names its key
+4. Opening a file never hashes a payload. Verification is explicit.
+5. Every controlled value resolves to an enumeration in the loaded dictionaries.
+6. Every tabular object declares ``row_grain``.
+7. No relation is expressed by row position; an edge joining rows names its key
    columns.
-7. A skipped row is absent. Sentinel rows and interleaving are not part of this
+8. A skipped row is absent. Sentinel rows and interleaving are not part of this
    profile.
-8. Tag names are mmCIF item names. The ``pto.`` prefix is reserved by the
+9. Tag names are mmCIF item names. The ``pto.`` prefix is reserved by the
    container; the profile does not use it.
-9. A file records the container version, profile version, dictionary version and
-   hash, and the writing application.
-10. One writer at a time. Nothing is visible before commit.
+10. A file records the container version, profile version, dictionary version and
+    hash, and the writing application.
+11. One writer at a time. Nothing is visible before commit.
 
 Steering notes
 --------------

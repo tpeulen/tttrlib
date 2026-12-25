@@ -1,6 +1,6 @@
 # `io/bh` — Becker & Hickl Format I/O
 
-This module implements reader support for Becker & Hickl SPC file formats (SPC-130, SPC-600 24/32-bit, SPC-QC) and `.set` configuration files.
+This module implements reader support for Becker & Hickl SPC file formats (SPC-130, SPC-600/630 with 32- and 48-bit records, SPC-QC) and `.set` configuration files.
 
 ## Contents
 

@@ -20,7 +20,7 @@ Measured on this machine (2026-08-16, three seeds per point, 5 s stream
 ~2.5 M photons each, lag window ddT = 2 clocks = 75 ns effective span):
 
 =========== ============= ==============
-true        fitted (3-seed mean)  error
+true        fitted (mean) error
 =========== ============= ==============
 200 ns      155 ns        22 %
 500 ns      396 ns        21 %

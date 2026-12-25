@@ -72,18 +72,17 @@ Install
 
       .. code-block:: bash
 
-         # conda
+         # conda, for released versions
          mamba install -c conda-forge -c tpeulen r-tttrlib
 
-      Building from source is described in :doc:`r-package`.
+      A pre-release is built from source: :doc:`r-package`.
 
    .. tab-item:: Java
       :sync: java
 
-      The easiest install is to download the ready-built plugin JAR
-      ``tttrlib_imagej-<version>.jar`` from the latest
-      `GitHub release <https://github.com/Fluorescence-Tools/tttrlib/releases>`__
-      (under *Assets*). It bundles the native library for Linux, macOS (Intel +
+      From version 0.27.0 on, the JAR ``tttrlib_imagej-<version>.jar`` is attached to the
+      `GitHub release <https://github.com/Fluorescence-Tools/tttrlib/releases>`__.
+      It bundles the native library for Linux, macOS (Intel +
       Apple Silicon), and Windows — drop it on the class path, or into
       ``Fiji.app/plugins`` to use it as an ImageJ plugin. Details in
       :doc:`imagej-plugin`.
@@ -93,7 +92,7 @@ Install
 
       .. code-block:: bash
 
-         npm install tttrlib
+         npm install tttrlib        # once it is on npm; 0.27.0a1 is not
 
       Or build the addon from the repository:
 
@@ -108,6 +107,10 @@ Install
 
 Load a file and inspect the photon stream
 -----------------------------------------
+
+.. snippet-setup
+
+   example_data("bh/bh_spc132.spc", "bh_spc132.spc")
 
 Every binding reads the same raw formats (PicoQuant PTU/HT3, Becker & Hickl
 SPC, …) and exposes the same per-photon arrays.
@@ -173,7 +176,7 @@ SPC, …) and exposes the same per-photon arrays.
          console.log(data.microTimes[0]);             // first micro time
          console.log(data.getUsedRoutingChannels());  // Int8Array [0, 1, 8, 9]
 
-         // Macro times exceed 2**53, so reduce them as BigInt, not as Number.
+         // 64-bit integers: the sum exceeds 2**53, so add them as BigInt, not as Number.
          const total = data.macroTimes.reduce((a, b) => a + b, 0n);
 
 
@@ -219,8 +222,12 @@ Build a micro-time (decay) histogram
 Reconstruct a FLIM image (CLSM)
 -------------------------------
 
+.. snippet-setup
+
+   example_data("imaging/zeiss/eGFP_bad_background/eGFP_bad_background.ptu", "image.ptu")
+
 Confocal image reconstruction and the fluorescence-lifetime (mean micro time)
-image are shared across all three bindings.
+image are shared across all four bindings.
 
 .. tab-set::
 
@@ -229,6 +236,7 @@ image are shared across all three bindings.
 
       .. code-block:: python
 
+         data = tttrlib.TTTR("image.ptu")
          img = tttrlib.CLSMImage(data, channels=[0], fill=True)
          intensity = img.get_intensity()           # (frames, lines, pixels)
          lifetime  = img.get_mean_micro_time(data)  # FastLifetime image
@@ -264,7 +272,7 @@ image are shared across all three bindings.
       .. code-block:: javascript
 
          const img = new tttrlib.CLSMImage(data);
-         const intensity = img.getIntensity();      // flat Uint32Array...
+         const intensity = img.getIntensityU32();   // flat Uint32Array...
          intensity.shape;                            // ...with [frames, lines, pixels]
          const lifetime = img.getMeanMicroTime(data);
 
@@ -273,12 +281,11 @@ How consistent are the bindings?
 --------------------------------
 
 Because they all share the same C++ core, they return **identical numbers** on
-the same input. This is enforced in CI by a cross-language reference test suite
-(``test/python/*/test_*cross_language*.py``, ``test/r/test_*.R``,
-``test/java/*Test.java``, ``test/js/cross_language_reference.test.mjs``) that
-asserts the same canonical values — photon counts, routing channels, correlator
-curves, burst results, micro-time histograms, CLSM intensity / lifetime / phasor,
-decay-fit results (fit23–fit26), and PDA histograms — from every binding.
+the same input. One list of cases with the expected numbers
+(``test/conformance/cases/``) is run by every binding in CI: photon counts, routing
+channels, correlation curves, burst results, micro-time histograms, image intensity,
+lifetime and phasor, decay fits, PDA histograms and tables. The result per case is in
+:doc:`conformance`.
 
 ``tools/check_swig_multilang.sh`` additionally generates all four wrappers from
 the shared interface fragments on every change, so a Python-only construct
@@ -304,9 +311,9 @@ leaking into the language-neutral core is caught without a native build.
 Where next
 ----------
 
-* :doc:`getting-started` and :doc:`quickstart` — the full Python walk-through.
+* :doc:`getting-started` — the first steps in Python.
 * :doc:`r-package` — installing and using the R package.
 * :doc:`imagej-plugin` — the ImageJ/Fiji plugin and the raw Java JAR.
 * ``ext/js/pkg/README.md`` — the Node.js package, and ``examples/js/ptu-webapp/``
   for a small web application built on it.
-* :doc:`modules/index` — the complete API reference.
+* :doc:`reference/index` — the complete API reference.

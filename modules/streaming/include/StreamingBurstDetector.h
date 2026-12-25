@@ -48,6 +48,7 @@ namespace tttrlib {
 //   det.flush();                                 // close a burst still open
 //   auto bursts = det.get_bursts();
 //
+//! \brief Live sliding-window burst search; finds the bursts TTTR::burst_search_sliding_window finds.
 class StreamingBurstDetector {
 public:
     StreamingBurstDetector(

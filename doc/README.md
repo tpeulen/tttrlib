@@ -1,21 +1,47 @@
 # Documentation for tttrlib
 
-This directory contains the full manual and web site as displayed at
-http://tttrlib.peulen.xyz.
-
-Largely the documentation of scikit-learn was used as a template.
+The sources of https://docs.peulen.xyz/tttrlib. Start with `index.rst`.
 
 ## Layout
 
 | path | what it is |
 |---|---|
-| `*.rst` | the manual: `getting-started`, `quickstart`, the user guide (`tttr-core`, `file-formats`, `burst-analysis`, `fcs-correlation`, `clsm-flim-guide`, `fit-guide`, `pipelines`, `plugins`, ...), `languages`, `r-package`, `imagej-plugin`, `javascript-package`, `conformance`, `faq`, `support` |
+| `*.rst` | the manual: `install`, `getting-started`, `workflows` (question to guide), the guides listed in `user_guide.rst`, `languages` with one page per package, and `about.rst` with help and project pages |
 | `formats/` | one page per file format tttrlib reads or writes, including `pto.rst` (the container) and `pto-mfdb.rst` (the profile) |
-| `modules/` | per-module API pages |
+| `modules/` | theory pages and notebooks |
+| `reference/` | **generated** API reference, one page per topic (`tools/build_api_reference.py`, run by `conf.py`) |
 | `includes/`, `sphinxext/`, `static_root/`, `logos/`, `img/` | templates, extensions, CSS and figures the build uses |
-| `whats_new/` | the release notes fragments |
+| `whats_new/` | release notes: what changed and how to migrate |
 | `auto_examples/` | **generated** by sphinx-gallery from `examples/`; not edited by hand |
 | `xml/`, `_build/`, `_doxygen_build/` | **generated** (Doxygen XML, the built site); not in version control |
 
-Build it with `make -C doc html` after `pip install -e .`; the gallery runs
-every example, so a broken example fails the docs build.
+## Build
+
+```bash
+pip install -e .                                    # tttrlib must be importable
+(cd doc && mkdir -p _build/api && doxygen)          # C++ descriptions for the reference
+make -C doc html
+```
+
+The gallery scripts are shown but not run. `TTTRLIB_DOCS_EXECUTE_EXAMPLES=1` with
+`TTTRLIB_DATA=/path/to/tttr-data` runs them, which takes long; the CI does not do it.
+
+## Check
+
+```bash
+TTTRLIB_DATA=/path/to/tttr-data python tools/run_doc_snippets.py [doc/page.rst ...]
+python tools/check_docs_pages.py doc/_build/html
+(cd doc && python ../tools/check_docs_coverage.py api-coverage.yml . _build/html)
+```
+
+`run_doc_snippets.py` runs the Python blocks of a page in order, in a temporary folder.
+A hidden block at the top of a page provides its files:
+
+```rst
+.. snippet-setup
+
+   example_data("pq/ptu/pq_ptu_hh_t3.ptu", "measurement.ptu")
+```
+
+`.. snippet-skip` before a block leaves it out. A statement with a comment such as
+`# ValueError` must raise that error.

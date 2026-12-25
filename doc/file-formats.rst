@@ -38,7 +38,7 @@ PicoQuant PTU (``.ptu``)
    PicoHarp T2/T3, HydraHarp v1 T2/T3, HydraHarp v2 / TimeHarp 260 T2/T3, or
    MultiHarp / PicoHarp 330 generic T2/T3. T3 records store the sync counter
    (10 bit for HydraHarp), micro time (15 bit) and channel (6 bit); T2
-   records store a 25-bit time tag and channel but **no micro time**.
+   records store a time tag (25 bit; 28 bit for PicoHarp) and a channel but **no micro time**.
    Imaging (CLSM) acquisitions store scanner markers as special records and
    the scan geometry in ``ImgHdr_*`` tags.
 
@@ -162,12 +162,12 @@ Becker & Hickl SPC-QC (``.spc``, container ``SPC-QC``)
       from the file alone and would be decoded as ordinary micro times.
 
 Becker & Hickl SPC-600/630, 256-channel mode (``.spc``, container ``SPC-600_256``)
-   Headerless 32-bit records with 8-bit inverted ADC, 17-bit macro time and
-   3-bit routing. Every macro time overflow accounts for 2\ :sup:`17` units.
+   One 4-byte header frame (macro time clock in 0.1 ns, number of routing bits), then
+   32-bit records with 8-bit inverted ADC, 17-bit macro time and 3-bit routing. Every macro time overflow accounts for 2\ :sup:`17` units.
 
 Becker & Hickl SPC-600/630, 4096-channel mode (``.spc``, container ``SPC-600_4096``)
-   Headerless **6-byte** records with 12-bit inverted ADC, 24-bit macro time
-   and 8-bit inverted routing. Overflow records advance the clock by
+   One 6-byte header frame (macro time clock, number of routing bits), then **6-byte**
+   records with 12-bit inverted ADC, 24-bit macro time and 8-bit inverted routing. Overflow records advance the clock by
    2\ :sup:`24` units each.
 
 Photon-HDF5 (``.hdf5``, ``.h5``)
@@ -203,7 +203,7 @@ BrightEyes-TTM (``.ttr``, container ``BRIGHTEYES-TTR``)
 
 FLIM LABS time tagger (``.bin``, containers ``FLIMLABS-STT1``, ``FLIMLABS-ITT1``)
    Four magic bytes, a JSON header and fixed-size records. ``STT1`` carries a
-   micro time and ``ITT1`` does not; the other three ``.bin`` formats sharing
+   micro time and ``ITT1`` does not; the other four ``.bin`` formats sharing
    the envelope are decay curves, phasors and correlation curves, which are not
    photon streams and are not read. Both store times as ``float64``
    nanoseconds rather than integer ticks, so reading one means choosing a tick;
@@ -222,6 +222,10 @@ written down.
 
 Such a container declares what it needs as JSON Schema, in the registry, and
 receives it as a JSON object:
+
+.. snippet-setup
+
+   example_data("brighteyes/FLIM_80MHz_512x512pixel_120FOV_pixeldwelltime200us.ttr", "scan.ttr")
 
 .. code-block:: python
 
@@ -260,7 +264,7 @@ Support matrix
      - PH T2/T3, HH v1/v2 T2/T3, generic T2/T3
      - ✓
      - ✓
-     - 15 bit (T3) / — (T2)
+     - 15 bit (HydraHarp-type T3), 12 bit (PicoHarp T3) / — (T2)
      - 6 bit (PH: 4 bit)
      - ✓
      - **Full** — every header tag is re-written (except wide-string and
@@ -301,7 +305,7 @@ Support matrix
      - 8 bit
      - 3 bit
      - ✗
-     - **None** (headerless format)
+     - Header frame: macro time clock, routing bits; no micro time resolution
    * - ``SPC-600_4096``
      - SPC-600/630 (48 bit)
      - ✓
@@ -309,7 +313,7 @@ Support matrix
      - 12 bit
      - 8 bit
      - ✗
-     - **None** (headerless format)
+     - Header frame: macro time clock, routing bits; no micro time resolution
    * - ``PHOTON-HDF5``
      - decoded arrays
      - ✓
@@ -415,9 +419,9 @@ The essential calibration — macro time resolution and micro time
 resolution — is preserved by *every* writable container that has a header:
 PTU and Photon-HDF5 store both explicitly, HT3 stores them as sync rate and
 resolution (the writer derives the sync rate from the global resolution when
-transcoding), SPC-130 and CZ-RAW store the macro clock. Only the headerless
-SPC-600 containers cannot carry calibration; check
-``header.macro_time_resolution`` after reading such files.
+transcoding), SPC-130, SPC-600 and CZ-RAW store the macro clock only. Their micro time
+resolution comes from the ``.set`` file or from you; check
+``header.micro_time_resolution`` after reading such files.
 
 When metadata fidelity matters across a conversion, prefer **PTU** (vendor
 tooling compatibility) or **Photon-HDF5** (open interchange) as the target.
@@ -428,6 +432,10 @@ Conversion between formats
 Transcoding is just *read one format, write another*. ``TTTR.write`` selects
 the output container from the filename extension, so the common case needs no
 extra arguments:
+
+.. snippet-setup
+
+   example_data("bh/bh_spc132_sm_dna/m000.spc", "measurement.spc")
 
 .. code-block:: python
 
@@ -579,8 +587,8 @@ Conversion preserves the *raw counter values*. The macro and micro time
 resolutions travel in the header (``MeasDesc_GlobalResolution`` /
 ``MeasDesc_Resolution`` tags, or the format's native equivalent), so times
 in seconds are preserved whenever the target header format can store the
-calibration. The headerless SPC-600 containers assume a fixed clock; verify
-``header.macro_time_resolution`` after reading converted files.
+calibration. SPC containers store the macro clock only; verify
+``header.micro_time_resolution`` after reading converted files.
 
 .. _bh_set_sidecar:
 
@@ -601,6 +609,16 @@ Decoding a buffer
 
 :meth:`tttrlib.TTTR.decode_records` takes undecoded record bytes, a record
 type, and a **decode state**, and appends the events to a ``TTTR``:
+
+.. snippet-setup
+
+   example_data("bh/bh_spc132_sm_dna/m000.spc", "scan.spc")
+   example_data("pq/ptu/pq_ptu_hh_t3.ptu", "run.ptu")
+   example_data("bh/bh_spcqc004.set", "measurement.set")
+   import types
+   records = open("scan.spc", "rb").read()[4:]          # after the 4-byte header
+   card = types.SimpleNamespace(read=lambda: (records[i:i + 65536] for i in range(0, len(records), 65536)))
+   buf = records[:4096]
 
 .. code-block:: python
 

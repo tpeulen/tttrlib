@@ -26,6 +26,7 @@ namespace tttrlib {
 //     hist.push_photon(microtime, routing_channel);
 //   auto decay = hist.get_histogram();       // [n_channels][n_bins]
 //
+//! \brief Live micro-time histogram per routing channel.
 class StreamingDecayHistogram {
 public:
     StreamingDecayHistogram(int n_microtime_bins = 4096, int n_channels = 1)
@@ -90,11 +91,12 @@ private:
 // real-time phasor plots without buffering individual photons.
 //
 // Usage (live FLIM):
-//   StreamingPhasor phasor(80e6, 4096, 1e-9);  // 80 MHz, 4096 bins, 1ns tick
+//   StreamingPhasor phasor(80.0, 4096, 12.5e-9 / 4096);  // 80 MHz, one period on 4096 channels
 //   for each photon:
 //     phasor.push_photon(microtime);
 //   auto gs = phasor.get_phasor();  // {g, s}
 //
+//! \brief Live phasor (g, s) of the micro times for one modulation frequency.
 class StreamingPhasor {
 public:
     StreamingPhasor(double frequency_MHz, int n_microtime_bins, double microtime_resolution)

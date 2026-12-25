@@ -6,7 +6,7 @@
 cues, the two-index atomic commit, in-place update, compaction, the writer
 lock, and embedding a DataStore as a `dstore` payload. IMP.bff carries the same
 header, so a container written by either library is read by the other. The
-implementation is compiled once, in `modules/core/src/DataStore.cpp`.
+implementation is the vendored `ptolib::ptolib` target, which `core` links.
 
 This module adds what needs a photon library behind it.
 

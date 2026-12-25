@@ -1,80 +1,71 @@
 .. _workflow_index:
 
-Workflow Index
-==============
+Which guide do I need?
+======================
 
-tttrlib is easiest to learn by starting from the analysis question rather than
-from a class name. Each workflow below links the data model, the main API
-objects, the relevant examples, and the checks that make the workflow
-reproducible.
+Every analysis starts the same way: read a file (:doc:`getting-started`), look at the
+header, select the photons (:doc:`tttr-core`). Then:
 
 .. list-table::
-   :widths: 18 31 27 24
+   :widths: 38 24 38
    :header-rows: 1
 
-   * - Workflow
-     - Use when
-     - Primary API
-     - Examples
-   * - :doc:`tttr-core`
-     - You need to read files, inspect headers, slice photon streams, write data,
-       or prepare selections for downstream analysis.
+   * - You want
+     - Guide
+     - Classes and functions
+   * - Read, select, cut, convert and write photons
+     - :doc:`tttr-core`
      - ``TTTR``, ``TTTRHeader``, ``TTTRMask``, ``TTTRSelection``, ``TTTRRange``
-     - :doc:`auto_examples/beginner/index`, :doc:`auto_examples/tttr/index`
-   * - :doc:`burst-analysis`
-     - You need burst search, burst filtering, FRET burst summaries, or
-       burst-level selections.
-     - ``BurstFilter``, ``BurstFeatureExtractor``, ``TTTRRange``
-     - :doc:`auto_examples/single_molecule/index`
-   * - :doc:`pda-guide`
-     - You need Photon Distribution Analysis for photon-count distributions,
-       FRET efficiency projections, or model-to-data comparison.
+   * - Know what a file format can hold
+     - :doc:`file-formats`
+     - ``pto_events``, ``PtoFile``
+   * - Save a table and read a part of it
+     - :doc:`saving-tables`
+     - ``DataStore``, ``read_table``, ``write_table``
+   * - Describe detectors and excitation windows once
+     - :doc:`detector-setup`
+     - ``read_channel_setup``, ``detection_setup``
+   * - Find bursts
+     - :doc:`burst-analysis`
+     - ``TTTR.burst_search``, ``BurstFilter``, ``BurstFeatureExtractor``
+   * - Make a table of bursts with rates, lifetimes and anisotropies
+     - :doc:`burst-pipeline`
+     - ``BurstPipeline``, ``PhotonMLE``
+   * - Turn burst intensities into FRET efficiencies and distances
+     - :doc:`accurate-fret`
+     - ``auto_calibrate``, ``corrected_es``, ``accurate_fret``
+   * - Fit photon-count histograms of FRET bursts
+     - :doc:`pda-guide`
      - ``Pda``, ``PdaCallback``
-     - :doc:`auto_examples/single_molecule/plot_single_molecule_pda_1`
-   * - :doc:`fcs-correlation`
-     - You need autocorrelation, cross-correlation, gated correlation, sliced
-       correlation, or manual event-stream correlation.
-     - ``Correlator``, ``CorrelatorPhotonStream``
-     - :doc:`auto_examples/correlation/index`
-   * - :doc:`clsm-flim-guide`
-     - You need CLSM/FLIM images, marker-based image construction, intensity
-       maps, phasor maps, decay images, or image transformations.
+   * - Find dynamics within bursts
+     - :doc:`hmm-bva`, :doc:`hmm-state-decoding`
+     - ``BurstVariance``, ``TwoCDE``, ``HMM``, ``BurstML``
+   * - Fit fluorescence decays
+     - :doc:`fit-guide`
+     - ``DecayFit2``, ``FitNExp``, ``PatternFit``
+   * - Correct the time axis of the TAC
+     - :doc:`tac-linearization`
+     - ``ReferenceDecayLinearization``
+   * - Correlate intensities or lifetimes
+     - :doc:`fcs-correlation`
+     - ``Correlator``, ``CorrelatorPhotonStream``, ``FfcsFilter``
+   * - Make intensity, lifetime and phasor images
+     - :doc:`clsm-flim-guide`
      - ``CLSMSettings``, ``CLSMImage``
-     - :doc:`auto_examples/flim/index`, :doc:`auto_examples/image_correlation/index`
-   * - :doc:`localization-guide`
-     - You need 2D Gaussian localization of isolated bright spots, beads, or
-       emitters in camera or CLSM-derived images.
+   * - Sharpen images (ISM, SOFI, SRRF)
+     - :doc:`superres-guide`
+     - ``CLSMSuperRes``
+   * - Localize single emitters
+     - :doc:`localization-guide`
      - ``ImageLocalizer``, ``GaussianFitResult``
-     - :doc:`auto_examples/microscopy_localization/plot_image_localization`
-   * - :doc:`fit-guide`
-     - You need fluorescence decay fitting, MLE lifetime fitting, model
-       simulation, or low-level fit control.
-     - ``Fit23``-``Fit26``, ``fit23``-``fit26``, ``DecayFitData``
-     - :doc:`auto_examples/fluorescence_decay/index`
+   * - Watch a measurement while it runs, and record it
+     - :doc:`live-analysis`
+     - ``StreamingBurstAnalyzer``, ``PhotonStreamHub``, ``PtoPhotonStream``
+   * - Simulate photon streams
+     - :doc:`simulator-guide`
+     - ``SimEngine``
+   * - Cluster, embed, filter, deconvolve
+     - :doc:`numerical-kernels`
+     - ``hdbscan``, ``umap``, ``richardson_lucy_2d``
 
-Decision Path
--------------
-
-Start from the raw photon stream:
-
-1. Read a ``TTTR`` object and inspect its header.
-2. Select photons by channel, event type, time range, or microtime range.
-3. Choose a workflow:
-
-   * use :doc:`fcs-correlation` for fluctuation analysis in time,
-   * use :doc:`burst-analysis` or :doc:`pda-guide` for single-molecule bursts and
-     photon-count distributions,
-   * use :doc:`clsm-flim-guide` for marker-based images and pixel-level analysis,
-   * use :doc:`localization-guide` for Gaussian localization of isolated image
-     spots,
-   * use :doc:`fit-guide` for model-based decay fitting.
-
-4. Verify each result with the workflow-specific checks listed in the guide.
-
-Documentation Completeness
---------------------------
-
-The documentation inventory in ``doc/api-coverage.yml`` lists required domains,
-symbols, source pages, rendered pages, and examples. The CI docs job runs
-``tools/check_docs_coverage.py`` after the Sphinx build so a newly exposed public
-symbol cannot silently remain undocumented.
+Each guide says what can go wrong and what to check before you trust a result.

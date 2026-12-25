@@ -35,7 +35,7 @@ matches the banner.
 Reference data
 --------------
 
-`Sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/cz>`_ in the ``tttr-data`` repository.
+`Sample files <https://www.peulen.xyz/downloads/tttr-data/cz/>`_ in the ``tttr-data`` repository.
 
 .. seealso::
 

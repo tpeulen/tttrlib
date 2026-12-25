@@ -15,42 +15,43 @@ in time-resolved single-molecule spectroscopy or fluorescence lifetime imaging (
 ``fit23`` optimizes a single rotational correlation time :math:`\rho` and a
 fluorescence lifetime :math:`\tau` to a polarization resolved fluorescence decay
 considering the fraction of scattered light and instrument response function in
-the two detection channels for the parallel and perpendicular fluorescence. Fit23
+the two detection channels for the parallel and perpendicular fluorescence. ``fit23``
 operates on fluorescence decays in the :term:`Jordi-format`.
 
 ``fit23`` is intended to be used for data with very few photons, e.g. for pixel analysis
 in fluorescence lifetime image microscopy (FLIM) or for single-molecule spectroscopy.
 The fit implements a maximum likelihood estimator as previously described :cite:`maus2001experimental`.
 Briefly, the MLE fit quality parameter 2I* = :math:`-2\ln L(n,g)` (where :math:`L`
-is the likelihood function, :math:`n` are the experimental counts, and :math:`g`
-is the model function) is minimized. The model function :math:`g` under magic-angle
-is given by:
+is the likelihood function relative to that of a perfect model, :math:`n` are the
+experimental counts, and :math:`g` is the model function) is minimized. For a decay
+without polarization the model function :math:`g` is:
 
 .. math::
 
-   g_i = N_g \left[
+   g_i = N \left[
        (1-\gamma)
-       \frac{irf_i \ast \exp(iT/k\tau) + c}
-            {\sum_{i=0}^{k}irf_i \ast \exp(iT/k\tau) + c}
-       + \gamma \frac{bg_i}{\sum_i^{k} bg_i}
+       \frac{irf_i \ast \exp(-iT/k\tau)}
+            {\sum_{i=1}^{k}irf_i \ast \exp(-iT/k\tau)}
+       + \gamma \frac{bg_i}{\sum_{i=1}^{k} bg_i}
    \right]
 
-:math:`N_e` is not a fitting parameter but set to the experimental number of
-photons :math:`N`, :math:`\ast` is the convolution operation, :math:`\tau` is the
+:math:`N` is not a fitting parameter but the measured number of photons,
+:math:`T` is the time range of the :math:`k` channels, :math:`\gamma` is the fraction of
+scattered light, :math:`\ast` is the convolution operation, :math:`\tau` is the
 fluorescence lifetime, :math:`irf` is the instrument response function, :math:`i`
-is the channel number, :math:`bg_i` is the background count in the channel :math:`i`,
+is the channel number, and :math:`bg_i` is the background count in the channel :math:`i`.
 
 The convolution by fit23 is computed recursively and accounts for high repetition
 rates:
 
 .. math::
 
-   irf_i \ast \exp(iT/k\tau) =
+   irf_i \ast \exp(-iT/k\tau) =
        \sum_{j=1}^{min(i,l)} irf_j \exp(-(i-j)T/k\tau)
        + \sum_{j=i+1}^{k} irf_j \exp(-(i+k-j)T/k\tau)
 
 The anisotropy treated as previously described :cite:`schaffer_identification_1999`.
-The correction factors needed for a correct anisotropy used by ``fit2x`` are
+The correction factors needed for a correct anisotropy used by ``fit23`` are
 defined in the glossary (:term:`Anisotropy`).
 
 

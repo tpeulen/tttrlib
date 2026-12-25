@@ -36,10 +36,10 @@
  *
  * \section table_spec The spec
  *
- * `spec` is `path` or `path|object`, the same form the TTTR readers already
+ * `spec` is `path` or `path/object`, the same form the TTTR readers already
  * take for `run.pto/m001.ptu`. A PTO has one addressing axis more than the
- * other two -- it holds many objects, each of which is a tree -- and the pipe
- * is where that axis goes. Everything after it is identical:
+ * other two -- it holds many objects, each of which is a tree -- and the last
+ * path element is where that axis goes. Everything after it is identical:
  *
  * ```
  * read_table("run.dstore",     "results", {"Tau"})
@@ -88,7 +88,7 @@ const char* table_format_name(TableFormat f);
 /*!
  * \brief Read a table, or part of one, whatever format it is in.
  *
- * \param spec  `path`, or `path|object` for a store inside a PTO.
+ * \param spec  `path`, or `path/object` for a store inside a PTO.
  * \param group read this group as the root; empty for the whole file. Leading
  *        and trailing separators are optional, and HDF5's `/results` and the
  *        native format's `results` both work on either -- the one place the two

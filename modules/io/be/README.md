@@ -21,7 +21,7 @@ A/B-tested against the vendor parser **libttp 0.1.43**
 (`ttpCython.timeProcessNewProtocol`) on the first 4 M words of the Zenodo
 sample: 326 835 photons' channels, macro times and micro times identical, and
 the pixel/line/frame markers reproduced
-(`test/python/tttr/test_ab_core_reference.py`; register:
+(`test/python/test_ab_core_reference.py`; register:
 `okf/testing/algorithm-validation.md`).
 
 ## Dependencies

@@ -35,7 +35,7 @@ limitation of the file: the information is preserved and can be read back.
 Reference data
 --------------
 
-`Sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/photonscore>`_ in the ``tttr-data`` repository.
+There is no public sample file yet.
 
 .. seealso::
 

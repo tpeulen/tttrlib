@@ -20,7 +20,7 @@ FRET changes on the millisecond scale gives 30–100, because donor photons
 cluster where E is low and acceptor photons where it is high. ALEX-2CDE does
 the same for donor- vs acceptor-excitation streams and flags acceptor blinking.
 
-`tttrlib.TwoCDE` computes the KDEs on the *whole* photon stream (no burst-edge
+``tttrlib.TwoCDE`` computes the KDEs on the *whole* photon stream (no burst-edge
 artefacts) and reduces them per burst; it is a bit-exact port of FRETBursts'
 ``kde_laplace`` / ``kde_gaussian`` and 4× faster. This example simulates static
 and dynamic bursts and shows the dynamic ones lift off the static line.

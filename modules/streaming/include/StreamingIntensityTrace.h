@@ -57,6 +57,7 @@ namespace tttrlib {
 //     mcs.push_photons(macro_times, n);
 //   auto y = mcs.counts();
 //
+//! \brief Live intensity trace on the bins of compute_intensity_trace, optionally only the newest bins.
 class StreamingIntensityTrace {
 public:
     StreamingIntensityTrace(double time_window_length = 1.0,
