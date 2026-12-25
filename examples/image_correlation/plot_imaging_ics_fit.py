@@ -12,7 +12,6 @@ import scipy.optimize
 import pylab as plt
 import mpl_toolkits.mplot3d
 import matplotlib.patches
-import skimage as ski
 
 
 def rics_simple(
@@ -145,7 +144,7 @@ sys.path[:0] = [str(_p) for _p in Path(__file__).resolve().parents
 
 
 from examples._example_data import get_data_path
-img = ski.io.imread(str(get_data_path('imaging/ics/RICS_EGFPGFP.tif')))
+img = tttrlib.imread(str(get_data_path('imaging/ics/RICS_EGFPGFP.tif')))
 
 x_range = [100, 200]
 y_range = [100, 200]

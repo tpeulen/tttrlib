@@ -25,6 +25,7 @@ different software.
 import os
 from pathlib import Path
 import json
+import tempfile
 import tttrlib
 import numpy as np
 import pylab as plt
@@ -46,7 +47,7 @@ def pixel_with_less_photons(clsm: tttrlib.CLSMImage, n_min: int = 3):
         for line in frame:
             for pixel in line:
                 if pixel.size() < n_min:
-                    idx_del += pixel.tttr_indices
+                    idx_del.extend(pixel.tttr_indices)
     return idx_del
 
 
@@ -61,7 +62,7 @@ header_dict = json.loads(tttr.header.json)
 d2.header.set_json(json.dumps(header_dict))
 
 # Assign events to the empty / new TTTR container
-# only selecting pixels with more than 10 photons.
+# only selecting pixels with 10 photons or more.
 # This selection only serves as an example. Any other selection
 # will also work.
 n_ph_min = 10
@@ -75,7 +76,7 @@ events = {
 d2.append_events(**events)
 
 # Write the new TTTR container to a file
-fn_stripped = "o4.ptu"
+fn_stripped = str(Path(tempfile.mkdtemp()) / "stripped.ptu")
 d2.write(fn_stripped)
 
 # Read the file (to make sure everything worked)
@@ -86,7 +87,7 @@ clsm_stripped = tttrlib.CLSMImage(d3, fill=True, channels=tttr.used_routing_chan
 plt.imshow(clsm_stripped.intensity[0])
 plt.show()
 
-# The slection worked.
+# The selection worked.
 plt.hist(clsm_stripped.intensity.flatten(), bins=20, range=(1, 20))
 plt.hist(clsm.intensity.flatten(), bins=20, range=(1, 20))
 plt.show()

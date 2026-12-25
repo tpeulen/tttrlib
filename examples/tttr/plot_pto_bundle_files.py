@@ -83,11 +83,11 @@ for name in ("bh/bh_spcqc004.spc", "pq/ptu/pq_ptu_hh_t3.ptu", "hdf/1a_1b_Mix.hdf
 # %%
 # Reading the measurement without unpacking it
 # ---------------------------------------------------------------------------
-# The payoff. ``container|object`` names a photon stream inside the container,
+# The payoff. ``container/object`` names a photon stream inside the container,
 # and it decodes where it lies — no temporary file, no copy of the eight
 # gigabytes. The ``.set`` was tied to the ``.spc`` when they were bundled
 # (:data:`tttrlib.kPtoSidecarTag`), so the reader still gets the whole header.
-data = tttrlib.pto_events(f"{container}|raw/bh_spcqc004.spc")
+data = tttrlib.pto_events(f"{container}/raw/bh_spcqc004.spc")
 print(f"{len(data):,} events read out of the container")
 
 direct = tttrlib.TTTR(str(folder / "raw" / "bh_spcqc004.spc"))

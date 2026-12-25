@@ -1,6 +1,6 @@
 """
 Two molecules in one burst: the confound you cannot filter out
-=============================================================
+==============================================================
 
 The HMM models **one molecule per burst**. Freely-diffusing data violate that at
 any finite concentration, and the violation is not a mild bias: a burst holding

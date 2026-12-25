@@ -1,7 +1,7 @@
 """
-==========================================================
+============================================================
 SOFISM on a sample simulated with tttrlib's photon simulator
-==========================================================
+============================================================
 
 SOFISM -- super-resolution optical fluctuation image scanning microscopy
 (Sroda et al., `Optica 7, 1308 (2020) <https://doi.org/10.1364/OPTICA.399600>`_)

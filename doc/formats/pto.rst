@@ -588,7 +588,7 @@ them as unsigned will disagree with every other reader about a negative channel.
 macro time as a rollover counter plus periodic overflow records, so decoding is
 mandatory before an event can be located. A native table has already paid that
 cost: ``macro_time`` is absolute, one row is one event, and row *i* is event
-*i*. That is the whole advantage, and it is why :ref:`ranges <pto_ranges>` over
+*i*. That is the whole advantage, and it is why ranges over
 a native table need no cue index — the row number **is** the seek position.
 Re-introducing a packed record layout here would forfeit it.
 

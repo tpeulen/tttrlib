@@ -1,9 +1,9 @@
 r"""
 ==================================
-Fit25: select from fixed lifetimes
+fit25: select from fixed lifetimes
 ==================================
 
-``Fit25`` compares four candidate lifetimes and returns the lifetime that best
+``fit25`` compares four candidate lifetimes and returns the lifetime that best
 describes a polarization-resolved Jordi-format decay. Use it when candidate
 lifetimes are known from calibration or a model grid and the question is which
 candidate explains the measured photons best.
@@ -70,7 +70,7 @@ plt.ylabel("counts")
 plt.legend()
 plt.show()
 
-print("Fit25 lifetime selection")
+print("fit25 lifetime selection")
 print("========================")
 print(f"candidates: {candidate_lifetimes}")
 print(f"selected tau: {result['x'][0]:.1f} ns")

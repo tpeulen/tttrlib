@@ -1,7 +1,7 @@
 """
-====================================
+=====================================
 Lifetime and anisotropy of all pixels
-====================================
+=====================================
 
 The pixels of a confocal image hold few photons. A maximum-likelihood fit of the
 parallel and the perpendicular decay together (``fit23``) gives a lifetime without

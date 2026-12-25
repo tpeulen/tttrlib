@@ -95,7 +95,8 @@ def example_roundtrip():
     n_events = 10_000
     
     # Create test data
-    original_macro = np.arange(n_events, dtype=np.uint64) * 100 + (np.arange(n_events) % 10)
+    original_macro = np.arange(n_events, dtype=np.uint64)
+    original_macro = original_macro * 100 + original_macro % 10
     original_micro = np.arange(n_events, dtype=np.uint16) % 4096
     channels = np.arange(n_events, dtype=np.int8) % 4
     types = np.zeros(n_events, dtype=np.int8)
