@@ -24,11 +24,10 @@ public:
      *
      * Makes sure that (0 < gamma < 0.999) and (0<rho).
      *
-     * @param x
-     * @param xm
-     * @param corrections
-     * @param return_r
-     * @return
+     * @param x parameters as given
+     * @param xm array for the corrected parameters
+     * @param corrections [1] g factor, [2] l1, [3] l2
+     * @param return_r if true computes the anisotropy
      */
     static void correct_input(double *x, double *xm, double *corrections, int return_r);
 

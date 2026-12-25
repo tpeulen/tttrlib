@@ -35,12 +35,12 @@ public:
      * @param[in] param array containing the parameters of the model
      * [0] tau1, [1] gamma, [2] tau2, [3] A2, [4] offset
      * @param[in] irf instrument response function in Jordi format
-     * @param bg[in] background pattern in Jordi format
-     * @param Nchannels[in] number of channels (half the length of the Jordi arrays)
-     * @param dt[in] time difference between two consecutive counting channels
-     * @param corrections[in] [0] excitation period, [1] unused, [2] unused,
+     * @param[in] bg background pattern in Jordi format
+     * @param[in] Nchannels number of channels (half the length of the Jordi arrays)
+     * @param[in] dt time difference between two consecutive counting channels
+     * @param[in] corrections [0] excitation period, [1] unused, [2] unused,
      * [3] unused, [4] convolution stop channel.
-     * @param mfunction[out] output array of the computed decay in Jordi format. The
+     * @param[out] mfunction output array of the computed decay in Jordi format. The
      * output array has to have twice the number of channels. It needs to be allocated
      * by beforehand.
      * @return
@@ -60,7 +60,7 @@ public:
      *
      * @param[in] x array containing the parameters of the model
      * [0] tau1, [1] gamma, [2] tau2, [3] A2, [4] offset
-     * @param pv[in] a pointer to a DecayFitContext container that contains the data and
+     * @param[in] pv a pointer to a DecayFitContext container that contains the data and
      * a set of corrections.
      * @return a normalized chi2
      */
@@ -110,13 +110,12 @@ public:
      * limits (0.001 < A2 < 0.999), (0.001 < gamma < 0.999),
      * (tau1 > 0), (tau2 > 0), background > 0 (called offset in other places)
      *
-     * @param x[in,out] [0] tau1, [1] gamma  [2] tau2, [3] A2, [4] background,
+     * @param[in,out] x [0] tau1, [1] gamma  [2] tau2, [3] A2, [4] background,
      * [5] BIFL scatter fit? (flag, not used), [6] anisotropy r (scatter corrected,
      * output), [7] anisotropy (no scatter correction, output)
-     * @param xm[out] array for corrected parameters (amplied range)
-     * @param corrections [1] g factor, [2] l1, [3] l3
+     * @param[out] xm array for corrected parameters (amplied range)
+     * @param corrections [1] g factor, [2] l1, [3] l2
      * @param return_r if true computes the anisotropy.
-     * @return
      */
     static void correct_input(double *x, double *xm, double *corrections, int return_r);
 

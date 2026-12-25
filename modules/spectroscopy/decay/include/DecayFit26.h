@@ -23,8 +23,8 @@ public:
     *
     * Constrains the fraction x1 of the first pattern to (0 < x1 < 1).
     *
-    * @param x[in] x[0] fraction of first pattern
-    * @param xm[out] xm[0] corrected fraction of first pattern
+    * @param[in] x x[0] fraction of first pattern
+    * @param[out] xm xm[0] corrected fraction of first pattern
     */
     static void correct_input(double* x, double* xm);
 

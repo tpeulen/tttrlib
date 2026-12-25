@@ -40,12 +40,12 @@
  * This rescaling function does not consider the noise in the data when rescaling
  * the model.
  *
- * @param fit[in,out] model function that is scaled (modified in-place)
- * @param decay[in] the experimental data to which the model function is scaled
- * @param scale[out] the scaling parameter (the factor) by which the model
+ * @param[in,out] fit model function that is scaled (modified in-place)
+ * @param[in] decay the experimental data to which the model function is scaled
+ * @param[out] scale the scaling parameter (the factor) by which the model
  * function is multiplied.
- * @param start[in] The start micro time channel
- * @param stop[in] The stop micro time channel
+ * @param[in] start The start micro time channel
+ * @param[in] stop The stop micro time channel
  */
 void rescale(double *fit, double *decay, double *scale, int start, int stop);
 
@@ -62,13 +62,13 @@ void rescale(double *fit, double *decay, double *scale, int start, int stop);
  *
  * scale = sum(fit*decay/w^2)/sum(fit^2/w^2)
  *
- * @param fit[in,out] model function that is scaled (modified in-place)
- * @param decay[in] the experimental data to which the model function is scaled
- * @param w_sq[in] squared weights of the data.
- * @param scale[out] the scaling parameter (the factor) by which the model
+ * @param[in,out] fit model function that is scaled (modified in-place)
+ * @param[in] decay the experimental data to which the model function is scaled
+ * @param[in] w_sq squared weights of the data.
+ * @param[out] scale the scaling parameter (the factor) by which the model
  * function is multiplied.
- * @param start[in] The start micro time channel
- * @param stop[in] The stop micro time channel
+ * @param[in] start The start micro time channel
+ * @param[in] stop The stop micro time channel
  */
 void rescale_w(double *fit, double *decay, double *w_sq, double *scale, int start, int stop);
 
@@ -90,14 +90,14 @@ void rescale_w(double *fit, double *decay, double *w_sq, double *scale, int star
  * channel from vanishing). Callers that hold errors pass `1/sigma`, not
  * `sigma^2` -- the A/B against the closed formula pins this reading.
  *
- * @param fit [in,out] Model function that is scaled (modified in-place).
- * @param decay [in] Experimental data to which the model function is scaled.
- * @param w_sq [in] Inverse errors `e = 1/sigma` of the data (weight = e^2 + 1e-12).
- * @param bg [in] Constant background of the data.
- * @param scale [out] The scaling parameter (the factor) by which the model
+ * @param[in,out] fit Model function that is scaled (modified in-place).
+ * @param[in] decay Experimental data to which the model function is scaled.
+ * @param[in] w_sq Inverse errors `e = 1/sigma` of the data (weight = e^2 + 1e-12).
+ * @param[in] bg Constant background of the data.
+ * @param[out] scale The scaling parameter (the factor) by which the model
  * function is multiplied.
- * @param start [in] The start micro time channel.
- * @param stop [in] The stop micro time channel.
+ * @param[in] start The start micro time channel.
+ * @param[in] stop The stop micro time channel.
  */
 void rescale_w_bg(double *fit, double *decay, double *w_sq, double bg, double *scale, int start, int stop);
 
@@ -111,13 +111,13 @@ void rescale_w_bg(double *fit, double *decay, double *w_sq, double bg, double *s
  * (irf). This function does not consider periodic excitation and is suited for
  * experiments at low repetition rate.
  *
- * @param fit[out] model function. The convoluted decay is written to this array
- * @param x[in] lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
- * @param lamp[in] instrument response function
- * @param numexp[in] number of fluorescence lifetimes
- * @param start[in] start micro time index for convolution (not used)
- * @param stop[in] stop micro time index for convolution.
- * @param dt[in] time difference between two micro time channels
+ * @param[out] fit model function. The convoluted decay is written to this array
+ * @param[in] x lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
+ * @param[in] lamp instrument response function
+ * @param[in] numexp number of fluorescence lifetimes
+ * @param[in] start start micro time index for convolution (not used)
+ * @param[in] stop stop micro time index for convolution.
+ * @param[in] dt time difference between two micro time channels
  */
 void fconv(double *fit, double *x, double *lamp, int numexp, int start, int stop, double dt=0.05);
 
@@ -136,14 +136,7 @@ void fconv(double *fit, double *x, double *lamp, int numexp, int start, int stop
  * elsewhere), so this name promises a decision the caller does not have.
  * Call fconv(); this shim goes away after one release.
  *
- * @param fit
- * @param x
- * @param lamp
- * @param numexp
- * @param start
- * @param stop
- * @param n_points
- * @param dt
+ * The parameters are those of fconv().
  */
 void fconv_simd(double *fit, double *x, double *lamp, int numexp, int start, int stop, double dt=0.05);
 
@@ -163,16 +156,16 @@ void fconv_simd(double *fit, double *x, double *lamp, int numexp, int start, int
  * below the SIMD threshold and so always scalar) and on the host CPU. Fixed
  * 2026-09-09. Every convolution in this header overwrites; none accumulates.
  *
- * @param fit[out] model function. The convoluted decay is written to this array
- * @param x[in] lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
- * @param lamp[in] instrument response function
- * @param numexp[in] number of fluorescence lifetimes
- * @param start[in] start micro time index for convolution (not used)
- * @param stop[in] stop micro time index for convolution.
+ * @param[out] fit model function. The convoluted decay is written to this array
+ * @param[in] x lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
+ * @param[in] lamp instrument response function
+ * @param[in] numexp number of fluorescence lifetimes
+ * @param[in] start start micro time index for convolution (not used)
+ * @param[in] stop stop micro time index for convolution.
  * @param n_points number of points in the model function.
  * @param period excitation period in units of the fluorescence lifetimes (typically
  * nanoseconds)
- * @param dt[in] time difference between two micro time channels
+ * @param[in] dt time difference between two micro time channels
  */
 void fconv_per(
         double *fit, double *x, double *lamp, int numexp, int start, int stop,
@@ -186,16 +179,16 @@ void fconv_per(
  * runtime; see fconv_simd(). Call fconv_per(); this shim goes away after one
  * release.
  *
- * @param fit[out] model function. The convoluted decay is written to this array
- * @param x[in] lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
- * @param lamp[in] instrument response function
- * @param numexp[in] number of fluorescence lifetimes
- * @param start[in] start micro time index for convolution (not used)
- * @param stop[in] stop micro time index for convolution.
+ * @param[out] fit model function. The convoluted decay is written to this array
+ * @param[in] x lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
+ * @param[in] lamp instrument response function
+ * @param[in] numexp number of fluorescence lifetimes
+ * @param[in] start start micro time index for convolution (not used)
+ * @param[in] stop stop micro time index for convolution.
  * @param n_points number of points in the model function.
  * @param period excitation period in units of the fluorescence lifetimes (typically
  * nanoseconds)
- * @param dt[in] time difference between two micro time channels
+ * @param[in] dt time difference between two micro time channels
  */
 void fconv_per_simd(
         double *fit, double *x, double *lamp, int numexp, int start, int stop,
@@ -211,16 +204,16 @@ void fconv_per_simd(
  *
  * `fit` is **overwritten** over `[0, stop]`, as in `fconv()` and `fconv_per()`.
  *
- * @param fit[out] model function. The convoluted decay is written to this array
- * @param x[in] lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
- * @param lamp[in] instrument response function
- * @param numexp[in] number of fluorescence lifetimes
- * @param stop[in] stop micro time index for convolution.
+ * @param[out] fit model function. The convoluted decay is written to this array
+ * @param[in] x lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
+ * @param[in] lamp instrument response function
+ * @param[in] numexp number of fluorescence lifetimes
+ * @param[in] stop stop micro time index for convolution.
  * @param n_points number of points in the model function.
  * @param period excitation period in units of the fluorescence lifetimes (typically
  * nanoseconds)
  * @param conv_stop convolution stop micro channel number
- * @param dt[in] time difference between two micro time channels
+ * @param[in] dt time difference between two micro time channels
  */
 void fconv_per_cs(double *fit, double *x, double *lamp, int numexp, int stop,
                   int n_points, double period, int conv_stop, double dt);
@@ -442,15 +435,15 @@ void fconv_per_cs_ad(T *fit, const T *x, const L *lamp, int numexp,
  *
  * where a and tau are provided amplitudes.
  *
- * @param fit[out] model function. The convoluted decay is written to this array
- * @param x[in] lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
- * @param lamp[in] instrument response function
- * @param numexp[in] number of fluorescence lifetimes
- * @param start[in] start micro time index for convolution (not used)
- * @param stop[in] stop micro time index for convolution.
+ * @param[out] fit model function. The convoluted decay is written to this array
+ * @param[in] x lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
+ * @param[in] lamp instrument response function
+ * @param[in] numexp number of fluorescence lifetimes
+ * @param[in] start start micro time index for convolution (not used)
+ * @param[in] stop stop micro time index for convolution.
  * @param tauref a reference lifetime used to rescale the amplitudes of the
  * fluorescence lifetime spectrum
- * @param dt[in] time difference between two micro time channels
+ * @param[in] dt time difference between two micro time channels
  */
 void fconv_ref(double *fit, double *x, double *lamp, int numexp, int start, int stop, double tauref, double dt=0.05);
 
@@ -511,11 +504,11 @@ void shift_lamp(double *lampsh, double *lamp, double ts, int n_points, double ou
  * For 33 lifetimes that is 9 passes against the 134 evaluations a central
  * difference would need.
  *
- * @param fit[out] the model curve, `n_fit` points. Overwritten.
- * @param jacobian[out] `n_jac1 x n_jac2` row-major, `n_jac1 == n_fit` and
+ * @param[out] fit the model curve, `n_fit` points. Overwritten.
+ * @param[out] jacobian `n_jac1 x n_jac2` row-major, `n_jac1 == n_fit` and
  *        `n_jac2 == n_x + 1`. Overwritten.
- * @param x[in] lifetime spectrum, `(amplitude, lifetime)` pairs.
- * @param lamp[in] instrument response function, `n_lamp == n_fit` samples.
+ * @param[in] x lifetime spectrum, `(amplitude, lifetime)` pairs.
+ * @param[in] lamp instrument response function, `n_lamp == n_fit` samples.
  * @param period excitation period, same units as the lifetimes.
  * @param time_shift shift applied to `lamp` before the convolution, in
  *        samples, with `shift_lamp`'s sign convention (positive moves the
@@ -548,13 +541,13 @@ void fconv_per_cs_jacobian(
  * header -- imp.bff's TCSPC decay node -- runs this implementation rather than
  * a copy; `fconv`'s scalar path calls it too.
  *
- * @param fit[in,out] model, accumulated into
- * @param x[in] interleaved amplitudes and lifetimes
- * @param lamp[in] the response, at least `stop` long
- * @param numexp[in] number of species
- * @param start[in] first channel convolved (at least 1)
- * @param stop[in] one past the last channel convolved
- * @param dt[in] channel width
+ * @param[in,out] fit model, accumulated into
+ * @param[in] x interleaved amplitudes and lifetimes
+ * @param[in] lamp the response, at least `stop` long
+ * @param[in] numexp number of species
+ * @param[in] start first channel convolved (at least 1)
+ * @param[in] stop one past the last channel convolved
+ * @param[in] dt channel width
  */
 template <typename T, typename L = double>
 void fconv_ad(T *fit, const T *x, const L *lamp, int numexp, int start, int stop, double dt) {
@@ -600,13 +593,13 @@ void fconv_ad(T *fit, const T *x, const L *lamp, int numexp, int start, int stop
  * (`tttrlib::ad_value`): it is piecewise constant, so its derivative is zero
  * away from the steps, and the fractional part carries the whole derivative.
  *
- * @param lampsh[out] the shifted response function
- * @param lamp[in] the response function
- * @param ts[in] shift in samples; positive moves the response to *earlier*
+ * @param[out] lampsh the shifted response function
+ * @param[in] lamp the response function
+ * @param[in] ts shift in samples; positive moves the response to *earlier*
  * indices (`lampsh[j] = lamp[j + ts]`). Note the sign: chisurf's
  * `shift_array(v, s)` is this function called with `-s`.
- * @param n_points[in] number of samples
- * @param out_value[in] what to write where the shift has no source sample
+ * @param[in] n_points number of samples
+ * @param[in] out_value what to write where the shift has no source sample
  */
 template <typename T>
 void shift_lamp_ad(T *lampsh, const double *lamp, T ts, int n_points,
@@ -650,10 +643,10 @@ void shift_lamp_ad(T *lampsh, const double *lamp, T ts, int n_points,
  * Model type templated like `fconv_per_cs_ad`, so a `tttrlib::Dual` curve
  * carries its derivatives through; the response is data.
  *
- * @param fit[out] convolved curve, `n_points` long
- * @param curve[in] the curve to convolve, `n_points` long
- * @param lamp[in] the response, `n_points` long
- * @param n_points[in] number of samples
+ * @param[out] fit convolved curve, `n_points` long
+ * @param[in] curve the curve to convolve, `n_points` long
+ * @param[in] lamp the response, `n_points` long
+ * @param[in] n_points number of samples
  */
 template <typename T, typename L = double>
 void convolve_causal_ad(T *fit, const T *curve, const L *lamp, int n_points) {
@@ -672,11 +665,11 @@ void convolve_causal_ad(T *fit, const T *curve, const L *lamp, int n_points) {
  * `n_curve + n_lamp - 1` values, numpy's `np.convolve(curve, lamp, "full")`.
  * The shapes the modes below are cut from.
  *
- * @param full[out] `n_curve + n_lamp - 1` values
- * @param curve[in] the curve, `n_curve` long
- * @param n_curve[in] its length
- * @param lamp[in] the response, `n_lamp` long
- * @param n_lamp[in] its length
+ * @param[out] full `n_curve + n_lamp - 1` values
+ * @param[in] curve the curve, `n_curve` long
+ * @param[in] n_curve its length
+ * @param[in] lamp the response, `n_lamp` long
+ * @param[in] n_lamp its length
  */
 template <typename T, typename L = double>
 void convolve_full_ad(T *full, const T *curve, int n_curve, const L *lamp, int n_lamp) {
@@ -699,11 +692,11 @@ void convolve_full_ad(T *full, const T *curve, int n_curve, const L *lamp, int n
  * curve's to carry; this folds the convolution's spill, which a convolution
  * truncated to the window drops.
  *
- * @param fit[out] `n_points` values
- * @param n_points[in] samples written
- * @param full[in] the full convolution, `n_full` long
- * @param n_full[in] its length
- * @param period[in] the repetition period in samples, positive
+ * @param[out] fit `n_points` values
+ * @param[in] n_points samples written
+ * @param[in] full the full convolution, `n_full` long
+ * @param[in] n_full its length
+ * @param[in] period the repetition period in samples, positive
  */
 template <typename T>
 void fold_periodic_ad(T *fit, int n_points, const T *full, int n_full, double period) {
@@ -745,15 +738,15 @@ void fold_periodic_ad(T *fit, int n_points, const T *full, int n_full, double pe
  *   the scaling stays smooth instead of zeroing the model in every empty
  *   channel.
  *
- * @param model[in,out] the model function, scaled in place over [start, stop)
- * @param n_model[in] number of elements in the model array
- * @param data[in] the experimental decay (counts per channel)
- * @param n_data[in] number of elements in the experimental decay
- * @param repetition_rate[in] the repetition (excitation) rate in MHz
- * @param instrument_dead_time[in] the detection dead-time in nanoseconds
- * @param measurement_time[in] the measurement time in seconds
- * @param start[in] first channel of the window
- * @param stop[in] one past the last channel (negative: to the end)
+ * @param[in,out] model the model function, scaled in place over [start, stop)
+ * @param[in] n_model number of elements in the model array
+ * @param[in] data the experimental decay (counts per channel)
+ * @param[in] n_data number of elements in the experimental decay
+ * @param[in] repetition_rate the repetition (excitation) rate in MHz
+ * @param[in] instrument_dead_time the detection dead-time in nanoseconds
+ * @param[in] measurement_time the measurement time in seconds
+ * @param[in] start first channel of the window
+ * @param[in] stop one past the last channel (negative: to the end)
  */
 template <typename T>
 void add_pile_up_to_model_ad(
@@ -813,14 +806,14 @@ void add_pile_up_to_model_ad(
  * Coates, P.: The correction for photonpile-up in the measurement of radiative
  * lifetimes. J. Phys. E: Sci. Instrum. 1(8), 878–879 (1968)
  *
- * @param model[in,out] The array containing the model function
- * @param n_model[in] Number of elements in the model array
- * @param data[in] The array containing the experimental decay
- * @param n_data[in] number of elements in experimental decay
- * @param repetition_rate[in] The repetition-rate (excitation rate) in MHz
- * @param instrument_dead_time[in] The overall dead-time of the detection system in nanoseconds
- * @param measurement_time[in] The measurement time in seconds
- * @param pile_up_model[in] The model used to compute the pile up distortion.
+ * @param[in,out] model The array containing the model function
+ * @param[in] n_model Number of elements in the model array
+ * @param[in] data The array containing the experimental decay
+ * @param[in] n_data number of elements in experimental decay
+ * @param[in] repetition_rate The repetition-rate (excitation rate) in MHz
+ * @param[in] instrument_dead_time The overall dead-time of the detection system in nanoseconds
+ * @param[in] measurement_time The measurement time in seconds
+ * @param[in] pile_up_model The model used to compute the pile up distortion.
  * @param start Start index for pile up
  * @param stop Stop index for pile up
  * (default "coates")
@@ -843,9 +836,9 @@ void add_pile_up_to_model(
  * Amplitudes with absolute values smaller than the specified threshold are
  * set to zero.
  *
- * @param lifetime_spectrum [in,out] Interleaved lifetime spectrum (amplitude, lifetime).
- * @param n_lifetime_spectrum [in] Number of elements in the lifetime spectrum.
- * @param amplitude_threshold [in] Threshold value for amplitude discrimination.
+ * @param[in,out] lifetime_spectrum Interleaved lifetime spectrum (amplitude, lifetime).
+ * @param[in] n_lifetime_spectrum Number of elements in the lifetime spectrum.
+ * @param[in] amplitude_threshold Threshold value for amplitude discrimination.
  */
 void discriminate_small_amplitudes(
     double* lifetime_spectrum, int n_lifetime_spectrum,
@@ -871,20 +864,20 @@ void discriminate_small_amplitudes(
 *
 * This convolution only works with evenly linear spaced time axes.
 *
-* @param model [in,out] In-place output array that is filled with the values
+* @param[in,out] model In-place output array that is filled with the values
 * of the computed fluorescence intensity decay model.
-* @param n_model [in] Number of elements in the output array.
-* @param time_axis [in] Time-axis of the model.
-* @param n_time_axis [in] Length of the time axis.
-* @param irf [in] Instrument response function array.
-* @param n_irf [in] Length of the instrument response function array.
-* @param lifetime_spectrum [in] Interleaved array of amplitudes and fluorescence
+* @param[in] n_model Number of elements in the output array.
+* @param[in] time_axis Time-axis of the model.
+* @param[in] n_time_axis Length of the time axis.
+* @param[in] irf Instrument response function array.
+* @param[in] n_irf Length of the instrument response function array.
+* @param[in] lifetime_spectrum Interleaved array of amplitudes and fluorescence
 * lifetimes in the form (amplitude, lifetime, amplitude, lifetime, ...).
-* @param n_lifetime_spectrum [in] Number of elements in the lifetime spectrum.
-* @param convolution_start [in] Start channel of convolution (position in array
+* @param[in] n_lifetime_spectrum Number of elements in the lifetime spectrum.
+* @param[in] convolution_start Start channel of convolution (position in array
 * of IRF).
-* @param convolution_stop [in] Convolution stop channel (the index on the time-axis).
-* @param period [in] Period of repetition in units of the lifetime (usually,
+* @param[in] convolution_stop Convolution stop channel (the index on the time-axis).
+* @param[in] period Period of repetition in units of the lifetime (usually,
 * nano-seconds). Default value is 100.0.
 */
 void fconv_per_cs_time_axis(
@@ -915,19 +908,19 @@ void fconv_per_cs_time_axis(
  *
  * The convolution supports unevenly spaced time axes.
  *
- * @param inplace_output [in,out] In-place output array that is filled with the
+ * @param[in,out] inplace_output In-place output array that is filled with the
  * values of the computed fluorescence intensity decay model.
- * @param n_output [in] Number of elements in the output array.
- * @param time_axis [in] Time-axis of the fluorescence intensity decay model.
- * @param n_time_axis [in] Length of the time axis.
- * @param instrument_response_function [in] Instrument response function array.
- * @param n_instrument_response_function [in] Length of the instrument response function array.
- * @param lifetime_spectrum [in] Interleaved array of amplitudes and fluorescence
+ * @param[in] n_output Number of elements in the output array.
+ * @param[in] time_axis Time-axis of the fluorescence intensity decay model.
+ * @param[in] n_time_axis Length of the time axis.
+ * @param[in] instrument_response_function Instrument response function array.
+ * @param[in] n_instrument_response_function Length of the instrument response function array.
+ * @param[in] lifetime_spectrum Interleaved array of amplitudes and fluorescence
  * lifetimes in the form (amplitude, lifetime, amplitude, lifetime, ...).
- * @param n_lifetime_spectrum [in] Number of elements in the lifetime spectrum.
- * @param convolution_start [in] Start channel of convolution (position in array
+ * @param[in] n_lifetime_spectrum Number of elements in the lifetime spectrum.
+ * @param[in] convolution_start Start channel of convolution (position in array
  * of IRF).
- * @param convolution_stop [in] Convolution stop channel (the index on the time-axis).
+ * @param[in] convolution_stop Convolution stop channel (the index on the time-axis).
  */
 void fconv_cs_time_axis(
     double *inplace_output, int n_output,

@@ -41,14 +41,14 @@ struct AdamState {
 
 /*!
  * @brief Advance `state` by one step and move `p` (n parameters) against `g`.
- * @param p[in,out] parameters
- * @param g[in] gradient of the objective being minimised
- * @param n[in] number of parameters
- * @param state[in,out] moments and step count (sized by `reset(n)` first)
- * @param lr[in] step size
- * @param beta1[in] first-moment decay
- * @param beta2[in] second-moment decay
- * @param eps[in] added to the denominator
+ * @param[in,out] p parameters
+ * @param[in] g gradient of the objective being minimised
+ * @param[in] n number of parameters
+ * @param[in,out] state moments and step count (sized by `reset(n)` first)
+ * @param[in] lr step size
+ * @param[in] beta1 first-moment decay
+ * @param[in] beta2 second-moment decay
+ * @param[in] eps added to the denominator
  */
 inline void adam_update(double *p, const double *g, std::size_t n, AdamState &state, double lr,
                         double beta1 = 0.9, double beta2 = 0.999, double eps = 1e-8) {

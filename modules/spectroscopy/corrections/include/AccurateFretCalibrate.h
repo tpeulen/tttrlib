@@ -45,7 +45,7 @@ std::vector<double> global_es_correction(
 /*!
  * \brief beta that centres one doubly labelled population at S = target.
  *
- * beta = <F_aa> / (<gamma F_dd + F_da> (1/t - 1)), t = target clipped to
+ * beta = \<F_aa\> / (\<gamma F_dd + F_da\> (1/t - 1)), t = target clipped to
  * [1e-6, 1 - 1e-6]; 1 when either mean is not positive. The fallback when
  * the 1/S vs E fit has fewer than two populations; it assumes 1:1 labelling.
  */
@@ -58,9 +58,9 @@ double beta_from_stoichiometry(
  * \brief Per-population gamma from the donor lifetime and a static FRET line.
  *
  * For each label with at least `min_population` bursts whose lifetime,
- * F_dd and F_da are finite, E_line = line(<tau_f>) (linear interpolation of
+ * F_dd and F_da are finite, E_line = line(\<tau_f\>) (linear interpolation of
  * the tabulated line, clamped at its ends) and
- * gamma = (<F_da>/<F_dd>) (1 - E_line)/E_line, kept when E_line lies in
+ * gamma = (\<F_da\>/\<F_dd\>) (1 - E_line)/E_line, kept when E_line lies in
  * [e_min, e_max] and both means are positive. Populations are combined
  * weighted by burst count; `sigma` is the weighted spread over sqrt(number
  * of populations) (NaN for a single population). `gamma` is NaN when no

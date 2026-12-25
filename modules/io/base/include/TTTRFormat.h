@@ -28,8 +28,8 @@
  *
  * Deliberately independent of TTTR.h. A format description is data -- naming a
  * format must not drag in the photon-stream data model, its histogram, its mask
- * or its friendship with CLSMImage. This header includes <string> and <vector>
- * and nothing else, which is what lets a format module stay cheap and what lets
+ * or its friendship with CLSMImage. This header includes only the string and
+ * vector headers, which is what lets a format module stay cheap and what lets
  * the same shape be mirrored across the C plugin ABI later.
  */
 

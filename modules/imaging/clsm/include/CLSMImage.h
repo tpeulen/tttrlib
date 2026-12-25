@@ -583,10 +583,10 @@ public:
      * existing image structure; pixel-marker binning (use_pixel_markers) is
      * not supported here.
      *
-     * @param output [out] Intensity image (frames x lines x pixel), allocated by the function.
-     * @param dim1 [out] Number of frames.
-     * @param dim2 [out] Number of lines.
-     * @param dim3 [out] Number of pixels per line.
+     * @param[out] output Intensity image (frames x lines x pixel), allocated by the function.
+     * @param[out] dim1 Number of frames.
+     * @param[out] dim2 Number of lines.
+     * @param[out] dim3 Number of pixels per line.
      * @param tttr_data TTTR stream (uses the stored tttr when nullptr).
      * @param channels Routing channels (all used channels when empty).
      * @param micro_time_ranges Optional inclusive micro time ranges.
@@ -1319,8 +1319,8 @@ public:
      * The input is an interleaved array of source and target pixel indices.
      * A pixel index is a mapping from frames, lines, and pixel combination to an index.
      *
-     * @param input [in] Pointer to an interleaved array containing source and target pixel indices.
-     * @param n_input [in] Number of elements in the input array.
+     * @param[in] input Pointer to an interleaved array containing source and target pixel indices.
+     * @param[in] n_input Number of elements in the input array.
      */
     void transform(unsigned int* input, int n_input);
 
@@ -1331,8 +1331,8 @@ public:
      *
      * Note: Rebinning may alter the distribution of photons and macro times in the image.
      *
-     * @param bin_line [in] Binning factor for lines.
-     * @param bin_pixel [in] Binning factor for pixels within lines.
+     * @param[in] bin_line Binning factor for lines.
+     * @param[in] bin_pixel Binning factor for pixels within lines.
      */
     void rebin(int bin_line, int bin_pixel);
 
@@ -1344,12 +1344,12 @@ public:
      *
      * Crop the image by specifying the range of frames, lines, and pixels to keep.
      *
-     * @param frame_start [in] Starting frame index for cropping.
-     * @param frame_stop [in] Stopping frame index for cropping.
-     * @param line_start [in] Starting line index for cropping.
-     * @param line_stop [in] Stopping line index for cropping.
-     * @param pixel_start [in] Starting pixel index for cropping.
-     * @param pixel_stop [in] Stopping pixel index for cropping.
+     * @param[in] frame_start Starting frame index for cropping.
+     * @param[in] frame_stop Stopping frame index for cropping.
+     * @param[in] line_start Starting line index for cropping.
+     * @param[in] line_stop Stopping line index for cropping.
+     * @param[in] pixel_start Starting pixel index for cropping.
+     * @param[in] pixel_stop Stopping pixel index for cropping.
      */
     void crop(
         int frame_start, int frame_stop,
@@ -1389,8 +1389,8 @@ public:
      *
      * Constructs a new CLSMImage by copying the content of another CLSMImage.
      *
-     * @param p2 [in] The CLSMImage object from which the content is copied.
-     * @param fill [in] If set to true (default is false), the time-tagged time-resolved
+     * @param[in] p2 The CLSMImage object from which the content is copied.
+     * @param[in] fill If set to true (default is false), the time-tagged time-resolved
      * indices of the pixels are copied.
      */
     CLSMImage(const CLSMImage &p2, bool fill = false);
@@ -1401,14 +1401,14 @@ public:
      * Constructs a CLSMImage object from Time-Tagged Time-Resolved (TTTR) data, using
      * specified markers, settings, and optional source CLSMImage.
      *
-     * @param tttr_data [in] Pointer to TTTR object containing the raw data.
-     * @param settings [in] CLSMSettings object specifying parameters for image construction.
-     * @param source [in] A CLSMImage object used as a template. All frames and lines are copied,
+     * @param[in] tttr_data Pointer to TTTR object containing the raw data.
+     * @param[in] settings CLSMSettings object specifying parameters for image construction.
+     * @param[in] source A CLSMImage object used as a template. All frames and lines are copied,
      * and empty pixels are created. If fill is set to true (default), the content of the pixels is copied.
-     * @param fill [in] If set to true (default), the lines are filled with pixels containing either
+     * @param[in] fill If set to true (default), the lines are filled with pixels containing either
      * the photons of the specified channels or the photons from the source CLSMImage instance.
-     * @param channels [in] The channel number of the events used to fill the pixels.
-     * @param micro_time_ranges [in] Vector of pairs specifying the micro time ranges.
+     * @param[in] channels The channel number of the events used to fill the pixels.
+     * @param[in] micro_time_ranges Vector of pairs specifying the micro time ranges.
      * @see CLSMSettings for more details on available settings.
      */
     explicit CLSMImage(
@@ -1445,7 +1445,7 @@ public:
      *
      * Returns a pointer to the CLSMFrame located at the given index in the frames vector.
      *
-     * @param i_frame [in] Index of the desired CLSMFrame.
+     * @param[in] i_frame Index of the desired CLSMFrame.
      * @return Pointer to the CLSMFrame at the specified index.
      */
     CLSMFrame* operator[](unsigned int i_frame) {
@@ -1461,29 +1461,29 @@ public:
      * by an array or a CLSMImage object. It can compute image cross-correlation and image
      * auto-correlations based on the type of correlation specified by a vector of pairs.
      *
-     * @param output [out] Array that will contain the Image Correlation Spectrscopy analysis (ICS).
-     * @param dim1 [out] Number of frames in the ICS.
-     * @param dim2 [out] Number of lines (line shifts) in the ICS.
-     * @param dim3 [out] Number of pixels (pixel shifts) in the ICS.
-     * @param tttr_data [in] Pointer to TTTR object containing the raw data (optional).
-     * @param clsm [in] Optional pointer to a CLSMImage object.
-     * @param images [in] Optional pointer to an image array.
-     * @param input_frames [in] Number of frames in the image array.
-     * @param input_lines [in] Number of lines in the image array.
-     * @param input_pixel [in] Number of pixels per line in the image array.
-     * @param x_range [in] Defines the region of interest (ROI) in the image (pixel).
-     * @param y_range [in] Defines the ROI in y-direction (lines).
-     * @param frames_index_pairs [in] Vector of integer pairs corresponding to frame numbers
+     * @param[out] output Array that will contain the Image Correlation Spectrscopy analysis (ICS).
+     * @param[out] dim1 Number of frames in the ICS.
+     * @param[out] dim2 Number of lines (line shifts) in the ICS.
+     * @param[out] dim3 Number of pixels (pixel shifts) in the ICS.
+     * @param[in] tttr_data Pointer to TTTR object containing the raw data (optional).
+     * @param[in] clsm Optional pointer to a CLSMImage object.
+     * @param[in] images Optional pointer to an image array.
+     * @param[in] input_frames Number of frames in the image array.
+     * @param[in] input_lines Number of lines in the image array.
+     * @param[in] input_pixel Number of pixels per line in the image array.
+     * @param[in] x_range Defines the region of interest (ROI) in the image (pixel).
+     * @param[in] y_range Defines the ROI in y-direction (lines).
+     * @param[in] frames_index_pairs Vector of integer pairs corresponding to frame numbers
      *                                 used for cross-correlation (default computes auto-correlation).
-     * @param subtract_average [in] Specifies background correction: "stack" subtracts the average over all frames,
+     * @param[in] subtract_average Specifies background correction: "stack" subtracts the average over all frames,
      *                              "frame" subtracts the average of each frame. Default is no correction.
-     * @param mask [in] Stack of images used as a mask to select pixels (optional).
-     * @param dmask1 [in] Number of frames; if smaller than ROI, the first mask frame
+     * @param[in] mask Stack of images used as a mask to select pixels (optional).
+     * @param[in] dmask1 Number of frames; if smaller than ROI, the first mask frame
      *                      is applied to all ROI frames greater than dmask1.
-     * @param dmask2 [in] Number of lines; if smaller than ROI, the outside region is
+     * @param[in] dmask2 Number of lines; if smaller than ROI, the outside region is
      *                      selected, and the mask is applied to all lines smaller than
      *                      dmask2.
-     * @param dmask3 [in] Number of pixels per line in the mask.
+     * @param[in] dmask3 Number of pixels per line in the mask.
      */
     static void compute_ics(
             double **output, int *dim1, int *dim2, int *dim3,
@@ -1789,9 +1789,9 @@ public:
      * - indices: TTTR photon indices storage
      * - ranges: Start/stop range markers
      *
-     * @param overhead [out] Memory used by container overhead (bytes)
-     * @param indices [out] Memory used by TTTR indices (bytes)
-     * @param ranges [out] Memory used by range markers (bytes)
+     * @param[out] overhead Memory used by container overhead (bytes)
+     * @param[out] indices Memory used by TTTR indices (bytes)
+     * @param[out] ranges Memory used by range markers (bytes)
      */
     void get_memory_usage_detailed(
         size_t* overhead,

@@ -21,7 +21,7 @@
  * without the 4 pi and without dividing by a volume, i.e. it is referenced to
  * V0 = 4 pi w0^3 (isotropic w0 = z0). Hence
  *
- *   avg_n (here) = N_PSF * 16 / sqrt(2 pi) = 6.383 N_PSF,   <k> = avg_n * eps * sqrt(2 pi)/16 = N_PSF * eps.
+ *   avg_n (here) = N_PSF * 16 / sqrt(2 pi) = 6.383 N_PSF,   \<k\> = avg_n * eps * sqrt(2 pi)/16 = N_PSF * eps.
  *
  * The k >= 1 shape and the brightness are convention-free (checked against
  * pysimfcs' Chen eq. 16 implementation to 1e-5); only the meaning of `avg_n`

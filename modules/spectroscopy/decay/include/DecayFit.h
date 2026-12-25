@@ -217,7 +217,7 @@ struct DecayFitIntegrateSignals {
     /// Total background
     double B = 0.0;
 
-    /// expected <B> corresponding to the mean Bg signal
+    /// expected mean B corresponding to the mean Bg signal
     double Bexpected = 0.0;
 
 

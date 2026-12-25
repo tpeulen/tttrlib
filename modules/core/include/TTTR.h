@@ -93,19 +93,19 @@ void selection_by_count_rate(
  * \brief Returns time windows (tw), i.e., the start and stop indices for a
  * minimum tw size and a minimum number of photons in a tw.
  *
- * @param output [out] Array containing the interleaved start and stop indices
+ * @param[out] output Array containing the interleaved start and stop indices
  * of the time windows in the TTTR object.
- * @param n_output [out] Length of the output array.
- * @param input [in] Array containing the macro times.
- * @param n_input [in] Number of macro times.
- * @param minimum_window_length [in] Minimum length of a time window (mandatory).
- * @param maximum_window_length [in] Maximum length of a time window (optional).
- * @param minimum_number_of_photons_in_time_window [in] Minimum number of
+ * @param[out] n_output Length of the output array.
+ * @param[in] input Array containing the macro times.
+ * @param[in] n_input Number of macro times.
+ * @param[in] minimum_window_length Minimum length of a time window (mandatory).
+ * @param[in] maximum_window_length Maximum length of a time window (optional).
+ * @param[in] minimum_number_of_photons_in_time_window Minimum number of
  * photons a selected time window must contain (optional).
- * @param maximum_number_of_photons_in_time_window [in] Maximum number of
+ * @param[in] maximum_number_of_photons_in_time_window Maximum number of
  * photons a selected time window can contain (optional).
- * @param macro_time_calibration [in] Calibration factor for macro times (default is 1.0).
- * @param invert [in] If set to true, the selection criteria are inverted.
+ * @param[in] macro_time_calibration Calibration factor for macro times (default is 1.0).
+ * @param[in] invert If set to true, the selection criteria are inverted.
  */
 void ranges_by_time_window(
     int **output, int *n_output,
@@ -2089,19 +2089,19 @@ public:
      * @brief Returns time windows (tw), i.e., the start and the stop indices for a
      * minimum tw size, a minimum number of photons in a tw.
      *
-     * @param output [out] Array containing the interleaved start and stop indices
+     * @param[out] output Array containing the interleaved start and stop indices
      * of the tws in the TTTR object.
-     * @param n_output [out] Length of the output array
-     * @param minimum_window_length [in] Minimum length of a tw (mandatory).
-     * @param maximum_window_length [in] Maximum length of a tw (optional).
-     * @param minimum_number_of_photons_in_time_window [in] Minimum number of
+     * @param[out] n_output Length of the output array
+     * @param[in] minimum_window_length Minimum length of a tw (mandatory).
+     * @param[in] maximum_window_length Maximum length of a tw (optional).
+     * @param[in] minimum_number_of_photons_in_time_window Minimum number of
      * photons a selected tw contains (optional)
-     * @param maximum_number_of_photons_in_time_window [in] Maximum number of
+     * @param[in] maximum_number_of_photons_in_time_window Maximum number of
      * photons a selected tw contains (optional)
-     * @param macro_time_calibration [in] Macro time calibration in units of the
+     * @param[in] macro_time_calibration Macro time calibration in units of the
      * macro time resolution. If negative, the macro time resolution from the TTTR
      * header is used.
-     * @param invert [in] If set to true, the selection criteria are inverted.
+     * @param[in] invert If set to true, the selection criteria are inverted.
      */
     void get_ranges_by_time_window(
             int **output, int *n_output,
@@ -2138,10 +2138,10 @@ public:
        * This method retrieves an array containing the event/ photon indices
        * of events with routing channel numbers found in the selection input array.
        *
-       * @param output [out] Indices of the selected events
-       * @param n_output [out] Number of selected events
-       * @param input [in] Routing channel numbers for selecting events
-       * @param n_input [in] Number of routing channels for selection
+       * @param[out] output Indices of the selected events
+       * @param[out] n_output Number of selected events
+       * @param[in] input Routing channel numbers for selecting events
+       * @param[in] n_input Number of routing channels for selection
        */
      void get_selection_by_channel(
              int **output, int *n_output,
@@ -2154,8 +2154,8 @@ public:
        * This method creates and returns a shared pointer to a TTTR object that
        * contains only the events with routing channel numbers specified in the input array.
        *
-       * @param input [in] Routing channel numbers for selecting events
-       * @param n_input [in] Number of routing channels for selection
+       * @param[in] input Routing channel numbers for selecting events
+       * @param[in] n_input Number of routing channels for selection
        * @return Shared pointer to the new TTTR object based on the specified selection
        */
      std::shared_ptr<TTTR> get_tttr_by_channel(signed char *input, int n_input){
@@ -2170,13 +2170,13 @@ public:
       * This method returns an array of indices where the count rate, calculated
       * within a sliding time window, is below a specified maximum.
       *
-      * @param output [out] Array containing the selected indices
-      * @param n_output [out] Number of elements in the output array
-      * @param time_window [in] Length of the time window in seconds (macro
+      * @param[out] output Array containing the selected indices
+      * @param[out] n_output Number of elements in the output array
+      * @param[in] time_window Length of the time window in seconds (macro
       *        times are converted with the header's macro time resolution)
-      * @param n_ph_max [in] Maximum number of photons within a time window
-      * @param invert [in] If set to true, the selection criteria are inverted
-      * @param make_mask [in] If set to true, the output array will be a boolean mask
+      * @param[in] n_ph_max Maximum number of photons within a time window
+      * @param[in] invert If set to true, the selection criteria are inverted
+      * @param[in] make_mask If set to true, the output array will be a boolean mask
       */
      void get_selection_by_count_rate(
              int **output, int *n_output,
@@ -2190,10 +2190,10 @@ public:
       *
       * This method returns a TTTR object filtered based on count rate criteria.
       *
-      * @param time_window [in] Length of the time window in seconds
-      * @param n_ph_max [in] Maximum number of photons within a time window
-      * @param invert [in] If set to true, the count rate criteria are inverted
-      * @param make_mask [in] If set to true, the output array will be a boolean mask
+      * @param[in] time_window Length of the time window in seconds
+      * @param[in] n_ph_max Maximum number of photons within a time window
+      * @param[in] invert If set to true, the count rate criteria are inverted
+      * @param[in] make_mask If set to true, the output array will be a boolean mask
       * @return A shared pointer to the filtered TTTR object
       */
      std::shared_ptr<TTTR> get_tttr_by_count_rate(
@@ -2214,18 +2214,18 @@ public:
       * Returns time windows (tw), i.e., the start and stop indices for a minimum tw size,
       * a minimum number of photons in a tw.
       *
-      * @param output[out] Array containing the interleaved start and stop indices
+      * @param[out] output Array containing the interleaved start and stop indices
       * of the tws in the TTTR object.
-      * @param n_output[out] Length of the output array
-      * @param minimum_window_length[in] Minimum length of a tw in units of ms (mandatory).
-      * @param minimum_number_of_photons_in_time_window[in] Minimum number of
+      * @param[out] n_output Length of the output array
+      * @param[in] minimum_window_length Minimum length of a tw in units of ms (mandatory).
+      * @param[in] minimum_number_of_photons_in_time_window Minimum number of
       * photons a selected tw contains (optional) in units of seconds
-      * @param maximum_number_of_photons_in_time_window[in] Maximum number of
+      * @param[in] maximum_number_of_photons_in_time_window Maximum number of
       * photons a selected tw contains (optional)
-      * @param maximum_window_length[in] Maximum length of a tw (optional).
-      * @param macro_time_calibration[in] Macro time calibration in units of seconds.
+      * @param[in] maximum_window_length Maximum length of a tw (optional).
+      * @param[in] macro_time_calibration Macro time calibration in units of seconds.
       * If negative, the macro time resolution from the header is used.
-      * @param invert[in] If set to true, the selection criteria are inverted.
+      * @param[in] invert If set to true, the selection criteria are inverted.
       */
      void get_time_window_ranges(
              int **output, int *n_output,

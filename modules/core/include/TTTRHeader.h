@@ -105,10 +105,9 @@ public:
     );
 
     /*!
-     * Find the index of a tag in the JSON data by name type and index
+     * Find the index of a tag in the JSON data by name and index
      * @param json_data
      * @param name
-     * @param type
      * @param idx
      * @return
      */
@@ -238,7 +237,7 @@ public:
     TTTRHeader& operator=(const TTTRHeader &p2);
 
     /*!
-     * Constructor for the @class Header that takes a file pointer and the container
+     * Constructor of the header that takes a file pointer and the container
      * type of the file represented by the file pointer. The container type refers either to a PicoQuant (PQ) PTU or
      * HT3 file, or a BeckerHickl (BH) spc file. There are three different types of BH spc files SPC130,
      * SPC600_256 (256 bins in micro time) or SPC600_4096 (4096 bins in micro time).

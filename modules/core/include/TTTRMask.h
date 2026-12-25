@@ -195,8 +195,8 @@ public:
      * lets those bytes travel as bytes, so the payload is ``size/8`` bytes plus
      * a small header rather than the ~2 bytes *per event* ``to_json`` costs.
      *
-     * @param output msgpack byte buffer (caller-owned).
-     * @param n_output Length of the buffer.
+     * @param msgpack_out msgpack byte buffer (caller-owned).
+     * @param n_msgpack_out Length of the buffer.
      */
     void to_msgpack(unsigned char** msgpack_out, int* n_msgpack_out) const;
 
