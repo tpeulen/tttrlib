@@ -88,7 +88,7 @@ double beta_from_stoichiometry(const std::vector<double>& i_dd, const std::vecto
     }
     const double nm = np_mean(num), dm = np_mean(den);
     const double t = std::min(std::max(target, 1e-6), 1.0 - 1e-6);
-    if (nm <= 0 || dm <= 0) return 1.0;
+    if (!(nm > 0) || !(dm > 0)) return kNaN;
     return dm / (nm * (1.0 / t - 1.0));
 }
 

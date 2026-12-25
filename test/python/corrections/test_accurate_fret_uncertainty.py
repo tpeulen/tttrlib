@@ -135,6 +135,49 @@ def test_refine_gamma():
     assert fixed["data_sigma"] == 0.02 and fixed["gamma_posterior"] == fixed["gamma_data"]
 
 
+def test_an_uncertainty_that_was_not_determined_is_nan_and_combined_with_no_prior():
+    dd, da, aa = _alex_bursts(0)
+    tau = _lifetimes(dd, da)
+    columns = {"i_dd": dd, "i_da": da, "i_aa": aa, "tau_f": tau}
+    priors = {"gamma": (0.5, 0.01), "alpha": (0.5, 0.01), "delta": (0.5, 0.01)}
+    free = tttrlib.auto_calibrate(columns, None, dict(line=_line(), n_bootstrap=0))
+    got = tttrlib.auto_calibrate(columns, {"priors": priors}, dict(line=_line(), n_bootstrap=0))
+    for key in priors:
+        assert np.isnan(got["uncertainties"][key]) and got["estimated"][key]
+        assert got["factors"][key] == free["factors"][key]
+        assert any(m.startswith(key + ": data") and "is not combined" in m for m in got["messages"])
+    assert any(m.startswith("uncertainty not determined: gamma, alpha, delta, beta")
+               for m in got["messages"])
+    booted = tttrlib.auto_calibrate(columns, {"priors": priors}, dict(line=_line(), n_bootstrap=20))
+    assert not any("not determined" in m for m in booted["messages"])
+    assert booted["factors"]["alpha"] > free["factors"]["alpha"]
+
+
+def test_sigma_gamma_belongs_to_the_estimator_gamma_came_from():
+    dd, da, aa = _alex_bursts(0)
+    # lifetimes with a spread far wider than that of the counts
+    tau = _lifetimes(dd, da) + np.random.default_rng(1).normal(0, 1.0, dd.size)
+    columns = {"i_dd": dd, "i_da": da, "i_aa": aa, "tau_f": tau}
+    run = lambda source, n: tttrlib.auto_calibrate(
+        columns, None, dict(line=_line(), gamma_source=source, n_bootstrap=n, seed=3))
+    # without a bootstrap: only a gamma from the lifetimes has a spread of its own
+    assert np.isnan(run("es", 0)["uncertainties"]["gamma"])
+    assert np.isnan(run("combined", 0)["uncertainties"]["gamma"])
+    lifetime = run("lifetime", 0)
+    assert lifetime["uncertainties"]["gamma"] == lifetime["gamma_estimates"]["lifetime_sigma"]
+    # with one: the resamples repeat the estimator that was used
+    es, lt, both = (run(s, 60)["uncertainties"]["gamma"] for s in ("es", "lifetime", "combined"))
+    assert es != lt and both == pytest.approx(0.5 * np.hypot(es, lt), rel=0.35)
+
+
+def test_refine_gamma_without_a_data_uncertainty_keeps_the_data_value():
+    dd, da, aa = _alex_bursts(2)
+    labels = np.repeat([0, 1, 2, 1], [150, 120, 250, 300])
+    for f in (tttrlib.refine_gamma, ref.refine_gamma):
+        got = f(dd, da, aa, labels, alpha=0.07, delta=0.05, prior=(0.9, 0.1), n_bootstrap=0)
+        assert np.isnan(got["data_sigma"]) and got["gamma_posterior"] == got["gamma_data"]
+
+
 def test_transcription_matches_chisurf():
     acc = live.load("core.fluorescence.fret.accurate", "accurate_fret", "efficiency_uncertainty")
     if acc is None:

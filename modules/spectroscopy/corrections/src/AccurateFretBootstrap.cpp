@@ -72,25 +72,37 @@ void auto_calibrate_bootstrap(AutoCalibration& st, const AutoCalibrateOptions& o
     }
     if (!aa.empty() && !idx_a.empty()) {
         const auto s = positions(s_a, idx_a.size(), o.seed, st.boot_draws);
-        st.boot_delta.push_back(direct_excitation_from_acceptor_only(
-            take(da, idx_a, s), take(aa, idx_a, s), take(dd, idx_a, s), f.alpha, f.bg_dd, f.bg_da,
-            f.bg_aa));
+        st.boot_delta.push_back(direct_excitation_below_stoichiometry(
+            take(dd, idx_a, s), take(da, idx_a, s), take(aa, idx_a, s), f.alpha,
+            st.split.acceptor_cut, st.split_factors,
+            st.removed_da.empty() ? st.removed_da : take(st.removed_da, idx_a, s),
+            st.removed_aa.empty() ? st.removed_aa : take(st.removed_aa, idx_a, s)));
     }
     if (idx_f.empty()) return;
     const auto s = positions(s_f, idx_f.size(), o.seed, st.boot_draws);
-    const std::vector<int> labels = take(st.split.fret_labels, idx_f, s);
-    const std::set<int> uniq(labels.begin(), labels.end());
-    if (!aa.empty() && uniq.size() >= 2) {
-        std::vector<double> est = global_es_correction(take(dd, idx_f, s), take(da, idx_f, s),
-                                                       take(aa, idx_f, s), labels, f.alpha, f.delta);
-        if (std::isfinite(est[0])) st.boot_gamma.push_back(est[0]);
+    // gamma with the estimator (and the populations) its value came from
+    double gamma_es = kNaN, gamma_lt = kNaN;
+    std::vector<int> in_fit;
+    for (int v : s)
+        if (idx_f[v] < st.es_groups.size() && st.es_groups[idx_f[v]] >= 0) in_fit.push_back(v);
+    const std::vector<int> groups = take(st.es_groups, idx_f, in_fit);
+    if (!aa.empty() && std::set<int>(groups.begin(), groups.end()).size() >= 2) {
+        std::vector<double> est = global_es_correction(take(dd, idx_f, in_fit), take(da, idx_f, in_fit),
+                                                       take(aa, idx_f, in_fit), groups, f.alpha, f.delta);
+        gamma_es = est[0];
         if (std::isfinite(est[1])) st.boot_beta.push_back(est[1]);
-    } else if (!st.data_tau.empty() && !st.line_tau_f.empty()) {
-        LifetimeGamma lt = gamma_from_lifetime(
-            take(dd, idx_f, s), take(da, idx_f, s), take(st.data_tau, idx_f, s), st.line_tau_f,
-            st.line_efficiency, aa.empty() ? aa : take(aa, idx_f, s), f, labels, o.min_population);
-        if (std::isfinite(lt.gamma)) st.boot_gamma.push_back(lt.gamma);
     }
+    if ((st.gamma_source == "lifetime" || st.gamma_source == "combined") && !st.data_tau.empty() &&
+        !st.line_tau_f.empty()) {
+        gamma_lt = gamma_from_lifetime(
+            take(dd, idx_f, s), take(da, idx_f, s), take(st.data_tau, idx_f, s), st.line_tau_f,
+            st.line_efficiency, aa.empty() ? aa : take(aa, idx_f, s), f,
+            take(st.split.fret_labels, idx_f, s), o.min_population).gamma;
+    }
+    const double gamma = st.gamma_source == "es" ? gamma_es
+                         : st.gamma_source == "lifetime" ? gamma_lt
+                         : st.gamma_source == "combined" ? 0.5 * (gamma_es + gamma_lt) : kNaN;
+    if (std::isfinite(gamma)) st.boot_gamma.push_back(gamma);
 }
 
 std::vector<double> refine_gamma(const std::vector<double>& g, const std::vector<double>& r,
@@ -123,11 +135,12 @@ std::vector<double> refine_gamma(const std::vector<double>& g, const std::vector
                 continue;
             }
         }
-        data_sigma = boot.size() > 2 ? np_std(boot) : std::abs(gamma_data) * 0.1;
+        data_sigma = boot.size() > 2 ? np_std(boot) : kNaN;
     }
-    data_sigma = std::max(data_sigma, 1e-6);
+    const bool weighted = std::isfinite(data_sigma);
+    if (weighted) data_sigma = std::max(data_sigma, 1e-6);
     double post = gamma_data;
-    if (prior) {
+    if (prior && weighted) {
         const double w_d = 1.0 / (data_sigma * data_sigma);
         const double w_p = 1.0 / (prior_sigma * prior_sigma);
         post = (gamma_data * w_d + gamma_prior * w_p) / (w_d + w_p);

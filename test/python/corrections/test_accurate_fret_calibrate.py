@@ -53,7 +53,9 @@ def test_beta_from_stoichiometry():
     kw = dict(gamma=0.8, alpha=0.07, delta=0.05, bg_dd=0.5, bg_da=0.4, bg_aa=0.3)
     assert tttrlib.beta_from_stoichiometry(dd, da, aa, **kw) == pytest.approx(
         ref.beta_from_stoichiometry(dd, da, aa, **kw), rel=1e-12)
-    assert tttrlib.beta_from_stoichiometry(dd, da, -aa, gamma=1.0) == 1.0
+    # no signal, no beta: NaN, not a number that looks like a result
+    assert np.isnan(tttrlib.beta_from_stoichiometry(dd, da, -aa, gamma=1.0))
+    assert np.isnan(ref.beta_from_stoichiometry(dd, da, -aa, gamma=1.0))
 
 
 @pytest.mark.parametrize("delta", [0.0, 0.05])
@@ -184,6 +186,16 @@ def test_auto_calibrate_reports_whether_the_data_identified_beta():
     assert one["estimated"]["beta"] is False
     assert any("1:1 labelling assumed" in m for m in one["messages"])
     assert tttrlib.auto_calibrate({"i_dd": dd, "i_da": da})["estimated"]["beta"] is False
+
+
+def test_beta_that_cannot_be_determined_keeps_its_value():
+    dd, da, aa = _alex_bursts(0, n_do=0, n_ao=0, fret=((0.45, 400),))
+    # a background above the counts leaves the corrected donor and FRET signal negative
+    got = tttrlib.auto_calibrate({"i_dd": dd, "i_da": da, "i_aa": aa},
+                                 dict(beta=1.7, bg_dd=300.0, bg_da=300.0), dict(n_iterations=1))
+    if got["split"]["counts"]["fret"]:
+        assert any("beta could not be determined" in m for m in got["messages"])
+    assert got["factors"]["beta"] == 1.7 and not got["estimated"]["beta"]
 
 
 def test_auto_calibrate_progress_can_cancel():

@@ -103,7 +103,8 @@ def accurate_fret(i_dd, i_da, i_aa=None, *, factors, uncertainties=None, tau_f=N
             "sigma_distance": dist["sigma"], "deviation": deviation, "populations": pops}
 
 
-def bootstrap(calib, dd, da, aa, tau, line, split, *, n_bootstrap, seed, min_population, **_):
+def bootstrap(calib, dd, da, aa, tau, line, split, *, n_bootstrap, seed, min_population,
+              gamma_source, split_factors, removed, **_):
     out = {k: float("nan") for k in ("alpha", "delta", "gamma", "beta", "r0")}
     if not n_bootstrap or split is None:
         return out
@@ -117,29 +118,32 @@ def bootstrap(calib, dd, da, aa, tau, line, split, *, n_bootstrap, seed, min_pop
                                                             bg_dd=calib.bg_dd, bg_da=calib.bg_da))
         if aa is not None and idx_a.size:
             s = rng.integers(0, idx_a.size, idx_a.size)
-            got["delta"].append(pop.direct_excitation_from_acceptor_only(
-                da[idx_a[s]], aa[idx_a[s]], dd[idx_a[s]], alpha=calib.alpha, bg_dd=calib.bg_dd,
-                bg_da=calib.bg_da, bg_aa=calib.bg_aa))
+            got["delta"].append(pop.direct_excitation_below_stoichiometry(
+                dd[idx_a[s]], da[idx_a[s]], aa[idx_a[s]], split["acceptor_cut"],
+                leakage=calib.alpha, **split_factors,
+                **{k: v[idx_a[s]] for k, v in removed.items()}))
         if idx_f.size:
             s = rng.integers(0, idx_f.size, idx_f.size)
             j = idx_f[s]
             labels = split["fret_labels"][j]
+            gamma = {"es": float("nan"), "lifetime": float("nan")}
             if aa is not None and len(np.unique(labels)) >= 2:
                 est = cal.global_es_correction(dd[j], da[j], aa[j], labels, alpha=calib.alpha,
                                                delta=calib.delta)
-                if np.isfinite(est["gamma"]):
-                    got["gamma"].append(est["gamma"])
+                gamma["es"] = est["gamma"]
                 if np.isfinite(est["beta"]):
                     got["beta"].append(est["beta"])
-            elif tau is not None and line is not None:
+            if gamma_source in ("lifetime", "combined") and tau is not None and line is not None:
                 lt = cal.gamma_from_lifetime(
                     dd[j], da[j], tau[j], line=line, i_aa=None if aa is None else aa[j],
                     alpha=calib.alpha, delta=calib.delta, bg_dd=calib.bg_dd, bg_da=calib.bg_da,
                     bg_aa=calib.bg_aa, labels=labels, min_population=min_population)
-                if np.isfinite(lt["gamma"]):
-                    got["gamma"].append(lt["gamma"])
+                gamma["lifetime"] = lt["gamma"]
+            gamma["combined"] = 0.5 * (gamma["es"] + gamma["lifetime"])
+            if np.isfinite(gamma.get(gamma_source, float("nan"))):
+                got["gamma"].append(gamma[gamma_source])
     for key, values in got.items():
-        if len(values) > 2:
+        if len(values) > 2 and np.std(np.asarray(values, dtype=float)) > 0:
             out[key] = float(np.std(np.asarray(values, dtype=float)))
     return out
 
@@ -180,10 +184,11 @@ def refine_gamma(i_dd, i_da, i_aa, labels, *, alpha, delta, prior=None, data_sig
                     boot.append(gb)
             except Exception:
                 continue
-        data_sigma = float(np.std(boot)) if len(boot) > 2 else abs(gamma_data) * 0.1
-    data_sigma = max(float(data_sigma), 1e-6)
+        data_sigma = float(np.std(boot)) if len(boot) > 2 else float("nan")
+    if np.isfinite(data_sigma):
+        data_sigma = max(float(data_sigma), 1e-6)
     post = gamma_data
-    if prior is not None:
+    if prior is not None and np.isfinite(data_sigma):
         w_d, w_p = 1.0 / data_sigma ** 2, 1.0 / float(prior[1]) ** 2
         post = (gamma_data * w_d + gamma_prior * w_p) / (w_d + w_p)
     return {"gamma_data": gamma_data, "beta": est["beta"], "data_sigma": data_sigma,

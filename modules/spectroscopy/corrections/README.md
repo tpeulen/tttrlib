@@ -26,7 +26,10 @@ Correction utilities for single-molecule fluorescence.
   - `AccurateFretPopulations.h` — `AccurateFretMixture.cpp` (deterministic 1-D
     Gaussian-mixture EM, BIC selection), `AccurateFretPopulations.cpp`
     (`classify_es_populations`, `split_fret_subpopulations`, alpha from
-    donor-only and delta from acceptor-only bursts), `AccurateFretNumerics.cpp`
+    donor-only and delta from acceptor-only bursts),
+    `AccurateFretDirectExcitation.cpp` (`direct_excitation_below_stoichiometry`:
+    delta of bursts selected by S < cut; S contains I_DA, so the plain ratio of
+    the selected bursts is 2-3 % too low), `AccurateFretNumerics.cpp`
     (numpy-exact pairwise sums, quantile, linspace, so the A/B against the
     numpy reference holds to the last bits; these sources build with
     `-ffp-contract=off` for the same reason)
@@ -42,7 +45,9 @@ Correction utilities for single-molecule fluorescence.
     `distance_from_efficiency`; `accurate_fret` with per-population summaries)
     and `AccurateFretBootstrap.cpp` (`auto_calibrate_bootstrap`, one class-wise
     resample whose positions can be injected so a caller reproduces a given
-    bootstrap exactly, otherwise drawn by the counter-based `Random`;
+    bootstrap exactly, otherwise drawn by the counter-based `Random`; an
+    uncertainty that was not determined is NaN, and no prior is combined with
+    such a value;
     `refine_gamma`, the precision-weighted gamma of a labelled FRET sample)
   - `AccurateFretMultiDim.h` — `AccurateFretMixtureNd.cpp` (diagonal-covariance
     Gaussian mixture over standardised columns, missing values marginalised,

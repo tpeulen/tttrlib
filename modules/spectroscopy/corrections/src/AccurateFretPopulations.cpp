@@ -103,6 +103,7 @@ PopulationSplit classify_es_populations(const std::vector<double>& s,
     }
     const double donor_cut = std::max(hi, have_donor_core ? donor_core : hi);
     const double acceptor_cut = std::min(lo, have_acceptor_core ? acceptor_core : lo);
+    out.acceptor_cut = acceptor_cut;
     out.donor_only.assign(n, 0);
     out.acceptor_only.assign(n, 0);
     out.fret.assign(n, 0);

@@ -12,8 +12,11 @@
 #ifndef TTTRLIB_ACCURATEFRET_POPULATIONS_H
 #define TTTRLIB_ACCURATEFRET_POPULATIONS_H
 
+#include <limits>
 #include <string>
 #include <vector>
+
+#include "AccurateFret.h"
 
 namespace tttrlib {
 
@@ -97,6 +100,10 @@ MixtureResult best_gaussian_mixture_1d(
  * other bursts are 0). The multidimensional gating fills it from the
  * mixture's responsibilities; the stoichiometry gating with one-hot rows.
  *
+ * `acceptor_cut` is the stoichiometry below which a burst was taken as
+ * acceptor-only (NaN when the class was not chosen by a cut in S): delta needs
+ * it, see `direct_excitation_below_stoichiometry`.
+ *
  * Density-based gating (`method` "hdbscan") also fills `noise` (bursts HDBSCAN
  * left unclaimed: in no class, excluded from the factors), `cluster_labels`
  * (cluster per burst, -1 for noise, outliers and bursts without a declared
@@ -116,6 +123,7 @@ struct PopulationSplit {
     std::vector<int> fret_labels;
     double threshold_lo = 0.25;
     double threshold_hi = 0.75;
+    double acceptor_cut = std::numeric_limits<double>::quiet_NaN();
     std::string method = "threshold";
     std::vector<double> component_means;
     std::vector<double> component_weights;
@@ -196,7 +204,9 @@ double leakage_from_donor_only(
  * \brief Direct excitation delta of acceptor-only bursts.
  *
  * delta = <i_da - bg_da - alpha (i_dd - bg_dd)> / <i_aa - bg_aa>; the leakage
- * term is dropped when `i_dd` is empty or alpha is 0.
+ * term is dropped when `i_dd` is empty or alpha is 0. For bursts known to be
+ * acceptor-only by other means than I_DA; bursts selected by S < cut give a
+ * delta that is too low, see `direct_excitation_below_stoichiometry`.
  *
  * \return delta, or 0 when the mean acceptor signal is exactly 0.
  */
@@ -204,6 +214,36 @@ double direct_excitation_from_acceptor_only(
     const std::vector<double>& i_da, const std::vector<double>& i_aa,
     const std::vector<double>& i_dd = std::vector<double>(),
     double alpha = 0.0, double bg_dd = 0.0, double bg_da = 0.0, double bg_aa = 0.0
+);
+
+/*!
+ * \brief Direct excitation delta of bursts that were selected by S < s_below.
+ *
+ * S contains I_DA, so the cut keeps the bursts with few direct-excitation
+ * photons and their plain ratio is too low (by 2-3 % for a cut two widths
+ * above the acceptor-only component). Given N = I_DA + I_AA, I_DA is binomial
+ * with the mean delta A + c, where c = alpha F_dd + bg_da and the acceptor
+ * signal A follows from N = (1 + delta) A + c + bg_aa; S < s_below admits it up
+ * to a known count. delta solves
+ * sum(I_DA) = sum(E[I_DA | N, S < s_below; delta]), which holds for a cut at
+ * any place. It does not remove the effect of doubly labelled bursts below the
+ * cut.
+ *
+ * \param i_dd,i_da,i_aa counts of the selected bursts only.
+ * \param alpha the leakage to subtract.
+ * \param s_below the cut; NaN or >= 1: no correction.
+ * \param gate the factors S was computed with when the bursts were selected
+ *        (its backgrounds are also the ones subtracted here).
+ * \param removed_da,removed_aa background counts per burst that were already
+ *        taken off i_da and i_aa (empty: none). They scatter like photons, so
+ *        delta is 1-2 % too low when they are not given.
+ * \return delta; the plain ratio when that is not positive.
+ */
+double direct_excitation_below_stoichiometry(
+    const std::vector<double>& i_dd, const std::vector<double>& i_da,
+    const std::vector<double>& i_aa, double alpha, double s_below, const FretFactors& gate,
+    const std::vector<double>& removed_da = std::vector<double>(),
+    const std::vector<double>& removed_aa = std::vector<double>()
 );
 
 } // namespace tttrlib

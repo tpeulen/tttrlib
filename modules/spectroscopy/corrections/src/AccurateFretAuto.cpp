@@ -46,17 +46,19 @@ std::string fmt4(const char* pattern, double a, double b = 0, double c = 0, doub
 
 bool any(const std::vector<int>& m) { return std::find(m.begin(), m.end(), 1) != m.end(); }
 
-double select_gamma(const std::string& source, double es, double lt, std::vector<std::string>& msg) {
-    if (source == "es") return es;
-    if (source == "lifetime") return lt;
-    if (source == "combined") {
-        std::vector<double> v;
-        if (std::isfinite(es)) v.push_back(es);
-        if (std::isfinite(lt)) v.push_back(lt);
-        return v.empty() ? kNaN : np_mean(v);
+// `used`: the estimator the value comes from ("" when there is none)
+double select_gamma(const std::string& source, double es, double lt, std::string& used,
+                    std::vector<std::string>& msg) {
+    const bool has_es = std::isfinite(es) && source != "lifetime";
+    const bool has_lt = std::isfinite(lt) && source != "es";
+    used = has_es ? "es" : has_lt ? "lifetime" : "";
+    if (source == "combined" && has_es && has_lt) {
+        used = "combined";
+        return np_mean({es, lt});
     }
-    if (std::isfinite(es)) return es;
-    if (std::isfinite(lt)) {
+    if (has_es) return es;
+    if (source == "es" || source == "lifetime" || source == "combined") return has_lt ? lt : kNaN;
+    if (has_lt) {
         msg.push_back("fewer than two FRET populations: gamma taken from the donor "
                       "lifetime and the static FRET line");
         return lt;
@@ -107,6 +109,14 @@ void auto_calibrate_set_dimensions(AutoCalibration& s, const std::vector<double>
         throw std::invalid_argument("auto_calibrate_set_dimensions: columns must be (n_bursts, len(names))");
     s.data_extra = columns;
     s.extra_names = names;
+}
+
+void auto_calibrate_set_removed_background(AutoCalibration& s, const std::vector<double>& removed_da,
+                                           const std::vector<double>& removed_aa) {
+    if (!removed_da.empty()) require_same_length(s.data_dd, removed_da, "auto_calibrate_set_removed_background");
+    if (!removed_aa.empty()) require_same_length(s.data_dd, removed_aa, "auto_calibrate_set_removed_background");
+    s.removed_da = removed_da;
+    s.removed_aa = removed_aa;
 }
 
 namespace {
@@ -293,6 +303,7 @@ bool auto_calibrate_iterate(AutoCalibration& s, const AutoCalibrateOptions& o) {
                                           o.max_fret_populations, o.min_population);
     }
     s.has_split = true;
+    s.split_factors = s.factors;
     update_lifetimes(s, o);
     const PopulationSplit& sp = s.split;
 
@@ -307,9 +318,10 @@ bool auto_calibrate_iterate(AutoCalibration& s, const AutoCalibrateOptions& o) {
     }
     if (alex && any(sp.acceptor_only)) {
         const auto& m = sp.acceptor_only;
-        set_delta(s, o, direct_excitation_from_acceptor_only(pick(da, m), pick(aa, m), pick(dd, m),
-                                                             s.factors.alpha, s.factors.bg_dd,
-                                                             s.factors.bg_da, s.factors.bg_aa));
+        auto removed = [&m](const std::vector<double>& v) { return v.empty() ? v : pick(v, m); };
+        set_delta(s, o, direct_excitation_below_stoichiometry(
+            pick(dd, m), pick(da, m), pick(aa, m), s.factors.alpha, sp.acceptor_cut, s.split_factors,
+            removed(s.removed_da), removed(s.removed_aa)));
         s.estimated_delta = true;
     } else {
         msg.push_back("no acceptor-only population in the data");
@@ -322,6 +334,9 @@ bool auto_calibrate_iterate(AutoCalibration& s, const AutoCalibrateOptions& o) {
     for (size_t b = 0; b < dd.size(); ++b)
         if (fret_only[b]) fl.push_back(sp.fret_labels[b]);
     if (sp.method == "mixture_nd" || sp.method == "hdbscan") fl = es_fit_groups(fl, pick(es.E, fret_only));
+    s.es_groups.assign(dd.size(), -1);
+    for (size_t b = 0, i = 0; b < dd.size(); ++b)
+        if (fret_only[b]) s.es_groups[b] = fl[i++];
     if (alex && fl.size() >= 2 && std::set<int>(fl.begin(), fl.end()).size() >= 2) {
         std::vector<double> est = global_es_correction(pick(dd, fret_only), pick(da, fret_only),
                                                        pick(aa, fret_only), fl, s.factors.alpha,
@@ -341,17 +356,24 @@ bool auto_calibrate_iterate(AutoCalibration& s, const AutoCalibrateOptions& o) {
         s.has_lifetime_gamma = true;
     }
 
-    const double gamma = select_gamma(o.gamma_source, s.gamma_es, s.gamma_lifetime, msg);
+    const double gamma = select_gamma(o.gamma_source, s.gamma_es, s.gamma_lifetime, s.gamma_source, msg);
     s.estimated_gamma = std::isfinite(gamma) && gamma > 0;
+    if (!s.estimated_gamma) s.gamma_source.clear();
     if (s.estimated_gamma) set_gamma(s, o, std::min(std::max(gamma, 0.01), 100.0));
     s.estimated_beta = std::isfinite(beta_es) && beta_es > 0;
     if (s.estimated_beta) {
         set_beta(s, o, beta_es);
     } else if (alex && o.assume_one_to_one && any(sp.fret)) {
-        set_beta(s, o, beta_from_stoichiometry(pick(dd, sp.fret), pick(da, sp.fret),
-                                               pick(aa, sp.fret), s.factors));
-        msg.push_back("only one FRET population: beta defined by centring it at S = 0.5 "
-                      "(1:1 labelling assumed)");
+        const double beta = beta_from_stoichiometry(pick(dd, sp.fret), pick(da, sp.fret),
+                                                    pick(aa, sp.fret), s.factors);
+        if (std::isfinite(beta)) {
+            set_beta(s, o, beta);
+            msg.push_back("only one FRET population: beta defined by centring it at S = 0.5 "
+                          "(1:1 labelling assumed)");
+        } else {
+            msg.push_back("beta could not be determined: the FRET bursts have no signal left after "
+                          "the corrections; it keeps its current value");
+        }
     }
 
     const std::vector<double> current = {s.factors.alpha, s.factors.delta, s.factors.gamma, s.factors.beta};
@@ -374,13 +396,14 @@ void auto_calibrate_finish(AutoCalibration& s, const AutoCalibrateOptions& o) {
                                   "was used, tau_D(0) = %.3f ns from the ", s.tau_d0) + s.tau_d0_source);
     s.messages.insert(s.messages.end(), s.iteration_messages.begin(), s.iteration_messages.end());
     s.gamma_data = s.factors.gamma;
-    // bootstrap spread, where there were more than two resampled values
+    // bootstrap spread, where there were more than two resampled values that differ;
+    // otherwise the uncertainty stays NaN: not determined
     const std::vector<double>* boots[4] = {&s.boot_alpha, &s.boot_delta, &s.boot_gamma, &s.boot_beta};
     double* sigmas[4] = {&s.sigma_alpha, &s.sigma_delta, &s.sigma_gamma, &s.sigma_beta};
     for (int k = 0; k < 4; ++k)
-        if (boots[k]->size() > 2) *sigmas[k] = np_std(*boots[k]);
-    if (!std::isfinite(s.sigma_gamma))
-        s.sigma_gamma = s.has_lifetime_gamma ? s.gamma_lifetime_sigma : kNaN;
+        if (boots[k]->size() > 2 && np_std(*boots[k]) > 0) *sigmas[k] = np_std(*boots[k]);
+    if (!std::isfinite(s.sigma_gamma) && s.gamma_source == "lifetime" && s.gamma_lifetime_sigma > 0)
+        s.sigma_gamma = s.gamma_lifetime_sigma;
     if (o.use_priors) {
         struct Item { const char* name; double mu, sp; bool est; double* sigma; int which; };
         Item items[3] = {
@@ -394,7 +417,7 @@ void auto_calibrate_finish(AutoCalibration& s, const AutoCalibrateOptions& o) {
                 if (it.which == 0) set_gamma(s, o, v); else if (it.which == 1) set_alpha(s, o, v); else set_delta(s, o, v);
             };
             const bool has_prior = std::isfinite(it.sp) && it.sp >= 0 && std::isfinite(it.mu);
-            double sigma_d = *it.sigma;
+            const double sigma_d = *it.sigma;
             if (!has_prior) {
                 if (!it.est)
                     s.messages.push_back(std::string(it.name) + " was neither identified by the data nor "
@@ -410,7 +433,12 @@ void auto_calibrate_finish(AutoCalibration& s, const AutoCalibrateOptions& o) {
                 continue;
             }
             const double v = *value;
-            if (!std::isfinite(sigma_d) || sigma_d <= 0) sigma_d = std::max(std::abs(v) * 0.1, 1e-6);
+            if (!std::isfinite(sigma_d)) {
+                s.messages.push_back(std::string(it.name) + fmt4(": data %.4f kept; its uncertainty was "
+                                     "not determined, so the light-path prior %.4f \xC2\xB1 %.4f is not "
+                                     "combined with it", v, it.mu, it.sp));
+                continue;
+            }
             const double w_d = 1.0 / (sigma_d * sigma_d);
             const double sp = std::max(it.sp, 1e-9);
             const double w_p = 1.0 / (sp * sp);
@@ -422,6 +450,17 @@ void auto_calibrate_finish(AutoCalibration& s, const AutoCalibrateOptions& o) {
         }
     }
     s.gamma_posterior = s.factors.gamma;
+    std::string unknown;
+    auto note = [&unknown](const char* name, bool value, double sigma) {
+        if (value && !std::isfinite(sigma)) unknown += (unknown.empty() ? "" : ", ") + std::string(name);
+    };
+    note("gamma", s.estimated_gamma, s.sigma_gamma);
+    note("alpha", s.estimated_alpha, s.sigma_alpha);
+    note("delta", s.estimated_delta, s.sigma_delta);
+    note("beta", s.has_split && !s.data_aa.empty(), s.sigma_beta);
+    if (!unknown.empty())
+        s.messages.push_back("uncertainty not determined: " + unknown + " (reported as NaN; the errors of "
+                             "E and of the distances do not contain it)");
 
     // the final summary per FRET sub-population, with the adopted uncertainties
     std::vector<int> labels(s.data_dd.size(), -1);

@@ -21,6 +21,19 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+- **Changed: accurate FRET, delta is 2-3 % higher and its uncertainty covers the true value.** The
+  acceptor-only bursts are selected by S < cut, and S contains the direct-excitation photons that delta
+  averages: the cut removed the bursts with many of them. `auto_calibrate` now corrects for the cut
+  (`direct_excitation_below_stoichiometry`, new). In 12 simulated measurements delta was 2.6 % low and
+  its 1-sigma interval held the true value in 37 % of the cases. The class itself is unchanged.
+  Background that a caller takes off burst by burst is now given as `removed_da` / `removed_aa`: it is not
+  subtracted again, but the counts scatter with it, and delta is 1-2 % too low without it.
+- **Changed: accurate FRET, an uncertainty that was not determined is NaN.** Without a bootstrap the
+  priors were combined with an assumed 10 % error of the data, and the error of a gamma from the 1/S
+  against E line was the spread of the lifetime gammas. Now `uncertainties` holds NaN, the prior is not
+  combined with such a value, and `messages` names the factors. The bootstrap repeats the estimator
+  gamma was taken from. `refine_gamma` follows the same rule, and `beta_from_stoichiometry` returns NaN
+  without signal (it was 1.0).
 - **Fixed: the newest object of a `.pto` file could be taken for an older one** (ptolib v0.3.2-33). After
   opening a file `objects()`, `find()` and `find_all()` followed the position in the file; an object
   written into freed space stood before an older one of the same name, and a reader that takes the

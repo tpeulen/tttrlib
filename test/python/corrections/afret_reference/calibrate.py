@@ -76,8 +76,8 @@ def beta_from_stoichiometry(i_dd, i_da, i_aa, *, gamma, alpha=0.0, delta=0.0, bg
     num = float(np.mean(gamma * f_dd + f_da))
     den = float(np.mean(f_aa))
     t = float(np.clip(target, 1e-6, 1.0 - 1e-6))
-    if num <= 0 or den <= 0:
-        return 1.0
+    if not num > 0 or not den > 0:
+        return float("nan")
     return float(den / (num * (1.0 / t - 1.0)))
 
 
@@ -114,6 +114,15 @@ def gamma_from_lifetime(i_dd, i_da, tau_f, *, line, i_aa=None, alpha=0.0, delta=
     sigma = float(np.sqrt(float(np.sum(w * (v - gamma) ** 2) / np.sum(w)) / v.size)) \
         if v.size > 1 else float("nan")
     return {"gamma": gamma, "sigma": sigma, "populations": entries}
+
+
+def gamma_source_used(source, est):
+    """The estimator `_select_gamma` takes the value from: es, lifetime, combined or ''."""
+    has_es = np.isfinite(est.get("es", float("nan"))) and source != "lifetime"
+    has_lt = np.isfinite(est.get("lifetime", float("nan"))) and source != "es"
+    if source == "combined" and has_es and has_lt:
+        return "combined"
+    return "es" if has_es else "lifetime" if has_lt else ""
 
 
 def _select_gamma(source, est, messages):
@@ -155,8 +164,10 @@ def _combine(calib, data_sigma, estimated, messages):
                             f"{mu:.4f} ± {sigma_p:.4f} is used")
             continue
         value = float(getattr(calib, name))
-        if not np.isfinite(sigma_d) or sigma_d <= 0:
-            sigma_d = max(abs(value) * 0.1, 1e-6)
+        if not np.isfinite(sigma_d):
+            messages.append(f"{name}: data {value:.4f} kept; its uncertainty was not determined, so "
+                            f"the light-path prior {mu:.4f} ± {sigma_p:.4f} is not combined with it")
+            continue
         w_d, w_p = 1.0 / sigma_d ** 2, 1.0 / max(sigma_p, 1e-9) ** 2
         setattr(calib, name, float((value * w_d + mu * w_p) / (w_d + w_p)))
         out["sigma"][name] = float(np.sqrt(1.0 / (w_d + w_p)))

@@ -283,6 +283,7 @@ def _afret_split_dict(r):
         "fret": fret,
         "fret_labels": fret_labels,
         "thresholds": (float(r.threshold_lo), float(r.threshold_hi)),
+        "acceptor_cut": float(r.acceptor_cut),
         "method": str(r.method),
         "components": components,
         "fret_probabilities": (np.asarray(r.fret_probabilities, dtype=float).reshape(-1, n_fret)
@@ -319,7 +320,8 @@ def classify_es_populations(stoichiometry, efficiency=None, *, donor_only_above=
     dict
         ``{"donor_only", "acceptor_only", "fret"}`` boolean masks,
         ``"fret_labels"`` (-1 outside the FRET class), ``"thresholds"``
-        ``(lo, hi)``, ``"method"``, ``"components"`` and ``"counts"``.
+        ``(lo, hi)``, ``"acceptor_cut"`` (bursts below it are acceptor-only),
+        ``"method"``, ``"components"`` and ``"counts"``.
     """
     s = _afret_vec(stoichiometry)
     e = [] if efficiency is None else _afret_vec(efficiency)
@@ -346,11 +348,48 @@ def leakage_from_donor_only(i_dd, i_da, *, bg_dd=0.0, bg_da=0.0):
 
 def direct_excitation_from_acceptor_only(i_da, i_aa, i_dd=None, *, alpha=0.0, bg_dd=0.0,
                                          bg_da=0.0, bg_aa=0.0):
-    """Direct excitation ``delta = <i_da - bg_da - alpha (i_dd - bg_dd)> / <i_aa - bg_aa>``."""
+    """Direct excitation ``delta = <i_da - bg_da - alpha (i_dd - bg_dd)> / <i_aa - bg_aa>``.
+
+    For bursts known to be acceptor-only by other means than ``i_da``. Bursts selected by
+    ``S < cut`` give a delta that is too low: :func:`direct_excitation_below_stoichiometry`.
+    """
     dd = [] if i_dd is None else _afret_vec(i_dd)
     return float(_afret_direct_excitation_from_acceptor_only(
         _afret_vec(i_da), _afret_vec(i_aa), dd, float(alpha), float(bg_dd), float(bg_da),
         float(bg_aa)))
+
+
+def direct_excitation_below_stoichiometry(i_dd, i_da, i_aa, s_below, *, gamma=1.0, alpha=0.0,
+                                          beta=1.0, delta=0.0, bg_dd=0.0, bg_da=0.0, bg_aa=0.0,
+                                          leakage=None, removed_da=None, removed_aa=None):
+    """Direct excitation delta of the acceptor-only bursts selected by ``S < s_below``.
+
+    ``S`` contains ``i_da``: the cut removes the bursts with many direct-excitation photons,
+    and the plain ratio of the rest is too low. Here delta solves
+    ``sum(i_da) = sum(E[i_da | i_da + i_aa, S < s_below; delta])`` with binomial counts, for a
+    cut at any place.
+
+    Parameters
+    ----------
+    i_dd, i_da, i_aa : array_like
+        Counts of the selected bursts only.
+    s_below : float
+        The cut (``classify_es_populations(...)["acceptor_cut"]``); NaN: no correction.
+    gamma, alpha, beta, delta, bg_dd, bg_da, bg_aa : float
+        The factors ``S`` was computed with when the bursts were selected.
+    leakage : float, optional
+        The leakage to subtract from ``i_da``; ``alpha`` when not given.
+    removed_da, removed_aa : array_like, optional
+        Background counts per burst that were already taken off ``i_da`` and ``i_aa``. They
+        scatter like photons: delta is 1-2 % too low when they are not given.
+    """
+    f = _afret_factors(gamma=gamma, alpha=alpha, beta=beta, delta=delta, bg_dd=bg_dd, bg_da=bg_da,
+                       bg_aa=bg_aa)
+    return float(_afret_direct_excitation_below_stoichiometry(
+        _afret_vec(i_dd), _afret_vec(i_da), _afret_vec(i_aa),
+        float(alpha if leakage is None else leakage), float(s_below), f,
+        [] if removed_da is None else _afret_vec(removed_da),
+        [] if removed_aa is None else _afret_vec(removed_aa)))
 
 
 def global_es_correction(i_dd, i_da, i_aa, labels, *, alpha=0.0, delta=0.0):
@@ -370,7 +409,7 @@ def global_es_correction(i_dd, i_da, i_aa, labels, *, alpha=0.0, delta=0.0):
 
 def beta_from_stoichiometry(i_dd, i_da, i_aa, *, gamma, alpha=0.0, delta=0.0, bg_dd=0.0,
                             bg_da=0.0, bg_aa=0.0, target=0.5):
-    """beta that centres one 1:1-labelled population at ``S = target`` (1.0 without signal)."""
+    """beta that centres one 1:1-labelled population at ``S = target`` (NaN without signal)."""
     f = _afret_factors(gamma=gamma, alpha=alpha, delta=delta, bg_dd=bg_dd, bg_da=bg_da, bg_aa=bg_aa)
     return float(_afret_beta_from_stoichiometry(_afret_vec(i_dd), _afret_vec(i_da),
                                                 _afret_vec(i_aa), f, float(target)))

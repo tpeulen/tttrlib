@@ -46,7 +46,7 @@ std::vector<double> global_es_correction(
  * \brief beta that centres one doubly labelled population at S = target.
  *
  * beta = \<F_aa\> / (\<gamma F_dd + F_da\> (1/t - 1)), t = target clipped to
- * [1e-6, 1 - 1e-6]; 1 when either mean is not positive. The fallback when
+ * [1e-6, 1 - 1e-6]; NaN when either mean is not positive. The fallback when
  * the 1/S vs E fit has fewer than two populations; it assumes 1:1 labelling.
  */
 double beta_from_stoichiometry(
@@ -231,7 +231,7 @@ struct FretPopulation {
  * \brief State and result of the automatic calibration.
  *
  * `factors` are the current (after `finish`: final) factors. `sigma_*` are
- * standard uncertainties (NaN when not estimated). `gamma_*` are the gamma
+ * standard uncertainties (NaN when not determined; never a guess). `gamma_*` are the gamma
  * estimates of the last pass: E-S fit, lifetime line (and its spread),
  * data value adopted, light-path prior mean and posterior. `estimated_*`
  * say whether the data identified that factor. `split` is the last
@@ -250,8 +250,14 @@ struct AutoCalibration {
     /// beta came from the 1/S = Omega + Sigma*E fit over >= 2 FRET populations (false when it
     /// was kept, or set by the 1:1-labelling assumption from a single population)
     bool estimated_beta = false;
+    /// the estimator gamma was taken from: "es", "lifetime", "combined" (their mean) or "" (kept)
+    std::string gamma_source;
     PopulationSplit split;
     bool has_split = false;
+    /// the factors E and S were computed with when `split` was made
+    FretFactors split_factors;
+    /// per burst: its population in the 1/S vs E fit (-1: not in the fit)
+    std::vector<int> es_groups;
     int iterations = 0;
     bool converged = false;
     bool cancelled = false;
@@ -259,6 +265,8 @@ struct AutoCalibration {
     std::vector<std::string> iteration_messages;
     std::vector<double> previous;
     std::vector<double> data_dd, data_da, data_aa, data_tau;
+    /// background counts per burst already taken off data_da / data_aa (empty: none)
+    std::vector<double> removed_da, removed_aa;
     std::vector<double> boot_alpha, boot_delta, boot_gamma, boot_beta;
     int boot_resamples = 0;
     unsigned long long boot_draws = 0;
@@ -298,10 +306,25 @@ void auto_calibrate_set_dimensions(
 );
 
 /*!
+ * \brief Say which background counts were taken off i_da and i_aa per burst.
+ *
+ * Nothing is subtracted here. The counts of a burst scatter with the photons
+ * that were detected, background included, and delta needs that
+ * (`direct_excitation_below_stoichiometry`).
+ *
+ * \throws std::invalid_argument on a size mismatch (empty: none removed).
+ */
+void auto_calibrate_set_removed_background(
+    AutoCalibration& state, const std::vector<double>& removed_da,
+    const std::vector<double>& removed_aa
+);
+
+/*!
  * \brief One self-consistency pass: correct, classify, re-estimate.
  *
  * Corrects E/S with the current factors, classifies the bursts, sets alpha
- * from the donor-only and delta from the acceptor-only class, gamma from the
+ * from the donor-only and delta from the acceptor-only class (corrected for
+ * the class's cut in S, which contains I_DA), gamma from the
  * source chosen by `gamma_source`, and beta from the 1/S vs E fit, or from
  * S = 0.5 when there is a single FRET population and `assume_one_to_one`.
  *
@@ -315,10 +338,14 @@ bool auto_calibrate_iterate(AutoCalibration& state, const AutoCalibrateOptions& 
 void auto_calibrate_cancel(AutoCalibration& state);
 
 /*!
- * \brief Close the run: keep the last pass's messages, fall back to the
- * lifetime spread for sigma_gamma, and combine gamma/alpha/delta with their
- * light-path priors (precision-weighted; a factor the data did not identify
- * takes the prior value and width).
+ * \brief Close the run: keep the last pass's messages, take the uncertainties
+ * from the bootstrap (for a gamma from the lifetimes, without one, the spread
+ * over the populations), and combine gamma/alpha/delta with their light-path
+ * priors (precision-weighted).
+ *
+ * A factor the data did not identify takes the prior value and width. A data
+ * value whose uncertainty was not determined cannot be weighted: it is kept,
+ * the prior is not combined with it, and the messages say so.
  */
 void auto_calibrate_finish(AutoCalibration& state, const AutoCalibrateOptions& options);
 

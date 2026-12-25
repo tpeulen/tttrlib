@@ -10,6 +10,8 @@ is inlined here with the same numpy operations, including the width update
 `((resp * diff) ** 2).sum(axis=0) / Nk`.
 """
 import numpy as np
+from scipy.optimize import brentq
+from scipy.special import betainc
 
 _TINY = np.finfo(float).tiny
 
@@ -193,7 +195,8 @@ def classify_es_populations(stoichiometry, efficiency=None, *, donor_only_above=
         except Exception:
             used = "threshold"
     donor_only = finite & (s > max(hi, donor_core if donor_core is not None else hi))
-    acceptor_only = finite & (s < min(lo, acceptor_core if acceptor_core is not None else lo))
+    acceptor_cut = min(lo, acceptor_core if acceptor_core is not None else lo)
+    acceptor_only = finite & (s < acceptor_cut)
     fret = finite & ~(s > hi) & ~(s < lo)
     if np.count_nonzero(donor_only) < min_population:
         donor_only = np.zeros_like(donor_only)
@@ -207,8 +210,8 @@ def classify_es_populations(stoichiometry, efficiency=None, *, donor_only_above=
     elif np.any(fret):
         fret_labels[fret] = 0
     return {"donor_only": donor_only, "acceptor_only": acceptor_only, "fret": fret,
-            "fret_labels": fret_labels, "thresholds": (lo, hi), "method": used,
-            "components": components}
+            "fret_labels": fret_labels, "thresholds": (lo, hi), "acceptor_cut": acceptor_cut,
+            "method": used, "components": components}
 
 
 def leakage_from_donor_only(i_dd, i_da, *, bg_dd=0.0, bg_da=0.0):
@@ -226,3 +229,45 @@ def direct_excitation_from_acceptor_only(i_da, i_aa, i_dd=None, *, alpha=0.0, bg
         f_da = f_da - alpha * (np.asarray(i_dd, dtype=float) - bg_dd)
     denom = float(np.mean(f_aa))
     return float(np.mean(f_da) / denom) if denom != 0 else 0.0
+
+
+def direct_excitation_below_stoichiometry(i_dd, i_da, i_aa, s_below, *, leakage, gamma=1.0,
+                                          alpha=0.0, beta=1.0, delta=0.0, bg_dd=0.0, bg_da=0.0,
+                                          bg_aa=0.0, removed_da=0.0, removed_aa=0.0):
+    """delta of the bursts with S < s_below (S from gamma, alpha, beta, delta and bg_*).
+
+    Given n = I_DA + I_AA, I_DA is binomial and the cut admits up to `top` of the n counts;
+    the root of sum(I_DA) = sum(E[I_DA | I_DA <= top]) by bracketing.
+    """
+    dd, x, y = (np.asarray(v, dtype=float) for v in (i_dd, i_da, i_aa))
+    plain = direct_excitation_from_acceptor_only(x, y, dd, alpha=leakage, bg_dd=bg_dd,
+                                                 bg_da=bg_da, bg_aa=bg_aa)
+    if not s_below < 1 or not plain > 0:
+        return plain
+    # the counts as detected
+    b_da, b_aa = (np.broadcast_to(np.asarray(v, dtype=float), x.shape) for v in (removed_da, removed_aa))
+    x, y, b_da, b_aa, f_dd = x + b_da, y + b_aa, b_da + bg_da, b_aa + bg_aa, dd - bg_dd
+    m = x + y > 0
+    x, y, b_da, b_aa, f_dd = (v[m] for v in (x, y, b_da, b_aa, f_dd))
+    whole = (np.abs(x - np.round(x)) < 1e-6) & (np.abs(y - np.round(y)) < 1e-6)
+    x, y = np.where(whole, np.round(x), x), np.where(whole, np.round(y), y)
+    n, k = x + y, s_below / (1 - s_below) / beta
+    if not 1 + delta + k > 0:
+        return plain
+    limit = ((delta + k) * (n - b_aa) + b_da + (alpha - gamma) * f_dd) / (1 + delta + k)
+    top = np.maximum(np.where(whole, np.maximum(np.ceil(limit) - 1, x), limit - 0.5), 0)
+    a, cut = np.where(top < n, n - top, 1.0), top < n
+    c = leakage * f_dd + b_da
+
+    def excess(d):
+        # acceptor signal a of a burst with n counts: (1 + d) a + c + b_aa = n
+        p = np.clip((d / (1 + d) * (n - c - b_aa) + c) / n, 1e-9, 1 - 1e-9)
+        q = 1 - p
+        below = np.where(cut, betainc(a, top + 1, q), 1.0)
+        fewer = np.where(cut, np.where(top > 0, betainc(a, np.maximum(top, 1e-300), q), 0.0), 1.0)
+        return float(np.sum(x - n * p * fewer / below))
+
+    hi = plain * 1.01
+    while excess(hi) > 0:
+        hi *= 1.5
+    return float(brentq(excess, plain / 2, hi, xtol=1e-15, rtol=1e-14))

@@ -130,14 +130,23 @@ def auto_calibrate(columns, constants=None, options=None, progress=None):
     class, gamma and beta from the ``1/S`` vs ``E`` line over the FRET
     sub-populations (or gamma from the donor lifetime and a static FRET line,
     and beta from ``S = 0.5``), and finally combine gamma/alpha/delta with
-    their light-path priors.
+    their light-path priors. delta is corrected for the cut in S that selects
+    the acceptor-only bursts (:func:`direct_excitation_below_stoichiometry`).
+
+    Uncertainties come from the bootstrap (``n_bootstrap``). One that was not
+    determined is NaN; a prior is then not combined with the data value, and
+    ``messages`` names the factor.
 
     Parameters
     ----------
     columns : mapping
         Per-burst arrays: ``"i_dd"``, ``"i_da"`` and optionally ``"i_aa"``
         (acceptor excitation; without it every burst is taken to be doubly
-        labelled) and ``"tau_f"`` (donor lifetime, ns).
+        labelled) and ``"tau_f"`` (donor lifetime, ns). Background that was
+        taken off ``i_da`` / ``i_aa`` burst by burst is given, in counts, as
+        ``"removed_da"`` / ``"removed_aa"`` (nothing is subtracted again; delta
+        needs the scatter of the detected counts). Do not cut negative
+        differences at 0: that biases every factor.
     constants : mapping, optional
         Starting factors ``gamma, alpha, beta, delta, bg_dd, bg_da, bg_aa, r0``
         (``Bg_DD``/``R0`` spellings accepted) and ``"priors"``:
@@ -168,7 +177,7 @@ def auto_calibrate(columns, constants=None, options=None, progress=None):
     Returns
     -------
     dict
-        ``factors``, ``uncertainties`` (NaN when not estimated),
+        ``factors``, ``uncertainties`` (NaN when not determined),
         ``gamma_estimates`` (``es``, ``lifetime``, ``prior``, ``data``,
         ``posterior``), ``estimated`` (which factors the data identified),
         ``split`` (masks, FRET labels, cuts; ``noise`` for HDBSCAN),
@@ -183,6 +192,8 @@ def auto_calibrate(columns, constants=None, options=None, progress=None):
     tau = vec("tau_f") if columns.get("tau_f") is not None else vec("tau_d")
     st = _afret_auto_calibrate_start(vec("i_dd"), vec("i_da"), vec("i_aa"), tau,
                                      _afret_factors_from(constants), o)
+    if columns.get("removed_da") is not None or columns.get("removed_aa") is not None:
+        _afret_auto_calibrate_set_removed_background(st, vec("removed_da"), vec("removed_aa"))
     extra = [d for d in (options.get("dimensions") or []) if d not in ("S", "E")]
     if extra:
         np = _afret_np()
@@ -332,6 +343,9 @@ def refine_gamma(i_dd, i_da, i_aa, labels, *, alpha=0.0, delta=0.0, prior=None, 
 
     ``indices`` (``(n_bootstrap, n_bursts)``) makes the bootstrap of the data
     uncertainty reproducible from outside; tttrlib's generator otherwise.
+    Without ``data_sigma`` and with fewer than three usable resamples
+    ``data_sigma`` is NaN and the prior is not combined: ``gamma_posterior``
+    is ``gamma_data``.
 
     Returns
     -------
