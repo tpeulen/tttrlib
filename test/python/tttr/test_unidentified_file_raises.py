@@ -33,6 +33,14 @@ class TestUnidentifiedFileRaises(unittest.TestCase):
         with self.assertRaises(Exception):
             tttrlib.TTTR(str(self.tmp / "does_not_exist.ptu"))
 
+    def test_a_missing_file_raises_also_when_its_type_is_named(self):
+        """This used to print a warning and give a TTTR without events."""
+        missing = str(self.tmp / "does_not_exist.spc")
+        for args in (("SPC-130",), ("SPC-130", True), (2,), ("SM", "", True)):
+            with self.subTest(args=args), self.assertRaisesRegex(Exception, "does not exist"):
+                tttrlib.TTTR(missing, *args)
+        self.assertEqual(len(tttrlib.TTTR(missing, "SPC-130", False)), 0)
+
     def test_the_message_says_what_failed_and_how_to_proceed(self):
         p = self.tmp / "mystery.dat"
         p.write_bytes(b"\x00\x01\x02\x03" * 256)

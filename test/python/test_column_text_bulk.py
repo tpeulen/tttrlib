@@ -10,7 +10,7 @@ what the per-row calls gave.
 """
 import os
 import sys
-from pathlib import Path
+from pathlib import PurePosixPath
 
 import numpy as np
 
@@ -42,7 +42,7 @@ def test_text_written_in_bulk_is_the_column_push_string_makes():
 
 def test_objects_are_written_as_their_text_and_a_list_works_too():
     s = tttrlib.DataStore("o")
-    s.add("p", np.array([Path("/a/b.ptu"), Path("/a/c.ptu"), Path("/a/b.ptu")], dtype=object))
+    s.add("p", np.array([PurePosixPath(p) for p in ("/a/b.ptu", "/a/c.ptu", "/a/b.ptu")], dtype=object))
     s.add("l", ["x", "y", "x", "x"][:3])
     assert [s["p"].string_at(i) for i in range(3)] == ["/a/b.ptu", "/a/c.ptu", "/a/b.ptu"]
     assert list(s["l"].dictionary()) == ["x", "y"]
