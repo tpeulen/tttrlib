@@ -283,6 +283,8 @@ jobs:
             https://www.peulen.xyz/downloads/tttr-data/bh/bh_spc132.spc
           curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/bh/bh_spc630_256.spc \
             https://www.peulen.xyz/downloads/tttr-data/bh/bh_spc630_256.spc
+          curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/bh/bh_spcqc004.set \
+            https://www.peulen.xyz/downloads/tttr-data/bh/bh_spcqc004.set
           curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/imaging/pq/ht3/pq_ht3_clsm.ht3 \
             https://www.peulen.xyz/downloads/tttr-data/imaging/pq/ht3/pq_ht3_clsm.ht3
           curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/pq/ptu/pq_ptu_hh_t3.ptu \
@@ -362,13 +364,9 @@ jobs:
           mkdir -p ext/java/pkg/src/main/resources/native/linux-x86-64
           cp build/java/java-pkg/native/libtttrlibjni.so \
              ext/java/pkg/src/main/resources/native/linux-x86-64/
-      # The four files the conformance cases name. A missing one skips its cases
+      # The files the conformance cases name. A missing one skips its cases
       # with a reason rather than failing, so a silent gap is easy to acquire --
       # keep this list in step with `data:` in test/conformance/cases/*.json.
-      # One case is knowingly not covered here: stream.the_whole_set_sidecar_not
-      # _five_tags needs bh/bh_spcqc004.set, which is not on the mirror. The
-      # sidecar parser itself IS exercised in CI, by a case that writes its own
-      # .set (stream.the_set_sidecar_parses_into_sections).
       - name: Download reference test data
         run: |
           mkdir -p tttr-data/bh tttr-data/imaging/pq/ht3 tttr-data/pq/ptu
@@ -376,6 +374,8 @@ jobs:
             https://www.peulen.xyz/downloads/tttr-data/bh/bh_spc132.spc
           curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/bh/bh_spc630_256.spc \
             https://www.peulen.xyz/downloads/tttr-data/bh/bh_spc630_256.spc
+          curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/bh/bh_spcqc004.set \
+            https://www.peulen.xyz/downloads/tttr-data/bh/bh_spcqc004.set
           curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/imaging/pq/ht3/pq_ht3_clsm.ht3 \
             https://www.peulen.xyz/downloads/tttr-data/imaging/pq/ht3/pq_ht3_clsm.ht3
           curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/pq/ptu/pq_ptu_hh_t3.ptu \
@@ -446,6 +446,8 @@ jobs:
             https://www.peulen.xyz/downloads/tttr-data/bh/bh_spc132.spc
           curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/bh/bh_spc630_256.spc \
             https://www.peulen.xyz/downloads/tttr-data/bh/bh_spc630_256.spc
+          curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/bh/bh_spcqc004.set \
+            https://www.peulen.xyz/downloads/tttr-data/bh/bh_spcqc004.set
           curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/imaging/pq/ht3/pq_ht3_clsm.ht3 \
             https://www.peulen.xyz/downloads/tttr-data/imaging/pq/ht3/pq_ht3_clsm.ht3
           curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/pq/ptu/pq_ptu_hh_t3.ptu \
@@ -549,6 +551,8 @@ jobs:
             https://www.peulen.xyz/downloads/tttr-data/bh/bh_spc132.spc
           curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/bh/bh_spc630_256.spc \
             https://www.peulen.xyz/downloads/tttr-data/bh/bh_spc630_256.spc
+          curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/bh/bh_spcqc004.set \
+            https://www.peulen.xyz/downloads/tttr-data/bh/bh_spcqc004.set
           curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/imaging/pq/ht3/pq_ht3_clsm.ht3 \
             https://www.peulen.xyz/downloads/tttr-data/imaging/pq/ht3/pq_ht3_clsm.ht3
           curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -fsSL -o tttr-data/pq/ptu/pq_ptu_hh_t3.ptu \

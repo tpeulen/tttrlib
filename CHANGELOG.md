@@ -42,6 +42,8 @@ a later one changed or removed.
 
 - **Fixed: `write_table` into a .pto container saves the table.** It returned `True` and the container
   had no such object. Test: `test/python/test_pto_table_write.py`.
+- **Fixed: a text file is no longer taken for a Becker & Hickl SPC-QC file.** About half of the
+  text files tried were read as a few photons instead of raising the error for an unknown format.
 - **Fixed: iterating a `CLSMImage` ends after its last frame.** `for frame in image` and `image[n]`
   beyond the frames read past the end and crashed; `image[n]` now raises `IndexError`. Test:
   `test/python/clsm/test_CLSM_frame_access.py`.

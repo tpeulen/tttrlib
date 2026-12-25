@@ -42,6 +42,11 @@ OVERFLOW = 0x80000000
 QC_SPC = settings.get("spcqc_filename", "")
 QC_SET = settings.get("spcqc_set_filename", "")
 QC_AVAILABLE = DATA_AVAILABLE and os.path.exists(QC_SPC)
+FULL_SPC = settings.get("spcqc_full_filename", "")
+FULL_SDT = settings.get("spcqc_full_sdt_filename", "")
+FULL_AVAILABLE = (
+    DATA_AVAILABLE and os.path.exists(FULL_SPC) and os.path.exists(FULL_SDT)
+)
 
 
 def _record(macro_time_low, micro_time, channel, routing=0, event=0):
@@ -485,6 +490,66 @@ class TestBHSPCQCReferenceData(unittest.TestCase):
             np.testing.assert_array_equal(
                 back.routing_channels, self.data.routing_channels
             )
+
+
+def _sdt_blocks(path):
+    """``(block type, channel, 32-bit counts)`` of every data block of an SPCM ".sdt"."""
+    with open(path, "rb") as fp:
+        raw = fp.read()
+    offset, n_blocks = struct.unpack_from("<ih", raw, 14)
+    blocks = []
+    for _ in range(n_blocks):
+        _, data, following, kind, channel, _, size = struct.unpack_from("<hiiHhII", raw, offset)
+        blocks.append((kind, channel, np.frombuffer(raw[data:data + size], "<u4").astype(np.int64)))
+        offset = following
+    return blocks
+
+
+@unittest.skipUnless(FULL_AVAILABLE, "full SPC-QC recording not available")
+class TestBHSPCQCFullRecording(unittest.TestCase):
+    """A whole SPC-QC-004 measurement (105 s, 13 million records) against SPCM's own results.
+
+    SPCM stores the decay curve and the 1 ms intensity trace of every channel in the ".sdt" it
+    writes next to the ".spc". All decay bins must agree, and the whole trace.
+    """
+
+    DECAY, TRACE = 0x109, 0x159
+    #: 1 ms in macro time units: SPCM bins the trace in whole clock ticks.
+    TICKS = round(1e-3 / (MT_CLOCK_FS * 1e-15))
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = tttrlib.TTTR(FULL_SPC)
+        cls.blocks = _sdt_blocks(FULL_SDT)
+
+    def test_detected_as_spc_qc(self):
+        self.assertEqual(self.data.get_tttr_container_type(), "SPC-QC")
+        self.assertEqual(
+            sorted(np.unique(self.data.routing_channels)),
+            sorted(c for kind, c, _ in self.blocks if kind == self.DECAY),
+        )
+
+    def test_every_decay_bin_agrees(self):
+        channels, micro_times = self.data.routing_channels, self.data.micro_times
+        for kind, channel, counts in self.blocks:
+            if kind != self.DECAY:
+                continue
+            with self.subTest(channel=channel):
+                decay = np.bincount(micro_times[channels == channel], minlength=4096)
+                np.testing.assert_array_equal(decay, counts)
+
+    def test_the_whole_intensity_trace_agrees(self):
+        channels = self.data.routing_channels
+        macro_times = self.data.macro_times.astype(np.int64)
+        for kind, channel, counts in self.blocks:
+            if kind != self.TRACE:
+                continue
+            with self.subTest(channel=channel):
+                trace = np.bincount(
+                    macro_times[channels == channel] // self.TICKS, minlength=len(counts)
+                )[:len(counts)]
+                # SPCM leaves the last photon out of the trace.
+                self.assertLessEqual(np.abs(trace - counts).sum(), 1)
 
 
 if __name__ == "__main__":

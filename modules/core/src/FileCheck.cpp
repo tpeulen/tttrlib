@@ -151,6 +151,20 @@ bool isBH132File(const std::string& filename) {
     return (time_res > 0.0 && time_res < 500.0);
 }
 
+namespace {
+/// Printable ASCII, white space and UTF-8 lead/continuation bytes only: a text file. A record
+/// stream has other control characters (zero bytes above all).
+bool is_text(const void* data, size_t n) {
+    const unsigned char* c = static_cast<const unsigned char*>(data);
+    size_t high = 0;
+    for (size_t i = 0; i < n; ++i) {
+        if ((c[i] < 0x20 && (c[i] < 0x09 || c[i] > 0x0D)) || c[i] == 0x7F) return false;
+        if (c[i] >= 0x80) ++high;
+    }
+    return high * 2 < n;
+}
+}  // namespace
+
 // Function to check if the file is a Becker & Hickl SPC-QC file
 bool isBHSPCQCFile(const std::string& filename) {
     bh_spcqc_header_t head{};
@@ -179,6 +193,8 @@ bool isBHSPCQCFile(const std::string& filename) {
     size_t n = std::fread(records, sizeof(uint32_t), 1024, file);
     std::fclose(file);
     if (n == 0) return false;
+    // The check below looks at records with bit 31 set, which plain text does not have.
+    if (is_text(&head, sizeof(head)) && is_text(records, n * sizeof(uint32_t))) return false;
     for (size_t i = 0; i < n; ++i) {
         const uint32_t rec = records[i];
         if ((rec & 0xF0000000u) == 0x80000000u && rec != 0x80000000u) return false;

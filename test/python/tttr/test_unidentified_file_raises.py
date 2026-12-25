@@ -29,6 +29,25 @@ class TestUnidentifiedFileRaises(unittest.TestCase):
             tttrlib.TTTR(str(p))
         self.assertIn(str(p), str(caught.exception))
 
+    def test_a_text_file_raises(self):
+        """Text passed for a Becker & Hickl SPC-QC file whenever its first word had the raw bit."""
+        texts = {
+            "readme.md": "# Test data\n\nFiles of several instruments.\n" * 40,
+            "table.csv": "time,counts\n" + "".join(f"{i},{i * 7 % 13}\n" for i in range(900)),
+            "notes.txt": "d\u00e9tecteur vert, \u00b5s-ALEX, 20 \u00b0C\n" * 60,
+            "refs.bib": "@article{key2020,\n  title = {A title},\n}\n" * 80,
+            "short.txt": "\nabcdefghijk",
+        }
+        for first in range(0x20, 0x7F):  # every printable byte that decides the raw bit
+            texts[f"word_{first}.txt"] = "abc" + chr(first) + " and more text after it\n" * 5
+        for name, text in texts.items():
+            with self.subTest(name=name):
+                p = self.tmp / name
+                p.write_bytes(text.encode("utf-8"))
+                self.assertLess(tttrlib.inferTTTRFileType(str(p)), 0)
+                with self.assertRaises(Exception):
+                    tttrlib.TTTR(str(p))
+
     def test_a_missing_file_raises(self):
         with self.assertRaises(Exception):
             tttrlib.TTTR(str(self.tmp / "does_not_exist.ptu"))
