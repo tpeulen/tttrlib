@@ -167,17 +167,12 @@ if (is_verbose()) {
         tttr_record_type = PQ_RECORD_TYPE_HHT3v2;
     }
 
-    // Optional tag (absent e.g. in T2 files and from other writers): no binning.
-    int bining_factor = 1;
-    if (find_tag(json_data, "MeasDesc_BinningFactor") >= 0) {
-        try {
-            bining_factor = get_tag(json_data, "MeasDesc_BinningFactor")["value"];
-        } catch (...) {
-            bining_factor = 1;
-        }
-    }
-    if (bining_factor < 1) bining_factor = 1;
-    add_tag(json_data, TTTRNMicroTimes, 32768 / bining_factor, tyInt8, true);
+    // PTU T3 records already contain binned dtime values. BinningFactor has
+    // already changed MeasDesc_Resolution; dividing the encoded field's
+    // capacity again silently clips valid photons. PicoHarp T3 uses 12 dtime
+    // bits; HydraHarp/TimeHarp/MultiHarp T3 use 15.
+    const int dtime_channels = file_type == rtPicoHarpT3 ? 4096 : 32768;
+    add_tag(json_data, TTTRNMicroTimes, dtime_channels, tyInt8, true);
 
     // Every PicoQuant PTU record type is 32 bit. A file without the tag (a
     // hand-made or third-party writer) was read as zero records, silently.
