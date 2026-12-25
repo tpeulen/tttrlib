@@ -51,7 +51,8 @@ Method and provenance as in ``plot_fdc_2d.py``: Ishii & Tahara, J. Phys.
 Chem. B 117(39), 11414-11422 and 11423-11432 (2013), doi:10.1021/jp406861u,
 doi:10.1021/jp406864e; Kondo et al., Proc. Natl. Acad. Sci. USA 116(23),
 11247-11252 (2019), doi:10.1073/pnas.1821207116 — the µs-ms single-molecule
-application whose acquisition geometry this example imitates.
+application whose acquisition geometry this example imitates. Full runtime up to 20
+minutes, depending on the computer; the numbers above regenerate from the fixed seeds.
 """
 
 import matplotlib.pyplot as plt
