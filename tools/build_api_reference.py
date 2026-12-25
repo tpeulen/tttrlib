@@ -147,12 +147,24 @@ DESCRIPTIONS = {
 }
 
 
+IMAGE_KERNELS = {
+    "laplace8": "Second derivative with eight neighbours",
+    "resize_area": "Resize by averaging over the area of a pixel",
+    "resize_bicubic": "Resize with cubic interpolation",
+    "resize_bilinear": "Resize with linear interpolation",
+    "value_histogram": "Counts of the values between two limits, with an optional mask",
+}
+
+
 def description(name, module):
     """The entry of DESCRIPTIONS, or of the function a typed variant belongs to."""
     m = re.match(r"(.+)_(f64|u16)$", name)
     if m and hasattr(module, m.group(1)):
         kind = {"f64": "double precision", "u16": "16-bit integers"}[m.group(2)]
         return f"``{m.group(1)}`` for images in {kind}."
+    if m and m.group(1) in IMAGE_KERNELS:
+        return f"{IMAGE_KERNELS[m.group(1)]}, image in " + (
+            "double precision." if m.group(2) == "f64" else "16-bit integers.")
     return DESCRIPTIONS.get(name, "")
 
 
