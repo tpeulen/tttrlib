@@ -8,13 +8,10 @@ Help and project
 
    troubleshooting
    faq
-   support
    glossary
    validation
    conformance
    performance_guide
-   roadmap
-   docs-warning-burndown
    zreferences
 
 .. _citing-tttrlib:
