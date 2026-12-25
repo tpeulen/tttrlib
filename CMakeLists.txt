@@ -674,6 +674,13 @@ IF(TTTRLIB_BUILD_CPP_TESTS)
         "${PROJECT_SOURCE_DIR}/test/cpp/test_streaming_burst_analyzer.cpp")
     TARGET_INCLUDE_DIRECTORIES(test_streaming_burst_analyzer
         PRIVATE "${PROJECT_SOURCE_DIR}/modules/streaming/include")
+    if(TARGET tttrlib_streaming)
+        TARGET_LINK_LIBRARIES(test_streaming_burst_analyzer PRIVATE tttrlib::streaming)
+    elseif(TARGET tttrlib_burst)
+        TARGET_LINK_LIBRARIES(test_streaming_burst_analyzer PRIVATE tttrlib::burst)
+    else()
+        TARGET_COMPILE_DEFINITIONS(test_streaming_burst_analyzer PRIVATE TTTRLIB_WITHOUT_BURST=1)
+    endif()
     ADD_TEST(NAME test_streaming_burst_analyzer COMMAND test_streaming_burst_analyzer)
 
     # the µs-ALEX fold is header-only in core
@@ -719,6 +726,12 @@ IF(TTTRLIB_BUILD_CPP_TESTS)
         ADD_EXECUTABLE(test_burst_pipeline "${PROJECT_SOURCE_DIR}/test/cpp/test_burst_pipeline.cpp")
         tttrlib_link_all_modules(test_burst_pipeline)
         ADD_TEST(NAME test_burst_pipeline COMMAND test_burst_pipeline)
+    ENDIF()
+    # PhotonMLE against a brute-force likelihood written in the test itself.
+    IF(WITH_BURST)
+        ADD_EXECUTABLE(test_photon_mle "${PROJECT_SOURCE_DIR}/test/cpp/test_photon_mle.cpp")
+        tttrlib_link_all_modules(test_photon_mle)
+        ADD_TEST(NAME test_photon_mle COMMAND test_photon_mle)
     ENDIF()
 ENDIF()
 

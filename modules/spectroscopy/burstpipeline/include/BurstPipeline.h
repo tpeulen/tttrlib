@@ -317,6 +317,37 @@ public:
     void fit(std::shared_ptr<BurstPipelineResult> result, const std::string &config);
 
     /*!
+     * \brief Photon-by-photon micro-time ML fits (`PhotonMLE`) of the bursts of \p result.
+     *
+     * \param tttr the measurement the result was made from: the photons of burst `b` are
+     *        read in place from its micro-time and routing-channel columns, over the
+     *        result's `first_photon`..`last_photon`, at the TAC's own resolution. Null:
+     *        the CSR decay rows of each detector's decay group are scored instead (one
+     *        interval per histogram bin, the count as its weight).
+     * \param config JSON `{"fits": [...], "n_threads": k}`, one `PhotonMLE` configuration
+     *        per detector, keyed by `detector` (a fused fit entry is accepted as it is;
+     *        `channels`, `mirror` and `n` default to the decay group's).
+     *
+     * Columns written: `pmle|<det>|<name>` for every column of `PhotonMLEResult`
+     * (float64: tau, rho, gamma, r0, sigma, r, r_scatter, r_experimental, log_likelihood,
+     * log_likelihood_table, log_likelihood_joint, duration_nll, two_istar, tau_start;
+     * int64: n_vv, n_vh, n_photons,
+     * iterations, converged, reason).
+     * With `fit23_compatible: true` (the default when any entry names model
+     * `fit23`), all entries must use fit23, which performs the fit using the CSR
+     * rows, preserving its objectives and corrections; this is a compatibility
+     * fallback, not the photon-by-photon optimization. The TTTR argument is not
+     * used in this mode. `sigma`, `tau_start` and the two likelihood columns
+     * are NaN because fit23 does not return those quantities. Explicitly set
+     * `fit23_compatible: false` to use the experimental photon likelihood.
+     */
+    void photon_mle(std::shared_ptr<BurstPipelineResult> result, std::shared_ptr<TTTR> tttr,
+                    const std::string &config);
+
+    /*! Whether `photon_mle` supports the exact fit23 compatibility fallback. */
+    bool photon_mle_fit23_compatible() const { return true; }
+
+    /*!
      * \brief One background pattern per burst for fit entry \p fit_index.
      *
      * Rows are bursts, columns are the fitted background (`2 * fitted bins`), already

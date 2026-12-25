@@ -116,9 +116,9 @@ int main() {
     for (size_t i = 0; same && i < ref.size(); ++i) same = first[i] == ref[i].first && last[i] == ref[i].second;
     check(same && ref.size() > 200, "PIE: bursts equal the batch window and the detector", static_cast<double>(ref.size()));
 
-    const auto dd = a.table_column("S prompt green (photons) | 0-2048");
-    const auto da = a.table_column("S prompt red (photons) | 0-2048");
-    const auto aa = a.table_column("S delayed red (photons) | 2048-4096");
+    const auto dd = a.table_column("S prompt green (photons) | 0:2048");
+    const auto da = a.table_column("S prompt red (photons) | 0:2048");
+    const auto aa = a.table_column("S delayed red (photons) | 2048:4096");
     const auto pr = a.table_column("Proximity Ratio"), st = a.table_column("Stoichiometry");
     const auto ec = a.table_column("FRET Efficiency"), sc = a.table_column("Stoichiometry (corrected)");
     double worst = 0.0;
@@ -167,7 +167,7 @@ int main() {
         for (const auto &p : ph) x.push_photon(p.t, p.micro, p.ch);
         x.flush();
         const auto f = x.table_column("First Photon"), l = x.table_column("Last Photon");
-        const auto ar = x.table_column("S Aex red (photons) | 4000-8000");
+        const auto ar = x.table_column("S Aex red (photons) | 4000:8000");
         double worst_a = f.size() == ref.size() ? 0.0 : 1e9;
         for (size_t b = 0; worst_a == 0.0 && b < f.size(); ++b) {
             double n = 0;

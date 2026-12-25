@@ -287,6 +287,11 @@ IF(BUILD_PYTHON_INTERFACE)
     endif()
     MESSAGE(STATUS "Module libraries install dir: ${TTTRLIB_MODULE_INSTALL_DIR}")
     tttrlib_install_modules(DESTINATION ${TTTRLIB_MODULE_INSTALL_DIR} COMPONENT bindings)
+    if(NOT SKBUILD AND NOT DEFINED ENV{SKBUILD} AND NOT WIN32)
+        # The Python extension searches its package first; replace any older
+        # wheel libraries there as well as installing the native libraries.
+        tttrlib_install_modules(DESTINATION ${TTTRLIB_PY_PACKAGE_DIR} COMPONENT bindings)
+    endif()
 
     # `tttrlib.pipeline` -- the import path an mmfdb workflow step names
     # (`python: tttrlib.pipeline:run_step`). A real module file, because

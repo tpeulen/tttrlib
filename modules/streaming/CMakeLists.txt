@@ -17,11 +17,19 @@
 # exception and deliberately so -- it delegates each completed frame to the
 # ordinary CLSMImage rather than carrying a second copy of the marker semantics,
 # so it depends on core and clsm.
+set(_streaming_deps core clsm)
+if(NOT DEFINED WITH_BURST OR WITH_BURST)
+    list(APPEND _streaming_deps burst)
+endif()
 tttrlib_add_module(
     NAME     streaming
     INTERFACE
     HEADERS  "${CMAKE_CURRENT_SOURCE_DIR}/include"
-    DEPENDS  core clsm
+    DEPENDS  ${_streaming_deps}
+    EXTERNAL_DEPS tttrlib::json
     SWIG_INTERFACES Streaming.i
     TEST_DIR test/python/streaming
 )
+if(DEFINED WITH_BURST AND NOT WITH_BURST)
+    target_compile_definitions(tttrlib_streaming INTERFACE TTTRLIB_WITHOUT_BURST=1)
+endif()

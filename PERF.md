@@ -22,6 +22,273 @@ produces them lives in [`benchmarks/`](benchmarks/); raw per-run records are in
 Numbers are hardware-specific. Re-run on your machine for local figures; the
 stable quantity is the **ratio**, not the absolute time.
 
+## PhotonMLE (experimental, 2026-11-05)
+
+### Exact fit23 acceleration for low-count pixels and bursts (2026-11-06)
+
+The native fitter now scores occupied bins, computes only its free tau/gamma
+derivatives, and refreshes the soft-BIFL expected background count without
+rescanning invariant patterns. Convolution, the supplied background pattern,
+G/l1/l2, normalization and optimizer are retained. `TTTRLIB_FIT23_DENSE=1`
+selects the original calculation for A/B checks.
+
+On the M1 Pro, one OpenMP thread, 64 identical-input decays per case, best of
+three process CPU times, 512 bins per polarization and 70 total photons:
+
+| objective / background treatment | original µs/fit | optimized µs/fit |
+| --- | ---: | ---: |
+| Poisson / held background fraction | 546 | 302 |
+| Poisson / free fraction, fixed pattern | 1668 | 936 |
+| Poisson / soft-BIFL | 1622 | 874 |
+| P+2S / held background fraction | 241 | 221 |
+| P+2S / free fraction, fixed pattern | 1007 | 903 |
+| P+2S / soft-BIFL | 1162 | 919 |
+
+Parameters, objective and result arrays matched bit for bit across all 18
+cases (20/70/200 photons, both objectives and three background treatments).
+Solver work differs between treatments; soft-BIFL is not uniformly slower
+on every sample. These timings concern fit23-based pixels and bursts, not
+every FLIM estimator. Driver: `benchmarks/photon_mle/bench_fit23_low_counts.py`;
+records: `benchmarks/photon_mle/measurements/fit23_low_counts.json`.
+
+### Photon emissions and BurstML coupling
+
+On tttrlib `SimEngine` data, the global fit23-discrete photon scorer now
+computes derivatives only for the active lifetime and background parameters
+when rotation is fixed or derived and r0/scatter are fixed. In 18 simulated
+100-observation batches (three seeds, no background or a separate background
+pattern), single-thread median fit23/PhotonMLE speedups **including one table
+build per batch** were 15.6x for 20 photons, 8.2x for 70, and 5.1x for 200.
+The individual ranges were 11.6–17.7x, 5.1–10.3x and 3.7–6.6x respectively.
+Against the previous generic scorer on the same simulated inputs, the new
+scorer's lifetime differences had 99th-percentile relative error below
+5e-11; the largest was 4.7% for a sub-bin lifetime rejected by both fits.
+These are simulated batch timings, not end-to-end FLIM or BurstML timings.
+At high background and 20 photons some PhotonMLE and fit23 solutions differ
+substantially despite each being a valid result of its optimizer; this is an
+open accuracy issue. The 10x target is not met at 70 or 200 photons.
+Driver: `benchmarks/photon_mle/bench_simengine_global.py`; recorded summary:
+`benchmarks/photon_mle/measurements/simengine_global_active2.json`.
+
+The global scorer additionally groups identical native-bin observations and
+avoids recomputing an already available exact likelihood for the final fit
+statistic. On the same 18-batch SimEngine screen, median speedups including
+table construction are now **19.7x, 10.5x and 7.1x** for 20, 70 and 200
+photons. Across those batches the ranges are 14.9–21.6x, 7.3–13.4x and
+4.8–9.7x. Against the earlier refined scorer, the 99th-percentile relative
+lifetime difference was below 6e-11; one already-rejected sub-bin result
+changed by 16% relative (0.00118 to 0.00137 ns). This does not resolve the
+previously noted high-background differences against fit23. Records:
+`benchmarks/photon_mle/measurements/simengine_global_optimized.json`.
+
+An extended screen used nine seeds and compared only mutually accepted fits.
+Without background, median speedups at 20/70/200 photons were 20.4x/13.1x/9.5x.
+With a background pattern and actual simulated background fractions spanning
+0.18–0.83, medians were 19.0x/7.5x/5.0x. The worst fraction of mutually
+accepted fits differing from fit23 by over 10% in tau was 11.3%, 7.0% and
+9.3% respectively; the 95th-percentile differences in the worst batches were
+74%, 19% and 31%. These are difficult high-background cases, and they do not
+establish that either optimizer is more accurate than the other.
+
+A second screen set G=1.37, l1=0.035 and l2=0.018 in the simulator and both
+fitters. With free background, the six-seed median speedups were
+19.3x/11.7x/7.3x. With background fixed at the observed simulated fraction,
+three-seed medians were 5.2x/2.9x/2.1x; all mutually accepted lifetimes in
+these fixed-background cases agreed within 10%. The latter uses the known
+simulated fraction, not an independently estimated background. These are
+best-of-three CPU timings, including table construction but excluding the
+fit23 decay-matrix construction; raw records (`sim-9seeds`, `sim-corrections`
+and `sim-fixed`) are under `benchmarks/photon_mle/measurements/`. Test real
+data and complete FLIM workflows before choosing a default.
+
+The captured DNA13bp_3 measurement was also replayed with the global Poisson
+objective in both fitters, the same detector settings and eight threads. Best
+of three fit-stage times were 10.16 s (fit23, decay construction excluded)
+and 0.378 s (PhotonMLE, table construction included), about 26.8x on the shared
+Linux host. Of fits accepted by both, the 95th-percentile relative lifetime
+differences were 3.8% for G|G and 5.1% for R|R; 2.4% and 3.9% respectively
+exceeded 10%. These discrepant fits were typically dim and background-heavy:
+their median photon counts were 19 and 7 respectively. Among the discrepant
+solutions, exact global likelihood was higher at the PhotonMLE result for
+370/520 G|G and 150/282 R|R bursts, and higher at the fit23 result for the
+remainder. This identifies optimizer differences, not which answer is
+closer to the unknown physical lifetime. A conditional second start reduced
+the worst simulation-batch outlier fraction only from 11.3% to 9.9% while
+slowing the relevant fits by roughly 20%; it was not retained. Reproduce via
+`bench_real_global.py` and `diagnose_real_global.py`; JSON records are
+`measurements/dna_global_current.json` and `dna_global_diagnostic.json`.
+
+### Accuracy and precision against simulated truth
+
+The same SimEngine data have known lifetime 3.5 ns. For nine seeds, the
+unmodified global fit23 and PhotonMLE produce nearly identical bias and
+interquartile spread when both use free background and Perrin rotation; the
+per-photon representation does not add lifetime information at the same TAC
+resolution. Fitting rotation freely did not improve both metrics consistently.
+
+An experimental second fit combined the free-fit background fraction with an
+independent blank measurement: `gamma = 0.5 * gamma_free + 0.5 *
+rate_blank * burst_duration / photon_count`, clipped to the physical range.
+The blank is simulated independently, and `rate_blank` is estimated from its
+arrival times; simulated signal/background labels are not used for that
+estimate. Five seeds informed the choice of weight; four different seeds are
+held out below. Values compare the same observations accepted by all three
+fits, so these are conditional distributions, not all attempted fits. Spread
+is IQR / 1.349; RMSE is the root mean squared error from 3.5 ns.
+
+| photons | background | mutually accepted | fit23 bias / spread / RMSE (ns) | calibrated PhotonMLE bias / spread / RMSE (ns) |
+| ---: | --- | ---: | ---: | ---: |
+| 20 | none | 400/400 | -0.251 / 0.891 / 0.962 | -0.206 / 0.858 / 0.923 |
+| 20 | present | 281/400 | 0.094 / 1.987 / 3.495 | 0.098 / 1.994 / 3.816 |
+| 70 | none | 400/400 | -0.128 / 0.458 / 0.522 | -0.091 / 0.442 / 0.498 |
+| 70 | present | 347/400 | 0.061 / 1.144 / 2.433 | 0.004 / 0.954 / 2.092 |
+| 200 | none | 400/400 | -0.065 / 0.339 / 0.328 | -0.059 / 0.314 / 0.311 |
+| 200 | present | 381/400 | 0.107 / 0.895 / 1.565 | 0.071 / 0.732 / 1.365 |
+
+This is evidence for a possible calibration-informed estimator, not a
+general improvement: the 20-photon background case worsened in the holdout,
+and excluded fits must also be studied. The experimental script currently
+rebuilds the model per observation and is not an implementation of the fast
+batch path. The half-weight rule has no uncertainty model and should not be
+made a default. The simulator uses a fixed-count grouping and homogeneous
+background; real burst selection, blank drift and instrument timing need
+separate validation. Reproduce using `bench_calibrated_background.py` and
+records under `measurements/sim-bg-half-{train,heldout}.*`.
+
+Reducing the calibration weight to 0.25 did not repair the 20-photon
+background holdout: on the 277 observations accepted by both candidates and
+the baselines, fit23/PhotonMLE RMSE was 3.51/3.95 ns for weight 0.25 and
+3.51/3.83 ns for weight 0.5. Both still have substantial rejection rates.
+The 0.25 experiment is retained in `measurements/sim-bg-quarter-heldout.*`,
+not enabled as a fitting method.
+
+Sensitivity matters: on the held-out seeds, scaling the independently
+measured blank rate by 0.8 or 1.2 changed the 70-photon high-background
+candidate's median lifetime bias from +0.134 ns (unscaled) to +0.399 or
+-0.124 ns. These three values use the same 312 observations accepted under
+all three conditions. For 20 photons, the common 264 observations had RMSE
+4.47/3.91/3.55 ns for rate scales 0.8/1.0/1.2, versus 3.46 ns for fit23.
+The calibration errors are deliberately imposed stress tests, not measurements
+of a real instrument. Records: `sim-bg-half-low-drift.*` and
+`sim-bg-half-high-drift.*`.
+
+The next experiment uses the measured background rate **and each observation's
+duration** in a count likelihood, rather than a fixed blend. The simulated
+observations are formed by taking a fixed number N of consecutive photons and
+timing from the first to the last, so the count likelihood uses N-1 intervals.
+For expected background B=rate × duration and background fraction gamma, it
+uses total expected count B/gamma, along with the global micro-time likelihood.
+The blank rate is independently measured from 1,000 simulated background
+photons. This research implementation uses SciPy and is not the native fast
+fitter; it does not account for the selection rule of real burst searches or
+uncertainty in the blank rate.
+
+On six held-out seeds with background, for observations accepted by both
+methods, fit23 versus the duration-likelihood experiment gave median bias /
+IQR-based spread / RMSE of +0.071 / 2.023 / 3.459 versus -0.110 / 1.622 /
+2.914 ns at 20 photons (433/600 observations); +0.079 / 1.190 / 2.383 versus
+-0.014 / 1.020 / 2.053 ns at 70 photons (522/600); and +0.113 / 0.870 /
+1.785 versus +0.067 / 0.732 / 1.452 ns at 200 photons (579/600). The
+20-photon median bias worsens even though spread and RMSE improve. The
+selection means these results cannot describe the rejected observations.
+
+The method is sensitive to a mismatched background rate. On the same
+intersection of held-out 70-photon observations, scaling the blank rate by
+0.8/1.0/1.2 gave median lifetime biases +0.459/-0.013/-0.319 ns and RMSE
+3.508/2.059/1.557 ns, versus fit23 +0.073 ns and 2.389 ns. The scaling is
+a deliberate stress test, not a measured instrument drift. These results do
+not justify a default or a general claim of better accuracy and precision.
+Driver and records: `bench_duration_likelihood.py`,
+`measurements/sim-duration-{pilot,heldout,low,high}.*`.
+
+An experimental native implementation is available through PhotonMLE and
+`BurstPipeline.photon_mle` using `background_duration_likelihood: true` and a
+measured `background_rate_khz`. It uses the first and last selected detector
+photons, normalizes both micro-time components over the selected windows, and
+reports the duration and joint log-likelihood contributions separately. In
+the six-seed fixed-count screen it did not always reproduce the independent
+SciPy optimizer: among mutually accepted high-background fits, lifetimes
+differed by over 10% for 16/411, 11/482 and 12/524 observations at 20, 70 and
+200 photons. Both optimizers sometimes had the higher joint likelihood. A
+shape-only warm start improved some cases at roughly twice the fitting cost;
+`bench_duration_native.py` and `measurements/sim-duration-native-warm.*` record
+the comparison. This remains opt-in: real burst-search conditioning and rate
+uncertainty have not been validated, and it is not the ChiSurf or live-acquisition
+default.
+
+The subsequently added `convolution_mode: "fit23"` retains the standalone
+PhotonMLE per-photon scorer and LUT while matching fit23's forward emissions
+at fixed parameters. On the M1 Pro, best of three single-thread process CPU
+measurements, a score for 20/70/200 photons took 3.05/5.95/12.79 µs through
+the LUT versus 17.95/20.33/25.22 µs through the exact discrete convolution.
+The LUT used 4.40 MB. Its log-score differences from exact were approximately
+4.2e-5/1.6e-4/4.6e-4; interpolation is approximate. This measures repeated
+fixed-parameter emissions, not full fitting or the coupled BurstML runtime.
+Driver: `benchmarks/photon_mle/bench_photon_emissions.py`; recorded summary:
+`benchmarks/photon_mle/measurements/photon_emissions_fit23.json`.
+
+`BurstML.set_microtime_emissions` consumes separate state-dependent signal
+and background emission probabilities. It combines them with BurstML's own
+signal and background rates; a standalone background-mixed PhotonMLE score
+must not be multiplied into the colour likelihood. See the burst module
+README for normalization and parameter-update requirements. Fixed-parameter
+forward-model agreement does not imply that the independent PhotonMLE
+optimizer reproduces fit23's grouped P+2S fits.
+
+### Original photon-model benchmark
+
+On a shared AMD EPYC 7401P Linux host, a release build (no LTO), eight threads,
+best of three, fitted 21,808 captured DNA13bp_3 bursts in each of G|G and R|R.
+The existing CSR decay construction is excluded from both timings; PhotonMLE's
+table construction is included. Other workloads were active, so repeat on an
+idle host before using these numbers for a performance claim.
+
+| fit stage | fit23 | PhotonMLE, Perrin rho | PhotonMLE, free rho |
+| --- | ---: | ---: | ---: |
+| captured fit23 P+2S objective | 10.11 s | 0.85 s | 0.86 s |
+| fit23 Poisson objective | 19.08 s | 0.85 s | 1.04 s |
+
+These are different estimators. The capture requests fit23's P+2S objective;
+PhotonMLE scores VV and VH photons separately. Even with fit23's Poisson
+objective selected, fit23 uses a discrete convolution and a different
+normalization window from PhotonMLE's piecewise-constant IRF model. For bursts
+accepted by both fits, median absolute lifetime differences in the Poisson
+comparison were 0.0037 ns (G|G, 21,580 bursts) and 0.243 ns (R|R, 7,286);
+the 99th percentiles were 0.853 ns and 10.67 ns. The PhotonMLE result is not
+a drop-in reproduction of fit23, and its exact refinement is exact only for
+its own model. ChiSurf's experimental opt-in now requests the fit23
+compatibility fallback; that path runs fit23 and does not have the speedup
+shown above. Older bindings without the fallback use ChiSurf's regular fit23
+path.
+
+The fit23 compatibility fallback was subsequently checked on the same 21,808
+bursts and both detectors: tau, gamma, r0, rho, objective, corrected and raw
+anisotropy, counts and rejection reasons all matched fit23 at rtol 1e-7 and
+atol 1e-8 (including NaNs). One shared-host run took 9.79 s versus 9.65 s for
+fit23; both use the same fitter. `measurements/compat.json` records the check.
+
+On a 2 ps synthetic TAC with a 0.15 ns FWHM IRF, 1,000 bursts and 140,000
+photons, a native-resolution table (du=0.1) used 44.5 MB and fitted in 0.467 s;
+a FWHM/8 table (du=0.2) used 2.56 MB and fitted in 0.377 s. Both used exact
+final refinement. Their median absolute lifetime difference was 4.8e-8 ns;
+the maximum was 6.7e-6 ns. These are best-of-two timings on the same shared
+host. The benchmark driver and recorded summaries are in
+[`benchmarks/photon_mle/`](benchmarks/photon_mle/).
+
+In a separate simulation using the captured G|G response (true tau 4 ns,
+rho 1.5 ns; 300 bursts per cell), free-rho PhotonMLE's median tau error at
+70 photons was -0.24, -0.29 and -0.32 ns for background fractions 0, 0.1 and
+0.3 respectively; the corresponding IQR-based spreads were 0.64, 0.89 and
+1.42 ns. At 600 photons the median errors were -0.068, -0.046 and -0.037 ns.
+These finite-sample results are not evidence of unbiased recovery for every
+parameter or measurement setup.
+
+For the whole reference measurements, fitted lifetimes (fit23 P+2S,
+PhotonMLE Perrin rho, PhotonMLE free rho) were respectively 4.005, 4.042,
+4.035 ns for Rh110 and 1.125, 1.133, 1.133 ns for Alexa647. These runs reuse
+the captured DNA response and background settings; they are internal
+comparisons, not independently calibrated reference values.
+
 ## vs. other tools
 
 Each competitor runs in its own isolated environment but consumes the *identical*
@@ -1118,3 +1385,20 @@ how a fixable 5× hides.
 Note this is a scaling study of the *method*, not a to-do for `FitNExp`, which
 has no N-dimensional gradient to convert: it optimises lifetimes coordinate-wise
 with Brent and profiles amplitudes out by EM, and never constructs a `bfgs`.
+# PhotonMLE registered decay model: additional comparison
+
+The registered `photonmle` model was compared with `fit23` on 128 simulated
+polarized histograms per case, with 20, 70, or 200 photons. Best repeated fit
+times gave speedups of 1.44x, 1.20x, and 1.15x with fixed background, and
+7.08x, 4.19x, and 3.17x with free background, respectively. The 95th percentile
+relative lifetime difference was at most 3.9% in these cases. The raw results
+and benchmark are in `benchmarks/photon_mle/measurements/decay-model-ab.json`
+and `benchmarks/photon_mle/bench_decay_model_ab.py`. These are histogram-model
+measurements, not an end-to-end FLIM benchmark; they do not establish a FLIM
+speedup or justify changing its default.
+
+The optional duration-background likelihood uses the first and last selected
+photon and a measured background rate for those selected windows. Its
+simulation study does not yet account for burst-search selection or calibration
+uncertainty, and rate miscalibration can cause substantial bias. It remains
+opt-in. The ordinary PhotonMLE fit does not require this likelihood.

@@ -30,18 +30,24 @@
   a PTU 47 -> 9-11 ns per event on macOS arm64, more on Windows. Test:
   `test/python/tttr/test_record_writer_blocks.py`.
 
-- **Added: fit23 soft BIFL with an expected background count.** `DecayFitProblem.background_count`
-  (the burst pipeline's per-row `background_counts`) makes soft BIFL a Poisson prior on the
-  decay's background photons, `gamma N` ~ Poisson(rate x duration). The legacy term pushes gamma
-  up when handed a real count and weighs one photon with an area-normalised pattern. Test:
-  `test/python/decayfit/test_fit23_background_count.py`.
-
 - **Changed: the Fit2x layer is the MLE decay models.** `DecayFitModelFit2x.cpp` is
   `DecayFitModelMle.cpp` (`MleDecayModelBase`, `register_decay_fit_models_mle`), the shared setup
   entry `fit_setup/fit2x` is `fit_setup/mle`; the model ids fit23/24/25/26 are unchanged.
 - **Removed: the Python compatibility layer of the pre-interface fit API** (`tttrlib.Fit23` ...
   `Fit26`, `DecayFit23.modelf`, the per-model `fit_matrix`), announced for 0.29. Use
   `DecayFit2` with `setup_vector` (`DecayFit2.model_curve` for a model curve).
+- **Added: fit23 soft BIFL with an expected background count.** `DecayFitProblem.background_count`
+  (the burst pipeline's per-row `background_counts`) makes soft BIFL a Poisson prior on the
+  decay's background photons, `gamma N` ~ Poisson(rate x duration). The legacy term pushes gamma
+  up when handed a real count and weighs one photon with an area-normalised pattern. Test:
+  `test/python/decayfit/test_fit23_background_count.py`.
+
+- **Added: PhotonMLE `background_count_prior` (soft BIFL of the photon fit).** With
+  `background_rate_khz`, a burst's background photons `gamma N` are Poisson with mean rate x
+  burst duration, so `gamma` no longer trades off against `tau` when the background pattern
+  is fluorescence (free dye between the bursts) and `r_scatter` stays below `r0`. `fit_csr`
+  takes per-row `durations`, and `BurstPipeline.photon_mle` passes `duration_ms`. Columns
+  `expected_background`, `background_count_nll`. Test: `test/python/photonmle/test_soft_bifl.py`.
 
 - **Added: SymPhoTime configurations (`.pus`) read as PTU headers.** A `.pus` (magic
   `PQDEFLT`) is the PTU tag layout with no records: `tttrlib.TTTR("PIE.pus")` gives a header of

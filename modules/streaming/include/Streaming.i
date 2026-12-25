@@ -357,7 +357,7 @@
                    donor="green", acceptor="red", prompt="prompt", delay="delayed",
                    colors=("blue", "green", "red"), factors=None, subtract_background=False,
                    alex_period=None, alex_windows=None, search_channels=None,
-                   histograms=True, trace=None, decays=None,
+                   histograms=True, trace=None, decays=None, photon_mle=None,
                    search="sliding_window", search_parameters=None, block=(0.5, 0.25)):
         """An analyzer configured from a ChiSurf/CMC channel definition.
 
@@ -391,6 +391,10 @@
           excitation windows of the same names: proximity ratios
           ``Proximity Ratio (BG)``, ``(BR)``, ``(GR)`` and stoichiometries
           ``Stoichiometry (BG)``, ``(GR)``.
+
+        `photon_mle` maps detector names to PhotonMLE configuration dictionaries.
+        If omitted, ``setup["photon_mle"]`` is used. Each configuration must
+        include a measured IRF and period; no IRF is fabricated.
 
         `search` is the burst search: ``sliding_window`` (photon by photon, with
         `window_photons` and `window_time`) or another of :attr:`SEARCHES`, run on
@@ -427,6 +431,30 @@
         else:
             for name, (lo, hi) in windows.items():
                 a.add_window(str(name), int(lo), int(hi))
+        import json
+        configs = setup.get("photon_mle", {}) if photon_mle is None else photon_mle
+        if configs is False or configs is None:
+            configs = {}
+        if not isinstance(configs, dict):
+            raise ValueError("photon_mle must map detector names to configurations")
+        for name, raw in configs.items():
+            if name not in detectors or not isinstance(raw, dict):
+                raise ValueError("PhotonMLE configuration needs a known detector and a dictionary")
+            cfg = dict(raw)
+            det = detectors[name]
+            raw_dt = float(micro_time_resolution) * 1e9
+            binning = int(cfg.get("binning", 1))
+            if raw_dt <= 0 or binning < 1:
+                raise ValueError("PhotonMLE needs the device micro-time resolution and a positive binning")
+            expected_dt = raw_dt * binning
+            if "dt" in cfg and abs(float(cfg["dt"]) - expected_dt) > max(1e-12, expected_dt * 1e-8):
+                raise ValueError("PhotonMLE IRF bin width does not match the device and binning")
+            cfg.setdefault("dt", expected_dt)
+            for key in ("g_factor", "l1", "l2"):
+                target = "g" if key == "g_factor" else key
+                cfg.setdefault(target, float(det.get(key, setup.get(key, 1.0 if key == "g_factor" else 0.0))))
+            a.add_photon_mle(str(name), json.dumps(cfg))
+        a._photon_mle_status = "active" if configs else "awaiting_irf"
         a.set_search(int(min_photons), int(window_photons), float(window_time))
         if search != "sliding_window":
             p = dict(search_parameters or {})
@@ -532,6 +560,10 @@
             "background_cps": {s: float(self.background_rate(s)) for s in streams},
             "histograms": self.histograms(),
         }
+        snap["photon_mle_status"] = getattr(self, "_photon_mle_status", "not_configured")
+        if self.photon_mle_count() and self.burst_count():
+            names = [str(n) for n in self.table_names() if str(n).startswith("PhotonMLE ")]
+            snap["photon_mle_latest"] = {n: float(self.last_table_value(n)) for n in names}
         if self.trace_bin_width() > 0:
             snap["trace"] = {
                 "bin_width_s": float(self.trace_bin_width()),

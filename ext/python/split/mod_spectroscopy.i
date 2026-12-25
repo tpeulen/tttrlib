@@ -46,6 +46,7 @@ from tttrlib.kernels import *
 %include "BurstVariance.i"
 %include "TwoCDE.i"
 %include "BurstML.i"
+%include "PhotonMLE.i"
 #endif
 #ifndef TTTRLIB_WITHOUT_HMM
 %include "HMMRestraints.i"

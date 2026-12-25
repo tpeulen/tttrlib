@@ -32,6 +32,7 @@
 
 #include "DecayFitModel.h"
 #include "DecayFitProblem.h"
+#include "PhotonMLE.h"
 
 using json = nlohmann::json;
 
@@ -1521,6 +1522,116 @@ void BurstPipeline::fit(std::shared_ptr<BurstPipelineResult> result, const std::
     s["fitted_detectors"] = static_cast<int>(entries.size());
     s["bytes_out"] = result->nbytes();
     result->stats_json_ = s.dump();
+}
+
+void BurstPipeline::photon_mle(std::shared_ptr<BurstPipelineResult> result,
+                               std::shared_ptr<TTTR> tttr, const std::string &config) {
+    calls_.fetch_add(1);
+    if (!result) throw std::invalid_argument("BurstPipeline.photon_mle: no result");
+    const json j = json::parse(config);
+    const double t0 = now_s();
+    BurstPipelineResult &res = *result;
+    const auto fits = j.value("fits", json::array());
+    bool fit23_entries = false;
+    for (const json &e : fits)
+        fit23_entries = fit23_entries || e.value("model", std::string()) == "fit23";
+    if (j.value("fit23_compatible", fit23_entries)) {
+        for (const json &e : j.value("fits", json::array()))
+            if (e.value("model", std::string("fit23")) != "fit23")
+                throw std::invalid_argument("BurstPipeline.photon_mle: compatibility requires fit23 entries");
+        // Preserve fit23's objective, corrections and optimizer until the sparse scorer matches them.
+        fit(result, config);
+        for (const json &e : j.value("fits", json::array())) {
+            const std::string det = e.at("detector").get<std::string>();
+            const std::string src = "fit|" + det + "|", dst = "pmle|" + det + "|";
+            const size_t n = static_cast<size_t>(res.n_bursts_);
+            for (const auto &m : {std::pair<const char *, const char *>("tau", "x|0"),
+                                  {"gamma", "x|1"}, {"r0", "x|2"}, {"rho", "x|3"},
+                                  {"two_istar", "objective"}, {"r_scatter", "r|3"},
+                                  {"r_experimental", "r|4"}}) {
+                auto it = res.f64_.find(src + m.second);
+                res.f64_[dst + m.first] = it == res.f64_.end() ? std::vector<double>(n, kNaN) : it->second;
+            }
+            for (const auto &m : {std::pair<const char *, const char *>("n_vv", "ng_p"),
+                                  {"n_vh", "ng_s"}, {"reason", "reason"}})
+                res.i64_[dst + m.first] = res.i64_.at(src + m.second);
+            for (const auto &m : {std::pair<const char *, const char *>("iterations", "r|2"),
+                                  {"converged", "r|1"}}) {
+                auto &out = res.i64_[dst + m.first];
+                out.assign(n, 0);
+                auto it = res.f64_.find(src + m.second);
+                if (it != res.f64_.end())
+                    for (size_t i = 0; i < n; ++i)
+                        if (std::isfinite(it->second[i])) out[i] = static_cast<long long>(it->second[i]);
+            }
+            for (const char *name : {"sigma", "r", "log_likelihood", "log_likelihood_table", "tau_start"})
+                res.f64_[dst + name].assign(n, kNaN);
+            for (size_t i = 0; i < n; ++i) {
+                const double tau = res.f64_[dst + "tau"][i], rho = res.f64_[dst + "rho"][i];
+                if (std::isfinite(tau) && std::isfinite(rho) && rho > 0)
+                    res.f64_[dst + "r"][i] = res.f64_[dst + "r0"][i] / (1 + tau / rho);
+            }
+            auto &np = res.i64_[dst + "n_photons"];
+            np.resize(n);
+            for (size_t i = 0; i < n; ++i) np[i] = res.i64_[dst + "n_vv"][i] + res.i64_[dst + "n_vh"][i];
+        }
+        json stats = json::parse(res.stats_json_);
+        stats["seconds"]["photon_mle"] = now_s() - t0;
+        stats["photon_mle_backend"] = "fit23_compatibility";
+        res.stats_json_ = stats.dump();
+        return;
+    }
+    const long long rows = res.n_bursts_;
+    std::vector<long long> *first = nullptr, *last = nullptr;
+    if (tttr) {
+        auto f = res.i64_.find("first_photon"), l = res.i64_.find("last_photon");
+        if (f == res.i64_.end() || l == res.i64_.end())
+            throw std::invalid_argument("BurstPipeline.photon_mle: the result has no photon ranges");
+        first = &f->second;
+        last = &l->second;
+    }
+    json timing = json::object();
+    for (const json &e : j.value("fits", json::array())) {
+        const std::string det = e.at("detector").get<std::string>();
+        const int g = e.contains("group") ? e["group"].get<int>() : res.decay_group_of(det);
+        json c = e;
+        if (g >= 0 && g < static_cast<int>(res.groups_.size())) {
+            const auto &grp = res.groups_[g];
+            if (!c.contains("channels")) c["channels"] = grp.channels;
+            if (!c.contains("mirror")) c["mirror"] = grp.mirror;
+            if (!c.contains("n")) c["n"] = grp.n_bins;
+        } else if (!tttr) {
+            throw std::invalid_argument("BurstPipeline.photon_mle: no decay group for detector " + det);
+        }
+        if (!c.contains("n_threads")) c["n_threads"] = j.value("n_threads", impl_->threads);
+        if (!c.contains("macro_time_resolution") && res.macro_res_ > 0) c["macro_time_resolution"] = res.macro_res_;
+        PhotonMLE pm(c.dump());
+        std::shared_ptr<PhotonMLEResult> out;
+        if (tttr) {
+            out = pm.fit_tttr(tttr, first->data(), static_cast<int>(rows), last->data(), static_cast<int>(rows));
+        } else {
+            auto &grp = res.groups_[g];
+            // The background count prior scores each burst's background against rate x duration.
+            std::vector<double> *dur = nullptr;
+            auto d = res.f64_.find("duration_ms");
+            if (c.value("background_count_prior", false) && d != res.f64_.end()) dur = &d->second;
+            out = pm.fit_csr(grp.indptr.data(), static_cast<int>(grp.indptr.size()), grp.bins.data(),
+                             static_cast<int>(grp.bins.size()), grp.counts.data(),
+                             static_cast<int>(grp.counts.size()), grp.n_bins,
+                             dur ? dur->data() : nullptr, dur ? static_cast<int>(dur->size()) : 0);
+        }
+        const std::string p = "pmle|" + det + "|";
+        for (auto &kv : out->f64) res.f64_[p + kv.first] = std::move(kv.second);
+        for (auto &kv : out->i64) res.i64_[p + kv.first] = std::move(kv.second);
+        timing[det] = json::parse(out->stats_json());
+        timing[det]["table_bytes"] = pm.table_bytes();
+        timing[det]["table_step"] = pm.table_step();
+    }
+    json s = json::parse(res.stats_json_);
+    s["seconds"]["photon_mle"] = now_s() - t0;
+    s["photon_mle"] = timing;
+    s["photon_mle_backend"] = "experimental_photon_likelihood";
+    res.stats_json_ = s.dump();
 }
 
 // =======================================================================================

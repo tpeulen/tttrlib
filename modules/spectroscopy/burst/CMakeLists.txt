@@ -20,9 +20,11 @@ tttrlib_add_module(
              "${CMAKE_CURRENT_SOURCE_DIR}/src/BurstVariance.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/TwoCDE.cpp"
              "${CMAKE_CURRENT_SOURCE_DIR}/src/BurstML.cpp"
+             "${CMAKE_CURRENT_SOURCE_DIR}/src/PhotonMLE.cpp"
+             "${CMAKE_CURRENT_SOURCE_DIR}/src/PhotonMLEModel.cpp"
     HEADERS  "${CMAKE_CURRENT_SOURCE_DIR}/include"
-    DEPENDS  util math core plugin
+    DEPENDS  util math core plugin decay
     EXTERNAL_DEPS tttrlib::json
-    SWIG_INTERFACES BurstSignificance.i BurstFilter.i BurstFeature.i BurstFeatureExtractor.i BurstVariance.i TwoCDE.i BurstML.i RecurrenceAnalysis.i
+    SWIG_INTERFACES BurstSignificance.i BurstFilter.i BurstFeature.i BurstFeatureExtractor.i BurstVariance.i TwoCDE.i BurstML.i PhotonMLE.i RecurrenceAnalysis.i
     TEST_DIR test/python/burstfilter
 )

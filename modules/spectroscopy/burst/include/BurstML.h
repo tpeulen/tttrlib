@@ -97,6 +97,30 @@ public:
         const std::vector<int64_t>& offsets
     );
 
+    /*!
+     * Attach micro-time emission probabilities to the loaded photons.
+     *
+     * `signal` is photon-major, with one value per conformational state for
+     * each photon; `background` has one value per photon. Each value is a
+     * probability mass (or density in consistent units) conditional on the
+     * photon's detection colour. The caller must normalize each underlying
+     * micro-time distribution over its observation domain. Signal and background
+     * must be supplied separately: BurstML mixes them using its fitted brightness,
+     * spatial profile and background rates. Do not include those rates or a
+     * background fraction in these arrays.
+     *
+     * The marks change photon observations only, leaving evolution and burst
+     * selection normalization unchanged. Set the state count and burst data
+     * first. Replacing burst data clears the emissions; a different state count
+     * requires replacing or clearing them. Throws std::invalid_argument for
+     * inconsistent lengths or nonfinite/negative values.
+     */
+    void set_microtime_emissions(const std::vector<double>& signal,
+                                const std::vector<double>& background);
+
+    /*! Restore the original colour-only photon observations. */
+    void clear_microtime_emissions();
+
     using FitResult = BurstMLFitResult;
 
     /*!
@@ -160,6 +184,8 @@ private:
     std::vector<double> times_;       // photon times in ms
     std::vector<int32_t> colours_;    // 0=A, 1=D for 2-colour
     std::vector<int64_t> offsets_;    // burst boundaries
+    std::vector<double> microtime_signal_, microtime_background_;
+    int microtime_states_ = 0;
 
     // config
     int n_states_ = 2;

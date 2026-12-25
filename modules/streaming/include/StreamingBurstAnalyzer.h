@@ -15,9 +15,14 @@
 #include <deque>
 #include <functional>
 #include <limits>
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <vector>
+#ifndef TTTRLIB_WITHOUT_BURST
+#include <nlohmann/json.hpp>
+#include "PhotonMLE.h"
+#endif
 
 namespace tttrlib {
 
@@ -235,6 +240,55 @@ public:
         quantities_.push_back(q);
     }
 
+#ifndef TTTRLIB_WITHOUT_BURST
+    /*! Configure photon-by-photon lifetime fitting for a detector before streaming.
+     * The JSON must contain a measured IRF and its time geometry; no synthetic
+     * response is substituted. A model is built once and reused for every burst.
+     */
+    void add_photon_mle(const std::string& detector, const std::string& config) {
+        require_setup_phase("add_photon_mle");
+        size_t d = 0;
+        while (d < detectors_.size() && detectors_[d].name != detector) ++d;
+        if (d == detectors_.size() || detectors_[d].channels.empty())
+            throw std::invalid_argument("StreamingBurstAnalyzer: PhotonMLE detector has no channels");
+        for (const auto &m : photon_mle_)
+            if (m.detector == d) throw std::invalid_argument("StreamingBurstAnalyzer: duplicate PhotonMLE detector");
+        auto cfg = nlohmann::json::parse(config);
+        if (!cfg.contains("irf") || !cfg.contains("background") || !cfg.contains("period") ||
+            !(cfg.at("period").get<double>() > 0))
+            throw std::invalid_argument("StreamingBurstAnalyzer: PhotonMLE needs explicit IRF, background and laser period");
+        cfg["n_threads"] = 1;
+        if (!cfg.contains("convolution_mode")) cfg["convolution_mode"] = "fit23";
+        if (!cfg.contains("rho_mode")) cfg["rho_mode"] = "perrin";
+        if (!cfg.contains("mirror")) cfg["mirror"] = detectors_[d].channels.size() == 1;
+        PhotonMleLive m;
+        m.detector = d;
+        m.model = std::make_shared<PhotonMLE>(cfg.dump());
+        m.duration = cfg.value("background_duration_likelihood", false);
+        m.binning = std::max(1, cfg.value("binning", 1));
+        m.n_hist = cfg.value("n", static_cast<int>(cfg.at("irf").size() / 2));
+        if (m.n_hist <= 0) throw std::invalid_argument("StreamingBurstAnalyzer: invalid PhotonMLE histogram size");
+        m.shift = cfg.value("shift", 0);
+        const int nf = static_cast<int>(cfg.at("irf").size() / 2);
+        const int fit_start = cfg.value("fit_start", 0), fit_stop = cfg.value("fit_stop", nf);
+        const int sb = cfg.value("sb", 0), eb = cfg.value("eb", nf);
+        const int vsb = cfg.value("vh_sb", sb), veb = cfg.value("vh_eb", eb);
+        m.lo[0] = std::max({0, sb, fit_start}); m.hi[0] = std::min({nf, eb, fit_stop});
+        m.lo[1] = std::max({0, vsb, fit_start}); m.hi[1] = std::min({nf, veb, fit_stop});
+        m.mirror = cfg.value("mirror", false);
+        if (m.duration && !detectors_[d].ranges.empty())
+            throw std::invalid_argument("StreamingBurstAnalyzer: duration likelihood with detector gates is not yet supported online");
+        photon_mle_.push_back(std::move(m));
+    }
+
+    int photon_mle_count() const { return static_cast<int>(photon_mle_.size()); }
+#else
+    void add_photon_mle(const std::string&, const std::string&) {
+        throw std::logic_error("StreamingBurstAnalyzer: PhotonMLE is not built");
+    }
+    int photon_mle_count() const { return 0; }
+#endif
+
     /// Fix a stream's background rate (counts / s) instead of the live estimate;
     /// a negative rate returns to the live estimate.
     void set_background_rate(const std::string& stream, double rate_cps) {
@@ -291,7 +345,7 @@ public:
         if (!is_search && !is_det) return false;
 
         Photon p;
-        p.macro = macro_time; p.micro = micro_time;
+        p.macro = macro_time; p.micro = micro_time; p.channel = channel;
         p.dmask = detector_mask(micro_time, channel);
         p.wmask = window_mask(macro_time, micro_time);
         p.index = n_accepted_++;
@@ -343,6 +397,9 @@ public:
         block_open_ = false;
         block_start_ = block_done_ = 0;
         burst_decays_.clear();
+#ifndef TTTRLIB_WITHOUT_BURST
+        for (auto &m : photon_mle_) { m.micro.clear(); m.pol.clear(); m.macro.clear(); m.overflow = false; }
+#endif
         for (auto& h : histograms_) std::fill(h.counts.begin(), h.counts.end(), 0.0);
         revision_++;
     }
@@ -447,6 +504,15 @@ public:
             }
         for (const auto& d : detectors_) n.push_back("Mean Microtime (" + d.name + ") (ns)");
         for (const auto& q : quantities_) for (const auto& name : q.names) n.push_back(name);
+#ifndef TTTRLIB_WITHOUT_BURST
+        for (const auto& m : photon_mle_) {
+            const auto &name = detectors_[m.detector].name;
+            n.push_back("PhotonMLE tau (" + name + ") (ns)");
+            n.push_back("PhotonMLE gamma (" + name + ")");
+            n.push_back("PhotonMLE rho (" + name + ") (ns)");
+            n.push_back("PhotonMLE reason (" + name + ")");
+        }
+#endif
         return n;
     }
 
@@ -458,6 +524,12 @@ public:
         return out;
     }
 
+    double last_table_value(const std::string& name) const {
+        const int c = column_index(name);
+        if (c < 0) throw std::invalid_argument("StreamingBurstAnalyzer: no column '" + name + "'");
+        return rows_.empty() ? std::numeric_limits<double>::quiet_NaN() : rows_.back()[static_cast<size_t>(c)];
+    }
+
     int min_photons() const { return L_; }
     int window_photons() const { return m_; }
     double window_time() const { return T_; }
@@ -467,7 +539,18 @@ public:
 private:
     struct Detector { std::string name; std::vector<int> channels; std::vector<std::pair<int, int>> ranges; };
     struct Window { std::string name; bool phase; uint64_t lo, hi, period; };
-    struct Photon { uint64_t macro = 0; uint16_t micro = 0; uint32_t dmask = 0, wmask = 0; uint64_t index = 0; bool search = false; };
+    struct Photon { uint64_t macro = 0; uint16_t micro = 0; int channel = 0; uint32_t dmask = 0, wmask = 0; uint64_t index = 0; bool search = false; };
+#ifndef TTTRLIB_WITHOUT_BURST
+    struct PhotonMleLive {
+        size_t detector = 0;
+        std::shared_ptr<PhotonMLE> model;
+        std::vector<int> micro;
+        std::vector<signed char> pol;
+        std::vector<uint64_t> macro;
+        bool overflow = false, duration = false, mirror = false;
+        int binning = 1, n_hist = 0, shift = 0, lo[2] = {0, 0}, hi[2] = {0, 0};
+    };
+#endif
     enum QKind { Q_RATIO, Q_FRET, Q_ANISO, Q_MICRO };
     struct Quantity { QKind kind; std::vector<std::string> names; std::vector<int> a, b; std::vector<double> p; bool bg = false; };
     struct Histogram {
@@ -486,6 +569,9 @@ private:
     BlockSearch block_search_;
     uint64_t block_ticks_ = 1, context_ticks_ = 0;
     std::vector<Quantity> quantities_;
+#ifndef TTTRLIB_WITHOUT_BURST
+    std::vector<PhotonMleLive> photon_mle_;
+#endif
     std::vector<double> fixed_bg_;
     std::vector<Histogram> histograms_;
     double trace_width_ = 0.0; int trace_max_ = 0;
@@ -765,8 +851,23 @@ private:
         std::fill(b_n_.begin(), b_n_.end(), 0);
         std::fill(b_s_micro_.begin(), b_s_micro_.end(), 0.0);
         std::fill(b_decay_.begin(), b_decay_.end(), 0.0);
+#ifndef TTTRLIB_WITHOUT_BURST
+        for (auto &m : photon_mle_) { m.micro.clear(); m.pol.clear(); m.macro.clear(); m.overflow = false; }
+#endif
     }
     void add_photon_to_burst(const Photon& p) {
+#ifndef TTTRLIB_WITHOUT_BURST
+        for (auto &m : photon_mle_) {
+            if (!(p.dmask & (1u << m.detector)) || m.overflow) continue;
+            const auto &channels = detectors_[m.detector].channels;
+            const auto it = std::find(channels.begin(), channels.end(), p.channel);
+            if (it == channels.end()) continue;
+            if (m.micro.size() >= 200000) { m.overflow = true; continue; }
+            m.micro.push_back(p.micro);
+            m.pol.push_back(m.mirror ? 2 : static_cast<signed char>((it - channels.begin()) % 2));
+            m.macro.push_back(p.macro);
+        }
+#endif
         const int db = decay_bin(p.micro);
         for_streams(p, [&](size_t s) {
             if (b_n_[s] == 0) { b_s_t0_[s] = p.macro; b_s_i0_[s] = p.index; }
@@ -893,6 +994,45 @@ private:
                 }
             }
         }
+
+#ifndef TTTRLIB_WITHOUT_BURST
+        for (auto &m : photon_mle_) {
+            if (m.overflow || m.micro.empty()) {
+                v.insert(v.end(), {nan, nan, nan, m.overflow ? 7.0 : 1.0});
+                continue;
+            }
+            double duration_ms = 0;
+            if (m.duration) {
+                uint64_t first = std::numeric_limits<uint64_t>::max(), last = 0;
+                for (size_t i = 0; i < m.micro.size(); ++i) {
+                    const int p = m.pol[i];
+                    long long raw = m.micro[i];
+                    if (p == 1 && m.shift) {
+                        const long long span = static_cast<long long>(m.n_hist) * m.binning;
+                        raw = (raw + static_cast<long long>(m.shift) * m.binning) % span;
+                        if (raw < 0) raw += span;
+                    }
+                    const int bin = static_cast<int>(raw / m.binning);
+                    const bool selected = p == 2 ? ((bin >= m.lo[0] && bin < m.hi[0]) ||
+                                                     (bin >= m.lo[1] && bin < m.hi[1]))
+                                                  : (bin >= m.lo[p] && bin < m.hi[p]);
+                    if (selected) { first = std::min(first, m.macro[i]); last = std::max(last, m.macro[i]); }
+                }
+                if (first != std::numeric_limits<uint64_t>::max() && last > first)
+                    duration_ms = static_cast<double>(last - first) * ms;
+            }
+            long long offsets[2] = {0, static_cast<long long>(m.micro.size())};
+            try {
+                auto result = m.model->fit_photons(m.micro.data(), static_cast<int>(m.micro.size()),
+                    m.pol.data(), static_cast<int>(m.pol.size()), offsets, 2,
+                    m.duration ? &duration_ms : nullptr, m.duration ? 1 : 0);
+                v.push_back(result->f64.at("tau")[0]); v.push_back(result->f64.at("gamma")[0]);
+                v.push_back(result->f64.at("rho")[0]); v.push_back(static_cast<double>(result->i64.at("reason")[0]));
+            } catch (const std::exception&) {
+                v.insert(v.end(), {nan, nan, nan, 3.0});
+            }
+        }
+#endif
 
         if (decay_bins_ > 0) {
             for (size_t i = 0; i < b_decay_.size(); ++i) decay_burst_[i] += b_decay_[i];

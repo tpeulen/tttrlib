@@ -2,6 +2,48 @@
 
 Algorithms for identifying photon bursts and computing burst metrics in single-molecule fluorescence experiments.
 
+## Micro-time observations in BurstML
+
+`PhotonMLE.photon_log_prob` supplies the per-photon micro-time observation
+model. Select `convolution_mode: "fit23"` for fit23's discrete IRF convolution,
+G/leakage factors and full-range normalization. At fixed parameters its
+native-bin emissions match `DecayFit2("fit23").model_curve`; its standalone
+optimizer and the grouped P+2S objective remain distinct fitting procedures.
+For a fit over a restricted micro-time window, set `conditional_window: true`
+to normalize both signal and background over the retained bins. Gamma then
+describes the background fraction within that window. ChiSurf's PhotonMLE
+burst path uses this option; the default full-range emission convention is
+retained for compatibility with existing fit23 and BurstML callers.
+
+`BurstML.set_microtime_emissions(signal, background)` attaches micro-time
+probabilities to the loaded photons. The signal array is photon-major, with
+one probability per state per photon; the background array has one probability
+per photon. Obtain signal components with PhotonMLE gamma=0 and sigma=0,
+and background components with gamma=1 and sigma=0. Use normalized background
+patterns and normalize the distributions over the domain actually observed,
+conditional on detection colour. Full-domain emissions can be checked by
+summing their masses over all native bins and polarizations.
+
+BurstML combines these components with its own state-dependent signal and
+background rates. A background-mixed PhotonMLE likelihood must not be supplied
+as the signal component. Recompute the emission arrays when fitting lifetime
+parameters; the setter stores fixed probabilities for the current evaluation.
+`clear_microtime_emissions()` restores colour-only observations, and replacing
+the burst data clears them automatically.
+
+For experimental duration-aware background fitting, pass
+`background_duration_likelihood: true` and `background_rate_khz` to a
+PhotonMLE fit. The rate must be measured independently for the detector's
+selected channels and gates. `fit_tttr` uses the interval between its first
+and last selected photons; `fit_photons` requires the same duration in ms for
+each burst. The signal and background shapes are normalized over those gates.
+The count term assumes a stationary Poisson rate and treats the burst as a
+fixed-photon-count observation; it does not model a burst-search selection rule
+or uncertainty in the measured rate. It is off by default and unavailable for
+CSR-only data, which do not retain the photon arrival times. `duration_nll`
+and `log_likelihood_joint` report its contribution separately from the photon
+likelihood.
+
 ## Contents
 
 - **`TTTRBurstSearch.cpp`**: the `TTTR::burst_search*` entry points — sliding
@@ -45,6 +87,19 @@ Algorithms for identifying photon bursts and computing burst metrics in single-m
   `examples/single_molecule/plot_burst_variance.py`.
 - **`TwoCDE.h` / `TwoCDE.cpp`**: Two-Channel Kernel Density Estimator (2CDE) analysis.
 - **`BurstML.h` / `BurstML.cpp`**: Maximum-likelihood burst analysis with a combined diffusion-kinetics-photon observation model (port of FRET_burstML, `mlhDiffNTRbkg_MT`). The combined evolution operator is eigendecomposed once per parameter set and the log-likelihood of all bursts is maximised via Nelder-Mead. Uses std-only QR eigendecomposition (`modules/math/QREigen.h`) and Nelder-Mead (`modules/math/NelderMead.h`) — no GSL dependency. Verified to recover FRET efficiency on simulated 2-state bursts. See the `BurstML.h` file header for the `5n`/`(4+n)n` parameter layout.
+
+## Excitation-aware 2CDE streams
+
+`TwoCDE` selects FRET-2CDE photons from the donor and acceptor detectors under
+donor excitation. For ALEX-2CDE, select all donor-excitation detectors and the
+acceptor detector under acceptor excitation. Configure each stream with inclusive
+PIE micro-time ranges, or call `set_alternation(period_ticks, offset_ticks)` and
+supply half-open macro-phase ranges in ticks. Phase ranges may wrap across zero.
+ALEX-2CDE rejects streams without disjoint excitation ranges; detector selection
+alone cannot distinguish excitations. `set_stream_channel_ranges(name, channel, ranges)`
+adds detector-specific inclusive micro-time gates that intersect those windows.
+FRET-2CDE can also be used without gating
+for single-excitation data. An empty stream in a burst yields NaN.
 
 ## Examples
 

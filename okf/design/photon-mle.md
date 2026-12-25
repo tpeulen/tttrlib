@@ -24,8 +24,9 @@ themselves and looks the convolution up in a table built once per detector.
   kinetics) model. The two combine by adding per-photon log-probabilities: `PhotonMLE`
   exposes `photon_log_prob(params, photons)` for that, and `BurstML`'s per-photon colour
   probability can take a micro-time factor later without either class owning the other.
-- `burst` does not depend on `decay`, and PhotonMLE keeps that: its convolution is its own
-  closed form (below), not `fconv_per_cs`.
+- `PhotonMLE.cpp` has its own closed-form convolution (below), not `fconv_per_cs`. `burst`
+  depends on `decay` for `PhotonMLEModel.cpp`, which registers the model `photonmle` with the
+  decay-fit registry.
 - `BurstPipeline::photon_mle(result, [tttr,] config)` runs it on a fused-pipeline result:
   the bursts' photon index ranges (`first_photon`, `last_photon` columns) and the TTTR's
   micro-time and routing-channel columns in place, or the CSR decay rows. No copy of the
@@ -66,6 +67,26 @@ photons' polarisation — the default), `perrin` (fit23's rule: `rho = tau / (r0
 the background-corrected steady-state anisotropy, floor 1e-4 ns — for per-burst parity with
 fit23), `fixed`. `r0` fixed by default, freeable; `sigma` (scatter) fixed at 0 by default,
 freeable; `G`, `l1`, `l2` from the setup.
+
+### Background count prior (soft BIFL of the photon fit)
+
+`background_count_prior: true` with `background_rate_khz` adds a Poisson prior on the
+burst's background photons: `gamma N` ~ Poisson(`mu`), `mu` = rate x burst duration, i.e.
+`mu - gamma N ln mu + lnGamma(gamma N + 1)` on the negative log likelihood (gradient
+`N (psi(gamma N + 1) - ln mu)`, curvature `N^2 psi'(gamma N + 1)`). It is fit23's soft BIFL
+with the expected count of *this* burst: fit23 weights its term by the integral of the
+background pattern it is handed, which ChiSurf area-normalises, so there the term has weight 1.
+
+Why it is needed (HBDNA, 2026-11-24): the background pattern comes from photons between the
+bursts. In a sample with free dye those photons are fluorescence with the signal's lifetime,
+so a free `gamma` is identified only through the anisotropy: per burst it scattered from 0 to
+over 0.4 on simulated bursts with `gamma` 0.15 (median right), and on HBDNA G|G the median
+was 0.55-0.65 against 0.14-0.18 expected from the buffer rate, which pushed `r_scatter` past
+`r0`. With the prior the simulated spread is 0.12-0.15 (`test/python/photonmle/test_soft_bifl.py`).
+Durations: `fit_photons`' and `fit_csr`'s `durations` (ms), the TTTR in `fit_tttr`, and
+`BurstPipeline.photon_mle` hands its rows `duration_ms`. Columns `expected_background`,
+`background_count_nll`. Exclusive with the duration likelihood (both constrain `gamma`), and
+not used in fit23 mode, whose `soft_bifl` scores fit23's own term.
 
 ## The lookup table (once per detector)
 

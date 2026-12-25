@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <stdexcept>
 
 #ifdef _OPENMP
 #include <omp.h>
@@ -29,6 +30,27 @@ void BurstML::set_burst_data(
     times_   = times;
     colours_ = colours;
     offsets_ = offsets;
+    clear_microtime_emissions();
+}
+
+void BurstML::set_microtime_emissions(const std::vector<double>& signal,
+                                     const std::vector<double>& background) {
+    if (n_states_ < 1 || signal.size() != times_.size() * static_cast<size_t>(n_states_) ||
+        background.size() != times_.size() || times_.empty())
+        throw std::invalid_argument("BurstML: micro-time emissions must match photons and states");
+    for (const auto *values : {&signal, &background})
+        for (double value : *values)
+            if (!std::isfinite(value) || value < 0)
+                throw std::invalid_argument("BurstML: micro-time emissions must be finite and nonnegative");
+    microtime_signal_ = signal;
+    microtime_background_ = background;
+    microtime_states_ = n_states_;
+}
+
+void BurstML::clear_microtime_emissions() {
+    microtime_signal_.clear();
+    microtime_background_.clear();
+    microtime_states_ = 0;
 }
 
 int BurstML::n_bursts() const {
@@ -108,6 +130,10 @@ double BurstML::compute_log_likelihood(const std::vector<double>& params) const 
     const double t_th = t_th_;
     const double N_th = n_th_;
     const double dq = qmax_ / numS;
+
+    const bool marked = microtime_states_ != 0;
+    if (marked && microtime_states_ != numSt)
+        throw std::invalid_argument("BurstML: replace micro-time emissions after changing the state count");
 
     if (numS2 < 1) return -std::numeric_limits<double>::infinity();
 
@@ -393,6 +419,22 @@ double BurstML::compute_log_likelihood(const std::vector<double>& params) const 
 
             // init probonesub = pin
             std::vector<cdouble> psub(numS2), psub_t(numS2);
+            std::vector<cdouble> physical(marked ? numS2 : 0);
+            auto observe = [&](int64_t photon, int colour) {
+                if (!marked) {
+                    zmatvec(phiADmat[colour].data(), psub_t.data(), psub.data(), numS2);
+                    return;
+                }
+                zmatvec(evecs_L.data(), psub_t.data(), physical.data(), numS2);
+                for (int i = 0; i < numS2; ++i) {
+                    const int state = i / numS;
+                    const double signal_rate = NADmat_R[colour][i * numS2 + i] - bkgcnt[colour];
+                    const double observation = signal_rate * microtime_signal_[photon * numSt + state]
+                        + bkgcnt[colour] * microtime_background_[photon];
+                    physical[i] *= observation;
+                }
+                zmatvec(inv_evecs_L.data(), physical.data(), psub.data(), numS2);
+            };
             for (int i = 0; i < numS2; ++i) psub[i] = pin[i];
 
             // transform to eigenbasis
@@ -405,7 +447,7 @@ double BurstML::compute_log_likelihood(const std::vector<double>& params) const 
                 int color = colours_[ii];
 
                 // apply coloured photon observation: phiADmat[color]
-                zmatvec(phiADmat[color].data(), psub_t.data(), psub.data(), numS2);
+                observe(ii, color);
 
                 // apply time propagation: diag(exp(eval_L * dt))
                 for (int i = 0; i < numS2; ++i)
@@ -428,7 +470,7 @@ double BurstML::compute_log_likelihood(const std::vector<double>& params) const 
 
             // last photon: apply coloured observation then evecs_L then pfinmat
             int last_color = colours_[stop - 1];
-            zmatvec(phiADmat[last_color].data(), psub_t.data(), psub.data(), numS2);
+            observe(stop - 1, last_color);
             zmatvec(evecs_L.data(), psub.data(), psub_t.data(), numS2);
             zmatvec(pfinmat.data(), psub_t.data(), psub.data(), numS2);
 
@@ -438,6 +480,8 @@ double BurstML::compute_log_likelihood(const std::vector<double>& params) const 
                 sum_p += std::abs(psub[i]);
             if (sum_p > 0.0)
                 ll_burst = std::log(sum_p) + logamp;
+            else if (marked)
+                ll_burst = -std::numeric_limits<double>::infinity();
             else
                 ll_burst = -700.0;  // effectively -inf
 
