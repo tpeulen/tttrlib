@@ -11,6 +11,10 @@ The file is not recognised
    ``tttrlib.TTTR.get_supported_container_names()``. If that fails too, the file is
    damaged or of a format tttrlib does not know.
 
+A stream has no photons
+   Check the path. With the type named, a missing file gives an empty stream and a
+   warning; ``tttrlib.TTTR("file.spc")`` without the type raises an error.
+
 A selection is empty
    ``data.get_used_routing_channels()`` lists the channels that occur in the file. Card
    and software number the detectors differently: PicoQuant T2 inputs start at 1, and
