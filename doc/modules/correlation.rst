@@ -25,7 +25,7 @@ FCS can be combined with FRET :cite:`slaughter2004single,torres2007measuring` to
 structural fluctuations over a time range of nanoseconds to seconds and study 
 conformational dynamics of biomolecules, complex formation, folding and catalysis :cite:`johnson2006calmodulin,price2011fret,price2010detecting,slaughter2004single,slaughter2005single,slaughter2005conformational,gurunathan2010fret,levitus2010relaxation,al2005fluorescence,torres2007measuring`. Practical aspects of FRET-FCS were reviewed in detail in :cite:`felekyan2013analyzing`.
 
-`tttrlib` implements fast and accurate algorithms for cross-correlation over 
+``tttrlib`` implements fast and accurate algorithms for cross-correlation over 
 arbitrary time lags for photon timestamps registered in an asynchronous 
 photon counting mode. The cross-correlation algorithms are commonly used in physics or 
 biophysics for techniques such as fluorescence correlation spectroscopy (FCS) but can be 

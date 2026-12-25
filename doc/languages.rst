@@ -317,3 +317,10 @@ Where next
 * ``ext/js/pkg/README.md`` — the Node.js package, and ``examples/js/ptu-webapp/``
   for a small web application built on it.
 * :doc:`reference/index` — the complete API reference.
+
+.. toctree::
+   :hidden:
+
+   r-package
+   imagej-plugin
+   javascript-package

@@ -72,6 +72,102 @@ PY_FILES = {
     "Watershed.i": "math", "Cluster.i": "math", "ImageLocalizer.py": "imaging",
     "TwoCDE.i": "burst", "BurstPipeline.i": "burst",
 }
+#: Functions that exist only in an interface file: the file -> page
+INLINE_FILES = {
+    "AccurateFret.i": "fret", "BlindIRF.i": "decay", "BurstSearchMaxTree.i": "burst", "CLSM.i": "imaging",
+    "CLSMSuperRes.i": "imaging", "Cluster.i": "math", "DecayFit.i": "decay", "HMM.i": "hmm",
+    "Histogram.i": "core", "Ptolib.i": "tables",
+}
+#: Constants: a pattern of the name -> page. Names without a pattern are internal.
+CONSTANTS = {
+    r"^(AXIS_|AxisKind_|HistStorage_|PIPELINE_)": "core",
+    r"^(RECORD_|MAT_|MI_|TiffDType_|Csv|TableFormat_|Hdf5WriteMode_)": "io",
+    r"^(PtoType_|kPto|LinkStatus_|ColumnType_|PTO_MFDB_|kStore|ExprScalarType_)": "tables",
+    r"^(BURST_|SignificanceMode_|TrialsModel_)": "burst",
+    r"^AFRET_": "fret",
+    r"^PatternFitMode_": "decay",
+    r"^HMM_": "hmm",
+    r"^PDA_": "pda",
+    r"^(CLSM_|SuperResMethod_|MARKER_POSITION_)": "imaging",
+    r"^Sim(RecordFormat|Rng)": "simulation",
+}
+#: One line for names whose source has no comment that says what they are
+DESCRIPTIONS = {
+    "algorithms_json": "The registry entries of one capability as JSON; ``tttrlib.registry()`` gives them parsed.",
+    "bincount1D": "Counts of every value of an integer array, into an array the caller gives.",
+    "BitMask": "One bit per row: which rows of a column hold a value.",
+    "blind_irf_estimate_array": "Response function of every channel estimated from the decays alone; "
+                                "one column per channel, same shape out.",
+    "BurstFeatureExtractor": "Size, duration, rate and photons per channel of the bursts of a ``BurstFilter``.",
+    "compress_on_read_enabled": "True when macro times are compressed while a file is read (the default).",
+    "configure_openmp": "Sets the number of threads from the environment; returns the number in use.",
+    "CsvOptions": "How a CSV file is read: delimiter, quotes, header, precision, threads.",
+    "CsvWriteOptions": "How a CSV file is written: delimiter, quoting, number format, columns.",
+    "decay_fit23_model_curve": "The model of ``fit23`` for ``[tau, gamma, r0, rho]``, parallel then perpendicular.",
+    "detect_features": "Which vector instructions the processor has; use ``get_avx_enabled()``.",
+    "dfa_convolve": "Periodic decay of a rate spectrum convolved with a response, which may be shifted by a "
+                    "fraction of a bin.",
+    "dfa_convolved_decay": "``dfa_convolve`` with the method chosen by the library.",
+    "dfa_periodic_decay": "Decay of a rate spectrum under periodic excitation, rates per bin.",
+    "dfa_vv_vh_convolved": "``dfa_vv_vh_decay`` convolved with the response function.",
+    "dfa_vv_vh_decay": "Parallel and perpendicular decay for spectra of donor, FRET and rotation rates.",
+    "dirichlet_variates": "Dirichlet random numbers of the sampler of the hidden Markov model.",
+    "gamma_variates": "Gamma random numbers of the sampler of the hidden Markov model.",
+    "FretDimensionOutliers": "Bursts outside the physical range or the robust limits, per dimension.",
+    "FretPopulationSplit": "Bursts sorted into donor only, acceptor only and FRET populations.",
+    "GaussDataType": "Image, model and size, as the Gaussian fit of ``ImageLocalizer`` uses them.",
+    "get_avx_compiled": "True when this build contains code for AVX.",
+    "get_avx_enabled": "True when AVX is used on this computer.",
+    "get_fma_enabled": "True when FMA is used on this computer.",
+    "get_neon_compiled": "True when this build contains code for NEON.",
+    "get_neon_enabled": "True when NEON is used on this computer.",
+    "get_openmp_enabled": "True when this build uses several threads.",
+    "get_openmp_num_threads": "Number of threads.",
+    "HdbscanResult": "Labels, membership probabilities and persistence of ``hdbscan``.",
+    "histogram1D_range_double": "``histogram1D_double`` with equal bins from ``lo`` to ``hi``.",
+    "histogram2D_double": "Two-dimensional histogram of double values with given bin edges.",
+    "histogram2D_int": "Two-dimensional histogram of integers with given bin edges.",
+    "histogram2D_range_double": "Two-dimensional histogram with equal bins between two limits.",
+    "init_auto_compress_on_read": "Reads the setting for compressed macro times when the library is loaded.",
+    "is_false_value": "True for texts that switch a setting off, such as ``0`` or ``false``.",
+    "is_feature_enabled_by_env": "Value of a setting given as an environment variable.",
+    "localization": "Gaussian fit of a spot; use ``ImageLocalizer``.",
+    "make_bin_edges_double": "Bin edges with equal steps, linear or logarithmic.",
+    "max_tree_1d": "Component tree of a signal, one row ``[level, lo, hi, parent]`` per node.",
+    "OptsCluster": "Settings of the spot search: background, shape, number of peaks.",
+    "ResultsCluster": "Position, width, background and counts of a fitted spot.",
+    "PtoFileBase": "C++ base of ``PtoFile``.",
+    "safe_getenv": "Reads an environment variable.",
+    "SimDecay": "Micro-time distribution of a simulated species: lifetimes, pattern, response.",
+    "SimVectorGrid": "Field of vectors on a grid, such as the flow velocity in a simulation.",
+    "tttr_index_out_of_range": "Raises the error for a photon index beyond the end.",
+    "vector_CLSMFrame": "C++ list of frames.",
+    "vector_CLSMLine": "C++ list of lines.",
+    "vector_CLSMPixel": "C++ list of pixels.",
+}
+
+
+IMAGE_KERNELS = {
+    "laplace8": "Second derivative with eight neighbours",
+    "resize_area": "Resize by averaging over the area of a pixel",
+    "resize_bicubic": "Resize with cubic interpolation",
+    "resize_bilinear": "Resize with linear interpolation",
+    "value_histogram": "Counts of the values between two limits, with an optional mask",
+}
+
+
+def description(name, module):
+    """The entry of DESCRIPTIONS, or of the function a typed variant belongs to."""
+    m = re.match(r"(.+)_(f64|u16)$", name)
+    if m and hasattr(module, m.group(1)):
+        kind = {"f64": "double precision", "u16": "16-bit integers"}[m.group(2)]
+        return f"``{m.group(1)}`` for images in {kind}."
+    if m and m.group(1) in IMAGE_KERNELS:
+        return f"{IMAGE_KERNELS[m.group(1)]}, image in " + (
+            "double precision." if m.group(2) == "f64" else "16-bit integers.")
+    return DESCRIPTIONS.get(name, "")
+
+
 #: C++ container templates and SWIG helpers: usable, but nothing to read about
 HELPER = re.compile(r"^(Vector|Map|Pair|Set|Shared|std_)|(Vector|Map|Pair|List)$|^SwigPy|^(cdata|memmove)$")
 
@@ -107,10 +203,16 @@ def _text(node):
     paras = []
     for p in (node.iter("para") if node.tag != "para" else [node]):
         t = re.sub(r"\s+", " ", inline(p)).strip()
-        t = re.sub(r" ([.,;:)])", r"\1", t).replace("( ``", "(``")
+        t = re.sub(r" ([.,;)]|:(?!math:`))", r"\1", t).replace("( ``", "(``").replace("( :math:", "(:math:")
         # inline markup needs a separator on both sides
-        t = re.sub(r"((?::math:`[^`]+`)|(?:``[^`]+``))(?=[A-Za-z0-9(])", r"\1\\ ", t)
-        t = re.sub(r"(?<=[A-Za-z0-9])(``[^`]+``)", r"\\ \1", t)
+        parts = re.split(r"(:math:`[^`]+`|``[^`]+``)", t)
+        for i in range(1, len(parts), 2):
+            before, after = parts[i - 1], parts[i + 1]
+            if re.search(r"[A-Za-z0-9]$", before) or (i > 1 and not before):
+                parts[i] = "\\ " + parts[i]
+            if re.match(r"[A-Za-z0-9(]", after):
+                parts[i] += "\\ "
+        t = "".join(parts)
         if t:
             paras.append(t)
             break
@@ -186,6 +288,16 @@ def python_sources():
         for name in re.findall(r"^[ ]{0,4}(?:def|class) ([A-Za-z]\w*)", f.read_text(encoding="utf-8"), re.M):
             out.setdefault(name, page)
     return out
+
+
+def inline_page(name, _texts={}):
+    """The page of a function that only an interface file defines."""
+    if re.search(r"_(f64|u16)$", name):
+        return "math"
+    if not _texts:
+        _texts.update({f: (ROOT / "ext/python" / f).read_text(encoding="utf-8")
+                       for f in INLINE_FILES if (ROOT / "ext/python" / f).is_file()})
+    return next((INLINE_FILES[f] for f, t in _texts.items() if re.search(rf"\b{re.escape(name)}\b", t)), OTHER)
 
 
 def _first_paragraph(doc):
@@ -270,7 +382,7 @@ def write_reference(out_dir=None, xml_dir=None, module=None):
             return 0, []
     classes, functions = read_doxygen(xml_dir)
     py = python_sources()
-    pages = {p: {"classes": [], "functions": [], "helpers": []} for p in list(PAGES) + [OTHER]}
+    pages = {p: {"classes": [], "functions": [], "helpers": [], "constants": []} for p in list(PAGES) + [OTHER]}
     missing = []
     n = 0
     for name in sorted(vars(module), key=str.lower):
@@ -282,23 +394,36 @@ def write_reference(out_dir=None, xml_dir=None, module=None):
             continue
         if inspect.isclass(obj):
             page = py.get(name) or _page_of(classes.get(name, {}).get("module", ""))
+            page = inline_page(name) if page == OTHER else page
             if HELPER.search(name) and not classes.get(name, {}).get("text"):
                 pages[page if page != OTHER else "core"]["helpers"].append(name)
                 continue
             pages[page]["classes"].append(name)
             described = classes.get(name, {}).get("text") or _first_paragraph(obj.__doc__)
+            if not described and description(name, module):
+                described = classes.setdefault(name, {"text": "", "module": "", "html": "", "members": {}})["text"] = (
+                    description(name, module))
         elif inspect.isroutine(obj):
             if name.endswith("_swigregister"):
                 continue
             page = py.get(name) or _page_of(functions.get(name, {}).get("module", ""))
+            page = inline_page(name) if page == OTHER else page
             pages[page]["functions"].append(name)
             described = _first_paragraph(obj.__doc__) or functions.get(name, {}).get("text")
+            if not described and description(name, module):
+                described = functions.setdefault(name, {})["text"] = description(name, module)
         else:
+            page = next((p for pattern, p in CONSTANTS.items() if re.search(pattern, name)), None)
+            if page:
+                pages[page]["constants"].append(name)
             continue
         n += 1
         if not described:
             missing.append(name)
     out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("*.rst"):  # a page of an earlier run may have no names any more
+        if old.stem not in pages and old.stem != "index" or not any(pages.get(old.stem, {"": 1}).values()):
+            old.unlink()
     texts = {}
     toc = []
     for page, content in pages.items():
@@ -322,6 +447,9 @@ def write_reference(out_dir=None, xml_dir=None, module=None):
                              (classes.get(c, {}).get("text") or "")) for c in content["classes"]], "30 70")
             for name in content["classes"]:
                 body += _class_block(name, getattr(module, name), classes)
+        if content["constants"]:
+            body += ["Constants", "---------", "",
+                     ", ".join(f"``{c}``" for c in sorted(content["constants"])) + ".", ""]
         if content["helpers"]:
             body += ["Containers of the binding", "-------------------------", "",
                      "Typed C++ vectors, maps and pairs that some calls take or return: "

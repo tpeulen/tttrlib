@@ -147,11 +147,9 @@ public:
     *	    0: model2DGaussian
     *		1: modelTwo2DGaussian
     *		2: modelThree2DGaussian
-    *	17: reserved for two Istar value of optimised solutio
-    * @param data
-    * @param xlen
-    * @param ylen
-    * @return
+    *	17: reserved for 2I* of the optimised solution
+    * @param data the image, one vector per line
+    * @return the state in which the optimizer stopped
     */
     static int fit2DGaussian(std::vector<double> &vars, std::vector<std::vector<double>> &data);
 

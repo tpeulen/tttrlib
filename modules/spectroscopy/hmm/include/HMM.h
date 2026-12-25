@@ -623,9 +623,9 @@ public:
      * rather than "what is the single most likely sequence".
      *
      * @param model A (usually optimised) model.
-     * @param output ``(N, n_states)`` row-major float32 matrix (NumPy-owned).
-     * @param n_rows N, the photon count.
-     * @param n_cols ``n_states``.
+     * @param gamma_out ``(N, n_states)`` row-major float32 matrix (NumPy-owned).
+     * @param gamma_rows N, the photon count.
+     * @param gamma_cols ``n_states``.
      * @param n_underflow Photons whose forward scale underflowed to zero; their
      *        rows carry no information and are returned uniform (``1/n``).
      *        Non-zero means the model assigns (near-)zero probability to part of
@@ -686,9 +686,9 @@ public:
      * @param model A (usually optimised) model.
      * @param seed Seed of the counter-based RNG (thread-count independent).
      * @param n_samples Number of independent trajectories.
-     * @param output ``(n_samples, N)`` row-major int64 matrix (NumPy-owned).
-     * @param n_rows ``n_samples``.
-     * @param n_cols N, the photon count.
+     * @param paths_out ``(n_samples, N)`` row-major int64 matrix (NumPy-owned).
+     * @param path_rows ``n_samples``.
+     * @param path_cols N, the photon count.
      */
     void sample_paths(
         const HmmModel& model, long long seed, int n_samples,
@@ -703,9 +703,9 @@ public:
      * @brief Spread a CSR-ordered decode over the full source photon range.
      * @param path Per-photon state, length ``get_n_photons()`` (from any decoder).
      * @param n_path Length of path.
-     * @param output Per-photon state over ``get_n_source_photons()`` photons,
+     * @param states_out Per-photon state over ``get_n_source_photons()`` photons,
      *        ``HMM_UNASSIGNED`` where no burst/stream claimed the photon.
-     * @param n_output Length of output.
+     * @param n_states_out Length of output.
      */
     void photon_states(
         const long long* path, int n_path,

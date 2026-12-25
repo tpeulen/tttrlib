@@ -93,7 +93,7 @@
     {
       "name": "CLSM, FLIM, and image analysis",
       "source_pages": ["workflows.rst", "clsm-flim-guide.rst", "superres-guide.rst", "reference/imaging.rst"],
-      "html_pages": ["workflows.html", "clsm-flim-guide.html", "superres-guide.html", "modules/imaging.html", "reference/imaging.html"],
+      "html_pages": ["workflows.html", "clsm-flim-guide.html", "superres-guide.html", "reference/imaging.html"],
       "examples": [
         "examples/beginner/plot_05_microscopy.py",
         "examples/flim/plot_read_clsm_data.py",
@@ -136,7 +136,7 @@
         "examples/flim/plot_lifetime_moments.py",
         "examples/flim/plot_lifetime_moments_bg.py"
       ],
-      "symbols": ["DecayPhasor", "get_phasor", "get_mean_lifetime", "get_mean_micro_time_image"]
+      "symbols": ["DecayPhasor", "get_phasor", "get_mean_lifetime", "get_mean_micro_time"]
     },
     {
       "name": "Fluorescence decay and fitting",
@@ -168,9 +168,7 @@
         "dfa_convolve",
         "dfa_vv_vh_convolved",
         "dfa_periodic_decay",
-        "dfa_vv_vh_decay",
-        "DecayConvolution",
-        "DecayPhasor"
+        "dfa_vv_vh_decay"
       ]
     },
     {

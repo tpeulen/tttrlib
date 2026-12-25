@@ -143,7 +143,7 @@ The apparent width :math:`\sigma_{app}` caused by variations of the acceptor qua
 the physical width of the distribution of distances. :math:`\sigma_{app}` is linearly proportional to
 :math:`\langle \tilde{R} \rangle` with a single fixed proportionality factor :math:`\theta_A` given as a constant percentage
 of the mean distance.  The dyes Cy5 and Alexa647, commonly used as acceptor, are known to show this phenomenon. The
-expected broadening factor :math:`\theta_{A}` can conveniently be estimated by :term:`TCSPC` experiments assuming
+expected broadening factor :math:`\theta_{A}` can conveniently be estimated by :term:`TCSPC <Time correlated single photon counting (TCSPC)>` experiments assuming
 :math:`\Phi_{F,A}^{(A,0)}` is proportional to the fluorescence lifetime. For example, if coupled Alexa 647 has two
 fluorescence lifetimes of 1.17 ns and 1.76 ns with corresponding amplitudes of 0.62 and 0.38, the proportionality factor
 is :math:`\theta_A \approx 0.03` (mean 1.39 ns, standard deviation 0.29 ns).

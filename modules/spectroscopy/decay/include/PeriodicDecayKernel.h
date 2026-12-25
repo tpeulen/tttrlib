@@ -46,11 +46,11 @@
 
 /*!
  * @brief Fill `out[0 .. n_period-1]` with the bin-integrated periodic kernel.
- * @param out[out] `n_period` values, summing to one
- * @param n_period[in] channels per excitation period, >= 1
- * @param dt[in] channel width (same unit as `tau`)
- * @param tau[in] lifetime, > 0
- * @param order[in] 0 for exp(-t/tau), 1 for t exp(-t/tau)
+ * @param[out] out `n_period` values, summing to one
+ * @param[in] n_period channels per excitation period, >= 1
+ * @param[in] dt channel width (same unit as `tau`)
+ * @param[in] tau lifetime, > 0
+ * @param[in] order 0 for exp(-t/tau), 1 for t exp(-t/tau)
  */
 inline void periodic_decay_kernel(double *out, int n_period, double dt, double tau, int order = 0) {
     if (n_period <= 0) return;

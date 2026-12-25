@@ -5,8 +5,8 @@
 [![CI](https://github.com/Fluorescence-Tools/tttrlib/actions/workflows/ci.yml/badge.svg)](https://github.com/Fluorescence-Tools/tttrlib/actions/workflows/ci.yml)
 
 > Quick links:
-> [Documentation](https://docs.peulen.xyz/tttrlib) |
-> [Example gallery](https://docs.peulen.xyz/tttrlib/stable/auto_examples/index.html) |
+> [Documentation](https://fluorescence-tools.github.io/tttrlib/) |
+> [Example gallery](https://fluorescence-tools.github.io/tttrlib/dev/auto_examples/index.html) |
 > [Python package](https://pypi.org/project/tttrlib/) |
 > [Conda package](https://anaconda.org/tpeulen/tttrlib) |
 > [Paper](https://doi.org/10.1093/bioinformatics/btaf025) |
@@ -100,9 +100,9 @@ results such as decays, correlations, bursts, or images.
 
 Start here:
 
-- [Getting started](https://docs.peulen.xyz/tttrlib/stable/getting-started.html)
-- [Example gallery](https://docs.peulen.xyz/tttrlib/stable/auto_examples/index.html)
-- [User guide](https://docs.peulen.xyz/tttrlib/stable/user_guide.html)
+- [Getting started](https://fluorescence-tools.github.io/tttrlib/dev/getting-started.html)
+- [Example gallery](https://fluorescence-tools.github.io/tttrlib/dev/auto_examples/index.html)
+- [User guide](https://fluorescence-tools.github.io/tttrlib/dev/user_guide.html)
 - [Developer build notes](BUILDING.md)
 
 ## Technical features

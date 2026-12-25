@@ -83,6 +83,7 @@ protected:
     );
 
     /*!
+     * @brief Divide the coincidences by the count rates and the overlap time.
      *
      * @param x_axis the uncorrected x-axis (the correlation times)
      * @param corr the uncorrected correlation amplitudes
@@ -93,7 +94,6 @@ protected:
      * @param n_bins number of evenly spaced elements per block
      * @param n_casc number of blocks of increasing spacing
      * @param maximum_macro_time the maximum macro time
-     * @return
      */
     static void normalize_ccf_felekyan(
             std::vector<unsigned long long> &x_axis,
@@ -541,12 +541,12 @@ public:
      * This function updates the weights. Non-zero weights are assigned a filter value based on a filter map
      * and the micro time of the event.
      *
-     * @param filter[in] A map of filters where the first element in the map is the routing channel number,
+     * @param[in] filter A map of filters where the first element in the map is the routing channel number,
      *                  and the second element is a vector that maps a micro time to a filter value.
-     * @param micro_times_1[in] Micro times of events in the first correlation channel.
-     * @param routing_channels_1[in] Routing channels of events in the first correlation channel.
-     * @param micro_times_2[in] Micro times of events in the second correlation channel.
-     * @param routing_channels_2[in] Routing channels of events in the second correlation channel.
+     * @param[in] micro_times_1 Micro times of events in the first correlation channel.
+     * @param[in] routing_channels_1 Routing channels of events in the first correlation channel.
+     * @param[in] micro_times_2 Micro times of events in the second correlation channel.
+     * @param[in] routing_channels_2 Routing channels of events in the second correlation channel.
      */
     void set_filter(
             const std::map<short, std::vector<double>> &filter,

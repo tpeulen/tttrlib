@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*!
- * \file HmmVB.h
+ * \file HMMVB.h
  * \brief Variational Bayes for the photon-stream HMM.
  *
  * Mean-field VB with Dirichlet factors over \f$(\pi, A, B)\f$. The E-step is

@@ -114,14 +114,14 @@ private:
 public:
 
     /*!
-     * @param counts[in] Per-burst per-channel photon counts, row-major.
-     * @param n_bursts[in] Number of bursts.
-     * @param n_channels[in] Number of detection channels K.
-     * @param background[in] Mean background counts per channel (length K).
+     * @param[in] counts Per-burst per-channel photon counts, row-major.
+     * @param[in] n_bursts Number of bursts.
+     * @param[in] n_channels Number of detection channels K.
+     * @param[in] background Mean background counts per channel (length K).
      *        Empty or all-zero takes the fast multinomial-only path.
-     * @param photon_number_pmf[in] P(n) for the signal photon number. Empty
+     * @param[in] photon_number_pmf P(n) for the signal photon number. Empty
      *        means flat.
-     * @param tolerance[in] Poisson tail mass discarded per channel.
+     * @param[in] tolerance Poisson tail mass discarded per channel.
      */
     PdaBurstLikelihood(
             int* counts, int n_bursts, int n_channels,
@@ -132,10 +132,10 @@ public:
 
     /*!
      * \brief log L of every burst under one set of channel probabilities.
-     * @param input[in] Channel probabilities, length K.
-     * @param n_input[in] Must equal the number of channels.
-     * @param output[out] log likelihood per burst.
-     * @param n_output[out] Number of bursts.
+     * @param[in] input Channel probabilities, length K.
+     * @param[in] n_input Must equal the number of channels.
+     * @param[out] output log likelihood per burst.
+     * @param[out] n_output Number of bursts.
      */
     void log_likelihood(
             double* input, int n_input,
@@ -148,11 +148,11 @@ public:
      * The reduction is fused into the matrix product, so the
      * (points x bursts) grid is never materialised.
      *
-     * @param input[in] Channel probabilities, row-major (n_points x K).
-     * @param n_input1[in] Number of model points.
-     * @param n_input2[in] Must equal the number of channels.
-     * @param output[out] Summed log likelihood per model point.
-     * @param n_output[out] Number of model points.
+     * @param[in] input Channel probabilities, row-major (n_points x K).
+     * @param[in] n_input1 Number of model points.
+     * @param[in] n_input2 Must equal the number of channels.
+     * @param[out] output Summed log likelihood per model point.
+     * @param[out] n_output Number of model points.
      */
     void total_log_likelihood(
             double* input, int n_input1, int n_input2,
@@ -161,9 +161,9 @@ public:
 
     /*!
      * \brief The full (n_points x n_bursts) grid of log likelihoods.
-     * @param input[in] Channel probabilities, row-major (n_points x K).
+     * @param[in] input Channel probabilities, row-major (n_points x K).
      * @param n_input1,n_input2[in] Grid shape; n_input2 must equal K.
-     * @param output[out] Row-major (n_points x n_bursts).
+     * @param[out] output Row-major (n_points x n_bursts).
      * @param n_output1,n_output2[out] Output shape.
      */
     void log_likelihood_grid(

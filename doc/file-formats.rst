@@ -805,3 +805,8 @@ build and mirrored by unit tests):
   writing subsets and format copies.
 - :doc:`auto_examples/tttr/plot_tttr_transcode` —
   transcoding with a header borrowed from another file.
+
+.. toctree::
+   :hidden:
+
+   formats/index

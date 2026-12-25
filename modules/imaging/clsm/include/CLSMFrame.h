@@ -67,8 +67,8 @@ public:
     /*!
      * \brief Copy constructor for CLSMFrame.
      *
-     * @param old_frame [in] Reference to the existing CLSMFrame object to be copied.
-     * @param fill [in] If set to false, the content of the pixels is not copied.
+     * @param[in] old_frame Reference to the existing CLSMFrame object to be copied.
+     * @param[in] fill If set to false, the content of the pixels is not copied.
      */
     CLSMFrame(const CLSMFrame& old_frame, bool fill = true) : TTTRSelection(old_frame) {
         _tttr_shared = old_frame._tttr_shared;
@@ -114,23 +114,23 @@ public:
      * This constructor initializes a CLSMFrame object with the specified frame indices
      * (frame_start to frame_stop) using a TTTR (Time-Tagged Time-Resolved) data object.
      *
-     * @param frame_start [in] The starting frame index for the CLSMFrame.
-     * @param frame_stop [in] The stopping frame index for the CLSMFrame.
-     * @param tttr [in] Pointer to a TTTR object containing time-resolved data.
+     * @param[in] frame_start The starting frame index for the CLSMFrame.
+     * @param[in] frame_stop The stopping frame index for the CLSMFrame.
+     * @param[in] tttr Pointer to a TTTR object containing time-resolved data.
      */
     explicit CLSMFrame(size_t frame_start, size_t frame_stop, std::shared_ptr<TTTR> tttr);
 
     /*!
      * \brief Append a CLSMLine to the current CLSMFrame.
      *
-     * @param line [in] Pointer to the CLSMLine to be appended.
+     * @param[in] line Pointer to the CLSMLine to be appended.
      */
     void append(CLSMLine* line);
 
     /*!
      * \brief Retrieve a pointer to the CLSMLine with the specified line number.
      *
-     * @param i_line [in] The line number.
+     * @param[in] i_line The line number.
      * @return A pointer to the CLSMLine with the requested number.
      */
     CLSMLine* operator[](unsigned int i_line) {
@@ -143,7 +143,7 @@ public:
      * This operator performs element-wise addition, adding each CLSMLine of the
      * right-hand side (rhs) CLSMFrame to the corresponding CLSMLine of the current frame.
      *
-     * @param rhs [in] The right-hand side CLSMFrame to be added.
+     * @param[in] rhs The right-hand side CLSMFrame to be added.
      * @return A reference to the modified current CLSMFrame.
      */
     CLSMFrame& operator+=(const CLSMFrame& rhs) {
@@ -159,10 +159,10 @@ public:
      * This function crops the CLSMFrame by selecting a specific range of lines
      * (from line_start to line_stop) and pixels (from pixel_start to pixel_stop).
      *
-     * @param line_start [in] The starting line index for cropping.
-     * @param line_stop [in] The stopping line index for cropping.
-     * @param pixel_start [in] The starting pixel index for cropping.
-     * @param pixel_stop [in] The stopping pixel index for cropping.
+     * @param[in] line_start The starting line index for cropping.
+     * @param[in] line_stop The stopping line index for cropping.
+     * @param[in] pixel_start The starting pixel index for cropping.
+     * @param[in] pixel_stop The stopping pixel index for cropping.
      */
     void crop(
         int line_start, int line_stop,
@@ -175,9 +175,9 @@ public:
      * This function computes the intensity (photon count) for each pixel in the frame
      * and returns it as a 2D array (lines × pixels).
      *
-     * @param output [out] Pointer to the output array (will be allocated).
-     * @param dim1 [out] Number of lines.
-     * @param dim2 [out] Number of pixels per line.
+     * @param[out] output Pointer to the output array (will be allocated).
+     * @param[out] dim1 Number of lines.
+     * @param[out] dim2 Number of pixels per line.
      */
     void get_intensity(unsigned short **output, int *dim1, int *dim2);
 
@@ -187,9 +187,9 @@ public:
      * Identical to get_intensity(), but the per-pixel photon counts are not
      * truncated to 16 bits. Use this when a pixel may exceed 65535 photons.
      *
-     * @param output [out] Pointer to the output array (will be allocated).
-     * @param dim1 [out] Number of lines.
-     * @param dim2 [out] Number of pixels per line.
+     * @param[out] output Pointer to the output array (will be allocated).
+     * @param[out] dim1 Number of lines.
+     * @param[out] dim2 Number of pixels per line.
      */
     void get_intensity_u32(unsigned int **output, int *dim1, int *dim2);
 

@@ -185,8 +185,8 @@ public:
     /*!
      * \brief Returns the amplitudes of the species.
      *
-     * @param output_view[out] A C type array containing the amplitude of the species.
-     * @param n_output[out] The number of species.
+     * @param[out] output_view A C type array containing the amplitude of the species.
+     * @param[out] n_output The number of species.
      */
     void get_amplitudes(double **output_view, int *n_output) {
         *n_output = static_cast<int>(_amplitudes.size());
@@ -196,8 +196,8 @@ public:
     /*!
      * \brief Sets the amplitudes of the species.
      *
-     * @param input[in] A C type array that contains the amplitude of the species.
-     * @param n_input[in] The number of species.
+     * @param[in] input A C type array that contains the amplitude of the species.
+     * @param[in] n_input The number of species.
      */
     void set_amplitudes(double *input, int n_input) {
         _amplitudes.clear();
@@ -213,7 +213,7 @@ public:
      * channel (ch1) and ch2, to a one-dimensional number. The cb is used to
      * compute either FRET efficiencies, etc.
      *
-     * @param cb[in] Object that computes the value on a 1D histogram.
+     * @param[in] cb Object that computes the value on a 1D histogram.
      */
     void set_callback(PdaCallback* cb){
         if(cb == _histogram_function) return;
@@ -251,9 +251,9 @@ public:
      * last evaluate(). Row is channel 1, column is channel 2 -- see the class
      * documentation for the index convention.
      *
-     * @param output[out] the S1S2 matrix
-     * @param n_output1[out] dimension 1 of the matrix (channel 1)
-     * @param n_output2[out] dimension 2 of the matrix (channel 2)
+     * @param[out] output the S1S2 matrix
+     * @param[out] n_output1 dimension 1 of the matrix (channel 1)
+     * @param[out] n_output2 dimension 2 of the matrix (channel 2)
      */
     void get_S1S2_matrix(double **output, int *n_output1, int *n_output2){
         if(!_is_valid_sgsr) evaluate();
@@ -271,8 +271,8 @@ public:
      * The probability spectrum is an interleaved array of the amplitudes and
      * the probabilities of detecting a photon in the first channel
      *
-     * @param input[in] a C type array containing the probability spectrum
-     * @param n_input[in] the number of array elements
+     * @param[in] input a C type array containing the probability spectrum
+     * @param[in] n_input the number of array elements
      */
     void set_probability_spectrum_ch1(double *input, int n_input){
         _is_valid_sgsr = false;
@@ -290,8 +290,8 @@ public:
     /*!
      * \brief Returns the amplitudes of the species.
      *
-     * @param output_view[out] A C type array containing the amplitude of the species.
-     * @param n_output[out] The number of species.
+     * @param[out] output_view A C type array containing the amplitude of the species.
+     * @param[out] n_output The number of species.
      */
     void get_probabilities_ch1(double **output_view, int *n_output) {
         *n_output = static_cast<int>(_probability_ch1.size());
@@ -302,8 +302,8 @@ public:
      * \brief Sets the theoretical probabilities for detecting a species in the
      * first channel.
      *
-     * @param input[in] A C type array that contains the probabilities of the species.
-     * @param n_input[in] The number of species.
+     * @param[in] input A C type array that contains the probabilities of the species.
+     * @param[in] n_input The number of species.
      */
     void set_probabilities_ch1(double *input, int n_input) {
         _probability_ch1.clear();
@@ -320,8 +320,8 @@ public:
      * The probability spectrum is an interleaved array of the amplitudes and
      * the probabilities of detecting a photon in the first channel.
      *
-     * @param output[out] Array containing the probability spectrum.
-     * @param n_output[out] Number of elements in the output array.
+     * @param[out] output Array containing the probability spectrum.
+     * @param[out] n_output Number of elements in the output array.
      */
     void get_probability_spectrum_ch1(double** output, int* n_output) {
         int n = (int)_amplitudes.size() * 2;
@@ -337,8 +337,8 @@ public:
     /*!
      * \brief Set the probability P(F).
      *
-     * @param input[in] A C type array containing the probability P(F).
-     * @param n_input[in] The number of elements in the input array.
+     * @param[in] input A C type array containing the probability P(F).
+     * @param[in] n_input The number of elements in the input array.
      */
     void setPF(double *input, int n_input){
 if (is_verbose()) {
@@ -351,8 +351,8 @@ if (is_verbose()) {
     /*!
      * \brief Get the probability P(F).
      *
-     * @param output_view[out] A C type array containing the probability P(F).
-     * @param n_output[out] The number of elements in the output array.
+     * @param[out] output_view A C type array containing the probability P(F).
+     * @param[out] n_output The number of elements in the output array.
      */
     void getPF(double** output_view, int* n_output){
         *n_output = static_cast<int>(pF.size());
@@ -365,28 +365,28 @@ if (is_verbose()) {
      * This method calculates a 1D histogram based on the 2D counting array of the
      * two channels.
      *
-     * @param histogram_x[out] Histogram X-axis.
-     * @param n_histogram_x[out] Dimension of the X-axis.
-     * @param histogram_y[out] Array containing the computed histogram.
-     * @param n_histogram_y[out] Dimension of the histogram.
-     * @param x_max[in] Maximum x-value of the histogram.
-     * @param x_min[in] Minimum x-value of the histogram.
-     * @param n_bins[in] Number of histogram bins.
-     * @param log_x[in] If set to true (default is true), x-axis values are
+     * @param[out] histogram_x Histogram X-axis.
+     * @param[out] n_histogram_x Dimension of the X-axis.
+     * @param[out] histogram_y Array containing the computed histogram.
+     * @param[out] n_histogram_y Dimension of the histogram.
+     * @param[in] x_max Maximum x-value of the histogram.
+     * @param[in] x_min Minimum x-value of the histogram.
+     * @param[in] n_bins Number of histogram bins.
+     * @param[in] log_x If set to true (default is true), x-axis values are
      * logarithmically spaced; otherwise, linear spacing.
-     * @param s1s2[in] Optional input for the S1S2 matrix. If empty (default), the
+     * @param[in] s1s2 Optional input for the S1S2 matrix. If empty (default), the
      * Pda object's own S1S2 matrix is used, re-evaluating the model first if any
      * parameter changed since the last evaluate(). If non-empty, this matrix is
      * projected instead and the model is left untouched. The matrix must be
      * square and laid out row-is-channel-1 (see the class documentation);
      * passing its transpose mirrors the resulting axis.
-     * @param n_min[in] Minimum number of photons in the histogram. If -1 (default),
+     * @param[in] n_min Minimum number of photons in the histogram. If -1 (default),
      * the number set when the Pda object was instantiated is used.
-     * @param skip_zero_photon[in] When true, only s1s2 matrix elements i,j (i>0 and
+     * @param[in] skip_zero_photon When true, only s1s2 matrix elements i,j (i>0 and
      * j>0) are considered.
-     * @param amplitudes[in] Species amplitudes (optional). Updates the s1s2 matrix
+     * @param[in] amplitudes Species amplitudes (optional). Updates the s1s2 matrix
      * of the object.
-     * @param probabilities_ch1[in] Theoretical probabilities of detecting the
+     * @param[in] probabilities_ch1 Theoretical probabilities of detecting the
      * species in channel 1 (optional). Updates the s1s2 matrix of the object.
      */
     void get_1dhistogram(
@@ -412,11 +412,11 @@ if (is_verbose()) {
      * then reweight; recall it when `probabilities_ch1`, `pF`, the background
      * or the binning change.
      *
-     * @param histogram_x[out] Histogram X-axis, `n_bins` long.
-     * @param n_histogram_x[out] Dimension of the X-axis.
-     * @param output[out] Row-major `(n_species, n_bins)` matrix of projections.
-     * @param n_output1[out] Number of species.
-     * @param n_output2[out] Number of bins.
+     * @param[out] histogram_x Histogram X-axis, `n_bins` long.
+     * @param[out] n_histogram_x Dimension of the X-axis.
+     * @param[out] output Row-major `(n_species, n_bins)` matrix of projections.
+     * @param[out] n_output1 Number of species.
+     * @param[out] n_output2 Number of bins.
      * @param x_max,x_min,n_bins,log_x,n_min,skip_zero_photon As get_1dhistogram.
      */
     void get_1dhistogram_per_species(
@@ -431,28 +431,28 @@ if (is_verbose()) {
      *
      * This static method computes experimental histograms based on the provided TTTR data.
      *
-     * @param tttr_data[in] TTTR data input.
-     * @param s1s2[out] Output S1S2 matrix.
-     * @param dim1[out] Output dimension 1 of the S1S2 matrix.
-     * @param dim2[out] Output dimension 2 of the S1S2 matrix.
-     * @param ps[out] Output PS matrix.
-     * @param dim_ps[out] Output dimension of the PS matrix.
-     * @param tttr_indices[out] Interleaved start/stop event indices of the time
+     * @param[in] tttr_data TTTR data input.
+     * @param[out] s1s2 Output S1S2 matrix.
+     * @param[out] dim1 Output dimension 1 of the S1S2 matrix.
+     * @param[out] dim2 Output dimension 2 of the S1S2 matrix.
+     * @param[out] ps Output PS matrix.
+     * @param[out] dim_ps Output dimension of the PS matrix.
+     * @param[out] tttr_indices Interleaved start/stop event indices of the time
      * windows that were counted, i.e. [start_0, stop_0, start_1, stop_1, ...].
      * Window w covers the half-open event range [start_w, stop_w).
-     * @param n_tttr_indices[out] Length of `tttr_indices` (twice the number of
+     * @param[out] n_tttr_indices Length of `tttr_indices` (twice the number of
      * accepted time windows).
-     * @param channels_1[in] Routing channel numbers used for the first channel in
+     * @param[in] channels_1 Routing channel numbers used for the first channel in
      * the S1S2 matrix. Photons with this channel number are counted and increment
      * values in the S1S2 matrix.
-     * @param channels_2[in] Routing channel numbers used for the second channel in
+     * @param[in] channels_2 Routing channel numbers used for the second channel in
      * the S1S2 matrix. Photons with this channel number are counted and increment
      * values in the S1S2 matrix.
-     * @param maximum_number_of_photons[in] Maximum number of photons in the computed
+     * @param[in] maximum_number_of_photons Maximum number of photons in the computed
      * S1S2 matrix.
-     * @param minimum_number_of_photons[in] Minimum number of photons in a time window
+     * @param[in] minimum_number_of_photons Minimum number of photons in a time window
      * and in the S1S2 matrix.
-     * @param minimum_time_window_length[in] Minimum length of a time window, in the
+     * @param[in] minimum_time_window_length Minimum length of a time window, in the
      * same physical unit as the macro-time resolution reported by the TTTR header
      * (milliseconds for the formats that record it in ms).
      *
@@ -476,13 +476,13 @@ if (is_verbose()) {
      *
      * This static method calculates p(G,R) for several ratios using the same P(F).
      *
-     * @param S1S2[in] See sgsr_pN.
-     * @param pF[in] Input P(F).
-     * @param Nmax[in] Maximum number of photons.
-     * @param background_ch1[in] Background in the green channel.
-     * @param background_ch2[in] Background in the red channel.
-     * @param p_ch1[in] Input probabilities for channel 1.
-     * @param amplitudes[in] Corresponding amplitudes.
+     * @param[in] S1S2 See sgsr_pN.
+     * @param[in] pF Input P(F).
+     * @param[in] Nmax Maximum number of photons.
+     * @param[in] background_ch1 Background in the green channel.
+     * @param[in] background_ch2 Background in the red channel.
+     * @param[in] p_ch1 Input probabilities for channel 1.
+     * @param[in] amplitudes Corresponding amplitudes.
      */
     static void S1S2_pF(
         std::vector<double> &S1S2,
@@ -499,13 +499,13 @@ if (is_verbose()) {
      *
      * This is an optimized version that uses OpenMP parallelization and dynamic thresholding.
      *
-     * @param S1S2[in] See sgsr_pN.
-     * @param pF[in] Input P(F).
-     * @param Nmax[in] Maximum number of photons.
-     * @param background_ch1[in] Background in the green channel.
-     * @param background_ch2[in] Background in the red channel.
-     * @param p_ch1[in] Input probabilities for channel 1.
-     * @param amplitudes[in] Corresponding amplitudes.
+     * @param[in] S1S2 See sgsr_pN.
+     * @param[in] pF Input P(F).
+     * @param[in] Nmax Maximum number of photons.
+     * @param[in] background_ch1 Background in the green channel.
+     * @param[in] background_ch2 Background in the red channel.
+     * @param[in] p_ch1 Input probabilities for channel 1.
+     * @param[in] amplitudes Corresponding amplitudes.
      */
     static void S1S2_pF_optimized(
         std::vector<double> &S1S2,
@@ -524,8 +524,8 @@ if (is_verbose()) {
      * This static method convolves the fluorescence matrix F1F2 with the background
      * to produce the signal matrix S1S2.
      *
-     * @param S1S2[out] Output signal matrix.
-     * @param F1F2[in] Input fluorescence matrix.
+     * @param[out] S1S2 Output signal matrix.
+     * @param[in] F1F2 Input fluorescence matrix.
      * @param Nmax Maximum number of photons.
      * @param background_ch1 Background in the green channel.
      * @param background_ch2 Background in the red channel.
@@ -545,7 +545,7 @@ if (is_verbose()) {
      * This static method generates a Poisson distribution with an average lam
      * for values 0 to N and writes it into the vector starting at the specified index.
      *
-     * @param return_p[in,out] Vector to store the Poisson distribution.
+     * @param[in,out] return_p Vector to store the Poisson distribution.
      * @param start_idx Starting index in the vector.
      * @param lam Average lambda for the Poisson distribution.
      * @param return_dim Dimension of the vector.
@@ -578,7 +578,7 @@ if (is_verbose()) {
      *
      * Note: The size of the pF array must agree with the maximum number of photons.
      *
-     * @param nmax[in] The maximum number of photons.
+     * @param[in] nmax The maximum number of photons.
      */
     void set_max_number_of_photons(unsigned int nmax){
         _n_2d_max = nmax;
@@ -677,7 +677,7 @@ if (is_verbose()) {
      * This method allows setting the validity of the S1S2 histogram explicitly,
      * primarily intended for testing purposes.
      *
-     * @param v[in] True to set the S1S2 histogram as valid, false otherwise.
+     * @param[in] v True to set the S1S2 histogram as valid, false otherwise.
      */
     void set_valid_sgsr(bool v){
         _is_valid_sgsr = v;

@@ -3,13 +3,10 @@
 ISM & eSRRF Rayleigh Resolution Benchmark: 2D Diagonal Line Chirp
 ===================================================================
 
-This example evaluates 2D resolution limits across the super-resolution methods:
-1. Range: 300 nm down to 90 nm line pair separations.
-2. 2D Diagonal Chirp Pattern (angled at 45°).
-3. 3-Subplot Stack per Method:
-   - Row 1: Reconstructed 2D Image.
-   - Row 2: 1D Profile Comparison (Ground Truth vs Reconstruction).
-   - Row 3: Profile Agreement / Difference (Residual ΔI = I_recon - I_GT).
+Which line pairs can the super-resolution methods still separate? The sample is a set of
+diagonal lines (45°) whose distance falls from 300 nm to 90 nm. For every method the
+figure shows the reconstructed image, its profile across the lines beside the true one,
+and the difference of the two.
 """
 
 import sys

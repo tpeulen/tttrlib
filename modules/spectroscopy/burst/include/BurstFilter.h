@@ -184,15 +184,17 @@ public:
     
     /**
      * @brief Get detected bursts as NumPy-compatible arrays
-     * @param output Output array pointer (allocated by NumPy)
-     * @param n_output Number of elements in output array
+     * @param[out] output First and last photon of every burst, one row per burst
+     * @param[out] dim1 Number of bursts
+     * @param[out] dim2 Two
      */
     void get_bursts(long long** output, int* dim1, int* dim2);
     
     /**
      * @brief Find bursts and return as NumPy-compatible arrays
-     * @param output Output array pointer (allocated by NumPy)
-     * @param n_output Number of elements in output array
+     * @param[out] find_output First and last photon of every burst, one row per burst
+     * @param[out] find_dim1 Number of bursts
+     * @param[out] find_dim2 Two
      */
     void find_bursts(long long** find_output, int* find_dim1, int* find_dim2);
     
@@ -200,8 +202,9 @@ public:
      * @brief Filter bursts by size and return as NumPy-compatible arrays
      * @param min_size Minimum burst size
      * @param max_size Maximum burst size (-1 for unlimited)
-     * @param output Output array pointer (allocated by NumPy)
-     * @param n_output Number of elements in output array
+     * @param[out] size_output First and last photon of every burst, one row per burst
+     * @param[out] size_dim1 Number of bursts
+     * @param[out] size_dim2 Two
      */
     void filter_by_size(int min_size, int max_size, long long** size_output, int* size_dim1, int* size_dim2);
     
@@ -209,24 +212,27 @@ public:
      * @brief Filter bursts by duration and return as NumPy-compatible arrays
      * @param min_duration Minimum burst duration in seconds
      * @param max_duration Maximum burst duration in seconds (-1.0 for unlimited)
-     * @param output Output array pointer (allocated by NumPy)
-     * @param n_output Number of elements in output array
+     * @param[out] duration_output First and last photon of every burst, one row per burst
+     * @param[out] duration_dim1 Number of bursts
+     * @param[out] duration_dim2 Two
      */
     void filter_by_duration(double min_duration, double max_duration, long long** duration_output, int* duration_dim1, int* duration_dim2);
     
     /**
      * @brief Filter bursts by background ratio and return as NumPy-compatible arrays
      * @param max_background_ratio Maximum background ratio
-     * @param output Output array pointer (allocated by NumPy)
-     * @param n_output Number of elements in output array
+     * @param[out] background_output First and last photon of every burst, one row per burst
+     * @param[out] background_dim1 Number of bursts
+     * @param[out] background_dim2 Two
      */
     void filter_by_background(double max_background_ratio, long long** background_output, int* background_dim1, int* background_dim2);
     
     /**
      * @brief Merge bursts and return as NumPy-compatible arrays
      * @param max_gap Maximum gap between bursts to merge
-     * @param output Output array pointer (allocated by NumPy)
-     * @param n_output Number of elements in output array
+     * @param[out] merge_output First and last photon of every burst, one row per burst
+     * @param[out] merge_dim1 Number of bursts
+     * @param[out] merge_dim2 Two
      */
     void merge_bursts(int max_gap, long long** merge_output, int* merge_dim1, int* merge_dim2);
 

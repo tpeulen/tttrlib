@@ -8,7 +8,7 @@ This page summarizes tips for fast and memory-efficient use of ``tttrlib``.
    Full benchmark results — comparisons against other packages, per-release
    time and memory tracking, methodology, the reference machine and the honest
    caveats — live in `PERF.md
-   <https://github.com/Fluorescence-Tools/tttrlib/blob/main/PERF.md>`_ in the
+   <https://github.com/Fluorescence-Tools/tttrlib/blob/dev/PERF.md>`_ in the
    repository. The section below is a summary of the most recent release.
 
 Cross-version performance & memory (0.27.0 vs 0.26.2)
@@ -101,7 +101,7 @@ opposite direction from the fill wins above, and only paid once a cache is warm.
 
 Comparisons against other packages (flimlib, ptufile, FRETBursts, pycorrelate,
 FLIMKit, H2MM_C, PyBroMo) and the remaining caveats are in `PERF.md
-<https://github.com/Fluorescence-Tools/tttrlib/blob/main/PERF.md>`_.
+<https://github.com/Fluorescence-Tools/tttrlib/blob/dev/PERF.md>`_.
 
 Selections and Slicing
 ----------------------

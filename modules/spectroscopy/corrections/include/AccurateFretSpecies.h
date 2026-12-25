@@ -9,8 +9,8 @@
  * excitation-flux ratio from which phi_A cancels, so it stays shared; alpha
  * and delta need a reference population of the species and stay pooled.
  *
- * Per FRET population s, with probability-weighted means D = <F_dd>,
- * A = <F_da> (leakage and direct excitation removed) and Y = <F_aa>, the
+ * Per FRET population s, with probability-weighted means D = \<F_dd\>,
+ * A = \<F_da\> (leakage and direct excitation removed) and Y = \<F_aa\>, the
  * model predicts S_s = (g D + A)/(g D + A + Y/beta) and E_s = A/(A + g D).
  * Observations: S_s = 0.5 (1:1 labelling, which defines beta) and, with a
  * donor lifetime, E_s = E_line(<tau_s>) (static FRET line). Each residual is
