@@ -16,6 +16,10 @@ The open-hardware time-tagging module from the Molecular Microscopy and
 Spectroscopy group (IIT): a Xilinx Kintex-7 TDC with roughly 30 ps resolution,
 built for SPAD arrays of 25 or 49 elements on a scanning microscope.
 
+.. snippet-setup
+
+   example_data("brighteyes/FLIM_80MHz_512x512pixel_120FOV_pixeldwelltime200us.ttr", "scan.ttr")
+
 .. code-block:: python
 
    import tttrlib

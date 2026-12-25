@@ -21,20 +21,22 @@ Installation
 Conda / Mamba (recommended)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ``r-tttrlib`` package is built by ``recipes/r/`` (rattler-build) and
-published to the project conda channel:
+The package ``r-tttrlib`` is built from ``recipes/r/`` for Linux and macOS and goes to
+the channel ``tpeulen`` with a release. Pre-releases of 0.27 are not there; build the
+package yourself:
 
 .. code-block:: bash
 
-   mamba install -c conda-forge -c tpeulen r-tttrlib
-
-Linux and macOS are supported; Windows is not built for R yet.
+   git clone --recursive https://github.com/fluorescence-tools/tttrlib.git
+   cd tttrlib
+   rattler-build build --recipe recipes/r/recipe.yaml -c conda-forge
+   mamba install -c ./output -c conda-forge r-tttrlib
 
 From source
 ~~~~~~~~~~~
 
-Requires R (**4.4.x** — SWIG's R runtime is not yet compatible with R ≥ 4.5), a
-C++17 compiler, CMake, SWIG ≥ 4.1, and HDF5.
+Requires R 4.4 (the version tested; code made by SWIG before 4.5 does not compile with
+R 4.6), a C++17 compiler, CMake, SWIG ≥ 4.4, and HDF5.
 
 .. code-block:: bash
 
@@ -93,10 +95,7 @@ Known limitations
 Testing status
 --------------
 
-The bindings share the C++ core with Python, but the language-specific
-marshalling needs more coverage. The cross-language test suite asserts
-**identical reference values across Python, R and Java** for known files
-(``test/r/test_tttr.R``, ``test_clsm.R``, ``test_decayfit.R``, ``test_pda.R``),
-covering photon counts, routing channels, correlator curves, burst search,
-micro-time histograms, CLSM intensity / mean-micro-time / phasor, the decay fits
-(fit23–fit26), and PDA histograms. See :doc:`languages` for a side-by-side view.
+The bindings share the C++ core with Python. One list of test cases with the expected
+numbers runs in Python, R, Java and JavaScript (``test/r/conformance.R``); the result per
+case is in :doc:`conformance`. ``test_clsm.R``, ``test_decayfit.R`` and ``test_pda.R``
+test the R side further. See :doc:`languages` for a side-by-side view.

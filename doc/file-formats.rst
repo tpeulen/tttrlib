@@ -223,6 +223,10 @@ written down.
 Such a container declares what it needs as JSON Schema, in the registry, and
 receives it as a JSON object:
 
+.. snippet-setup
+
+   example_data("brighteyes/FLIM_80MHz_512x512pixel_120FOV_pixeldwelltime200us.ttr", "scan.ttr")
+
 .. code-block:: python
 
    import tttrlib, json
@@ -429,6 +433,10 @@ Transcoding is just *read one format, write another*. ``TTTR.write`` selects
 the output container from the filename extension, so the common case needs no
 extra arguments:
 
+.. snippet-setup
+
+   example_data("bh/bh_spc132_sm_dna/m000.spc", "measurement.spc")
+
 .. code-block:: python
 
    import tttrlib
@@ -601,6 +609,16 @@ Decoding a buffer
 
 :meth:`tttrlib.TTTR.decode_records` takes undecoded record bytes, a record
 type, and a **decode state**, and appends the events to a ``TTTR``:
+
+.. snippet-setup
+
+   example_data("bh/bh_spc132_sm_dna/m000.spc", "scan.spc")
+   example_data("pq/ptu/pq_ptu_hh_t3.ptu", "run.ptu")
+   example_data("bh/bh_spcqc004.set", "measurement.set")
+   import types
+   records = open("scan.spc", "rb").read()[4:]          # after the 4-byte header
+   card = types.SimpleNamespace(read=lambda: (records[i:i + 65536] for i in range(0, len(records), 65536)))
+   buf = records[:4096]
 
 .. code-block:: python
 

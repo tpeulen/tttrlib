@@ -22,11 +22,16 @@ Installation
 From npm
 ~~~~~~~~
 
+.. note::
+
+   The package is not on npm yet. Build it from source (below) until it is.
+
 .. code-block:: bash
 
-   npm install tttrlib
+   npm install tttrlib          # a release
+   npm install tttrlib@next     # a pre-release
 
-Prebuilt binaries are published for **linux-x64, linux-arm64 (glibc),
+It contains binaries for **linux-x64, linux-arm64 (glibc),
 darwin-x64, darwin-arm64 and win32-x64**, resolved by ``node-gyp-build`` from
 ``prebuilds/<platform>-<arch>/``. There is no compile step, no ``node-gyp`` and
 no per-Node matrix: Node-API's ABI is stable across Node majors, so one binary
@@ -110,7 +115,8 @@ These are the whole of what a Python user has to relearn.
 64-bit values are BigInt
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Macro times exceed 2\ :sup:`53`, where a JavaScript ``number`` stops being exact.
+Macro times are 64-bit integers. They, and above all their sums, can exceed
+2\ :sup:`53`, where a JavaScript ``number`` stops being exact.
 They cross as ``BigUint64Array`` (they are ``unsigned long long`` in C++), and
 burst boundaries as ``BigInt64Array``. Summing needs ``0n`` as the seed:
 
@@ -272,13 +278,9 @@ Ordered by what would bite first.
 
    * - Open item
      - Where it stands
-   * - **Test coverage is not at parity**
-     - The Python suite has ~1500 test functions across 141 files; this one has
-       ~60. It covers the same *subsystems* and asserts the same canonical
-       cross-language values, which is what catches a broken binding — but it is
-       not the file-for-file parity the phrase suggests. Closing it properly
-       means either porting the Python suite or generating both from one shared
-       case list.
+   * - **Fewer tests than Python**
+     - The shared case list (:doc:`conformance`) runs in every binding. The larger
+       part of the Python tests has no counterpart in JavaScript.
    * - **Only macOS arm64 has been built**
      - Linux and Windows are untried, in both the ordinary and the prebuild
        builds. ``build_test_js_lnx``, ``prebuild_js``, ``pack_js``,
@@ -306,12 +308,9 @@ Testing status
 
    node --test test/js/
 
-``test/js/cross_language_reference.test.mjs`` asserts the **same canonical
-values** as ``test/python/tttr/test_cross_language_reference.py``,
-``test/r/test_tttr.R`` and the Java suite: photon counts, macro-time sums,
-routing channels, correlator curves, burst results, micro-time histograms and
-header fields, all from ``bh/bh_spc132.spc``. A failure there means the
-JavaScript binding is wrong, never that the number needs updating.
+``test/js/conformance.test.mjs`` runs the case list shared with Python, R and Java
+(``test/conformance/cases/``, see :doc:`conformance`). A failure in JavaScript alone
+means that the binding is wrong, never that the number needs updating.
 
 ``tools/check_swig_multilang.sh`` additionally generates all four wrappers from
 the shared interface fragments on every change, so a Python-only construct

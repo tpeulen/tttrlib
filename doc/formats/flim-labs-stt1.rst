@@ -15,6 +15,8 @@ What it is
 The time taggers written by the FLIM LABS acquisition software: ``STT1`` from
 the Spectroscopy application, ``ITT1`` from Intensity Tracing and FCS.
 
+.. snippet-skip: there is no public file with photons
+
 .. code-block:: python
 
    import tttrlib

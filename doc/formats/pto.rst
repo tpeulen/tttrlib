@@ -9,9 +9,8 @@ PTO — the PhoTon cOntainer
 :Extension: ``.pto`` (a profile tags the stem: ``.mmfdb.pto``, see below)
 :Media type: ``application/x-pto``
 :Built on: EBML (:rfc:`8794`), DocType ``pto``
-:Maintained in: `ptolib <https://github.com/tpeulen/ptolib>`_, ``docs/pto.rst`` — the
-   reference implementation and this text live together there since 2026-09-07;
-   this page is a copy and is refreshed with the vendored header.
+:Maintained in: ptolib, the reference implementation, which tttrlib contains as one
+   header file. Its repository is not public yet; this page is the public text.
 
 PTO is a **container and nothing else**. It binds a set of opaque payloads
 together in one file, gives each one an identity, and lets typed metadata be
@@ -654,7 +653,7 @@ Selecting a stream
 ^^^^^^^^^^^^^^^^^^
 
 A container with exactly one photons object opens without a selector. A
-container with more than one **must** be opened with the ``|`` selector, and the
+container with more than one **must** be opened with the name of the object, and the
 error for a bare open must list the candidates — a reader that silently picks
 the first has made a measurement-level choice on the user's behalf.
 
@@ -663,30 +662,31 @@ the first has made a measurement-level choice on the user's behalf.
 Conformance and status
 ^^^^^^^^^^^^^^^^^^^^^^
 
-This section is normative for the *format*. Implementation in tttrlib remains
-partial; what works today is the write-once round trip:
+This section is normative for the *format*. In tttrlib:
+
+.. snippet-setup
+
+    example_data("pq/ptu/pq_ptu_hh_t3.ptu", "run.ptu")
 
 .. code-block:: python
+
+    import tttrlib
 
     tttrlib.TTTR("run.ptu").write("run.pto")     # a native photons object
     tttrlib.TTTR("run.pto")                       # events and clocks back
 
-The reader applies the three required tags, and the writer emits them. A second
-write **appends** — ``write("run.pto/green")`` names the object, so one
-container holds several measurements, one object each.
+The writer stores the three required tags and every tag of the source header, the scan
+geometry (``ImgHdr_*``) included. A second write **appends** —
+``write("run.pto/green")`` names the object, so one container holds several
+measurements, one object each. ``tttrlib.TTTR("run.pto/green")`` reads that one.
+``PtoPhotonStream`` writes a stream while it is measured and commits it in steps
+(``set_auto_checkpoint``); a program that stops loses at most the last step.
 
-Not yet implemented, and a file relying on any of it is still *conforming* —
-reading it is a bug to fix here, never a licence to change the format:
+Not yet as specified:
 
-- **Full header fidelity.** Only the three required tags are written. Every
-  other source header tag, imaging ``ImgHdr_*`` and ``Bytes`` blobs included,
-  is specified above but not yet carried, so a CLSM image does not currently
-  reconstruct from a native table.
-- **Checkpointing.** The writer is write-once; an object that is still being
-  measured into cannot yet be committed incrementally.
 - **Selection.** A container with several photons objects is required above to
-  demand a selector; tttrlib currently stacks them in name order instead,
-  matching its behaviour for embedded vendor objects.
+  demand a name; tttrlib currently stacks them in name order instead. Name the
+  object to be safe.
 
 .. _pto_bundling:
 
@@ -705,6 +705,14 @@ than asking the caller to:
     tttr pto pack -o run.pto measurement/     # a folder becomes one file
     tttr pto add run.pto late-note.md         # bundle more into an existing one
     tttr pto extract-all run.pto out/         # the folder back again
+
+.. snippet-setup
+
+    import os, shutil
+    os.makedirs("measurement")
+    shutil.copy("run.ptu", "measurement/m001.ptu")
+    open("measurement/protocol.md", "w").write("DNA ruler, 50 pM")
+    os.remove("run.pto")
 
 .. code-block:: python
 
@@ -1125,10 +1133,23 @@ The container exists so a multi-gigabyte payload is cheap to keep beside a table
 that gets recomputed, and that has to hold on the read side too. Every entry
 point below reads its part and not the whole:
 
+.. snippet-setup
+
+    import numpy as np
+    f = tttrlib.PtoFile()
+    f.open("run.pto", True)
+    n = 1_000_000
+    table = tttrlib.DataStore()
+    table["Tau"] = np.random.default_rng(1).normal(3, 1, n)
+    table["n_photons"] = np.arange(n)
+    tttrlib.pto_add_store(f, "table", "bursts", table)
+    f.commit()
+
 .. code-block:: python
 
     f = tttrlib.PtoFile()
-    f.open("run.pto")
+    f.open("run.pto", True)                   # True: open for writing too
+    uid = next(o.uid for o in f.objects() if o.name == "bursts")
 
     # what is in the embedded table, without decoding a single column
     tttrlib.pto_store_columns(f, uid)
@@ -1140,7 +1161,7 @@ point below reads its part and not the whole:
     tttrlib.pto_store(f, uid, first_row=500_000, n_rows=50)
 
     # 4 KiB of any payload, at any offset -- short at the end, like a file read
-    f.read(uid, at=1 << 20, n=4096)
+    f.read(uid, 1 << 20, 4096)
 
     # events 10^6 .. 10^6+1000 of an embedded photon stream, via its cues
     tttrlib.pto_events("run.pto/m001.ptu", 1_000_000, 1000)
@@ -1157,7 +1178,8 @@ and on the way in, ``add_file`` embeds a file without holding it:
 
 .. code-block:: python
 
-    f.add_file("photons", "ptu", "m001.ptu", "/data/m001.ptu")
+    f.add_file("photons", "ptu", "m002.ptu", "run.ptu")      # kind, encoding, name, path
+    f.commit()
 
 The same range is reachable through the reader-parameter mechanism, which is
 what makes it work from every binding and from anything that opens a file by
