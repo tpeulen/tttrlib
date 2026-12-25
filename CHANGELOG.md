@@ -40,6 +40,10 @@ a later one changed or removed.
   Test: `test/python/tttr/test_reference_decay_linearization.py`; example
   `examples/single_molecule/plot_reference_decay_linearization.py`.
 
+- **Fixed: `write_table` into a .pto container saves the table.** It returned `True` and the container
+  had no such object. Test: `test/python/test_pto_table_write.py`.
+- **Changed: `TTTR(path, type)` raises for a file that does not exist**, as `TTTR(path)` already did;
+  it printed a warning and gave a stream without events.
 - **Fixed: a PicoHarp (Leica SP8) image from a slice, a copy, a sum or a .pto file has its frames.**
   The record type, by which `CLSMImage` finds the PicoHarp markers, was lost in a selection,
   uninitialised in a copy and unset by the .pto reader; the image had 0 frames.

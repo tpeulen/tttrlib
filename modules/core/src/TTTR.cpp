@@ -270,7 +270,16 @@ static void tttr_throw_unidentified(const char* fn, const char* what) {
     throw std::runtime_error(msg);
 }
 
+// A missing file named with its container type used to print a warning and leave
+// a TTTR without events, like the unidentified one above.
+static void tttr_require_file(const char* fn) {
+    const std::string path = tttrlib::subfile_path(fn ? fn : "");
+    if (!std::filesystem::exists(std::filesystem::u8path(path)))
+        throw std::runtime_error("TTTR: the file '" + path + "' does not exist.");
+}
+
 TTTR::TTTR(const char *filename, int container_type, bool read_input) : TTTR(){
+    if(read_input) tttr_require_file(filename);
     if(container_type >= 0){
         tttr_container_type_str = container_names().right.at(container_type);
         tttr_container_type = container_type;
@@ -288,6 +297,7 @@ TTTR::TTTR(const char *filename, int container_type,
            const std::map<int, std::vector<float>>& channel_luts,
            const std::map<signed char, int>& channel_shifts,
            bool read_input) : TTTR(){
+    if(read_input) tttr_require_file(filename);
     if(container_type >= 0){
         tttr_container_type_str = container_names().right.at(container_type);
         tttr_container_type = container_type;
@@ -309,6 +319,7 @@ TTTR::TTTR(const char *filename, int container_type,
 }
 
 TTTR::TTTR(const char *fn, const char *container_type, bool read_input) : TTTR() {
+    if (read_input) tttr_require_file(fn);
     try {
         std::string container_type_str_lower(container_type);
         std::transform(container_type_str_lower.begin(), container_type_str_lower.end(),
@@ -334,6 +345,7 @@ TTTR::TTTR(const char *fn, const char *container_type, bool read_input) : TTTR()
 }
 
 TTTR::TTTR(const char *fn, const char *container_type) : TTTR() {
+    tttr_require_file(fn);
     try {
         std::string container_type_str_lower(container_type);
         std::transform(container_type_str_lower.begin(), container_type_str_lower.end(),
@@ -361,6 +373,7 @@ TTTR::TTTR(const char *fn, const char *container_type) : TTTR() {
 TTTR::TTTR(const char *fn, const char *container_type,
            const std::string& parameters, bool read_input) : TTTR() {
     tttr_container_parameters = parameters;
+    if (read_input) tttr_require_file(fn);
     try {
         std::string lowered(container_type);
         std::transform(lowered.begin(), lowered.end(), lowered.begin(), ::tolower);

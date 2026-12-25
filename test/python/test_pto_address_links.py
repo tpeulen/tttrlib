@@ -13,7 +13,6 @@ copying many TTTR files into a project.
 """
 import glob
 import json
-import os
 import shutil
 from pathlib import Path
 
@@ -116,7 +115,7 @@ def test_a_link_records_path_size_and_hash(tmp_path):
     assert f.open(str(proj))
     assert f.is_link(uid)
     info = f.link(uid)
-    assert info.path == os.path.join("data", "m000.ptu")
+    assert info.path == "data/m000.ptu"  # with / on every system, so the project can move
     assert info.size == ptu.stat().st_size
     assert info.sha256 == tttrlib.sha256_file(str(ptu))
     f.close()

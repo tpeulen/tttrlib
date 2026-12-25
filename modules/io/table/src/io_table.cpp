@@ -254,13 +254,18 @@ bool write_table(const std::string& spec, const data::DataStore& store,
             PtoFile file;
             if (!file.open(path, true) && !file.create(path))
                 throw std::runtime_error("write_table: cannot open " + path);
+            // The container is written at commit(); without it the object is lost.
+            const auto saved = [&file, &path](bool added) {
+                if (added && file.commit()) return true;
+                throw std::runtime_error("write_table: cannot write " + path + ": " + file.error());
+            };
             // "table" is the object's kind; the encoding is `dstore` and the
             // writer picks it. An object of the same name already there is
             // updated rather than duplicated, matching what writing a group of
             // an HDF5 file does.
             for (const PtoObject& o : file.objects()) {
                 if (o.name != selector || o.encoding != "dstore") continue;
-                if (want.empty()) return pto_update_store(file, o.uid, store);
+                if (want.empty()) return saved(pto_update_store(file, o.uid, store));
                 // Same read-modify-write as the native format, for the same
                 // reason: the object IS a store, so replacing one group of it
                 // is replacing the object.
@@ -268,13 +273,13 @@ bool write_table(const std::string& spec, const data::DataStore& store,
                 read_store_into(whole, path, o.offset, o.size,
                                 std::vector<std::string>(), 0, 0, "");
                 whole.ensure_group(want) = store;
-                return pto_update_store(file, o.uid, whole);
+                return saved(pto_update_store(file, o.uid, whole));
             }
             if (want.empty())
-                return pto_add_store(file, "table", selector, store) != 0;
+                return saved(pto_add_store(file, "table", selector, store) != 0);
             data::DataStore fresh;
             fresh.ensure_group(want) = store;
-            return pto_add_store(file, "table", selector, fresh) != 0;
+            return saved(pto_add_store(file, "table", selector, fresh) != 0);
         }
 
         case TableFormat::Unknown:

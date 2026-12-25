@@ -306,11 +306,11 @@ void write_ptu_header(std::string fn, nlohmann::json &data, std::string modes){
 }
     // Check for existing file
     // if(boost::filesystem::exists(fn)){
-    //     std::clog << "WARNING: File exists" << fn << "." << std::endl;
+    //     std::clog << "WARNING: File exists: " << fn << "." << std::endl;
     // }
     std::ifstream f(fn);
     if(f.good() && modes.rfind("r+", 0) != 0){   // "r+b" is an in-place header rewrite
-        std::clog << "WARNING: File exists" << fn << "." << std::endl;
+        std::clog << "WARNING: File exists: " << fn << "." << std::endl;
     }
 
     // write header information that is not in header tags

@@ -300,9 +300,12 @@ def test_linkage_and_fcluster(method):
     for dd in (d, ties):
         Z = sh.linkage(dd, method)
         same(tttrlib.linkage(dd, method), Z)
-        for crit, t in (("maxclust", 4), ("maxclust", 1), ("maxclust", 100),
+        for crit, t in (("maxclust", 4), ("maxclust", 1),
                         ("distance", float(np.median(Z[:, 2]))), ("inconsistent", 0.8)):
             same(tttrlib.fcluster(Z, t, crit), sh.fcluster(Z, t, crit))
+        # More clusters allowed than points: one each. SciPy 1.13 (the last for
+        # Python 3.9) still merges some, so this is not read from SciPy.
+        same(tttrlib.fcluster(Z, 100, "maxclust"), np.arange(1, len(x) + 1, dtype=np.int32))
         same(tttrlib.inconsistent(Z, 3), sh.inconsistent(Z, 3))
         mc = sh.maxdists(Z)
         same(tttrlib.fcluster(Z, 0.5, "monocrit", monocrit=mc), sh.fcluster(Z, 0.5, "monocrit", monocrit=mc))
