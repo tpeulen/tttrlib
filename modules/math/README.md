@@ -24,9 +24,9 @@ The `math` module houses tttrlib's shared numerical infrastructure: dense linear
   and membership strengths.
   The MST end of the pipeline is called by `spectroscopy/burst`, the HDBSCAN
   end was ported verbatim from ChiSurf's pure-Python implementation and must
-  agree with it bit for bit — which is why the translation unit compiles with
-  `-ffp-contract=off` (a fused multiply-add changes a tied edge, then the
-  dendrogram; see the CMakeLists comment).
+  agree with it bit for bit — which is why the translation unit is compiled
+  without fused multiply-adds (one changes a tied edge, then the dendrogram;
+  see the CMakeLists comment).
 - **`NdImage.h` / `NdImage.cpp`** (+ the binding facade `NdImageOps.h`): the
   part of `scipy.ndimage` image analysis uses, N-D and std-only -- separable
   and N-D correlation, Gaussian (and its derivatives / Laplacian), box, min/max,
@@ -34,7 +34,8 @@ The `math` module houses tttrlib's shared numerical infrastructure: dense linear
   and `find_objects`, binary erosion/dilation (iterated, masked) and hole
   filling, the exact Euclidean feature transform, and B-spline prefilter +
   sampling (`map_coordinates`, `shift`, orders 0-5). Ports of scipy's C, not
-  re-derivations, and **bit-identical** to scipy 1.18.0 -- see below. Python:
+  re-derivations, and **bit-identical** to scipy 1.18.0 where scipy's wheels
+  fuse multiply-adds (arm64), within a few ulp elsewhere -- see below. Python:
   `tttrlib.ndimage`, a module with scipy's names and signatures.
 - **`Lsap.h` / `Lsap.cpp`**: `linear_sum_assignment` (rectangular, Crouse's
   shortest augmenting path), scipy's port line for line so tied costs pick the
@@ -76,12 +77,13 @@ The `math` module houses tttrlib's shared numerical infrastructure: dense linear
   uniforms** (the consumer owns the RNG and the reproducibility contract) plus
   the Lloyd sweeps and a final assignment pass that re-measures the inertia of
   the *returned* centres. The whole fit is one call. Exactness is carried in
-  source: the file opens with `#pragma STDC FP_CONTRACT OFF`, because a
+  source: the file opens with `#pragma STDC FP_CONTRACT OFF` (GCC ignores the
+  pragma, so `CMakeLists.txt` gives it `-ffp-contract=off`), because a
   compiled-in multiply-add would round `acc += diff*diff` once instead of
   twice and drift the inertia — the number restarts are ranked on — by one
   ulp while centres and labels stay identical. (The contract lives in the
-  pragma deliberately: a per-file compile flag silently skipped MSVC and any
-  other build that did not apply it.) See PRD-037.
+  pragma deliberately: a per-file compile flag alone silently skipped MSVC and
+  any other build that did not apply it.) See PRD-037.
 - **`Nnls.h` / `Nnls.cpp`**: Non-negative least squares by the classical Lawson-Hanson (1974) algorithm — KKT-correct. Verified against `scipy.optimize.nnls`.
 - **`Kalman.h` / `Kalman.cpp`**: The Kalman filter recursion over a whole count-rate trace in one call — `kalman_filter(y, x0, P0, Q, dt, r_scale)` → `(x_filt, P_filt, D_mahal)`. A bit-exact port of ChiSurf's `_kalman_filter_loop` (`core/fluorescence/burst/kalman.py`), which since ChiSurf dropped numba runs as plain Python per trace. The closed-form 2×2 inverse (`_inv2x2`) is ported as-is, so the two-channel single-molecule case agrees with the reference digit for digit; dimensions above two fall back to the library's own Gauss-Jordan inverse and are *not* bit-parity with ChiSurf's LAPACK path. Parity rides on two things carried in source: `#pragma STDC FP_CONTRACT OFF`, and reproducing BLAS's fused-second-product inner sum (`std::fma`) that numpy's `@` emits for 2×2 — a plain `a0*b0 + a1*b1` disagrees with numpy ~44% of the time, one ulp, and the Mahalanobis threshold ChiSurf's fcs plugin bursts on moves. See PRD-037 B3.
 - **`Watershed.h` / `Watershed.cpp`**: Two region-segmentation kernels — a priority-queue watershed flood (`watershed(image, markers, mask, connectivity)`, label image out) and iso-contour extraction by marching squares (`marching_squares(image, level, vertex_connect_high)`, `(n, 4)` endpoint pairs out). Both match **scikit-image exactly**, digit for digit (current upstream, ≥ 0.25.1 — see the marker-seed note in the header), not ChiSurf: ChiSurf's `core/roi` is documented as skimage-exact `regionprops` and its tests compare against skimage, so a merely-correct port fails them. The two places ChiSurf's own `segmentation.py` diverges were measured and settled in skimage's favour — the flood seeds its queue with markers at their own image value (skimage 0.25.0 briefly used `-inf`, reverted upstream in 0.25.1 — the port now follows ChiSurf and current skimage), and the marching-squares case bits are `ul=1, ur=2, ll=4, lr=8` in raster emission order (ChiSurf swaps the lower row and inverts the ambiguous squares). Raster order is part of the marching-squares contract because skimage chains the segments into polygons in that order. `#pragma STDC FP_CONTRACT OFF` carries the exactness: a fused `_fraction` interpolation rounds once instead of twice and moves a contour endpoint by a ulp. The mask argument is required (an all-true uint8 image is skimage's `mask=None`); padding, footprint and output are allocated inside the call. See PRD-037 B4.
@@ -377,8 +379,9 @@ built from it and with it the cluster count. The order is therefore **total**:
 by weight, then by the sorted endpoint pair. Under a total edge order the MST is
 unique and every correct algorithm returns the same one.
 
-The second half of the guarantee is in the CMake: `Cluster.cpp` is compiled with
-`-ffp-contract=off`. A fused multiply-add changes the last place of a distance,
+The second half of the guarantee is how `Cluster.cpp` is compiled: without fused
+multiply-adds, by `#pragma STDC FP_CONTRACT OFF` and, for GCC, which ignores it,
+by `-ffp-contract=off` in `CMakeLists.txt`. A fused multiply-add changes the last place of a distance,
 which is enough to break a tie the other way. Callers keep their own
 implementation of the same algorithm for environments without this library, and
 the two must agree bit for bit.
@@ -418,12 +421,15 @@ still agreed on most fixtures.
 ## NdImage.h, Lsap.h, Hierarchy.h -- scipy's image, assignment and clustering code, ported
 
 These exist so that ChiSurf (and anything else) can drop scipy without a
-number moving, so the bar is identity, not closeness: every filter, the
+number moving, so they keep scipy's operation order: every filter, the
 morphology, labelling, the feature transform, the spline sampler, the
-assignment and the dendrogram are compared **for exact equality, dtype
-included,** with scipy 1.18.0 in `test/python/misc/test_ndimage_parity.py`
-(74 tests). Only the k-d tree distances and the hull area -- an equally
-correct, differently ordered sum -- are compared to a few ulp.
+assignment and the dendrogram are compared with scipy 1.18.0 in
+`test/python/misc/test_ndimage_parity.py` (74 tests). Shapes, dtypes, labels
+and integers must be equal; floating-point values must agree to 1e-12 of the
+largest one, and **to the bit** (`TTTRLIB_BIT_EXACT=1`) where both libraries
+were compiled with the same contraction of multiply-adds, which is macOS arm64.
+The k-d tree distances and the hull area -- an equally correct, differently
+ordered sum -- are compared to a few ulp everywhere.
 
 What identity cost, so nobody "simplifies" it away:
 
@@ -431,7 +437,9 @@ What identity cost, so nobody "simplifies" it away:
   scipy's wheels are compiled with clang's default contraction, so its
   `acc += x * w` is an fma. With contraction off, 162 of the 582 cases in
   the exploratory sweep differed by 1-8 ulp (every Gaussian, correlate,
-  spline); with it on, none.
+  spline); with it on, none. (Measured with clang on arm64. GCC ignores the
+  pragma and x86-64 wheels of scipy are built without fma, so there the last
+  bits differ whatever this file says.)
 - **Two boundary schemes.** Line filters extend each line with
   `extend_line` (NI_ExtendLine); footprint filters map each coordinate with
   `map_filter_index` (NI_InitFilterOffsets' switch, its `(int)` casts

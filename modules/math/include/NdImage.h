@@ -6,7 +6,8 @@
 //   (test/python/misc/test_ndimage_parity.py): filters, morphology,
 //   labelling (numbering included), find_objects, the feature transform
 //   (tie-breaking included) and the order 0-5 spline sampler are
-//   bit-identical. Needs FP contraction ON (see NdImage.cpp).
+//   bit-identical on macOS arm64, where both contract multiply-adds alike
+//   (FP contraction ON, see NdImage.cpp), and equal to 1e-12 elsewhere.
 //
 // NdImage.h -- the part of scipy.ndimage that image analysis actually leans
 // on, N-dimensional, std-only.

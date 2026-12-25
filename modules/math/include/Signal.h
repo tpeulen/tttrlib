@@ -2,8 +2,9 @@
 #ifndef TTTRLIB_SIGNAL_H
 #define TTTRLIB_SIGNAL_H
 // Validation: A/B-TESTED 2026-10-06 -- vs scipy 1.18 (test/python/misc/
-//   test_signal_parity.py): lfilter bit-identical over random IIR/FIR
-//   filters; splrep(t=...)/splev bit-identical over random data and knots.
+//   test_signal_parity.py): lfilter over random IIR/FIR filters and
+//   splrep(t=...)/splev over random data and knots, bit-identical on macOS
+//   arm64 (both contract multiply-adds alike), equal to 1e-12 elsewhere.
 //
 // Signal.h -- the curve half of what ChiSurf took from scipy.signal and
 // scipy.interpolate: a direct-form-II-transposed IIR/FIR filter (lfilter) and
