@@ -94,19 +94,21 @@ The example simulates bursts with known factors. Replace the arrays by your own.
    Automatic FRET calibration
    ==========================
      alpha  = 0.0588 ± 0.0009
-     delta  = 0.0967 ± 0.0012
+     delta  = 0.0981 ± 0.0013
      gamma  = 0.7929 ± 0.0129
-     beta   = 1.1957 ± 0.0110
+     beta   = 1.1977 ± 0.0111
      bursts: 600 donor-only, 389 acceptor-only, 2996 FRET in 2 population(s)
-     stoichiometry cuts (mixture): 0.251 / 0.750
+     stoichiometry cuts (mixture): 0.250 / 0.750
      ...
-     population 0: n = 1500, E = 0.252 ± 0.004, R = 62.3 Å
-     population 1: n = 1496, E = 0.752 ± 0.003, R = 43.2 Å
+     population 0: n = 1500, E = 0.251 ± 0.004, R = 62.4 Å
+     population 1: n = 1496, E = 0.751 ± 0.003, R = 43.2 Å
 
 ``auto_calibrate`` finds the donor-only, acceptor-only and FRET bursts by itself,
 estimates the factors, corrects, and repeats this until nothing changes.
 ``calibration["estimated"]`` says which factors the data determined. A factor that is
-``False`` there kept its start value.
+``False`` there kept its start value. The acceptor-only bursts are chosen by their low
+:math:`S`, and :math:`S` contains the photons that :math:`\delta` counts; the
+calibration corrects :math:`\delta` for this choice.
 
 One FRET population only
 ~~~~~~~~~~~~~~~~~~~~~~~~
