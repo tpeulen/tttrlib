@@ -42,8 +42,6 @@ a later one changed or removed.
 
 - **Fixed: `write_table` into a .pto container saves the table.** It returned `True` and the container
   had no such object. Test: `test/python/test_pto_table_write.py`.
-- **Changed: `TTTR(path, type)` raises for a file that does not exist**, as `TTTR(path)` already did;
-  it printed a warning and gave a stream without events.
 - **Fixed: iterating a `CLSMImage` ends after its last frame.** `for frame in image` and `image[n]`
   beyond the frames read past the end and crashed; `image[n]` now raises `IndexError`. Test:
   `test/python/clsm/test_CLSM_frame_access.py`.
