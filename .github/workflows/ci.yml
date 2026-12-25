@@ -17,6 +17,13 @@ on:
           (e.g. "3.12" to get a cp312 Windows wheel off dev). Empty keeps the default.
         required: false
         default: ''
+      packages:
+        description: >-
+          Build and test every package a release ships (wheels, conda, npm) from this
+          branch. Nothing is published: that takes a release, or a run on main.
+        type: boolean
+        required: false
+        default: false
   # Nightly, for the checks that are too expensive to sit on every push but too
   # useful to see for the first time at release. Currently just the bioconda
   # gate, which builds against a recipe this repository does not own.
@@ -124,7 +131,8 @@ jobs:
           if [[ "${{ github.event_name }}" == "schedule" ]]; then
             IS_MAIN=false; VERSIONS="${{ env.DEFAULT_PYTHON }}"
             SRC_OSES=""; LANE=standard
-          elif [[ "$BRANCH" == "refs/heads/main" || "$BRANCH" == refs/tags/* ]]; then
+          elif [[ "$BRANCH" == "refs/heads/main" || "$BRANCH" == refs/tags/* \
+                  || "${{ inputs.packages }}" == "true" ]]; then
             IS_MAIN=true;  VERSIONS="${{ env.MAIN_PY_VERSIONS }}"
             SRC_OSES=""; LANE=full
           elif [[ "$BRANCH" == "refs/heads/dev" ]]; then
