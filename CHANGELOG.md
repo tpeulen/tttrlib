@@ -21,6 +21,10 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+- **Fixed: a cancelled `BurstPipeline.run` or `.decays` could crash.** On `cancel()` the read position
+  went to the end of the measurement although the photons in between had not been classified; the
+  buffer of their codes was then cut beyond its end (`run`) or read beyond it (`decays`). A cancelled
+  pass now ends where it was read to and returns the bursts up to there.
 - **Added: `ReferenceDecayLinearization`, TAC code widths from a reference-dye decay** for data
   without a flat-light (room-light) measurement. Per routing channel the widths are a slow
   non-linearity `S` (exp of a Legendre polynomial of order 0..3) times a fast part `d` (local mean

@@ -155,6 +155,83 @@ def test_cancel_from_another_thread_stops_the_pass():
     assert pipe.progress_photons() <= pipe.progress_total()
 
 
+def _cancel_midway(pipe, call):
+    """The result of *call* cancelled after its first chunks, before its last one."""
+    import threading
+    import time
+    for _ in range(40):
+        done = threading.Event()
+
+        def stop():
+            while not done.is_set() and not 0 < pipe.progress_photons() < pipe.progress_total():
+                time.sleep(0)
+            pipe.cancel()
+
+        pipe.cancel()
+        t = threading.Thread(target=stop)
+        t.start()
+        res = call()
+        done.set()
+        t.join()
+        if res.cancelled() and pipe.progress_photons() < pipe.progress_total():
+            return res
+    pytest.skip("the pass was never caught midway")
+
+
+@pytest.fixture(scope="module")
+def long_stream():
+    tttr, macro, micro, rout = _simulate(seed=4, n_bursts=400)
+    n = 12
+    step = int(macro[-1]) + 20000
+    out = tttrlib.TTTR()
+    out.append_events(np.concatenate([macro + k * step for k in range(n)]), np.tile(micro, n),
+                      np.tile(rout, n), np.zeros(rout.size * n, dtype=np.int8), False, 0)
+    out.header.set_macro_time_resolution(MACRO_RES)
+    out.header.set_micro_time_resolution(MICRO_RES)
+    out.header.set_number_of_micro_time_channels(500)
+    return out
+
+
+@pytest.mark.parametrize("over", [
+    {},
+    {"selection": {"max_gap": 3, "min_photons": 20, "invert": True}},
+    {"search": None},
+], ids=["search", "inverted", "no search"])
+def test_a_cancelled_run_holds_the_bursts_read_so_far(long_stream, over):
+    cfg = json.loads(_config(chunk_size=1024))
+    cfg.update(over)
+    cfg = {k: v for k, v in cfg.items() if v is not None}
+    pipe = tttrlib.BurstPipeline(json.dumps(cfg))
+    whole = pipe.run(long_stream)
+    part = _cancel_midway(pipe, lambda: pipe.run(long_stream))
+    read = pipe.progress_photons()
+    n = part.n_bursts()
+    assert n < whole.n_bursts()
+    # no burst reaches into photons that were never read, and all but the last, which the
+    # cancel may have cut short, are those of the whole run
+    assert n == 0 or part.column_view("last_photon").max() < read
+    for name in ("first_photon", "last_photon", "n_photons|G|G", "mean_micro_time_ns|R|R"):
+        np.testing.assert_array_equal(part.column_view(name)[:max(n - 1, 0)],
+                                      whole.column_view(name)[:max(n - 1, 0)], err_msg=name)
+
+
+@pytest.mark.parametrize("backwards", [False, True])
+def test_cancelled_decays_leave_out_bursts_that_were_not_read(long_stream, backwards):
+    pipe = tttrlib.BurstPipeline(_config(chunk_size=1024))
+    found = pipe.run(long_stream)
+    first = found.column_view("first_photon").copy()
+    last = found.column_view("last_photon").copy()
+    if backwards:
+        first, last = first[::-1].copy(), last[::-1].copy()
+    whole = pipe.decays(long_stream, first, last)
+    part = _cancel_midway(pipe, lambda: pipe.decays(long_stream, first, last))
+    n = part.n_bursts()
+    assert n < whole.n_bursts()
+    assert n == 0 or part.column_view("last_photon").max() < pipe.progress_photons()
+    g = part.decay_group_of("G|G")
+    np.testing.assert_array_equal(part.dense_decays(g), whole.dense_decays(g)[:n])
+
+
 def _fit23_setup(n):
     irf = np.zeros(2 * n)
     irf[5:9] = [0.2, 1.0, 0.6, 0.1]

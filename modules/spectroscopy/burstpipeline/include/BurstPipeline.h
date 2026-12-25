@@ -356,7 +356,13 @@ public:
      */
     void set_burst_backgrounds(int fit_index, double *backgrounds, int n_rows, int n_cols);
 
-    /*! Ask a running call to stop at the next chunk. */
+    /*!
+     * \brief Ask a running call to stop at the next chunk.
+     *
+     * The call returns the bursts of the photons read so far, with `cancelled()` true.
+     * The last burst of a cancelled `run` may be cut short; `decays` leaves out the
+     * bursts it has not read to the end.
+     */
     void cancel() { cancel_.store(true); }
 
     /*! Photons the current or last call has read. */

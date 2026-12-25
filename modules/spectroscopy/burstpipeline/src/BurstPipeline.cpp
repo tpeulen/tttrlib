@@ -878,7 +878,8 @@ struct Run {
     /*! Classify the next chunk of records. False at the end of the stream. */
     bool advance() {
         if (pos >= N) return false;
-        if (cancel.load()) { pos = N; return false; }
+        // a cancelled pass ends where it was read to: the photons behind have no code
+        if (cancel.load()) { N = pos; return false; }
         const long long end = std::min(N, pos + cfg.chunk);
         for (long long i = pos; i < end; ++i) {
             const signed char ch = t.get_routing_channel_at(static_cast<size_t>(i));
@@ -966,6 +967,7 @@ struct Run {
             next = std::max(next, F);
         } else {
             ensure_codes(F - 1);
+            F = std::min(F, N);   // shorter when the pass was cancelled on the way
             for (long long i = next; i < F; ++i) {
                 bool in = true;
                 if (cfg.filter_active) {
@@ -1415,7 +1417,7 @@ std::shared_ptr<BurstPipelineResult> BurstPipeline::run(std::shared_ptr<TTTR> tt
     }
     if (pool) store_fit_columns(*res, entries, pool->gather(res->n_bursts_));
     res->cancelled_ = cancel_.load();
-    res->stats_json_ = stats_of(*res, r.N, n_sub, r.n_search_bursts, r.selected_photons, r.peak_codes, r.peak_sub, res->cancelled_,
+    res->stats_json_ = stats_of(*res, photons_total_.load(), n_sub, r.n_search_bursts, r.selected_photons, r.peak_codes, r.peak_sub, res->cancelled_,
                                 {{"pass", t_pass - t_start}, {"fit_tail", t_fit - t_pass},
                                  {"store", now_s() - t_fit}});
     return res;
@@ -1467,6 +1469,7 @@ std::shared_ptr<BurstPipelineResult> BurstPipeline::decays(std::shared_ptr<TTTR>
             continue;
         }
         r.ensure_codes(sorted ? e : far);
+        if (r.pos <= e) break;   // cancelled before the end of this burst was read
         r.emit(s, e);
         if (sorted) {
             // the codes before this burst are no longer needed
@@ -1478,7 +1481,7 @@ std::shared_ptr<BurstPipelineResult> BurstPipeline::decays(std::shared_ptr<TTTR>
     r.store();
     res->f64_["confidence_sigma"].assign(static_cast<size_t>(res->n_bursts_), 0.0);
     res->cancelled_ = cancel_.load();
-    res->stats_json_ = stats_of(*res, r.N, 0, 0, 0, r.peak_codes, 0, res->cancelled_, {{"pass", now_s() - t0}});
+    res->stats_json_ = stats_of(*res, photons_total_.load(), 0, 0, 0, r.peak_codes, 0, res->cancelled_, {{"pass", now_s() - t0}});
     return res;
 }
 
