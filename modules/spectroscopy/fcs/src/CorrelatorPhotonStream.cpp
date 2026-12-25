@@ -38,6 +38,7 @@ void CorrelatorPhotonStream::make_fine(
 }
 
 unsigned long long CorrelatorPhotonStream::dt(){
+    if(times.empty()) return 0;
     unsigned long long dt = times[size() - 1] - times[0];
     return dt;
 }

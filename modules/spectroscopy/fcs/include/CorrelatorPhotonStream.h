@@ -189,7 +189,7 @@ public:
     /**
      * @brief Compute the time difference in macro time units between the first and last event.
      *
-     * @return The time difference between the first and last event.
+     * @return The time difference between the first and last event, 0 without events.
      */
     unsigned long long dt();
 
