@@ -339,6 +339,9 @@ def write_reference(out_dir=None, xml_dir=None, module=None):
         if not described:
             missing.append(name)
     out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("*.rst"):  # a page of an earlier run may have no names any more
+        if old.stem not in pages and old.stem != "index" or not any(pages.get(old.stem, {"": 1}).values()):
+            old.unlink()
     texts = {}
     toc = []
     for page, content in pages.items():
