@@ -872,6 +872,12 @@ DecayFitNExpResult DecayFitNExp::fit(
         if (background_probability.size() != irf.size())
             throw std::invalid_argument("background and irf lengths must match");
         require_nonnegative_finite(background_probability, "background");
+        // The likelihood excludes bins before the tail. Every component,
+        // including background, must be normalized on that same support.
+        if (options.tail_start > 0) {
+            const auto end = std::min<std::size_t>(options.tail_start, background_probability.size());
+            std::fill(background_probability.begin(), background_probability.begin() + end, 0.0);
+        }
         const double area = std::accumulate(background_probability.begin(),
                                             background_probability.end(), 0.0);
         if (area > 0.0) normalize_probability(background_probability, "background");
@@ -1000,8 +1006,10 @@ DecayFitNExpResult DecayFitNExp::fit(
             for (std::size_t i = 0; i < irf.size(); ++i)
                 result.model[i] = photons * profile.probability[i];
         } else {
+            const auto first = std::min<std::size_t>(
+                    std::max(0, options.tail_start), irf.size());
             const double vv_total = std::accumulate(
-                    data.begin(), data.begin() + irf.size(), 0.0);
+                    data.begin() + first, data.begin() + irf.size(), 0.0);
             const double vh_total = photons - vv_total;
             for (std::size_t i = 0; i < irf.size(); ++i) {
                 result.model[i] = vv_total * profile.probability[i];

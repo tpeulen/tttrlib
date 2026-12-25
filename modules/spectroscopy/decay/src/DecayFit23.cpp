@@ -24,6 +24,80 @@ constexpr double kMinRho = 1.0e-6;
 constexpr double kMinGamma = 0.0;
 constexpr double kMaxGamma = 0.999;
 
+struct Sparse23Bins {
+    const int *counts = nullptr;
+    int n = 0;
+    bool compact_gradient = false;
+    std::vector<int> poisson, p2s;
+};
+static thread_local Sparse23Bins sparse23;
+
+/*!
+ * Keep occupied bins in their original accumulation order for one fit. Empty
+ * Poisson bins contribute zero, but the dense implementation still evaluates
+ * their logarithms (and their four-component derivatives). P+2S likewise
+ * explicitly returns zero when both counts are zero. All model construction,
+ * normalization, background and optimizer operations remain unchanged.
+ */
+struct Sparse23Scope {
+    explicit Sparse23Scope(const DecayFitContext *p) {
+        sparse23.counts = nullptr;
+        sparse23.compact_gradient = false;
+        const char *dense = std::getenv("TTTRLIB_FIT23_DENSE");
+        if (dense && dense[0] == '1') return;
+        sparse23.compact_gradient = true;
+        sparse23.poisson.clear(); sparse23.p2s.clear();
+        sparse23.n = p->n_bins;
+        for (int i = 0; i < 2 * p->n_bins; ++i)
+            if (p->counts[i] != 0) sparse23.poisson.push_back(i);
+        for (int i = 0; i < p->n_bins; ++i)
+            if (p->counts[i] != 0 || p->counts[i + p->n_bins] != 0) sparse23.p2s.push_back(i);
+        if (sparse23.poisson.size() < static_cast<size_t>(p->n_bins / 2)) sparse23.counts = p->counts;
+    }
+    ~Sparse23Scope() { sparse23.counts = nullptr; sparse23.compact_gradient = false; }
+};
+
+inline bool finite23(double x) {
+    return std::isfinite(x) && x > -std::numeric_limits<double>::max() * kModelFloor;
+}
+template <int N>
+bool finite23(const tttrlib::Dual<tttrlib::GradVec<N>>& x) {
+    if (!finite23(x.val)) return false;
+    const double limit = std::numeric_limits<double>::max() * std::min(1.0, std::max(x.val, kModelFloor));
+    for (int i = 0; i < N; ++i) if (!(std::fabs(x.grad[i]) <= limit)) return false;
+    return true;
+}
+
+template <class T>
+T poisson23_score(const int *counts, const T *model, int n) {
+    if (sparse23.counts != counts || sparse23.n != n) return Wcm_ad(counts, model, n);
+    // Preserve dense NaN propagation even in bins whose observed count is zero.
+    for (int i = 0; i < 2 * n; ++i) if (!finite23(model[i])) return Wcm_ad(counts, model, n);
+    T w(0.0);
+    for (int i : sparse23.poisson) w += counts[i] * log_m_ext_ad(model[i]);
+    return -w;
+}
+
+double poisson23_score(const int *counts, double *model, int n) {
+    if (sparse23.counts != counts || sparse23.n != n) return Wcm(counts, model, n);
+    for (int i = 0; i < 2 * n; ++i) if (!finite23(model[i])) return Wcm(counts, model, n);
+    double w = 0.;
+    for (int i : sparse23.poisson) w += counts[i] * log_m_ext(model[i]);
+    return -w;
+}
+
+double scalar23_score(int objective, const int *counts, double *model, int n) {
+    if (sparse23.counts != counts || sparse23.n != n)
+        return decay_objective_score(objective, counts, model, n, false);
+    if (objective == kObjPoissonMle) return poisson23_score(counts, model, n);
+    if (objective == kObjP2sMle) {
+        double w = 0.;
+        for (int i : sparse23.p2s) w += wcm_p2s(counts[i] + 2 * counts[i + n], model[i], model[i + n]);
+        return -w;
+    }
+    return decay_objective_score(objective, counts, model, n, false);
+}
+
 inline double clamp_value(double value, double lower, double upper) {
     return std::max(lower, std::min(value, upper));
 }
@@ -344,7 +418,7 @@ T decay23_cost(const T param[4], bool fixedrho,
     const double Sexp = Sp + Ss;
     for (int i = 0; i < 2 * Nchannels; i++) model[i] *= Sexp;
 
-    T w = Wcm_ad(counts, model.data(), Nchannels);
+    T w = poisson23_score(counts, model.data(), Nchannels);
     if (softbifl) {
         if (mu > 0.) w = w + bifl_prior(gamma, Sp + Ss, mu);   // count prior (background_count)
         else w = w - softbifl_term(gamma, B);                    // legacy term
@@ -357,16 +431,16 @@ T decay23_cost(const T param[4], bool fixedrho,
  * Registered with `bfgs::set_gradient` in `DecayFit23::fit`, only when
  * `fit_settings.p2s_twoIstar` is off (see decay23_cost's docstring).
  *
- * Seeds all four parameter slots even though `fit()`'s general branch only
- * ever frees tau and/or gamma (r0 and rho are always `bfgs_o.fix()`'d) --
- * `i_lbfgs` reads back only the free entries of `grad_out`, so the other two
- * are computed but unused. Kept general on purpose, matching
- * `gauss_gradient` (ImageLocalization.cpp)'s kNModelPar pattern, in case a
- * future `fit()` frees r0 or rho directly.
+ * The ordinary fit carries only the tau/gamma derivatives because r0/rho are
+ * fixed by this solver. Derived rho still propagates both derivatives through
+ * the Perrin relation. The four-component version remains the diagnostic dense
+ * baseline. If the solver is extended to free r0/rho, its derivative width must
+ * be extended at the same time.
  */
-double decay23_gradient(double* x, double* grad_out, void* pv) {
-    using Grad4 = tttrlib::GradVec<4>;
-    using Dual4 = tttrlib::Dual<Grad4>;
+template <int N>
+double decay23_gradient_n(double* x, double* grad_out, void* pv) {
+    using Grad = tttrlib::GradVec<N>;
+    using Dual = tttrlib::Dual<Grad>;
 
     DecayFitContext* p = (DecayFitContext*) pv;
     if (p == nullptr || !p->is_usable())
@@ -378,17 +452,23 @@ double decay23_gradient(double* x, double* grad_out, void* pv) {
     const double* bg = p->background();
     const double* corrections = p->corrections;
 
-    Dual4 xd[4];
-    for (int j = 0; j < 4; ++j) xd[j] = Dual4(x[j], Grad4::Unit(j));
+    Dual xd[4];
+    for (int j = 0; j < 4; ++j) xd[j] = Dual(x[j], j < N ? Grad::Unit(j) : Grad::Zero());
 
-    const Dual4 r = decay23_cost<Dual4>(
+    const Dual r = decay23_cost<Dual>(
             xd, fit_settings.fixedrho != 0,
             fit_signals.Sp, fit_signals.Ss, fit_signals.Bp, fit_signals.Bs,
             p->counts, irf, bg, Nchannels, p->dt, corrections,
             fit_settings.softbifl != 0, fit_signals.B, background_count_of(p));
 
-    for (int j = 0; j < 4; ++j) grad_out[j] = r.grad[j];
+    for (int j = 0; j < 4; ++j) grad_out[j] = j < N ? r.grad[j] : 0.;
     return r.val;
+}
+
+double decay23_gradient(double* x, double* grad_out, void* pv) {
+    // The solver frees only tau/gamma; derived rho still follows their derivatives.
+    return sparse23.compact_gradient ? decay23_gradient_n<2>(x, grad_out, pv)
+                                     : decay23_gradient_n<4>(x, grad_out, pv);
 }
 
 } // namespace
@@ -549,13 +629,14 @@ double DecayFit23::targetf(double *x, void *pv) {
     double *irf = const_cast<double *>(p->irf()), *bg = const_cast<double *>(p->background()),
             *corrections = const_cast<double *>(p->corrections), *M = p->model();
     DecayFit23::correct_input(x, xm, corrections, 0);
-    // Sp/Ss/B are data-only and constant during a fit (fit() computes them once
-    // before the optimiser runs); only Bexpected, used by the soft-BIFL term
-    // below, depends on the parameters. So recompute the signal integrals here
-    // only when soft-BIFL is active — otherwise reuse the cached values and save
-    // an O(2*Nchannels) pass on every objective evaluation.
-    if (fit_settings.softbifl)
-        fit_signals.compute_signal_and_background(expdata, bg, Nchannels);
+    // Only Bexpected follows gamma; the fit's full background/signal integrals are constant.
+    // Direct targetf calls and the diagnostic dense path retain their original scan.
+    if (fit_settings.softbifl) {
+        if (sparse23.compact_gradient)
+            fit_signals.Bexpected = fit_corrections.gamma * fit_signals.B;
+        else
+            fit_signals.compute_signal_and_background(expdata, bg, Nchannels);
+    }
 
     DecayFit23::modelf(xm, irf, bg, Nchannels, p->dt, corrections, M);
     fit_signals.normM(M, 1., Nchannels);
@@ -563,7 +644,7 @@ double DecayFit23::targetf(double *x, void *pv) {
     // 3 gehrels); the legacy p2s flag in x[5] maps onto 1 for direct callers.
     const int objective = (p->objective != kObjPoissonMle) ? p->objective
                           : (fit_settings.p2s_twoIstar ? kObjP2sMle : kObjPoissonMle);
-    w = decay_objective_score(objective, expdata, M, Nchannels, false);
+    w = scalar23_score(objective, expdata, M, Nchannels);
 
     const double mu = background_count_of(p);
     if (fit_settings.softbifl && mu > 0.) {
@@ -625,6 +706,8 @@ double DecayFit23::fit(double *x, short *fixed, DecayFitContext *p) {
         x[0] = -1.0;   // report an invalid fit rather than crashing
         return std::numeric_limits<double>::infinity();
     }
+
+    Sparse23Scope sparse_scope(p);
 
     if (fit_settings.firstcall) init_fact();
 

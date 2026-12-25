@@ -393,6 +393,120 @@ public:
 };
 
 
+/*!
+ * Scalar observations use the marginal of a symmetric auxiliary two-channel
+ * model. Only the first channel holds observations: each photon is counted once.
+ * Equal model halves make the extra channel-label likelihood a parameter-independent
+ * constant. The public curve and goodness are computed after marginalization.
+ */
+template<class Model>
+class ScalarCapable final : public Model {
+    std::vector<double> scalar_setup(const DecayFitProblem &p) const {
+        std::vector<double> s = {p.dt, p.n_bins * p.dt, 1.0, 0.0, 0.0, -1.0, 0.0,
+                                 0.0, static_cast<double>(p.fit_start), static_cast<double>(p.fit_stop)};
+        s.resize(std::max(s.size(), this->setup_.size()), 0.0);
+        std::copy(this->setup_.begin(), this->setup_.end(), s.begin());
+        s[kGFactor] = 1.0; s[kL1] = s[kL2] = 0.0;
+        s[kSoftBifl] = 0.0;
+        if (static_cast<int>(s[kObjective]) == kP2sMle) s[kObjective] = kPoissonMle;
+        return s;
+    }
+    DecayFitProblem expanded(const DecayFitProblem &p) const {
+        p.require_valid();
+        DecayFitProblem q(2, p.n_bins, p.dt);
+        q.fit_start = p.fit_start; q.fit_stop = p.fit_stop;
+        std::copy(p.data.begin(), p.data.end(), q.data.begin());
+        for (const auto *src : {&p.irf, &p.background}) {
+            auto &dst = src == &p.irf ? q.irf : q.background;
+            dst.resize(2 * p.n_bins, 0.0);
+            for (int i = 0; i < p.n_bins && i < static_cast<int>(src->size()); ++i)
+                dst[i] = dst[p.n_bins + i] = (*src)[i] * 0.5;
+        }
+        return q;
+    }
+    void scalar_parameters(std::vector<double> &x, DecayFitConstraints *c = nullptr) const {
+        auto hold = [&](int i, double v) {
+            x[i] = v;
+            if (c) {
+                if (c->link.size() < x.size()) c->link.resize(x.size(), 0);
+                c->link[i] = -1;
+                if (i < static_cast<int>(c->priors.size())) c->priors[i].reset();
+            }
+        };
+        if (std::string(this->name()) == "fit23") { hold(2, 0.0); hold(3, 1.0); }
+        if (std::string(this->name()) == "fit25") hold(5, 0.0);
+    }
+    double project(DecayFitProblem &p, const DecayFitProblem &q) const {
+        p.model.resize(p.n_bins);
+        double score = 0.0;
+        const int lo = std::max(0, p.fit_start);
+        const int hi = p.fit_stop < 0 ? p.n_bins : std::min(p.n_bins, p.fit_stop);
+        for (int i = 0; i < p.n_bins; ++i) {
+            const double expected = std::max(q.model[i] + q.model[p.n_bins + i], 1e-300);
+            p.model[i] = expected;
+            if (i < lo || i >= hi) continue;
+            const double observed = p.data[i];
+            if (this->objective_ == kNeymanLsq)
+                score += (observed - expected) * (observed - expected) / std::max(1.0, observed);
+            else if (this->objective_ == kGehrelsLsq) {
+                const double sigma = 1 + std::sqrt(observed + .75);
+                score += (observed - expected) * (observed - expected) / (sigma * sigma);
+            } else
+                score += 2 * (expected - observed + (observed > 0 ? observed * std::log(observed / expected) : 0));
+        }
+        return score / std::max(1, hi - lo);
+    }
+public:
+    using Model::Model;
+    double evaluate(const double *x, DecayFitProblem &p) const override {
+        if (p.n_channels != 1) return Model::evaluate(x, p);
+        auto q = expanded(p);
+        std::vector<double> v(x, x + this->n_parameters(p)); scalar_parameters(v);
+        Model neutral(scalar_setup(p), q.irf);
+        if (std::string(this->name()) == "fit25") {
+            Fit23Model forward(scalar_setup(p), q.irf);
+            const double args[] = {v[0], v[4], 0.0, 1.0};
+            forward.model_curve(args, q, q.model.data());
+            double total = 0.0;
+            for (double count : p.data) total += count;
+            for (double &value : q.model) value *= total;
+        } else {
+            neutral.evaluate(v.data(), q);
+        }
+        return project(p, q);
+    }
+    double fit(double *x, const DecayFitConstraints &c, DecayFitProblem &p, double *r) const override {
+        if (p.n_channels != 1) return Model::fit(x, c, p, r);
+        auto q = expanded(p); auto held = c;
+        std::vector<double> v(x, x + this->n_parameters(p)); scalar_parameters(v, &held);
+        Model neutral(scalar_setup(p), q.irf);
+        neutral.fit(v.data(), held, q, r);
+        std::copy(v.begin(), v.end(), x);
+        const double score = project(p, q);
+        if (r) {
+            r[0] = score;
+            const int n = this->n_results(p);
+            r[n - 2] = r[n - 1] = std::numeric_limits<double>::quiet_NaN();
+        }
+        return score;
+    }
+    bool model_curve(const double *x, const DecayFitProblem &p, double *curve) const override {
+        if (p.n_channels != 1) return Model::model_curve(x, p, curve);
+        auto q = expanded(p);
+        std::vector<double> v(x, x + this->n_parameters(p)); scalar_parameters(v);
+        Model neutral(scalar_setup(p), q.irf);
+        bool ok = neutral.model_curve(v.data(), q, q.model.data());
+        if (!ok && std::string(this->name()) == "fit25") {
+            Fit23Model forward(scalar_setup(p), q.irf);
+            double args[] = {v[0], v[4], 0.0, 1.0};
+            ok = forward.model_curve(args, q, q.model.data());
+        }
+        if (ok) for (int i = 0; i < p.n_bins; ++i) curve[i] = q.model[i] + q.model[p.n_bins + i];
+        return ok;
+    }
+};
+
+
 /*! \brief Mixing fraction between two fixed reference patterns. */
 class Fit26Model : public MleDecayModelBase {
 public:
@@ -846,7 +960,7 @@ const char* const kMleSetupEntry = R"JSON({
   "api": ["DecayFitProblem", "DecayFitConstraints", "DecayFitOutcome", "DecayFitBatchOutcome", "DecayFitLinkedOutcome", "fit_linked", "fit_names", "result_names", "results_as_dict", "parameter_vector", "setup_vector", "default_links", "decay_fit_names", "decay_fit_parameter_names", "decay_fit_result_names", "decay_fit_setup_names", "decay_fit_setup_vector", "decay_fit_default_links", "decay_fit_is_registered", "install_plugin_decay_fits"],
   "label": "MLE decay-model construction inputs",
   "summary": "Inputs set once when an MLE decay model is built (not optimised).",
-  "description": "The instrument description and correction factors shared by every MLE decay model (fit23/24/25/26). Supplied to the model constructor; the IRF and background are Jordi (VV|VH) histograms the same length as the data. Referenced from each fit entry's 'setup' link.",
+  "description": "The instrument description and correction factors shared by every MLE decay model (fit23/24/25/26). Supplied to the model constructor. Fit23/24/25 accept a one-channel problem as a scalar decay without anisotropy, or a two-channel Jordi (VV|VH) problem; the IRF and background have the same length as the data. Referenced from each fit entry's 'setup' link.",
   "params_schema": {
     "type": "object",
     "required": [
@@ -970,13 +1084,13 @@ void register_fit_descriptors_mle() {
 
 void register_decay_fit_models_mle() {
     register_decay_fit("fit23", [](const std::vector<double> &s, const std::vector<double> &irf) {
-        return std::make_shared<const Fit23Model>(s, irf);
+        return std::make_shared<const ScalarCapable<Fit23Model>>(s, irf);
     });
     register_decay_fit("fit24", [](const std::vector<double> &s, const std::vector<double> &irf) {
-        return std::make_shared<const Fit24Model>(s, irf);
+        return std::make_shared<const ScalarCapable<Fit24Model>>(s, irf);
     });
     register_decay_fit("fit25", [](const std::vector<double> &s, const std::vector<double> &irf) {
-        return std::make_shared<const Fit25Model>(s, irf);
+        return std::make_shared<const ScalarCapable<Fit25Model>>(s, irf);
     });
     register_decay_fit("fit26", [](const std::vector<double> &s, const std::vector<double> &irf) {
         return std::make_shared<const Fit26Model>(s, irf);
