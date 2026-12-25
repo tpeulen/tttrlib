@@ -3,3 +3,5 @@
 .venvs/
 logs/
 results/
+# raw per-burst arrays; the scripts write them again
+photon_mle/measurements/*.npz

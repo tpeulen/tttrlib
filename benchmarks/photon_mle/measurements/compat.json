@@ -1,0 +1,32 @@
+{
+ "n_bursts": 21808,
+ "fit23_s": 9.645138874999247,
+ "compat_s": 9.788485177909024,
+ "mismatches": {
+  "G|G": {
+   "tau": 0,
+   "gamma": 0,
+   "r0": 0,
+   "rho": 0,
+   "two_istar": 0,
+   "reason": 0,
+   "n_vv": 0,
+   "n_vh": 0,
+   "r_scatter": 0,
+   "r_experimental": 0
+  },
+  "R|R": {
+   "tau": 0,
+   "gamma": 0,
+   "r0": 0,
+   "rho": 0,
+   "two_istar": 0,
+   "reason": 0,
+   "n_vv": 0,
+   "n_vh": 0,
+   "r_scatter": 0,
+   "r_experimental": 0
+  }
+ },
+ "backend": "fit23_compatibility"
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "photons": 20,
+    "fixed_background": true,
+    "rows": 128,
+    "timings": {
+      "fit23": {
+        "first_s": 0.02137699999999998,
+        "best_s": 0.02124799999999999
+      },
+      "photonmle": {
+        "first_s": 0.016552999999999984,
+        "best_s": 0.014761000000000024
+      }
+    },
+    "mutually_valid": 128,
+    "median_relative_tau_error": 2.226480502221307e-09,
+    "p95_relative_tau_error": 6.066865608948634e-08
+  },
+  {
+    "photons": 20,
+    "fixed_background": false,
+    "rows": 128,
+    "timings": {
+      "fit23": {
+        "first_s": 0.10986099999999993,
+        "best_s": 0.10986099999999993
+      },
+      "photonmle": {
+        "first_s": 0.01703100000000002,
+        "best_s": 0.015515999999999974
+      }
+    },
+    "mutually_valid": 128,
+    "median_relative_tau_error": 2.5548057335264944e-08,
+    "p95_relative_tau_error": 0.038262046307488924
+  },
+  {
+    "photons": 70,
+    "fixed_background": true,
+    "rows": 128,
+    "timings": {
+      "fit23": {
+        "first_s": 0.020025999999999988,
+        "best_s": 0.020025999999999988
+      },
+      "photonmle": {
+        "first_s": 0.01773800000000003,
+        "best_s": 0.01664500000000002
+      }
+    },
+    "mutually_valid": 128,
+    "median_relative_tau_error": 9.940627079328461e-10,
+    "p95_relative_tau_error": 4.6696580251398316e-08
+  },
+  {
+    "photons": 70,
+    "fixed_background": false,
+    "rows": 128,
+    "timings": {
+      "fit23": {
+        "first_s": 0.07205600000000001,
+        "best_s": 0.0717270000000001
+      },
+      "photonmle": {
+        "first_s": 0.01807000000000003,
+        "best_s": 0.017105999999999844
+      }
+    },
+    "mutually_valid": 128,
+    "median_relative_tau_error": 7.149832979698857e-09,
+    "p95_relative_tau_error": 8.078869186109298e-05
+  },
+  {
+    "photons": 200,
+    "fixed_background": true,
+    "rows": 128,
+    "timings": {
+      "fit23": {
+        "first_s": 0.023215999999999903,
+        "best_s": 0.022964000000000206
+      },
+      "photonmle": {
+        "first_s": 0.02105699999999988,
+        "best_s": 0.01990700000000012
+      }
+    },
+    "mutually_valid": 128,
+    "median_relative_tau_error": 4.1419840286554103e-10,
+    "p95_relative_tau_error": 2.56705669400063e-07
+  },
+  {
+    "photons": 200,
+    "fixed_background": false,
+    "rows": 128,
+    "timings": {
+      "fit23": {
+        "first_s": 0.06589699999999987,
+        "best_s": 0.06545500000000004
+      },
+      "photonmle": {
+        "first_s": 0.021722999999999937,
+        "best_s": 0.02062800000000009
+      }
+    },
+    "mutually_valid": 128,
+    "median_relative_tau_error": 2.6599492087878314e-09,
+    "p95_relative_tau_error": 5.646862455561553e-08
+  }
+]

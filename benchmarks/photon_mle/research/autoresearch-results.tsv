@@ -1,0 +1,6 @@
+iteration	candidate	status	median_speedup
+1	configured start	rejected	1.0
+2	table du=0.1	candidate	1.328
+3	table du=0.2	rejected	1.407
+4	table du=0.4	rejected	1.465
+5	table du=0.8	rejected	0.0

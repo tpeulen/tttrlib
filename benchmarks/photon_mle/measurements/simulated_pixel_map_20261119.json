@@ -1,0 +1,439 @@
+{
+  "measurement": "Compare raster-pixel photon aggregation and global VV/VH lifetime fitting.\n\nEach pixel receives a fixed number of consecutive stationary SimEngine photons.\nThis is a synthetic pixel workload, not an image acquisition, reconstruction or\nChiSurf UI benchmark. Both paths start with the same per-photon arrays: fit23\nincludes dense histogram construction and PhotonMLE includes CSR construction\nand its lookup-table build. Bias and RMSE are reported against simulated truth;\nmutual fit acceptance is reported separately to expose rejected observations.\n",
+  "tttrlib": "local build, 2026-11-19",
+  "omp_num_threads": "1",
+  "results": [
+    {
+      "seed": 11,
+      "photons": 20,
+      "pixels": 100,
+      "background_rate": 0.0,
+      "observed_background_fraction": 0.0,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.126535,
+      "photonmle_s": 0.005525999999999975,
+      "speedup": 22.89811798769464,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": -0.1412621054593044,
+        "rmse_ns": 0.9607748284784527
+      },
+      "photonmle": {
+        "accepted": 100,
+        "median_bias_ns": -0.141262184959132,
+        "rmse_ns": 0.9599215549280565
+      },
+      "mutually_accepted": 100,
+      "p95_relative_difference": 0.035029122184747664
+    },
+    {
+      "seed": 11,
+      "photons": 70,
+      "pixels": 100,
+      "background_rate": 0.0,
+      "observed_background_fraction": 0.0,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.10522200000000004,
+      "photonmle_s": 0.00848199999999999,
+      "speedup": 12.405328931855713,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": 0.04058451944860009,
+        "rmse_ns": 0.47857901506672235
+      },
+      "photonmle": {
+        "accepted": 100,
+        "median_bias_ns": 0.04005419788716491,
+        "rmse_ns": 0.4798464115917323
+      },
+      "mutually_accepted": 100,
+      "p95_relative_difference": 0.004514779566167383
+    },
+    {
+      "seed": 11,
+      "photons": 200,
+      "pixels": 100,
+      "background_rate": 0.0,
+      "observed_background_fraction": 0.0,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.114846,
+      "photonmle_s": 0.011063000000000045,
+      "speedup": 10.381090120220513,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": -0.032652123315028314,
+        "rmse_ns": 0.2921814350074812
+      },
+      "photonmle": {
+        "accepted": 100,
+        "median_bias_ns": -0.028311029607726468,
+        "rmse_ns": 0.2886112986061713
+      },
+      "mutually_accepted": 100,
+      "p95_relative_difference": 0.006771841965921729
+    },
+    {
+      "seed": 11,
+      "photons": 20,
+      "pixels": 100,
+      "background_rate": 250.0,
+      "observed_background_fraction": 0.204,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.07689200000000007,
+      "photonmle_s": 0.005095999999999989,
+      "speedup": 15.08869701726849,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": -0.04621296865240221,
+        "rmse_ns": 1.9047712489173934
+      },
+      "photonmle": {
+        "accepted": 99,
+        "median_bias_ns": -0.06517565293115046,
+        "rmse_ns": 1.8888212244021572
+      },
+      "mutually_accepted": 99,
+      "p95_relative_difference": 0.023549164442633497
+    },
+    {
+      "seed": 11,
+      "photons": 70,
+      "pixels": 100,
+      "background_rate": 250.0,
+      "observed_background_fraction": 0.20242857142857143,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.05060599999999993,
+      "photonmle_s": 0.006834000000000007,
+      "speedup": 7.405033655253129,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": 0.24912095145153512,
+        "rmse_ns": 0.9533693748964529
+      },
+      "photonmle": {
+        "accepted": 100,
+        "median_bias_ns": 0.24838634198573106,
+        "rmse_ns": 0.9533768778885265
+      },
+      "mutually_accepted": 100,
+      "p95_relative_difference": 2.4471650690009905e-07
+    },
+    {
+      "seed": 11,
+      "photons": 200,
+      "pixels": 100,
+      "background_rate": 250.0,
+      "observed_background_fraction": 0.20215,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.05621000000000009,
+      "photonmle_s": 0.011079000000000061,
+      "speedup": 5.073562595902137,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": 0.1423654344389791,
+        "rmse_ns": 0.4736480366130983
+      },
+      "photonmle": {
+        "accepted": 100,
+        "median_bias_ns": 0.142365440732372,
+        "rmse_ns": 0.47364805653211334
+      },
+      "mutually_accepted": 100,
+      "p95_relative_difference": 7.571169675306602e-08
+    },
+    {
+      "seed": 22,
+      "photons": 20,
+      "pixels": 100,
+      "background_rate": 0.0,
+      "observed_background_fraction": 0.0,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.12088399999999999,
+      "photonmle_s": 0.005085000000000006,
+      "speedup": 23.772664700098296,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": -0.3498145286101444,
+        "rmse_ns": 0.9385732203637607
+      },
+      "photonmle": {
+        "accepted": 100,
+        "median_bias_ns": -0.3050353145332483,
+        "rmse_ns": 0.9334322464281234
+      },
+      "mutually_accepted": 100,
+      "p95_relative_difference": 0.0300147817165782
+    },
+    {
+      "seed": 22,
+      "photons": 70,
+      "pixels": 100,
+      "background_rate": 0.0,
+      "observed_background_fraction": 0.0,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.10271300000000005,
+      "photonmle_s": 0.007291999999999854,
+      "speedup": 14.085710367526346,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": -0.15220483853647648,
+        "rmse_ns": 0.5220085704210612
+      },
+      "photonmle": {
+        "accepted": 100,
+        "median_bias_ns": -0.1519117655337856,
+        "rmse_ns": 0.5258454778715053
+      },
+      "mutually_accepted": 100,
+      "p95_relative_difference": 0.0137342400785921
+    },
+    {
+      "seed": 22,
+      "photons": 200,
+      "pixels": 100,
+      "background_rate": 0.0,
+      "observed_background_fraction": 0.0,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.11081600000000003,
+      "photonmle_s": 0.011006000000000071,
+      "speedup": 10.06868980556054,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": -0.08268194203712387,
+        "rmse_ns": 0.2992501861289126
+      },
+      "photonmle": {
+        "accepted": 100,
+        "median_bias_ns": -0.08783590337977709,
+        "rmse_ns": 0.2983242729978324
+      },
+      "mutually_accepted": 100,
+      "p95_relative_difference": 0.006018286825767336
+    },
+    {
+      "seed": 22,
+      "photons": 20,
+      "pixels": 100,
+      "background_rate": 250.0,
+      "observed_background_fraction": 0.692,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.10028400000000004,
+      "photonmle_s": 0.005555999999999894,
+      "speedup": 18.049676025918277,
+      "fit23": {
+        "accepted": 68,
+        "median_bias_ns": 1.6951547442146477,
+        "rmse_ns": 4.6707084476736735
+      },
+      "photonmle": {
+        "accepted": 84,
+        "median_bias_ns": 2.0387318181594014,
+        "rmse_ns": 7.073017793692496
+      },
+      "mutually_accepted": 63,
+      "p95_relative_difference": 0.08774535679941696
+    },
+    {
+      "seed": 22,
+      "photons": 70,
+      "pixels": 100,
+      "background_rate": 250.0,
+      "observed_background_fraction": 0.6868571428571428,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.08279799999999993,
+      "photonmle_s": 0.008720999999999979,
+      "speedup": 9.49409471390897,
+      "fit23": {
+        "accepted": 91,
+        "median_bias_ns": 0.09237290461314362,
+        "rmse_ns": 3.3593975726515994
+      },
+      "photonmle": {
+        "accepted": 89,
+        "median_bias_ns": -0.00907350549037833,
+        "rmse_ns": 2.8451955242668183
+      },
+      "mutually_accepted": 84,
+      "p95_relative_difference": 0.23920884013028035
+    },
+    {
+      "seed": 22,
+      "photons": 200,
+      "pixels": 100,
+      "background_rate": 250.0,
+      "observed_background_fraction": 0.68045,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.09501800000000005,
+      "photonmle_s": 0.015152000000000054,
+      "speedup": 6.270987328405472,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": -0.017032427783718163,
+        "rmse_ns": 1.378366324943927
+      },
+      "photonmle": {
+        "accepted": 89,
+        "median_bias_ns": 0.1518322984356386,
+        "rmse_ns": 1.3933150610782996
+      },
+      "mutually_accepted": 89,
+      "p95_relative_difference": 9.18583779600506e-07
+    },
+    {
+      "seed": 33,
+      "photons": 20,
+      "pixels": 100,
+      "background_rate": 0.0,
+      "observed_background_fraction": 0.0,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.12801099999999987,
+      "photonmle_s": 0.005236000000000018,
+      "speedup": 24.448242933536942,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": -0.25918674716481394,
+        "rmse_ns": 0.9983480273908327
+      },
+      "photonmle": {
+        "accepted": 100,
+        "median_bias_ns": -0.25892857633681454,
+        "rmse_ns": 0.9960222199958616
+      },
+      "mutually_accepted": 100,
+      "p95_relative_difference": 0.03081432836795381
+    },
+    {
+      "seed": 33,
+      "photons": 70,
+      "pixels": 100,
+      "background_rate": 0.0,
+      "observed_background_fraction": 0.0,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.11085800000000035,
+      "photonmle_s": 0.007292999999999772,
+      "speedup": 15.2006033182509,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": -0.1328672867767835,
+        "rmse_ns": 0.5276694613400918
+      },
+      "photonmle": {
+        "accepted": 100,
+        "median_bias_ns": -0.13286725537303745,
+        "rmse_ns": 0.5286408285891491
+      },
+      "mutually_accepted": 100,
+      "p95_relative_difference": 0.0025008701021340275
+    },
+    {
+      "seed": 33,
+      "photons": 200,
+      "pixels": 100,
+      "background_rate": 0.0,
+      "observed_background_fraction": 0.0,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.1080239999999999,
+      "photonmle_s": 0.011212,
+      "speedup": 9.634677131644658,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": -0.16031400839170296,
+        "rmse_ns": 0.30726320060759094
+      },
+      "photonmle": {
+        "accepted": 100,
+        "median_bias_ns": -0.1602545788581038,
+        "rmse_ns": 0.30674595663966087
+      },
+      "mutually_accepted": 100,
+      "p95_relative_difference": 0.0024739709967774395
+    },
+    {
+      "seed": 33,
+      "photons": 20,
+      "pixels": 100,
+      "background_rate": 250.0,
+      "observed_background_fraction": 0.524,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.08654900000000021,
+      "photonmle_s": 0.005489999999999995,
+      "speedup": 15.764845173041946,
+      "fit23": {
+        "accepted": 88,
+        "median_bias_ns": 1.0607927096792897,
+        "rmse_ns": 4.580856327187064
+      },
+      "photonmle": {
+        "accepted": 99,
+        "median_bias_ns": 0.9077731872836292,
+        "rmse_ns": 5.742397869876254
+      },
+      "mutually_accepted": 88,
+      "p95_relative_difference": 0.24050977183395195
+    },
+    {
+      "seed": 33,
+      "photons": 70,
+      "pixels": 100,
+      "background_rate": 250.0,
+      "observed_background_fraction": 0.536,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.06923499999999994,
+      "photonmle_s": 0.007822999999999691,
+      "speedup": 8.850185350888747,
+      "fit23": {
+        "accepted": 99,
+        "median_bias_ns": 0.04604285110953077,
+        "rmse_ns": 2.4719350000634774
+      },
+      "photonmle": {
+        "accepted": 99,
+        "median_bias_ns": 0.006569816573317677,
+        "rmse_ns": 2.365946517772194
+      },
+      "mutually_accepted": 98,
+      "p95_relative_difference": 9.734354447130939e-07
+    },
+    {
+      "seed": 33,
+      "photons": 200,
+      "pixels": 100,
+      "background_rate": 250.0,
+      "observed_background_fraction": 0.54035,
+      "true_tau_ns": 3.5,
+      "true_rho_ns": 1.2,
+      "fit23_s": 0.07725599999999977,
+      "photonmle_s": 0.013491000000000142,
+      "speedup": 5.726484322881844,
+      "fit23": {
+        "accepted": 100,
+        "median_bias_ns": -0.09793008846373552,
+        "rmse_ns": 0.9909180220314819
+      },
+      "photonmle": {
+        "accepted": 100,
+        "median_bias_ns": -0.0979306068086383,
+        "rmse_ns": 0.9909181657205213
+      },
+      "mutually_accepted": 100,
+      "p95_relative_difference": 4.521325900135793e-07
+    }
+  ]
+}

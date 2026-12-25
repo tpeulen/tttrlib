@@ -1,0 +1,53 @@
+{
+  "n_bursts": 21808,
+  "fit23_s": 10.15669297997374,
+  "pmle_perrin_s": 0.37837848300114274,
+  "G|G": {
+    "perrin": {
+      "fitted": 21761,
+      "ok_both": 21570,
+      "rejected_pmle": 107,
+      "rejected_fit23": 123,
+      "photons": 1023139,
+      "seconds_detector": 0.234951845,
+      "table_bytes": 2145024,
+      "table_step": 1,
+      "table_seconds": 0.000570573,
+      "iterations_median": 5.0,
+      "dtau_median": 4.7423922788780715e-08,
+      "dtau_p99": 0.6833625290342896,
+      "dtau_rel_median": 2.1873088985399288e-08,
+      "drho_median": 8.868353218449698e-09,
+      "dgamma_median": 4.3378509449636217e-10,
+      "tau_median": 2.5834306866769117,
+      "tau_median_fit23": 2.593365006318649,
+      "ll_table_vs_exact_rel_median": 1.0815859168231007e-08,
+      "fraction_over_10_percent": 0.02410755679184052,
+      "relative_tau_p95": 0.037823928628714726
+    }
+  },
+  "R|R": {
+    "perrin": {
+      "fitted": 8072,
+      "ok_both": 7301,
+      "rejected_pmle": 575,
+      "rejected_fit23": 570,
+      "photons": 125120,
+      "seconds_detector": 0.136123069,
+      "table_bytes": 4264512,
+      "table_step": 1,
+      "table_seconds": 0.0017616,
+      "iterations_median": 18.0,
+      "dtau_median": 1.496723829319535e-07,
+      "dtau_p99": 4.174319826290598,
+      "dtau_rel_median": 5.229418565789745e-08,
+      "drho_median": 0.0,
+      "dgamma_median": 2.9400073486840483e-09,
+      "tau_median": 3.1813693225243784,
+      "tau_median_fit23": 3.2121313188943903,
+      "ll_table_vs_exact_rel_median": 2.336391001717875e-08,
+      "fraction_over_10_percent": 0.03862484591151897,
+      "relative_tau_p95": 0.05149851631210401
+    }
+  }
+}

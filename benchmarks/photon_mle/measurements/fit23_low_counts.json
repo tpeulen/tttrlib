@@ -1,0 +1,99 @@
+{
+  "machine": "Apple M1 Pro, macOS, arm64 release developer build; one OpenMP thread",
+  "rows_per_case": 64,
+  "repeats": 3,
+  "clock": "best process CPU time, native batch only",
+  "bitwise_equal_arrays": 54,
+  "cases": {
+    "20/poisson_mle/fixed_background": {
+      "dense_us_per_fit": 542.2968750000007,
+      "fast_us_per_fit": 293.0468749999995,
+      "speedup": 1.8505465209277583
+    },
+    "20/poisson_mle/pattern": {
+      "dense_us_per_fit": 2059.84375,
+      "fast_us_per_fit": 1178.6718749999995,
+      "speedup": 1.7475972691721355
+    },
+    "20/poisson_mle/soft_bifl": {
+      "dense_us_per_fit": 2130.218749999999,
+      "fast_us_per_fit": 1171.9843750000007,
+      "speedup": 1.81761702241124
+    },
+    "20/p2s_mle/fixed_background": {
+      "dense_us_per_fit": 229.2968749999999,
+      "fast_us_per_fit": 204.4531250000002,
+      "speedup": 1.1215131830340068
+    },
+    "20/p2s_mle/pattern": {
+      "dense_us_per_fit": 1299.2187499999975,
+      "fast_us_per_fit": 1151.8125,
+      "speedup": 1.127977643930759
+    },
+    "20/p2s_mle/soft_bifl": {
+      "dense_us_per_fit": 1487.40625,
+      "fast_us_per_fit": 1128.6562499999986,
+      "speedup": 1.317855857352495
+    },
+    "70/poisson_mle/fixed_background": {
+      "dense_us_per_fit": 546.0468750000009,
+      "fast_us_per_fit": 302.1093750000016,
+      "speedup": 1.807447633824664
+    },
+    "70/poisson_mle/pattern": {
+      "dense_us_per_fit": 1667.7968749999952,
+      "fast_us_per_fit": 935.7968749999987,
+      "speedup": 1.7822210348800294
+    },
+    "70/poisson_mle/soft_bifl": {
+      "dense_us_per_fit": 1621.7656249999934,
+      "fast_us_per_fit": 873.6093749999973,
+      "speedup": 1.8563967734435067
+    },
+    "70/p2s_mle/fixed_background": {
+      "dense_us_per_fit": 240.5000000000046,
+      "fast_us_per_fit": 220.76562499999744,
+      "speedup": 1.0893906150470998
+    },
+    "70/p2s_mle/pattern": {
+      "dense_us_per_fit": 1006.5937499999997,
+      "fast_us_per_fit": 903.0937500000002,
+      "speedup": 1.114606041731547
+    },
+    "70/p2s_mle/soft_bifl": {
+      "dense_us_per_fit": 1161.7968750000027,
+      "fast_us_per_fit": 918.7500000000028,
+      "speedup": 1.2645408163265295
+    },
+    "200/poisson_mle/fixed_background": {
+      "dense_us_per_fit": 547.9374999999981,
+      "fast_us_per_fit": 312.9687499999964,
+      "speedup": 1.7507738392411523
+    },
+    "200/poisson_mle/pattern": {
+      "dense_us_per_fit": 1503.8437499999973,
+      "fast_us_per_fit": 848.2812499999992,
+      "speedup": 1.772812672683734
+    },
+    "200/poisson_mle/soft_bifl": {
+      "dense_us_per_fit": 1545.8281249999955,
+      "fast_us_per_fit": 848.4843749999999,
+      "speedup": 1.8218698782755969
+    },
+    "200/p2s_mle/fixed_background": {
+      "dense_us_per_fit": 271.90625000000216,
+      "fast_us_per_fit": 250.25000000000048,
+      "speedup": 1.0865384615384681
+    },
+    "200/p2s_mle/pattern": {
+      "dense_us_per_fit": 1003.546874999997,
+      "fast_us_per_fit": 923.3125000000023,
+      "speedup": 1.0868983957219194
+    },
+    "200/p2s_mle/soft_bifl": {
+      "dense_us_per_fit": 1150.4687499999943,
+      "fast_us_per_fit": 918.7187499999985,
+      "speedup": 1.252253478009452
+    }
+  }
+}

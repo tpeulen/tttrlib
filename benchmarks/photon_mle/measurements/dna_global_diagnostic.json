@@ -1,0 +1,20 @@
+{
+  "G|G": {
+    "discrepant": 520,
+    "photon_higher": 370,
+    "fit23_higher": 150,
+    "ties": 0,
+    "median_log_likelihood_gain": 0.11295084969295033,
+    "p05": -1.0177953968475049,
+    "p95": 2.0090631418239795
+  },
+  "R|R": {
+    "discrepant": 282,
+    "photon_higher": 150,
+    "fit23_higher": 132,
+    "ties": 0,
+    "median_log_likelihood_gain": 0.02535927986478903,
+    "p05": -7.5802764609792925,
+    "p95": 1.3733427992401825
+  }
+}
