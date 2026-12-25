@@ -489,16 +489,14 @@ private:
     /// Idempotent; a no-op once pixels are materialized.
     void ensure_pixels_built();
 
-    /// Drop the cached per-pixel moment and phasor sums (call when pixel/mask
-    /// content changes so the next lifetime / micro-time / phasor call rebuilds).
+    /// Drop the cached per-pixel moment and phasor sums and free their memory (call when
+    /// pixel/mask content changes so the next lifetime / micro-time / phasor call rebuilds).
     void invalidate_derived_caches() {
         _lt_cache_valid_ = false;
-        _lt_m0_cache_.clear();
-        _lt_m1_cache_.clear();
         _ph_cache_valid_ = false;
-        _ph_g_cache_.clear();
-        _ph_s_cache_.clear();
-        _ph_cnt_cache_.clear();
+        // clear() would keep the memory: 40 bytes per pixel and frame
+        for (auto* v : {&_lt_m0_cache_, &_lt_m1_cache_, &_ph_g_cache_, &_ph_s_cache_, &_ph_cnt_cache_})
+            std::vector<double>().swap(*v);
     }
 
     /// Build (if stale) the shared per-pixel moment cache (m0, m1, iterative
