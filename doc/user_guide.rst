@@ -1,58 +1,65 @@
-:parenttoc: True
-
-.. title:: User guide: contents
-
 .. _user_guide:
 
+User guide
 ==========
-User Guide
-==========
-Documentation for the latest releases is available `here <https://fluorescence-tools.github.io/tttrlib/>`_.
-Previous releases are available through the read-the-docs `page <https://tttrlib.readthedocs.io/>`_.
 
-.. include:: includes/big_toc_css.rst
-
-.. nice layout in the toc
-
-.. include:: tune_toc.rst
+:doc:`workflows` leads from a question to the guide that answers it.
 
 .. toctree::
-   :numbered:
-   :maxdepth: 3
+   :maxdepth: 1
 
    workflows
-   tttr-core
-   file-formats
-   burst-analysis
-   pda-guide
-   fcs-correlation
-   clsm-flim-guide
-   localization-guide
-   fit-guide
-   pipelines
-   plugins
-   tttr.rst
-   single_molecule.rst
-   imaging.rst
-   tools
-   verbosity.rst
-   zreferences
-
-Example Gallery
-===============
-
-Hands-on, executable examples demonstrating tttrlib capabilities:
 
 .. toctree::
+   :caption: Photons, files and tables
    :maxdepth: 2
 
-   auto_examples/index
+   tttr-core
+   file-formats
+   saving-tables
+   detector-setup
+   alex-alternation-fold
+   live-analysis
 
+.. toctree::
+   :caption: Single molecules
+   :maxdepth: 2
 
-Indices and tables
-==================
+   burst-analysis
+   burst-pipeline
+   accurate-fret
+   pda-guide
+   hmm-bva
+   hmm-state-decoding
 
-* :ref:`genindex`
-* :ref:`search`
+.. toctree::
+   :caption: Decays and correlations
+   :maxdepth: 2
 
-.. Places parent toc into the sidebar
+   fit-guide
+   tac-linearization
+   fcs-correlation
+
+.. toctree::
+   :caption: Images
+   :maxdepth: 2
+
+   clsm-flim-guide
+   superres-guide
+   localization-guide
+
+.. toctree::
+   :caption: Tools
+   :maxdepth: 2
+
+   simulator-guide
+   numerical-kernels
+   pipelines
+   plugins
+   configuration
+
+.. toctree::
+   :caption: Theory and notebooks
+   :maxdepth: 2
+
+   modules/index

@@ -1,19 +1,19 @@
-Modules
-=======
+Topic notebooks
+===============
 
-Notebook-style topic pages for the main tttrlib analysis domains.
+Longer texts with the theory behind the guides.
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
 
    tttr
    correlation
-   fcs
    decay
    imaging
    imaging_mle
+   clsm_superres
    single-molecule
+   features
    pda
    hmm_bva
-   features
-   ics
+   ../streaming_tutorial

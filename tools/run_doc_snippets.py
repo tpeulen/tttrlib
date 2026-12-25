@@ -98,9 +98,8 @@ def run_page(path, data):
                     exec(compile(unit, str(path), "exec"), space)
             except Exception as e:  # noqa: BLE001 - the report is the point
                 if want is None or not isinstance(e, want):
-                    failures.append(f"{where}: {type(e).__name__}: {str(e)[:200]}")
-                    if os.environ.get("SNIPPET_TRACEBACK"):
-                        failures.append(traceback.format_exc())
+                    trace = traceback.format_exc() if os.environ.get("SNIPPET_TRACEBACK") else ""
+                    failures.append(f"{where}: {type(e).__name__}: {str(e)[:200]}\n{trace}".rstrip())
             else:
                 if want is not None:
                     failures.append(f"{where}: {want.__name__} expected, nothing raised")

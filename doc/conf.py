@@ -97,6 +97,16 @@ autodoc_default_options = {
 }
 
 # ---------------------------------------------------------------------------
+# Python API reference (reference/*.rst), written from the built module and, when
+# doxygen ran before Sphinx, from the comments of the C++ headers
+# ---------------------------------------------------------------------------
+sys.path.insert(0, str(PROJECT_ROOT / "tools"))
+import build_api_reference
+
+_n_names, _undescribed = build_api_reference.write_reference(HERE / "reference", HERE / "xml")
+print(f"[conf] API reference: {_n_names} names, {len(_undescribed)} without a description")
+
+# ---------------------------------------------------------------------------
 # Tiered extensions
 # ---------------------------------------------------------------------------
 def _try_import(modname: str) -> bool:

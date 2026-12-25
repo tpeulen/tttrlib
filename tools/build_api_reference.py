@@ -260,7 +260,14 @@ def write_reference(out_dir=None, xml_dir=None, module=None):
     out_dir = pathlib.Path(out_dir or ROOT / "doc" / "reference")
     xml_dir = pathlib.Path(xml_dir or ROOT / "doc" / "xml")
     if module is None:
-        import tttrlib as module
+        try:
+            import tttrlib as module
+        except ImportError:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "index.rst").write_text(
+                ".. _api_reference:\n\nPython API reference\n====================\n\n"
+                "Not in this build: the reference is made from the installed ``tttrlib`` module.\n")
+            return 0, []
     classes, functions = read_doxygen(xml_dir)
     py = python_sources()
     pages = {p: {"classes": [], "functions": [], "helpers": []} for p in list(PAGES) + [OTHER]}
