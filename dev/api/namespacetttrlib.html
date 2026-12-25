@@ -876,14 +876,15 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>check_burst_search_on
 <tr class="memdesc:af9f54067a13576f2f6df12b6d71fb165"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate the bursts, clamp the starting factors and set up a run.  <br /></td></tr>
 <tr class="memitem:abe2ffda4dc3786958399943280efce6f" id="r_abe2ffda4dc3786958399943280efce6f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe2ffda4dc3786958399943280efce6f">auto_calibrate_set_dimensions</a> (<a class="el" href="structtttrlib_1_1AutoCalibration.html">AutoCalibration</a> &amp;state, const std::vector&lt; double &gt; &amp;columns, const std::vector&lt; std::string &gt; &amp;names)</td></tr>
 <tr class="memdesc:abe2ffda4dc3786958399943280efce6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attach the extra per-burst columns of the multidimensional gating.  <br /></td></tr>
+<tr class="memitem:a93a101a14f7e5c0b8464d67807a5666c" id="r_a93a101a14f7e5c0b8464d67807a5666c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93a101a14f7e5c0b8464d67807a5666c">auto_calibrate_set_removed_background</a> (<a class="el" href="structtttrlib_1_1AutoCalibration.html">AutoCalibration</a> &amp;state, const std::vector&lt; double &gt; &amp;removed_da, const std::vector&lt; double &gt; &amp;removed_aa)</td></tr>
+<tr class="memdesc:a93a101a14f7e5c0b8464d67807a5666c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Say which background counts were taken off i_da and i_aa per burst.  <br /></td></tr>
 <tr class="memitem:af83602807dead3be405e3062614e4697" id="r_af83602807dead3be405e3062614e4697"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af83602807dead3be405e3062614e4697">auto_calibrate_iterate</a> (<a class="el" href="structtttrlib_1_1AutoCalibration.html">AutoCalibration</a> &amp;state, const <a class="el" href="structtttrlib_1_1AutoCalibrateOptions.html">AutoCalibrateOptions</a> &amp;options)</td></tr>
 <tr class="memdesc:af83602807dead3be405e3062614e4697"><td class="mdescLeft">&#160;</td><td class="mdescRight">One self-consistency pass: correct, classify, re-estimate.  <br /></td></tr>
 <tr class="memitem:a0ba3f86cbf7d80359b6818ce8f9370e2" id="r_a0ba3f86cbf7d80359b6818ce8f9370e2"><td class="memItemLeft" align="right" valign="top"><a id="a0ba3f86cbf7d80359b6818ce8f9370e2" name="a0ba3f86cbf7d80359b6818ce8f9370e2"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>auto_calibrate_cancel</b> (<a class="el" href="structtttrlib_1_1AutoCalibration.html">AutoCalibration</a> &amp;state)</td></tr>
 <tr class="memdesc:a0ba3f86cbf7d80359b6818ce8f9370e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record that the caller stopped the iteration after the current pass. <br /></td></tr>
-<tr class="memitem:a5b93073be475b13dbf00d6f087c496f0" id="r_a5b93073be475b13dbf00d6f087c496f0"><td class="memItemLeft" align="right" valign="top"><a id="a5b93073be475b13dbf00d6f087c496f0" name="a5b93073be475b13dbf00d6f087c496f0"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>auto_calibrate_finish</b> (<a class="el" href="structtttrlib_1_1AutoCalibration.html">AutoCalibration</a> &amp;state, const <a class="el" href="structtttrlib_1_1AutoCalibrateOptions.html">AutoCalibrateOptions</a> &amp;options)</td></tr>
-<tr class="memdesc:a5b93073be475b13dbf00d6f087c496f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close the run: keep the last pass's messages, fall back to the lifetime spread for sigma_gamma, and combine gamma/alpha/delta with their light-path priors (precision-weighted; a factor the data did not identify takes the prior value and width). <br /></td></tr>
+<tr class="memitem:a5b93073be475b13dbf00d6f087c496f0" id="r_a5b93073be475b13dbf00d6f087c496f0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b93073be475b13dbf00d6f087c496f0">auto_calibrate_finish</a> (<a class="el" href="structtttrlib_1_1AutoCalibration.html">AutoCalibration</a> &amp;state, const <a class="el" href="structtttrlib_1_1AutoCalibrateOptions.html">AutoCalibrateOptions</a> &amp;options)</td></tr>
+<tr class="memdesc:a5b93073be475b13dbf00d6f087c496f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close the run: keep the last pass's messages, take the uncertainties from the bootstrap (for a gamma from the lifetimes, without one, the spread over the populations), and combine gamma/alpha/delta with their light-path priors (precision-weighted).  <br /></td></tr>
 <tr class="memitem:ae5f445c3ddcc065b8176839d405d8038" id="r_ae5f445c3ddcc065b8176839d405d8038"><td class="memItemLeft" align="right" valign="top"><a id="ae5f445c3ddcc065b8176839d405d8038" name="ae5f445c3ddcc065b8176839d405d8038"></a>
 <a class="el" href="structtttrlib_1_1AutoCalibration.html">AutoCalibration</a>&#160;</td><td class="memItemRight" valign="bottom"><b>auto_calibrate</b> (const std::vector&lt; double &gt; &amp;i_dd, const std::vector&lt; double &gt; &amp;i_da, const std::vector&lt; double &gt; &amp;i_aa, const std::vector&lt; double &gt; &amp;tau_f, const <a class="el" href="structtttrlib_1_1FretFactors.html">FretFactors</a> &amp;factors, const <a class="el" href="structtttrlib_1_1AutoCalibrateOptions.html">AutoCalibrateOptions</a> &amp;options)</td></tr>
 <tr class="memdesc:ae5f445c3ddcc065b8176839d405d8038"><td class="mdescLeft">&#160;</td><td class="mdescRight">The whole calibration in one call (start, iterate until converged or <span class="tt">n_iterations</span>, finish). <br /></td></tr>
@@ -910,6 +911,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>auto_calibrate_finish
 <tr class="memdesc:a27327e238944c42c188745ef944a887a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Donor leakage alpha = &lt;i_da - bg_da&gt; / &lt;i_dd - bg_dd&gt; of donor-only bursts.  <br /></td></tr>
 <tr class="memitem:a5beb11a31ab403c659fa13eb801bcb06" id="r_a5beb11a31ab403c659fa13eb801bcb06"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5beb11a31ab403c659fa13eb801bcb06">direct_excitation_from_acceptor_only</a> (const std::vector&lt; double &gt; &amp;i_da, const std::vector&lt; double &gt; &amp;i_aa, const std::vector&lt; double &gt; &amp;i_dd=std::vector&lt; double &gt;(), double alpha=0.0, double bg_dd=0.0, double bg_da=0.0, double bg_aa=0.0)</td></tr>
 <tr class="memdesc:a5beb11a31ab403c659fa13eb801bcb06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direct excitation delta of acceptor-only bursts.  <br /></td></tr>
+<tr class="memitem:acbb526c3f9a041d6bcdaf705d8e5d1e8" id="r_acbb526c3f9a041d6bcdaf705d8e5d1e8"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acbb526c3f9a041d6bcdaf705d8e5d1e8">direct_excitation_below_stoichiometry</a> (const std::vector&lt; double &gt; &amp;i_dd, const std::vector&lt; double &gt; &amp;i_da, const std::vector&lt; double &gt; &amp;i_aa, double alpha, double s_below, const <a class="el" href="structtttrlib_1_1FretFactors.html">FretFactors</a> &amp;gate, const std::vector&lt; double &gt; &amp;removed_da=std::vector&lt; double &gt;(), const std::vector&lt; double &gt; &amp;removed_aa=std::vector&lt; double &gt;())</td></tr>
+<tr class="memdesc:acbb526c3f9a041d6bcdaf705d8e5d1e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direct excitation delta of bursts that were selected by S &lt; s_below.  <br /></td></tr>
 <tr class="memitem:a21a1819ee289fcd094ac3300d888a627" id="r_a21a1819ee289fcd094ac3300d888a627"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtttrlib_1_1SpeciesFactors.html">SpeciesFactors</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21a1819ee289fcd094ac3300d888a627">species_factors</a> (const std::vector&lt; double &gt; &amp;i_dd, const std::vector&lt; double &gt; &amp;i_da, const std::vector&lt; double &gt; &amp;i_aa, const std::vector&lt; double &gt; &amp;probabilities, int n_populations, const <a class="el" href="structtttrlib_1_1FretFactors.html">FretFactors</a> &amp;factors, const std::vector&lt; double &gt; &amp;tau_d=std::vector&lt; double &gt;(), const std::vector&lt; double &gt; &amp;tau_a=std::vector&lt; double &gt;(), const std::vector&lt; double &gt; &amp;line_tau_f=std::vector&lt; double &gt;(), const std::vector&lt; double &gt; &amp;line_efficiency=std::vector&lt; double &gt;(), double sigma_model=0.01)</td></tr>
 <tr class="memdesc:a21a1819ee289fcd094ac3300d888a627"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit shared and species-specific gamma and choose by BIC.  <br /></td></tr>
 <tr class="memitem:af7cb662b720a3249f2f573a208803806" id="r_af7cb662b720a3249f2f573a208803806"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtttrlib_1_1EfficiencyUncertainty.html">EfficiencyUncertainty</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7cb662b720a3249f2f573a208803806">efficiency_uncertainty</a> (const std::vector&lt; double &gt; &amp;e, const std::vector&lt; double &gt; &amp;f_dd, const std::vector&lt; double &gt; &amp;f_aa, double gamma, double sigma_gamma=0.0, double sigma_alpha=0.0, double sigma_delta=0.0, const std::vector&lt; double &gt; &amp;sigma_statistical=std::vector&lt; double &gt;())</td></tr>
@@ -951,10 +954,10 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>auto_calibrate_finish
 <tr class="memdesc:ae9454121e00c96a6f889ab6226938184"><td class="mdescLeft">&#160;</td><td class="mdescRight">The single-lag matrix &ndash; <span class="tt"><a class="el" href="#a3d49ce4b6c2eb77d940db0d69296d477" title="One log-binned 2D-FDC matrix per lag, in a single pass over the stream.">fdc_scan_log</a></span> with one lag, spelled out.  <br /></td></tr>
 <tr class="memitem:a81e52cca8ca321e9ec2b2ce5411ddbab" id="r_a81e52cca8ca321e9ec2b2ce5411ddbab"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81e52cca8ca321e9ec2b2ce5411ddbab">pch_single_species</a> (int k_max, double brightness, int n_grid=1000, double x_max=5.0)</td></tr>
 <tr class="memdesc:a81e52cca8ca321e9ec2b2ce5411ddbab"><td class="mdescLeft">&#160;</td><td class="mdescRight">P(k) for a single molecule in a 3-D Gaussian detection volume.  <br /></td></tr>
-<tr class="memitem:a58e2dee7aa0627ac6acfdcc1b7550de7" id="r_a58e2dee7aa0627ac6acfdcc1b7550de7"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58e2dee7aa0627ac6acfdcc1b7550de7">pch_open_system</a> (int k_max, double brightness, double avg_n, int max_n=30)</td></tr>
-<tr class="memdesc:a58e2dee7aa0627ac6acfdcc1b7550de7"><td class="mdescLeft">&#160;</td><td class="mdescRight">P(k) for an open system with Poisson-distributed particle number.  <br /></td></tr>
+<tr class="memitem:ad7c8697dbb0f6a5e16cb205f9bfab19c" id="r_ad7c8697dbb0f6a5e16cb205f9bfab19c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7c8697dbb0f6a5e16cb205f9bfab19c">pch_open_system</a> (int k_max, double brightness, double avg_n, int max_n=-1)</td></tr>
+<tr class="memdesc:ad7c8697dbb0f6a5e16cb205f9bfab19c"><td class="mdescLeft">&#160;</td><td class="mdescRight">P(k) for an open system with Poisson-distributed particle number.  <br /></td></tr>
 <tr class="memitem:aadc874836eca44bb2124c06dc627c5ff" id="r_aadc874836eca44bb2124c06dc627c5ff"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aadc874836eca44bb2124c06dc627c5ff">pch_mixture</a> (int k_max, const std::vector&lt; double &gt; &amp;brightnesses, const std::vector&lt; double &gt; &amp;avg_numbers)</td></tr>
-<tr class="memdesc:aadc874836eca44bb2124c06dc627c5ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">P(k) for a mixture of species via convolution.  <br /></td></tr>
+<tr class="memdesc:aadc874836eca44bb2124c06dc627c5ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">P(k) for a mixture of independent species, each an open system.  <br /></td></tr>
 <tr class="memitem:a060820afbcb8e48d1b607ab57237314c" id="r_a060820afbcb8e48d1b607ab57237314c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a060820afbcb8e48d1b607ab57237314c">fida_dvdx_gaussian</a> (int n_bins=256, double x_min=1e-4)</td></tr>
 <tr class="memdesc:a060820afbcb8e48d1b607ab57237314c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spatial brightness profile w(x) for a 3-D Gaussian detection volume.  <br /></td></tr>
 <tr class="memitem:aa566e5ef08cc27f5057d280b0dea3cb1" id="r_aa566e5ef08cc27f5057d280b0dea3cb1"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa566e5ef08cc27f5057d280b0dea3cb1">fida_pch</a> (int k_max, const std::vector&lt; double &gt; &amp;species_flat, int n_species, double background=0.0, const std::vector&lt; double &gt; &amp;profile_flat={}, int n_profile_bins=0, int oversample=8)</td></tr>
@@ -1668,7 +1671,31 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>One bootstrap resample of the factor estimators, classes held fixed. </p>
-<p>Resamples the donor-only, acceptor-only and FRET classes of the last split separately (the statistically correct treatment once the split is accepted) and re-estimates alpha, delta and gamma/beta (the 1/S vs E line, or the lifetime line without two FRET populations), appending to the state's bootstrap samples. <span class="tt">s_d</span>, <span class="tt">s_a</span>, <span class="tt">s_f</span> are positions within each class (0 .. class size - 1) and make the resample reproducible from outside; an empty vector draws them with tttrlib's counter-based generator, seeded by <span class="tt">options.seed</span>. </p>
+<p>Resamples the donor-only, acceptor-only and FRET classes of the last split separately (the statistically correct treatment once the split is accepted) and re-estimates alpha, delta, beta (the 1/S vs E line) and gamma with the estimator it was taken from (<span class="tt">gamma_source</span>), appending to the state's bootstrap samples. <span class="tt">s_d</span>, <span class="tt">s_a</span>, <span class="tt">s_f</span> are positions within each class (0 .. class size - 1) and make the resample reproducible from outside; an empty vector draws them with tttrlib's counter-based generator, seeded by <span class="tt">options.seed</span>. </p>
+
+</div>
+</div>
+<a id="a5b93073be475b13dbf00d6f087c496f0" name="a5b93073be475b13dbf00d6f087c496f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b93073be475b13dbf00d6f087c496f0">&#9670;&#160;</a></span>auto_calibrate_finish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::auto_calibrate_finish </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structtttrlib_1_1AutoCalibration.html">AutoCalibration</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>state</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structtttrlib_1_1AutoCalibrateOptions.html">AutoCalibrateOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Close the run: keep the last pass's messages, take the uncertainties from the bootstrap (for a gamma from the lifetimes, without one, the spread over the populations), and combine gamma/alpha/delta with their light-path priors (precision-weighted). </p>
+<p>A factor the data did not identify takes the prior value and width. A data value whose uncertainty was not determined cannot be weighted: it is kept, the prior is not combined with it, and the messages say so. </p>
 
 </div>
 </div>
@@ -1692,7 +1719,7 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>One self-consistency pass: correct, classify, re-estimate. </p>
-<p>Corrects E/S with the current factors, classifies the bursts, sets alpha from the donor-only and delta from the acceptor-only class, gamma from the source chosen by <span class="tt">gamma_source</span>, and beta from the 1/S vs E fit, or from S = 0.5 when there is a single FRET population and <span class="tt">assume_one_to_one</span>.</p>
+<p>Corrects E/S with the current factors, classifies the bursts, sets alpha from the donor-only and delta from the acceptor-only class (corrected for the class's cut in S, which contains I_DA), gamma from the source chosen by <span class="tt">gamma_source</span>, and beta from the 1/S vs E fit, or from S = 0.5 when there is a single FRET population and <span class="tt">assume_one_to_one</span>.</p>
 <dl class="section return"><dt>Returns</dt><dd>true when no factor changed by <span class="tt">tolerance</span> or more. </dd></dl>
 
 </div>
@@ -1731,6 +1758,41 @@ template&lt;typename T&gt; </div>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">std::invalid_argument</td><td>on a size mismatch. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a93a101a14f7e5c0b8464d67807a5666c" name="a93a101a14f7e5c0b8464d67807a5666c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93a101a14f7e5c0b8464d67807a5666c">&#9670;&#160;</a></span>auto_calibrate_set_removed_background()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::auto_calibrate_set_removed_background </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structtttrlib_1_1AutoCalibration.html">AutoCalibration</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>state</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>removed_da</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>removed_aa</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Say which background counts were taken off i_da and i_aa per burst. </p>
+<p>Nothing is subtracted here. The counts of a burst scatter with the photons that were detected, background included, and delta needs that (<span class="tt"><a class="el" href="#acbb526c3f9a041d6bcdaf705d8e5d1e8" title="Direct excitation delta of bursts that were selected by S &lt; s_below.">direct_excitation_below_stoichiometry</a></span>).</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>on a size mismatch (empty: none removed). </td></tr>
   </table>
   </dd>
 </dl>
@@ -1905,7 +1967,7 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>beta that centres one doubly labelled population at S = target. </p>
-<p>beta = &lt;F_aa&gt; / (&lt;gamma F_dd + F_da&gt; (1/t - 1)), t = target clipped to [1e-6, 1 - 1e-6]; 1 when either mean is not positive. The fallback when the 1/S vs E fit has fewer than two populations; it assumes 1:1 labelling. </p>
+<p>beta = &lt;F_aa&gt; / (&lt;gamma F_dd + F_da&gt; (1/t - 1)), t = target clipped to [1e-6, 1 - 1e-6]; NaN when either mean is not positive. The fallback when the 1/S vs E fit has fewer than two populations; it assumes 1:1 labelling. </p>
 
 </div>
 </div>
@@ -3283,6 +3345,71 @@ E_ij = (F_ij / gamma_ij) / (F_ii + sum_k F_ik / gamma_ik)
 
 </div>
 </div>
+<a id="acbb526c3f9a041d6bcdaf705d8e5d1e8" name="acbb526c3f9a041d6bcdaf705d8e5d1e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbb526c3f9a041d6bcdaf705d8e5d1e8">&#9670;&#160;</a></span>direct_excitation_below_stoichiometry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tttrlib::direct_excitation_below_stoichiometry </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>i_dd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>i_da</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>i_aa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>alpha</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>s_below</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structtttrlib_1_1FretFactors.html">FretFactors</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gate</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>removed_da</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::vector&lt;&#160;double&#160;&gt;()</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>removed_aa</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::vector&lt;&#160;double&#160;&gt;()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Direct excitation delta of bursts that were selected by S &lt; s_below. </p>
+<p>S contains I_DA, so the cut keeps the bursts with few direct-excitation photons and their plain ratio is too low (by 2-3 % for a cut two widths above the acceptor-only component). Given N = I_DA + I_AA, I_DA is binomial with the mean delta A + c, where c = alpha F_dd + bg_da and the acceptor signal A follows from N = (1 + delta) A + c + bg_aa; S &lt; s_below admits it up to a known count. delta solves sum(I_DA) = sum(E[I_DA | N, S &lt; s_below; delta]), which holds for a cut at any place. It does not remove the effect of doubly labelled bursts below the cut.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i_dd,i_da,i_aa</td><td>counts of the selected bursts only. </td></tr>
+    <tr><td class="paramname">alpha</td><td>the leakage to subtract. </td></tr>
+    <tr><td class="paramname">s_below</td><td>the cut; NaN or &gt;= 1: no correction. </td></tr>
+    <tr><td class="paramname">gate</td><td>the factors S was computed with when the bursts were selected (its backgrounds are also the ones subtracted here). </td></tr>
+    <tr><td class="paramname">removed_da,removed_aa</td><td>background counts per burst that were already taken off i_da and i_aa (empty: none). They scatter like photons, so delta is 1-2 % too low when they are not given. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>delta; the plain ratio when that is not positive. </dd></dl>
+
+</div>
+</div>
 <a id="a5beb11a31ab403c659fa13eb801bcb06" name="a5beb11a31ab403c659fa13eb801bcb06"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5beb11a31ab403c659fa13eb801bcb06">&#9670;&#160;</a></span>direct_excitation_from_acceptor_only()</h2>
 
@@ -3328,7 +3455,7 @@ E_ij = (F_ij / gamma_ij) / (F_ii + sum_k F_ik / gamma_ik)
 </div><div class="memdoc">
 
 <p>Direct excitation delta of acceptor-only bursts. </p>
-<p>delta = &lt;i_da - bg_da - alpha (i_dd - bg_dd)&gt; / &lt;i_aa - bg_aa&gt;; the leakage term is dropped when <span class="tt">i_dd</span> is empty or alpha is 0.</p>
+<p>delta = &lt;i_da - bg_da - alpha (i_dd - bg_dd)&gt; / &lt;i_aa - bg_aa&gt;; the leakage term is dropped when <span class="tt">i_dd</span> is empty or alpha is 0. For bursts known to be acceptor-only by other means than I_DA; bursts selected by S &lt; cut give a delta that is too low, see <span class="tt"><a class="el" href="#acbb526c3f9a041d6bcdaf705d8e5d1e8" title="Direct excitation delta of bursts that were selected by S &lt; s_below.">direct_excitation_below_stoichiometry</a></span>.</p>
 <dl class="section return"><dt>Returns</dt><dd>delta, or 0 when the mean acceptor signal is exactly 0. </dd></dl>
 
 </div>
@@ -7259,7 +7386,8 @@ template&lt;class F&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>P(k) for a mixture of species via convolution. </p>
+<p>P(k) for a mixture of independent species, each an open system. </p>
+<p>Summed over any number of particles (see pch_open_system).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">k_max</td><td>largest photon count </td></tr>
@@ -7271,8 +7399,8 @@ template&lt;class F&gt; </div>
 
 </div>
 </div>
-<a id="a58e2dee7aa0627ac6acfdcc1b7550de7" name="a58e2dee7aa0627ac6acfdcc1b7550de7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a58e2dee7aa0627ac6acfdcc1b7550de7">&#9670;&#160;</a></span>pch_open_system()</h2>
+<a id="ad7c8697dbb0f6a5e16cb205f9bfab19c" name="ad7c8697dbb0f6a5e16cb205f9bfab19c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7c8697dbb0f6a5e16cb205f9bfab19c">&#9670;&#160;</a></span>pch_open_system()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -7295,7 +7423,7 @@ template&lt;class F&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>max_n</em></span><span class="paramdefsep"> = </span><span class="paramdefval">30</span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>max_n</em></span><span class="paramdefsep"> = </span><span class="paramdefval">-1</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -7306,7 +7434,7 @@ template&lt;class F&gt; </div>
     <tr><td class="paramname">k_max</td><td>largest photon count </td></tr>
     <tr><td class="paramname">brightness</td><td>molecular brightness per particle </td></tr>
     <tr><td class="paramname">avg_n</td><td>mean number of particles referenced to V0 = 4 pi w0^3 (= 6.383 N_PSF; see the file note) </td></tr>
-    <tr><td class="paramname">max_n</td><td>maximum particle number for Poisson summation </td></tr>
+    <tr><td class="paramname">max_n</td><td>largest particle number of the Poisson sum; negative (default): the sum over any number of particles, from the recursion of the compound Poisson distribution </td></tr>
   </table>
   </dd>
 </dl>
@@ -7898,7 +8026,7 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>Bayesian refinement of gamma from labelled FRET populations. </p>
-<p>gamma_data from <span class="tt"><a class="el" href="#a9de3ea9f5deaa236463533bb03f82602" title="gamma and beta from the 1/S vs E line over FRET sub-populations.">global_es_correction</a></span>; its uncertainty <span class="tt">data_sigma</span> is given (&gt;= 0) or bootstrapped over all bursts (the std of the finite resampled values when more than two, else 10% of |gamma_data|; at least 1e-6). With a prior (sigma &gt;= 0) the posterior is the precision-weighted mean. Everything is NaN when gamma_data is not finite.</p>
+<p>gamma_data from <span class="tt"><a class="el" href="#a9de3ea9f5deaa236463533bb03f82602" title="gamma and beta from the 1/S vs E line over FRET sub-populations.">global_es_correction</a></span>; its uncertainty <span class="tt">data_sigma</span> is given (&gt;= 0) or bootstrapped over all bursts (the std of the finite resampled values when more than two; at least 1e-6), else NaN. With a prior (sigma &gt;= 0) the posterior is the precision-weighted mean; without a <span class="tt">data_sigma</span> there is no weight, and the posterior is gamma_data. Everything is NaN when gamma_data is not finite.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">indices</td><td>optional flat (n_bootstrap, n) resampling indices. </td></tr>
@@ -8814,7 +8942,7 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>Split doubly labelled bursts into efficiency sub-populations. </p>
-<p>A BIC-selected mixture over the finite efficiencies; components holding fewer than max(min_population, ceil(min_fraction n)) bursts, or closer than <span class="tt">min_separation</span> to the previously kept one, are merged into the nearest kept component. Fewer than two kept components, fewer than 2 min_population finite bursts or <span class="tt">max_populations &lt; 2</span> give all zeros. Non-finite bursts follow component 0.</p>
+<p>A BIC-selected mixture over the efficiencies from -0.2 to 1.2 (values beyond are noise over almost no signal and go to the lowest or the highest sub-population); components holding fewer than max(min_population, ceil(min_fraction n)) bursts, or closer than <span class="tt">min_separation</span> to the previously kept one, are merged into the nearest kept component. Fewer than two kept components, fewer than 2 min_population bursts in that range or <span class="tt">max_populations &lt; 2</span> give all zeros. Non-finite bursts follow component 0.</p>
 <dl class="section return"><dt>Returns</dt><dd>sub-population index per burst, numbered by increasing efficiency. </dd></dl>
 
 </div>

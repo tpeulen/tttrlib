@@ -93,8 +93,10 @@ $(function() {
 
 <p>Automatic donor-only / acceptor-only / FRET gating and the reference-sample estimators of alpha and delta.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;string&gt;</code><br />
+<div class="textblock"><code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="AccurateFret_8h_source.html">AccurateFret.h</a>&quot;</code><br />
 </div>
 <p><a href="AccurateFretPopulations_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -124,6 +126,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a27327e238944c42c188745ef944a887a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Donor leakage alpha = &lt;i_da - bg_da&gt; / &lt;i_dd - bg_dd&gt; of donor-only bursts.  <br /></td></tr>
 <tr class="memitem:a5beb11a31ab403c659fa13eb801bcb06" id="r_a5beb11a31ab403c659fa13eb801bcb06"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetttrlib.html#a5beb11a31ab403c659fa13eb801bcb06">tttrlib::direct_excitation_from_acceptor_only</a> (const std::vector&lt; double &gt; &amp;i_da, const std::vector&lt; double &gt; &amp;i_aa, const std::vector&lt; double &gt; &amp;i_dd=std::vector&lt; double &gt;(), double alpha=0.0, double bg_dd=0.0, double bg_da=0.0, double bg_aa=0.0)</td></tr>
 <tr class="memdesc:a5beb11a31ab403c659fa13eb801bcb06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direct excitation delta of acceptor-only bursts.  <br /></td></tr>
+<tr class="memitem:acbb526c3f9a041d6bcdaf705d8e5d1e8" id="r_acbb526c3f9a041d6bcdaf705d8e5d1e8"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetttrlib.html#acbb526c3f9a041d6bcdaf705d8e5d1e8">tttrlib::direct_excitation_below_stoichiometry</a> (const std::vector&lt; double &gt; &amp;i_dd, const std::vector&lt; double &gt; &amp;i_da, const std::vector&lt; double &gt; &amp;i_aa, double alpha, double s_below, const <a class="el" href="structtttrlib_1_1FretFactors.html">FretFactors</a> &amp;gate, const std::vector&lt; double &gt; &amp;removed_da=std::vector&lt; double &gt;(), const std::vector&lt; double &gt; &amp;removed_aa=std::vector&lt; double &gt;())</td></tr>
+<tr class="memdesc:acbb526c3f9a041d6bcdaf705d8e5d1e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direct excitation delta of bursts that were selected by S &lt; s_below.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Automatic donor-only / acceptor-only / FRET gating and the reference-sample estimators of alpha and delta. </p>

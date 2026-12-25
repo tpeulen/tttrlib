@@ -363,11 +363,6 @@ Functions
 ``rescale_micro_time_ranges(ranges, from_resolution, to_resolution)``
    Ranges given in channels of \*from_resolution\* (s) in channels of \*to_resolution\*: the same time span, bounds rounded to the nearest channel. A dict of ranges (windows) or of range lists (gates) keeps its shape.
 
-.. _api-resolve:
-
-``resolve(name)``
-   The callable a registry entry names, ready to call.
-
 .. _api-run_step:
 
 ``run_step(ctx)``
@@ -871,7 +866,7 @@ An N-dimensional histogram over ``Axis`` axes.
    * - ``reset``\ ()
      - Zero every bin, keeping the axes.
    * - ``sample_variance``\ ()
-     - How spread out the samples in each bin were. \\see mean_variance
+     - How spread out the samples in each bin were. See mean_variance.
    * - ``scale``\ ()
      - Multiply every bin by ``factor``. Variances scale by the square.
    * - ``set_at``\ ()

@@ -84,5 +84,6 @@ var searchData=
   ['auto_5fcalibrate_5ffinish_81',['auto_calibrate_finish',['../namespacetttrlib.html#a5b93073be475b13dbf00d6f087c496f0',1,'tttrlib']]],
   ['auto_5fcalibrate_5fiterate_82',['auto_calibrate_iterate',['../namespacetttrlib.html#af83602807dead3be405e3062614e4697',1,'tttrlib']]],
   ['auto_5fcalibrate_5fset_5fdimensions_83',['auto_calibrate_set_dimensions',['../namespacetttrlib.html#abe2ffda4dc3786958399943280efce6f',1,'tttrlib']]],
-  ['auto_5fcalibrate_5fstart_84',['auto_calibrate_start',['../namespacetttrlib.html#af9f54067a13576f2f6df12b6d71fb165',1,'tttrlib']]]
+  ['auto_5fcalibrate_5fset_5fremoved_5fbackground_84',['auto_calibrate_set_removed_background',['../namespacetttrlib.html#a93a101a14f7e5c0b8464d67807a5666c',1,'tttrlib']]],
+  ['auto_5fcalibrate_5fstart_85',['auto_calibrate_start',['../namespacetttrlib.html#af9f54067a13576f2f6df12b6d71fb165',1,'tttrlib']]]
 ];

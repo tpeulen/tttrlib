@@ -13,7 +13,7 @@ var searchData=
   ['parse_5fset_10',['parse_set',['../io__bh__set_8h.html#a33c56c05f066a42db3800bf7d1c28db4',1,'tttrlib::io']]],
   ['payload_11',['payload',['../structpto_1_1detail_1_1PtoStoreStream.html#a2e27be51cb960da5a81e8153257eab5d',1,'pto::detail::PtoStoreStream']]],
   ['pch_5fmixture_12',['pch_mixture',['../namespacetttrlib.html#aadc874836eca44bb2124c06dc627c5ff',1,'tttrlib']]],
-  ['pch_5fopen_5fsystem_13',['pch_open_system',['../namespacetttrlib.html#a58e2dee7aa0627ac6acfdcc1b7550de7',1,'tttrlib']]],
+  ['pch_5fopen_5fsystem_13',['pch_open_system',['../namespacetttrlib.html#ad7c8697dbb0f6a5e16cb205f9bfab19c',1,'tttrlib']]],
   ['pch_5fsingle_5fspecies_14',['pch_single_species',['../namespacetttrlib.html#a81e52cca8ca321e9ec2b2ce5411ddbab',1,'tttrlib']]],
   ['pda_15',['Pda',['../classPda.html#a6298af0ceca9fc24275933e6be2c1919',1,'Pda::Pda(int hist2d_nmax=300, int hist2d_nmin=5, double background_ch1=0.0, double background_ch2=0.0, std::vector&lt; double &gt; pF=std::vector&lt; double &gt;(), PdaImplementation implementation=PdaImplementation::PDA_DEFAULT)'],['../classPda.html#ac698928273e7731f25e179f1f12085bc',1,'Pda::Pda(const Pda &amp;)=delete']]],
   ['pdaburstlikelihood_16',['PdaBurstLikelihood',['../classPdaBurstLikelihood.html#ac3bebb0ac864bd758560ca008d05000a',1,'PdaBurstLikelihood']]],

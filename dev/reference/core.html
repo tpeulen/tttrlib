@@ -830,10 +830,6 @@
 <dt><code class="docutils literal notranslate"><span class="pre">rescale_micro_time_ranges(ranges,</span> <span class="pre">from_resolution,</span> <span class="pre">to_resolution)</span></code></dt><dd><p>Ranges given in channels of *from_resolution* (s) in channels of *to_resolution*: the same time span, bounds rounded to the nearest channel. A dict of ranges (windows) or of range lists (gates) keeps its shape.</p>
 </dd>
 </dl>
-<dl class="simple" id="api-resolve">
-<dt><code class="docutils literal notranslate"><span class="pre">resolve(name)</span></code></dt><dd><p>The callable a registry entry names, ready to call.</p>
-</dd>
-</dl>
 <dl class="simple" id="api-run-step">
 <dt><code class="docutils literal notranslate"><span class="pre">run_step(ctx)</span></code></dt><dd><p>Run one tttrlib step of an mmfdb workflow.</p>
 </dd>
@@ -1495,7 +1491,7 @@
 <td><p>Zero every bin, keeping the axes.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sample_variance</span></code>()</p></td>
-<td><p>How spread out the samples in each bin were. \see mean_variance</p></td>
+<td><p>How spread out the samples in each bin were. See mean_variance.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scale</span></code>()</p></td>
 <td><p>Multiply every bin by <code class="docutils literal notranslate"><span class="pre">factor</span></code>. Variances scale by the square.</p></td>

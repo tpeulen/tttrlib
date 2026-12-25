@@ -61,11 +61,11 @@ Functions
 .. _api-pch_mixture:
 
 ``pch_mixture(k_max, brightnesses, avg_numbers)``
-   P(k) for a mixture of species via convolution.
+   P(k) for a mixture of independent species, each an open system.
 
 .. _api-pch_open_system:
 
-``pch_open_system(k_max, brightness, avg_n, max_n=30)``
+``pch_open_system(k_max, brightness, avg_n, max_n=-1)``
    P(k) for an open system with Poisson-distributed particle number.
 
 .. _api-pch_single_species:

@@ -567,7 +567,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-beta-from-stoichiometry">
-<dt><code class="docutils literal notranslate"><span class="pre">beta_from_stoichiometry(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">i_aa,</span> <span class="pre">*,</span> <span class="pre">gamma,</span> <span class="pre">alpha=0.0,</span> <span class="pre">delta=0.0,</span> <span class="pre">bg_dd=0.0,</span> <span class="pre">bg_da=0.0,</span> <span class="pre">bg_aa=0.0,</span> <span class="pre">target=0.5)</span></code></dt><dd><p>beta that centres one 1:1-labelled population at <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">target</span></code> (1.0 without signal).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">beta_from_stoichiometry(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">i_aa,</span> <span class="pre">*,</span> <span class="pre">gamma,</span> <span class="pre">alpha=0.0,</span> <span class="pre">delta=0.0,</span> <span class="pre">bg_dd=0.0,</span> <span class="pre">bg_da=0.0,</span> <span class="pre">bg_aa=0.0,</span> <span class="pre">target=0.5)</span></code></dt><dd><p>beta that centres one 1:1-labelled population at <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">target</span></code> (NaN without signal).</p>
 </dd>
 </dl>
 <dl class="simple" id="api-calibration-report">
@@ -604,6 +604,10 @@
 </dl>
 <dl class="simple" id="api-corrected-es-matrix">
 <dt><code class="docutils literal notranslate"><span class="pre">corrected_es_matrix(intensity,</span> <span class="pre">gamma,</span> <span class="pre">alpha,</span> <span class="pre">delta=None,</span> <span class="pre">background=None,</span> <span class="pre">pairs=None)</span></code></dt><dd><p>Corrected pairwise FRET efficiencies for an N-chromophore system.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-direct-excitation-below-stoichiometry">
+<dt><code class="docutils literal notranslate"><span class="pre">direct_excitation_below_stoichiometry(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">i_aa,</span> <span class="pre">s_below,</span> <span class="pre">*,</span> <span class="pre">gamma=1.0,</span> <span class="pre">alpha=0.0,</span> <span class="pre">beta=1.0,</span> <span class="pre">delta=0.0,</span> <span class="pre">bg_dd=0.0,</span> <span class="pre">bg_da=0.0,</span> <span class="pre">bg_aa=0.0,</span> <span class="pre">leakage=None,</span> <span class="pre">removed_da=None,</span> <span class="pre">removed_aa=None)</span></code></dt><dd><p>Direct excitation delta of the acceptor-only bursts selected by <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">&lt;</span> <span class="pre">s_below</span></code>.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-direct-excitation-from-acceptor-only">
@@ -997,41 +1001,47 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data_tau</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">estimated_alpha</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">es_groups</span></code></p></td>
+<td><p>per burst: its population in the 1/S vs E fit (-1: not in the fit)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">estimated_alpha</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">estimated_beta</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">estimated_beta</span></code></p></td>
 <td><p>beta came from the 1/S = Omega + Sigma*E fit over &gt;= 2 FRET populations (false when it was kept, or set by the 1:1-labelling assumption from a single population)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">estimated_delta</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">estimated_delta</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">estimated_gamma</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">estimated_gamma</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">extra_names</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">extra_names</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">factors</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">factors</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_data</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_data</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_es</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_es</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_lifetime</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_lifetime</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_lifetime_sigma</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_lifetime_sigma</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_posterior</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_posterior</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_prior</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_prior</span></code></p></td>
 <td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_source</span></code></p></td>
+<td><p>the estimator gamma was taken from: “es”, “lifetime”, “combined” (their mean) or “” (kept)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_lifetime_gamma</span></code></p></td>
 <td></td>
@@ -1063,6 +1073,12 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">previous</span></code></p></td>
 <td></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">removed_aa</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">removed_da</span></code></p></td>
+<td><p>background counts per burst already taken off data_da / data_aa (empty: none)</p></td>
+</tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_alpha</span></code></p></td>
 <td></td>
 </tr>
@@ -1084,13 +1100,16 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">split</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tau_a</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">split_factors</span></code></p></td>
+<td><p>the factors E and S were computed with when <code class="docutils literal notranslate"><span class="pre">split</span></code> was made</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tau_a</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tau_d0</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tau_d0</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tau_d0_source</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tau_d0_source</span></code></p></td>
 <td></td>
 </tr>
 </tbody>
@@ -1310,76 +1329,79 @@
 <col style="width: 70.0%" />
 </colgroup>
 <tbody>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">acceptor_only</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">acceptor_cut</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bic_k</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">acceptor_only</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bic_values</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bic_k</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cluster_labels</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bic_values</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">component_means</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cluster_labels</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">component_sigmas</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">component_means</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">component_weights</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">component_sigmas</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dimensions</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">component_weights</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">donor_only</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dimensions</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fret</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">donor_only</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fret_labels</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fret</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fret_probabilities</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fret_labels</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">membership</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fret_probabilities</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">membership</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_fret_populations</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">noise</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_fret_populations</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outlier</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">noise</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_dimensions</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_fence</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_dimensions</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_hi</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_fence</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_lo</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_hi</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_range</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_lo</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">threshold_hi</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_range</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">threshold_lo</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">threshold_hi</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">threshold_lo</span></code></p></td>
 <td></td>
 </tr>
 </tbody>

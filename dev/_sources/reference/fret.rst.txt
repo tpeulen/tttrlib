@@ -36,7 +36,7 @@ Functions
 .. _api-beta_from_stoichiometry:
 
 ``beta_from_stoichiometry(i_dd, i_da, i_aa, *, gamma, alpha=0.0, delta=0.0, bg_dd=0.0, bg_da=0.0, bg_aa=0.0, target=0.5)``
-   beta that centres one 1:1-labelled population at ``S = target`` (1.0 without signal).
+   beta that centres one 1:1-labelled population at ``S = target`` (NaN without signal).
 
 .. _api-calibration_report:
 
@@ -82,6 +82,11 @@ Functions
 
 ``corrected_es_matrix(intensity, gamma, alpha, delta=None, background=None, pairs=None)``
    Corrected pairwise FRET efficiencies for an N-chromophore system.
+
+.. _api-direct_excitation_below_stoichiometry:
+
+``direct_excitation_below_stoichiometry(i_dd, i_da, i_aa, s_below, *, gamma=1.0, alpha=0.0, beta=1.0, delta=0.0, bg_dd=0.0, bg_da=0.0, bg_aa=0.0, leakage=None, removed_da=None, removed_aa=None)``
+   Direct excitation delta of the acceptor-only bursts selected by ``S < s_below``.
 
 .. _api-direct_excitation_from_acceptor_only:
 
@@ -396,6 +401,8 @@ State and result of the automatic calibration.
      -
    * - ``data_tau``
      -
+   * - ``es_groups``
+     - per burst: its population in the 1/S vs E fit (-1: not in the fit)
    * - ``estimated_alpha``
      -
    * - ``estimated_beta``
@@ -420,6 +427,8 @@ State and result of the automatic calibration.
      -
    * - ``gamma_prior``
      -
+   * - ``gamma_source``
+     - the estimator gamma was taken from: "es", "lifetime", "combined" (their mean) or "" (kept)
    * - ``has_lifetime_gamma``
      -
    * - ``has_species``
@@ -440,6 +449,10 @@ State and result of the automatic calibration.
      -
    * - ``previous``
      -
+   * - ``removed_aa``
+     -
+   * - ``removed_da``
+     - background counts per burst already taken off data\_da / data\_aa (empty: none)
    * - ``sigma_alpha``
      -
    * - ``sigma_beta``
@@ -454,6 +467,8 @@ State and result of the automatic calibration.
      -
    * - ``split``
      -
+   * - ``split_factors``
+     - the factors E and S were computed with when ``split`` was made
    * - ``tau_a``
      -
    * - ``tau_d0``
@@ -629,6 +644,8 @@ Bursts sorted into donor only, acceptor only and FRET populations.
 .. list-table::
    :widths: 30 70
 
+   * - ``acceptor_cut``
+     -
    * - ``acceptor_only``
      -
    * - ``bic_k``

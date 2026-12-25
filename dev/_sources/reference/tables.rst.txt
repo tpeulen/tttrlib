@@ -248,6 +248,11 @@ Functions
 ``register_link_resolver(scheme, fn)``
    Register (or replace) the resolver for ``scheme`` (case-insensitive). Process-wide.
 
+.. _api-resolve:
+
+``resolve(name)``
+   The callable a registry entry names, ready to call.
+
 .. _api-resolve_member:
 
 ``resolve_member(file, member, target, why=None)``

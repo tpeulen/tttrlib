@@ -130,10 +130,19 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>estimated_delta</b> =
 <tr class="memitem:afa85b9df9622552a3a1fd031420ba192" id="r_afa85b9df9622552a3a1fd031420ba192"><td class="memItemLeft" align="right" valign="top"><a id="afa85b9df9622552a3a1fd031420ba192" name="afa85b9df9622552a3a1fd031420ba192"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>estimated_gamma</b> = false</td></tr>
 <tr class="memitem:a5b53cf879b7461b5d3121592a6e0cafd" id="r_a5b53cf879b7461b5d3121592a6e0cafd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b53cf879b7461b5d3121592a6e0cafd">estimated_beta</a> = false</td></tr>
+<tr class="memitem:a902702087bea726cf049bd9a1bb5b9bf" id="r_a902702087bea726cf049bd9a1bb5b9bf"><td class="memItemLeft" align="right" valign="top"><a id="a902702087bea726cf049bd9a1bb5b9bf" name="a902702087bea726cf049bd9a1bb5b9bf"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>gamma_source</b></td></tr>
+<tr class="memdesc:a902702087bea726cf049bd9a1bb5b9bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">the estimator gamma was taken from: "es", "lifetime", "combined" (their mean) or "" (kept) <br /></td></tr>
 <tr class="memitem:a136bd459a76a57852e55746da2e9e8ce" id="r_a136bd459a76a57852e55746da2e9e8ce"><td class="memItemLeft" align="right" valign="top"><a id="a136bd459a76a57852e55746da2e9e8ce" name="a136bd459a76a57852e55746da2e9e8ce"></a>
 <a class="el" href="structtttrlib_1_1PopulationSplit.html">PopulationSplit</a>&#160;</td><td class="memItemRight" valign="bottom"><b>split</b></td></tr>
 <tr class="memitem:a216542454c3fa763cc4317acd4662389" id="r_a216542454c3fa763cc4317acd4662389"><td class="memItemLeft" align="right" valign="top"><a id="a216542454c3fa763cc4317acd4662389" name="a216542454c3fa763cc4317acd4662389"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_split</b> = false</td></tr>
+<tr class="memitem:a2467f39ab18b4bd6302cef290b5a5bf4" id="r_a2467f39ab18b4bd6302cef290b5a5bf4"><td class="memItemLeft" align="right" valign="top"><a id="a2467f39ab18b4bd6302cef290b5a5bf4" name="a2467f39ab18b4bd6302cef290b5a5bf4"></a>
+<a class="el" href="structtttrlib_1_1FretFactors.html">FretFactors</a>&#160;</td><td class="memItemRight" valign="bottom"><b>split_factors</b></td></tr>
+<tr class="memdesc:a2467f39ab18b4bd6302cef290b5a5bf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">the factors E and S were computed with when <span class="tt">split</span> was made <br /></td></tr>
+<tr class="memitem:a8542c297672b1602b5c0e23d877b8460" id="r_a8542c297672b1602b5c0e23d877b8460"><td class="memItemLeft" align="right" valign="top"><a id="a8542c297672b1602b5c0e23d877b8460" name="a8542c297672b1602b5c0e23d877b8460"></a>
+std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>es_groups</b></td></tr>
+<tr class="memdesc:a8542c297672b1602b5c0e23d877b8460"><td class="mdescLeft">&#160;</td><td class="mdescRight">per burst: its population in the 1/S vs E fit (-1: not in the fit) <br /></td></tr>
 <tr class="memitem:a69fa0b74f935b6f9e97aef45de9edf27" id="r_a69fa0b74f935b6f9e97aef45de9edf27"><td class="memItemLeft" align="right" valign="top"><a id="a69fa0b74f935b6f9e97aef45de9edf27" name="a69fa0b74f935b6f9e97aef45de9edf27"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>iterations</b> = 0</td></tr>
 <tr class="memitem:af24005cdbf5e66e21b12346b8ef55ef8" id="r_af24005cdbf5e66e21b12346b8ef55ef8"><td class="memItemLeft" align="right" valign="top"><a id="af24005cdbf5e66e21b12346b8ef55ef8" name="af24005cdbf5e66e21b12346b8ef55ef8"></a>
@@ -154,6 +163,11 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
 std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>data_aa</b></td></tr>
 <tr class="memitem:ad7e777bedf6146a592c305c21a88284e" id="r_ad7e777bedf6146a592c305c21a88284e"><td class="memItemLeft" align="right" valign="top"><a id="ad7e777bedf6146a592c305c21a88284e" name="ad7e777bedf6146a592c305c21a88284e"></a>
 std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>data_tau</b></td></tr>
+<tr class="memitem:a2e29d0ea6ef736e9689c7de384c5e706" id="r_a2e29d0ea6ef736e9689c7de384c5e706"><td class="memItemLeft" align="right" valign="top"><a id="a2e29d0ea6ef736e9689c7de384c5e706" name="a2e29d0ea6ef736e9689c7de384c5e706"></a>
+std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>removed_da</b></td></tr>
+<tr class="memdesc:a2e29d0ea6ef736e9689c7de384c5e706"><td class="mdescLeft">&#160;</td><td class="mdescRight">background counts per burst already taken off data_da / data_aa (empty: none) <br /></td></tr>
+<tr class="memitem:a3d9024ee7dc609e2e5251a1fbda6aa24" id="r_a3d9024ee7dc609e2e5251a1fbda6aa24"><td class="memItemLeft" align="right" valign="top"><a id="a3d9024ee7dc609e2e5251a1fbda6aa24" name="a3d9024ee7dc609e2e5251a1fbda6aa24"></a>
+std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>removed_aa</b></td></tr>
 <tr class="memitem:a1b7b0a5278ced5be79a238c59b58b6b1" id="r_a1b7b0a5278ced5be79a238c59b58b6b1"><td class="memItemLeft" align="right" valign="top"><a id="a1b7b0a5278ced5be79a238c59b58b6b1" name="a1b7b0a5278ced5be79a238c59b58b6b1"></a>
 std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>boot_alpha</b></td></tr>
 <tr class="memitem:acd92b6d29238ed98fe71a44e2a839774" id="r_acd92b6d29238ed98fe71a44e2a839774"><td class="memItemLeft" align="right" valign="top"><a id="acd92b6d29238ed98fe71a44e2a839774" name="acd92b6d29238ed98fe71a44e2a839774"></a>
@@ -189,7 +203,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_species</b> = fal
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>State and result of the automatic calibration. </p>
-<p><span class="tt">factors</span> are the current (after <span class="tt">finish</span>: final) factors. <span class="tt">sigma_*</span> are standard uncertainties (NaN when not estimated). <span class="tt">gamma_*</span> are the gamma estimates of the last pass: E-S fit, lifetime line (and its spread), data value adopted, light-path prior mean and posterior. <span class="tt">estimated_*</span> say whether the data identified that factor. <span class="tt">split</span> is the last population assignment. The <span class="tt">data_*</span> vectors hold the input bursts, <span class="tt">boot_*</span> the bootstrap samples of each factor, and <span class="tt">populations</span> the summary of each FRET sub-population after <span class="tt">finish</span>. </p>
+<p><span class="tt">factors</span> are the current (after <span class="tt">finish</span>: final) factors. <span class="tt">sigma_*</span> are standard uncertainties (NaN when not determined; never a guess). <span class="tt">gamma_*</span> are the gamma estimates of the last pass: E-S fit, lifetime line (and its spread), data value adopted, light-path prior mean and posterior. <span class="tt">estimated_*</span> say whether the data identified that factor. <span class="tt">split</span> is the last population assignment. The <span class="tt">data_*</span> vectors hold the input bursts, <span class="tt">boot_*</span> the bootstrap samples of each factor, and <span class="tt">populations</span> the summary of each FRET sub-population after <span class="tt">finish</span>. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a5b53cf879b7461b5d3121592a6e0cafd" name="a5b53cf879b7461b5d3121592a6e0cafd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5b53cf879b7461b5d3121592a6e0cafd">&#9670;&#160;</a></span>estimated_beta</h2>

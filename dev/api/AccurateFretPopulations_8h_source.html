@@ -83,95 +83,107 @@ $(function() {
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#ifndef TTTRLIB_ACCURATEFRET_POPULATIONS_H</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#define TTTRLIB_ACCURATEFRET_POPULATIONS_H</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetttrlib.html">tttrlib</a> {</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
-<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structtttrlib_1_1MixtureResult.html">   28</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtttrlib_1_1MixtureResult.html">MixtureResult</a> {</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordtype">int</span> n_components = 0;</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    std::vector&lt;double&gt; weights;</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    std::vector&lt;double&gt; means;</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    std::vector&lt;double&gt; sigmas;</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    std::vector&lt;double&gt; responsibilities;</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    std::vector&lt;int&gt; labels;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordtype">double</span> log_likelihood = 0.0;</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">double</span> bic = 0.0;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordtype">int</span> n_iter = 0;</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    std::vector&lt;int&gt; bic_k;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    std::vector&lt;double&gt; bic_values;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>};</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;limits&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="AccurateFret_8h.html">AccurateFret.h</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetttrlib.html">tttrlib</a> {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="};">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structtttrlib_1_1MixtureResult.html">   31</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtttrlib_1_1MixtureResult.html">MixtureResult</a> {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordtype">int</span> n_components = 0;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    std::vector&lt;double&gt; weights;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    std::vector&lt;double&gt; means;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    std::vector&lt;double&gt; sigmas;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    std::vector&lt;double&gt; responsibilities;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    std::vector&lt;int&gt; labels;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordtype">double</span> log_likelihood = 0.0;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordtype">double</span> bic = 0.0;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordtype">int</span> n_iter = 0;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    std::vector&lt;int&gt; bic_k;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    std::vector&lt;double&gt; bic_values;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>};</div>
 </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a447652da31b08a8e0afdf58ea5cbda88">   67</a></span><a class="code hl_struct" href="structtttrlib_1_1MixtureResult.html">MixtureResult</a> <a class="code hl_function" href="namespacetttrlib.html#a447652da31b08a8e0afdf58ea5cbda88">gaussian_mixture_1d</a>(</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; x, <span class="keywordtype">int</span> n_components,</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordtype">int</span> n_iterations = 300, <span class="keywordtype">double</span> tolerance = 1e-7,</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordtype">double</span> sigma_floor = 1e-3, <span class="keyword">const</span> std::string&amp; init = <span class="stringliteral">&quot;auto&quot;</span></div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>);</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a3f36a945e24cb7b7cbe8c911ac81cd34">   81</a></span><a class="code hl_struct" href="structtttrlib_1_1MixtureResult.html">MixtureResult</a> <a class="code hl_function" href="namespacetttrlib.html#a3f36a945e24cb7b7cbe8c911ac81cd34">best_gaussian_mixture_1d</a>(</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; x, <span class="keywordtype">int</span> max_components = 4, <span class="keywordtype">double</span> min_weight = 0.02</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>);</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
-<div class="foldopen" id="foldopen00112" data-start="{" data-end="};">
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="structtttrlib_1_1PopulationSplit.html">  112</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtttrlib_1_1PopulationSplit.html">PopulationSplit</a> {</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    std::vector&lt;int&gt; donor_only;</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    std::vector&lt;int&gt; acceptor_only;</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    std::vector&lt;int&gt; fret;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    std::vector&lt;int&gt; fret_labels;</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keywordtype">double</span> threshold_lo = 0.25;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keywordtype">double</span> threshold_hi = 0.75;</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    std::string method = <span class="stringliteral">&quot;threshold&quot;</span>;</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    std::vector&lt;double&gt; component_means;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    std::vector&lt;double&gt; component_weights;</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    std::vector&lt;double&gt; component_sigmas;</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    std::vector&lt;int&gt; bic_k;</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    std::vector&lt;double&gt; bic_values;</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    std::vector&lt;std::string&gt; dimensions;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keywordtype">int</span> n_fret_populations = 0;</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    std::vector&lt;double&gt; fret_probabilities;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    std::vector&lt;int&gt; noise;</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    std::vector&lt;int&gt; cluster_labels;</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    std::vector&lt;double&gt; membership;</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    std::vector&lt;int&gt; outlier;</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    std::vector&lt;std::string&gt; outlier_dimensions;</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    std::vector&lt;int&gt; outlier_range;</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    std::vector&lt;int&gt; outlier_fence;</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    std::vector&lt;double&gt; outlier_lo;</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    std::vector&lt;double&gt; outlier_hi;</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>};</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a447652da31b08a8e0afdf58ea5cbda88">   70</a></span><a class="code hl_struct" href="structtttrlib_1_1MixtureResult.html">MixtureResult</a> <a class="code hl_function" href="namespacetttrlib.html#a447652da31b08a8e0afdf58ea5cbda88">gaussian_mixture_1d</a>(</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; x, <span class="keywordtype">int</span> n_components,</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordtype">int</span> n_iterations = 300, <span class="keywordtype">double</span> tolerance = 1e-7,</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">double</span> sigma_floor = 1e-3, <span class="keyword">const</span> std::string&amp; init = <span class="stringliteral">&quot;auto&quot;</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a3f36a945e24cb7b7cbe8c911ac81cd34">   84</a></span><a class="code hl_struct" href="structtttrlib_1_1MixtureResult.html">MixtureResult</a> <a class="code hl_function" href="namespacetttrlib.html#a3f36a945e24cb7b7cbe8c911ac81cd34">best_gaussian_mixture_1d</a>(</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; x, <span class="keywordtype">int</span> max_components = 4, <span class="keywordtype">double</span> min_weight = 0.02</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="foldopen" id="foldopen00119" data-start="{" data-end="};">
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="structtttrlib_1_1PopulationSplit.html">  119</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtttrlib_1_1PopulationSplit.html">PopulationSplit</a> {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    std::vector&lt;int&gt; donor_only;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    std::vector&lt;int&gt; acceptor_only;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    std::vector&lt;int&gt; fret;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    std::vector&lt;int&gt; fret_labels;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keywordtype">double</span> threshold_lo = 0.25;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keywordtype">double</span> threshold_hi = 0.75;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keywordtype">double</span> acceptor_cut = std::numeric_limits&lt;double&gt;::quiet_NaN();</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    std::string method = <span class="stringliteral">&quot;threshold&quot;</span>;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    std::vector&lt;double&gt; component_means;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    std::vector&lt;double&gt; component_weights;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    std::vector&lt;double&gt; component_sigmas;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    std::vector&lt;int&gt; bic_k;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    std::vector&lt;double&gt; bic_values;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    std::vector&lt;std::string&gt; dimensions;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keywordtype">int</span> n_fret_populations = 0;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    std::vector&lt;double&gt; fret_probabilities;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    std::vector&lt;int&gt; noise;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    std::vector&lt;int&gt; cluster_labels;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    std::vector&lt;double&gt; membership;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    std::vector&lt;int&gt; outlier;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    std::vector&lt;std::string&gt; outlier_dimensions;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    std::vector&lt;int&gt; outlier_range;</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    std::vector&lt;int&gt; outlier_fence;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    std::vector&lt;double&gt; outlier_lo;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    std::vector&lt;double&gt; outlier_hi;</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>};</div>
 </div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span></div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#abfedaa2097acfd2189292dc937ad2d51">  158</a></span><a class="code hl_struct" href="structtttrlib_1_1PopulationSplit.html">PopulationSplit</a> <a class="code hl_function" href="namespacetttrlib.html#abfedaa2097acfd2189292dc937ad2d51">classify_es_populations</a>(</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; stoichiometry,</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; efficiency = std::vector&lt;double&gt;(),</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keywordtype">double</span> donor_only_above = 0.75, <span class="keywordtype">double</span> acceptor_only_below = 0.25,</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keywordtype">int</span> max_components = 4, <span class="keywordtype">int</span> max_fret_populations = 3,</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keywordtype">int</span> min_population = 20, <span class="keywordtype">double</span> reference_sigma = 2.0,</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keyword">const</span> std::string&amp; method = <span class="stringliteral">&quot;auto&quot;</span></div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>);</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a3eea77b101bfa57c60a0d5561feb93a3">  179</a></span>std::vector&lt;int&gt; <a class="code hl_function" href="namespacetttrlib.html#a3eea77b101bfa57c60a0d5561feb93a3">split_fret_subpopulations</a>(</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; efficiency,</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keywordtype">int</span> max_populations = 3, <span class="keywordtype">int</span> min_population = 20,</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="keywordtype">double</span> min_separation = 0.05, <span class="keywordtype">double</span> min_fraction = 0.1</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>);</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a27327e238944c42c188745ef944a887a">  190</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="namespacetttrlib.html#a27327e238944c42c188745ef944a887a">leakage_from_donor_only</a>(</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; i_dd, <span class="keyword">const</span> std::vector&lt;double&gt;&amp; i_da,</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <span class="keywordtype">double</span> bg_dd = 0.0, <span class="keywordtype">double</span> bg_da = 0.0</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#abfedaa2097acfd2189292dc937ad2d51">  166</a></span><a class="code hl_struct" href="structtttrlib_1_1PopulationSplit.html">PopulationSplit</a> <a class="code hl_function" href="namespacetttrlib.html#abfedaa2097acfd2189292dc937ad2d51">classify_es_populations</a>(</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; stoichiometry,</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; efficiency = std::vector&lt;double&gt;(),</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keywordtype">double</span> donor_only_above = 0.75, <span class="keywordtype">double</span> acceptor_only_below = 0.25,</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keywordtype">int</span> max_components = 4, <span class="keywordtype">int</span> max_fret_populations = 3,</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <span class="keywordtype">int</span> min_population = 20, <span class="keywordtype">double</span> reference_sigma = 2.0,</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <span class="keyword">const</span> std::string&amp; method = <span class="stringliteral">&quot;auto&quot;</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>);</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a3eea77b101bfa57c60a0d5561feb93a3">  189</a></span>std::vector&lt;int&gt; <a class="code hl_function" href="namespacetttrlib.html#a3eea77b101bfa57c60a0d5561feb93a3">split_fret_subpopulations</a>(</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; efficiency,</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <span class="keywordtype">int</span> max_populations = 3, <span class="keywordtype">int</span> min_population = 20,</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <span class="keywordtype">double</span> min_separation = 0.05, <span class="keywordtype">double</span> min_fraction = 0.1</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>);</div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span></div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a5beb11a31ab403c659fa13eb801bcb06">  203</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="namespacetttrlib.html#a5beb11a31ab403c659fa13eb801bcb06">direct_excitation_from_acceptor_only</a>(</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; i_da, <span class="keyword">const</span> std::vector&lt;double&gt;&amp; i_aa,</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; i_dd = std::vector&lt;double&gt;(),</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="keywordtype">double</span> alpha = 0.0, <span class="keywordtype">double</span> bg_dd = 0.0, <span class="keywordtype">double</span> bg_da = 0.0, <span class="keywordtype">double</span> bg_aa = 0.0</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>);</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>} <span class="comment">// namespace tttrlib</span></div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span><span class="preprocessor">#endif </span><span class="comment">// TTTRLIB_ACCURATEFRET_POPULATIONS_H</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a27327e238944c42c188745ef944a887a">  200</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="namespacetttrlib.html#a27327e238944c42c188745ef944a887a">leakage_from_donor_only</a>(</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; i_dd, <span class="keyword">const</span> std::vector&lt;double&gt;&amp; i_da,</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    <span class="keywordtype">double</span> bg_dd = 0.0, <span class="keywordtype">double</span> bg_da = 0.0</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>);</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span></div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a5beb11a31ab403c659fa13eb801bcb06">  215</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="namespacetttrlib.html#a5beb11a31ab403c659fa13eb801bcb06">direct_excitation_from_acceptor_only</a>(</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; i_da, <span class="keyword">const</span> std::vector&lt;double&gt;&amp; i_aa,</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; i_dd = std::vector&lt;double&gt;(),</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keywordtype">double</span> alpha = 0.0, <span class="keywordtype">double</span> bg_dd = 0.0, <span class="keywordtype">double</span> bg_da = 0.0, <span class="keywordtype">double</span> bg_aa = 0.0</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span></div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#acbb526c3f9a041d6bcdaf705d8e5d1e8">  244</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="namespacetttrlib.html#acbb526c3f9a041d6bcdaf705d8e5d1e8">direct_excitation_below_stoichiometry</a>(</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; i_dd, <span class="keyword">const</span> std::vector&lt;double&gt;&amp; i_da,</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; i_aa, <span class="keywordtype">double</span> alpha, <span class="keywordtype">double</span> s_below, <span class="keyword">const</span> <a class="code hl_struct" href="structtttrlib_1_1FretFactors.html">FretFactors</a>&amp; gate,</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; removed_da = std::vector&lt;double&gt;(),</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; removed_aa = std::vector&lt;double&gt;()</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>);</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span> </div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>} <span class="comment">// namespace tttrlib</span></div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span><span class="preprocessor">#endif </span><span class="comment">// TTTRLIB_ACCURATEFRET_POPULATIONS_H</span></div>
+<div class="ttc" id="aAccurateFret_8h_html"><div class="ttname"><a href="AccurateFret_8h.html">AccurateFret.h</a></div><div class="ttdoc">Accurate single-molecule FRET: corrected efficiency and stoichiometry per burst.</div></div>
 <div class="ttc" id="anamespacetttrlib_html"><div class="ttname"><a href="namespacetttrlib.html">tttrlib</a></div><div class="ttdoc">Continuous-time Markov kinetics, without a photon in sight.</div><div class="ttdef"><b>Definition</b> cli_progress.h:34</div></div>
 <div class="ttc" id="anamespacetttrlib_html_a27327e238944c42c188745ef944a887a"><div class="ttname"><a href="namespacetttrlib.html#a27327e238944c42c188745ef944a887a">tttrlib::leakage_from_donor_only</a></div><div class="ttdeci">double leakage_from_donor_only(const std::vector&lt; double &gt; &amp;i_dd, const std::vector&lt; double &gt; &amp;i_da, double bg_dd=0.0, double bg_da=0.0)</div><div class="ttdoc">Donor leakage alpha = &lt;i_da - bg_da&gt; / &lt;i_dd - bg_dd&gt; of donor-only bursts.</div></div>
 <div class="ttc" id="anamespacetttrlib_html_a3eea77b101bfa57c60a0d5561feb93a3"><div class="ttname"><a href="namespacetttrlib.html#a3eea77b101bfa57c60a0d5561feb93a3">tttrlib::split_fret_subpopulations</a></div><div class="ttdeci">std::vector&lt; int &gt; split_fret_subpopulations(const std::vector&lt; double &gt; &amp;efficiency, int max_populations=3, int min_population=20, double min_separation=0.05, double min_fraction=0.1)</div><div class="ttdoc">Split doubly labelled bursts into efficiency sub-populations.</div></div>
@@ -179,8 +191,10 @@ $(function() {
 <div class="ttc" id="anamespacetttrlib_html_a447652da31b08a8e0afdf58ea5cbda88"><div class="ttname"><a href="namespacetttrlib.html#a447652da31b08a8e0afdf58ea5cbda88">tttrlib::gaussian_mixture_1d</a></div><div class="ttdeci">MixtureResult gaussian_mixture_1d(const std::vector&lt; double &gt; &amp;x, int n_components, int n_iterations=300, double tolerance=1e-7, double sigma_floor=1e-3, const std::string &amp;init=&quot;auto&quot;)</div><div class="ttdoc">Fit a one-dimensional Gaussian mixture by expectation-maximisation.</div></div>
 <div class="ttc" id="anamespacetttrlib_html_a5beb11a31ab403c659fa13eb801bcb06"><div class="ttname"><a href="namespacetttrlib.html#a5beb11a31ab403c659fa13eb801bcb06">tttrlib::direct_excitation_from_acceptor_only</a></div><div class="ttdeci">double direct_excitation_from_acceptor_only(const std::vector&lt; double &gt; &amp;i_da, const std::vector&lt; double &gt; &amp;i_aa, const std::vector&lt; double &gt; &amp;i_dd=std::vector&lt; double &gt;(), double alpha=0.0, double bg_dd=0.0, double bg_da=0.0, double bg_aa=0.0)</div><div class="ttdoc">Direct excitation delta of acceptor-only bursts.</div></div>
 <div class="ttc" id="anamespacetttrlib_html_abfedaa2097acfd2189292dc937ad2d51"><div class="ttname"><a href="namespacetttrlib.html#abfedaa2097acfd2189292dc937ad2d51">tttrlib::classify_es_populations</a></div><div class="ttdeci">PopulationSplit classify_es_populations(const std::vector&lt; double &gt; &amp;stoichiometry, const std::vector&lt; double &gt; &amp;efficiency=std::vector&lt; double &gt;(), double donor_only_above=0.75, double acceptor_only_below=0.25, int max_components=4, int max_fret_populations=3, int min_population=20, double reference_sigma=2.0, const std::string &amp;method=&quot;auto&quot;)</div><div class="ttdoc">Find donor-only, acceptor-only and FRET bursts without manual gates.</div></div>
-<div class="ttc" id="astructtttrlib_1_1MixtureResult_html"><div class="ttname"><a href="structtttrlib_1_1MixtureResult.html">tttrlib::MixtureResult</a></div><div class="ttdoc">A fitted one-dimensional Gaussian mixture, components sorted by mean.</div><div class="ttdef"><b>Definition</b> AccurateFretPopulations.h:28</div></div>
-<div class="ttc" id="astructtttrlib_1_1PopulationSplit_html"><div class="ttname"><a href="structtttrlib_1_1PopulationSplit.html">tttrlib::PopulationSplit</a></div><div class="ttdoc">Donor-only, acceptor-only and FRET bursts and FRET sub-population labels.</div><div class="ttdef"><b>Definition</b> AccurateFretPopulations.h:112</div></div>
+<div class="ttc" id="anamespacetttrlib_html_acbb526c3f9a041d6bcdaf705d8e5d1e8"><div class="ttname"><a href="namespacetttrlib.html#acbb526c3f9a041d6bcdaf705d8e5d1e8">tttrlib::direct_excitation_below_stoichiometry</a></div><div class="ttdeci">double direct_excitation_below_stoichiometry(const std::vector&lt; double &gt; &amp;i_dd, const std::vector&lt; double &gt; &amp;i_da, const std::vector&lt; double &gt; &amp;i_aa, double alpha, double s_below, const FretFactors &amp;gate, const std::vector&lt; double &gt; &amp;removed_da=std::vector&lt; double &gt;(), const std::vector&lt; double &gt; &amp;removed_aa=std::vector&lt; double &gt;())</div><div class="ttdoc">Direct excitation delta of bursts that were selected by S &lt; s_below.</div></div>
+<div class="ttc" id="astructtttrlib_1_1FretFactors_html"><div class="ttname"><a href="structtttrlib_1_1FretFactors.html">tttrlib::FretFactors</a></div><div class="ttdoc">The correction factors, backgrounds and Förster radius of one two-colour calibration.</div><div class="ttdef"><b>Definition</b> AccurateFret.h:43</div></div>
+<div class="ttc" id="astructtttrlib_1_1MixtureResult_html"><div class="ttname"><a href="structtttrlib_1_1MixtureResult.html">tttrlib::MixtureResult</a></div><div class="ttdoc">A fitted one-dimensional Gaussian mixture, components sorted by mean.</div><div class="ttdef"><b>Definition</b> AccurateFretPopulations.h:31</div></div>
+<div class="ttc" id="astructtttrlib_1_1PopulationSplit_html"><div class="ttname"><a href="structtttrlib_1_1PopulationSplit.html">tttrlib::PopulationSplit</a></div><div class="ttdoc">Donor-only, acceptor-only and FRET bursts and FRET sub-population labels.</div><div class="ttdef"><b>Definition</b> AccurateFretPopulations.h:119</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
