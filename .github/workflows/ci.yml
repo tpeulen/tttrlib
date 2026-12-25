@@ -1672,7 +1672,7 @@ jobs:
           path: .mmfdb
       - uses: actions/download-artifact@v4
         with:
-          name: pip-wheels-ubuntu-latest
+          name: pip-wheels-ubuntu-latest-py${{ env.DEFAULT_PYTHON }}
           path: wheelhouse
       - uses: actions/download-artifact@v4
         with:
