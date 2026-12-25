@@ -65,6 +65,9 @@ double beta_from_stoichiometry(
  * weighted by burst count; `sigma` is the weighted spread over sqrt(number
  * of populations) (NaN for a single population). `gamma` is NaN when no
  * population qualified. Per-population values are in the parallel vectors.
+ * A negative label means "in no FRET population" (donor-only, acceptor-only,
+ * noise): these bursts are left out. Without labels all bursts are one
+ * population.
  *
  * \param line_tau_f ascending lifetimes of the line (ns).
  * \param line_efficiency efficiency at each lifetime.

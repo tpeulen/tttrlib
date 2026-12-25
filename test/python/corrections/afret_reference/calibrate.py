@@ -93,6 +93,8 @@ def gamma_from_lifetime(i_dd, i_da, tau_f, *, line, i_aa=None, alpha=0.0, delta=
     labels = np.zeros(f_dd.shape, dtype=int) if labels is None else np.asarray(labels)
     entries = []
     for u in np.unique(labels):
+        if u < 0:  # in no FRET population
+            continue
         m = (labels == u) & np.isfinite(t) & np.isfinite(f_dd) & np.isfinite(f_da)
         n = int(np.count_nonzero(m))
         if n < min_population:

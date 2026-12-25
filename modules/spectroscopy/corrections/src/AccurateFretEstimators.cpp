@@ -137,6 +137,7 @@ LifetimeGamma gamma_from_lifetime(const std::vector<double>& i_dd,
     LifetimeGamma out;
     const std::set<int> uniq(labels.begin(), labels.end());
     for (int u : uniq) {
+        if (u < 0) continue;   // in no FRET population: donor-only, acceptor-only, noise
         std::vector<double> t, dd, da;
         for (size_t b = 0; b < n; ++b)
             if (labels[b] == u && std::isfinite(tau_f[b]) && std::isfinite(f_dd[b]) && std::isfinite(f_da[b])) {

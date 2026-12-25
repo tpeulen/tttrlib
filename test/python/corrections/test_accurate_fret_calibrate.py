@@ -71,6 +71,44 @@ def test_gamma_from_lifetime(delta):
     assert [p["label"] for p in got["populations"]] == [p["label"] for p in want["populations"]]
 
 
+def test_gamma_from_lifetime_leaves_out_bursts_in_no_population():
+    dd, da, aa = _alex_bursts(2)
+    tau = _lifetimes(dd, da)
+    labels = np.repeat([-1, 0, 1, 2], [150, 120, 250, 300])
+    line, kw = _line(), dict(alpha=0.07, delta=0.05)
+    got = tttrlib.gamma_from_lifetime(dd, da, tau, line=line, i_aa=aa, labels=labels, **kw)
+    m = labels >= 0
+    want = tttrlib.gamma_from_lifetime(dd[m], da[m], tau[m], line=line, i_aa=aa[m],
+                                       labels=labels[m], **kw)
+    assert got == want and all(p["label"] >= 0 for p in got["populations"])
+    none = tttrlib.gamma_from_lifetime(dd, da, tau, line=line, labels=np.full(dd.size, -1))
+    assert np.isnan(none["gamma"]) and none["populations"] == []
+
+
+@pytest.mark.parametrize("singly_labelled", ["missing", "random", "zero"])
+@pytest.mark.parametrize("method", ["gmm", "hdbscan"])
+def test_lifetime_gamma_does_not_depend_on_singly_labelled_bursts(method, singly_labelled):
+    """One FRET population: gamma comes from its lifetime alone. True gamma 0.8."""
+    tau_d0, e = 4.0, 0.6
+    tau_line = np.linspace(0.05, tau_d0, 60)
+    gammas = []
+    for seed in range(6):
+        rng = np.random.default_rng(100 + seed)
+        dd, da, aa = _alex_bursts(seed, n_do=300, n_ao=500, fret=((e, 800),))
+        tau = np.r_[rng.normal(tau_d0, 0.3, 300), np.full(500, np.nan),
+                    rng.normal(tau_d0 * (1 - e), 0.2, 800)]
+        if singly_labelled == "random":
+            tau[300:800] = rng.uniform(0.5, 4.0, 500)
+        elif singly_labelled == "zero":
+            tau[300:800] = 0.0
+        r = tttrlib.auto_calibrate(
+            {"i_dd": dd, "i_da": da, "i_aa": aa, "tau_f": tau}, None,
+            dict(line=(tau_line, 1 - tau_line / tau_d0), n_bootstrap=0,
+                 gamma_source="lifetime", population_method=method, max_fret_populations=1))
+        gammas.append(r["factors"]["gamma"])
+    assert np.mean(gammas) == pytest.approx(0.8, rel=0.03)
+
+
 def test_lightpath_correction_factors():
     got = tttrlib.lightpath_correction_factors(0.9, 0.06, 0.8, 0.07, 0.9, gG=1.1, gR=0.8,
                                                qy_d=0.6, qy_a=0.4)

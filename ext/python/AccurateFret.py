@@ -401,6 +401,9 @@ def gamma_from_lifetime(i_dd, i_da, tau_f, *, line, i_aa=None, alpha=0.0, delta=
     line : tuple or object
         ``(tau_f, efficiency)`` arrays of the static FRET line, or an object
         with ``tau_f`` and ``efficiency`` attributes.
+    labels : array_like of int, optional
+        The FRET population of every burst; negative: in none, the burst is left out.
+        Without labels all bursts are one population.
 
     Returns
     -------

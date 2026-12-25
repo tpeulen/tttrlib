@@ -21,6 +21,12 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+- **Fixed: the lifetime gamma of `auto_calibrate` counted bursts of no FRET population as one more
+  population.** `gamma_from_lifetime` treated the label -1 (donor-only, acceptor-only, noise) like a
+  population, so acceptor-only bursts with a lifetime entered gamma: 0.59 instead of 0.80 with one
+  FRET population at E = 0.6 and 500 acceptor-only bursts. Bursts with a negative label are left
+  out. Affected: `gamma_source` "lifetime" and "combined", and "auto" with fewer than two FRET
+  populations. Gamma from the E-S line and its bootstrap uncertainty are unchanged.
 - **Fixed: a cancelled `BurstPipeline.run` or `.decays` could crash.** On `cancel()` the read position
   went to the end of the measurement although the photons in between had not been classified; the
   buffer of their codes was then cut beyond its end (`run`) or read beyond it (`decays`). A cancelled
