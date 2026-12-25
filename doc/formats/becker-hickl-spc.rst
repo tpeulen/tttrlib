@@ -10,15 +10,15 @@ What it is
 ----------
 
 Four different formats sharing one extension: SPC-130, SPC-600 in
-256-bin and 4096-bin mode, and the SPC-QC modules. All of them open with a
-4-byte header, which is why telling them apart needs the record stream rather
+256-bin and 4096-bin mode, and the SPC-QC modules. All of them open with one
+header frame of the record size (4 bytes; 6 bytes in the SPC-600 4096-bin mode), which is why telling them apart needs the record stream rather
 than the filename.
 
 Layout
 ------
 
-A single 32-bit header word carrying the macro time clock, followed
-by fixed-width records. SPC-QC stores its clock in femtoseconds.
+One header frame (32 bits; 48 bits in the SPC-600 4096-bin mode) carrying the macro time
+clock, followed by fixed-width records. SPC-QC stores its clock in femtoseconds.
 
 Record encodings
 ----------------
@@ -48,7 +48,7 @@ explicitly.
 Reference data
 --------------
 
-`Sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/bh>`_ in the ``tttr-data`` repository.
+`Sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/master/bh>`_ in the ``tttr-data`` repository.
 
 .. seealso::
 

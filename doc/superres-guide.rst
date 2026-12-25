@@ -40,11 +40,13 @@ References
 * eSRRF — Laine *et al.*, *Nat. Methods* **20**, 1949 (2023),
   `doi:10.1038/s41592-023-02057-w <https://doi.org/10.1038/s41592-023-02057-w>`_.
   Ported from NanoJ-eSRRF.
-* ISM / adaptive pixel reassignment — Tortarolo *et al.*,
-  *Nat. Commun.* **13**, 7929 (2022),
-  `doi:10.1038/s41467-022-35333-y <https://doi.org/10.1038/s41467-022-35333-y>`_.
+* ISM / adaptive pixel reassignment — Castello *et al.*,
+  *Nat. Methods* **16**, 175 (2019),
+  `doi:10.1038/s41592-018-0291-9 <https://doi.org/10.1038/s41592-018-0291-9>`_.
   Ported from BrightEyes-ISM ``APR_lib``.
-* Focus-ISM — same reference; ported from BrightEyes-ISM ``FocusISM_lib``.
+* Focus-ISM — Tortarolo *et al.*, *Nat. Commun.* **13**, 7723 (2022),
+  `doi:10.1038/s41467-022-35333-y <https://doi.org/10.1038/s41467-022-35333-y>`_.
+  Ported from BrightEyes-ISM ``FocusISM_lib``.
 * SOFISM — Sroda *et al.*, *Optica* **7**, 1308 (2020),
   `doi:10.1364/OPTICA.399600 <https://doi.org/10.1364/OPTICA.399600>`_.
 * s²ISM — Zunino *et al.*, *Nat. Photonics* (2025),
@@ -145,8 +147,10 @@ bias.
    the dwell leaves nothing to correlate, and a static sample yields no signal
    at all — a fact worth using as a control on real data.
 
-The optional Fourier reweighting of the paper multiplies the spectrum by
-:math:`W(k) = 1/(\mathrm{OTF}^2(k) + \varepsilon)`::
+An optional Wiener-type reweighting multiplies the spectrum by
+:math:`W(k) = 1/(\mathrm{OTF}^2(k) + \varepsilon)`. It is not the filter of Sroda
+*et al.*, who use :math:`1/(\mathrm{MTF}(k) + \varepsilon k/k_{max})` with the
+transfer function of the SOFISM image and cut at :math:`k_{max}`::
 
     sharper = tttrlib.CLSMSuperRes.fourier_reweight(sofism, otf, epsilon=1e-3)
 

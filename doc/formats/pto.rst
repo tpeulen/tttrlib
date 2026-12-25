@@ -809,7 +809,7 @@ no value element is a flag: its presence is the information.
         PtoTagFloat        8.0e-11
         PtoTagSourceType   0x20000008       PTU tyFloat8, so it round-trips
 
-The typed values cover PicoQuant's twelve header types, so a PTU header converts
+The typed values cover PicoQuant's eleven header tag types, so a PTU header converts
 without loss and, with ``PtoTagSourceType``, converts back:
 
 .. list-table::

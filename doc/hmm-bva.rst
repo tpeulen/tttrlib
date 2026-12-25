@@ -161,7 +161,7 @@ Selection is therefore a bad trade. Discarding the longest half of all bursts
 moves contamination only from 5.3% to 4.8%, at roughly **25 clean bursts
 discarded per coincident burst removed**.
 
-Occupancy is the better lever, but it saturates:
+Occupancy is the better lever, and nearly a proportional one:
 
 ================  ====================  ==================
 population        bursts / 1e6 ticks    coincident
@@ -173,9 +173,9 @@ population        bursts / 1e6 ticks    coincident
 ================  ====================  ==================
 
 Halving the occupancy costs a doubling of acquisition time for the same burst
-yield. It buys a factor of ~1.9 where the sample is crowded (17.7% → 9.3%) but
-only ~2.1 at the sparse end (5.3% → 2.5%), and spurious switching remains
-measurable even at the lowest occupancy tried. **There is no setting at which
+yield. It roughly halves the coincident fraction (17.7% → 9.3% → 5.3% → 2.5%,
+factors 1.9, 1.75 and 2.1), but spurious switching remains measurable even at the
+lowest occupancy tried. **There is no setting at which
 coincidence goes away**, so this is an acquisition-design problem rather than an
 analysis one: choose the occupancy before measuring, expect a floor, and treat a
 marginal extra state as suspect whenever the sample was crowded.

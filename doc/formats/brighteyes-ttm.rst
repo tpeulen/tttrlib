@@ -191,7 +191,7 @@ Reference data
 An 82 MB sample from
 `Zenodo 10.5281/zenodo.6782161 <https://doi.org/10.5281/zenodo.6782161>`_,
 together with ``FORMAT.md`` and the vendor ``libttp`` reader source:
-`sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/brighteyes>`_
+`sample files <https://www.peulen.xyz/downloads/tttr-data/brighteyes/>`_
 in the ``tttr-data`` repository.
 
 .. seealso::

@@ -152,7 +152,7 @@ Experimental PDA starts from a photon stream rather than from ``pF`` alone:
        channels_2=[1, 9],                  # red detectors
        minimum_number_of_photons=40,
        maximum_number_of_photons=160,
-       minimum_time_window_length=1.0,
+       minimum_time_window_length=1.0e-3,   # 1 ms, in seconds
    )
 
 The three return values are:
@@ -173,10 +173,9 @@ The three return values are:
    ``[tw_indices[2*w], tw_indices[2*w + 1])``, so the photons that entered the
    histogram are recoverable with ``tttr[start:stop]``.
 
-``minimum_time_window_length`` is expressed in the unit of the macro-time
-resolution reported by the file header -- milliseconds for the formats that
-record it in milliseconds. An in-memory ``TTTR`` built from arrays has no
-resolution, and the value is then interpreted in raw macro-time ticks.
+``minimum_time_window_length`` is in **seconds**, because the header stores the
+macro-time resolution in seconds for every file format. An in-memory ``TTTR``
+built from arrays has no resolution; the value then counts macro-time ticks.
 
 Keep the channel lists and photon-count limits next to the fitted model. A PDA
 figure without these settings is not reproducible because the same ``Pda`` model

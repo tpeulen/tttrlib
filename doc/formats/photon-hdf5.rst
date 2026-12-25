@@ -47,7 +47,7 @@ and tttrlib reads all of it into header tags rather than a fixed list of groups:
 Each value becomes a ``<group>.<name>`` tag, addressed by its *immediate*
 parent group, so ``/photon_data/timestamps_specs/timestamps_unit`` is
 ``timestamps_specs.timestamps_unit``. Root-level values are addressed by name
-alone. The four values tttrlib itself understands -- the two resolutions and
+alone. The three values tttrlib itself understands -- the two resolutions and
 the micro time channel count -- are additionally promoted to their canonical
 tag names.
 
@@ -113,7 +113,7 @@ single-spot default.
 Reference data
 --------------
 
-`Sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/hdf>`_ in the ``tttr-data`` repository.
+`Sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/master/hdf>`_ in the ``tttr-data`` repository.
 
 .. seealso::
 

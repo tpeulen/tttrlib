@@ -58,9 +58,9 @@ On every non-SF HT3 file in the test data, and on every PTU, the two agree
 times, same routing channels.
 
 The one disagreement is SF-compressed files, and it is not small. On
-``pq_ht3_sf-compression.ht3`` the 154,910 overflow records encode 86,669,982
+``pq_ht3_sf-compression.ht3`` the 154,905 overflow records encode 2,818,977
 macro-time wraparounds between them; read as plain HydraHarp v1 they would
-encode 154,910. phconvert reports a maximum macro time of 158,622,479 where
+encode 154,905. phconvert reports a maximum macro time of 158,622,479 where
 tttrlib reports 2,886,617,871 -- the time axis compressed by a factor of 18.2,
 starting from the very first photon. Micro times and channels still agree,
 because only the macro-time reconstruction is affected.
@@ -72,7 +72,7 @@ silently produce a shortened time axis rather than an error.
 Reference data
 --------------
 
-`Sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/pq/ht3>`_ in the ``tttr-data`` repository.
+`Sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/master/pq/ht3>`_ in the ``tttr-data`` repository.
 
 .. seealso::
 
