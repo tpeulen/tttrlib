@@ -567,7 +567,7 @@ OPS <- list(
   },
   "pto.events" = function(on, a) {
     t <- TTTR()
-    if (pto_read_events(paste0(a[[1]], "|", a[[2]]), a[[3]], a[[4]], t) == 0)
+    if (pto_read_events(paste0(a[[1]], "/", a[[2]]), a[[3]], a[[4]], t) == 0)
       stop(paste("could not read events from", a[[1]]))
     t
   },

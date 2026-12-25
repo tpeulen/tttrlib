@@ -41,7 +41,9 @@ show up in a serial build.
 ## In CI
 
 The `Header-only C++ tests (lnx)` job compiles and runs all of these on every
-push, plus `test_decay_likelihood` and a compile of `ab_numerics_harness`. It
+push, plus `test_decay_likelihood`, `test_poisson_score` and a compile of
+`ab_numerics_harness`. `test_burst_pipeline` and `test_photon_mle` link the
+library and run only through CMake. It
 invokes the compiler directly, the way the first block above does, because
 that is the property these tests are written for — no library, no Python, no
 test data — and it keeps the job under a minute.

@@ -58,6 +58,7 @@ likelihood.
 - **`BurstSearchMaxTree.h` / `BurstSearchMaxTree.cpp`**: Max-tree attribute filtering burst search (threshold-free).
 - **`BurstSearchBayesianBlocks.h` / `BurstSearchBayesianBlocks.cpp`**: Bayesian blocks burst search.
 - **`BurstSearchRegistry.cpp`**: registers every built-in burst search (description + dispatch in one call) and the burst pipeline operations in the one registry (core, `Registry.h`) when the library loads.
+- **`BurstSearchOnTimes.h` / `BurstSearchOnTimes.cpp`**: the same registered searches on a bare macro-time array, by name, for photons that are in no `TTTR` object yet (the live search of `StreamingBurstAnalyzer`).
 - **`BurstSignificance.h`**: Exact Poisson and Li & Ma significance statistics,
   the sigma conversions and the trials correction.
 - **`BurstConfidence.h` / `BurstConfidence.cpp`**: `TTTR::burst_confidence` —
@@ -87,6 +88,8 @@ likelihood.
   `examples/single_molecule/plot_burst_variance.py`.
 - **`TwoCDE.h` / `TwoCDE.cpp`**: Two-Channel Kernel Density Estimator (2CDE) analysis.
 - **`BurstML.h` / `BurstML.cpp`**: Maximum-likelihood burst analysis with a combined diffusion-kinetics-photon observation model (port of FRET_burstML, `mlhDiffNTRbkg_MT`). The combined evolution operator is eigendecomposed once per parameter set and the log-likelihood of all bursts is maximised via Nelder-Mead. Uses std-only QR eigendecomposition (`modules/math/QREigen.h`) and Nelder-Mead (`modules/math/NelderMead.h`) — no GSL dependency. Verified to recover FRET efficiency on simulated 2-state bursts. See the `BurstML.h` file header for the `5n`/`(4+n)n` parameter layout.
+- **`PhotonMLE.h` / `PhotonMLE.cpp`**: photon-by-photon maximum likelihood of a burst's lifetime and rotational correlation time from the micro times themselves, with background, scatter fraction and a count prior; the design is in `okf/design/photon-mle.md`.
+- **`PhotonMLEModel.cpp`**: `PhotonMLE` as a decay model (`photonmle`) of the decay-fit registry.
 
 ## Excitation-aware 2CDE streams
 

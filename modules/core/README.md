@@ -19,6 +19,8 @@ columnar `DataStore`, and **the registry**.
   state, for streaming and partial reads.
 - **`RecordStreamWriter.h` / `RecordStreamWriter.cpp`** — writing records back
   out in a container's own encoding.
+- **`RecordEncoders.h`** — the vendor-record encoders on plain arrays, behind
+  `RecordStreamWriter` and `TTTR::write_*_events` (internal).
 - **`TTTRMask.h` / `TTTRMask.cpp`** — a bit mask over event indices.
 - **`TTTRSelection.h` / `TTTRSelection.cpp`** — index selections by channel,
   micro-time gate, event type and time window.
@@ -35,6 +37,9 @@ columnar `DataStore`, and **the registry**.
 - **`DataStore.h`** — re-exports the DataStore, Column, BitMask, registry and the expression engine from ptolib (`thirdparty/ptolib/include/ptolib/ptolib.h`, shared with IMP.bff) under `tttrlib::data`, and adds the `HistogramNd` fills over columns. The core links `ptolib::ptolib`, which compiles the table, expression engine, `.dstore` and PTO storage, and codec sources separately. `src/DataStore.cpp` only includes the public header. Codec providers are selected through `PTOLIB_<CODEC>_PROVIDER` (`bundled`, `system`, or `disabled`); `PTOLIB_DECODE_ONLY_CODECS` accepts a semicolon-separated list for reader-only codecs.
 - **`MicrotimeLinearization.h` / `MicrotimeLinearization.cpp`** — per-channel
   DNL correction (look-up table) and micro-time shifts.
+- **`ReferenceDecayLinearization.h` / `ReferenceDecayLinearization.cpp`** — TAC
+  code widths from reference-dye decays (and flat histograms, when there are
+  any), for a measurement without a flat-light recording.
 - **`FileCheck.h` / `FileCheck.cpp`** — what a file is: the content sniffers
   and `inferTTTRFileType`.
 - **`Registry.h` / `Registry.cpp`** — **the registry**. One table

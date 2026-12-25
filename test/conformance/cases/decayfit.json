@@ -1224,7 +1224,7 @@
         {"op": "first", "on": "result_names", "as": "first_result"}
       ],
       "expect": {
-        "models": ["fit23", "fit24", "fit25", "fit26", "fit_nexp"],
+        "models": ["fit23", "fit24", "fit25", "fit26", "fit_nexp", "photonmle"],
         "setup_names": [
           "dt",
           "period",

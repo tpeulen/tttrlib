@@ -817,6 +817,11 @@ double DecayFit23::fit(double *x, short *fixed, DecayFitContext *p) {
             // lived under different rules than this one call.
             info = bfgs_o.minimize(x, p);
         }
+        // The model, and the objective reported from it below, belong to the parameters
+        // returned. The optimiser's last evaluation is a line-search trial, not
+        // necessarily the point it accepts; with every parameter held there is no
+        // evaluation at all and the model was the previous fit's.
+        DecayFit23::targetf(x, p);
     }
 
     // use return_r to get the anisotropy in x

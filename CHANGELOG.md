@@ -21,6 +21,10 @@
   Test: `test/python/tttr/test_reference_decay_linearization.py`; example
   `examples/single_molecule/plot_reference_decay_linearization.py`.
 
+- **Fixed: fit23 reports the model and objective of the parameters it returns.** After the general
+  optimiser they were those of its last line-search trial, and with every parameter held those of
+  the previous fit. The parameters are unchanged, the objective moves by the last trial step. Test:
+  `test/python/decayfit/test_fit23_reported_model.py`.
 - **Changed: `RecordStreamWriter` encodes from the caller's arrays** (no TTTR copy per chunk),
   and the encoder block size is `TTTRLIB_WRITE_BLOCK_BYTES` (default 64 KiB). Streaming a PTU
   43 -> 4.6 ns per event (PERF.md, `bench_tttrlib.py bench_write`).

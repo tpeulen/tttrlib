@@ -815,7 +815,7 @@ final class ConformanceInterpreter {
             }
             case "pto.events": {
                 TTTR t = new TTTR();
-                if (tttrlib.pto_read_events(s(a, 0) + "|" + s(a, 1),
+                if (tttrlib.pto_read_events(s(a, 0) + "/" + s(a, 1),
                         java.math.BigInteger.valueOf(i(a, 2)),
                         java.math.BigInteger.valueOf(i(a, 3)), t) == 0)
                     throw new ConformanceException("could not read events from " + s(a, 0));

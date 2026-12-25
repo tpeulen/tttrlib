@@ -788,7 +788,7 @@ def _op_pto_build_cues(on, args):
 
 
 def _op_pto_events(on, args):
-    return tttrlib.pto_events("%s|%s" % (args[0], args[1]),
+    return tttrlib.pto_events("%s/%s" % (args[0], args[1]),
                               int(args[2]), int(args[3]))
 
 

@@ -1230,14 +1230,15 @@ jobs:
           # header-only, math only
           for t in test_mat_linalg test_qreigen test_lattice_diffusion \
                    test_rank_filters test_image_kernels test_drift_estimator \
-                   test_gradients_warp; do
+                   test_gradients_warp test_damped_newton test_adam_update; do
             echo "== $t"
             c++ -std=c++17 -O1 -Wall -I"$M" -o "$out/$t" "test/cpp/$t.cpp"
             "$out/$t"
           done
-          # the live burst analyzer: header-only, streaming include path
+          # the live burst analyzer: header-only without the block searches and
+          # lifetime fits, which need the burst module
           echo "== test_streaming_burst_analyzer"
-          c++ -std=c++17 -O1 -Wall -Imodules/streaming/include -o "$out/test_streaming_burst_analyzer" \
+          c++ -std=c++17 -O1 -Wall -DTTTRLIB_WITHOUT_BURST -Imodules/streaming/include -o "$out/test_streaming_burst_analyzer" \
             test/cpp/test_streaming_burst_analyzer.cpp
           "$out/test_streaming_burst_analyzer"
           # the µs-ALEX fold: header-only, core include path
@@ -1257,6 +1258,25 @@ jobs:
             modules/spectroscopy/decay/src/DecayStatistics.cpp \
             modules/util/src/Verbose.cpp
           "$out/test_decay_likelihood"
+          # decay kernels and the registry core, header-only each
+          echo "== test_periodic_decay_kernel"
+          c++ -std=c++17 -O1 -Wall -I"$D" -o "$out/test_periodic_decay_kernel" \
+            test/cpp/test_periodic_decay_kernel.cpp
+          "$out/test_periodic_decay_kernel"
+          echo "== test_fconv_interleave"
+          c++ -std=c++17 -O1 -Wall -I"$D" -I"$M" -o "$out/test_fconv_interleave" \
+            test/cpp/test_fconv_interleave.cpp
+          "$out/test_fconv_interleave"
+          echo "== test_poisson_score"
+          c++ -std=c++17 -O1 -Wall -I"$M" -I"$D" -I"$U" -o "$out/test_poisson_score" \
+            test/cpp/test_poisson_score.cpp \
+            modules/spectroscopy/decay/src/DecayStatistics.cpp \
+            modules/util/src/Verbose.cpp
+          "$out/test_poisson_score"
+          echo "== test_registry_core"
+          c++ -std=c++17 -O1 -Wall -Imodules/core/include -Ithirdparty/nlohmann_json/single_include \
+            -o "$out/test_registry_core" test/cpp/test_registry_core.cpp
+          "$out/test_registry_core"
           # not a test but the C++ half of one (test_math_ab_numerics.py drives
           # it against numpy/scipy); built so it cannot rot unnoticed
           echo "== ab_numerics_harness (compile only)"

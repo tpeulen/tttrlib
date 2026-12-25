@@ -475,7 +475,7 @@ function makeOps(ctx) {
     },
     'pto.events': (on, a) => {
       const t = new tttrlib.TTTR();
-      if (!tttrlib.pto_read_events(`${a[0]}|${a[1]}`, a[2], a[3], t))
+      if (!tttrlib.pto_read_events(`${a[0]}/${a[1]}`, a[2], a[3], t))
         throw new Error(`could not read events from ${a[0]}`);
       return t;
     },

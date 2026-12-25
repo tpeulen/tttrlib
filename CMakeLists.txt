@@ -662,7 +662,8 @@ IF(TTTRLIB_BUILD_CPP_TESTS)
     ENABLE_TESTING()
     FOREACH(_cpp_test test_mat_linalg test_qreigen test_ad_gradient test_lattice_diffusion
                       test_rank_filters test_image_kernels test_drift_estimator
-                      test_gradients_warp test_fconv_interleave)
+                      test_gradients_warp test_fconv_interleave
+                      test_damped_newton test_adam_update)
         ADD_EXECUTABLE(${_cpp_test} "${PROJECT_SOURCE_DIR}/test/cpp/${_cpp_test}.cpp")
         TARGET_INCLUDE_DIRECTORIES(${_cpp_test}
             PRIVATE "${PROJECT_SOURCE_DIR}/modules/math/include")
@@ -699,6 +700,17 @@ IF(TTTRLIB_BUILD_CPP_TESTS)
     TARGET_INCLUDE_DIRECTORIES(test_fconv_interleave
         PRIVATE "${PROJECT_SOURCE_DIR}/modules/spectroscopy/decay/include")
 
+    # the periodic decay kernel and the registry core are header-only as well
+    ADD_EXECUTABLE(test_periodic_decay_kernel "${PROJECT_SOURCE_DIR}/test/cpp/test_periodic_decay_kernel.cpp")
+    TARGET_INCLUDE_DIRECTORIES(test_periodic_decay_kernel
+        PRIVATE "${PROJECT_SOURCE_DIR}/modules/spectroscopy/decay/include")
+    ADD_TEST(NAME test_periodic_decay_kernel COMMAND test_periodic_decay_kernel)
+    ADD_EXECUTABLE(test_registry_core "${PROJECT_SOURCE_DIR}/test/cpp/test_registry_core.cpp")
+    TARGET_INCLUDE_DIRECTORIES(test_registry_core
+        PRIVATE "${PROJECT_SOURCE_DIR}/modules/core/include"
+                "${PROJECT_SOURCE_DIR}/thirdparty/nlohmann_json/single_include")
+    ADD_TEST(NAME test_registry_core COMMAND test_registry_core)
+
     # test_decay_likelihood is the odd one out: the Poisson likelihoods are not
     # header-only, so it compiles the two translation units it needs rather than
     # linking the decay module. That keeps it runnable by hand from a bare
@@ -710,6 +722,17 @@ IF(TTTRLIB_BUILD_CPP_TESTS)
     TARGET_INCLUDE_DIRECTORIES(test_decay_likelihood
         PRIVATE "${PROJECT_SOURCE_DIR}/modules/spectroscopy/decay/include"
                 "${PROJECT_SOURCE_DIR}/modules/util/include")
+
+    # test_poisson_score needs the same two translation units
+    ADD_EXECUTABLE(test_poisson_score
+        "${PROJECT_SOURCE_DIR}/test/cpp/test_poisson_score.cpp"
+        "${PROJECT_SOURCE_DIR}/modules/spectroscopy/decay/src/DecayStatistics.cpp"
+        "${PROJECT_SOURCE_DIR}/modules/util/src/Verbose.cpp")
+    TARGET_INCLUDE_DIRECTORIES(test_poisson_score
+        PRIVATE "${PROJECT_SOURCE_DIR}/modules/math/include"
+                "${PROJECT_SOURCE_DIR}/modules/spectroscopy/decay/include"
+                "${PROJECT_SOURCE_DIR}/modules/util/include")
+    ADD_TEST(NAME test_poisson_score COMMAND test_poisson_score)
 
     # ab_numerics_harness is not a test but the C++ half of one:
     # test/python/misc/test_math_ab_numerics.py compiles it itself and drives
