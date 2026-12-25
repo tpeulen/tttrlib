@@ -162,10 +162,16 @@ _CAL1_READ = """
 import sys, numpy as np
 from ndxplorer.io.loading import read
 t = read(sys.argv[1])
-col = lambda name: np.asarray(t.column_values(name), dtype=float)
-# green/red under the prompt (donor) pulse, yellow = red detector under the delayed pulse
-np.savez(sys.argv[2], dd=col("Number of Photons (green)"), da=col("Number of Photons (red)"),
-         aa=col("Number of Photons (yellow)"))
+def col(*names):  # emission|excitation, and what it was called before
+    known = list(t.parameter_names)
+    name = next((n for n in names if n in known), None)
+    if name is None:
+        sys.exit("cal1 has none of the columns " + ", ".join(names))
+    return np.asarray(t.column_values(name), dtype=float)
+# donor and acceptor under the prompt (donor) pulse, the acceptor under the delayed pulse
+np.savez(sys.argv[2], dd=col("Number of Photons (G|G)", "Number of Photons (green)"),
+         da=col("Number of Photons (R|G)", "Number of Photons (red)"),
+         aa=col("Number of Photons (R|R)", "Number of Photons (yellow)"))
 """
 
 
