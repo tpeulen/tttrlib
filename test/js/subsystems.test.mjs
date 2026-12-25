@@ -50,12 +50,12 @@ const burstBlock = () => {
 // ---------------------------------------------------------------------------
 describe('exception translation', { skip: !haveSpc && 'no data' }, () => {
   test('a C++ throw becomes a JS Error instead of killing the process', () => {
-    // BurstVariance::compute without streams throws std::runtime_error. Before the
+    // BurstVariance without streams throws std::runtime_error. Before the
     // handler was restored this aborted node outright, so the assertion below
     // could not even run -- the test process died.
-    const bf = new tttrlib.BurstFilter(spc());
-    bf.find_bursts();
-    assert.throws(() => new tttrlib.BurstVariance(bf).compute(), /unknown stream|BurstFeature/);
+    const variance = new tttrlib.BurstVariance(spc());
+    assert.throws(() => variance.compute_bursts(burstBlock(), 0, 4, 0, 0, 0, 1, 2, 0),
+                  /unknown stream|BurstFeature/);
   });
 });
 
