@@ -115,6 +115,8 @@ def create_pooch_client(output_dir: Path, settings: dict) -> pooch.Pooch:
         path=output_dir,
         base_url=base_url,
         registry=registry,
+        # one reset connection must not cost a CI platform its whole run
+        retry_if_failed=5,
     )
 
 

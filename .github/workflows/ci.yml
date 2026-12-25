@@ -161,7 +161,10 @@ jobs:
               {'include': [{'python': v, 'nodot': v.replace('.', '')} for v in versions]}))
           # Exactly one entry writes the conformance report; the file is a
           # property of the code, not of the platform that ran it.
-          src = [{'os': o, 'python': v} for o in oses for v in versions]
+          # setup-python has no 3.9 for the Ubuntu 26.04 that `ubuntu-latest`
+          # became; 24.04 is the last image that carries it.
+          runner = lambda o, v: 'ubuntu-24.04' if (o, v) == ('ubuntu-latest', '3.9') else o
+          src = [{'os': runner(o, v), 'python': v} for o in oses for v in versions]
           if src:
               src[0]['conformance'] = 'yes'
           print('src_matrix=' + json.dumps({'include': src}))
