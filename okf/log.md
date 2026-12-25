@@ -1,5 +1,28 @@
 # Bundle update log
 
+## 2026-12-25 -- 0.27.0a1 prepared; the 0.26.2 test suite against today's library
+
+- Owner: "tttrlib all old tests must pass". The tests of tag v0.26.2 were run unchanged against
+  the current build. They pass except for (a) tests of removed Python API (Fit23-26, DecayFit23-26
+  static classes, DecayFitSettings/Corrections/IntegrateSignals/Parameters with their JSON helpers,
+  CreateMParam, CreateLVDoubleArray/I32Array; owner: no backward compatibility) and (b) six results
+  that were changed on purpose: SP8 decay image 16 instead of 32 bins (the other 16 were always
+  empty), SP5 frame marker [4, 6], correlator lag labels = the coarse lags counted (two tests), T2
+  input channels numbered from 1, SPC-600/630 macro-time overflow 2^17, burst filter results (n, 2).
+  The old fit23/24/26 cases, put to `DecayFit2`, meet the old expectations.
+- fit23 reported the model and objective of the optimiser's last line-search trial, and those of
+  the *previous fit* when every parameter was held; `DecayFit23::fit` evaluates the returned
+  parameters now (`test_fit23_reported_model.py`).
+- Conformance `decayfit.fit23_published_answer` pins the minimum of its flat valley, found with
+  Nelder-Mead on `DecayFit2.evaluate`, instead of one optimiser's stopping point.
+- The Gopich-Szabo "leak across two thousand relaxation times" was rounding: the second burst had
+  equal counts of both colours, so both paths tied. The test uses one more photon of one colour and
+  the analytic end of the leak, log((1 + e) / (1 - e)) = log(c / (1 - c)), 1.43 relaxation times.
+- Eight C++ tests that no job ran are in the header-only CI job.
+- Release workflow: a GitHub pre-release goes to npm `next`, conda label `rc`, its own docs version;
+  not to the Fiji update site and not to the stable docs. npm gets 0.27.0-alpha.1 for 0.27.0a1.
+- A requirement `tttrlib>=0.27` excludes the pre-release; dependents write `>=0.27.0a1`.
+
 ## 2026-11-24 — fit23 count prior; the Fit2x layer renamed; the compatibility shim removed
 
 - Owner: "then fix fit23!" -- after fit23's soft BIFL, handed a real expected count, pushed gamma
