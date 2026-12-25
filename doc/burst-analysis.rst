@@ -29,22 +29,28 @@ Use the simple path when you want one burst list from one photon stream:
 
 .. code-block:: python
 
-   tttr = tttrlib.TTTR("single_molecule.spc", "SPC-130")
-   bursts = tttr.get_ranges_by_time_window(
-       minimum_window_length=0.0005,
-       minimum_number_of_photons_in_time_window=30,
-       macro_time_calibration=tttr.header.macro_time_resolution,
-   )
+   import tttrlib
 
-Then compute burst sizes, durations, and channel counts from the returned ranges.
+   tttr = tttrlib.TTTR("single_molecule.spc", "SPC-130")
+   # at least L photons; m consecutive photons within T seconds
+   bursts = tttr.burst_search(L=30, m=10, T=0.5e-3).reshape(-1, 2)
+
+   first, last = bursts[0]                 # photon indices, both inclusive
+   sizes = bursts[:, 1] - bursts[:, 0] + 1
+   durations = (tttr.macro_times[bursts[:, 1]] - tttr.macro_times[bursts[:, 0]]) \
+       * tttr.header.macro_time_resolution  # seconds
+
+For a burst table with the photon counts, rates and lifetimes per detector, use
+:doc:`burst-pipeline`; while photons are still arriving, use :doc:`live-analysis`.
 
 Burst Search Algorithms
 -----------------------
 
-``TTTR.burst_search(..., mode=...)`` dispatches between five algorithms, and
-``TTTR.burst_search_algorithms()`` returns the same list programmatically along
-with each algorithm's parameter schema (labels, defaults, ranges and units), so
-a GUI can build its controls without hard-coding anything.
+``TTTR.burst_search(..., mode=...)`` selects the algorithm, and
+``TTTR.burst_search_algorithms()`` returns the list of them with each
+algorithm's parameter schema (labels, defaults, ranges and units), so a GUI can
+build its controls without hard-coding anything. ``TTTR.burst_search_by_name(name,
+**parameters)`` runs one by its name; plugins add their own to the same list.
 
 They differ mainly in *what they assume a burst looks like*. The threshold
 searches assume one rate scale; the tree and segmentation searches do not, which
@@ -72,9 +78,9 @@ is what lets them find dim and bright bursts in the same trace.
      - You want edges placed by a test rather than a threshold, and can supply
        (or auto-estimate) a background rate.
      - CUSUM: Page (1954), *Biometrika* **41**, 100. SPRT: Wald (1945), *Ann.
-       Math. Statist.* **16**, 117. Applied to single-molecule photon streams by
-       Watkins & Yang (2005), *J. Phys. Chem. B* **109**, 617,
-       :doi:`10.1021/jp0467548`.
+       Math. Statist.* **16**, 117. Photon-by-photon detection of bursts of
+       diffusing molecules: Zhang & Yang (2005), *J. Phys. Chem. B* **109**,
+       21930, :doi:`10.1021/jp0546047`.
    * - ``kalman``
      - Tracks the binned count rate with a Kalman filter using Poisson
        measurement noise, and flags bins whose innovation is large relative to
@@ -104,7 +110,7 @@ is what lets them find dim and bright bursts in the same trace.
      - Gamma-ray astronomy, where it was built for time-tagged photon events
        from BATSE and Fermi — the same data model as a TTTR file. Scargle
        (1998), *ApJ* **504**, 405, :doi:`10.1086/306064`; Scargle et al. (2013),
-       *ApJ* **764**, 167, :arxiv:`1304.2818`. Made affordable by PELT pruning:
+       *ApJ* **764**, 167, :doi:`10.1088/0004-637X/764/2/167`. Made affordable by PELT pruning:
        Killick, Fearnhead & Eckley (2012), *JASA* **107**, 1590,
        :doi:`10.1080/01621459.2012.737745`. Two-stage trigger after Fermi GBM:
        Meegan et al. (2009), *ApJ* **702**, 791,
@@ -265,6 +271,9 @@ Primary sources for the algorithms above, in the order the table introduces them
   100–115. :doi:`10.1093/biomet/41.1-2.100`
 * Wald, A. (1945). Sequential tests of statistical hypotheses.
   *Ann. Math. Statist.* **16**, 117–186. :doi:`10.1214/aoms/1177731118`
+* Zhang, K. & Yang, H. (2005). Photon-by-photon determination of emission bursts
+  from diffusing single chromophores. *J. Phys. Chem. B* **109**, 21930–21937.
+  :doi:`10.1021/jp0546047`
 * Watkins, L. P. & Yang, H. (2005). Detection of intensity change points in
   time-resolved single-molecule measurements. *J. Phys. Chem. B* **109**,
   617–628. :doi:`10.1021/jp0467548`
@@ -283,7 +292,7 @@ Primary sources for the algorithms above, in the order the table introduces them
   *ApJ* **504**, 405. :doi:`10.1086/306064`
 * Scargle, J. D., Norris, J. P., Jackson, B. & Chiang, J. (2013). Studies in
   astronomical time series analysis. VI. Bayesian block representations.
-  *ApJ* **764**, 167. :arxiv:`1304.2818`
+  *ApJ* **764**, 167. :doi:`10.1088/0004-637X/764/2/167` (:arxiv:`1207.5578`)
 * Killick, R., Fearnhead, P. & Eckley, I. A. (2012). Optimal detection of
   changepoints with a linear computational cost. *J. Am. Stat. Assoc.* **107**,
   1590–1598. :doi:`10.1080/01621459.2012.737745`
@@ -296,7 +305,7 @@ Primary sources for the algorithms above, in the order the table introduces them
   astronomy. *ApJ* **272**, 317. :doi:`10.1086/161295`
 * Ofek, E. O. & Zackay, B. (2018). Optimal matched filter in the low-number
   count Poisson noise regime and implications for X-ray source detection.
-  *A&A* **616**, A170. :arxiv:`1709.01524`
+  *AJ* **155**, 169. :doi:`10.3847/1538-3881/aab265` (:arxiv:`1709.01524`)
 
 **Downstream burst analysis**
 

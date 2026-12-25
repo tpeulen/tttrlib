@@ -55,6 +55,7 @@ namespace tttrlib {
 // this is a streaming consumer, and a photon older than the bin already
 // emitted cannot be placed.
 //
+//! \brief Live multi-tau correlator with the lag axis and the normalisation of the batch Correlator.
 class StreamingCorrelator {
 public:
     StreamingCorrelator(int n_bins = 16, int n_casc = 25,

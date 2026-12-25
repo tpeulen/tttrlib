@@ -26,6 +26,7 @@ namespace tttrlib {
 //     hist.push_photon(microtime, routing_channel);
 //   auto decay = hist.get_histogram();       // [n_channels][n_bins]
 //
+//! \brief Live micro-time histogram per routing channel.
 class StreamingDecayHistogram {
 public:
     StreamingDecayHistogram(int n_microtime_bins = 4096, int n_channels = 1)
@@ -95,6 +96,7 @@ private:
 //     phasor.push_photon(microtime);
 //   auto gs = phasor.get_phasor();  // {g, s}
 //
+//! \brief Live phasor (g, s) of the micro times for one modulation frequency.
 class StreamingPhasor {
 public:
     StreamingPhasor(double frequency_MHz, int n_microtime_bins, double microtime_resolution)

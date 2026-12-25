@@ -97,6 +97,7 @@ namespace tttrlib {
 //   for each chunk: a.push_photons(macro, micro, channel, n);
 //   a.flush();
 //
+//! \brief Live burst analysis for any detection scheme: burst table, ratios, accurate FRET, anisotropy, histograms, traces and decays, updated per chunk of photons and equal to the batch burst table.
 class StreamingBurstAnalyzer {
 public:
     explicit StreamingBurstAnalyzer(double macro_time_resolution = 1.0,
