@@ -526,7 +526,7 @@ def _build_nnls_harness():
     cmd = [compiler, "-std=c++17", "-O2",
            "-I", os.path.join(REPO, "modules", "math", "include"),
            "-I", os.path.join(REPO, "modules", "util", "include"),
-           src, harness, "-o", exe]
+           src, harness, *(["-static"] if os.name == "nt" else []), "-o", exe]  # "-static" on Windows: see _STATIC in test_math_ab_numerics.py
     try:
         subprocess.run(cmd, check=True, capture_output=True, timeout=300)
     except Exception:

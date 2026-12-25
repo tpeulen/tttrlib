@@ -47,6 +47,10 @@ _INCLUDES = [
     os.path.join(_ROOT, "modules", "util", "include"),
 ]
 
+# On Windows the program carries its C++ runtime: the one a conda environment puts on PATH need
+# not be that of the compiler, and the program then ends before main (0xC0000139).
+_STATIC = ["-static"] if os.name == "nt" else []
+
 _harness_path = None
 _harness_error = None
 
@@ -65,7 +69,7 @@ def _harness():
     import tempfile
     out_dir = tempfile.mkdtemp(prefix="tttrlib_ab_numerics_")
     exe = os.path.join(out_dir, "ab_numerics_harness")
-    cmd = [cxx, "-std=c++17", "-O2"] + [f"-I{p}" for p in _INCLUDES] + [_HARNESS_SRC, "-o", exe]
+    cmd = [cxx, "-std=c++17", "-O2"] + [f"-I{p}" for p in _INCLUDES] + [_HARNESS_SRC, *_STATIC, "-o", exe]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
         _harness_error = "harness failed to compile:\n" + proc.stderr[-2000:]

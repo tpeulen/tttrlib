@@ -829,7 +829,9 @@ class TestUtilAgainstPython(unittest.TestCase):
         inc_core = os.path.join(_ROOT, "modules", "core", "include")
         hist_cpp = os.path.join(_ROOT, "modules", "core", "src", "Histogram.cpp")
         r = subprocess.run([cxx, "-std=c++17", "-O1", "-I", inc, "-I", inc_core,
-                            src, hist_cpp, "-o", cls.exe],
+                            src, hist_cpp,
+                            *(["-static"] if os.name == "nt" else []),  # "-static" on Windows: see _STATIC in misc/test_math_ab_numerics.py
+                            "-o", cls.exe],
                            capture_output=True, text=True)
         if r.returncode != 0:
             raise unittest.SkipTest("harness did not compile: " + r.stderr[-800:])

@@ -1996,7 +1996,7 @@ jobs:
           MMFDB_DIC_DIR: ${{ github.workspace }}/.mmfdb/src/mmfdb/data
           MMFDB_REQUIRED: "1"
         run: |
-          conda install -y -c ./conda-bld/ -c conda-forge "python=${{ matrix.python }}" tttrlib pytest scipy
+          conda install -y -c ./conda-bld/ -c conda-forge "python=${{ matrix.python }}" tttrlib pytest scipy pillow
           # See the pip jobs: one group's crash must not hide the others.
           python test/run_suite.py -v --tb=short
 
@@ -2041,7 +2041,7 @@ jobs:
           MMFDB_DIC_DIR: ${{ github.workspace }}/.mmfdb/src/mmfdb/data
           MMFDB_REQUIRED: "1"
         run: |
-          conda install -y -c ./conda-bld/ -c conda-forge "python=${{ matrix.python }}" tttrlib pytest scipy
+          conda install -y -c ./conda-bld/ -c conda-forge "python=${{ matrix.python }}" tttrlib pytest scipy pillow
           # See the pip jobs: one group's crash must not hide the others.
           python test/run_suite.py -v --tb=short
 
@@ -2080,7 +2080,7 @@ jobs:
       - name: Create test environment and install
         run: |
           call conda create -n test python=%PYTHON_VERSION% -y -c conda-forge
-          call conda install -n test -y -c D:\a\tttrlib\tttrlib\conda-bld -c conda-forge python=%PYTHON_VERSION% tttrlib pytest pytest-reportlog scipy
+          call conda install -n test -y -c D:\a\tttrlib\tttrlib\conda-bld -c conda-forge python=%PYTHON_VERSION% tttrlib pytest pytest-reportlog scipy pillow
         shell: cmd
         env:
           PYTHON_VERSION: ${{ matrix.python }}
