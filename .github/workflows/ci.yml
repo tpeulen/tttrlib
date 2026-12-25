@@ -778,7 +778,10 @@ jobs:
       - name: Publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish "$(ls dist/tttrlib-*.tgz)" --access public
+        # a pre-release must not become what `npm install tttrlib` gives
+        run: >
+          npm publish "$(ls dist/tttrlib-*.tgz)" --access public
+          --tag ${{ github.event.release.prerelease && 'next' || 'latest' }}
 
   # ── ImageJ/Fiji plugin: build per-OS JNI native, assemble & release the JAR ──
 
@@ -971,8 +974,10 @@ jobs:
       # appends a version instead of dropping the site's history. `file:` selects
       # the local uploader; the upload directory must be ABSOLUTE — a relative one
       # is resolved against Fiji.app and silently writes into the install itself.
+      # The site has one channel, which every Fiji that follows it installs
+      # from, so pre-releases stay out of it.
       - name: Publish to the Fiji update site
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' && !github.event.release.prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -2236,8 +2241,10 @@ jobs:
             VERSION="${GITHUB_REF_NAME#v}"
             echo "DOCS_VERSION=${VERSION}" >> "$GITHUB_ENV"
             echo "DOCS_LABEL=tttrlib ${VERSION}" >> "$GITHUB_ENV"
-            echo "DOCS_IS_STABLE=true" >> "$GITHUB_ENV"
-            echo "DOCS_DEPLOY_STABLE=true" >> "$GITHUB_ENV"
+            # a pre-release gets its own version, "stable" stays where it is
+            STABLE=${{ !github.event.release.prerelease }}
+            echo "DOCS_IS_STABLE=${STABLE}" >> "$GITHUB_ENV"
+            echo "DOCS_DEPLOY_STABLE=${STABLE}" >> "$GITHUB_ENV"
           elif [ "${{ github.ref }}" = "refs/heads/main" ]; then
             echo "DOCS_VERSION=stable" >> "$GITHUB_ENV"
             echo "DOCS_LABEL=stable" >> "$GITHUB_ENV"
@@ -2488,6 +2495,6 @@ jobs:
           conda install -y anaconda-client -c conda-forge
           anaconda --token ${{ secrets.ANACONDA_TOKEN }} upload \
             --user tpeulen \
-            --label main \
+            --label ${{ github.event.release.prerelease && 'rc' || 'main' }} \
             --force \
             conda-bld/*/tttrlib-*.conda

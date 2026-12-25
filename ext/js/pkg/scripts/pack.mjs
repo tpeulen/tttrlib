@@ -57,7 +57,14 @@ function versionFromPyproject() {
   const text = fs.readFileSync(path.join(REPO_ROOT, 'pyproject.toml'), 'utf8');
   const m = /\nversion\s*=\s*"([^"]+)"/.exec(text);
   if (!m) throw new Error('pack: no version in pyproject.toml');
-  return m[1];
+  return semver(m[1]);
+}
+
+// npm takes semantic versions only: 0.27.0a1 is 0.27.0-alpha.1 there.
+function semver(version) {
+  const m = /^(\d+\.\d+\.\d+)(?:(a|b|rc)(\d+))?$/.exec(version);
+  if (!m) throw new Error(`pack: cannot express version ${version} for npm`);
+  return m[2] ? `${m[1]}-${{ a: 'alpha', b: 'beta', rc: 'rc' }[m[2]]}.${m[3]}` : m[1];
 }
 
 function copyDir(src, dst) {
