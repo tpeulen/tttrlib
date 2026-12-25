@@ -1,5 +1,6 @@
 """
-Generic ISM reconstruction pipeline using tttrlib only.
+ISM reconstruction of a PTU file
+================================
 
 This script loads a PTU file via tttrlib, constructs a CLSMImage with
 split_by_channel=True (so that detector elements are exposed as frames),
