@@ -70,14 +70,17 @@ std::vector<double> pch_single_species(
  * \param k_max largest photon count
  * \param brightness molecular brightness per particle
  * \param avg_n mean number of particles referenced to V0 = 4 pi w0^3 (= 6.383 N_PSF; see the file note)
- * \param max_n maximum particle number for Poisson summation
+ * \param max_n largest particle number of the Poisson sum; negative (default): the sum over
+ *        any number of particles, from the recursion of the compound Poisson distribution
  */
 std::vector<double> pch_open_system(
-    int k_max, double brightness, double avg_n, int max_n = 30
+    int k_max, double brightness, double avg_n, int max_n = -1
 );
 
 /*!
- * \brief P(k) for a mixture of species via convolution.
+ * \brief P(k) for a mixture of independent species, each an open system.
+ *
+ * Summed over any number of particles (see pch_open_system).
  *
  * \param k_max largest photon count
  * \param brightnesses per-species brightness values

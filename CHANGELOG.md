@@ -21,6 +21,10 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+- **Fixed: `pch_open_system` and `pch_mixture` have no limit on the number of molecules.** The sum over
+  the occupancy ended at 30 molecules per species, so the histogram lost 1 % of its norm at a mean
+  of 20 and 45 % at 30. The recursion of the compound Poisson distribution is exact and faster;
+  `max_n` still cuts the sum when it is given (default now -1: no limit).
 - **Fixed: the lifetime gamma of `auto_calibrate` counted bursts of no FRET population as one more
   population.** `gamma_from_lifetime` treated the label -1 (donor-only, acceptor-only, noise) like a
   population, so acceptor-only bursts with a lifetime entered gamma: 0.59 instead of 0.80 with one

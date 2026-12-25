@@ -100,6 +100,21 @@ class TestPchOpenSystemAgainstTheCompoundPoissonModel(unittest.TestCase):
                 ref = self._pgf_reference(k_max, eps, n)
                 np.testing.assert_allclose(got, ref, rtol=1e-4, atol=1e-10)
 
+    def test_no_limit_on_the_number_of_molecules(self):
+        """The sum over the occupancy ended at 30 molecules: 45 % of the norm was lost at N = 30."""
+        for eps, n in [(0.8, 30.0), (0.5, 100.0), (0.05, 3000.0)]:
+            with self.subTest(brightness=eps, avg_n=n):
+                ref = self._pgf_reference(80, eps, n)
+                for got in (tttrlib.pch_open_system(80, eps, n), tttrlib.pch_mixture(80, [eps], [n])):
+                    np.testing.assert_allclose(got, ref, rtol=2e-3, atol=1e-7)
+                    self.assertAlmostEqual(sum(got), 1.0, places=9)
+        # P(0) itself is far below the smallest double here
+        p, k = np.array(tttrlib.pch_open_system(2000, 0.5, 20000.0)), np.arange(2001)
+        self.assertAlmostEqual(p.sum(), 1.0, places=9)
+        self.assertAlmostEqual((p * k).sum() / (20000 * 0.5 * np.sqrt(2 * np.pi) / 16), 1.0, places=6)
+        cut = np.array(tttrlib.pch_open_system(40, 0.8, 1.5, 30))
+        np.testing.assert_allclose(tttrlib.pch_open_system(40, 0.8, 1.5), cut, rtol=1e-9, atol=1e-14)
+
     def test_analytic_moments_and_the_3dg_gamma_factor(self):
         """E[k] = N eps gamma_1 with gamma_1 = int x^2 e^{-2x^2} dx = sqrt(2 pi)/16;
         Mandel Q = (Var - E)/E = eps gamma_2/gamma_1 = eps / (2 sqrt 2)."""

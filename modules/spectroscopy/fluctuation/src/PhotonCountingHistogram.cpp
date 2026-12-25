@@ -65,9 +65,41 @@ static double poisson_pmf(int k, double lam) {
                     - std::lgamma(static_cast<double>(k) + 1.0));
 }
 
+// P(k) of independent species with Poisson-distributed molecule numbers, summed over any
+// number of molecules. The generating function is exp(sum_s N_s (g_s(z) - 1)), whose
+// derivative gives k P(k) = sum_{j=1..k} j w_j P(k-j) with w_j = sum_s N_s p1_s(j).
+static std::vector<double> compound_poisson(
+    int k_max, const std::vector<double>& brightnesses, const std::vector<double>& avg_numbers
+) {
+    const int len = k_max + 1;
+    std::vector<double> jw(len, 0.0), p(len, 0.0);
+    double log_p0 = 0.0;
+    for (size_t s = 0; s < brightnesses.size(); ++s) {
+        if (!(brightnesses[s] > 0.0 && avg_numbers[s] > 0.0)) continue;
+        const auto p1 = pch_single_species(k_max, brightnesses[s]);
+        for (int j = 1; j < len; ++j) jw[j] += avg_numbers[s] * j * p1[j];
+        log_p0 -= avg_numbers[s] * (1.0 - p1[0]);
+    }
+    // P(0) underflows for thousands of molecules: start at 1 and carry its logarithm
+    p[0] = 1.0;
+    for (int k = 1; k < len; ++k) {
+        double sum = 0.0;
+        for (int j = 1; j <= k; ++j) sum += jw[j] * p[k - j];
+        p[k] = sum / k;
+        if (p[k] > 1e200) {
+            const double scale = p[k];
+            log_p0 += std::log(scale);
+            for (int i = 0; i <= k; ++i) p[i] /= scale;
+        }
+    }
+    for (auto& v : p) v = v > 0.0 ? std::exp(std::log(v) + log_p0) : 0.0;
+    return p;
+}
+
 std::vector<double> pch_open_system(
     int k_max, double brightness, double avg_n, int max_n
 ) {
+    if (max_n < 0) return compound_poisson(k_max, {brightness}, {avg_n});
     const int len = k_max + 1;
     auto p1 = pch_single_species(k_max, brightness);
     std::vector<double> pk_tot(len, 0.0);
@@ -107,13 +139,7 @@ std::vector<double> pch_mixture(
         std::vector<double> p(len, 1.0);
         return p;
     }
-    std::vector<double> pk(len, 0.0);
-    pk[0] = 1.0;
-    for (size_t s = 0; s < brightnesses.size(); ++s) {
-        if (brightnesses[s] <= 0.0 || avg_numbers[s] <= 0.0) continue;
-        auto pj = pch_open_system(k_max, brightnesses[s], avg_numbers[s]);
-        pk = convolve(pk, pj, len);
-    }
+    std::vector<double> pk = compound_poisson(k_max, brightnesses, avg_numbers);
     // check finite
     bool ok = false;
     for (auto& v : pk) if (std::isfinite(v)) { ok = true; break; }
