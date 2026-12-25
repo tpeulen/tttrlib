@@ -3,8 +3,77 @@
 
 #include "Registry.h"
 #include <cmath>
+#include <stdexcept>
 
 namespace tttrlib {
+
+namespace {
+
+bool micro_overlap(const std::vector<std::pair<int, int>>& a,
+                   const std::vector<std::pair<int, int>>& b) {
+    for (const auto& x : a)
+        for (const auto& y : b)
+            if (x.first <= y.second && y.first <= x.second) return true;  // inclusive
+    return false;
+}
+
+/// A half-open phase window as one or two non-wrapping pieces of [0, period).
+std::vector<std::pair<double, double>> phase_pieces(
+    const std::vector<std::pair<double, double>>& ranges, double period) {
+    std::vector<std::pair<double, double>> out;
+    for (const auto& r : ranges) {
+        if (r.first <= r.second) {
+            out.push_back(r);
+        } else {
+            out.emplace_back(r.first, period);
+            out.emplace_back(0.0, r.second);
+        }
+    }
+    return out;
+}
+
+bool phase_overlap(const std::vector<std::pair<double, double>>& a,
+                   const std::vector<std::pair<double, double>>& b, double period) {
+    for (const auto& x : phase_pieces(a, period))
+        for (const auto& y : phase_pieces(b, period))
+            if (x.first < y.second && y.first < x.second) return true;  // half-open
+    return false;
+}
+
+}  // namespace
+
+bool TwoCDE::excitation_separated() const {
+    const auto& mic_d = stream_micro_time_ranges(DONOR_EXC);
+    const auto& mic_a = stream_micro_time_ranges(ACCEPTOR_EXC);
+    if (!mic_d.empty() && !mic_a.empty() && !micro_overlap(mic_d, mic_a)) return true;
+    const double period = get_alternation_period();
+    const auto& ph_d = stream_macro_phase_ranges(DONOR_EXC);
+    const auto& ph_a = stream_macro_phase_ranges(ACCEPTOR_EXC);
+    return period > 0.0 && !ph_d.empty() && !ph_a.empty() && !phase_overlap(ph_d, ph_a, period);
+}
+
+void TwoCDE::require_streams(int variant) const {
+    const char* const a = (variant == ALEX_2CDE) ? DONOR_EXC : DONOR;
+    const char* const b = (variant == ALEX_2CDE) ? ACCEPTOR_EXC : ACCEPTOR;
+    for (const char* name : {a, b}) {
+        try {
+            (void)stream_micro_time_ranges(name);
+        } catch (const std::runtime_error&) {
+            throw std::invalid_argument(
+                std::string("TwoCDE: the ") + name + " stream is not set (" +
+                (variant == ALEX_2CDE ? "set_donor_excitation / set_acceptor_excitation"
+                                      : "set_donor / set_acceptor") + ")");
+        }
+    }
+    if (variant == ALEX_2CDE && !excitation_separated())
+        throw std::invalid_argument(
+            "ALEX-2CDE needs the donor- and acceptor-excitation streams separated by "
+            "excitation: give each its PIE micro-time window(s) (donor excitation: all "
+            "detectors in the prompt window; acceptor excitation: acceptor detector(s) in "
+            "the delayed window) or its µs-ALEX alternation phase window(s) "
+            "(set_alternation). Detector channels alone do not separate excitation; "
+            "without excitation windows use FRET-2CDE.");
+}
 
 std::function<double(int, int64_t, int64_t)> TwoCDE::make_reducer(int variant, int kernel) const {
     const bool laplace = (kernel != GAUSSIAN);
@@ -94,12 +163,14 @@ void TwoCDE::compute(
     long long* bursts, int n_bursts, int n_cols,
     double tau, int variant, int kernel
 ) {
+    require_streams(variant);
     build_streams();
     build_kde(seconds_to_macro_ticks(tau), kernel);
     for_each_burst(bursts, n_bursts, n_cols, make_reducer(variant, kernel));
 }
 
 void TwoCDE::compute(double tau, int variant, int kernel) {
+    require_streams(variant);
     build_streams();
     build_kde(seconds_to_macro_ticks(tau), kernel);
     for_each_burst_from_filter(make_reducer(variant, kernel));
@@ -113,7 +184,7 @@ const char* const kKdeCdeEntry = R"JSON({
   "name": "kde_cde",
   "api": ["TwoCDE"],
   "label": "KDE 2CDE / ALEX-2CDE",
-  "summary": "Kernel-density estimate (Laplace or Gaussian) of donor/acceptor photon arrival times per burst (Tomov et al., 2012). A static burst scores ~100; dynamic bursts deviate.",
+  "summary": "Per-burst dynamics features from per-photon kernel-density estimates (Tomov et al., 2012). FRET-2CDE (donor vs acceptor detector under donor excitation) is ~10 for a static burst and rises with FRET dynamics; ALEX-2CDE (all detectors under donor excitation vs acceptor detector under acceptor excitation, separated by PIE micro-time or µs-ALEX phase windows) is ~0 for a constant brightness ratio and rises with acceptor blinking.",
   "operation_type": "burst_2cde",
   "data_format": "dstore",
   "row_grain": "burst",
@@ -123,7 +194,7 @@ const char* const kKdeCdeEntry = R"JSON({
       "tttr_photon_stream",
       "burst_selection"
     ],
-    "description": "Photon stream for per-photon arrival times and colours."
+    "description": "Photon stream, the bursts, and the excitation windows (PIE micro-time or µs-ALEX alternation phases) that separate donor from acceptor excitation; ALEX-2CDE is refused without them."
   },
   "outputs": {
     "columns": [
@@ -136,16 +207,17 @@ const char* const kKdeCdeEntry = R"JSON({
     "properties": {
       "kernel": {
         "type": "string",
-        "default": "gaussian",
+        "default": "laplace",
         "enum": [
-          "gaussian",
-          "laplace"
+          "laplace",
+          "gaussian"
         ]
       },
-      "bandwidth": {
+      "tau": {
         "type": "number",
-        "default": 0.05,
-        "minimum": 0.001
+        "default": 0.0001,
+        "minimum": 0.0,
+        "description": "Kernel time constant in seconds (Tomov et al.: 100 µs)."
       }
     }
   },

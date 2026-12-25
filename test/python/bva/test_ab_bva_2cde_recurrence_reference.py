@@ -58,9 +58,12 @@ def build_tttr(chan_per_burst, gap=1_000_000, macro_step=1):
         t += gap
         bounds.append((start, len(macro) - 1))
     d = tttrlib.TTTR()
+    # Channel 2 stands for acceptor-excitation photons (AexAem): they carry
+    # micro time 1 (the "delayed" PIE window), every other photon micro time 0,
+    # so ALEX-2CDE streams can be separated by excitation as the engine requires.
     d.append_events(
         np.asarray(macro, dtype=np.uint64),
-        np.zeros(len(macro), dtype=np.uint16),
+        (np.asarray(chan) == 2).astype(np.uint16),
         np.asarray(chan, dtype=np.int8),
         np.zeros(len(macro), dtype=np.int8),
         False, 0,
@@ -313,8 +316,8 @@ class TestTwoCdeAgainstFretbursts(unittest.TestCase):
         mask_dex = np.isin(chan, [0, 1])
         mask_aex = chan == 2
         eng = tttrlib.TwoCDE(d)
-        eng.set_donor_excitation([0, 1])
-        eng.set_acceptor_excitation([2])
+        eng.set_donor_excitation([0, 1], [(0, 0)])     # prompt (micro time 0)
+        eng.set_acceptor_excitation([2], [(1, 1)])     # delayed (micro time 1)
         eng.compute(bounds, 30.0, tttrlib.TwoCDE.ALEX_2CDE, tttrlib.TwoCDE.LAPLACE)
         kde_dex = self._kde(macro[mask_dex], 30.0, macro, "laplace")
         kde_aex = self._kde(macro[mask_aex], 30.0, macro, "laplace")

@@ -101,9 +101,12 @@ def build_tttr(chan_per_burst, gap=1_000_000):
         t += gap
         bounds.append((start, len(macro) - 1))  # inclusive stop
     d = tttrlib.TTTR()
+    # Channel 2 stands for acceptor-excitation photons (AexAem): they carry
+    # micro time 1 (the "delayed" PIE window), every other photon micro time 0,
+    # so ALEX-2CDE streams can be separated by excitation as the engine requires.
     d.append_events(
         np.asarray(macro, dtype=np.uint64),
-        np.zeros(len(macro), dtype=np.uint16),
+        (np.asarray(chan) == 2).astype(np.uint16),
         np.asarray(chan, dtype=np.int8),
         np.zeros(len(macro), dtype=np.int8),
         False, 0,
@@ -125,8 +128,9 @@ class TestTwoCDEParity(unittest.TestCase):
         k = tttrlib.TwoCDE.GAUSSIAN if kernel_name == "gaussian" else tttrlib.TwoCDE.LAPLACE
         eng = tttrlib.TwoCDE(d)
         if variant == "alex":
-            eng.set_donor_excitation(list(donor))
-            eng.set_acceptor_excitation(list(acceptor))
+            # PIE gating: donor excitation in micro time 0, acceptor excitation in 1
+            eng.set_donor_excitation(list(donor), [(0, 0)])
+            eng.set_acceptor_excitation(list(acceptor), [(1, 1)])
             eng.compute(bounds, tau_s, tttrlib.TwoCDE.ALEX_2CDE, k)
             mask_d = np.isin(chan, donor)
             mask_a = np.isin(chan, acceptor)

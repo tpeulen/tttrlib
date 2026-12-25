@@ -45,6 +45,18 @@ inline bool in_micro_ranges(int mt, const std::vector<std::pair<int, int>>& rang
     return false;
 }
 
+inline bool in_phase_ranges(double phase, const std::vector<std::pair<double, double>>& ranges) {
+    if (ranges.empty()) return true;  // no alternation gating
+    for (const auto& r : ranges) {
+        if (r.first <= r.second) {
+            if (phase >= r.first && phase < r.second) return true;
+        } else if (phase >= r.first || phase < r.second) {
+            return true;  // wraps around the end of the period
+        }
+    }
+    return false;
+}
+
 /**
  * @brief Laplace/Gaussian KDE of ``src`` timestamps evaluated at every entry of
  *        ``axis`` (both non-decreasing), bit-exact with the FRETBursts
@@ -123,9 +135,40 @@ BurstFeature::BurstFeature(std::shared_ptr<BurstFilter> burst_filter)
 void BurstFeature::set_stream(
     const std::string& name,
     const std::vector<int>& channels,
-    const std::vector<std::pair<int, int>>& micro_time_ranges
+    const std::vector<std::pair<int, int>>& micro_time_ranges,
+    const std::vector<std::pair<double, double>>& macro_phase_ranges
 ) {
-    streams_[name] = StreamDef{channels, micro_time_ranges};
+    streams_[name] = StreamDef{channels, micro_time_ranges, macro_phase_ranges, {}};
+}
+
+void BurstFeature::set_stream_channel_ranges(
+    const std::string& name, int channel, const std::vector<std::pair<int, int>>& ranges
+) {
+    auto it = streams_.find(name);
+    if (it == streams_.end() || !in_channels(channel, it->second.channels))
+        throw std::invalid_argument("BurstFeature: unknown stream or channel for detector gate");
+    it->second.channel_ranges[channel] = ranges;
+}
+
+void BurstFeature::set_alternation(double period_ticks, double offset_ticks) {
+    alternation_period_ = (std::isfinite(period_ticks) && period_ticks > 0.0) ? period_ticks : 0.0;
+    alternation_offset_ = std::isfinite(offset_ticks) ? offset_ticks : 0.0;
+}
+
+const std::vector<std::pair<int, int>>& BurstFeature::stream_micro_time_ranges(
+    const std::string& name) const {
+    auto it = streams_.find(name);
+    if (it == streams_.end())
+        throw std::runtime_error("BurstFeature: unknown stream '" + name + "'");
+    return it->second.micro_time_ranges;
+}
+
+const std::vector<std::pair<double, double>>& BurstFeature::stream_macro_phase_ranges(
+    const std::string& name) const {
+    auto it = streams_.find(name);
+    if (it == streams_.end())
+        throw std::runtime_error("BurstFeature: unknown stream '" + name + "'");
+    return it->second.macro_phase_ranges;
 }
 
 double BurstFeature::seconds_to_macro_ticks(double seconds) const {
@@ -142,6 +185,36 @@ void BurstFeature::build_streams() {
     kde_.clear();
     macro_all_.clear();
     if (!tttr_) return;
+    bool phase_gated = false;
+    for (const auto& kv : streams_) {
+        for (const auto& range : kv.second.micro_time_ranges) {
+            if (range.first < 0 || range.second < range.first)
+                throw std::invalid_argument(
+                    "BurstFeature: micro-time window endpoints must be nonnegative and ordered");
+        }
+        for (const auto& channel : kv.second.channel_ranges)
+            for (const auto& range : channel.second)
+                if (range.first < 0 || range.second < range.first)
+                    throw std::invalid_argument(
+                        "BurstFeature: detector micro-time window endpoints must be nonnegative and ordered");
+        if (kv.second.macro_phase_ranges.empty()) continue;
+        if (alternation_period_ <= 0.0)
+            throw std::invalid_argument(
+                "BurstFeature: stream '" + kv.first + "' has macro-phase windows but no "
+                "alternation period (set_alternation)");
+        for (const auto& range : kv.second.macro_phase_ranges) {
+            if (!std::isfinite(range.first) || !std::isfinite(range.second) ||
+                range.first < 0.0 || range.first >= alternation_period_ ||
+                range.second < 0.0 || range.second > alternation_period_ ||
+                range.first == range.second) {
+                throw std::invalid_argument(
+                    "BurstFeature: macro-phase window endpoints must lie within the "
+                    "alternation period and define a nonempty interval");
+            }
+        }
+        phase_gated = true;
+    }
+    const double period = alternation_period_;
     const int64_t n = static_cast<int64_t>(tttr_->size());
     macro_all_.resize(static_cast<size_t>(n));
 
@@ -154,9 +227,24 @@ void BurstFeature::build_streams() {
         const int mt = static_cast<int>(tttr_->get_micro_time_at(i));
         const int ch = static_cast<int>(tttr_->get_routing_channel_at(i));
         macro_all_[static_cast<size_t>(i)] = mac;
+        double phase = 0.0;
+        if (phase_gated) {
+            // preserve ticks beyond double precision for integral periods
+            if (period < 9007199254740992.0 && std::floor(period) == period) {
+                const auto integer_period = static_cast<int64_t>(period);
+                phase = std::fmod(static_cast<double>(mac % integer_period) +
+                                  std::fmod(alternation_offset_, period), period);
+            } else {
+                phase = std::fmod(static_cast<double>(mac) + alternation_offset_, period);
+            }
+            if (phase < 0.0) phase += period;
+        }
         for (const auto& kv : streams_) {
             const StreamDef& sd = kv.second;
-            if (in_channels(ch, sd.channels) && in_micro_ranges(mt, sd.micro_time_ranges)) {
+            const auto gate = sd.channel_ranges.find(ch);
+            if (in_channels(ch, sd.channels) && in_micro_ranges(mt, sd.micro_time_ranges)
+                && (gate == sd.channel_ranges.end() || in_micro_ranges(mt, gate->second))
+                && (!phase_gated || in_phase_ranges(phase, sd.macro_phase_ranges))) {
                 membership_[kv.first][static_cast<size_t>(i)] = 1;
                 timestamps_[kv.first].push_back(mac);
             }

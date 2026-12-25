@@ -107,9 +107,12 @@ fig.tight_layout()
 # acceptor-excitation photons (AexAem) are two more streams; a burst in which
 # the acceptor blinks off for part of the transit raises ALEX-2CDE well above
 # the ~0 of a burst whose Dex/Aex brightness ratio stays constant.
-# Simulate the streams as separate channels: 0/1 under donor excitation,
-# 2 = acceptor under acceptor excitation, with half the bursts blinking.
-macro2, chan2, bounds2, blink = [], [], [], []
+# PIE: donor-excitation photons arrive in the prompt micro-time window (0) on
+# the donor (0) and acceptor (1) detectors, acceptor-excitation photons in the
+# delayed window (1) on the acceptor detector; half the bursts blink. The
+# streams are separated by excitation (the micro-time windows) -- the engine
+# refuses an ALEX-2CDE whose streams are only different detectors.
+macro2, chan2, micro2, bounds2, blink = [], [], [], [], []
 t_offset = 0.0
 for i in range(120):
     n_dex = rng.poisson(120); n_aex = rng.poisson(120)
@@ -118,19 +121,21 @@ for i in range(120):
     if i % 2:                                          # acceptor dark in the second half
         t_a = t_a[t_a < 0.75e-3]
     ch_d = (rng.random(t_d.size) < 0.5).astype(np.int8)
-    tt = np.concatenate([t_d, t_a]); cc = np.concatenate([ch_d, np.full(t_a.size, 2, np.int8)])
+    tt = np.concatenate([t_d, t_a]); cc = np.concatenate([ch_d, np.ones(t_a.size, np.int8)])
+    mm = np.concatenate([np.zeros(t_d.size, np.uint16), np.ones(t_a.size, np.uint16)])
     order = np.argsort(tt)
     start = len(macro2)
     macro2.extend(((tt[order] + t_offset) / RES).astype(np.int64)); chan2.extend(cc[order])
+    micro2.extend(mm[order])
     bounds2.append((start, len(macro2) - 1)); blink.append(bool(i % 2))
     t_offset += 1.5e-3 + 10e-3
 macro2 = np.asarray(macro2, np.uint64); chan2 = np.asarray(chan2, np.int8)
 bounds2 = np.asarray(bounds2, np.int64); blink = np.asarray(blink)
-tttr2 = tttrlib.TTTR(macro2, np.zeros(macro2.size, np.uint16), chan2, np.zeros(macro2.size, np.int8))
+tttr2 = tttrlib.TTTR(macro2, np.asarray(micro2, np.uint16), chan2, np.zeros(macro2.size, np.int8))
 tttr2.header.set_macro_time_resolution(RES)
 alex = tttrlib.TwoCDE(tttr2)
-alex.set_donor_excitation([0, 1])
-alex.set_acceptor_excitation([2])
+alex.set_donor_excitation([0, 1], [(0, 0)])   # all detectors, prompt
+alex.set_acceptor_excitation([1], [(1, 1)])   # acceptor detector, delayed
 alex.compute(bounds2, tau, tttrlib.TwoCDE.ALEX_2CDE, tttrlib.TwoCDE.LAPLACE)
 alex_cde = np.asarray(alex.get_two_cde())
 print(f"ALEX-2CDE: steady {np.nanmean(alex_cde[~blink]):.1f}, blinking {np.nanmean(alex_cde[blink]):.1f}")

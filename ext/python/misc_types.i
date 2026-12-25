@@ -199,6 +199,16 @@ $result = swig::from($1);
 %template() std::pair<long long, long long>;
 #endif
 #ifndef TTTRLIB_TEMPLATES_IMPORTED
+%template(PairDouble) std::pair<double,double>;
+#else
+%template() std::pair<double,double>;
+#endif
+#ifndef TTTRLIB_TEMPLATES_IMPORTED
+%template(VectorPairDouble) std::vector<std::pair<double,double>>;
+#else
+%template() std::vector<std::pair<double,double>>;
+#endif
+#ifndef TTTRLIB_TEMPLATES_IMPORTED
 %template(VectorPairInt) std::vector<std::pair<int,int>>;
 #else
 %template() std::vector<std::pair<int,int>>;

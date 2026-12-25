@@ -33,9 +33,10 @@ class BurstFilter;  // forward declaration (BurstFilter.h included in the .cpp)
  * properties in one pass.
  *
  * The base provides the machinery shared by this family:
- *  - **named photon streams** defined by routing channels + (inclusive)
- *    micro-time windows (so polarisation-/spectrally-split detectors and PIE
- *    time gating are supported), via ::set_stream;
+ *  - **named photon streams** defined by routing channels, (inclusive)
+ *    micro-time windows and macro-time phase windows (so polarisation-/
+ *    spectrally-split detectors, PIE time gating and µs-ALEX alternation
+ *    gating are supported), via ::set_stream and ::set_alternation;
  *  - per-photon **stream membership** masks and the per-stream **timestamp
  *    subsets** (::build_streams);
  *  - an optional **kernel-density estimate** (KDE) of each stream evaluated at
@@ -69,14 +70,43 @@ public:
      * @brief Define (or redefine) a named photon stream.
      * @param name Stream key referenced by subclasses.
      * @param channels Routing channels belonging to the stream.
-     * @param micro_time_ranges Inclusive (start, stop) micro-time windows; an
-     *        empty list accepts every micro time.
+     * @param micro_time_ranges Inclusive (start, stop) micro-time windows (PIE);
+     *        an empty list accepts every micro time.
+     * @param macro_phase_ranges Half-open [start, stop) windows of the macro-time
+     *        phase within the alternation period (µs-ALEX), in macro-time ticks;
+     *        ``start > stop`` wraps around the end of the period. An empty list
+     *        accepts every phase. Needs ::set_alternation.
      */
     void set_stream(
         const std::string& name,
         const std::vector<int>& channels,
-        const std::vector<std::pair<int, int>>& micro_time_ranges = {}
+        const std::vector<std::pair<int, int>>& micro_time_ranges = {},
+        const std::vector<std::pair<double, double>>& macro_phase_ranges = {}
     );
+
+    /**
+     * @brief Apply detector-specific inclusive micro-time gates to a stream.
+     * The gates intersect the stream's excitation windows. A channel without
+     * gates (or given an empty list) accepts all micro times. Redefining the
+     * stream clears its detector gates; define the stream before setting them.
+     * @throws std::invalid_argument if the stream or channel is not defined.
+     */
+    void set_stream_channel_ranges(const std::string& name, int channel,
+                                   const std::vector<std::pair<int, int>>& ranges);
+
+    /**
+     * @brief The µs-ALEX alternation the macro-phase windows refer to.
+     * @param period_ticks Alternation period in macro-time ticks (<= 0: none).
+     * @param offset_ticks Shift added before folding: the phase of a photon is
+     *        ``(macro_time + offset) mod period``.
+     */
+    void set_alternation(double period_ticks, double offset_ticks = 0.0);
+
+    /// Alternation period in macro-time ticks (0 when none is set).
+    double get_alternation_period() const { return alternation_period_; }
+
+    /// Alternation offset in macro-time ticks.
+    double get_alternation_offset() const { return alternation_offset_; }
 
     /// Primary per-burst feature result (one value per burst; NaN where undefined).
     const std::vector<double>& get_result() const { return result_; }
@@ -108,6 +138,12 @@ protected:
 
     /// Per-photon KDE of a registered stream (valid after ::build_kde).
     const std::vector<double>& kde(const std::string& name) const;
+
+    /// Inclusive micro-time ranges a registered stream was given (empty: ungated).
+    const std::vector<std::pair<int, int>>& stream_micro_time_ranges(const std::string& name) const;
+
+    /// Macro-phase ranges a registered stream was given (empty: every phase).
+    const std::vector<std::pair<double, double>>& stream_macro_phase_ranges(const std::string& name) const;
 
     /// Macro time of every photon in the full stream (ascending).
     const std::vector<int64_t>& macro_all() const { return macro_all_; }
@@ -145,7 +181,11 @@ private:
     struct StreamDef {
         std::vector<int> channels;
         std::vector<std::pair<int, int>> micro_time_ranges;
+        std::vector<std::pair<double, double>> macro_phase_ranges;
+        std::map<int, std::vector<std::pair<int, int>>> channel_ranges;
     };
+    double alternation_period_ = 0.0;
+    double alternation_offset_ = 0.0;
     std::map<std::string, StreamDef> streams_;
     std::map<std::string, std::vector<uint8_t>> membership_;
     std::map<std::string, std::vector<int64_t>> timestamps_;
