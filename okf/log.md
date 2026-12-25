@@ -1,20 +1,26 @@
 # Bundle update log
 
-## 2026-11-24 — fit23 soft BIFL: an expected background count makes it a count prior
+## 2026-11-24 — fit23 count prior; the Fit2x layer renamed; the compatibility shim removed
 
 - Owner: "then fix fit23!" -- after fit23's soft BIFL, handed a real expected count, pushed gamma
   up (0.15 N gave 0.19-0.55). `DecayFitProblem.background_count` / pipeline `background_counts`
-  turns soft BIFL into a Poisson count prior (gamma then follows mu / N: 0.05, 0.15, 0.27 for
-  0.05, 0.15, 0.30 N); without a count the legacy term stays
-  (`modules/spectroscopy/decay/README.md`, "Soft BIFL in fit23").
-
-## 2026-11-24 — the Fit2x layer renamed; the compatibility shim removed
-
+  turns soft BIFL into the Poisson count prior PhotonMLE got the same day; without a count the
+  legacy term stays (`modules/spectroscopy/decay/README.md`, "Soft BIFL in fit23").
 - Owner: "too many adaptors, fit2x is legacy, rename and clean up": `DecayFitModelMle.cpp`,
   `MleDecayModelBase`, `fit_setup/mle`; `Fit2xCompat.py` and its test removed, its last users
   (`bench_decayfit23_ad.py`, `compare_flimkit_lifetime.py`, the imaging_mle notebook) ported to
   `DecayFit2` (identical fits); the docs' "Deprecated API" sections say removed. ChiSurf's
   `fit2x.py` became `decay_mle.py` (`DecayMLE`) the same day.
+
+## 2026-11-24 — PhotonMLE background count prior (soft BIFL of the photon fit)
+
+- Owner: "the r scatter fit for photonmle still does not work, do not get right scatter
+  corrected anisotropies for the HBDNA sample"; then "impl in tttrlib". `background_count_prior`
+  adds a Poisson prior on `gamma N` with mean `background_rate_khz` x burst duration; `fit_csr`
+  takes durations and `BurstPipeline.photon_mle` passes `duration_ms`. Simulated free-dye
+  background: free `gamma` p10-p90 0-0.56, with the prior 0.12-0.15 (true 0.15). Details and
+  the HBDNA numbers in `okf/design/photon-mle.md`; ChiSurf still has to set the option and the
+  buffer rate (its Burst MLE raises for soft BIFL with PhotonMLE).
 
 ## 2026-11-22 — tttrlib.BVA retired: BurstVariance is the burst variance
 
@@ -2651,6 +2657,7 @@ worth knowing before it is diagnosed as a lifetime bias. chisurf's
 - 2026-10-08 — SafePython CLSM uint32intensity anddeferredchannelmetadata rootfixes: parent/channel views no brightpixelwrap, explicitnarrowgetter/ABI retained; split/refill geometry consistent. Canonical51targetedcounter/layout/marker/lazy checks pass0.53s; oldRED18/4 and9/3 retained. ModuleREADME/algorithmregister/physicalvalidation updated; actualarm64/consumer GUIintegration belongsparent. No source/data algorithm rewrite.
 
 - 2026-10-20 — CLSM header-only PTU reads (T-20261020-CLSM-HDR): a frame marker emitted with the last line stop (merged record 4|2=6, or 4 then 2) lost frames and shifted line pairs onto fly-backs; Leica SP5 test file read as 1x7921x256. Header-derived PTU frame markers now add frame|stop, and the default routine pairs each start with its closing stop (stray stops ignored, open line closed at the frame record or the stop right after it). SP5 header-only: 230x256x256. Test: test/python/clsm/test_CLSM_frame_marker_with_line_stop.py.
+- 2026-10-29 — TIFF `imappend` (T-20261029-VIDEO-TIF): `append_tiff<T>()` (modules/io/image) appends one grayscale or RGB page as its own directory -- streaming TIFF writing for recordings that must not hold the stack in memory (chisurf Record's camera). A file created by appending is BigTIFF (a growing recording must not hit classic TIFF's 4 GiB offsets); an existing file keeps its format; no ImageJ description is written (pages read back unlabelled, "IYX"). Python `tttrlib.imappend` takes a 2-D gray or (h, w, 3) RGB page; the reader stays single-channel by design, so RGB pages are read by Pillow/viewers. Tests in test/python/misc/test_tiff.py.
 - 2026-11-05 — Fused burst pipeline (`modules/spectroscopy/burstpipeline`): `BurstPipeline` classifies each photon once, runs CUSUM/SPRT or the sliding window on the detector subset through one chunked cursor, evaluates ChiSurf's selection mask as runs, and writes the burst-table features and CSR per-burst decays; `fit()` fits the CSR rows in place on threads (fit23..26, tail); `StrictBackground` is ChiSurf's strict selection as streaming passes. Zero-copy owner-keeping views. DNA13bp_3 on home: native pass 0.54 s for 12 M photons, ChiSurf stages 34.0 -> 19.1 s, peak RSS 0.82 -> 0.65 GB, outputs bit-identical. PERF.md "Fused burst pipeline"; chisurf okf/architecture/fused-burst-pipeline.md.
 - 2026-11-16 — µs-ALEX alternation fold (owner: folding out the alternation should be the default way of processing ALEX data, in tttrlib and chisurf): header-only `modules/core/include/AlternationFold.h` (`from_windows` places slots in the gaps and centre-aligns unequal gates on a common window; `fold_with_phases`, `fold_macro_times`, `in_common_window`, `get_tick_scale`) and `TTTR::get_alternation_period` / `get_folded_macro_times`. Reproduces the BmrA numpy half-period fold exactly (+ one folded period of origin). The common window and dropping a burst's partial edge periods (done by chisurf's consumers) were both needed: without them a photon HMM of simulated static molecules found S≈0 states at ~3e5/s and ~1.5e4/s. Burst search/durations/count rates deliberately unfolded. doc/alex-alternation-fold.rst; consumers in chisurf okf/plugins/burst.md.
 - 2026-11-26 — Record encoders write in blocks (owner: improve PTU writing, chisurf live recording at 6 MHz): every `TTTR::write_*_events` called fwrite once per record -- the C runtime's stream lock per event, 47 ns/event streaming HHT3v2 on macOS arm64 (12 M events), ~60 ns on the TimeHarp PC (Windows). A `RecordBuffer` (64 KiB, memcpy) in TTTR.cpp, flushed on return (RecordStreamWriter's ftell sees every record) and before the SM trailer: 9-11 ns/event, records byte-identical (sha over 48 MB), tttrlib's writer tests unchanged (669 pass; the same 4 fail on the installed build). Remaining cost: the TTTR copy per chunk in RecordStreamWriter::write_chunk (~4 ns/event).
