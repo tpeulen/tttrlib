@@ -277,10 +277,17 @@ function makeOps(ctx) {
 
     // -- burst features -------------------------------------------------------
     'feature.new': (on, a) => {
-      const f = a[0] === 'bva' ? new tttrlib.BVA(a[1]) : new tttrlib.TwoCDE(a[1]);
+      const f = a[0] === 'bva' ? new tttrlib.BurstVariance(a[1]) : new tttrlib.TwoCDE(a[1]);
       // std::vector<int>, so Int32Array -- an Int8Array is refused.
-      f.set_donor(Int32Array.from(a[2]));
-      f.set_acceptor(Int32Array.from(a[3]));
+      const donor = Int32Array.from(a[2]);
+      const acceptor = Int32Array.from(a[3]);
+      if (a[0] === 'bva') {  // the proximity ratio: A = acceptor, B = donor
+        f.set_stream_a(acceptor);
+        f.set_stream_b(donor);
+      } else {
+        f.set_donor(donor);
+        f.set_acceptor(acceptor);
+      }
       f.__kind = a[0];
       return f;
     },
@@ -290,11 +297,12 @@ function makeOps(ctx) {
       const flat = BigInt64Array.from(a[0],
         (v) => (typeof v === 'bigint' ? v : BigInt(Math.round(v))));
       const bursts = { data: flat, shape: [flat.length / 2, 2] };
-      if (on.__kind === 'bva') on.compute_bursts(bursts, a[1], a[2]);
+      // photon slices, at least two of them, population SD
+      if (on.__kind === 'bva') on.compute_bursts(bursts, 0, a[1], 0, 0, 0, 1, 2, 0);
       else on.compute_bursts(bursts, a[1], 0, 0);
     },
     'feature.values': (on) =>
-      on.__kind === 'bva' ? on.get_proximity_ratio_mean() : on.get_two_cde(),
+      on.__kind === 'bva' ? on.get_mean() : on.get_two_cde(),
 
     // -- phasor ---------------------------------------------------------------
     'phasor.g': (on, a) => tttrlib.DecayPhasor.g(a[0], a[1], a[2], a[3]),

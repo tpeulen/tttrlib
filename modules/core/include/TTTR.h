@@ -889,7 +889,12 @@ public:
     /// Which record layout the header settled on, including the ones only the
     /// record stream reveals (a HydraHarp v1 HT3 that turns out to be
     /// SF-compressed). \see open_embedded.
-    int get_tttr_record_type() const { return tttr_record_type; }
+    /// Not every reader sets the member (a .pto file only fills the header), so
+    /// the header answers when it is unset.
+    int get_tttr_record_type() const {
+        return tttr_record_type >= 0 || header == nullptr
+            ? tttr_record_type : header->get_tttr_record_type();
+    }
 
     /*!
      * \brief Writes the TTTR data to a Photonscore ".photons" (D7) file.

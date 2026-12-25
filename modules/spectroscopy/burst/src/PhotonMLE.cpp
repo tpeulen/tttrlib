@@ -1155,10 +1155,11 @@ void PhotonMLE::Impl::fit_burst23(std::vector<Ph> &ph, PhotonMLEResult &res, lon
         if (free_tau) info = solver.minimize(x, &w); else solver.fix(0);
         if (free_gamma) { solver.free(1); info = solver.minimize(x, &w); }
     }
-    // fit23 reports from the model left by its last optimizer evaluation.
+    // As in fit23, the reported objective is that of the returned parameters: the optimizer's
+    // last evaluation is a line-search trial.
+    const double target = w.score(x);
     const double objective = decay_objective_score(fit_objective, w.counts.data(),
                                                     w.model.data(), nf, true);
-    const double target = w.score(x);
     x[1] = std::max(0.0, std::min(0.999, x[1]));
     if (info == 5 || x[0] < 0) x[0] = -1;
     for (int j = 0; j < 4; ++j) res.f64[j == 0 ? "tau" : j == 1 ? "gamma" : j == 2 ? "r0" : "rho"][b] = x[j];

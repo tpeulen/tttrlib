@@ -1,4 +1,10 @@
-"""Exact occupied-bin scoring must reproduce fit23's dense solver results."""
+"""Occupied-bin scoring must reproduce fit23's dense solver results.
+
+Both paths add the same terms in the same order; the dense one also adds the zeros of the empty
+bins. They are bit-identical unless the compiler fuses multiply and add, which it may do in one
+loop and not in the other (GCC for x86-64-v3): then the objective differs in its last digits and
+the minimum found from it accordingly.
+"""
 import numpy as np
 import pytest
 
@@ -32,6 +38,7 @@ def test_sparse_and_dense_fit23_match(monkeypatch, objective, soft, fixed_bg):
         out = fit.fit_many(p, data, 3, 2 * n, [3.0, 0.2, 0.38, 1.2], constraints)
         return [np.asarray(out.parameters), np.asarray(out.objective), np.asarray(out.results)]
 
-    expected, actual = run(1), run(0)
-    for a, b in zip(actual, expected):
-        np.testing.assert_array_equal(a, b)
+    (parameters, objectives, results), actual = run(1), run(0)
+    np.testing.assert_allclose(actual[1], objectives, rtol=1e-12)
+    np.testing.assert_allclose(actual[0], parameters, rtol=1e-6, atol=1e-9)
+    np.testing.assert_allclose(actual[2], results, rtol=1e-6, atol=1e-9)
