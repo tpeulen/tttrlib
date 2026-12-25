@@ -91,6 +91,71 @@ CONSTANTS = {
     r"^(CLSM_|SuperResMethod_|MARKER_POSITION_)": "imaging",
     r"^Sim(RecordFormat|Rng)": "simulation",
 }
+#: One line for names whose source has no comment that says what they are
+DESCRIPTIONS = {
+    "algorithms_json": "The registry entries of one capability as JSON; ``tttrlib.registry()`` gives them parsed.",
+    "bincount1D": "Counts of every value of an integer array, into an array the caller gives.",
+    "BitMask": "One bit per row: which rows of a column hold a value.",
+    "blind_irf_estimate_array": "Response function of every channel estimated from the decays alone; "
+                                "one column per channel, same shape out.",
+    "BurstFeatureExtractor": "Size, duration, rate and photons per channel of the bursts of a ``BurstFilter``.",
+    "compress_on_read_enabled": "True when macro times are compressed while a file is read (the default).",
+    "configure_openmp": "Sets the number of threads from the environment; returns the number in use.",
+    "CsvOptions": "How a CSV file is read: delimiter, quotes, header, precision, threads.",
+    "CsvWriteOptions": "How a CSV file is written: delimiter, quoting, number format, columns.",
+    "decay_fit23_model_curve": "The model of ``fit23`` for ``[tau, gamma, r0, rho]``, parallel then perpendicular.",
+    "detect_features": "Which vector instructions the processor has; use ``get_avx_enabled()``.",
+    "dfa_convolve": "Periodic decay of a rate spectrum convolved with a response, which may be shifted by a "
+                    "fraction of a bin.",
+    "dfa_convolved_decay": "``dfa_convolve`` with the method chosen by the library.",
+    "dfa_periodic_decay": "Decay of a rate spectrum under periodic excitation, rates per bin.",
+    "dfa_vv_vh_convolved": "``dfa_vv_vh_decay`` convolved with the response function.",
+    "dfa_vv_vh_decay": "Parallel and perpendicular decay for spectra of donor, FRET and rotation rates.",
+    "dirichlet_variates": "Dirichlet random numbers of the sampler of the hidden Markov model.",
+    "gamma_variates": "Gamma random numbers of the sampler of the hidden Markov model.",
+    "FretDimensionOutliers": "Bursts outside the physical range or the robust limits, per dimension.",
+    "FretPopulationSplit": "Bursts sorted into donor only, acceptor only and FRET populations.",
+    "GaussDataType": "Image, model and size, as the Gaussian fit of ``ImageLocalizer`` uses them.",
+    "get_avx_compiled": "True when this build contains code for AVX.",
+    "get_avx_enabled": "True when AVX is used on this computer.",
+    "get_fma_enabled": "True when FMA is used on this computer.",
+    "get_neon_compiled": "True when this build contains code for NEON.",
+    "get_neon_enabled": "True when NEON is used on this computer.",
+    "get_openmp_enabled": "True when this build uses several threads.",
+    "get_openmp_num_threads": "Number of threads.",
+    "HdbscanResult": "Labels, membership probabilities and persistence of ``hdbscan``.",
+    "histogram1D_range_double": "``histogram1D_double`` with equal bins from ``lo`` to ``hi``.",
+    "histogram2D_double": "Two-dimensional histogram of double values with given bin edges.",
+    "histogram2D_int": "Two-dimensional histogram of integers with given bin edges.",
+    "histogram2D_range_double": "Two-dimensional histogram with equal bins between two limits.",
+    "init_auto_compress_on_read": "Reads the setting for compressed macro times when the library is loaded.",
+    "is_false_value": "True for texts that switch a setting off, such as ``0`` or ``false``.",
+    "is_feature_enabled_by_env": "Value of a setting given as an environment variable.",
+    "localization": "Gaussian fit of a spot; use ``ImageLocalizer``.",
+    "make_bin_edges_double": "Bin edges with equal steps, linear or logarithmic.",
+    "max_tree_1d": "Component tree of a signal, one row ``[level, lo, hi, parent]`` per node.",
+    "OptsCluster": "Settings of the spot search: background, shape, number of peaks.",
+    "ResultsCluster": "Position, width, background and counts of a fitted spot.",
+    "PtoFileBase": "C++ base of ``PtoFile``.",
+    "safe_getenv": "Reads an environment variable.",
+    "SimDecay": "Micro-time distribution of a simulated species: lifetimes, pattern, response.",
+    "SimVectorGrid": "Field of vectors on a grid, such as the flow velocity in a simulation.",
+    "tttr_index_out_of_range": "Raises the error for a photon index beyond the end.",
+    "vector_CLSMFrame": "C++ list of frames.",
+    "vector_CLSMLine": "C++ list of lines.",
+    "vector_CLSMPixel": "C++ list of pixels.",
+}
+
+
+def description(name, module):
+    """The entry of DESCRIPTIONS, or of the function a typed variant belongs to."""
+    m = re.match(r"(.+)_(f64|u16)$", name)
+    if m and hasattr(module, m.group(1)):
+        kind = {"f64": "double precision", "u16": "16-bit integers"}[m.group(2)]
+        return f"``{m.group(1)}`` for images in {kind}."
+    return DESCRIPTIONS.get(name, "")
+
+
 #: C++ container templates and SWIG helpers: usable, but nothing to read about
 HELPER = re.compile(r"^(Vector|Map|Pair|Set|Shared|std_)|(Vector|Map|Pair|List)$|^SwigPy|^(cdata|memmove)$")
 
@@ -323,6 +388,9 @@ def write_reference(out_dir=None, xml_dir=None, module=None):
                 continue
             pages[page]["classes"].append(name)
             described = classes.get(name, {}).get("text") or _first_paragraph(obj.__doc__)
+            if not described and description(name, module):
+                described = classes.setdefault(name, {"text": "", "module": "", "html": "", "members": {}})["text"] = (
+                    description(name, module))
         elif inspect.isroutine(obj):
             if name.endswith("_swigregister"):
                 continue
@@ -330,6 +398,8 @@ def write_reference(out_dir=None, xml_dir=None, module=None):
             page = inline_page(name) if page == OTHER else page
             pages[page]["functions"].append(name)
             described = _first_paragraph(obj.__doc__) or functions.get(name, {}).get("text")
+            if not described and description(name, module):
+                described = functions.setdefault(name, {})["text"] = description(name, module)
         else:
             page = next((p for pattern, p in CONSTANTS.items() if re.search(pattern, name)), None)
             if page:
