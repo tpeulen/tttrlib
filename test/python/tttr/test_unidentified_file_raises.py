@@ -35,6 +35,7 @@ class TestUnidentifiedFileRaises(unittest.TestCase):
             "readme.md": "# Test data\n\nFiles of several instruments.\n" * 40,
             "table.csv": "time,counts\n" + "".join(f"{i},{i * 7 % 13}\n" for i in range(900)),
             "notes.txt": "d\u00e9tecteur vert, \u00b5s-ALEX, 20 \u00b0C\n" * 60,
+            "cyrillic.txt": "\u0442\u0435\u043a\u0441\u0442 \u043d\u0430 \u0440\u0443\u0441\u0441\u043a\u043e\u043c\n" * 60,
             "refs.bib": "@article{key2020,\n  title = {A title},\n}\n" * 80,
             "short.txt": "\nabcdefghijk",
         }

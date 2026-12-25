@@ -4,7 +4,9 @@
 #include "PluginHost.h"
 #include "io_fl.h"
 
+#include <cstring>
 #include <mutex>
+#include <vector>
 
 
 // ---------------------- Utility / File type ----------------------
@@ -152,8 +154,8 @@ bool isBH132File(const std::string& filename) {
 }
 
 namespace {
-/// Printable ASCII, white space and UTF-8 lead/continuation bytes only: a text file. A record
-/// stream has other control characters (zero bytes above all).
+/// Text: no control characters but white space, and mostly ASCII where the piece is short. A
+/// record stream has control characters all over (three of four bytes in a real SPC-QC file).
 bool is_text(const void* data, size_t n) {
     const unsigned char* c = static_cast<const unsigned char*>(data);
     size_t high = 0;
@@ -161,7 +163,7 @@ bool is_text(const void* data, size_t n) {
         if ((c[i] < 0x20 && (c[i] < 0x09 || c[i] > 0x0D)) || c[i] == 0x7F) return false;
         if (c[i] >= 0x80) ++high;
     }
-    return high * 2 < n;
+    return high * 2 < n || n >= 256;
 }
 }  // namespace
 
@@ -194,7 +196,11 @@ bool isBHSPCQCFile(const std::string& filename) {
     std::fclose(file);
     if (n == 0) return false;
     // The check below looks at records with bit 31 set, which plain text does not have.
-    if (is_text(&head, sizeof(head)) && is_text(records, n * sizeof(uint32_t))) return false;
+    // Header and records together: four bytes alone are too few to tell.
+    std::vector<unsigned char> start(sizeof(head) + n * sizeof(uint32_t));
+    std::memcpy(start.data(), &head, sizeof(head));
+    std::memcpy(start.data() + sizeof(head), records, n * sizeof(uint32_t));
+    if (is_text(start.data(), start.size())) return false;
     for (size_t i = 0; i < n; ++i) {
         const uint32_t rec = records[i];
         if ((rec & 0xF0000000u) == 0x80000000u && rec != 0x80000000u) return false;
