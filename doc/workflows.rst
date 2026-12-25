@@ -54,7 +54,7 @@ header, select the photons (:doc:`tttr-core`). Then:
      - ``CLSMSettings``, ``CLSMImage``
    * - Sharpen images (ISM, SOFI, SRRF)
      - :doc:`superres-guide`
-     - ``CLSMISM``, ``CLSMSuperRes``
+     - ``CLSMSuperRes``
    * - Localize single emitters
      - :doc:`localization-guide`
      - ``ImageLocalizer``, ``GaussianFitResult``

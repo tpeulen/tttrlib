@@ -3,8 +3,8 @@
   "domains": [
     {
       "name": "TTTR core and photon selections",
-      "source_pages": ["workflows.rst", "tttr-core.rst", "tttr.rst"],
-      "html_pages": ["workflows.html", "tttr-core.html", "tttr.html"],
+      "source_pages": ["workflows.rst", "tttr-core.rst", "reference/core.rst"],
+      "html_pages": ["workflows.html", "tttr-core.html", "reference/core.html"],
       "examples": [
         "examples/beginner/plot_01_reading_files.py",
         "examples/beginner/plot_03_selections.py",
@@ -17,8 +17,8 @@
     },
     {
       "name": "Selections, masks, and ranges",
-      "source_pages": ["workflows.rst", "tttr-core.rst", "burst-analysis.rst"],
-      "html_pages": ["workflows.html", "tttr-core.html", "burst-analysis.html"],
+      "source_pages": ["workflows.rst", "tttr-core.rst", "burst-analysis.rst", "reference/core.rst"],
+      "html_pages": ["workflows.html", "tttr-core.html", "burst-analysis.html", "reference/core.html"],
       "examples": [
         "examples/beginner/plot_03_selections.py",
         "examples/single_molecule/plot_burstfilter_with_selection.py",
@@ -42,8 +42,8 @@
     },
     {
       "name": "Single-molecule burst analysis",
-      "source_pages": ["workflows.rst", "burst-analysis.rst", "single_molecule.rst"],
-      "html_pages": ["workflows.html", "burst-analysis.html", "single_molecule.html"],
+      "source_pages": ["workflows.rst", "burst-analysis.rst", "burst-pipeline.rst", "reference/burst.rst", "reference/core.rst"],
+      "html_pages": ["workflows.html", "burst-analysis.html", "burst-pipeline.html", "reference/burst.html", "reference/core.html"],
       "examples": [
         "examples/single_molecule/plot_01_burst_analysis.py",
         "examples/single_molecule/plot_burst_analysis_with_filter.py",
@@ -51,23 +51,23 @@
         "examples/single_molecule/plot_complete_burst_analysis_pipeline.py",
         "examples/single_molecule/plot_fret_burst_analysis.py"
       ],
-      "symbols": ["BurstFilter", "BurstFeatureExtractor", "TTTRRange", "TTTRSelection"]
+      "symbols": ["BurstFilter", "BurstPipeline", "BurstFeatureExtractor", "TTTRRange", "TTTRSelection"]
     },
     {
       "name": "Photon Distribution Analysis",
-      "source_pages": ["workflows.rst", "pda-guide.rst"],
-      "html_pages": ["workflows.html", "pda-guide.html", "modules/pda.html"],
+      "source_pages": ["workflows.rst", "pda-guide.rst", "reference/pda.rst"],
+      "html_pages": ["workflows.html", "pda-guide.html", "modules/pda.html", "reference/pda.html"],
       "examples": [
         "examples/single_molecule/plot_pda_synthetic.py",
         "examples/single_molecule/plot_single_molecule_pda_1.py",
         "examples/single_molecule/plot_single_molecule_pda_2.py"
       ],
-      "symbols": ["Pda", "PdaCallback", "PDA_DEFAULT", "PDA_OPTIMIZED"]
+      "symbols": ["Pda", "PdaCallback", "PdaBurstLikelihood", "PDA_DEFAULT", "PDA_OPTIMIZED"]
     },
     {
       "name": "FCS and correlation",
-      "source_pages": ["workflows.rst", "fcs-correlation.rst"],
-      "html_pages": ["workflows.html", "fcs-correlation.html", "modules/fcs.html", "modules/correlation.html"],
+      "source_pages": ["workflows.rst", "fcs-correlation.rst", "reference/fcs.rst"],
+      "html_pages": ["workflows.html", "fcs-correlation.html", "modules/correlation.html", "reference/fcs.html"],
       "examples": [
         "examples/correlation/plot_normal_correlation.py",
         "examples/correlation/plot_full_correlation.py",
@@ -76,7 +76,7 @@
         "examples/correlation/plot_confocor3_two_ch_correlation.py",
         "examples/image_correlation/plot_imaging_ics_tttrlib.py"
       ],
-      "symbols": ["Correlator", "CorrelatorPhotonStream"]
+      "symbols": ["Correlator", "CorrelatorPhotonStream", "FfcsFilter"]
     },
     {
       "name": "Image correlation spectroscopy",
@@ -92,8 +92,8 @@
     },
     {
       "name": "CLSM, FLIM, and image analysis",
-      "source_pages": ["workflows.rst", "clsm-flim-guide.rst", "imaging.rst"],
-      "html_pages": ["workflows.html", "clsm-flim-guide.html", "imaging.html", "modules/imaging.html", "modules/imaging_mle.html"],
+      "source_pages": ["workflows.rst", "clsm-flim-guide.rst", "superres-guide.rst", "reference/imaging.rst"],
+      "html_pages": ["workflows.html", "clsm-flim-guide.html", "superres-guide.html", "modules/imaging.html", "reference/imaging.html"],
       "examples": [
         "examples/beginner/plot_05_microscopy.py",
         "examples/flim/plot_read_clsm_data.py",
@@ -119,7 +119,7 @@
     },
     {
       "name": "Image localization",
-      "source_pages": ["workflows.rst", "localization-guide.rst"],
+      "source_pages": ["workflows.rst", "localization-guide.rst", "reference/imaging.rst"],
       "html_pages": ["workflows.html", "localization-guide.html", "auto_examples/microscopy_localization/plot_image_localization.html"],
       "examples": [
         "examples/microscopy_localization/plot_image_localization.py"
@@ -128,8 +128,8 @@
     },
     {
       "name": "Phasor and mean-lifetime analysis",
-      "source_pages": ["workflows.rst", "clsm-flim-guide.rst", "fit-guide.rst"],
-      "html_pages": ["workflows.html", "clsm-flim-guide.html", "fit-guide.html"],
+      "source_pages": ["workflows.rst", "clsm-flim-guide.rst", "fit-guide.rst", "reference/decay.rst", "reference/imaging.rst"],
+      "html_pages": ["workflows.html", "clsm-flim-guide.html", "fit-guide.html", "reference/decay.html", "reference/imaging.html"],
       "examples": [
         "examples/flim/plot_phasor.py",
         "examples/flim/plot_mean_lifetime.py",
@@ -140,8 +140,8 @@
     },
     {
       "name": "Fluorescence decay and fitting",
-      "source_pages": ["workflows.rst", "fit-guide.rst"],
-      "html_pages": ["workflows.html", "fit-guide.html", "modules/decay.html"],
+      "source_pages": ["workflows.rst", "fit-guide.rst", "reference/decay.rst"],
+      "html_pages": ["workflows.html", "fit-guide.html", "modules/decay.html", "reference/decay.html"],
       "examples": [
         "examples/fluorescence_decay/plot_decay_fit_interface.py",
         "examples/fluorescence_decay/plot_fit23.py",
@@ -172,6 +172,46 @@
         "DecayConvolution",
         "DecayPhasor"
       ]
+    },
+    {
+      "name": "Accurate FRET",
+      "source_pages": ["accurate-fret.rst"],
+      "html_pages": ["accurate-fret.html"],
+      "examples": [
+        "examples/single_molecule/plot_fret_burst_analysis.py"
+      ],
+      "symbols": ["accurate_fret", "corrected_es"]
+    },
+    {
+      "name": "Dynamics within a burst",
+      "source_pages": ["hmm-bva.rst", "hmm-state-decoding.rst", "reference/hmm.rst", "reference/burst.rst"],
+      "html_pages": ["hmm-bva.html", "hmm-state-decoding.html", "reference/hmm.html", "reference/burst.html"],
+      "examples": [
+        "examples/single_molecule/plot_burst_variance.py",
+        "examples/single_molecule/plot_hmm_analysis.py",
+        "examples/single_molecule/plot_hmm_state_channels.py"
+      ],
+      "symbols": ["HMM", "HmmEmissionSpec", "BurstVariance", "TwoCDE"]
+    },
+    {
+      "name": "Live analysis",
+      "source_pages": ["live-analysis.rst", "reference/streaming.rst"],
+      "html_pages": ["live-analysis.html", "reference/streaming.html"],
+      "examples": [
+        "examples/streaming/plot_streaming_bursts.py",
+        "examples/streaming/plot_streaming_correlation.py",
+        "examples/streaming/plot_streaming_flim.py"
+      ],
+      "symbols": ["StreamingBurstAnalyzer", "StreamingCorrelator", "StreamingCLSMImage", "StreamingDecayHistogram", "StreamingPhasor"]
+    },
+    {
+      "name": "Detector setup and TAC linearization",
+      "source_pages": ["detector-setup.rst", "tac-linearization.rst"],
+      "html_pages": ["detector-setup.html", "tac-linearization.html"],
+      "examples": [
+        "examples/single_molecule/plot_reference_decay_linearization.py"
+      ],
+      "symbols": ["setup_detectors", "ReferenceDecayLinearization"]
     }
   ]
 }
