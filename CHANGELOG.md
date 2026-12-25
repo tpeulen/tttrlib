@@ -25,6 +25,9 @@
   had no such object. Test: `test/python/test_pto_table_write.py`.
 - **Changed: `TTTR(path, type)` raises for a file that does not exist**, as `TTTR(path)` already did;
   it printed a warning and gave a stream without events.
+- **Fixed: iterating a `CLSMImage` ends after its last frame.** `for frame in image` and `image[n]`
+  beyond the frames read past the end and crashed; `image[n]` now raises `IndexError`. Test:
+  `test/python/clsm/test_CLSM_frame_access.py`.
 - **Fixed: a PicoHarp (Leica SP8) image from a slice, a copy, a sum or a .pto file has its frames.**
   The record type, by which `CLSMImage` finds the PicoHarp markers, was lost in a selection,
   uninitialised in a copy and unset by the .pto reader; the image had 0 frames.

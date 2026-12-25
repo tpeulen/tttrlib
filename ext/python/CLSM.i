@@ -181,24 +181,11 @@ TTTRLIB_NOGIL(CLSMImage::CLSMImage) // filling constructor calls fill() (src/CLS
     }
 
     CLSMFrame* __getitem__(int i) {
-        if (i >= $self->size()){
+        const int n = static_cast<int>($self->size());
+        if (i < 0) i += n;
+        if (i < 0 || i >= n){
             myErr = 1;
             return 0;
-        }
-        if (i < 0) {
-            i = $self->size() + i;
-        }
-        return (*($self))[i];
-    }
-
-    // Explicit frame accessor to allow Python wrapper to bypass overridden __getitem__
-    CLSMFrame* frame_at(int i) {
-        if (i >= $self->size()){
-            myErr = 1;
-            return 0;
-        }
-        if (i < 0) {
-            i = $self->size() + i;
         }
         return (*($self))[i];
     }

@@ -16,6 +16,7 @@
 #include <vector>
 #include <utility>
 #include <algorithm> // Required for std::any_of
+#include <stdexcept>
 
 #include <cstring>
 #include <complex>
@@ -1260,8 +1261,13 @@ public:
         return static_cast<int>(channel_offsets[static_cast<size_t>(ch)]);
     }
 
-    // Flat frame accessor (for Python to bypass custom __getitem__ if needed)
-    CLSMFrame* frame_at(unsigned int i_frame) {
+    /// The frame at a flat index over all channels; negative counts from the end.
+    /// Throws std::out_of_range beyond the frames.
+    CLSMFrame* frame_at(int i_frame) {
+        const int n = static_cast<int>(frames.size());
+        if (i_frame < 0) i_frame += n;
+        if (i_frame < 0 || i_frame >= n)
+            throw std::out_of_range("CLSMImage: frame index out of range");
         materialize_pixel_handles();
         return frames[i_frame];
     }

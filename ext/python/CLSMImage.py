@@ -120,8 +120,12 @@ class _ChannelSlice(object):
 def __getitem__(self, idx):
     if isinstance(idx, int) and int(self.n_channels) > 1:
         return self._ChannelSlice(self, idx)
-    # Fallback to flat frame access
-    return self.frame_at(int(idx))
+    # Fallback to flat frame access. IndexError ends "for frame in image".
+    n = len(self)
+    idx = int(idx)
+    if not -n <= idx < n:
+        raise IndexError("frame index out of range")
+    return self.frame_at(idx)
 
 def __getattr__(self, item):
     """

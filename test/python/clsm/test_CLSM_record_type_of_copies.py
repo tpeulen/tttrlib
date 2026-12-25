@@ -18,11 +18,11 @@ PICOHARP_T3 = 5
 
 def test_copies_and_selections_keep_the_record_type():
     header_only = tttrlib.TTTR()
-    header_only.header.set_tttr_record_type(PICOHARP_T3)
+    header_only.header.tttr_record_type = PICOHARP_T3
     assert header_only.get_tttr_record_type() == PICOHARP_T3
     data = tttrlib.TTTR(np.arange(10, dtype=np.uint64), np.zeros(10, dtype=np.uint16),
                         np.zeros(10, dtype=np.int8), np.zeros(10, dtype=np.int8))
-    data.header.set_tttr_record_type(PICOHARP_T3)
+    data.header.tttr_record_type = PICOHARP_T3
     for other in (data[:10], data[2:5], tttrlib.TTTR(data), data + data):
         assert other.get_tttr_record_type() == PICOHARP_T3
 
