@@ -582,7 +582,7 @@ namespace {
 const char* const kFit23Entry = R"JSON({
   "name": "fit23",
   "operation_type": "tcspc_fitting",
-  "api": ["DecayFit2", "DecayFit23", "Fit23"],
+  "api": ["DecayFit2"],
   "n_patterns": 0,
   "label": "Single lifetime + anisotropy (Fit23)",
   "summary": "Poisson MLE of one fluorescence lifetime with time-resolved anisotropy.",
@@ -677,7 +677,7 @@ const char* const kFit23Entry = R"JSON({
 const char* const kFit24Entry = R"JSON({
   "name": "fit24",
   "operation_type": "tcspc_fitting",
-  "api": ["DecayFit24", "Fit24"],
+  "api": ["DecayFit2"],
   "n_patterns": 0,
   "label": "Bi-exponential (Fit24)",
   "summary": "Poisson MLE of two lifetimes with a mixing fraction, scatter and a constant offset.",
@@ -782,7 +782,7 @@ const char* const kFit24Entry = R"JSON({
 const char* const kFit25Entry = R"JSON({
   "name": "fit25",
   "operation_type": "tcspc_fitting",
-  "api": ["DecayFit25", "Fit25"],
+  "api": ["DecayFit2"],
   "n_patterns": 0,
   "label": "Best of four fixed lifetimes (Fit25)",
   "summary": "Selects which of four fixed lifetimes best describes the decay.",
@@ -904,7 +904,7 @@ const char* const kFit25Entry = R"JSON({
 const char* const kFit26Entry = R"JSON({
   "name": "fit26",
   "operation_type": "tcspc_fitting",
-  "api": ["DecayFit26", "Fit26"],
+  "api": ["DecayFit2"],
   "n_patterns": 2,
   "label": "Two-pattern mixture (Fit26)",
   "summary": "Fits the mixing fraction between two fixed reference patterns.",

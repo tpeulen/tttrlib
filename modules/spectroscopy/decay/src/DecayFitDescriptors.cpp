@@ -148,7 +148,7 @@ const char* const kTcspcCalibrationEntry = R"JSON({
 const char* const kMleGreenEntry = R"JSON({
   "name": "mle_green",
     "method": "fit",
-    "api": ["DecayFit2", "DecayFit23", "Fit23"],
+    "api": ["DecayFit2"],
   "label": "MLE lifetime fitting (green channel)",
   "summary": "Burst-wise maximum-likelihood estimation of fluorescence lifetime and anisotropy on the green (donor) detector channel using the MLE decay models. Failed fits produce NaN in all result columns and MLE Fitted = 0.",
   "operation_type": "burst_lifetime_fitting",
@@ -254,7 +254,7 @@ const char* const kMleGreenEntry = R"JSON({
 const char* const kMleRedEntry = R"JSON({
   "name": "mle_red",
     "method": "fit",
-    "api": ["DecayFit2", "DecayFit23", "Fit23"],
+    "api": ["DecayFit2"],
   "label": "MLE lifetime fitting (red channel)",
   "summary": "Burst-wise MLE on the red (acceptor) detector channel. Same contract as mle_green.",
   "operation_type": "burst_lifetime_fitting",
