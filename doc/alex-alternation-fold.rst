@@ -127,15 +127,19 @@ sort and permute the photon attributes with them.
 Example
 -------
 
+.. snippet-setup
+
+   example_data("sm/cal1/001_60g_25r_cal1_cy3b_8_18_33bp_atto647n.sm", "alex.sm")
+
 .. code-block:: python
 
-   import numpy as np
    import tttrlib
 
-   t = tttrlib.TTTR("measurement_alex.ptu")       # after alex_to_microtime
-   print(t.get_alternation_period())              # e.g. 8000; 0 for TCSPC data
+   t = tttrlib.TTTR("alex.sm")
+   t.alex_to_microtime(8000, 0)      # the micro time is now the phase in the period
+   # start and stop of the donor window, then of the acceptor window, in clock ticks
    fold = tttrlib.AlternationFold.from_windows(8000, [4616, 7784, 280, 3800])
-   folded = np.asarray(t.get_folded_macro_times(fold))
+   folded = t.get_folded_macro_times(fold)
    seconds_per_tick = t.header.macro_time_resolution * fold.tick_scale
 
 ChiSurf applies the fold by default to ALEX data in its H2MM, Gopich--Szabo,

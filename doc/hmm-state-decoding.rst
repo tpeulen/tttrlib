@@ -17,6 +17,17 @@ well-separated states while erasing ambiguous and short-lived ones.
    :local:
    :depth: 1
 
+.. snippet-setup
+
+   example_data("bh/bh_spc132_sm_dna/m000.spc", "m000.spc")
+   import tttrlib
+   data = tttrlib.TTTR("m000.spc")
+   bursts = data.burst_search(L=50, m=10, T=5e-4).reshape(-1, 2)
+   green = tttrlib.Channel("green")
+   green.add_component(0, 0, 4095); green.add_component(8, 0, 4095)
+   red = tttrlib.Channel("red")
+   red.add_component(1, 0, 4095); red.add_component(9, 0, 4095)
+
 
 Two different questions
 -----------------------
@@ -87,10 +98,8 @@ The quantity that answers the distribution question is
    \gamma_t(i) = P(s_t = i \mid \text{data}, \lambda)
                = \frac{\alpha_t(i)\,\beta_t(i)}{\sum_j \alpha_t(j)\,\beta_t(j)}
 
-from the scaled forward-backward recursion — the same array the reference
-``H2MM_C`` implementation calls ``gamma``, so the numbers are directly
-comparable. tttrlib's E-step has always formed it internally and contracted it
-away; :meth:`tttrlib.HMM.posterior` now returns it.
+from the scaled forward-backward recursion. ``H2MM_C`` calls the same array
+``gamma``, so the numbers are directly comparable.
 
 .. code-block:: python
 
@@ -365,17 +374,9 @@ map when Path A also ran — so a decode is reproducible from the file alone.
 Formats: msgpack for large outputs
 ----------------------------------
 
-**msgpack is the convention for tttrlib outputs that scale with the photon
-count.** It costs no new dependency: nlohmann/json is already vendored and
-provides ``to_msgpack`` / ``from_msgpack`` plus a ``json::binary`` value type,
-which msgpack encodes as a native ``bin`` field — packed arrays travel as bytes
-rather than as base64 or per-element decimal text. JSON stays the right choice
-for small, human-readable payloads.
-
-The same change fixed a serialisation defect found while building this feature.
-:meth:`tttrlib.TTTRMask.to_json` emits one JSON integer **per event**, so a
-10 M-photon mask is roughly 20 MB of text. :class:`tttrlib.TTTRMask` now also
-has:
+Outputs with one value per photon are stored as msgpack, a binary form of JSON that
+most languages can read. JSON is for small files. A :class:`tttrlib.TTTRMask` of 10 M
+photons takes about 20 MB as JSON and 1.25 MB as msgpack:
 
 .. code-block:: python
 
@@ -383,10 +384,6 @@ has:
    mask.from_bytes(payload)
    mask.write_msgpack("mask.msgpack")
    mask.read_msgpack("mask.msgpack")
-
-which is ``size/8`` bytes plus a small header — over an order of magnitude
-smaller than the JSON form. ``to_json`` remains for small masks and for
-compatibility with existing payloads.
 
 
 Choosing a decoder

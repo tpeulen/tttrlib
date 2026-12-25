@@ -1,158 +1,172 @@
 .. _fcs_correlation_guide:
 
-FCS and Correlation
-===================
+Correlation: FCS, FCCS and filtered FCS
+=======================================
 
-Correlation workflows measure how photon-count fluctuations relate across time.
-tttrlib supports autocorrelation, cross-correlation, gated correlation, sliced
-correlation, manually weighted event streams, and image correlation workflows.
+``Correlator`` computes the correlation function of two photon streams,
 
-Core Objects
-------------
+.. math::
 
-``Correlator``
-   Computes correlation curves from ``TTTR`` objects or manually supplied event
-   streams. Important settings are ``channels``, ``n_bins``, ``n_casc``,
-   ``method``, normalization, and macro-time calibration.
+   G(\tau) = \frac{\langle I_1(t)\, I_2(t + \tau) \rangle}
+                  {\langle I_1 \rangle \langle I_2 \rangle},
 
-``CorrelatorPhotonStream``
-   Lower-level container for event times and weights. Use it when the data are
-   already preselected or weighted outside the normal ``TTTR`` channel workflow.
+directly from the arrival times, from nanoseconds to minutes. Without correlation
+:math:`G = 1`. The theory and references are in :doc:`modules/correlation`.
 
-Simple Path
------------
+.. snippet-setup
 
-Use a ``TTTR`` object and channel pair:
+   example_data("bh/bh_spc132_sm_dna/m000.spc", "m000.spc")
 
-.. code-block:: python
-
-   correlator = tttrlib.Correlator(
-       tttr=tttr,
-       channels=([0], [0]),
-       n_bins=9,
-       n_casc=18,
-   )
-   taus = correlator.x_axis
-   correlation = correlator.correlation
-
-This path uses the TTTR header to calibrate the macro-time axis.
-
-What To Document In an FCS Result
----------------------------------
-
-Correlation curves are sensitive to selection and normalization. A complete
-tttrlib FCS example should state:
-
-``channels``
-   The channel pair, such as ``([0], [0])`` for autocorrelation or ``([0],
-   [1])`` for cross-correlation.
-
-Lag axis construction
-   ``n_bins``, ``n_casc``, and whether the lag axis is multi-tau, arbitrary, or
-   fine-correlation based.
-
-Photon stream source
-   Whether photons come directly from ``TTTR`` channel selection,
-   ``CorrelatorPhotonStream``, a ``TTTRSelection``, or precomputed arrays.
-
-Weights and gates
-   Any per-photon weights, microtime gates, masks, or lifetime windows.
-
-Normalization
-   Whether raw pair counts or normalized correlation amplitudes are plotted.
-
-Advanced Paths
---------------
-
-Cross-correlation
-   Pass different channel lists, for example ``channels=([0], [1])``.
-
-Gated correlation
-   Select photons by microtime or build weights before assigning event streams.
-   Use this to compare prompt and delayed photons, lifetime gates, or PIE/ALEX
-   windows.
-
-Sliced correlation
-   Split a measurement into time windows and compute a curve for each slice.
-   This helps identify drift, adsorption, bleaching, or unstable focus.
-
-Manual streams
-   Use explicit event times and weights when the correlation input is not a
-   simple routing-channel selection.
-
-Manual Stream Workflow
-----------------------
-
-``CorrelatorPhotonStream`` is the explicit route for preselected or weighted
-events:
-
-.. code-block:: python
-
-   stream = tttrlib.CorrelatorPhotonStream(
-       macro_times=macro_times,
-       weights=weights,
-       macro_time_resolution=tttr.header.macro_time_resolution,
-   )
-   correlator = tttrlib.Correlator(
-       photon_streams=(stream, stream),
-       n_bins=9,
-       n_casc=18,
-   )
-
-Use this path when the selection is produced by PDA, burst filtering, image
-segmentation, or another analysis layer before correlation.
-
-Image Correlation
------------------
-
-Image correlation examples use reconstructed CLSM/FLIM images rather than a
-single photon stream. Keep the pixel size, frame time, stack handling, and image
-mask with the result because they define the spatial and temporal axes.
-
-Parameter Reference
+A correlation curve
 -------------------
 
-``n_bins``
-   Number of linearly spaced bins per cascade.
+.. code-block:: python
 
-``n_casc``
-   Number of coarsening cascades. More cascades extend the lag-time axis.
+   import numpy as np
+   import tttrlib
 
-``method``
-   Correlation implementation. The main methods are the Wahl-style multi-tau
-   implementation and the Laurence-style arbitrary-axis implementation.
+   data = tttrlib.TTTR("m000.spc")
+   correlator = tttrlib.Correlator(
+       tttr=data,
+       channels=([0], [8]),           # green parallel with green perpendicular
+       n_bins=17, n_casc=25,
+   )
+   lag = correlator.x_axis            # seconds
+   g = correlator.correlation         # normalized
 
-Weights
-   Per-event multipliers. Use weights for microtime gates or fractional
-   channel assignments.
+The same channel list twice gives an autocorrelation. Two detectors behind a beam
+splitter are better for short lag times: a single detector is dead for some time after
+each photon and also produces afterpulses.
 
-Normalization
-   Converts raw pair counts into a correlation amplitude. Always report whether
-   a plotted curve is normalized.
+``n_bins`` lag times lie between two steps, then the spacing doubles, ``n_casc`` times.
+More cascades reach longer lag times.
 
-Fine correlation
-   Combines macro and micro times to access shorter lag times. This requires
-   correct micro-time calibration and careful interpretation.
+.. list-table:: Methods (``method="..."``)
+   :header-rows: 1
+   :widths: 18 82
 
-Troubleshooting
----------------
+   * - Name
+     - Use
+   * - ``wahl``
+     - The default, fast for all lag times
+   * - ``felekyan``
+     - A second algorithm; its lag axis has a finer spacing and ends at half the time
+   * - ``laurence``
+     - Counts photon pairs in every bin; for a lag axis of your own
+       (``correlator.set_x_axis``, in clock ticks)
 
-Wrong amplitude
-   Check normalization, count rates, selected channels, and measurement duration.
+Lag times below one clock tick
+------------------------------
 
-Missing short-time behavior
-   Use fine correlation or inspect whether micro-time information was supplied.
+With ``make_fine=True`` the micro times are used too. The curve then starts at the
+micro-time resolution, for rotation, antibunching and fast quenching
+(:doc:`auto_examples/correlation/plot_full_correlation`).
 
-Noisy slices
-   Increase slice duration or reduce the number of fit parameters downstream.
+Only some of the photons
+------------------------
+
+Select the photons first, for example those after the prompt laser pulse:
+
+.. code-block:: python
+
+   gated = data[tttrlib.micro_time_mask(data.micro_times, [(0, 2048)]).nonzero()[0]]
+   prompt = tttrlib.Correlator(tttr=gated, channels=([0, 8], [1, 9]), n_bins=17, n_casc=25)
+
+Photons may also have weights. This is the general form, with arrays in clock ticks:
+
+.. code-block:: python
+
+   green = data.get_selection_by_channel([0, 8])
+   red = data.get_selection_by_channel([1, 9])
+
+   weighted = tttrlib.Correlator(n_bins=17, n_casc=25)
+   weighted.set_events(data.macro_times[green], np.ones(len(green)),
+                       data.macro_times[red], np.ones(len(red)))
+   lag_ticks, g_gr = weighted.x_axis, weighted.correlation
+   lag_seconds = lag_ticks * data.header.macro_time_resolution
+
+Errors
+------
+
+Cut the measurement into pieces, correlate each, and take the standard error of the
+curves. The pieces also show drift, aggregates and bleaching.
+
+.. code-block:: python
+
+   curves = []
+   for part in np.array_split(np.arange(len(data)), 5):
+       c = tttrlib.Correlator(tttr=data[part], channels=([0], [8]), n_bins=17, n_casc=20)
+       curves.append(c.correlation)
+   mean = np.mean(curves, axis=0)
+   error = np.std(curves, axis=0, ddof=1) / np.sqrt(len(curves))
+
+The last lag times need pieces that are much longer than the lag
+(:doc:`auto_examples/correlation/plot_estimate_noise`).
+
+Filtered FCS
+------------
+
+Two species in one sample with different decays can be correlated separately [1]_. Every
+photon gets a weight for each species that depends on its micro time. The filters follow
+from the decay pattern :math:`p_{ij}` of species :math:`i` in channel :math:`j` and the
+total decay :math:`I_j`:
+
+.. math::
+
+   f = \left[ p \, \mathrm{diag}(I)^{-1} p^{\mathsf T} \right]^{-1}
+       p \, \mathrm{diag}(I)^{-1}
+
+.. code-block:: python
+
+   n, binning = 128, 16                                 # bins of 16 micro-time channels
+   t = np.arange(n) * binning * 3.296e-3                # ns
+   photons = data[green]
+   total = np.bincount(photons.micro_times // binning, minlength=256)[:n] + 1.0
+
+   # patterns of the two species, here two exponentials after the pulse maximum
+   after = np.clip(t - t[np.argmax(total)], 0, None)
+   p = np.array([np.exp(-after / 0.6), np.exp(-after / 4.0)]) * (t >= t[np.argmax(total)])
+   p /= p.sum(axis=1, keepdims=True)
+
+   weighted_p = p / total
+   filters = np.linalg.solve(weighted_p @ p.T, weighted_p)
+
+   ffcs = tttrlib.FfcsFilter(["short", "long"], {0: filters, 8: filters},
+                             micro_time_binning=binning,
+                             patterns={0: p / 2, 8: p / 2})    # normalized over all detectors
+   ffcs.identity_check()                                # the unit matrix
+   lag, g = tttrlib.ffcs_correlation([data], ffcs, (0, 1), channel_pairs=[(0, 8)])
+   ffcs.save("dna.ffcs.json")
+
+``(0, 0)`` is the autocorrelation of the first species and ``(0, 1)`` the
+cross-correlation, which rises where the species interconvert. Use measured patterns of
+the pure species when you have them, one per detector. The filters are only as good as
+the patterns.
+
+Lifetimes that change: 2D-FDC
+-----------------------------
+
+Two-dimensional fluorescence decay correlation shows which lifetime follows which after
+a waiting time (:doc:`auto_examples/correlation/plot_fdc_2d`).
+
+Check it
+--------
+
+* At long lag times the curve goes to 1.
+* The count rate over time has no steps and no trend.
+* A peak at the lag times of the detector dead time and below a few microseconds in an
+  autocorrelation is afterpulsing. It is absent in the cross-correlation.
+
+Correlate during the measurement: :doc:`live-analysis`. Correlate images:
+:doc:`auto_examples/image_correlation/index`.
 
 Examples
 --------
 
-* :doc:`auto_examples/correlation/plot_normal_correlation`
-* :doc:`auto_examples/correlation/plot_full_correlation`
-* :doc:`auto_examples/correlation/plot_gated_correlation`
-* :doc:`auto_examples/correlation/plot_sliced_correlation`
-* :doc:`auto_examples/correlation/plot_correlation_cr_filter`
-* :doc:`auto_examples/correlation/plot_confocor3_two_ch_correlation`
-* :doc:`auto_examples/image_correlation/index`
+* :doc:`auto_examples/correlation/index`
+
+Functions: :ref:`api_reference_fcs`.
+
+.. [1] S. Felekyan, S. Kalinin, H. Sanabria, A. Valeri, C. A. M. Seidel, *Filtered FCS:
+   species auto- and cross-correlation functions highlight binding and dynamics in
+   biomolecules*, ChemPhysChem **13**, 1036--1053 (2012), :doi:`10.1002/cphc.201100897`.

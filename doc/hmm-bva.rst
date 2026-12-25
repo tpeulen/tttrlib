@@ -7,7 +7,7 @@ tttrlib ships two photon-level tools for detecting and modelling **sub-burst
 FRET dynamics** — conformational changes that happen while a single molecule is
 inside the confocal volume:
 
-``BVA`` (Burst Variance Analysis)
+``BurstVariance`` (burst variance analysis, BVA)
    A fast model-free test for dynamics. It compares the measured per-burst
    spread of the FRET proximity ratio against the shot-noise limit.
 
@@ -25,35 +25,51 @@ Both start from a burst search (:class:`BurstFilter`) and photon streams
 defined by :class:`Channel` (routing channel + micro-time windows), so they
 compose with the rest of the tttrlib burst pipeline.
 
+.. snippet-setup
+
+   example_data("bh/bh_spc132_sm_dna/m000.spc", "m000.spc")
+
 Burst Variance Analysis
 -----------------------
 
-Each burst is split into slices — either a fixed number of photons per slice or
-fixed-duration time windows. For every slice the proximity ratio
-:math:`PR = n_A / (n_A + n_D)` is computed from the donor/acceptor photon
-counts, and the burst's BVA statistic is the standard deviation of :math:`PR`
-across its slices. A *static* species sits on the shot-noise line
-:math:`\sigma = \sqrt{p(1-p)/n}`; a species that interconverts within the burst
-sits above it.
+Each burst is cut into slices of a fixed number of photons, or of a fixed duration. In
+every slice the proximity ratio :math:`n_A / (n_A + n_D)` is computed from the acceptor
+and donor photons. The standard deviation over the slices of a burst is compared with
+the shot noise :math:`\sqrt{p(1-p)/n}` of a molecule that does not change
+:cite:`torella2011identifying`. A burst above it changed its FRET efficiency on the way.
 
 .. code-block:: python
 
+   import numpy as np
    import tttrlib
 
-   data = tttrlib.TTTR("example.ptu", "PTU")
+   data = tttrlib.TTTR("m000.spc")
    bf = tttrlib.BurstFilter(data)
    bf.set_burst_parameters(min_photons=50, window_photons=10, window_time_max=0.5e-3)
    bf.find_bursts()
 
-   bva = tttrlib.BVA(bf)                     # reuse the filter's bursts + TTTR
-   bva.set_donor([0])                        # donor routing channel(s)
-   bva.set_acceptor([1])                     # acceptor routing channel(s)
-   bva.compute(bf.get_bursts(), 5)           # burst bounds, photons per slice
+   prompt = [(0, 2047)]                      # donor excitation, last channel included
+   bva = tttrlib.BurstVariance(bf)
+   bva.set_stream_a([1, 9], prompt)          # acceptor
+   bva.set_stream_b([0, 8], prompt)          # donor
+   bva.compute(bf.get_bursts(), bva.PHOTONS, 5)      # slices of 5 photons
 
-   mean = bva.proximity_ratio_mean           # per-burst mean PR (NumPy array)
-   std = bva.proximity_ratio_std             # per-burst std of PR (NumPy array)
-   # shot-noise-limited reference: proximity-ratio bins and the std line
-   bins, line = tttrlib.BVA.compute_static_bva_line([0.1, 0.5, 0.9], 5)
+   mean, sd = bva.mean, bva.sd               # one value per burst, NaN: not tested
+
+   # the limit for each burst, from simulated static molecules with the same photons
+   bound = bva.static_bound(quantile=0.95)
+   state = tttrlib.BurstVariance.classify(sd, bound)   # 1 static, 0 dynamic, -1 not tested
+
+   # the shot-noise line for a plot
+   p = np.linspace(0.01, 0.99, 99)
+   line = tttrlib.BurstVariance.shot_noise_sd(p, np.full(99, 5.0))
+
+About 5 % of static bursts lie above a 95 % limit, so look for more than that.
+
+``bva.TIME`` with ``window_ticks`` cuts slices of equal duration. With all photons after
+donor excitation as stream A and those after acceptor excitation as stream B, the same
+class tests the stoichiometry: that finds bleaching, blinking and two molecules in one
+burst. ``set_statistic(bva.ANISOTROPY, ...)`` tests the anisotropy.
 
 Photon-by-photon HMM (H2MM)
 ---------------------------
@@ -68,8 +84,10 @@ arrive at irregular macro-times, propagating the chain across a gap of
 
 .. code-block:: python
 
-   green = tttrlib.Channel("green"); green.add_component(0, 0, 65535)
-   red = tttrlib.Channel("red");    red.add_component(1, 0, 65535)
+   green = tttrlib.Channel("green")          # routing channel, micro times
+   green.add_component(0, 0, 2047); green.add_component(8, 0, 2047)
+   red = tttrlib.Channel("red")
+   red.add_component(1, 0, 2047); red.add_component(9, 0, 2047)
 
    eng = tttrlib.HMM()
    eng.set_bursts_from_filter(bf, [green, red], min_photons=10)
@@ -123,12 +141,8 @@ kinetics invented. With *partial* overlap, which is what diffusion actually
 produces, the burst contains a genuine change-point that is simply not a
 conformational one.
 
-**Neither selection nor concentration is a cheap fix, and per-burst detection
-does not work at all.** An earlier version of this guide reported that photon
-count separates coincident bursts at AUC 0.87 and recommended filtering on it.
-That was wrong twice over: the bursts were made coincident by *concatenating*
-photon lists, so the coincident ones held more photons by construction, and the
-number came from a single dataset. Re-measured against ground truth from
+**Coincident bursts cannot be recognised one by one.** Three statistics that could
+show a second molecule, tested against the ground truth of
 :class:`tttrlib.SimEngine` — molecules diffusing through a focus, with
 ``emitting_molecule()`` naming the emitter of every photon — and replicated over
 independent seeds:
@@ -565,13 +579,6 @@ Fine binning otherwise earns its cost only when something **narrow** is being
 estimated: IRF position or width, or a lifetime comparable to the bin width. It
 is not needed merely because the instrument offers 4096 channels.
 
-.. note::
-
-   This supersedes earlier guidance to default to 1024 bins. That was measured
-   on a table built by *point-sampling* the decay, where coarse bins carried a
-   real discretisation bias; bin integration removed it, and with it the reason
-   to pay for fine bins.
-
 Building the emission table from lifetimes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -680,6 +687,12 @@ Fitting with a parameterised emission
 Pass the spec to :func:`HMM.optimize` and the M-step re-fits *its* parameters
 instead of the ``n_streams * n_micro_bins`` free columns:
 
+.. snippet-setup
+
+   prior, trans = [0.5, 0.5], [0.9999, 0.0001, 0.0001, 0.9999]
+   eng = tttrlib.HMM()
+   eng.set_bursts_from_filter(bf, [green, red], min_photons=10, n_micro_bins=256)
+
 .. code-block:: python
 
    spec = tttrlib.HmmEmissionSpec.uniform(2, 2, 256, dt=0.0625, tau=3.0)
@@ -734,6 +747,11 @@ lifetimes — a donor-only reference, a scatter pattern, an IRF. That is why
 :class:`SimDecay` treats a pattern as its first-class representation and the
 multi-exponential helpers as optional constructors, and
 :class:`HmmEmissionSpec` accepts the same:
+
+.. snippet-setup
+
+   donor_only_decay = np.exp(-np.arange(4096) * 0.004 / 4.0)
+   quenched_reference = np.exp(-np.arange(4096) * 0.004 / 2.0)
 
 .. code-block:: python
 

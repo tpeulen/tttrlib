@@ -21,10 +21,10 @@ write it, not where it runs::
     >>> import tttrlib
     >>> p = (tttrlib.Pipeline("burst-analysis",
     ...                       description="sliding-window bursts, Li & Ma significance")
-    ...      .then("burst_selection", L=30, m=5, T=5e-6)
+    ...      .then("burst_selection", L=30, m=10, T=5e-4)
     ...      .then("burst_significance", background_window=0.05, significance_mode=2))
     >>> print(p.describe())
-    burst_selection: Burst search and selection (L=30, m=5, T=5e-06)
+    burst_selection: Burst search and selection (L=30, m=10, T=0.0005)
     burst_significance: Burst significance (Li & Ma, Poisson tails, trials correction) (...)
 
 ``|`` composes as well — ``p | "iso_contours"``, ``p | ("iso_contours",
@@ -75,7 +75,7 @@ What the document states
         {"id": "burst_selection",
          "operation": "burst_selection",
          "operation_type": "burst_selection",
-         "params": {"L": 30, "m": 5, "T": 5e-06},
+         "params": {"L": 30, "m": 10, "T": 0.0005},
          "inputs": {}, "outputs": {},
          "python": "tttrlib.pipeline:run_step",
          "software": {"package": "tttrlib", "version": "0.27.0"}}

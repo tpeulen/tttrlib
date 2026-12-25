@@ -1,50 +1,40 @@
 .. _burst_analysis_guide:
 
-Burst Analysis
-==============
+Burst search
+============
 
-Burst analysis groups photons into short time intervals where a molecule passes
-through the observation volume. In tttrlib, burst workflows start from ``TTTR``
-photon streams and return selections, ranges, and burst-level parameters that
-can be used for FRET, PDA, decay histograms, or filtering.
+In a dilute solution molecules cross the laser focus one by one. Each crossing is a burst
+of photons. The burst search finds them.
 
-Core Objects
-------------
+.. snippet-setup
 
-``BurstFilter``
-   Runs burst search and filtering. It supports parameterized burst detection,
-   filtering by burst size, duration, background, and dynamic parameter changes.
-
-``BurstFeatureExtractor``
-   Computes burst-level features that can be used for filtering, summaries, or
-   downstream plots.
-
-``TTTRRange`` and ``TTTRSelection``
-   Store the photon index ranges that define bursts and derived selections.
-
-Simple Path
------------
-
-Use the simple path when you want one burst list from one photon stream:
+   example_data("bh/bh_spc132_sm_dna/m000.spc", "m000.spc")
 
 .. code-block:: python
 
    import tttrlib
 
-   tttr = tttrlib.TTTR("single_molecule.spc", "SPC-130")
+   data = tttrlib.TTTR("m000.spc")
    # at least L photons; m consecutive photons within T seconds
-   bursts = tttr.burst_search(L=30, m=10, T=0.5e-3).reshape(-1, 2)
+   bursts = data.burst_search(L=30, m=10, T=0.5e-3).reshape(-1, 2)
 
    first, last = bursts[0]                 # photon indices, both inclusive
    sizes = bursts[:, 1] - bursts[:, 0] + 1
-   durations = (tttr.macro_times[bursts[:, 1]] - tttr.macro_times[bursts[:, 0]]) \
-       * tttr.header.macro_time_resolution  # seconds
+   durations = (data.macro_times[bursts[:, 1]] - data.macro_times[bursts[:, 0]]) \
+       * data.header.macro_time_resolution  # seconds
 
-For a burst table with the photon counts, rates and lifetimes per detector, use
-:doc:`burst-pipeline`; while photons are still arriving, use :doc:`live-analysis`.
+``m / T`` is the count rate a burst must exceed, here 20 kHz. Set it to a few times the
+background rate and well below the rate of a molecule in the focus. ``L`` sets the smallest
+burst.
 
-Burst Search Algorithms
------------------------
+What to do next:
+
+* a table with photon counts, rates and lifetimes per detector: :doc:`burst-pipeline`
+* corrected FRET efficiencies: :doc:`accurate-fret`
+* the search while the measurement runs: :doc:`live-analysis`
+
+Search methods
+--------------
 
 ``TTTR.burst_search(..., mode=...)`` selects the algorithm, and
 ``TTTR.burst_search_algorithms()`` returns the list of them with each
@@ -55,6 +45,13 @@ build its controls without hard-coding anything. ``TTTR.burst_search_by_name(nam
 They differ mainly in *what they assume a burst looks like*. The threshold
 searches assume one rate scale; the tree and segmentation searches do not, which
 is what lets them find dim and bright bursts in the same trace.
+
+.. code-block:: python
+
+   data.burst_search_algorithms().keys()
+   dim_and_bright = data.burst_search_by_name("maxtree").reshape(-1, 2)
+
+Try several on your data: :doc:`auto_examples/single_molecule/plot_burst_search_comparison`.
 
 .. list-table::
    :header-rows: 1
@@ -106,7 +103,7 @@ is what lets them find dim and bright bursts in the same trace.
        no phase — the only detection parameter is ``p0``, a false-alarm
        probability.
      - Burst *extent* matters, or bursts sit near the detection limit where a
-       misaligned window loses the most. Slowest of the five.
+       misaligned window loses the most. One of the slowest.
      - Gamma-ray astronomy, where it was built for time-tagged photon events
        from BATSE and Fermi — the same data model as a TTTR file. Scargle
        (1998), *ApJ* **504**, 405, :doi:`10.1086/306064`; Scargle et al. (2013),
@@ -115,6 +112,19 @@ is what lets them find dim and bright bursts in the same trace.
        :doi:`10.1080/01621459.2012.737745`. Two-stage trigger after Fermi GBM:
        Meegan et al. (2009), *ApJ* **702**, 791,
        :doi:`10.1088/0004-637X/702/1/791`.
+
+.. list-table::
+   :widths: 16 84
+
+   * - ``lee``
+     - Smooths the times between photons and applies a threshold to them; ``plus_minus``
+       photons are added on both sides. For results comparable with the older program *Paris*.
+   * - ``bocpd``
+     - Bayesian online changepoint detection: a posterior over the length of the current
+       segment of constant rate. Adams & MacKay (2007), :arxiv:`0710.3742`.
+   * - ``coincident``
+     - Keeps bursts found independently in several groups of detectors. Removes molecules
+       without one of the dyes in PIE and ALEX data.
 
 Choosing a detection statistic
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -204,46 +214,31 @@ completeness. Lowering it below ~2 is counterproductive — the trigger then fir
 on so much background that, once regions are padded and merged, the segmentation
 covers essentially the whole stream and the trigger stops filtering anything.
 
-Advanced Path
--------------
+Filter and merge
+----------------
 
-Use ``BurstFilter`` when burst selection is an iterative part of the analysis:
+``BurstFilter`` keeps the photon stream and its bursts together:
 
-* search with an initial count-rate threshold,
-* merge short gaps,
-* filter on photon count, duration, or background,
-* relax thresholds and reapply filters,
-* export burst parameters to JSON for reproducibility.
+.. code-block:: python
 
-The advanced examples show how to combine burst search with ALEX/PIE channel
-definitions, microtime gates, FRET observables, and serialized parameter sets.
+   burst_filter = tttrlib.BurstFilter(data)
+   burst_filter.set_burst_parameters(30, 10, 0.5e-3)     # L, m, T
+   burst_filter.find_bursts()
+   burst_filter.merge_bursts(5)                          # gaps of up to 5 photons
+   burst_filter.filter_by_size(40, -1)                   # photons; -1: no upper limit
+   burst_filter.filter_by_duration(0.2e-3, 20e-3)        # seconds
+   selected = burst_filter.get_bursts()                  # (bursts, 2)
 
-Outputs and Checks
-------------------
+Check it
+--------
 
-Every burst example should report:
+* The histogram of burst sizes falls smoothly from ``L`` on. A peak at the smallest size
+  means that the threshold is close to the background.
+* The search on a buffer measurement finds almost nothing.
+* A slightly different ``T`` does not change the FRET histogram.
 
-* number of bursts,
-* total photons assigned to bursts,
-* accepted/rejected counts after each filter,
-* burst size and duration distributions,
-* channel definitions and microtime gates,
-* enough parameters to reproduce the selection.
-
-Troubleshooting
----------------
-
-No bursts
-   Check macro-time calibration and lower the photon threshold. A threshold in
-   raw macro-time units is a common mistake.
-
-Too many bursts
-   Increase the minimum photon count, shorten the maximum gap, or apply
-   background filtering.
-
-Unexpected FRET populations
-   Verify donor/acceptor routing channels and PIE/ALEX gates before computing
-   burst observables.
+No bursts at all: ``T`` is in seconds, not in clock ticks. Too many: raise ``L`` or lower
+``T``. More in :doc:`troubleshooting`.
 
 Examples
 --------
