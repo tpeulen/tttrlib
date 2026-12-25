@@ -72,6 +72,25 @@ PY_FILES = {
     "Watershed.i": "math", "Cluster.i": "math", "ImageLocalizer.py": "imaging",
     "TwoCDE.i": "burst", "BurstPipeline.i": "burst",
 }
+#: Functions that exist only in an interface file: the file -> page
+INLINE_FILES = {
+    "AccurateFret.i": "fret", "BlindIRF.i": "decay", "BurstSearchMaxTree.i": "burst", "CLSM.i": "imaging",
+    "CLSMSuperRes.i": "imaging", "Cluster.i": "math", "DecayFit.i": "decay", "HMM.i": "hmm",
+    "Histogram.i": "core", "Ptolib.i": "tables",
+}
+#: Constants: a pattern of the name -> page. Names without a pattern are internal.
+CONSTANTS = {
+    r"^(AXIS_|AxisKind_|HistStorage_|PIPELINE_)": "core",
+    r"^(RECORD_|MAT_|MI_|TiffDType_|Csv|TableFormat_|Hdf5WriteMode_)": "io",
+    r"^(PtoType_|kPto|LinkStatus_|ColumnType_|PTO_MFDB_|kStore|ExprScalarType_)": "tables",
+    r"^(BURST_|SignificanceMode_|TrialsModel_)": "burst",
+    r"^AFRET_": "fret",
+    r"^PatternFitMode_": "decay",
+    r"^HMM_": "hmm",
+    r"^PDA_": "pda",
+    r"^(CLSM_|SuperResMethod_|MARKER_POSITION_)": "imaging",
+    r"^Sim(RecordFormat|Rng)": "simulation",
+}
 #: C++ container templates and SWIG helpers: usable, but nothing to read about
 HELPER = re.compile(r"^(Vector|Map|Pair|Set|Shared|std_)|(Vector|Map|Pair|List)$|^SwigPy|^(cdata|memmove)$")
 
@@ -107,10 +126,16 @@ def _text(node):
     paras = []
     for p in (node.iter("para") if node.tag != "para" else [node]):
         t = re.sub(r"\s+", " ", inline(p)).strip()
-        t = re.sub(r" ([.,;:)])", r"\1", t).replace("( ``", "(``")
+        t = re.sub(r" ([.,;)]|:(?!math:`))", r"\1", t).replace("( ``", "(``").replace("( :math:", "(:math:")
         # inline markup needs a separator on both sides
-        t = re.sub(r"((?::math:`[^`]+`)|(?:``[^`]+``))(?=[A-Za-z0-9(])", r"\1\\ ", t)
-        t = re.sub(r"(?<=[A-Za-z0-9])(``[^`]+``)", r"\\ \1", t)
+        parts = re.split(r"(:math:`[^`]+`|``[^`]+``)", t)
+        for i in range(1, len(parts), 2):
+            before, after = parts[i - 1], parts[i + 1]
+            if re.search(r"[A-Za-z0-9]$", before) or (i > 1 and not before):
+                parts[i] = "\\ " + parts[i]
+            if re.match(r"[A-Za-z0-9(]", after):
+                parts[i] += "\\ "
+        t = "".join(parts)
         if t:
             paras.append(t)
             break
@@ -186,6 +211,16 @@ def python_sources():
         for name in re.findall(r"^[ ]{0,4}(?:def|class) ([A-Za-z]\w*)", f.read_text(encoding="utf-8"), re.M):
             out.setdefault(name, page)
     return out
+
+
+def inline_page(name, _texts={}):
+    """The page of a function that only an interface file defines."""
+    if re.search(r"_(f64|u16)$", name):
+        return "math"
+    if not _texts:
+        _texts.update({f: (ROOT / "ext/python" / f).read_text(encoding="utf-8")
+                       for f in INLINE_FILES if (ROOT / "ext/python" / f).is_file()})
+    return next((INLINE_FILES[f] for f, t in _texts.items() if re.search(rf"\b{re.escape(name)}\b", t)), OTHER)
 
 
 def _first_paragraph(doc):
@@ -270,7 +305,7 @@ def write_reference(out_dir=None, xml_dir=None, module=None):
             return 0, []
     classes, functions = read_doxygen(xml_dir)
     py = python_sources()
-    pages = {p: {"classes": [], "functions": [], "helpers": []} for p in list(PAGES) + [OTHER]}
+    pages = {p: {"classes": [], "functions": [], "helpers": [], "constants": []} for p in list(PAGES) + [OTHER]}
     missing = []
     n = 0
     for name in sorted(vars(module), key=str.lower):
@@ -282,6 +317,7 @@ def write_reference(out_dir=None, xml_dir=None, module=None):
             continue
         if inspect.isclass(obj):
             page = py.get(name) or _page_of(classes.get(name, {}).get("module", ""))
+            page = inline_page(name) if page == OTHER else page
             if HELPER.search(name) and not classes.get(name, {}).get("text"):
                 pages[page if page != OTHER else "core"]["helpers"].append(name)
                 continue
@@ -291,9 +327,13 @@ def write_reference(out_dir=None, xml_dir=None, module=None):
             if name.endswith("_swigregister"):
                 continue
             page = py.get(name) or _page_of(functions.get(name, {}).get("module", ""))
+            page = inline_page(name) if page == OTHER else page
             pages[page]["functions"].append(name)
             described = _first_paragraph(obj.__doc__) or functions.get(name, {}).get("text")
         else:
+            page = next((p for pattern, p in CONSTANTS.items() if re.search(pattern, name)), None)
+            if page:
+                pages[page]["constants"].append(name)
             continue
         n += 1
         if not described:
@@ -322,6 +362,9 @@ def write_reference(out_dir=None, xml_dir=None, module=None):
                              (classes.get(c, {}).get("text") or "")) for c in content["classes"]], "30 70")
             for name in content["classes"]:
                 body += _class_block(name, getattr(module, name), classes)
+        if content["constants"]:
+            body += ["Constants", "---------", "",
+                     ", ".join(f"``{c}``" for c in sorted(content["constants"])) + ".", ""]
         if content["helpers"]:
             body += ["Containers of the binding", "-------------------------", "",
                      "Typed C++ vectors, maps and pairs that some calls take or return: "
