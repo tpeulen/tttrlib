@@ -6,7 +6,8 @@ SET(PROJECT_NAME tttrlib)
 # duplicated so a release bump cannot leave CMake's idea of the version behind,
 # which is what a SOVERSION on a per-module shared library would then inherit.
 FILE(READ "${CMAKE_CURRENT_SOURCE_DIR}/pyproject.toml" _tttrlib_pyproject)
-STRING(REGEX MATCH "\nversion[ \t]*=[ \t]*\"([0-9]+\.[0-9]+\.[0-9]+)\"" _m "${_tttrlib_pyproject}")
+# A pre-release suffix (0.27.0a1) is not a CMake version; PROJECT gets 0.27.0.
+STRING(REGEX MATCH "\nversion[ \t]*=[ \t]*\"([0-9]+\.[0-9]+\.[0-9]+)((a|b|rc)[0-9]+)?\"" _m "${_tttrlib_pyproject}")
 IF(CMAKE_MATCH_1)
   SET(TTTRLIB_VERSION "${CMAKE_MATCH_1}")
 ELSE()
