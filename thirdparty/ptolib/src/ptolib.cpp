@@ -7989,6 +7989,17 @@ bool File::open(const std::string& filename, bool writable) {
         }
     }
 
+    // The walk above goes by position, but an object may lie in space that an
+    // earlier one gave up. The index lists the objects in write order.
+    if (have_live) {
+        std::map<std::uint64_t, std::size_t> rank;
+        for (std::size_t i = 0; i < live_uids.size(); i++) rank.emplace(live_uids[i], i);
+        std::stable_sort(m.slots.begin(), m.slots.end(),
+                         [&rank](const Impl::Slot& x, const Impl::Slot& y) {
+                             return rank.at(x.meta.uid) < rank.at(y.meta.uid);
+                         });
+    }
+
     // A Void immediately after an object is that object's room to grow.
     for (std::size_t i = 0; i < m.slots.size(); i++) {
         Impl::Slot& s = m.slots[i];

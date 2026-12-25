@@ -277,3 +277,22 @@ class TestRangesOverANativeTable:
 
         assert f.build_cues(uid, 1000) == 0
         assert f.error() == ""
+
+
+def test_the_newest_object_is_found_after_reuse_of_freed_space(tmp_path):
+    """A newer object may lie before an older one of the same name: write order decides."""
+    path = str(tmp_path / "reuse.pto")
+    f = tttrlib.PtoFile()
+    assert f.create(path, "reuse")
+    gone = f.add("table", "raw", "gone", b"\x07" * 20000)
+    old = f.add("table", "raw", "result", b"old")
+    assert f.commit() and f.remove(gone) and f.commit()
+    new = f.add("table", "raw", "result", b"new")
+    assert f.commit()
+    f.close()
+    g = tttrlib.PtoFile()
+    assert g.open(path)
+    a, b = g.objects()
+    assert (a.uid, b.uid) == (old, new) and b.offset < a.offset
+    assert g.find("result") == new and bytes(g.read(new)) == b"new"
+    assert list(g.find_all("result")) == [old, new]

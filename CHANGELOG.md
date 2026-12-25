@@ -21,6 +21,11 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+- **Fixed: the newest object of a `.pto` file could be taken for an older one** (ptolib v0.3.2-33). After
+  opening a file `objects()`, `find()` and `find_all()` followed the position in the file; an object
+  written into freed space stood before an older one of the same name, and a reader that takes the
+  newest result of a repeated analysis got the old one. The order now comes from the index, which
+  existing files already have.
 - **Fixed: `pch_open_system` and `pch_mixture` have no limit on the number of molecules.** The sum over
   the occupancy ended at 30 molecules per species, so the histogram lost 1 % of its norm at a mean
   of 20 and 45 % at 30. The recursion of the compound Poisson distribution is exact and faster;
