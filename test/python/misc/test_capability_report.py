@@ -80,3 +80,18 @@ class TestSimdAliasDeprecation(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_the_import_gives_no_syntax_warning():
+    """An invalid escape in a docstring ("\\s") is a SyntaxWarning at the first import of a new
+    installation, and an error in a later Python."""
+    import pathlib
+    import warnings
+
+    import tttrlib
+
+    package = pathlib.Path(tttrlib.__file__).parent
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        for source in sorted(package.rglob("*.py")):
+            compile(source.read_text(encoding="utf-8"), str(source), "exec")

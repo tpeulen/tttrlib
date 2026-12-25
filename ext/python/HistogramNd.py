@@ -184,7 +184,7 @@ def mean_variance(self, flow=False):
 
 
 def sample_variance(self, flow=False):
-    """How spread out the samples in each bin were. \see mean_variance"""
+    """How spread out the samples in each bin were. See mean_variance."""
     a = self.get_sample_variances().reshape(_hist_shape(self))
     return a if flow else a[_hist_interior(self)]
 
