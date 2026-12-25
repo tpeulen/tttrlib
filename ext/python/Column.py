@@ -37,7 +37,15 @@ def numpy(self):
         for i in range(self.size()):
             out[i] = self.value_at(i) != 0.0
         return out
-    return _np_ds.array([self.string_at(i) for i in range(self.size())], dtype=object)
+    if t != ColumnType_String:
+        return _np_ds.array([self.string_at(i) for i in range(self.size())], dtype=object)
+    # the dictionary indexed by the codes: one crossing for the labels and one view of the
+    # codes, not one string_at call per row (65 k rows took a second)
+    labels = _np_ds.empty(len(self.dictionary()), dtype=object)
+    labels[:] = list(self.dictionary())
+    if not labels.size:
+        return _np_ds.array([""] * self.size(), dtype=object)
+    return labels[_np_ds.asarray(self.get_codes_view())]
 
 
 def codes(self):
@@ -53,7 +61,7 @@ def codes(self):
 
 def labels(self):
     """The distinct values of a string column, in code order."""
-    return [self.dictionary()[i] for i in range(len(self.dictionary()))]
+    return list(self.dictionary())
 
 
 @property
@@ -81,8 +89,18 @@ def set_numpy(self, values):
     np = _np_ds
     a = np.asarray(values)
     if a.dtype.kind in ("U", "S", "O"):
-        for s in a:
-            self.push_string(str(s))
+        text = [str(s) for s in a.ravel()]
+        if self.size() or len(self.dictionary()) or not text:
+            for s in text:  # appended to what the column holds: push_string's lookup per row
+                self.push_string(s)
+            return self
+        # an empty column: its dictionary and codes in one crossing each, the dictionary in
+        # first-appearance order -- what push_string per row builds, without a lookup per row
+        lookup = {}
+        codes = _np_ds.fromiter((lookup.setdefault(s, len(lookup)) for s in text),
+                                dtype=_np_ds.int32, count=len(text))
+        self.set_dictionary(list(lookup))
+        self.set_codes(codes)
         return self
     name = a.dtype.name
     if name == "int8":
