@@ -38,7 +38,9 @@ Results that change
 * **Pixels hold more than 65535 photons.**
 * **Burst filter results are arrays with one row per burst**, ``(n, 2)`` with the first and
   last photon. ``TTTR.burst_search`` still returns a flat array: use ``.reshape(-1, 2)``.
-* **A file of unknown format raises an error.** Before, it gave an empty stream.
+* **A file of unknown format raises an error.** Before, it gave an empty stream. If you name
+  the type, as in ``TTTR("run.spc", "SPC-130")``, a missing file still gives an empty stream
+  and a warning: check ``len(data)``.
 
 Removed and renamed
 -------------------
@@ -173,6 +175,7 @@ Fixed
 * ``Pda.compute_experimental_histograms`` used a quarter of the time windows.
 * PTU files written by tttrlib open in other programs.
 * The micro-time range of ``CLSMImage`` and masks includes the first channel.
+* ``for frame in image`` ends after the last frame; it crashed before.
 * PicoHarp images from a selection, a copy or a container have their frames.
 * Errors in C++ become exceptions; they no longer end the program.
 * Memory of PDA results is freed.
