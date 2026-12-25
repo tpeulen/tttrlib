@@ -175,11 +175,13 @@ PopulationSplit classify_es_populations(
 /*!
  * \brief Split doubly labelled bursts into efficiency sub-populations.
  *
- * A BIC-selected mixture over the finite efficiencies; components holding
+ * A BIC-selected mixture over the efficiencies from -0.2 to 1.2 (values beyond
+ * are noise over almost no signal and go to the lowest or the highest
+ * sub-population); components holding
  * fewer than max(min_population, ceil(min_fraction n)) bursts, or closer
  * than `min_separation` to the previously kept one, are merged into the
  * nearest kept component. Fewer than two kept components, fewer than
- * 2 min_population finite bursts or `max_populations < 2` give all zeros.
+ * 2 min_population bursts in that range or `max_populations < 2` give all zeros.
  * Non-finite bursts follow component 0.
  *
  * \return sub-population index per burst, numbered by increasing efficiency.

@@ -15,11 +15,15 @@ std::vector<int> split_fret_subpopulations(const std::vector<double>& e, int max
                                            int min_population, double min_separation,
                                            double min_fraction) {
     std::vector<int> zeros(e.size(), 0);
+    // E far outside 0..1 is noise over almost no signal: a percent of such bursts
+    // takes a component of its own, and the populations beside it are not resolved
+    const double lo = -0.2, hi = 1.2;
     std::vector<size_t> fin;
+    std::vector<double> in_range;
     for (size_t i = 0; i < e.size(); ++i)
-        if (std::isfinite(e[i])) fin.push_back(i);
+        if (e[i] >= lo && e[i] <= hi) { fin.push_back(i); in_range.push_back(e[i]); }
     if (fin.size() < static_cast<size_t>(2 * min_population) || max_populations < 2) return zeros;
-    MixtureResult fit = best_gaussian_mixture_1d(e, max_populations);
+    MixtureResult fit = best_gaussian_mixture_1d(in_range, max_populations);
     std::vector<int> lab(e.size(), 0);
     for (size_t f = 0; f < fin.size(); ++f) lab[fin[f]] = fit.labels[f];
 
@@ -46,7 +50,8 @@ std::vector<int> split_fret_subpopulations(const std::vector<double>& e, int max
         target[i] = static_cast<int>(best);
     }
     std::vector<int> out(e.size(), 0);
-    for (size_t b = 0; b < e.size(); ++b) out[b] = target[lab[b]];
+    for (size_t b = 0; b < e.size(); ++b)
+        out[b] = e[b] < lo ? 0 : e[b] > hi ? static_cast<int>(keep.size()) - 1 : target[lab[b]];
     return out;
 }
 

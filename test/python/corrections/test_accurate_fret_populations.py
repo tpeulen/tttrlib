@@ -119,6 +119,19 @@ def test_split_fret_subpopulations(seed):
                                   ref.split_fret_subpopulations(e))
 
 
+def test_noise_far_outside_0_to_1_does_not_hide_a_subpopulation():
+    """Three species, and 1.5 % of bursts whose E is noise over almost no signal: they took a
+    component, and two of the species were found as one."""
+    rng = np.random.default_rng(0)
+    true = np.repeat([0, 1, 2], [6500, 7900, 12700])
+    e = rng.normal(np.array([0.05, 0.52, 0.90])[true], np.array([0.10, 0.12, 0.06])[true])
+    far = np.concatenate([rng.uniform(-0.75, -0.25, 250), rng.uniform(1.25, 1.6, 150)])
+    labels = tttrlib.split_fret_subpopulations(np.concatenate([e, far]))
+    np.testing.assert_array_equal(labels, ref.split_fret_subpopulations(np.concatenate([e, far])))
+    assert np.mean(labels[:e.size] == true) > 0.97
+    assert set(labels[-400:-150]) == {0} and set(labels[-150:]) == {2}
+
+
 def test_reference_estimators():
     dd, da, aa = _alex_bursts(2)
     kw = dict(bg_dd=0.8, bg_da=0.6)

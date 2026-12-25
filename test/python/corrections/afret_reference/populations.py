@@ -136,7 +136,9 @@ def split_fret_subpopulations(efficiency, *, max_populations=3, min_population=2
                               min_separation=0.05, min_fraction=0.1):
     e = np.asarray(efficiency, dtype=float).ravel()
     labels = np.zeros(e.size, dtype=int)
-    finite = np.isfinite(e)
+    with np.errstate(invalid="ignore"):
+        low, high = e < -0.2, e > 1.2
+    finite = np.isfinite(e) & ~low & ~high
     if np.count_nonzero(finite) < 2 * min_population or max_populations < 2:
         return labels
     fit = best_mixture(e[finite], max_components=int(max_populations))
@@ -161,6 +163,7 @@ def split_fret_subpopulations(efficiency, *, max_populations=3, min_population=2
         if target is None:
             target = int(np.argmin([abs(means[i] - means[c]) for c in keep]))
         out[lab == i] = target
+    out[low], out[high] = 0, len(keep) - 1
     return out
 
 

@@ -28,6 +28,9 @@ a later one changed or removed.
   its 1-sigma interval held the true value in 37 % of the cases. The class itself is unchanged.
   Background that a caller takes off burst by burst is now given as `removed_da` / `removed_aa`: it is not
   subtracted again, but the counts scatter with it, and delta is 1-2 % too low without it.
+- **Fixed: accurate FRET found two populations where there are three** when a percent of the bursts has an
+  efficiency far outside 0 to 1 (noise over almost no signal). `split_fret_subpopulations` fits the
+  efficiencies from -0.2 to 1.2, the range the gating by several quantities uses.
 - **Changed: accurate FRET, an uncertainty that was not determined is NaN.** Without a bootstrap the
   priors were combined with an assumed 10 % error of the data, and the error of a gamma from the 1/S
   against E line was the spread of the lifetime gammas. Now `uncertainties` holds NaN, the prior is not
