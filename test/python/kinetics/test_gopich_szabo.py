@@ -182,15 +182,16 @@ class TestViterbiDecodesEachBurstIndependently(unittest.TestCase):
         return gs
 
     @staticmethod
-    def two_bursts(gap, n=30, seed=11):
+    def two_bursts(gap, n=30, seed=11, extra=1):
+        """A burst in state 0, then one with `extra` more photons of colour 1 than of colour 0."""
         rng = np.random.default_rng(seed)
         t_a = np.cumsum(rng.exponential(1e-3, n))
         c_a = np.zeros(n, dtype=np.int32)                     # unambiguously state 0
-        t_b = t_a[-1] + gap + np.cumsum(rng.exponential(1e-3, n))
-        c_b = np.array([0, 1] * (n // 2), dtype=np.int32)     # ambiguous
+        c_b = np.array([1] * extra + [0, 1] * (n // 2), dtype=np.int32)
+        t_b = t_a[-1] + gap + np.cumsum(rng.exponential(1e-3, len(c_b)))
         times = tttrlib.VectorDouble(np.concatenate([t_a, t_b]).tolist())
         colors = tttrlib.VectorInt32(np.concatenate([c_a, c_b]).tolist())
-        return times, colors, tttrlib.VectorInt64([0, n, 2 * n])
+        return times, colors, tttrlib.VectorInt64([0, n, n + len(c_b)])
 
     def test_a_short_gap_no_longer_leaks_the_previous_burst_s_state(self):
         gs = self.two_state()
@@ -215,66 +216,33 @@ class TestViterbiDecodesEachBurstIndependently(unittest.TestCase):
             np.asarray(gs.viterbi(times, colors, tttrlib.VectorInt64([0, n]))),
             np.asarray(gs.viterbi(times, colors)))
 
-    def test_the_leak_survives_gaps_of_many_relaxation_times(self):
-        """The "well-separated bursts are fine" defence does not hold — measured.
+    def test_the_leak_ends_where_the_evidence_outweighs_the_transition(self):
+        """How long a gap has to be before the missing offsets stop mattering.
 
-        The intuition is that once the gap is a few relaxation times the
-        propagator has equilibrated and nothing can carry over. That is true of
-        a *marginal*; Viterbi is a max path, so the previous burst's accumulated
-        log-likelihood difference competes against a transition term that decays
-        only exponentially in `dt/tau`. Thirty photons of evidence take a long
-        time to lose.
+        The second burst has one photon more of colour 1 than of colour 0, so on its own it
+        is in state 1, by log(c / (1 - c)) with c the emission contrast. Joined to a burst in
+        state 0 it has to pay for the switch, log(P00(gap) / P01(gap)), which for two states
+        with equal rates is log((1 + e) / (1 - e)), e = exp(-gap / tau). It is dragged along
+        until the two are equal: here at 1.43 relaxation times.
 
-        With tau = 250 s, the second burst is still dragged whole at a gap of
-        **500 000 s — two thousand relaxation times** — and only comes free
-        somewhere below 5e6 s:
-
-            gap      0.5   250   5e3   5e4   5e5   5e6   seconds
-            differ    30    30    30    30    30    0    photons
-
-        (Measured on this fixture. A first pass reported the crossover near
-        5e4 s, which was an artefact of advancing the RNG between gaps so each
-        gap saw different photons — the same generator has to produce the same
-        burst for the comparison to mean anything.)
-
-        So a consumer cannot argue its bursts are far enough apart for the
-        missing offsets not to matter.
-
-        **Where the crossover falls is not asserted, because it is not a
-        property of this library.** A max path is decided by which of two
-        accumulated log-likelihoods is larger, and near the crossover they
-        differ in the last bits — so `exp` and `log` from a different libm put
-        it somewhere else. A Windows runner on Python 3.9 has it below 5e3
-        (both conda and pip; the same runner on 3.10 and 3.12 agrees with this
-        machine), and asserting 5e5 there failed on a number that came from
-        somebody's laptop. What every machine agrees on, and what the claim
-        needs, is the two ends: a gap around one relaxation time leaks, and a
-        gap of ten thousand does not.
+        More evidence shortens that gap and less lengthens it. A burst with *equal* counts of
+        both colours has no evidence at all: both paths have the same likelihood, rounding
+        picks one, and a comparison of the two decodings says nothing about a leak. (An earlier
+        version of this test used such a burst and read the rounding as a leak across two
+        thousand relaxation times.)
         """
-        gs = self.two_state()
-        # Up to one relaxation time. Not near the crossover on any platform.
-        for gap in (0.5, 250.0):
-            with self.subTest(gap=gap):
-                times, colors, offsets = self.two_bursts(gap=gap)
-                self.assertFalse(
-                    np.array_equal(np.asarray(gs.viterbi(times, colors, offsets)),
-                                   np.asarray(gs.viterbi(times, colors))),
-                    "no leak at %g s, so the bound has moved" % gap)
-
-        # Measured, not asserted: this is the curve the docstring quotes, and
-        # the middle of it moves with the machine's libm.
-        observed = []
-        for gap in (5000.0, 50_000.0, 500_000.0):
-            times, colors, offsets = self.two_bursts(gap=gap)
-            a = np.asarray(gs.viterbi(times, colors, offsets))
-            b = np.asarray(gs.viterbi(times, colors))
-            observed.append("%g s: %d photons differ" % (gap, int((a != b).sum())))
-        print("    viterbi leak across a gap -- " + ", ".join(observed))
-
-        times, colors, offsets = self.two_bursts(gap=5_000_000.0)
-        np.testing.assert_array_equal(
-            np.asarray(gs.viterbi(times, colors, offsets)),
-            np.asarray(gs.viterbi(times, colors)))
+        k, contrast = 0.002, 0.62
+        gs = self.two_state(k, contrast)
+        odds = contrast / (1 - contrast)
+        crossover = np.log((odds + 1) / (odds - 1)) / (2 * k)
+        for factor, dragged in ((0.001, True), (0.5, True), (0.98, True),
+                                (1.02, False), (2.0, False), (1e4, False)):
+            with self.subTest(gap_over_crossover=factor):
+                times, colors, offsets = self.two_bursts(gap=factor * crossover, extra=1)
+                per_burst = np.asarray(gs.viterbi(times, colors, offsets))
+                joined = np.asarray(gs.viterbi(times, colors))
+                self.assertTrue((per_burst[:30] == 0).all() and (per_burst[30:] == 1).all())
+                self.assertTrue((joined[30:] == (0 if dragged else 1)).all())
 
     def test_offsets_past_the_end_are_rejected(self):
         gs = self.two_state()
