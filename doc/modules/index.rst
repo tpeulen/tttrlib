@@ -10,7 +10,6 @@ Longer texts with the theory behind the guides.
    correlation
    decay
    imaging
-   imaging_mle
    clsm_superres
    single-molecule
    features

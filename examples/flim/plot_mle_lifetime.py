@@ -1,115 +1,125 @@
 """
-=================
-Lifetime analysis
-=================
-Fit a decay to photons in pixel to determine a mean fluorescence lifetime.
+====================================
+Lifetime and anisotropy of all pixels
+====================================
+
+The pixels of a confocal image hold few photons. A maximum-likelihood fit of the
+parallel and the perpendicular decay together (``fit23``) gives a lifetime without
+bias from about a hundred photons on. ``tttrlib.fit_image`` fits all pixels in C++.
 """
 
 # %%
-# Import necessary libraries
 import os
 from pathlib import Path
-import tttrlib
+
+import matplotlib.pyplot as plt
 import numpy as np
-import pylab as plt
+
+import tttrlib
 
 DATA_ROOT = Path(os.environ.get("TTTRLIB_DATA") or next(
     (p / "tttr-data" for p in Path(__file__).resolve().parents
      if (p / "tttr-data").is_dir()), "."))
 
 # %%
-# The fit operates on a parallel and a perpendicular detection
-# channel. Here we define the channel numbers of the two channels
-# and read the tttr data of the clsm experiment. Moreover, we define
-# a binning factor that is used to coarsen the micro time.
-ch_p = [0]
-ch_s = [1]
-binning_factor = 64
-minimum_n_photons = 30
-
-fn_clsm = str(DATA_ROOT / 'imaging/pq/ht3/crn_clv_img.ht3')
-data = tttrlib.TTTR(fn_clsm)
+# The image and the instrument response (a mirror in the same microscope). Channel 1 is
+# the parallel detector, channel 0 the perpendicular one.
+data = tttrlib.TTTR(str(DATA_ROOT / 'imaging/pq/ht3/crn_clv_img.ht3'))
+mirror = tttrlib.TTTR(str(DATA_ROOT / 'imaging/pq/ht3/crn_clv_mirror.ht3'))
+channels = [1], [0]
 
 # %%
-# Next we create two CLSM container for the parallel and perpendicular
-# channel and stack frames to have more photons in each pixel.
-clsm_p = tttrlib.CLSMImage(data, channels=ch_p, fill=True)
-clsm_s = tttrlib.CLSMImage(data, channels=ch_s, fill=True)
-clsm_p.stack_frames()
-clsm_s.stack_frames()
+# Micro-time bins of 128 ps are fine enough for lifetimes of nanoseconds. The header knows
+# the time between two laser pulses; only the bins of one period are used.
+binning = 128
+bin_width = data.header.micro_time_resolution * 1e9 * binning       # ns
+period = data.header.macro_time_resolution * 1e9                    # ns
+n_bins = int(np.ceil(period / bin_width))
 
 # %%
-# We determine instrument response function in parallel and perpendicular
-# detection channels.
-fn_irf = str(DATA_ROOT / 'imaging/pq/ht3/crn_clv_mirror.ht3')
-irf_tttr = tttrlib.TTTR(fn_irf)
-irf_data_p: tttrlib.TTTR = irf_tttr[irf_tttr.get_selection_by_channel(ch_p)]
-irf_data_s: tttrlib.TTTR = irf_tttr[irf_tttr.get_selection_by_channel(ch_s)]
+# One decay per pixel and detector, all frames added. A pixel counts in 8 bit here, so
+# check the largest value: more than 255 photons in one bin would overflow.
+decays = []
+for ch in channels:
+    image = tttrlib.CLSMImage(data, channels=ch, fill=True)
+    decay = image.get_fluorescence_decay(
+        tttr_data=data, micro_time_coarsening=binning, stack_frames=True)
+    print("largest count of a bin:", decay.max())
+    decays.append(decay[0, ..., :n_bins])
+cube = np.concatenate(decays, axis=-1).astype(float)     # (lines, pixels, parallel | perpendicular)
 
 # %%
-# We get micro time histograms for the IRF and stack the histograms
-irf_p, t = irf_data_p.get_microtime_histogram(binning_factor)
-irf_s, _ = irf_data_s.get_microtime_histogram(binning_factor)
-irf = np.hstack([irf_p, irf_s])
+# The response of each detector has the area 1, so that the G factor alone holds the
+# sensitivity of the detectors.
+irf = []
+for ch in channels:
+    h = mirror[mirror.get_selection_by_channel(ch)].get_microtime_histogram(binning)[0]
+    h = np.clip(h[:n_bins] - np.median(h[100:n_bins]), 0, None)
+    irf.append(h / h.sum())
+irf = np.concatenate(irf)
 
 # %%
-# Settings for MLE
-dt = data.header.micro_time_resolution * 1e9 * binning_factor
+# Late in the period, long after the pulse, only the constant background is left. It
+# reaches both detectors unpolarised: its ratio is an estimate of G (sensitivity of the
+# parallel over the perpendicular detector). Calibrate G with a dye that rotates fast when
+# you need the anisotropy itself.
+total = cube.sum(axis=(0, 1)).reshape(2, n_bins)
+level = np.median(total[:, 180:], axis=1)
+g_factor = level[0] / level[1]
+background = np.repeat(level, n_bins) / (level.sum() * n_bins)       # sums to 1
+background_fraction = level.sum() * n_bins / total.sum()
+print(f"G = {g_factor:.2f}, background {100 * background_fraction:.0f} %")
+
+# %%
+# The model holds the instrument: bin width, laser period, G factor, and the two mixing
+# factors of the objective. The start values are lifetime, scatter fraction, fundamental
+# anisotropy and rotational correlation time; ``-1`` holds a parameter.
 setup = tttrlib.setup_vector(
-    'fit23', dt=dt, period=32.0, g_factor=1.0, l1=0.05, l2=0.05,
+    'fit23', dt=bin_width, period=period, g_factor=g_factor, l1=0.05, l2=0.05,
     convolution_stop=-1)
-
-# %%
-# The setup and the IRF build the model once. It is immutable, so the same
-# instance fits every pixel; only the per-pixel measurement changes.
 fit23 = tttrlib.DecayFit2('fit23', setup, irf.tolist())
 
-problem = tttrlib.DecayFitProblem(2, len(irf) // 2, dt)
-problem.irf = tttrlib.VectorDouble(np.asarray(irf, dtype=float).tolist())
-problem.background = tttrlib.VectorDouble(np.zeros_like(irf, dtype=float).tolist())
+problem = tttrlib.DecayFitProblem(2, n_bins, bin_width)
+problem.irf = tttrlib.VectorDouble(irf.tolist())
+problem.background = tttrlib.VectorDouble(background.tolist())
 
-tau, gamma, r0, rho = 3.2, 0.05, 0.38, 10.0
-x0 = [tau, gamma, r0, rho]
-# 0 = free, -1 = held: lifetime, scatter and rotation fitted, r0 held.
+start = [2.0, background_fraction, 0.38, 1.0]
 constraints = tttrlib.DecayFitConstraints(tttrlib.VectorInt32([0, 0, -1, 0]))
 
+result = tttrlib.fit_image(fit23, problem, cube, start, constraints, min_counts=100)
+tau = result["parameters"][..., 0]
+names = tttrlib.decay_fit_result_names("fit23")
+r = result["results"][..., names.index("r_experimental")]
+print(f"{result['valid'].sum()} pixels fitted, median lifetime {np.nanmedian(tau):.2f} ns, "
+      f"anisotropy {np.nanmedian(r):.2f}")
+
 # %%
-# We iterate over all pixels in the image and apply the fit to
-# pixels where we have at certain minimum number of photons.
-intensity = clsm_p.intensity
-micro_times = data.micro_times // binning_factor
-n_channels = data.header.number_of_micro_time_channels // binning_factor
-tau = np.zeros_like(intensity, dtype=np.float32)
-rho = np.zeros_like(intensity, dtype=np.float32)
-n_frames, n_lines, n_pixel = clsm_p.shape
-
-# These loops are not very fast but get the job done
-import time
-time_start = time.time()
-for i in range(n_frames):
-    for j in range(0, n_lines, 1):
-        for k in range(n_pixel):
-            idx_p = clsm_p[i][j][k].tttr_indices
-            idx_s = clsm_s[i][j][k].tttr_indices
-            n_p = len(idx_p)
-            n_s = len(idx_s)
-            if n_p + n_s < minimum_n_photons:
-                continue
-            hist = np.hstack(
-                [
-                    np.bincount(micro_times[idx_p], minlength=n_channels),
-                    np.bincount(micro_times[idx_s], minlength=n_channels)
-                ]
-            )
-            problem.data = tttrlib.VectorDouble(
-                np.asarray(hist, dtype=float).tolist())
-            tau[i, j, k] = fit23.fit(x0, constraints, problem).parameters[0]
-time_stop = time.time()
-print("Elapsed time:", time_stop - time_start)
-
-plt.imshow(tau[0], vmin=0, vmax=5)
+# Pixels with fewer photons are ``nan``, not a number from noise.
+fig, ax = plt.subplots(ncols=3, figsize=(13, 4))
+ax[0].set_title("photons")
+fig.colorbar(ax[0].imshow(result["intensity"], cmap="gray", vmax=1000), ax=ax[0])
+ax[1].set_title("lifetime (ns)")
+fig.colorbar(ax[1].imshow(tau, vmin=1, vmax=3), ax=ax[1])
+ax[2].hist2d(tau[result["valid"]], r[result["valid"]], bins=60, range=((1, 3.5), (-0.2, 0.4)))
+ax[2].set_xlabel("lifetime (ns)")
+ax[2].set_ylabel("anisotropy")
+plt.tight_layout()
 plt.show()
 
-plt.hist(tau[0].flatten(), 131, range=(0.01, 5))
-plt.show()
+# %%
+# Look at the fit of one bright pixel before you trust the image.
+y, x = np.unravel_index(np.argmax(result["intensity"]), result["intensity"].shape)
+problem.data = tttrlib.VectorDouble(cube[y, x].tolist())
+single = fit23.fit(start, constraints, problem)
 
+fig, ax = plt.subplots()
+ax.step(np.arange(2 * n_bins) * bin_width, cube[y, x], where="mid", label="pixel (%d, %d)" % (y, x))
+ax.plot(np.arange(2 * n_bins) * bin_width, list(problem.model), label="fit23")
+ax.axvline(n_bins * bin_width, color="gray", lw=0.8)
+ax.set_yscale("log")
+ax.set_ylim(bottom=0.5)
+ax.set_xlabel("time (ns), parallel | perpendicular")
+ax.set_ylabel("photons")
+ax.set_title(f"lifetime {single.parameters[0]:.2f} ns, 2I* {single.objective:.2f}")
+ax.legend()
+plt.show()
