@@ -51,7 +51,7 @@ examples = [
 
 [project.urls]
 homepage = "https://github.com/fluorescence-tools/tttrlib"
-documentation = "https://docs.peulen.xyz/tttrlib"
+documentation = "https://fluorescence-tools.github.io/tttrlib/"
 repository = "https://github.com/fluorescence-tools/tttrlib.git"
 
 [build-system]

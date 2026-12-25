@@ -459,6 +459,7 @@ jobs:
           TTTRLIB_CONFORMANCE_REPORT: ${{ github.workspace }}/conformance-js.json
         run: node --test test/js/
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: conformance-js
           path: conformance-js.json

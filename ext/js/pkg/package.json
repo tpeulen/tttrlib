@@ -42,7 +42,7 @@
     "type": "git",
     "url": "https://github.com/fluorescence-tools/tttrlib.git"
   },
-  "homepage": "https://docs.peulen.xyz/tttrlib",
+  "homepage": "https://fluorescence-tools.github.io/tttrlib/",
   "bugs": {
     "url": "https://github.com/fluorescence-tools/tttrlib/issues"
   }
