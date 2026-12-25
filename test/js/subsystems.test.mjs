@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 //
 // The subsystems that reach JavaScript through the shared interface files but
-// were never exercised from it: the simulator, BVA, 2CDE, the HMMs and CSV.
+// were never exercised from it: the simulator, BurstVariance, 2CDE, the HMMs and CSV.
 // All five are wrapped for JavaScript; what this file pins is that they are
 // usable, which is a different claim and was not true.
 //
@@ -41,7 +41,7 @@ const haveSpc = hasData(SPC);
 let _spc = null;
 const spc = () => (_spc ??= new tttrlib.TTTR(dataPath(SPC), 'SPC-130'));
 
-/** Burst bounds as the (n, 2) block BVA and 2CDE take. */
+/** Burst bounds as the (n, 2) block BurstVariance and 2CDE take. */
 const burstBlock = () => {
   const flat = spc().burst_search(30, 10, 1e-3, 'sliding_window');
   return { data: flat, shape: [flat.length / 2, 2] };
@@ -50,12 +50,12 @@ const burstBlock = () => {
 // ---------------------------------------------------------------------------
 describe('exception translation', { skip: !haveSpc && 'no data' }, () => {
   test('a C++ throw becomes a JS Error instead of killing the process', () => {
-    // BVA::compute without streams throws std::runtime_error. Before the
+    // BurstVariance::compute without streams throws std::runtime_error. Before the
     // handler was restored this aborted node outright, so the assertion below
     // could not even run -- the test process died.
     const bf = new tttrlib.BurstFilter(spc());
     bf.find_bursts();
-    assert.throws(() => new tttrlib.BVA(bf).compute(), /unknown stream|BurstFeature/);
+    assert.throws(() => new tttrlib.BurstVariance(bf).compute(), /unknown stream|BurstFeature/);
   });
 });
 
@@ -82,15 +82,15 @@ describe('simulator', () => {
 
 // ---------------------------------------------------------------------------
 describe('burst features', { skip: !haveSpc && 'no data' }, () => {
-  test('BVA yields one proximity ratio per burst', () => {
+  test('BurstVariance yields one proximity ratio per burst', () => {
     const bursts = burstBlock();
-    const bva = new tttrlib.BVA(spc());
-    bva.set_donor(Int32Array.of(0));
-    bva.set_acceptor(Int32Array.of(8));
-    bva.compute(bursts, 4, 0.01);
+    const bva = new tttrlib.BurstVariance(spc());
+    bva.set_stream_a(Int32Array.of(8));   // acceptor
+    bva.set_stream_b(Int32Array.of(0));   // donor
+    bva.compute_bursts(bursts, 0, 4, 0, 0, 0, 1, 2, 0);
 
-    const mean = bva.proximityRatioMean;
-    const std = bva.proximityRatioStd;
+    const mean = bva.mean;
+    const std = bva.sd;
     assert.equal(mean.length, bursts.shape[0]);
     assert.equal(std.length, mean.length);
     // A proximity ratio is a fraction; NaN is allowed where a burst is too

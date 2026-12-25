@@ -183,7 +183,10 @@ describe('packaging: metadata', () => {
 
   test('the version in a packed package comes from pyproject.toml', () => {
     const pyproject = fs.readFileSync(path.join(REPO_ROOT, 'pyproject.toml'), 'utf8');
-    const expected = /\nversion\s*=\s*"([^"]+)"/.exec(pyproject)[1];
+    // npm wants a semantic version: 0.27.0a1 is packed as 0.27.0-alpha.1.
+    const expected = /\nversion\s*=\s*"([^"]+)"/.exec(pyproject)[1]
+      .replace(/a(\d+)$/, '-alpha.$1').replace(/(\d)b(\d+)$/, '$1-beta.$2')
+      .replace(/rc(\d+)$/, '-rc.$1');
     const src = fs.mkdtempSync(path.join(os.tmpdir(), 'tttrlib-prebuilds-'));
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'tttrlib-out-'));
     try {

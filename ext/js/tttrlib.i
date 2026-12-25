@@ -89,6 +89,12 @@
 %include "BurstVariance.i"
 %include "TwoCDE.i"
 %include "BurstML.i"
+// The photonmle decay model lives in the burst module, so the decay registry does not
+// know it by itself; it is registered when the library is loaded.
+%{
+#include "PhotonMLE.h"
+static const bool tttrlib_photonmle_registered = (tttrlib::register_photon_mle_model(), true);
+%}
 #endif
 #ifndef TTTRLIB_WITHOUT_HMM
 %include "HMMRestraints.i"

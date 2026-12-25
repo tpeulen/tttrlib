@@ -198,6 +198,7 @@ void TTTR::copy_from(const TTTR &p2, bool include_big_data) {
     header = new TTTRHeader(*p2.header);
     tttr_container_type = p2.tttr_container_type;
     tttr_container_type_str = p2.tttr_container_type_str;
+    tttr_record_type = p2.tttr_record_type;
     tttr_container_parameters = p2.tttr_container_parameters;
     fp_records_begin = p2.fp_records_begin;
 
@@ -232,7 +233,7 @@ void TTTR::copy_from(const TTTR &p2, bool include_big_data) {
     }
 }
 
-TTTR::TTTR(const TTTR &p2){
+TTTR::TTTR(const TTTR &p2) : TTTR() {
     copy_from(p2, true);
 }
 

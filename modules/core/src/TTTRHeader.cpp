@@ -192,7 +192,9 @@ const nlohmann::json& TTTRHeader::json_data() const {
 // ---------------------------------------------------------------------------
 
 int TTTRHeader::get_tttr_record_type(){
-    return (int) json_data()[TTTRRecordType];
+    const auto &data = json_data();
+    const auto it = data.find(TTTRRecordType);
+    return it != data.end() && it->is_number() ? it->get<int>() : -1;
 }
 
 void TTTRHeader::set_tttr_record_type(int v){
