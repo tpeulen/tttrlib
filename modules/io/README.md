@@ -13,7 +13,7 @@ creating a cycle.
 |---|---|---|
 | [`base/`](base) | `tttrlib_io` | Format-agnostic half: the registry, the header/tag model, raw file access |
 | [`pq/`](pq) | `tttrlib_io_pq` | PicoQuant — PTU, HT3, PT3, PT2, HHT3, HHT2 |
-| [`bh/`](bh) | `tttrlib_io_bh` | Becker & Hickl — SPC-130, SPC-600 (24/32-bit), SPC-QC, `.set` sidecar |
+| [`bh/`](bh) | `tttrlib_io_bh` | Becker & Hickl — SPC-130, SPC-600/630 (32- and 48-bit records), SPC-QC, `.set` sidecar |
 | [`cz/`](cz) | `tttrlib_io_cz` | Carl Zeiss — ConfoCor3 `.raw` |
 | [`sm/`](sm) | `tttrlib_io_sm` | Single-molecule `.sm` |
 | [`ps/`](ps) | `tttrlib_io_ps` | Photonscore LINCam `.photons` (D7) |

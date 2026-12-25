@@ -14,7 +14,7 @@ one target with both dependencies would be a cycle:
   `/photon_data` arrays, setup metadata, reading and writing.
 - **`include/io_hdf5_table.h`, `src/io_hdf5_table.cpp`** — a `DataStore` as a
   group of datasets: `write_hdf5_table`, `read_hdf5_table`,
-  `read_hdf5_table_into`, `hdf5_table_columns`, `hdf5_table_groups`,
+  `read_hdf5_table_into`, `read_hdf5_table_columns`, `hdf5_table_groups`,
   `hdf5_table_has`, `hdf5_table_remove`.
 
 ## Dependencies

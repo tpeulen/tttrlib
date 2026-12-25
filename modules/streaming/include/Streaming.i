@@ -31,7 +31,7 @@
 // The consumers here take (pointer, n) and loop in C++; the Python `push_np`
 // helpers below used to loop in *Python* over `push_photon`, which measured
 // 1.13 us/photon -- 30x a numpy histogram of the same photons, and enough to
-// eat half a core on a 100 kHz live acquisition. The array overloads existed
+// eat a tenth of a core on a 100 kHz live acquisition. The array overloads existed
 // and were simply not reachable from Python: no numpy typemap mapped an
 // ndarray onto their pointer arguments, so `push_photons(array, None, n)`
 // raised.

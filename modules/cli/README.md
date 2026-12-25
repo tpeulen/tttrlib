@@ -54,7 +54,7 @@
 - **`src/cmd_pto.cpp`**: `tttr pto` subcommands. Read side: ls, cat, extract, tree,
   info, tags. Write side: `pack -o out.pto PATH…` builds a container from files
   and directories, `add FILE PATH…` bundles more into an existing one.
-- **`src/cmd_tui.cpp`** (+ `include/pto_tui.hpp`): `tttr tui` — interactive
+- **`src/cmd_tui.cpp`** (+ `thirdparty/ptolib/include/ptolib/pto_tui.hpp`): `tttr tui` — interactive
   container navigation.
 
 ## Dependencies

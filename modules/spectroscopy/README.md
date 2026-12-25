@@ -11,5 +11,5 @@ Top-level module directory for single-molecule spectroscopy submodules.
 - **`pda`**: Photon Distribution Analysis for single-molecule FRET histograms.
 - **`kinetics`**: Continuous-time Markov chain utilities and Gopich-Szabo photon-by-photon likelihood.
 - **`fluctuation`**: Photon counting histogram (PCH) and FIDA distributions.
-- **`corrections`**: Spectral crosstalk correction, background estimation, maximum entropy inversion.
+- **`corrections`**: Spectral crosstalk correction, background estimation, accurate-FRET correction and calibration.
 - **`burstpipeline`**: The fused burst pipeline: search, selection, burst table, CSR per-burst decays, strict background and per-burst fits in a few native calls, with zero-copy result views (depends on `burst` and `decay`).

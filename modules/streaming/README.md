@@ -22,7 +22,7 @@ SWIG fragment that exposes them to Python, R, Java and JavaScript.
    that loops in C++. From Python use `push_np(array)`, which is one call into
    C++ for the whole chunk. Looping in Python over `push_photon` measures
    **1.13 µs/photon** — 30× a numpy histogram of the same photons, enough to
-   eat half a core on a 100 kHz acquisition — and until 2026-08-11 that is what
+   eat a tenth of a core on a 100 kHz acquisition — and until 2026-08-11 that is what
    `push_np` did, because no numpy typemap reached the array overloads.
 2. **Query at any time**: All results are available incrementally — call `get_correlation()`, `get_bursts()`, etc. whenever you want.
 3. **Header-only, std-only C++17**: No external dependencies, no compilation step.
@@ -42,9 +42,12 @@ x = corr.get_x_axis()                             # n_casc * n_bins + 1 lags
 g = corr.get_correlation_normalized()             # same length
 
 # Live burst detection
-detector = tttrlib.StreamingBurstDetector(window_photons=10, window_time=5e-6)
-for t in photon_times:
-    detector.push_photon(t)
+detector = tttrlib.StreamingBurstDetector(
+    window_photons=10, window_time=5e-4,          # 10 photons in 0.5 ms
+    macro_time_resolution=header.macro_time_resolution)
+for chunk in photon_chunks:
+    detector.push_np(chunk)
+detector.flush()        # close a burst that is still open
 bursts = detector.bursts  # [s0, e0, s1, e1, ...]
 
 # Live burst analysis from a ChiSurf/CMC channel definition (presets:
@@ -66,7 +69,9 @@ for mt, ch in zip(microtimes, channels):
 decay = hist.histogram  # (n_channels, n_bins) NumPy array
 
 # Live FLIM phasor
-phasor = tttrlib.StreamingPhasor(frequency_MHz=80, n_microtime_bins=4096, microtime_resolution=1e-9)
+phasor = tttrlib.StreamingPhasor(
+    frequency_MHz=80, n_microtime_bins=4096,
+    microtime_resolution=header.micro_time_resolution)      # seconds per channel, e.g. 12.5e-9 / 4096
 phasor.push_np(microtimes)
 g, s, n = phasor.phasor
 

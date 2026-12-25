@@ -87,7 +87,7 @@ likelihood.
   (anisotropy variance, per detector). Example:
   `examples/single_molecule/plot_burst_variance.py`.
 - **`TwoCDE.h` / `TwoCDE.cpp`**: Two-Channel Kernel Density Estimator (2CDE) analysis.
-- **`BurstML.h` / `BurstML.cpp`**: Maximum-likelihood burst analysis with a combined diffusion-kinetics-photon observation model (port of FRET_burstML, `mlhDiffNTRbkg_MT`). The combined evolution operator is eigendecomposed once per parameter set and the log-likelihood of all bursts is maximised via Nelder-Mead. Uses std-only QR eigendecomposition (`modules/math/QREigen.h`) and Nelder-Mead (`modules/math/NelderMead.h`) — no GSL dependency. Verified to recover FRET efficiency on simulated 2-state bursts. See the `BurstML.h` file header for the `5n`/`(4+n)n` parameter layout.
+- **`BurstML.h` / `BurstML.cpp`**: Maximum-likelihood burst analysis with a combined diffusion-kinetics-photon observation model (port of FRET_burstML, `mlhDiffNTRbkg_MT`). The combined evolution operator is eigendecomposed once per parameter set and the log-likelihood of all bursts is maximised via Nelder-Mead. Uses std-only QR eigendecomposition (`modules/math/include/QREigen.h`) and Nelder-Mead (`modules/math/include/NelderMead.h`) — no GSL dependency. Verified to recover FRET efficiency on simulated 2-state bursts. See the `BurstML.h` file header for the `5n`/`(4+n)n` parameter layout.
 - **`PhotonMLE.h` / `PhotonMLE.cpp`**: photon-by-photon maximum likelihood of a burst's lifetime and rotational correlation time from the micro times themselves, with background, scatter fraction and a count prior; the design is in `okf/design/photon-mle.md`.
 - **`PhotonMLEModel.cpp`**: `PhotonMLE` as a decay model (`photonmle`) of the decay-fit registry.
 

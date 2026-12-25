@@ -11,7 +11,7 @@ between a delimited file and a [`DataStore`](../../core).
 - **`include/io_csv_writer.h`, `src/io_csv_writer.cpp`** — the writer:
   `write_csv` / `write_csv_string`, column selection, and the same metadata
   header the reader understands.
-- **`include/decimal_exact.h`** — exact shortest round-trip decimal formatting
+- **`src/decimal_exact.h`** — exact shortest round-trip decimal formatting
   of doubles (Clinger / `__int128` verification), shared by reader and writer.
   macOS cannot use `std::to_chars(double)`, which is why this is here.
 

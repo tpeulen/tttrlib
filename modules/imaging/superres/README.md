@@ -1,6 +1,6 @@
 # `imaging/superres` — Super-Resolution Microscopy
 
-Structures and algorithms for super-resolution microscopy data handling (STED, RESOLFT).
+Super-resolution reconstruction from photon streams and array detectors (eSRRF, SOFI, image scanning microscopy).
 
 ## Contents
 
