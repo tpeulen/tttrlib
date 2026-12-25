@@ -40,7 +40,7 @@ microtime histograms, and I/O performance benchmarking.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Introduction ============ TTTR files can contain additional meta-data. In tttrlib the meta data can be accessed and edited via the TTTRHeader class. Some TTTR file formats such as the PTU format provide the option for arbitrary meta data. Other TTTR formats have defined / fixed headers. Some of the information that can be found in a TTTR file is listed in Header tags sheet.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A file carries more than photons: the clock, the instrument settings, and for some formats any number of named tags. tttrlib.TTTRHeader reads and edits them. Which formats have which entries is on the pages in /file-formats.">
 
 .. only:: html
 
@@ -69,6 +69,23 @@ microtime histograms, and I/O performance benchmarking.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Micro time histograms</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Reads files of several formats with tttrlib and, where the package is installed and can read the format, with phconvert. The time is given per megabyte, so that files of different size can be compared. The first read of a file also measures the disk; every file is therefore read once before the clock starts.">
+
+.. only:: html
+
+  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_read_benchmark_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/tttr/plot_tttr_read_benchmark`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Time to read TTTR files</div>
     </div>
 
 
@@ -176,23 +193,6 @@ microtime histograms, and I/O performance benchmarking.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="TTTR reading benchmark">
-
-.. only:: html
-
-  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_read_benchmark_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/tttr/plot_tttr_read_benchmark`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">TTTR reading benchmark</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="To open TTTR files import the tttrlib library.">
 
 .. only:: html
@@ -238,13 +238,13 @@ microtime histograms, and I/O performance benchmarking.
    /auto_examples/tttr/plot_tttr_transcode
    /auto_examples/tttr/plot_tttr_header
    /auto_examples/tttr/plot_tttr_microtime_histogram
+   /auto_examples/tttr/plot_tttr_read_benchmark
    /auto_examples/tttr/plot_tttr_write
    /auto_examples/tttr/plot_pto_bundle_files
    /auto_examples/tttr/plot_tttr_file_conversion
    /auto_examples/tttr/plot_tttr_spcqc
    /auto_examples/tttr/plot_write_read_roundtrip_simulated
    /auto_examples/tttr/t2_t3_conversion
-   /auto_examples/tttr/plot_tttr_read_benchmark
    /auto_examples/tttr/plot_tttr_files
    /auto_examples/tttr/compression_example
 

@@ -11,15 +11,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="changes.html" />
 <meta property="og:site_name" content="tttrlib" />
-<meta property="og:description" content="H2MM and BVA for dynamic FRET: Two new C++ modules for sub-burst FRET dynamics, exposed through SWIG. BVA(Burst Variance Analysis) reports per-burst proximity-ratio mean/std against the shot-noise ..." />
+<meta property="og:description" content="The summary, with the names that were removed, is in Version 0.27.0; the development log is in the changelog. Some details: Hidden Markov models and burst variance for dynamic FRET: BurstVariance c..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_changes_4df9fb09.png" />
-<meta property="og:image:alt" content="H2MM and BVA for dynamic FRET: Two new C++ modules for sub-burst FRET dynamics, exposed through SWIG. BVA(Burst Variance Analysis) reports per-burst proximity-ratio mean/std against the shot-noise ..." />
-<meta name="description" content="H2MM and BVA for dynamic FRET: Two new C++ modules for sub-burst FRET dynamics, exposed through SWIG. BVA(Burst Variance Analysis) reports per-burst proximity-ratio mean/std against the shot-noise ..." />
+<meta property="og:image" content="_images/social_previews/summary_changes_428aee2a.png" />
+<meta property="og:image:alt" content="The summary, with the names that were removed, is in Version 0.27.0; the development log is in the changelog. Some details: Hidden Markov models and burst variance for dynamic FRET: BurstVariance c..." />
+<meta name="description" content="The summary, with the names that were removed, is in Version 0.27.0; the development log is in the changelog. Some details: Hidden Markov models and burst variance for dynamic FRET: BurstVariance c..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Version 0.27 &#8212; tttrlib v0.27.0</title>
+    <title>Version 0.27 &#8212; tttrlib v0.27.0a1</title>
   
   
   
@@ -56,7 +56,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="_static/documentation_options.js?v=3b7790a3"></script>
+    <script src="_static/documentation_options.js?v=7e87338b"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -76,10 +76,11 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="Roadmap" href="roadmap.html" />
+    <link rel="next" title="Version 0.26.0" href="whats_new/v0.26.0.html" />
+    <link rel="prev" title="Version 0.27.0" href="whats_new/v0.27.0.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.27.0" />
+  <meta name="docsearch:version" content="0.27.0a1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -151,8 +152,8 @@
       
     
     
-    <img src="_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0 - Home"/>
-    <img src="_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0 - Home"/>
+    <img src="_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
   
   
 </a></div>
@@ -168,6 +169,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="getting-started.html">
     Getting started
   </a>
@@ -175,29 +183,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="quickstart.html">
-    Quickstart
+  <a class="nav-link nav-internal" href="user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="languages.html">
-    tttrlib in your language
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Example Gallery
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Python API reference
   </a>
 </li>
 
@@ -210,188 +211,13 @@
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="javascript-package.html">
-    tttrlib for JavaScript (Node.js)
+  <a class="nav-link dropdown-item nav-internal" href="languages.html">
+    tttrlib in your language
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="modules/index.html">
-    Modules
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="auto_examples/index.html">
-    Example Gallery
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="troubleshooting.html">
-    Troubleshooting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="support.html">
-    Support
-  </a>
-</li>
-
-
-<li class=" ">
+<li class=" current active">
   <a class="nav-link dropdown-item nav-internal" href="whats_new.html">
     Release History
   </a>
@@ -399,43 +225,8 @@
 
 
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#">
-    Version 0.27
+  <a class="nav-link dropdown-item nav-internal" href="about.html">
+    Help and project
   </a>
 </li>
 
@@ -543,6 +334,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="getting-started.html">
     Getting started
   </a>
@@ -550,176 +348,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="quickstart.html">
-    Quickstart
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="languages.html">
-    tttrlib in your language
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="modules/index.html">
-    Modules
+    User guide
   </a>
 </li>
 
@@ -732,34 +362,20 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="troubleshooting.html">
-    Troubleshooting
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Python API reference
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="docs-warning-burndown.html">
-    Documentation Warning Burn-Down
+  <a class="nav-link nav-internal" href="languages.html">
+    tttrlib in your language
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="support.html">
-    Support
-  </a>
-</li>
-
-
-<li class="nav-item ">
+<li class="nav-item current active">
   <a class="nav-link nav-internal" href="whats_new.html">
     Release History
   </a>
@@ -767,43 +383,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    Version 0.27
+  <a class="nav-link nav-internal" href="about.html">
+    Help and project
   </a>
 </li>
 
@@ -878,7 +459,15 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"></div>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="whats_new/v0.27.0.html">Version 0.27.0 (pre-release)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Version 0.27</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="whats_new/v0.26.0.html">Version 0.26.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="whats_new/v0.22.0.html">Version 0.22.0</a></li>
+</ul>
+</div>
 </nav></div>
         <div class="sidebar-primary-item">
 
@@ -925,6 +514,9 @@
         <i class="fa-solid fa-home"></i>
       </a>
     </li>
+    
+    <li class="breadcrumb-item"><a href="whats_new.html" class="nav-link">Release History</a></li>
+    
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Version 0.27</span></li>
   </ul>
 </nav>
@@ -944,17 +536,14 @@
                   
   <section id="version-0-27">
 <span id="changes-0-27"></span><h1>Version 0.27<a class="headerlink" href="#version-0-27" title="Link to this heading">#</a></h1>
+<p>The summary, with the names that were removed, is in <a class="reference internal" href="whats_new/v0.27.0.html"><span class="doc">Version 0.27.0</span></a>; the
+development log is in the <a class="reference external" href="https://github.com/Fluorescence-Tools/tttrlib/blob/dev/CHANGELOG.md">changelog</a>. Some details:</p>
 <ul class="simple">
-<li><p><strong>H2MM and BVA for dynamic FRET</strong>: Two new C++ modules for sub-burst FRET
-dynamics, exposed through SWIG. <code class="xref py py-class docutils literal notranslate"><span class="pre">BVA</span></code> (Burst Variance Analysis) reports
-per-burst proximity-ratio mean/std against the shot-noise line. <code class="xref py py-class docutils literal notranslate"><span class="pre">H2MM</span></code>
-is a photon-by-photon Hidden Markov Model engine (Baum-Welch EM + Viterbi)
-ported from the ChiSurf numba engine; it reaches the same optimum as the
-reference <code class="docutils literal notranslate"><span class="pre">H2MM_C</span></code> library <strong>2.4× faster</strong> with plain EM and <strong>8.2× faster</strong>
-with SQUAREM acceleration (see <a class="reference internal" href="hmm-bva.html#hmm-performance"><span class="std std-ref">Why the tttrlib H2MM engine is fast</span></a>), using sparse
-unique-Δt caches, a deferred ρ contraction, and an allocation-free,
-persistently-threaded (<code class="docutils literal notranslate"><span class="pre">std::thread</span></code>) kernel. Both consume bursts directly
-from <code class="xref py py-class docutils literal notranslate"><span class="pre">BurstFilter</span></code>. New guide: <a class="reference internal" href="hmm-bva.html#hmm-bva-guide"><span class="std std-ref">Dynamic FRET: HMM and BVA</span></a>.</p></li>
+<li><p><strong>Hidden Markov models and burst variance for dynamic FRET</strong>: <code class="xref py py-class docutils literal notranslate"><span class="pre">BurstVariance</span></code>
+compares the spread of the proximity ratio within a burst with the shot noise.
+<code class="xref py py-class docutils literal notranslate"><span class="pre">HMM</span></code> fits hidden Markov models photon by photon (the H2MM algorithm) and reaches
+the optimum of the reference <code class="docutils literal notranslate"><span class="pre">H2MM_C</span></code> 2.4 times faster, 8.2 times with SQUAREM
+acceleration (<a class="reference internal" href="hmm-bva.html#hmm-performance"><span class="std std-ref">Why the tttrlib H2MM engine is fast</span></a>). Guide: <a class="reference internal" href="hmm-bva.html#hmm-bva-guide"><span class="std std-ref">Dynamic FRET: HMM and BVA</span></a>.</p></li>
 <li><p><strong>Becker &amp; Hickl SPC-QC support</strong>: New reader and writer for the <code class="docutils literal notranslate"><span class="pre">.spc</span></code>
 files written by the SPC-QC modules, available as the container <code class="docutils literal notranslate"><span class="pre">&quot;SPC-QC&quot;</span></code>
 and auto-detected, so <code class="docutils literal notranslate"><span class="pre">tttrlib.TTTR(&quot;file.spc&quot;)</span></code> picks it without help.
@@ -987,7 +576,7 @@ data (record types HHT2v1, HHT2v2 and generic T2) a <code class="docutils litera
 <code class="docutils literal notranslate"><span class="pre">channel</span> <span class="pre">==</span> <span class="pre">0</span></code> is the sync input. It is now decoded as a photon on channel 0,
 matching PicoQuant’s reference decoder and <code class="docutils literal notranslate"><span class="pre">ptufile</span></code>; previously it was
 mislabelled as a marker, which under-counted photons on files that record the
-sync. A cross-check against <code class="docutils literal notranslate"><span class="pre">ptufile</span></code> was added to the test suite.</p></li>
+sync. The input channels are numbered from 1. A cross-check against <code class="docutils literal notranslate"><span class="pre">ptufile</span></code> was added to the test suite.</p></li>
 <li><p><strong>T2 &lt;-&gt; T3 record-mode conversion</strong> is now a small NumPy helper,
 <code class="docutils literal notranslate"><span class="pre">examples/tttr/t2_t3_conversion.py</span></code> (<code class="docutils literal notranslate"><span class="pre">t2_to_t3</span></code> / <code class="docutils literal notranslate"><span class="pre">t3_to_t2</span></code>), rather than
 a C++ method: it rebuilds a second <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> from the bulk arrays. <code class="docutils literal notranslate"><span class="pre">t2_to_t3</span></code>
@@ -1089,13 +678,22 @@ to compute histograms on TTTRRange (0.21.9)</p></li>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="roadmap.html"
+       href="whats_new/v0.27.0.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Roadmap</p>
+        <p class="prev-next-title">Version 0.27.0</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="whats_new/v0.26.0.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Version 0.26.0</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>

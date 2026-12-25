@@ -1,0 +1,646 @@
+.. _api_reference_io:
+
+Files and tables
+================
+
+Readers, writers, the PTO container, CSV, HDF5, MAT and TIFF.
+
+Functions
+---------
+
+.. _api-bh_set:
+
+``bh_set(filename=None, content=None)``
+   The whole ``.set`` sidecar of a Becker & Hickl ``.spc``, as a dict.
+
+.. _api-can_stream:
+
+``can_stream(container_type)``
+   True if anything can stream into this container type.
+
+.. _api-container_chunks:
+
+``container_chunks(spec, chunk=1048576, container_type=-1)``
+   Read a container's records in pieces, decoding each into one TTTR.
+
+.. _api-container_events:
+
+``container_events(spec, first_record=0, n_records=0, container_type=-1)``
+   Read a range of records out of a container, decoded.
+
+.. _api-decode_records:
+
+``decode_records(buffer, record_type, state=None, tttr=None)``
+   Decode a buffer of undecoded records into a ``TTTR``.
+
+.. _api-hdf5_bytes_read:
+
+``hdf5_bytes_read()``
+   How many bytes this reader has moved since the process started.
+
+.. _api-hdf5_table_available:
+
+``hdf5_table_available()``
+   True when tttrlib was built with HDF5 support (``BUILD_PHOTON_HDF``). The functions below all fail cleanly when it is false.
+
+.. _api-hdf5_table_groups:
+
+``hdf5_table_groups(filename)``
+   What tables does this file hold?
+
+.. _api-hdf5_table_has:
+
+``hdf5_table_has(filename, group="/")``
+   Whether one particular group holds a table. Agrees with ``hdf5_table_groups`` for every group, and is silent on any input.
+
+.. _api-hdf5_table_remove:
+
+``hdf5_table_remove(filename, group)``
+   Drop a group and everything under it.
+
+.. _api-imappend:
+
+``imappend(path, page, compression='none')``
+   Append one page to a (multi-page) TIFF file, creating the file when it does not exist.
+
+.. _api-imread:
+
+``imread(path, squeeze=True)``
+   Read a TIFF file into a NumPy array, auto-detecting the pixel type.
+
+.. _api-imwrite:
+
+``imwrite(path, data, compression='lzw', axes=None, resolution=None, metadata=None)``
+   Write a NumPy array to a (multi-page) TIFF file.
+
+.. _api-infer_csv_columns:
+
+``infer_csv_columns(filename, options=tttrlib::io::CsvOptions())``
+   What the reader would infer, without building the store.
+
+.. _api-mat_data_type_size:
+
+``mat_data_type_size(mi_type)``
+   Bytes per element of an miTYPE, 0 for a type that is not a plain array.
+
+.. _api-native_to_utf8:
+
+``native_to_utf8(native_str)``
+   Converts a string from the system's native encoding to UTF-8.
+
+.. _api-open_file:
+
+``open_file(filename, mode, report=True)``
+   Opens a file with support for non-ASCII filenames.
+
+.. _api-parse_set:
+
+``parse_set(content)``
+   Parse a ".set" sidecar the caller already has as bytes.
+
+.. _api-pto_classify_path:
+
+``pto_classify_path(path)``
+   What a path holds: its bytes where they say, its name where they do not.
+
+.. _api-pto_read_events:
+
+``pto_read_events(spec, first_event, n_events, out)``
+   Read a range of events out of a photon object, into a ``TTTR``.
+
+.. _api-read_csv:
+
+``read_csv(filename, delimiter=',', quote='"', has_header=True, use_float32=False, threads=0, block_size=16777216, newlines_in_values=False, na_values=None, text_columns=None, comment=None)``
+   Read a CSV into a DataStore, in parallel, without an intermediate copy.
+
+.. _api-read_csv_column_names:
+
+``read_csv_column_names(filename, options=tttrlib::io::CsvOptions())``
+   Column names, from the header row or generated. Cheap: reads one line.
+
+.. _api-read_csv_into:
+
+``read_csv_into(out, filename, options=tttrlib::io::CsvOptions())``
+   Read into an existing store.
+
+.. _api-read_hdf5:
+
+``read_hdf5(filename, group='/', with_groups=True, columns=None, first_row=0, n_rows=0)``
+   Read a columnar HDF5 table, and the tree under it, into a DataStore.
+
+.. _api-read_hdf5_table:
+
+``read_hdf5_table(filename, group="/", with_groups=True)``
+   ``read_hdf5_table_into``. Returns by value, which for a large table means a second copy at the peak -- prefer the in-place form from a binding.
+
+.. _api-read_hdf5_table_columns:
+
+``read_hdf5_table_columns(filename, group="/")``
+   The column names, in order, without reading any data.
+
+.. _api-read_hdf5_table_into:
+
+``read_hdf5_table_into(out, filename, group="/", with_groups=True)``
+   Read a columnar HDF5 table into ``out``.
+
+.. _api-read_set_file:
+
+``read_set_file(filename)``
+   ``parse_set``, for a sidecar on disk. Empty if the file cannot be read.
+
+.. _api-read_table:
+
+``read_table(spec, group='', columns=None, first_row=0, n_rows=0)``
+   Read a table, or part of one, whatever format it is in.
+
+.. _api-read_table_into:
+
+``read_table_into(out, spec, group="", columns={}, first_row=0, n_rows=0)``
+   Read a table, or part of one, whatever format it is in.
+
+.. _api-replace_file:
+
+``replace_file(_from, to)``
+   Move ``from`` onto ``to``, replacing ``to`` if it is already there.
+
+.. _api-table_columns:
+
+``table_columns(spec, group="")``
+   The column names of one group, in order, without reading any data.
+
+.. _api-table_format_name:
+
+``table_format_name(f)``
+   The reader's name for a format, for a message a human has to act on.
+
+.. _api-table_format_of:
+
+``table_format_of(spec)``
+   Which format a spec names, from the file rather than from its name.
+
+.. _api-table_groups:
+
+``table_groups(spec)``
+   Every group path in the table, depth first. Empty for a spec that names no table -- a question, unlike ``read_table``, so it is silent on any input.
+
+.. _api-table_has:
+
+``table_has(spec, group="")``
+   Whether the spec names a readable table, and that group in it. Silent on any input, including files that are not tables: probing is a normal thing to do.
+
+.. _api-tiff_dtype:
+
+``tiff_dtype(path)``
+   NumPy-style name ("uint16", "float32",...) of the pixel type of ``path``. Convenience for language wrappers that dispatch on a dtype string.
+
+.. _api-tiff_dtype_name:
+
+``tiff_dtype_name(dt)``
+   NumPy-style name ("uint16", "float32",...) of a ``TiffDType``.
+
+.. _api-tiff_info:
+
+``tiff_info(path)``
+   Read only the header of ``path`` (no pixel decoding).
+
+.. _api-tiff_metadata:
+
+``tiff_metadata(path)``
+   Describe the layout of a TIFF file without decoding its pixels.
+
+.. _api-utf8_to_native:
+
+``utf8_to_native(utf8_str)``
+   Converts a UTF-8 encoded string to the system's native encoding for file operations.
+
+.. _api-write_csv:
+
+``write_csv(filename, store, delimiter=',', quote='"', header=True, quoting='needed', eol='\\n', na_rep='', nan_rep='nan', true_string='true', false_string='false', float_precision=0, float_decimals=-1, keep_decimal_point=False, selected_only=True, columns=None, metadata='none', comment='#', threads=0, block_rows=16384)``
+   Write a DataStore as CSV, in parallel.
+
+.. _api-write_csv_string:
+
+``write_csv_string(store, options=tttrlib::io::CsvWriteOptions())``
+   For a caller that is about to put the text somewhere that is not a filesystem -- a socket, a clipboard, a test. The whole table is in memory twice at the moment it returns, which is exactly why the file path does not go through here.
+
+.. _api-write_hdf5:
+
+``write_hdf5(filename, store, group='/', compression=0, mode=None)``
+   Write a DataStore as a columnar HDF5 table.
+
+.. _api-write_hdf5_table:
+
+``write_hdf5_table(filename, store, group="/", compression=0, mode=Update)``
+   Write a store as a columnar HDF5 table.
+
+.. _api-write_table:
+
+``write_table(spec, store, group="", replace_file=False)``
+   Write a store as a table, in the format the spec names.
+
+.. _api-zlib_deflate:
+
+``zlib_deflate(in_data, n_data)``
+   zlib (RFC 1950) compression: LZ77 over a 32 KiB window, fixed Huffman codes.
+
+.. _api-zlib_inflate:
+
+``zlib_inflate(in_data, n_data)``
+   zlib (RFC 1950) decompression of ``n_data`` bytes.
+
+Classes
+-------
+
+.. list-table::
+   :widths: 30 70
+
+   * - :ref:`BhSetParameter <api-BhSetParameter>`
+     - One parameter of a ".set" sidecar, as the file spells it.
+   * - :ref:`CsvOptions <api-CsvOptions>`
+     - How a CSV file is read: delimiter, quotes, header, precision, threads.
+   * - :ref:`CsvWriteOptions <api-CsvWriteOptions>`
+     - How a CSV file is written: delimiter, quoting, number format, columns.
+   * - :ref:`MatFile <api-MatFile>`
+     - A Level-5 MAT-file as a flat tree of arrays.
+   * - :ref:`PhotonSink <api-PhotonSink>`
+     - Anything that ingests photons as they arrive.
+   * - :ref:`PhotonStreamHub <api-PhotonStreamHub>`
+     - One photon stream, many consumers.
+   * - :ref:`PtoFile <api-PtoFile>`
+     - A PTO file, open for reading or for writing, with tttrlib's photon knowledge.
+   * - :ref:`PtoPhotonStream <api-PtoPhotonStream>`
+     - Photons into a container as they are measured.
+   * - :ref:`TiffInfo <api-TiffInfo>`
+     - Header description of a TIFF file seen as an (n\_frames, height, width) stack.
+   * - :ref:`TTTRStreamWriter <api-TTTRStreamWriter>`
+     - Photons to a file as they are measured, for any format that can take them.
+
+.. _api-BhSetParameter:
+
+BhSetParameter
+~~~~~~~~~~~~~~
+
+One parameter of a ".set" sidecar, as the file spells it.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``group``
+     - The two-letter line tag: "SP" system parameter, "PR" printer/plot, "DI" display, "TR" trace, "WI" window. Empty for the ``key: value`` lines of the identification block.
+   * - ``name``
+     - The parameter name, e.g. "SP\_IMG\_X". For the trace and window blocks, which are indexed rather than named, whatever stands before the bracket -- e.g. "#1 \*NO \*3".
+   * - ``section``
+     - The block it was found in: "IDENTIFICATION", "SYS\_PARA", "TRACE\_PARA", "WIND\_PARA", or the name of the enclosing ``*SECTION`` when there is no ``NAME_BEGIN:`` marker.
+   * - ``type``
+     - The type letter the file declares: I, F, B, S or C. Empty when the line carries none.
+   * - ``value``
+     - The value, verbatim and untouched.
+
+`C++ page of BhSetParameter <../api/structtttrlib_1_1io_1_1BhSetParameter.html>`__
+
+.. _api-CsvOptions:
+
+CsvOptions
+~~~~~~~~~~
+
+How a CSV file is read: delimiter, quotes, header, precision, threads.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``block_size``
+     - Target bytes per parallel block. Boundaries move to the next record end.
+   * - ``comment``
+     - Lines beginning with this are not data. ``\0`` (the default) is off.
+   * - ``delimiter``
+     -
+   * - ``force_text_columns``
+     - Explicit types by column name, bypassing inference for those columns.
+   * - ``has_header``
+     -
+   * - ``na_values``
+     - Values read as "missing": the row is marked invalid in that column.
+   * - ``newlines_in_values``
+     - Whether a quoted value may contain a raw newline.
+   * - ``quote``
+     -
+   * - ``threads``
+     - 0 to decide, 1 to force serial, or an explicit count.
+   * - ``use_float32``
+     - Store inferred floating-point columns as float32. Half the memory, and more than the precision a plot axis can show.
+
+`C++ page of CsvOptions <../api/structtttrlib_1_1io_1_1CsvOptions.html>`__
+
+.. _api-CsvWriteOptions:
+
+CsvWriteOptions
+~~~~~~~~~~~~~~~
+
+How a CSV file is written: delimiter, quoting, number format, columns.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``Metadata_Leading``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``Metadata_Off``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``Metadata_Trailing``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``block_rows``
+     - Rows per parallel block. Also the flush granularity.
+   * - ``columns``
+     - Which columns, by name and in this order. Empty for all of them, in store order. A name that is not a column is an error, not a skip.
+   * - ``comment``
+     - The character a metadata line begins with.
+   * - ``delimiter``
+     -
+   * - ``eol``
+     - "\\n", or "\\r\\n" for the strict RFC 4180 reading. Both read back.
+   * - ``false_string``
+     -
+   * - ``float_decimals``
+     - Digits after the decimal point, as printf's ``%.<n>f``, or -1 to leave the choice to ``float_precision``.
+   * - ``float_precision``
+     - Significant digits for real columns, or 0 for the shortest text that reads back as the same double.
+   * - ``has_header``
+     - Write the column names as the first row.
+   * - ``keep_decimal_point``
+     - Write an integral value in a real column with a trailing ".0".
+   * - ``metadata``
+     - Write the store's description as JSON Lines, before or after the data.
+   * - ``nan_string``
+     - What a float ``NaN`` is written as.
+   * - ``null_string``
+     - What an invalid (missing) value is written as. Empty is what the reader's default ``na_values`` takes back as missing.
+   * - ``quote``
+     -
+   * - ``quoting``
+     -
+   * - ``selected_only``
+     - Write only the selected rows, when the store is gated. False writes the whole table and ignores the selection.
+   * - ``threads``
+     - 0 to decide, 1 to force serial, or an explicit count.
+   * - ``true_string``
+     -
+
+`C++ page of CsvWriteOptions <../api/structtttrlib_1_1io_1_1CsvWriteOptions.html>`__
+
+.. _api-MatFile:
+
+MatFile
+~~~~~~~
+
+A Level-5 MAT-file as a flat tree of arrays.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``add_child``\ ()
+     -
+   * - ``add_node``\ ()
+     - Append an array; returns its index. ``real_type`` / ``imag_type`` are miTYPEs (ignored for cells and structs).
+   * - ``add_node_field_name``\ ()
+     -
+   * - ``add_top_level``\ ()
+     -
+   * - ``big_endian``\ ()
+     - True when the file was written big-endian ("MI").
+   * - ``header_text``\ ()
+     - The 116-byte descriptive text, trailing blanks and NULs removed.
+   * - ``n_nodes``\ ()
+     - Number of nodes, top-level and nested.
+   * - ``node_children``\ ()
+     -
+   * - ``node_class``\ ()
+     -
+   * - ``node_class_name``\ ()
+     -
+   * - ``node_complex``\ ()
+     -
+   * - ``node_dims``\ ()
+     -
+   * - ``node_error``\ ()
+     - Why an MAT\_UNREADABLE node could not be read.
+   * - ``node_field_name``\ ()
+     - Name of field ``k`` (fields are exposed one at a time so no binding needs a string-vector type).
+   * - ``node_global``\ ()
+     -
+   * - ``node_imag``\ ()
+     - Payload bytes of the imaginary part (empty unless complex).
+   * - ``node_imag_type``\ ()
+     -
+   * - ``node_logical``\ ()
+     -
+   * - ``node_n_fields``\ ()
+     - Number of struct/object fields.
+   * - ``node_name``\ ()
+     -
+   * - ``node_real``\ ()
+     - Payload bytes of the real (or only) part.
+   * - ``node_real_type``\ ()
+     -
+   * - ``read``\ ()
+     - Read ``filename``, replacing the current contents.
+   * - ``read_buffer``\ ()
+     - Parse a whole file already in memory.
+   * - ``save``\ ()
+     - Write the file. Each variable becomes one miCOMPRESSED element when ``compress`` is set, a plain miMATRIX otherwise.
+   * - ``save_buffer``\ ()
+     - The whole file as bytes, as ``save()`` would write it.
+   * - ``set_header_text``\ ()
+     -
+   * - ``set_node_class_name``\ ()
+     -
+   * - ``set_node_imag``\ ()
+     -
+   * - ``set_node_real``\ ()
+     -
+   * - ``top_level``\ ()
+     - The variables, in file order.
+   * - ``version``\ ()
+     - The header's version word (0x0100 for every Level-5 writer).
+
+`C++ page of MatFile <../api/classtttrlib_1_1io_1_1MatFile.html>`__
+
+.. _api-PhotonSink:
+
+PhotonSink
+~~~~~~~~~~
+
+Anything that ingests photons as they arrive.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``flush``\ ()
+     - Finish whatever is pending. A hub calls this on every sink at the end.
+   * - ``set_header``\ ()
+     - The clocks and the instrument header. Called once, before any events.
+   * - ``sink_name``\ ()
+     - What to call this sink when something goes wrong with it.
+   * - ``submit``\ ()
+     - Take ``n`` events. The four arrays are parallel and equal length.
+   * - ``submit_events``\ ()
+     - ``submit`` with a length per array, for callers that pass arrays.
+
+`C++ page of PhotonSink <../api/classtttrlib_1_1io_1_1PhotonSink.html>`__
+
+.. _api-PhotonStreamHub:
+
+PhotonStreamHub
+~~~~~~~~~~~~~~~
+
+One photon stream, many consumers.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``add_sink``\ ()
+     - Attach a consumer. Not owned; it must outlive the hub.
+   * - ``error``\ ()
+     - Why the last submit or flush returned false.
+   * - ``failed_sinks``\ ()
+     - Sinks that have failed, by name, in the order they failed.
+   * - ``flush``\ ()
+     - Finish whatever is pending. A hub calls this on every sink at the end.
+   * - ``n_events``\ ()
+     - Events handed to this hub.
+   * - ``n_sinks``\ ()
+     -
+   * - ``remove_sink``\ ()
+     - Detach a consumer. Safe to call for one that was never attached.
+   * - ``set_header``\ ()
+     - The clocks and the instrument header. Called once, before any events.
+   * - ``sink_name``\ ()
+     - What to call this sink when something goes wrong with it.
+   * - ``submit``\ ()
+     - Feed every attached sink.
+
+`C++ page of PhotonStreamHub <../api/classtttrlib_1_1io_1_1PhotonStreamHub.html>`__
+
+.. _api-PtoFile:
+
+PtoFile
+~~~~~~~
+
+A PTO file, open for reading or for writing, with tttrlib's photon knowledge.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``add_inspection_data``\ ()
+     -
+   * - ``add_inspection_decay``\ ()
+     -
+   * - ``add_inspection_metadata``\ ()
+     -
+   * - ``add_inspection_trace``\ ()
+     - Embed cheap inspection data (time trace, fluorescence decays, ``TTTR`` metadata) into the PTO container.
+   * - ``add_sidecar_file``\ ()
+     - Add a measurement that stays in its own file beside the container.
+   * - ``build_cues``\ ()
+     - Index a photon payload: where every ``every_n_events`` -th event is.
+   * - ``classify``\ ()
+     - pto\_classify\_path: the sniffers first, then the extension table.
+   * - ``create``\ ()
+     - Create an empty container, replacing anything already at ``filename``.
+
+`C++ page of PtoFile <../api/classtttrlib_1_1io_1_1PtoFile.html>`__
+
+.. _api-PtoPhotonStream:
+
+PtoPhotonStream
+~~~~~~~~~~~~~~~
+
+Photons into a container as they are measured.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``n_chunks``\ ()
+     - How many chunk objects have been committed.
+
+`C++ page of PtoPhotonStream <../api/classtttrlib_1_1io_1_1PtoPhotonStream.html>`__
+
+.. _api-TiffInfo:
+
+TiffInfo
+~~~~~~~~
+
+Header description of a TIFF file seen as an (n\_frames, height, width) stack.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``description``
+     - Raw ImageDescription tag of the first page, "" when absent. A flat page count cannot say whether six pages are 2 frames x 3 colours or 6 frames; ImageJ writes that split here as "channels=3\\nframes=2\\n...", so the language wrappers parse it into an axis order. Kept as the raw string: the tag is also used for free-form text by other writers.
+   * - ``dtype``
+     - native pixel type of the first page
+   * - ``height``
+     - rows (image length), equal across pages
+   * - ``n_frames``
+     - number of pages / z-slices
+   * - ``width``
+     - columns (image width), equal across pages
+   * - ``x_resolution``
+     - pixels per unit across, 0 when absent
+   * - ``y_resolution``
+     - pixels per unit down, 0 when absent
+
+`C++ page of TiffInfo <../api/structtttrlib_1_1TiffInfo.html>`__
+
+.. _api-TTTRStreamWriter:
+
+TTTRStreamWriter
+~~~~~~~~~~~~~~~~
+
+Photons to a file as they are measured, for any format that can take them.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``append``\ ()
+     - Hand over events. Copies and returns; does no file I/O.
+   * - ``auto_checkpoint``\ ()
+     -
+   * - ``buffer_limit``\ ()
+     -
+   * - ``checkpoint``\ ()
+     - Drain everything appended so far to disk and make it durable.
+   * - ``close``\ ()
+     - Drain, checkpoint, stop the writer thread, close. Also done by the destructor.
+   * - ``create``\ ()
+     - Open ``filename`` and start the writer thread.
+   * - ``error``\ ()
+     - Why the last call returned false.
+   * - ``flush``\ ()
+     - Finish whatever is pending. A hub calls this on every sink at the end.
+   * - ``is_open``\ ()
+     -
+   * - ``n_buffered``\ ()
+     - Events handed over but not yet on disk.
+   * - ``n_committed``\ ()
+     - Events a reader would get from the file right now.
+   * - ``n_dropped``\ ()
+     - Photons lost. Always zero, and public so a test can say so.
+   * - ``n_stalls``\ ()
+     - How often ``append`` had to wait for the disk. The backpressure signal.
+   * - ``set_auto_checkpoint``\ ()
+     - Write a chunk automatically once this many events are buffered.
+   * - ``set_buffer_limit``\ ()
+     - How many events may sit in memory before ``append`` blocks.
+   * - ``sink_name``\ ()
+     - What to call this sink when something goes wrong with it.
+   * - ``stall_nanoseconds``\ ()
+     - Nanoseconds ``append`` has spent waiting, in total.
+   * - ``submit``\ ()
+     - Take ``n`` events. The four arrays are parallel and equal length.
+
+`C++ page of TTTRStreamWriter <../api/classtttrlib_1_1io_1_1TTTRStreamWriter.html>`__
+
+Constants
+---------
+
+``CsvColumnKind_Boolean``, ``CsvColumnKind_Integer``, ``CsvColumnKind_Null``, ``CsvColumnKind_Real``, ``CsvColumnKind_Text``, ``CsvQuoting_All``, ``CsvQuoting_Needed``, ``CsvQuoting_Never``, ``Hdf5WriteMode_Truncate``, ``Hdf5WriteMode_Update``, ``MAT_CELL``, ``MAT_CHAR``, ``MAT_DOUBLE``, ``MAT_FUNCTION``, ``MAT_INT16``, ``MAT_INT32``, ``MAT_INT64``, ``MAT_INT8``, ``MAT_OBJECT``, ``MAT_OPAQUE``, ``MAT_SINGLE``, ``MAT_SPARSE``, ``MAT_STRUCT``, ``MAT_UINT16``, ``MAT_UINT32``, ``MAT_UINT64``, ``MAT_UINT8``, ``MAT_UNREADABLE``, ``MI_COMPRESSED``, ``MI_DOUBLE``, ``MI_INT16``, ``MI_INT32``, ``MI_INT64``, ``MI_INT8``, ``MI_MATRIX``, ``MI_SINGLE``, ``MI_UINT16``, ``MI_UINT32``, ``MI_UINT64``, ``MI_UINT8``, ``MI_UTF16``, ``MI_UTF32``, ``MI_UTF8``, ``RECORD_CONFOCOR3``, ``RECORD_GENERIC_T2``, ``RECORD_GENERIC_T3``, ``RECORD_HHT2v1``, ``RECORD_HHT2v2``, ``RECORD_HHT3v1``, ``RECORD_HHT3v2``, ``RECORD_ITT1``, ``RECORD_MARKER``, ``RECORD_PHOTON``, ``RECORD_PHT2``, ``RECORD_PHT3``, ``RECORD_SF_HT3``, ``RECORD_SM``, ``RECORD_SPC130``, ``RECORD_SPC600_256``, ``RECORD_SPC600_4096``, ``RECORD_SPCQC_X04``, ``RECORD_SPCQC_X06``, ``RECORD_STT1``, ``RECORD_TTR``, ``TableFormat_Csv``, ``TableFormat_Hdf5``, ``TableFormat_Pto``, ``TableFormat_Store``, ``TableFormat_Unknown``, ``TiffDType_Float32``, ``TiffDType_Float64``, ``TiffDType_Int16``, ``TiffDType_Int32``, ``TiffDType_Int8``, ``TiffDType_UInt16``, ``TiffDType_UInt32``, ``TiffDType_UInt8``, ``TiffDType_Unknown``.
+

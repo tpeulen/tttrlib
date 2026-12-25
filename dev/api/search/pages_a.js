@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['h_20—_20a_20differentiable_20field_20solver_20shared_20with_20imp_20bff_0',['&lt;span class=&quot;tt&quot;&gt;LatticeDiffusion.h&lt;/span&gt; — a differentiable field solver, shared with imp.bff',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md115',1,'']]],
+  ['h_20—_20nearest_20neighbours_20and_20the_20spanning_20tree_20hdbscan_20is_20built_20on_1',['Cluster.h — nearest neighbours, and the spanning tree HDBSCAN is built on',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md118',1,'']]],
+  ['h_20—_20undoing_20a_20known_20blur_2',['Deconvolution.h — undoing a known blur',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md124',1,'']]],
+  ['h_20—_20vectorized_20forward_20mode_20ad_3',['&lt;span class=&quot;tt&quot;&gt;Dual.h&lt;/span&gt; + &lt;span class=&quot;tt&quot;&gt;GradVec.h&lt;/span&gt; — vectorized forward-mode AD',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md113',1,'']]],
+  ['h_20gradvec_20h_20—_20vectorized_20forward_20mode_20ad_4',['&lt;span class=&quot;tt&quot;&gt;Dual.h&lt;/span&gt; + &lt;span class=&quot;tt&quot;&gt;GradVec.h&lt;/span&gt; — vectorized forward-mode AD',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md113',1,'']]],
+  ['h_20hierarchy_20h_20ndash_20scipy_20s_20image_20assignment_20and_20clustering_20code_20ported_5',['NdImage.h, Lsap.h, Hierarchy.h &amp;ndash; scipy&apos;s image, assignment and clustering code, ported',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md123',1,'']]],
+  ['h_20lsap_20h_20hierarchy_20h_20ndash_20scipy_20s_20image_20assignment_20and_20clustering_20code_20ported_6',['NdImage.h, Lsap.h, Hierarchy.h &amp;ndash; scipy&apos;s image, assignment and clustering code, ported',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md123',1,'']]],
+  ['h_20ndash_20scipy_20s_20image_20assignment_20and_20clustering_20code_20ported_7',['NdImage.h, Lsap.h, Hierarchy.h &amp;ndash; scipy&apos;s image, assignment and clustering code, ported',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md123',1,'']]],
+  ['happens_8',['When loading happens',['../PluginHost_8h.html#host_when',1,'']]],
+  ['happens_20in_20distance_20space_20and_20that_20is_20not_20cosmetic_9',['The comparison happens in distance space, and that is not cosmetic',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md122',1,'']]],
+  ['hdbscan_10',['Downstream of the MST: the rest of HDBSCAN',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md119',1,'']]],
+  ['hdbscan_20is_20built_20on_11',['Cluster.h — nearest neighbours, and the spanning tree HDBSCAN is built on',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md118',1,'']]],
+  ['hdf5_12',['Why this interface says nothing about HDF5',['../io__hdf5_8h.html#hdf5_no_leak',1,'']]],
+  ['hdf5_20—_20hdf5_20i_20o_20photon_20hdf5_20and_20columnar_20tables_13',['`io/hdf5` — HDF5 I/O (Photon-HDF5 and columnar tables)',['../dir_4e5245ff78c583996655b8639e70021a.html#autotoc_md74',1,'']]],
+  ['hdf5_20and_20columnar_20tables_14',['`io/hdf5` — HDF5 I/O (Photon-HDF5 and columnar tables)',['../dir_4e5245ff78c583996655b8639e70021a.html#autotoc_md74',1,'']]],
+  ['hdf5_20i_20o_20photon_20hdf5_20and_20columnar_20tables_15',['`io/hdf5` — HDF5 I/O (Photon-HDF5 and columnar tables)',['../dir_4e5245ff78c583996655b8639e70021a.html#autotoc_md74',1,'']]],
+  ['here_16',['Two things that were tried and are not here',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md121',1,'']]],
+  ['hickl_20format_20i_20o_17',['`io/bh` — Becker &amp;amp; Hickl Format I/O',['../dir_332a8b9d2098814ebd87f201f822fb60.html#autotoc_md62',1,'']]],
+  ['hidden_20markov_20models_20for_20tttr_20data_18',['`spectroscopy/hmm` — Hidden Markov Models for TTTR Data',['../dir_9d906d7e53d50a72432eb0d57488c7a8.html#autotoc_md190',1,'']]],
+  ['hierarchy_19',['Module Layering &amp;amp; Hierarchy',['../dir_e05d7e2b1ecd646af5bb94391405f3b5.html#autotoc_md129',1,'']]],
+  ['hierarchy_20h_20ndash_20scipy_20s_20image_20assignment_20and_20clustering_20code_20ported_20',['NdImage.h, Lsap.h, Hierarchy.h &amp;ndash; scipy&apos;s image, assignment and clustering code, ported',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md123',1,'']]],
+  ['histogram_20and_20fida_21',['`spectroscopy/fluctuation` — Photon Counting Histogram and FIDA',['../dir_be5efd7f34a02f3e7c19f99a75081317.html#autotoc_md186',1,'']]],
+  ['hmm_20—_20hidden_20markov_20models_20for_20tttr_20data_22',['`spectroscopy/hmm` — Hidden Markov Models for TTTR Data',['../dir_9d906d7e53d50a72432eb0d57488c7a8.html#autotoc_md190',1,'']]],
+  ['host_20system_23',['`plugin` — Dynamic Plugin Host System',['../dir_32c1fe44416de1f92784813525e7de3e.html#autotoc_md125',1,'']]]
+];

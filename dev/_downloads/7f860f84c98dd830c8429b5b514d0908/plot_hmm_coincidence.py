@@ -1,6 +1,6 @@
 """
 Two molecules in one burst: the confound you cannot filter out
-=============================================================
+==============================================================
 
 The HMM models **one molecule per burst**. Freely-diffusing data violate that at
 any finite concentration, and the violation is not a mild bias: a burst holding
@@ -16,7 +16,7 @@ there is no "true" switching rate to argue about.
 The obvious response is to detect coincident bursts and drop them. This example
 measures whether that works, using ground truth the analysis never sees:
 :class:`tttrlib.SimEngine` diffuses molecules through a focus and
-``emitting_molecule()` records which one emitted each photon, so **overlap is
+``emitting_molecule()`` records which one emitted each photon, so **overlap is
 decided by the physics**, not by the script.
 
 .. warning::

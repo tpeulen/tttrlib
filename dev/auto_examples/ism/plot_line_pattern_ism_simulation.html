@@ -1,0 +1,1265 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="ISM & eSRRF Rayleigh Resolution Benchmark: 2D Diagonal Line Chirp" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="auto_examples/ism/plot_line_pattern_ism_simulation.html" />
+<meta property="og:site_name" content="tttrlib" />
+<meta property="og:description" content="Which line pairs can the super-resolution methods still separate? The sample is a set of diagonal lines (45°) whose distance falls from 300 nm to 90 nm. For every method the figure shows the recons..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_auto_examples_ism_plot_line_pattern_ism_simulation_6123da0f.png" />
+<meta property="og:image:alt" content="Which line pairs can the super-resolution methods still separate? The sample is a set of diagonal lines (45°) whose distance falls from 300 nm to 90 nm. For every method the figure shows the recons..." />
+<meta name="description" content="Which line pairs can the super-resolution methods still separate? The sample is a set of diagonal lines (45°) whose distance falls from 300 nm to 90 nm. For every method the figure shows the recons..." />
+<meta name="twitter:card" content="summary_large_image" />
+
+    <title>ISM &amp; eSRRF Rayleigh Resolution Benchmark: 2D Diagonal Line Chirp &#8212; tttrlib v0.27.0a1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../_static/documentation_options.js?v=7e87338b"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/ism/plot_line_pattern_ism_simulation';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ISM reconstruction of a PTU file" href="ism_reconstruction.html" />
+    <link rel="prev" title="ISM, SOFISM and eSRRF side by side on a resolution target" href="plot_ism_esrrf_comparison.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.27.0a1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Python API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../about.html">
+    Help and project
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Python API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../about.html">
+    Help and project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../beginner/index.html">Beginner Examples for tttrlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_00_tttr_files.html">Basic operations with TTTR files</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_06_record_kinds.html">Basic Example 6: photons and scanner markers in one record stream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_05_microscopy.html">Basic Example 5: Zeiss LSM 980 CLSM walkthrough</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_01_reading_files.html">Basic Example 1: Reading TTTR data</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_04_writing_files.html">Basic Example 4: Writing TTTR data and converting formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_02_basic_operations.html">Basic Example 2: Basic operations on TTTR objects (focused illustration)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_03_selections.html">Basic Example 3: Selections — count-rate filter, bursts, and intensity trace</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../correlation/index.html">Fluorescence correlation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_estimate_noise.html">Estimating the noise of the correlation curves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_sliced_correlation.html">Correlation of sliced TTTR objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_gated_correlation.html">Micro time gated correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_full_correlation.html">Full correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation.html">Confocor3 two channel cross-correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_normal_correlation.html">Normal multi-tau correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_correlation_cr_filter.html">Count rate filtered correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d.html">2D fluorescence-decay correlation (2D-FDC / 2D-FLCS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d_microsecond_fret.html">Microsecond dynamics: 2D-FDC on a single FRET molecule, T3-mode TTTR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation_merge.html">Confocor3 two channel cross-correlation (using merge method)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d_microsecond_fret_diffusion.html">Microsecond 2D-FDC with FREELY DIFFUSING molecules (tau_D = 2 ms)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_lifetime_fcs.html">Lifetime-filtered correlation (lifetime-FCS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d_dynamics_resolution.html">How fast, and how complex: 2D-FDC dynamics resolution on ground truth</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../flim/index.html">Fluorescence lifetime imaging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_intensity_image.html">Intensity image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_crop.html">Image cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_rebin.html">Image rebinning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_marker.html">Marker in Scanning microscopy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_transform.html">Image transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_mean_lifetime.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments_bg.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_pixel_masks.html">Using Pixel masks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_read_clsm_data.html">Reading of CLSM data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor.html">Phasor analysis of images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor_decay_stack.html">Phasors of a stack of decays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_tutorial_python.html">Tutorial: Image construction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_mle_lifetime.html">Lifetime and anisotropy of all pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_export_flim_tiff.html">Exporting FLIM images to TIFF (no ImageJ)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_flim_pie.html">FLIM-PIE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_imaging_representations.html">TTTR Image representations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_segmentation_based_decays.html">Image-based segmentation of FLIM data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../fluorescence_decay/index.html">Fluorescence decays</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit23.html">Polarization resolved lifetime MLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit26.html">fit26: two-pattern mixture fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_decay_fit_irf_bg.html">Fluorescence decay analysis - 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit24.html">fit24: bi-exponential decay model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit25.html">fit25: select from fixed lifetimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit23_usage_2.html">MLE fit23: Usage example 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_blind_irf_estimation.html">Blind IRF estimation from a fluorescence decay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_convolution_routines.html">Convolution routines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_pile_up.html">Pile-up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_convolution_methods.html">Convolving a decay: the recursion or the transform?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit23_benchmark_1.html">MLE fit23: Benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_decay_fit_interface.html">Fitting a decay: one interface</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../image_correlation/index.html">Image correlation spectroscopy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_tttrlib.html">Computing ICS data by tttrlib</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_numpy.html">Computing ICS data by numpy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_benchmark.html">Image correlation spectroscopy - benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_fit.html">Fitting ICS data by a RICS model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../miscellaneous/index.html">Miscellaneous</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_2D.html">Make a 2D Histogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_1D.html">Make a 1D Histogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_watershed_marching_squares.html">Region segmentation: watershed and iso-contours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_image_kernels.html">Image kernels: filter, find, and measure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_richardson_lucy_deconvolution.html">Richardson-Lucy deconvolution of an image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_benchmark.html">Benchmark of histogram routines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_registry_composition.html">The registry: discover algorithms and compose a pipeline</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../release_highlights/index.html">Release Highlights</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_24_0.html">Release Highlights for tttrlib 0.24</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_20_0.html">Release Highlights for tttrlib 0.23</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../single_molecule/index.html">Single-molecule</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_mcs.html">Intensity traces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_pda_synthetic.html">PDA from a synthetic photon distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_variance.html">Burst variance: is a photon ratio constant inside a burst?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_burst_selection.html">Burst selection routines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_lattice_two_state.html">The HMM lattice on a two-state intensity trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_minimal.html">Minimal Microtime Range Selection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_background_rate.html">Estimating the background count rate from inter-photon times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstfilter_with_selection.html">BurstFilter with TTTRSelection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_feature_clustering.html">Clustering burst features: k-means and HDBSCAN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_example_fixed.html">Microtime Range Selection Example (Fixed Version)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_reference_decay_linearization.html">TAC linearization from a reference-dye decay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_variational_bayes.html">Variational Bayes for the photon-stream HMM: posterior and ELBO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_clsm_superres_esrrf.html">CLSM Super-Resolution (eSRRF) Photon Reassignment Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_kalman_burst_detection.html">Kalman-filter burst detection on a count trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_pda_1.html">Photon distribution analysis - 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_clsm_superres_limitations.html">CLSM Super-Resolution (eSRRF) Method Limitations Demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_analysis_json.html">Burst Analysis with JSON Parameter Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstml_two_state.html">BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_two_cde.html">2CDE: within-burst dynamics without a kinetic model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_clsm_superres_resolution_curve.html">CLSM Super-Resolution (eSRRF) Resolution Curve Demonstration (Unverified Toy Model)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_burst_pipeline.html">A full burst pipeline: simulate, search, select, resolve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_fret_burst_analysis.html">FRET Burst Analysis with BurstFilter Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_lifetime_posterior.html">Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstfilter_dynamic_enhanced.html">Enhanced BurstFilter: Dynamic Parameter Changes Example</a></li>
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_example.html">Microtime Range Selection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_analysis_with_filter.html">Burst Analysis with BurstFilter Class and Photon Masking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_analysis.html">Photon-by-photon HMM (H2MM) of smFRET dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_distance_refinement.html">Refining distances and kinetics together (3-state)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_bootstrap.html">Error bars on a maximum-likelihood fit, by resampling bursts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_linearization.html">Microtime Linearization</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_01_burst_analysis.html">Burst Analysis Example with BurstFilter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_pda_2.html">Photon distribution analysis - 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_state_channels.html">HMM state decoding: faithful distributions and how to store them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_phasor_diagnostic.html">A phasor check on a converged fit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_alex_sm.html">ALEX analysis of Shimon Weiss lab <code class="docutils literal notranslate"><span class="pre">.sm</span></code> files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_blinking_acceptor.html">A blinking acceptor, and why intensity alone cannot see it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_coincidence.html">Two molecules in one burst: the confound you cannot filter out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_complete_burst_analysis_pipeline.html">Complete Burst Analysis Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_selection_advanced.html">Advanced Burst Selection Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_search_comparison.html">Benchmarking burst searches against a simulated ground truth</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tttr/index.html">Working with TTTR objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_transcode.html">TTTR writing / Transcode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_header.html">TTTR-Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_microtime_histogram.html">Micro time histograms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_read_benchmark.html">Time to read TTTR files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_write.html">TTTR writing / Modify CLSM files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_pto_bundle_files.html">Bundling a measurement’s files into a .pto</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_file_conversion.html">TTTR file conversion between formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_spcqc.html">Becker &amp; Hickl SPC-QC files and conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_write_read_roundtrip_simulated.html">Write a simulated photon stream, read it back</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/t2_t3_conversion.html">Convert PicoQuant T2 &lt;-&gt; T3 record modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_files.html">Working with TTTR files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/compression_example.html">TTTR compression examples</a></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../microtime_linearization_example.html">Microtime linearization with channel-specific LUTs and shifts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../clsm_memory_usage_example.html">CLSM image memory usage reporting</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../beginner/index.html">Beginner Examples for tttrlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_00_tttr_files.html">Basic operations with TTTR files</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_06_record_kinds.html">Basic Example 6: photons and scanner markers in one record stream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_05_microscopy.html">Basic Example 5: Zeiss LSM 980 CLSM walkthrough</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_01_reading_files.html">Basic Example 1: Reading TTTR data</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_04_writing_files.html">Basic Example 4: Writing TTTR data and converting formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_02_basic_operations.html">Basic Example 2: Basic operations on TTTR objects (focused illustration)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_03_selections.html">Basic Example 3: Selections — count-rate filter, bursts, and intensity trace</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../correlation/index.html">Fluorescence correlation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_estimate_noise.html">Estimating the noise of the correlation curves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_sliced_correlation.html">Correlation of sliced TTTR objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_gated_correlation.html">Micro time gated correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_full_correlation.html">Full correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation.html">Confocor3 two channel cross-correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_normal_correlation.html">Normal multi-tau correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_correlation_cr_filter.html">Count rate filtered correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d.html">2D fluorescence-decay correlation (2D-FDC / 2D-FLCS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d_microsecond_fret.html">Microsecond dynamics: 2D-FDC on a single FRET molecule, T3-mode TTTR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation_merge.html">Confocor3 two channel cross-correlation (using merge method)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d_microsecond_fret_diffusion.html">Microsecond 2D-FDC with FREELY DIFFUSING molecules (tau_D = 2 ms)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_lifetime_fcs.html">Lifetime-filtered correlation (lifetime-FCS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d_dynamics_resolution.html">How fast, and how complex: 2D-FDC dynamics resolution on ground truth</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../flim/index.html">Fluorescence lifetime imaging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_intensity_image.html">Intensity image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_crop.html">Image cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_rebin.html">Image rebinning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_marker.html">Marker in Scanning microscopy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_transform.html">Image transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_mean_lifetime.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments_bg.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_pixel_masks.html">Using Pixel masks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_read_clsm_data.html">Reading of CLSM data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor.html">Phasor analysis of images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor_decay_stack.html">Phasors of a stack of decays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_tutorial_python.html">Tutorial: Image construction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_mle_lifetime.html">Lifetime and anisotropy of all pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_export_flim_tiff.html">Exporting FLIM images to TIFF (no ImageJ)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_flim_pie.html">FLIM-PIE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_imaging_representations.html">TTTR Image representations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_segmentation_based_decays.html">Image-based segmentation of FLIM data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../fluorescence_decay/index.html">Fluorescence decays</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit23.html">Polarization resolved lifetime MLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit26.html">fit26: two-pattern mixture fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_decay_fit_irf_bg.html">Fluorescence decay analysis - 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit24.html">fit24: bi-exponential decay model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit25.html">fit25: select from fixed lifetimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit23_usage_2.html">MLE fit23: Usage example 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_blind_irf_estimation.html">Blind IRF estimation from a fluorescence decay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_convolution_routines.html">Convolution routines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_pile_up.html">Pile-up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_convolution_methods.html">Convolving a decay: the recursion or the transform?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit23_benchmark_1.html">MLE fit23: Benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_decay_fit_interface.html">Fitting a decay: one interface</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../image_correlation/index.html">Image correlation spectroscopy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_tttrlib.html">Computing ICS data by tttrlib</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_numpy.html">Computing ICS data by numpy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_benchmark.html">Image correlation spectroscopy - benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_fit.html">Fitting ICS data by a RICS model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Super-resolution images</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_s2ism_sectioning.html">s2ISM: super-resolution and optical sectioning at once</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_tubulin_ism_simulation.html">Image scanning microscopy on a simulated tubulin network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_sofism_simulation.html">SOFISM on a sample simulated with tttrlib’s photon simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_ism_esrrf_comparison.html">ISM, SOFISM and eSRRF side by side on a resolution target</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">ISM &amp; eSRRF Rayleigh Resolution Benchmark: 2D Diagonal Line Chirp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ism_reconstruction.html">ISM reconstruction of a PTU file</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../microscopy_localization/index.html">Image Localization Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../microscopy_localization/plot_image_localization.html">2D Gaussian image localization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../miscellaneous/index.html">Miscellaneous</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_2D.html">Make a 2D Histogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_1D.html">Make a 1D Histogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_watershed_marching_squares.html">Region segmentation: watershed and iso-contours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_image_kernels.html">Image kernels: filter, find, and measure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_richardson_lucy_deconvolution.html">Richardson-Lucy deconvolution of an image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_benchmark.html">Benchmark of histogram routines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_registry_composition.html">The registry: discover algorithms and compose a pipeline</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../release_highlights/index.html">Release Highlights</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_24_0.html">Release Highlights for tttrlib 0.24</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_20_0.html">Release Highlights for tttrlib 0.23</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../single_molecule/index.html">Single-molecule</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_mcs.html">Intensity traces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_pda_synthetic.html">PDA from a synthetic photon distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_variance.html">Burst variance: is a photon ratio constant inside a burst?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_burst_selection.html">Burst selection routines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_lattice_two_state.html">The HMM lattice on a two-state intensity trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_minimal.html">Minimal Microtime Range Selection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_background_rate.html">Estimating the background count rate from inter-photon times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstfilter_with_selection.html">BurstFilter with TTTRSelection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_feature_clustering.html">Clustering burst features: k-means and HDBSCAN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_example_fixed.html">Microtime Range Selection Example (Fixed Version)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_reference_decay_linearization.html">TAC linearization from a reference-dye decay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_variational_bayes.html">Variational Bayes for the photon-stream HMM: posterior and ELBO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_clsm_superres_esrrf.html">CLSM Super-Resolution (eSRRF) Photon Reassignment Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_kalman_burst_detection.html">Kalman-filter burst detection on a count trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_pda_1.html">Photon distribution analysis - 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_clsm_superres_limitations.html">CLSM Super-Resolution (eSRRF) Method Limitations Demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_analysis_json.html">Burst Analysis with JSON Parameter Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstml_two_state.html">BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_two_cde.html">2CDE: within-burst dynamics without a kinetic model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_clsm_superres_resolution_curve.html">CLSM Super-Resolution (eSRRF) Resolution Curve Demonstration (Unverified Toy Model)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_burst_pipeline.html">A full burst pipeline: simulate, search, select, resolve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_fret_burst_analysis.html">FRET Burst Analysis with BurstFilter Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_lifetime_posterior.html">Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstfilter_dynamic_enhanced.html">Enhanced BurstFilter: Dynamic Parameter Changes Example</a></li>
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_example.html">Microtime Range Selection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_analysis_with_filter.html">Burst Analysis with BurstFilter Class and Photon Masking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_analysis.html">Photon-by-photon HMM (H2MM) of smFRET dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_distance_refinement.html">Refining distances and kinetics together (3-state)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_bootstrap.html">Error bars on a maximum-likelihood fit, by resampling bursts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_linearization.html">Microtime Linearization</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_01_burst_analysis.html">Burst Analysis Example with BurstFilter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_pda_2.html">Photon distribution analysis - 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_state_channels.html">HMM state decoding: faithful distributions and how to store them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_phasor_diagnostic.html">A phasor check on a converged fit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_alex_sm.html">ALEX analysis of Shimon Weiss lab <code class="docutils literal notranslate"><span class="pre">.sm</span></code> files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_blinking_acceptor.html">A blinking acceptor, and why intensity alone cannot see it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_coincidence.html">Two molecules in one burst: the confound you cannot filter out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_complete_burst_analysis_pipeline.html">Complete Burst Analysis Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_selection_advanced.html">Advanced Burst Selection Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_search_comparison.html">Benchmarking burst searches against a simulated ground truth</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../streaming/index.html">Streaming / Real-Time Analysis Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../streaming/plot_streaming_bursts.html">Streaming Burst Detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../streaming/plot_streaming_flim.html">Streaming FLIM Phasor and Decay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../streaming/stream_to_many_consumers.html">One photon stream, one file, and live analysis in a single pass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../streaming/plot_streaming_correlation.html">Streaming FCS Correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../streaming/stream_to_any_format.html">Stream a photon measurement into every container that can take one</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tttr/index.html">Working with TTTR objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_transcode.html">TTTR writing / Transcode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_header.html">TTTR-Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_microtime_histogram.html">Micro time histograms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_read_benchmark.html">Time to read TTTR files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_write.html">TTTR writing / Modify CLSM files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_pto_bundle_files.html">Bundling a measurement’s files into a .pto</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_file_conversion.html">TTTR file conversion between formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_spcqc.html">Becker &amp; Hickl SPC-QC files and conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_write_read_roundtrip_simulated.html">Write a simulated photon stream, read it back</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/t2_t3_conversion.html">Convert PicoQuant T2 &lt;-&gt; T3 record modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_files.html">Working with TTTR files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/compression_example.html">TTTR compression examples</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+        <div class="sidebar-primary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/auto_examples/ism/plot_line_pattern_ism_simulation.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Example Gallery</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Super-resolution images</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ISM &amp; eSRRF Rayleigh Resolution Benchmark: 2D Diagonal Line Chirp</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-auto-examples-ism-plot-line-pattern-ism-simulation-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="ism-esrrf-rayleigh-resolution-benchmark-2d-diagonal-line-chirp">
+<span id="sphx-glr-auto-examples-ism-plot-line-pattern-ism-simulation-py"></span><h1>ISM &amp; eSRRF Rayleigh Resolution Benchmark: 2D Diagonal Line Chirp<a class="headerlink" href="#ism-esrrf-rayleigh-resolution-benchmark-2d-diagonal-line-chirp" title="Link to this heading">#</a></h1>
+<p>Which line pairs can the super-resolution methods still separate? The sample is a set of
+diagonal lines (45°) whose distance falls from 300 nm to 90 nm. For every method the
+figure shows the reconstructed image, its profile across the lines beside the true one,
+and the difference of the two.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="pathlib.Path"><span class="n">Path</span></a><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="c1"># `__file__` does not exist inside a notebook; fall back to the working directory</span><span class="w">
+</span><span class="n">_HERE_FILE</span> <span class="o">=</span> <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="pathlib.Path"><span class="n">Path</span></a><span class="p">(</span><span class="nb">globals</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">__file__</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><a class="sphx-glr-backref-module-os sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/os.html#os.getcwd" title="os.getcwd"><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span></a><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">example.py</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="nn">.</span><span class="nn">ndimage</span><span class="w"> </span><span class="kn">import</span> <span class="n">gaussian_filter</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="nn">.</span><span class="nn">signal</span><span class="w"> </span><span class="kn">import</span> <span class="n">fftconvolve</span><span class="p">,</span> <span class="n">correlate</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">tttrlib</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># The array-detector PSF model is a simulation helper, not part of the library</span><span class="w">
+</span><span class="n">sim_dir</span> <span class="o">=</span> <span class="n">_HERE_FILE</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">simulation</span><span class="s2">&quot;</span><span class="w">
+</span><span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">sim_dir</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-sys sphx-glr-backref-type-py-data reference external" href="https://docs.python.org/3/library/sys.html#sys.path" title="sys.path"><span class="n">sys</span><span class="o">.</span><span class="n">path</span></a><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-sys sphx-glr-backref-type-py-data reference external" href="https://docs.python.org/3/library/sys.html#sys.path" title="sys.path"><span class="n">sys</span><span class="o">.</span><span class="n">path</span></a><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">sim_dir</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">simulate</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_ism_psf</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">generate_2d_diagonal_chirp_phantom</span><span class="p">(</span><span class="n">size_px</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">180</span><span class="p">,</span> <span class="n">pixel_size_nm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">15.0</span><span class="p">,</span> <span class="n">line_width_nm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20.0</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;
+    Generate 2D diagonal line pairs angled at 45° with separations from 300 nm down to 90 nm.
+    Separations: 300, 250, 210, 170, 140, 115, 95 nm.
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">img</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.zeros.html#numpy.zeros" title="numpy.zeros"><span class="n">np</span><span class="o">.</span><span class="n">zeros</span></a><span class="p">(</span><span class="p">(</span><span class="n">size_px</span><span class="p">,</span> <span class="n">size_px</span><span class="p">)</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">np</span><span class="o">.</span><span class="n">float64</span></a><span class="p">)</span><span class="w">
+</span>    <span class="n">separations_nm</span> <span class="o">=</span> <span class="p">[</span><span class="mi">300</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">210</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">115</span><span class="p">,</span> <span class="mi">95</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">x</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange" title="numpy.arange"><span class="n">np</span><span class="o">.</span><span class="n">arange</span></a><span class="p">(</span><span class="n">size_px</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">*</span> <span class="n">pixel_size_nm</span><span class="w">
+</span>    <span class="n">y</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange" title="numpy.arange"><span class="n">np</span><span class="o">.</span><span class="n">arange</span></a><span class="p">(</span><span class="n">size_px</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">*</span> <span class="n">pixel_size_nm</span><span class="w">
+</span>    <span class="n">xx</span><span class="p">,</span> <span class="n">yy</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.meshgrid.html#numpy.meshgrid" title="numpy.meshgrid"><span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span></a><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># 45-degree diagonal coordinate: u = (x + y) / sqrt(2)</span><span class="w">
+</span>    <span class="n">u</span> <span class="o">=</span> <span class="p">(</span><span class="n">xx</span> <span class="o">+</span> <span class="n">yy</span><span class="p">)</span> <span class="o">/</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-data reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.sqrt.html#numpy.sqrt" title="numpy.sqrt"><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span></a><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">sigma_nm</span> <span class="o">=</span> <span class="n">line_width_nm</span> <span class="o">/</span> <span class="mf">2.35482</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">pair_info</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="n">current_u</span> <span class="o">=</span> <span class="mf">140.0</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">sep</span> <span class="ow">in</span> <span class="n">separations_nm</span><span class="p">:</span><span class="w">
+</span>        <span class="n">p1</span> <span class="o">=</span> <span class="n">current_u</span><span class="w">
+</span>        <span class="n">p2</span> <span class="o">=</span> <span class="n">current_u</span> <span class="o">+</span> <span class="n">sep</span><span class="w">
+</span>        <span class="n">pair_info</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">,</span> <span class="n">sep</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">current_u</span> <span class="o">+</span><span class="o">=</span> <span class="n">sep</span> <span class="o">+</span> <span class="mf">150.0</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">max_u</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-data reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.sqrt.html#numpy.sqrt" title="numpy.sqrt"><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span></a><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">size_px</span> <span class="o">*</span> <span class="n">pixel_size_nm</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">pair_info</span><span class="p">:</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">p2</span> <span class="o">&lt;</span> <span class="n">max_u</span> <span class="o">-</span> <span class="mf">120.0</span><span class="p">:</span><span class="w">
+</span>            <span class="n">img</span> <span class="o">+</span><span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-data reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.exp.html#numpy.exp" title="numpy.exp"><span class="n">np</span><span class="o">.</span><span class="n">exp</span></a><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">p1</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">sigma_nm</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>            <span class="n">img</span> <span class="o">+</span><span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-data reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.exp.html#numpy.exp" title="numpy.exp"><span class="n">np</span><span class="o">.</span><span class="n">exp</span></a><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">p2</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">sigma_nm</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Mask outer margins</span><span class="w">
+</span>    <span class="n">img</span><span class="p">[</span><span class="p">:</span><span class="mi">12</span><span class="p">,</span> <span class="p">:</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="w">
+</span>    <span class="n">img</span><span class="p">[</span><span class="o">-</span><span class="mi">12</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="w">
+</span>    <span class="n">img</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><span class="mi">12</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="w">
+</span>    <span class="n">img</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="o">-</span><span class="mi">12</span><span class="p">:</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">img</span><span class="p">,</span> <span class="n">pair_info</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">compute_modulation_depths</span><span class="p">(</span><span class="n">img2d</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">,</span> <span class="n">pair_info</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">pixel_size_nm</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate Rayleigh modulation depth M(d) along diagonal profile.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">img2d</span><span class="o">.</span><span class="n">shape</span><span class="w">
+</span>    <span class="n">diag</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="p">[</span><span class="n">img2d</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">u_grid</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange" title="numpy.arange"><span class="n">np</span><span class="o">.</span><span class="n">arange</span></a><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">diag</span><span class="p">)</span><span class="p">)</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-data reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.sqrt.html#numpy.sqrt" title="numpy.sqrt"><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span></a><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">pixel_size_nm</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">mods</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="n">seps</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">,</span> <span class="n">sep</span> <span class="ow">in</span> <span class="n">pair_info</span><span class="p">:</span><span class="w">
+</span>        <span class="n">idx1</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.argmin.html#numpy.argmin" title="numpy.argmin"><span class="n">np</span><span class="o">.</span><span class="n">argmin</span></a><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">u_grid</span> <span class="o">-</span> <span class="n">p1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">idx2</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.argmin.html#numpy.argmin" title="numpy.argmin"><span class="n">np</span><span class="o">.</span><span class="n">argmin</span></a><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">u_grid</span> <span class="o">-</span> <span class="n">p2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">idx1</span> <span class="o">&gt;</span> <span class="n">idx2</span><span class="p">:</span><span class="w">
+</span>            <span class="n">idx1</span><span class="p">,</span> <span class="n">idx2</span> <span class="o">=</span> <span class="n">idx2</span><span class="p">,</span> <span class="n">idx1</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">idx2</span> <span class="o">-</span> <span class="n">idx1</span> <span class="o">&lt;</span><span class="o">=</span> <span class="mi">1</span><span class="p">:</span><span class="w">
+</span>            <span class="k">continue</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">i1</span> <span class="o">=</span> <span class="n">diag</span><span class="p">[</span><span class="n">idx1</span><span class="p">]</span><span class="w">
+</span>        <span class="n">i2</span> <span class="o">=</span> <span class="n">diag</span><span class="p">[</span><span class="n">idx2</span><span class="p">]</span><span class="w">
+</span>        <span class="n">i_dip</span> <span class="o">=</span> <span class="n">diag</span><span class="p">[</span><span class="n">idx1</span><span class="p">:</span><span class="n">idx2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">mod</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="p">(</span><span class="n">i1</span> <span class="o">+</span> <span class="n">i2</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">i_dip</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">i1</span> <span class="o">+</span> <span class="n">i2</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">mods</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">mod</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">seps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sep</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="n">seps</span><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="n">mods</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">run_line_pattern_demo</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">pixel_size_nm</span> <span class="o">=</span> <span class="mf">15.0</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">1. Generating 2D Diagonal Line Chirp Phantom (300-90 nm, </span><span class="si">{</span><span class="n">pixel_size_nm</span><span class="si">}</span><span class="s2"> nm/pixel)...</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ground_truth</span><span class="p">,</span> <span class="n">pair_info</span> <span class="o">=</span> <span class="n">generate_2d_diagonal_chirp_phantom</span><span class="p">(</span><span class="n">size_px</span><span class="o">=</span><span class="mi">180</span><span class="p">,</span> <span class="n">pixel_size_nm</span><span class="o">=</span><span class="n">pixel_size_nm</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">2. Simulating Physical 5x5 SPAD Array Detector PSFs (0.5 AU pitch)...</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">psf_sim</span> <span class="o">=</span> <span class="n">generate_ism_psf</span><span class="p">(</span><span class="w">
+</span>        <span class="n">na</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span><span class="w">
+</span>        <span class="n">wavelength_exc</span><span class="o">=</span><span class="mf">488.0</span><span class="p">,</span><span class="w">
+</span>        <span class="n">wavelength_det</span><span class="o">=</span><span class="mf">520.0</span><span class="p">,</span><span class="w">
+</span>        <span class="n">n_det</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>            <span class="c1"># 5x5 SPAD detector array (25 channels)</span><span class="w">
+</span>        <span class="n">pitch_au</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>       <span class="c1"># 0.5 Airy units pitch</span><span class="w">
+</span>        <span class="n">nx</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">ny</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span><span class="w">
+</span>        <span class="n">pixel_size_nm</span><span class="o">=</span><span class="n">pixel_size_nm</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">channel_psfs</span> <span class="o">=</span> <span class="n">psf_sim</span><span class="p">[</span><span class="s1">'</span><span class="s1">channel_psfs</span><span class="s1">'</span><span class="p">]</span>  <span class="c1"># (25, 64, 64)</span><span class="w">
+</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">3. Rendering 25-Channel Detector Array Image Cube...</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">n_det</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">nx</span> <span class="o">=</span> <span class="mi">25</span><span class="p">,</span> <span class="n">ground_truth</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">ground_truth</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span>    <span class="n">detector_cube</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.zeros.html#numpy.zeros" title="numpy.zeros"><span class="n">np</span><span class="o">.</span><span class="n">zeros</span></a><span class="p">(</span><span class="p">(</span><span class="n">n_det</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">nx</span><span class="p">)</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">np</span><span class="o">.</span><span class="n">float64</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_det</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">detector_cube</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">fftconvolve</span><span class="p">(</span><span class="n">ground_truth</span><span class="p">,</span> <span class="n">channel_psfs</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'</span><span class="s1">same</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Add Poisson photon noise</span><span class="w">
+</span>    <span class="n">detector_cube</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.poisson.html#numpy.random.poisson" title="numpy.random.poisson"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">poisson</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.clip.html#numpy.clip" title="numpy.clip"><span class="n">np</span><span class="o">.</span><span class="n">clip</span></a><span class="p">(</span><span class="n">detector_cube</span> <span class="o">*</span> <span class="mf">150.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">np</span><span class="o">.</span><span class="n">float64</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">4. Reconstructing Super-Resolution Images (All Methods + eSRRF)...</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># Standard CLSM Open-Pinhole Sum</span><span class="w">
+</span>    <span class="n">clsm_sum</span> <span class="o">=</span> <span class="n">detector_cube</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># 1. Pure eSRRF Map on Confocal Sum</span><span class="w">
+</span>    <span class="n">clsm_smooth</span> <span class="o">=</span> <span class="n">gaussian_filter</span><span class="p">(</span><span class="n">clsm_sum</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span><span class="w">
+</span>    <span class="n">rgc_esrrf</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">CLSMSuperRes</span><span class="o">.</span><span class="n">rgc_map</span><span class="p">(</span><span class="n">clsm_smooth</span><span class="p">,</span> <span class="n">magnification</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fwhm</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">sensitivity</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">intensity_weighting</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># 2. Pure ISM Shift Reassignment (APR-ISM)</span><span class="w">
+</span>    <span class="n">apr_ism</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">CLSMSuperRes</span><span class="o">.</span><span class="n">apr_reconstruction</span><span class="p">(</span><span class="n">detector_cube</span><span class="p">,</span> <span class="n">usf</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># 3. Focus-ISM Out-of-Focus Background Rejection (plane 0 = in-focus signal)</span><span class="w">
+</span>    <span class="n">focus_ism</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">CLSMSuperRes</span><span class="o">.</span><span class="n">focus_reconstruction</span><span class="p">(</span><span class="n">detector_cube</span><span class="p">,</span> <span class="n">parallelize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># 4. Combined eSRRF + ISM (RGC Radial Convergence on APR-ISM image)</span><span class="w">
+</span>    <span class="n">apr_smooth</span> <span class="o">=</span> <span class="n">gaussian_filter</span><span class="p">(</span><span class="n">apr_ism</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span><span class="w">
+</span>    <span class="n">esrrf_ism_combined</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">CLSMSuperRes</span><span class="o">.</span><span class="n">rgc_map</span><span class="p">(</span><span class="n">apr_smooth</span><span class="p">,</span> <span class="n">magnification</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">fwhm</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">sensitivity</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">intensity_weighting</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Ground truth reference target</span><span class="w">
+</span>    <span class="n">gt_target</span> <span class="o">=</span> <span class="n">gaussian_filter</span><span class="p">(</span><span class="n">ground_truth</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Extract 1D diagonal profiles along (0,0) to (ny-1, nx-1)</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="nf">extract_diagonal_profile</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">arr</span><span class="o">.</span><span class="n">shape</span><span class="w">
+</span>        <span class="n">diag</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="p">[</span><span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="k">return</span> <span class="n">diag</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">gt_diag</span> <span class="o">=</span> <span class="n">extract_diagonal_profile</span><span class="p">(</span><span class="n">gt_target</span><span class="p">)</span><span class="w">
+</span>    <span class="n">gt_diag</span> <span class="o">=</span> <span class="p">(</span><span class="n">gt_diag</span> <span class="o">-</span> <span class="n">gt_diag</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">gt_diag</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="n">gt_diag</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="nf">get_aligned_diag_profile</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">p</span> <span class="o">=</span> <span class="n">extract_diagonal_profile</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">gt_diag</span><span class="o">.</span><span class="n">size</span><span class="p">:</span><span class="w">
+</span>            <span class="n">x_old</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linspace.html#numpy.linspace" title="numpy.linspace"><span class="n">np</span><span class="o">.</span><span class="n">linspace</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">size</span><span class="p">)</span><span class="w">
+</span>            <span class="n">x_new</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linspace.html#numpy.linspace" title="numpy.linspace"><span class="n">np</span><span class="o">.</span><span class="n">linspace</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">gt_diag</span><span class="o">.</span><span class="n">size</span><span class="p">)</span><span class="w">
+</span>            <span class="n">p</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.interp.html#numpy.interp" title="numpy.interp"><span class="n">np</span><span class="o">.</span><span class="n">interp</span></a><span class="p">(</span><span class="n">x_new</span><span class="p">,</span> <span class="n">x_old</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="c1"># Cross-correlation alignment</span><span class="w">
+</span>        <span class="n">xcorr</span> <span class="o">=</span> <span class="n">correlate</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">p</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">gt_diag</span> <span class="o">-</span> <span class="n">gt_diag</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'</span><span class="s1">full</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>        <span class="n">lags</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange" title="numpy.arange"><span class="n">np</span><span class="o">.</span><span class="n">arange</span></a><span class="p">(</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">gt_diag</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">gt_diag</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">best_lag</span> <span class="o">=</span> <span class="n">lags</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.argmax.html#numpy.argmax" title="numpy.argmax"><span class="n">np</span><span class="o">.</span><span class="n">argmax</span></a><span class="p">(</span><span class="n">xcorr</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">best_lag</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>            <span class="n">p</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.pad.html#numpy.pad" title="numpy.pad"><span class="n">np</span><span class="o">.</span><span class="n">pad</span></a><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="n">best_lag</span><span class="p">]</span><span class="p">,</span> <span class="p">(</span><span class="n">best_lag</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="k">elif</span> <span class="n">best_lag</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>            <span class="n">p</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.pad.html#numpy.pad" title="numpy.pad"><span class="n">np</span><span class="o">.</span><span class="n">pad</span></a><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="o">-</span><span class="n">best_lag</span><span class="p">:</span><span class="p">]</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">best_lag</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">p_min</span><span class="p">,</span> <span class="n">p_max</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">p_max</span> <span class="o">&gt;</span> <span class="n">p_min</span><span class="p">:</span><span class="w">
+</span>            <span class="n">p</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">p_min</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">p_max</span> <span class="o">-</span> <span class="n">p_min</span><span class="p">)</span><span class="w">
+</span>        <span class="k">return</span> <span class="n">p</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">gt_p</span> <span class="o">=</span> <span class="n">get_aligned_diag_profile</span><span class="p">(</span><span class="n">gt_target</span><span class="p">)</span><span class="w">
+</span>    <span class="n">clsm_p</span> <span class="o">=</span> <span class="n">get_aligned_diag_profile</span><span class="p">(</span><span class="n">clsm_sum</span><span class="p">)</span><span class="w">
+</span>    <span class="n">esrrf_p</span> <span class="o">=</span> <span class="n">get_aligned_diag_profile</span><span class="p">(</span><span class="n">rgc_esrrf</span><span class="p">)</span><span class="w">
+</span>    <span class="n">apr_p</span> <span class="o">=</span> <span class="n">get_aligned_diag_profile</span><span class="p">(</span><span class="n">apr_ism</span><span class="p">)</span><span class="w">
+</span>    <span class="n">focus_p</span> <span class="o">=</span> <span class="n">get_aligned_diag_profile</span><span class="p">(</span><span class="n">focus_ism</span><span class="p">)</span><span class="w">
+</span>    <span class="n">combined_p</span> <span class="o">=</span> <span class="n">get_aligned_diag_profile</span><span class="p">(</span><span class="n">esrrf_ism_combined</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">methods</span> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>        <span class="p">(</span><span class="s1">'</span><span class="s1">Ground Truth Target</span><span class="s1">'</span><span class="p">,</span> <span class="n">ground_truth</span><span class="p">,</span> <span class="n">gt_p</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="p">(</span><span class="s1">'</span><span class="s1">Standard CLSM</span><span class="s1">'</span><span class="p">,</span> <span class="n">clsm_sum</span><span class="p">,</span> <span class="n">clsm_p</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="p">(</span><span class="s1">'</span><span class="s1">Pure eSRRF</span><span class="s1">'</span><span class="p">,</span> <span class="n">rgc_esrrf</span><span class="p">,</span> <span class="n">esrrf_p</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="p">(</span><span class="s1">'</span><span class="s1">APR-ISM</span><span class="s1">'</span><span class="p">,</span> <span class="n">apr_ism</span><span class="p">,</span> <span class="n">apr_p</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="p">(</span><span class="s1">'</span><span class="s1">Focus-ISM</span><span class="s1">'</span><span class="p">,</span> <span class="n">focus_ism</span><span class="p">,</span> <span class="n">focus_p</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="p">(</span><span class="s1">'</span><span class="s1">Combined eSRRF+ISM</span><span class="s1">'</span><span class="p">,</span> <span class="n">esrrf_ism_combined</span><span class="p">,</span> <span class="n">combined_p</span><span class="p">)</span><span class="w">
+</span>    <span class="p">]</span><span class="w">
+</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">5. Plotting 24-Panel Grid Figure (2x4 blocks with Image, Profile, and Profile Agreement)...</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Grid layout: 2 rows of blocks, 4 columns of blocks</span><span class="w">
+</span>    <span class="c1"># Each block contains 3 vertical subplots</span><span class="w">
+</span>    <span class="n">u_dist_nm</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange" title="numpy.arange"><span class="n">np</span><span class="o">.</span><span class="n">arange</span></a><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">gt_p</span><span class="p">)</span><span class="p">)</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-data reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.sqrt.html#numpy.sqrt" title="numpy.sqrt"><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span></a><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">pixel_size_nm</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">img2d</span><span class="p">,</span> <span class="n">prof</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">methods</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">col</span> <span class="o">=</span> <span class="n">idx</span> <span class="o">%</span> <span class="mi">4</span><span class="w">
+</span>        <span class="n">block_row</span> <span class="o">=</span> <span class="n">idx</span> <span class="o">/</span><span class="o">/</span> <span class="mi">4</span><span class="w">
+</span><span class="w">
+</span>        <span class="c1"># Subplot indices in 6-row by 4-column master grid</span><span class="w">
+</span>        <span class="n">row_img</span> <span class="o">=</span> <span class="n">block_row</span> <span class="o">*</span> <span class="mi">3</span><span class="w">
+</span>        <span class="n">row_prof</span> <span class="o">=</span> <span class="n">row_img</span> <span class="o">+</span> <span class="mi">1</span><span class="w">
+</span>        <span class="n">row_diff</span> <span class="o">=</span> <span class="n">row_img</span> <span class="o">+</span> <span class="mi">2</span><span class="w">
+</span><span class="w">
+</span>        <span class="c1"># 1. Reconstructed 2D Image</span><span class="w">
+</span>        <span class="n">ax_img</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot2grid</span><span class="p">(</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="n">row_img</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_img</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img2d</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">magma</span><span class="s1">'</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_img</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">'</span><span class="s1">bold</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_img</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'</span><span class="s1">off</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="c1"># 2. 1D Profile Comparison (Ground Truth vs Reconstruction)</span><span class="w">
+</span>        <span class="n">ax_prof</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot2grid</span><span class="p">(</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="n">row_prof</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_prof</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">u_dist_nm</span><span class="p">,</span> <span class="n">gt_p</span><span class="p">,</span> <span class="s1">'</span><span class="s1">k--</span><span class="s1">'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">Ground Truth</span><span class="s1">'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_prof</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">u_dist_nm</span><span class="p">,</span> <span class="n">prof</span><span class="p">,</span> <span class="s1">'</span><span class="s1">r-</span><span class="s1">'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">Reconstruction</span><span class="s1">'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">r_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.corrcoef.html#numpy.corrcoef" title="numpy.corrcoef"><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span></a><span class="p">(</span><span class="n">gt_p</span><span class="p">,</span> <span class="n">prof</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_prof</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Profile (Pearson R = </span><span class="si">{</span><span class="n">r_val</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)</span><span class="s1">'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">darkblue</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_prof</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">Norm. Int.</span><span class="s1">'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_prof</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">labelsize</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">idx</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>            <span class="n">ax_prof</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s1">'</span><span class="s1">upper right</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="c1"># 3. Profile Agreement / Difference Plot (Residual ΔI = I_recon - I_GT)</span><span class="w">
+</span>        <span class="n">ax_diff</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot2grid</span><span class="p">(</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="n">row_diff</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">diff</span> <span class="o">=</span> <span class="n">prof</span> <span class="o">-</span> <span class="n">gt_p</span><span class="w">
+</span>        <span class="n">ax_diff</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">u_dist_nm</span><span class="p">,</span> <span class="n">diff</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">purple</span><span class="s1">'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_diff</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'</span><span class="s1">:</span><span class="s1">'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_diff</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">u_dist_nm</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">diff</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">purple</span><span class="s1">'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">mae_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.mean.html#numpy.mean" title="numpy.mean"><span class="n">np</span><span class="o">.</span><span class="n">mean</span></a><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">diff</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_diff</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Agreement Residual (MAE = </span><span class="si">{</span><span class="n">mae_val</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)</span><span class="s1">'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">darkmagenta</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_diff</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">Diagonal Position u (nm)</span><span class="s1">'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_diff</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">ΔI (Recon - GT)</span><span class="s1">'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax_diff</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">labelsize</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">output_png</span> <span class="o">=</span> <span class="n">_HERE_FILE</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">line_pattern_ism_reconstruction.png</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">output_png</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Saved visual comparison figure to </span><span class="si">{</span><span class="n">output_png</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># 6. Quantitative Resolution Curve Plot (Modulation Depth vs. Line Separation)</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">img2d</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">methods</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span><span class="p">:</span><span class="w">
+</span>        <span class="n">seps</span><span class="p">,</span> <span class="n">mods</span> <span class="o">=</span> <span class="n">compute_modulation_depths</span><span class="p">(</span><span class="n">img2d</span><span class="p">,</span> <span class="n">pair_info</span><span class="p">,</span> <span class="n">pixel_size_nm</span><span class="p">)</span><span class="w">
+</span>        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">seps</span><span class="p">,</span> <span class="n">mods</span><span class="p">,</span> <span class="s1">'</span><span class="s1">o-</span><span class="s1">'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.264</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">Rayleigh Limit Threshold (M = 0.264)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">2D Line Pair Center-to-Center Separation d (nm)</span><span class="s1">'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">Peak-to-Trough Modulation Depth M(d)</span><span class="s1">'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'</span><span class="s1">Quantitative Rayleigh Resolution Curve (2D Diagonal Line Chirp 300-90 nm)</span><span class="s1">'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">'</span><span class="s1">bold</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower right</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'</span><span class="s1">:</span><span class="s1">'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">curve_png</span> <span class="o">=</span> <span class="n">_HERE_FILE</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">line_pattern_resolution_curve.png</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">curve_png</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Saved quantitative resolution curve figure to </span><span class="si">{</span><span class="n">curve_png</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">if</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="vm">__name__</span></a> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">__main__</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>    <span class="n">run_line_pattern_demo</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-ism-plot-line-pattern-ism-simulation-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/23999831f401dc0651089c08d0ea893f/plot_line_pattern_ism_simulation.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_line_pattern_ism_simulation.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/8a630bedcdb938d4e2490a55df2f3e0c/plot_line_pattern_ism_simulation.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">plot_line_pattern_ism_simulation.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/e25f5f4f281f8c581fc6b04d6d809ced/plot_line_pattern_ism_simulation.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">plot_line_pattern_ism_simulation.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="plot_ism_esrrf_comparison.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">ISM, SOFISM and eSRRF side by side on a resolution target</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ism_reconstruction.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">ISM reconstruction of a PTU file</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/auto_examples/ism/plot_line_pattern_ism_simulation.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

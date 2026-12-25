@@ -1,0 +1,185 @@
+.. _whats_new_0_27:
+
+Version 0.27.0
+==============
+
+.. note::
+
+   Pre-release 0.27.0a1. Names may still change until 0.27.0. The last
+   release is 0.26.2.
+
+tttrlib grows from a reader with a few analyses to a toolbox from the raw file to the
+result: live analysis, accurate FRET, one interface for all decay fits, photon-by-photon
+kinetics, a simulator, super-resolution, tables, and bindings for R, Java and JavaScript.
+Many old names are gone. Read the first two sections before you update.
+
+Results that change
+-------------------
+
+* **PDA histograms are no longer mirrored.** The model histogram had channel 1 and
+  channel 2 exchanged. A ``probability_ch1`` fitted with an older version may be the
+  complement, :math:`1 - p`, of the right one. The row of every matrix is channel 1.
+* **Correlation curves have the right lag times.** From the second cascade on, the lags
+  were up to one step off (``wahl``: 10 where it said 11). ``felekyan`` has a lag axis of
+  its own, with half the spacing. The amplitudes are the same.
+* **T2 files number their inputs from 1.** Channel 0 is the sync input, as in PicoQuant's
+  own programs. In HydraHarp, MultiHarp and TimeHarp 260 T2 files add 1 to every channel
+  number in your scripts.
+* **SPC-600/630 files (256 channels) have the right macro times.** The counter overflow is
+  :math:`2^{17}`; before, the times ran backwards and the measurement was too short. The
+  clock is read from the file.
+* **PicoHarp T3 files (PT3, Leica SP8)** follow the format of the manufacturer, and their
+  decays have as many bins as a record can fill. The bins beyond were always empty.
+* **Leica SP5 images** use the frame markers that share a record with the last line, so all
+  frames are found (230 instead of 1 in the test file). ``marker_frame_start`` is
+  ``[4, 6]``.
+* **Images without a tag for the scan direction** are read as unidirectional outside Python
+  too; every second line was mirrored there.
+* **Pixels hold more than 65535 photons.**
+* **Burst filter results are arrays with one row per burst**, ``(n, 2)`` with the first and
+  last photon. ``TTTR.burst_search`` still returns a flat array: use ``.reshape(-1, 2)``.
+* **A file of unknown format raises an error.** Before, it gave an empty stream.
+  ``TTTR("run.spc")`` also raises if the file is missing. If you name the type, as in
+  ``TTTR("run.spc", "SPC-130")``, a missing file still gives an empty stream and a warning:
+  check ``len(data)``.
+
+Removed and renamed
+-------------------
+
+There are no transition names.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 44 56
+
+   * - 0.26
+     - 0.27
+   * - ``Fit23`` to ``Fit26``, ``Fit2x``
+     - :class:`~tttrlib.DecayFit2` with the model name ``"fit23"`` to ``"fit26"``; same
+       results for the old test cases (:doc:`../fit-guide`)
+   * - ``DecayFit``, ``DecayFit23`` to ``DecayFit26``
+     - the same; ``DecayFit2.model_curve`` gives the curve of a model
+   * - ``DecayFitSettings``, ``DecayFitCorrections``, ``MParam``, ``CreateMParam``, ``MGParam``
+     - ``tttrlib.setup_vector("fit23", dt=..., period=..., g_factor=...)`` for the
+       instrument, :class:`~tttrlib.DecayFitProblem` for data, response and background
+   * - ``DecayFitIntegrateSignals``
+     - ``tttrlib.results_as_dict("fit23", outcome.results)``: ``r_scatter``,
+       ``r_experimental``
+   * - ``LVDoubleArray``, ``LVI32Array``, ``CreateLVDoubleArray``, ``CreateLVI32Array``
+     - NumPy arrays or lists
+   * - ``fconv_avx``, ``fconv_per_avx``
+     - ``fconv``, ``fconv_per``: they select the fastest version themselves
+   * - ``CLSMISM``
+     - :class:`~tttrlib.CLSMSuperRes`
+   * - ``TTTRContainerType``, ``TTTRRecordType``, ``FileTagEnd`` and other header constants
+     - names such as ``"PTU"``; the list is ``tttrlib.TTTR.get_supported_container_names()``
+   * - the program ``tttrlib``
+     - the program ``tttr``
+   * - ``quickstart`` and other old pages of this manual
+     - :doc:`../getting-started`
+
+If you used a development version of 0.27:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 44 56
+
+   * - Before
+     - Now
+   * - ``H2MM``
+     - :class:`~tttrlib.HMM`
+   * - ``BVA``
+     - :class:`~tttrlib.BurstVariance`: stream A is the acceptor, stream B the donor
+   * - ``"run.pto|bursts"``
+     - ``"run.pto/bursts"``
+   * - maximum entropy, ``NeuralNet``, the surrogate of the hidden Markov model
+     - in the package `IMP.bff <https://github.com/Fluorescence-Tools/IMP.bff>`__
+
+New
+---
+
+Reading and writing
+~~~~~~~~~~~~~~~~~~~
+
+* **New formats**: Becker & Hickl SPC-QC, Photonscore LINCam ``.photons``, BrightEyes-TTM
+  ``.ttr``, FLIM LABS ``.bin``, SymPhoTime ``.pus``, TIFF stacks (:doc:`../file-formats`).
+* **PTO container**: one file for the photons, the tables computed from them and the notes
+  (:doc:`../formats/pto`).
+* **Every container can be written photon by photon** while a measurement runs, and large
+  files can be read in pieces.
+* **Tables with units and missing values**, in HDF5, CSV or their own format
+  (:doc:`../saving-tables`).
+
+Single molecules
+~~~~~~~~~~~~~~~~
+
+* **Burst table in one pass**: search, counts, rates, background and lifetimes for every
+  detector (:doc:`../burst-pipeline`).
+* **Eight burst searches**, among them the max-tree and Bayesian Blocks, which need no
+  global threshold (:doc:`../burst-analysis`).
+* **Accurate FRET**: the correction factors from the data and corrected efficiency and
+  stoichiometry (:doc:`../accurate-fret`).
+* **Dynamics within a burst**: burst variance, 2CDE, hidden Markov models with
+  uncertainties, Gopich-Szabo likelihood, and the ALEX alternation folded out
+  (:doc:`../hmm-bva`, :doc:`../alex-alternation-fold`).
+* **PDA for three and more colours** (:doc:`../pda-guide`).
+* **Detector setups** read from ChiSurf files (:doc:`../detector-setup`).
+
+Decays and correlation
+~~~~~~~~~~~~~~~~~~~~~~
+
+* **One interface for all decay fits**, with priors, joint fits and whole images in C++
+  (:doc:`../fit-guide`).
+* **Exponential fits of any order** (:class:`~tttrlib.FitNExp`) and photon-by-photon
+  lifetimes (:class:`~tttrlib.PhotonMLE`).
+* **Unequal TAC channels** corrected with a flat measurement or with the decay of a
+  reference dye (:doc:`../tac-linearization`).
+* **Filtered FCS** and two-dimensional lifetime correlation (:doc:`../fcs-correlation`).
+
+Images
+~~~~~~
+
+* **Large images use less memory**: a pixel stores its photons only when you ask for them.
+* **Super-resolution**: eSRRF, pixel reassignment, SOFISM and s²ISM
+  (:doc:`../superres-guide`).
+* **Image correlation, segmentation, tracking and deconvolution**
+  (:doc:`../numerical-kernels`).
+
+Live, simulated, and in other languages
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Live analysis**: correlation, bursts, decays, phasors and images while the photons
+  arrive (:doc:`../live-analysis`).
+* **Photon simulator**: diffusion, FRET, kinetics, PIE, ALEX, anisotropy and scanning
+  (:doc:`../simulator-guide`).
+* **Command line program** ``tttr``: ``tttr --help``, or the
+  `list of commands <https://github.com/Fluorescence-Tools/tttrlib/blob/dev/modules/cli/README.md>`__.
+* **JavaScript, and more of the library in R and Java** (:doc:`../languages`), with one set
+  of test cases for all languages (:doc:`../conformance`).
+* **Plugins and pipelines**: analyses are entries of a registry, can be extended, and can
+  be stored as a document (:doc:`../pipelines`).
+
+Faster
+------
+
+* Confocal images: 63 % less time and 12 % less memory for a typical image; 81 % and 40 %
+  for one with 2.6 million pixels.
+* Correlation: 36 % less time.
+* Every calculation in C++ releases Python's global lock, so threads run in parallel.
+
+Measured against 0.26.2; more in the
+`performance report <https://github.com/Fluorescence-Tools/tttrlib/blob/dev/PERF.md>`__.
+
+Fixed
+-----
+
+* ``Pda.compute_experimental_histograms`` used a quarter of the time windows.
+* PTU files written by tttrlib open in other programs.
+* The micro-time range of ``CLSMImage`` and masks includes the first channel.
+* ``for frame in image`` ends after the last frame; it crashed before.
+* PicoHarp images from a selection, a copy or a container have their frames.
+* Errors in C++ become exceptions; they no longer end the program.
+* Memory of PDA results is freed.
+
+Every change is in the
+`changelog <https://github.com/Fluorescence-Tools/tttrlib/blob/dev/CHANGELOG.md>`__.

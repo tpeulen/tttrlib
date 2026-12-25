@@ -186,6 +186,23 @@ cannot be found.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="1. Loads a Becker &amp; Hickl SPC-130 image scan (pixel clock, line clock, frame clock). 2. Asks tttrlib.CLSMImage what every record is: get_record_kinds names    each record by the marker channels the file header and the reading routine imply. 3. Counts the records of each kind and draws the first line of the scan as a    strip: one tick per record, coloured by kind.">
+
+.. only:: html
+
+  .. image:: /auto_examples/beginner/images/thumb/sphx_glr_plot_06_record_kinds_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/beginner/plot_06_record_kinds`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Basic Example 6: photons and scanner markers in one record stream</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="1. Load the Zeiss LSM 980 confocal TTTR file used in the tests. 2. Build a tttrlib.CLSMImage object with matching parameters. 3. Visualise a frame projection and the corresponding mean micro-time map.">
 
 .. only:: html
@@ -747,24 +764,7 @@ segmentation-driven decays, and common image operations.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Lifetime analysis">
-
-.. only:: html
-
-  .. image:: /auto_examples/flim/images/thumb/sphx_glr_plot_mle_lifetime_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/flim/plot_mle_lifetime`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Lifetime analysis</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="For any productive applications it is recommended to use the built-in tttrlib CLSM functions.">
+    <div class="sphx-glr-thumbcontainer" tooltip="How the photons of a laser scanning microscope become an image, written out in NumPy. For your own data use tttrlib.CLSMImage, which does the same in C++ for the marker conventions of the common microscopes.">
 
 .. only:: html
 
@@ -776,6 +776,23 @@ segmentation-driven decays, and common image operations.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Tutorial: Image construction</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The pixels of a confocal image hold few photons. A maximum-likelihood fit of the parallel and the perpendicular decay together (``fit23``) gives a lifetime without bias from about a hundred photons on. tttrlib.fit_image fits all pixels in C++.">
+
+.. only:: html
+
+  .. image:: /auto_examples/flim/images/thumb/sphx_glr_plot_mle_lifetime_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/flim/plot_mle_lifetime`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Lifetime and anisotropy of all pixels</div>
     </div>
 
 
@@ -892,7 +909,7 @@ routines, and demonstrations of different fit configurations and benchmarks.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Fit26 estimates the fraction of two known reference patterns in one measured histogram. Use it when the shapes are fixed, for example from calibration or reference compounds, and only the mixture fraction is unknown.">
+    <div class="sphx-glr-thumbcontainer" tooltip="fit26 estimates the fraction of two known reference patterns in one measured histogram. Use it when the shapes are fixed, for example from calibration or reference compounds, and only the mixture fraction is unknown.">
 
 .. only:: html
 
@@ -903,7 +920,7 @@ routines, and demonstrations of different fit configurations and benchmarks.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Fit26: two-pattern mixture fitting</div>
+      <div class="sphx-glr-thumbnail-title">fit26: two-pattern mixture fitting</div>
     </div>
 
 
@@ -926,7 +943,7 @@ routines, and demonstrations of different fit configurations and benchmarks.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Fit24 fits a bi-exponential fluorescence decay model in Jordi format. Use it when the data contain two lifetime components and anisotropy is not part of the model.">
+    <div class="sphx-glr-thumbcontainer" tooltip="fit24 fits a bi-exponential fluorescence decay model in Jordi format. Use it when the data contain two lifetime components and anisotropy is not part of the model.">
 
 .. only:: html
 
@@ -937,13 +954,13 @@ routines, and demonstrations of different fit configurations and benchmarks.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Fit24: bi-exponential decay model</div>
+      <div class="sphx-glr-thumbnail-title">fit24: bi-exponential decay model</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Fit25 compares four candidate lifetimes and returns the lifetime that best describes a polarization-resolved Jordi-format decay. Use it when candidate lifetimes are known from calibration or a model grid and the question is which candidate explains the measured photons best.">
+    <div class="sphx-glr-thumbcontainer" tooltip="fit25 compares four candidate lifetimes and returns the lifetime that best describes a polarization-resolved Jordi-format decay. Use it when candidate lifetimes are known from calibration or a model grid and the question is which candidate explains the measured photons best.">
 
 .. only:: html
 
@@ -954,7 +971,7 @@ routines, and demonstrations of different fit configurations and benchmarks.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Fit25: select from fixed lifetimes</div>
+      <div class="sphx-glr-thumbnail-title">fit25: select from fixed lifetimes</div>
     </div>
 
 
@@ -1168,6 +1185,133 @@ comparison between NumPy-based and tttrlib-based implementations.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Fitting ICS data by a RICS model</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+Super-resolution images
+-----------------------
+
+Pixel reassignment (ISM), SOFISM, s2ISM and eSRRF on simulated samples, where the true
+structure is known. Guide: :doc:`/superres-guide`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="s2ISM (Zunino et al., Nat. Photonics (2025)) is not a reassignment method. It treats the detector array as N_{ch} images of one object seen through N_{ch} different PSFs and inverts them jointly by multi-image Richardson-Lucy:">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_s2ism_sectioning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/plot_s2ism_sectioning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">s2ISM: super-resolution and optical sectioning at once</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A 5x5 SPAD array looks at a synthetic microtubule phantom. Each detector element sees the object through its own displaced PSF, and the reconstructions below undo that displacement in different ways:">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_tubulin_ism_simulation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/plot_tubulin_ism_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Image scanning microscopy on a simulated tubulin network</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="SOFISM -- super-resolution optical fluctuation image scanning microscopy (Sroda et al., Optica 7, 1308 (2020)) -- multiplies two independent resolution mechanisms. ISM reassigns each detector element&#x27;s image by half its offset; SOFI replaces the mean signal by a second-order cumulant of the temporal fluctuations, whose effective PSF is the product of two elements&#x27; PSFs. A pair of elements acts as one virtual detector midway between them, so the pair&#x27;s correlation image is reassigned by \vec{v}_{ij} = (\vec{v}_i + \vec{v}_j)/2.">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_sofism_simulation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/plot_sofism_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SOFISM on a sample simulated with tttrlib's photon simulator</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The super-resolution families in tttrlib.CLSMSuperRes sharpen an image for different reasons, and they behave differently when pushed:">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_ism_esrrf_comparison_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/plot_ism_esrrf_comparison`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ISM, SOFISM and eSRRF side by side on a resolution target</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Which line pairs can the super-resolution methods still separate? The sample is a set of diagonal lines (45°) whose distance falls from 300 nm to 90 nm. For every method the figure shows the reconstructed image, its profile across the lines beside the true one, and the difference of the two.">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_line_pattern_ism_simulation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/plot_line_pattern_ism_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ISM & eSRRF Rayleigh Resolution Benchmark: 2D Diagonal Line Chirp</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This script loads a PTU file via tttrlib, constructs a CLSMImage with split_by_channel=True (so that detector elements are exposed as frames), and performs Adaptive Pixel Reassignment (APR) and optionally Focus-ISM background rejection using tttrlib.CLSMSuperRes. No BrightEyes dependencies.">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_ism_reconstruction_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/ism_reconstruction`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ISM reconstruction of a PTU file</div>
     </div>
 
 
@@ -1484,6 +1628,23 @@ example list automatically from the scripts in this directory.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="A static molecule keeps its FRET efficiency and its stoichiometry while it crosses the focus. Burst variance analyses test that, burst by burst: cut the burst into slices, compute a photon ratio per slice, and compare the scatter of the ratio with the scatter shot noise alone gives.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burst_variance_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_burst_variance`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Burst variance: is a photon ratio constant inside a burst?</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="    1. The minimum window length minimum_window_length     2. The minimum number of photons in a time window minimum_number_of_photons_in_time_window">
 
 .. only:: html
@@ -1603,6 +1764,23 @@ example list automatically from the scripts in this directory.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="A TAC linearization table is normally measured with uncorrelated light (room light, a lamp): every TAC code then collects photons in proportion to its width. Older data often have no such measurement, but a decay of a reference dye (Rh110, fluorescein) recorded with the same TAC settings. This example obtains the code widths from that decay with tttrlib.ReferenceDecayLinearization.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_reference_decay_linearization_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_reference_decay_linearization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">TAC linearization from a reference-dye decay</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="tttrlib.fit_vb is the mean-field variational Bayes fit of the photon-stream HMM (``spectroscopy/hmm``): Dirichlet factors over the initial distribution, the transition matrix and the emission table, iterated with the same forward-backward engine as the maximum-likelihood fit. Unlike HMM.optimize it returns a posterior -- means with standard deviations -- and the evidence lower bound (ELBO), which is the model-selection score priors ask for where BIC counts parameters instead.">
 
 .. only:: html
@@ -1705,6 +1883,23 @@ example list automatically from the scripts in this directory.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="FRET_burstML (burstML; I. V. Gopich, J.-Y. Kim, H. S. Chung, J. Chem. Phys. 159(2), 2023) fits the photon sequences of freely diffusing molecules with a joint model of diffusion through the focus, conformational kinetics and photon counting: the radial coordinate is discretised, the combined evolution operator (diffusion + kinetics − observation) is eigendecomposed once per parameter set, and each burst&#x27;s likelihood is a product of diagonal propagations in the eigenbasis. Brightness, diffusion time, exchange rate, populations, FRET efficiencies and background are all fitted at once, without binning the bursts.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burstml_two_state_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_burstml_two_state`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="A burst-averaged FRET efficiency cannot tell a molecule that sat at E = 0.5 from one that switched between 0.2 and 0.8 during the transit. The two-channel kernel density estimator (2CDE, Tomov et al., Biophys. J. 2012, doi:10.1016/j.bpj.2011.11.4025) is a per-burst feature that does: around every photon a kernel density of the donor and of the acceptor stream is evaluated (a Laplace or Gaussian kernel of width \tau, typically 50–100 µs), and">
 
 .. only:: html
@@ -1717,23 +1912,6 @@ example list automatically from the scripts in this directory.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">2CDE: within-burst dynamics without a kinetic model</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="FRET_burstML (T. Hoffmann et al.) fits the photon sequences of freely diffusing molecules with a joint model of diffusion through the focus, conformational kinetics and photon counting: the radial coordinate is discretised, the combined evolution operator (diffusion + kinetics − observation) is eigendecomposed once per parameter set, and each burst&#x27;s likelihood is a product of diagonal propagations in the eigenbasis. Brightness, diffusion time, exchange rate, populations, FRET efficiencies and background are all fitted at once, without binning the bursts.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burstml_two_state_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_burstml_two_state`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</div>
     </div>
 
 
@@ -2165,7 +2343,7 @@ All examples use synthetic data and run without test files.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="A live measurement usually has to be both recorded and looked at. Reading the file back to analyse it costs a second pass over data that may be larger than RAM, and cannot show anything until the run ends.">
+    <div class="sphx-glr-thumbcontainer" tooltip=" A live measurement usually has to be both recorded and looked at. Reading the file back to analyse it costs a second pass over data that may be larger than RAM, and cannot show anything until the run ends.">
 
 .. only:: html
 
@@ -2176,7 +2354,7 @@ All examples use synthetic data and run without test files.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">One photon stream, one file, and live analysis — in a single pass.</div>
+      <div class="sphx-glr-thumbnail-title">One photon stream, one file, and live analysis in a single pass</div>
     </div>
 
 
@@ -2199,7 +2377,7 @@ All examples use synthetic data and run without test files.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The same four calls — create, append, checkpoint, close — against each format, so the differences between them are visible in one place. Run it and you get a table of what round-tripped.">
+    <div class="sphx-glr-thumbcontainer" tooltip=" The same four calls — create, append, checkpoint, close — against each format, so the differences between them are visible in one place. Run it and you get a table of what round-tripped.">
 
 .. only:: html
 
@@ -2210,7 +2388,7 @@ All examples use synthetic data and run without test files.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Stream a photon measurement into every container that can take one.</div>
+      <div class="sphx-glr-thumbnail-title">Stream a photon measurement into every container that can take one</div>
     </div>
 
 
@@ -2257,7 +2435,7 @@ microtime histograms, and I/O performance benchmarking.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Introduction ============ TTTR files can contain additional meta-data. In tttrlib the meta data can be accessed and edited via the TTTRHeader class. Some TTTR file formats such as the PTU format provide the option for arbitrary meta data. Other TTTR formats have defined / fixed headers. Some of the information that can be found in a TTTR file is listed in Header tags sheet.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A file carries more than photons: the clock, the instrument settings, and for some formats any number of named tags. tttrlib.TTTRHeader reads and edits them. Which formats have which entries is on the pages in /file-formats.">
 
 .. only:: html
 
@@ -2286,6 +2464,23 @@ microtime histograms, and I/O performance benchmarking.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Micro time histograms</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Reads files of several formats with tttrlib and, where the package is installed and can read the format, with phconvert. The time is given per megabyte, so that files of different size can be compared. The first read of a file also measures the disk; every file is therefore read once before the clock starts.">
+
+.. only:: html
+
+  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_read_benchmark_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/tttr/plot_tttr_read_benchmark`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Time to read TTTR files</div>
     </div>
 
 
@@ -2393,23 +2588,6 @@ microtime histograms, and I/O performance benchmarking.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="TTTR reading benchmark">
-
-.. only:: html
-
-  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_read_benchmark_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/tttr/plot_tttr_read_benchmark`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">TTTR reading benchmark</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="To open TTTR files import the tttrlib library.">
 
 .. only:: html
@@ -2459,6 +2637,7 @@ microtime histograms, and I/O performance benchmarking.
    /auto_examples/flim/index.rst
    /auto_examples/fluorescence_decay/index.rst
    /auto_examples/image_correlation/index.rst
+   /auto_examples/ism/index.rst
    /auto_examples/microscopy_localization/index.rst
    /auto_examples/miscellaneous/index.rst
    /auto_examples/release_highlights/index.rst

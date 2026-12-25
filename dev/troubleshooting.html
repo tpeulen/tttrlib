@@ -7,19 +7,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="Troubleshooting" />
+<meta property="og:title" content="Troubleshooting and help" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="troubleshooting.html" />
 <meta property="og:site_name" content="tttrlib" />
-<meta property="og:description" content="This page lists common issues and how to resolve them when working with tttrlib. Type Inference Fails: Symptom: tttrlib.TTTR(filename) raises an error about unknown type., Fix: Provide the explicit..." />
+<meta property="og:description" content="Reading files: The file is not recognised, Name the type: tttrlib.TTTR(&quot;file.spc&quot;, &quot;SPC-130&quot;). All names: tttrlib.TTTR.get_supported_container_names(). If that fails too, the fi..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_troubleshooting_70deef07.png" />
-<meta property="og:image:alt" content="This page lists common issues and how to resolve them when working with tttrlib. Type Inference Fails: Symptom: tttrlib.TTTR(filename) raises an error about unknown type., Fix: Provide the explicit..." />
-<meta name="description" content="This page lists common issues and how to resolve them when working with tttrlib. Type Inference Fails: Symptom: tttrlib.TTTR(filename) raises an error about unknown type., Fix: Provide the explicit..." />
+<meta property="og:image" content="_images/social_previews/summary_troubleshooting_8d18c631.png" />
+<meta property="og:image:alt" content="Reading files: The file is not recognised, Name the type: tttrlib.TTTR(&quot;file.spc&quot;, &quot;SPC-130&quot;). All names: tttrlib.TTTR.get_supported_container_names(). If that fails too, the fi..." />
+<meta name="description" content="Reading files: The file is not recognised, Name the type: tttrlib.TTTR(&quot;file.spc&quot;, &quot;SPC-130&quot;). All names: tttrlib.TTTR.get_supported_container_names(). If that fails too, the fi..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Troubleshooting &#8212; tttrlib v0.27.0</title>
+    <title>Troubleshooting and help &#8212; tttrlib v0.27.0a1</title>
   
   
   
@@ -56,7 +56,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="_static/documentation_options.js?v=3b7790a3"></script>
+    <script src="_static/documentation_options.js?v=7e87338b"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -76,11 +76,11 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Documentation Warning Burn-Down" href="docs-warning-burndown.html" />
-    <link rel="prev" title="Dynamic FRET: HMM and BVA" href="modules/hmm_bva.html" />
+    <link rel="next" title="Frequently asked questions" href="faq.html" />
+    <link rel="prev" title="Help and project" href="about.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.27.0" />
+  <meta name="docsearch:version" content="0.27.0a1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -152,8 +152,8 @@
       
     
     
-    <img src="_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0 - Home"/>
-    <img src="_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0 - Home"/>
+    <img src="_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
   
   
 </a></div>
@@ -169,6 +169,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="getting-started.html">
     Getting started
   </a>
@@ -176,29 +183,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="quickstart.html">
-    Quickstart
+  <a class="nav-link nav-internal" href="user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="languages.html">
-    tttrlib in your language
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Example Gallery
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Python API reference
   </a>
 </li>
 
@@ -211,183 +211,8 @@
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="modules/index.html">
-    Modules
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="auto_examples/index.html">
-    Example Gallery
-  </a>
-</li>
-
-
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#">
-    Troubleshooting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="support.html">
-    Support
+  <a class="nav-link dropdown-item nav-internal" href="languages.html">
+    tttrlib in your language
   </a>
 </li>
 
@@ -399,44 +224,9 @@
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="changes.html">
-    Version 0.27
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="about.html">
+    Help and project
   </a>
 </li>
 
@@ -544,6 +334,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="getting-started.html">
     Getting started
   </a>
@@ -551,8 +348,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="quickstart.html">
-    Quickstart
+  <a class="nav-link nav-internal" href="user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Python API reference
   </a>
 </li>
 
@@ -565,246 +376,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="modules/index.html">
-    Modules
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="auto_examples/index.html">
-    Example Gallery
-  </a>
-</li>
-
-
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    Troubleshooting
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="support.html">
-    Support
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="whats_new.html">
     Release History
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="changes.html">
-    Version 0.27
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="about.html">
+    Help and project
   </a>
 </li>
 
@@ -879,7 +459,16 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"></div>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Troubleshooting and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation against reference implementations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conformance.html">Cross-language conformance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance_guide.html">Performance Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">References</a></li>
+</ul>
+</div>
 </nav></div>
         <div class="sidebar-primary-item">
 
@@ -926,7 +515,10 @@
         <i class="fa-solid fa-home"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Troubleshooting</span></li>
+    
+    <li class="breadcrumb-item"><a href="about.html" class="nav-link">Help and project</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Troubleshooting and help</span></li>
   </ul>
 </nav>
 </div>
@@ -943,55 +535,76 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="troubleshooting">
-<span id="id1"></span><h1>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h1>
-<p>This page lists common issues and how to resolve them when working with tttrlib.</p>
-<section id="type-inference-fails">
-<h2>Type Inference Fails<a class="headerlink" href="#type-inference-fails" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><strong>Symptom:</strong> <code class="docutils literal notranslate"><span class="pre">tttrlib.TTTR(filename)</span></code> raises an error about unknown type.</p></li>
-<li><p><strong>Fix:</strong> Provide the explicit type, for example
-<code class="docutils literal notranslate"><span class="pre">tttrlib.TTTR(filename,</span> <span class="pre">'PTU')</span></code>. Other common type names are <code class="docutils literal notranslate"><span class="pre">'HT3'</span></code>,
-<code class="docutils literal notranslate"><span class="pre">'SPC-130'</span></code>, and <code class="docutils literal notranslate"><span class="pre">'PHOTON-HDF5'</span></code>. Check file extension and integrity.</p></li>
-</ul>
+  <section id="troubleshooting-and-help">
+<span id="troubleshooting"></span><h1>Troubleshooting and help<a class="headerlink" href="#troubleshooting-and-help" title="Link to this heading">#</a></h1>
+<section id="reading-files">
+<h2>Reading files<a class="headerlink" href="#reading-files" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt>The file is not recognised</dt><dd><p>Name the type: <code class="docutils literal notranslate"><span class="pre">tttrlib.TTTR(&quot;file.spc&quot;,</span> <span class="pre">&quot;SPC-130&quot;)</span></code>. All names:
+<code class="docutils literal notranslate"><span class="pre">tttrlib.TTTR.get_supported_container_names()</span></code>. If that fails too, the file is
+damaged or of a format tttrlib does not know.</p>
+</dd>
+<dt>A stream has no photons</dt><dd><p>Check the path. With the type named, a missing file gives an empty stream and a
+warning; <code class="docutils literal notranslate"><span class="pre">tttrlib.TTTR(&quot;file.spc&quot;)</span></code> without the type raises an error.</p>
+</dd>
+<dt>A selection is empty</dt><dd><p><code class="docutils literal notranslate"><span class="pre">data.get_used_routing_channels()</span></code> lists the channels that occur in the file. Card
+and software number the detectors differently: PicoQuant T2 inputs start at 1, and
+Becker &amp; Hickl routers add 8 for the second polarisation.</p>
+</dd>
+<dt>Lifetimes are wrong by a constant factor</dt><dd><p>The file has no micro-time resolution, or a wrong one. Print
+<code class="docutils literal notranslate"><span class="pre">data.header.micro_time_resolution</span></code>. Becker &amp; Hickl files keep it in the <code class="docutils literal notranslate"><span class="pre">.set</span></code>
+file next to the <code class="docutils literal notranslate"><span class="pre">.spc</span></code>.</p>
+</dd>
+</dl>
 </section>
-<section id="channel-mapping-mismatch">
-<h2>Channel Mapping Mismatch<a class="headerlink" href="#channel-mapping-mismatch" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><strong>Symptom:</strong> Donor/acceptor channels appear swapped or empty selections.</p></li>
-<li><p><strong>Fix:</strong> Verify acquisition channel assignment and update your channel lists,
-for example <code class="docutils literal notranslate"><span class="pre">get_selection_by_channel([0])</span></code>.</p></li>
-</ul>
+<section id="analysis">
+<h2>Analysis<a class="headerlink" href="#analysis" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt>Bursts are at the wrong place in an E-S plot</dt><dd><p>Plot the micro-time histogram with your excitation windows (<a class="reference internal" href="detector-setup.html"><span class="doc">Detectors and excitation windows</span></a>),
+or for microsecond alternation the folded macro times (<a class="reference internal" href="alex-alternation-fold.html"><span class="doc">Folding the µs-ALEX alternation</span></a>).</p>
+</dd>
+<dt>An image is empty, sheared or has a wrong size</dt><dd><p>The markers are wrong, see <a class="reference internal" href="clsm-flim-guide.html"><span class="doc">Images: intensity, lifetime and phasor</span></a>.</p>
+</dd>
+<dt>A fit gives a lifetime at its limit</dt><dd><p>Compare the response function and the decay on one plot. They must have the same
+channel width and the same window.</p>
+</dd>
+<dt>Memory runs out</dt><dd><p>Decays per pixel or per burst are large. Coarsen the micro times, stack the frames, or
+use <a class="reference internal" href="burst-pipeline.html"><span class="doc">Burst tables: the pipeline and the photon-wise fit</span></a>, which stores only the channels that contain photons.</p>
+</dd>
+</dl>
 </section>
-<section id="hdf5-routing-channels-differ-from-reference">
-<h2>HDF5 Routing Channels Differ From Reference<a class="headerlink" href="#hdf5-routing-channels-differ-from-reference" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><strong>Symptom:</strong> Tests or analyses show different routing channels vs. an expected reference for HDF5 data.</p></li>
-<li><p><strong>Fix:</strong> Confirm dataset metadata (detector mapping) in the HDF5 file. Differences can be data-dependent; validate channel names/IDs and adjust selection lists accordingly.</p></li>
-</ul>
+<section id="files-for-other-programs">
+<h2>Files for other programs<a class="headerlink" href="#files-for-other-programs" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt>Another program does not open the file</dt><dd><p>Check that the format can hold the data (<a class="reference internal" href="file-formats.html"><span class="doc">TTTR File Formats and Conversion</span></a>). Reading the file back
+with tttrlib shows whether anything was lost.</p>
+</dd>
+</dl>
 </section>
-<section id="alternation-parameters-alex-pie">
-<h2>Alternation Parameters (ALEX/PIE)<a class="headerlink" href="#alternation-parameters-alex-pie" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><strong>Symptom:</strong> E-S plot looks wrong or bursts appear in unexpected regions.</p></li>
-<li><p><strong>Fix:</strong> Re-check <code class="docutils literal notranslate"><span class="pre">alex_period</span></code>/<code class="docutils literal notranslate"><span class="pre">pie_period</span></code>, <code class="docutils literal notranslate"><span class="pre">offset</span></code>, <code class="docutils literal notranslate"><span class="pre">D_ON</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">A_ON</span></code>. Start from instrument defaults and refine using alternation
-histograms.</p></li>
-</ul>
+<section id="see-more-of-what-happens">
+<h2>See more of what happens<a class="headerlink" href="#see-more-of-what-happens" title="Link to this heading">#</a></h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">TTTRLIB_VERBOSE=1</span></code> before you start Python and tttrlib reports every step
+(<a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a>).</p>
 </section>
-<section id="performance-memory">
-<h2>Performance / Memory<a class="headerlink" href="#performance-memory" title="Link to this heading">#</a></h2>
+<section id="ask-or-report-a-bug">
+<span id="bug-tracker"></span><h2>Ask or report a bug<a class="headerlink" href="#ask-or-report-a-bug" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Symptom:</strong> Slow operations or high memory usage on large datasets.</p></li>
-<li><p><strong>Fix:</strong> Slice early, cache selections, avoid recomputing histograms, prefer type inference and sequential selections.</p></li>
+<li><p>Questions: <a class="reference external" href="https://discord.gg/ghP9QqWUaK">Discord</a>.</p></li>
+<li><p>Bugs and wishes: <a class="reference external" href="https://github.com/Fluorescence-Tools/tttrlib/issues">GitHub issues</a>.</p></li>
 </ul>
+<p>A report that can be solved quickly contains</p>
+<ol class="arabic simple">
+<li><p>a short script that shows the problem, with a test file or simulated photons,</p></li>
+<li><p>what you expected and what you got, with the complete error message,</p></li>
+<li><p>the output of <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">&quot;import</span> <span class="pre">tttrlib;</span> <span class="pre">print(tttrlib.__version__)&quot;</span></code>, the
+operating system and how you installed tttrlib.</p></li>
+</ol>
+<section id="a-new-file-format">
+<h3>A new file format<a class="headerlink" href="#a-new-file-format" title="Link to this heading">#</a></h3>
+<p>Open an issue with the name of the instrument, a small file and what it should contain:
+number of photons, channels and clock. Then the reader can be tested. You can also add
+one yourself without changing tttrlib: <a class="reference internal" href="plugins.html"><span class="doc">Drop-in plugins</span></a>.</p>
 </section>
-<section id="writing-converting-files">
-<h2>Writing/Converting Files<a class="headerlink" href="#writing-converting-files" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><strong>Symptom:</strong> Output file unreadable by another tool.</p></li>
-<li><p><strong>Fix:</strong> Ensure header fields (e.g., container/record type) are compatible with the target format; use an existing header as a template when possible.</p></li>
-</ul>
 </section>
 </section>
 
@@ -1006,20 +619,20 @@ histograms.</p></li>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="modules/hmm_bva.html"
+       href="about.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Dynamic FRET: HMM and BVA</p>
+        <p class="prev-next-title">Help and project</p>
       </div>
     </a>
     <a class="right-next"
-       href="docs-warning-burndown.html"
+       href="faq.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Documentation Warning Burn-Down</p>
+        <p class="prev-next-title">Frequently asked questions</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1042,12 +655,14 @@ histograms.</p></li>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#type-inference-fails">Type Inference Fails</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#channel-mapping-mismatch">Channel Mapping Mismatch</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hdf5-routing-channels-differ-from-reference">HDF5 Routing Channels Differ From Reference</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternation-parameters-alex-pie">Alternation Parameters (ALEX/PIE)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-memory">Performance / Memory</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-converting-files">Writing/Converting Files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-files">Reading files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analysis">Analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#files-for-other-programs">Files for other programs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-more-of-what-happens">See more of what happens</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ask-or-report-a-bug">Ask or report a bug</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-new-file-format">A new file format</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

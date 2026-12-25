@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['r_0',['R',['../index.html#autotoc_md9',1,'']]],
+  ['rather_20than_20reimplements_1',['StreamingCLSMImage delegates rather than reimplements',['../dir_bc9cf7a4bad5640a278aec42b613ff44.html#autotoc_md211',1,'']]],
+  ['read_20only_20formats_20are_20allowed_2',['Read-only formats are allowed',['../dir_bf23fab3514d8be3fd87af74ed79b4ba.html#autotoc_md98',1,'']]],
+  ['read_20tttr_20data_3',['Read TTTR data',['../index.html#autotoc_md13',1,'']]],
+  ['reading_20and_20writing_20files_4',['`io` — reading and writing files',['../dir_bf23fab3514d8be3fd87af74ed79b4ba.html#autotoc_md94',1,'']]],
+  ['real_20time_20photon_20stream_20analysis_5',['`streaming` — Real-Time Photon Stream Analysis',['../dir_bc9cf7a4bad5640a278aec42b613ff44.html#autotoc_md203',1,'']]],
+  ['reason_20is_20instructive_6',['It does not currently pay, and the reason is instructive',['../SimSimd_8h.html#autotoc_md134',1,'']]],
+  ['records_20are_20not_20in_20time_20order_7',['Records are not in time order',['../io__fl_8h.html#fl_order',1,'']]],
+  ['recursion_8',['Writing a SIMD kernel for a recursion',['../dir_92ca09835da5aec51d8020789588b4bf.html#autotoc_md168',1,'']]],
+  ['references_9',['References',['../BurstSearchBayesianBlocks_8h.html#autotoc_md145',1,'References'],['../BurstSignificance_8h.html#autotoc_md146',1,'References']]],
+  ['refinement_20pass_20additive_20to_20the_20shipped_20search_10',['&lt;span class=&quot;tt&quot;&gt;DecayFitNExp&lt;/span&gt;: a joint AD refinement pass, additive to the shipped search',['../dir_92ca09835da5aec51d8020789588b4bf.html#autotoc_md182',1,'']]],
+  ['refuses_11',['What it refuses',['../io__be_8h.html#ttr_write_refuse',1,'']]],
+  ['registry_12',['The registry',['../dir_e05d7e2b1ecd646af5bb94391405f3b5.html#autotoc_md133',1,'']]],
+  ['reimplements_13',['StreamingCLSMImage delegates rather than reimplements',['../dir_bc9cf7a4bad5640a278aec42b613ff44.html#autotoc_md211',1,'']]],
+  ['replaces_14',['What a write replaces',['../io__hdf5__table_8h.html#hdf5_table_replacement',1,'']]],
+  ['reported_20mixture_20parameters_20match_20the_20fitted_20curve_15',['&lt;span class=&quot;tt&quot;&gt;DecayFit24&lt;/span&gt;: reported mixture parameters match the fitted curve',['../dir_92ca09835da5aec51d8020789588b4bf.html#autotoc_md178',1,'']]],
+  ['reproduce_20the_20scalar_20stream_16',['Why this cannot reproduce the scalar stream',['../SimSimd_8h.html#autotoc_md138',1,'']]],
+  ['reproducible_20workflows_17',['Reproducible workflows',['../index.html#autotoc_md3',1,'']]],
+  ['resolution_20microscopy_18',['`imaging/superres` — Super-Resolution Microscopy',['../dir_d9d2211723ac757029174cd5d4f954c4.html#autotoc_md49',1,'']]],
+  ['response_19',['&lt;span class=&quot;tt&quot;&gt;stop&lt;/span&gt; bounds the output, not the precomputed response',['../dir_92ca09835da5aec51d8020789588b4bf.html#autotoc_md170',1,'']]],
+  ['rest_20of_20hdbscan_20',['Downstream of the MST: the rest of HDBSCAN',['../dir_6918290cd14828e2154ac01556db1bf0.html#autotoc_md119',1,'']]],
+  ['round_20trip_20does_20and_20does_20not_20preserve_21',['What a round trip does and does not preserve',['../io__csv__writer_8h.html#csvw_fidelity',1,'']]],
+  ['rules_20for_20modules_22',['Rules for Modules',['../dir_e05d7e2b1ecd646af5bb94391405f3b5.html#autotoc_md131',1,'']]],
+  ['run_20a_20minimal_20burst_20search_23',['Run a minimal burst search',['../index.html#autotoc_md17',1,'']]]
+];

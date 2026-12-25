@@ -19,15 +19,15 @@
 
 
 ===================================
-Fit26: two-pattern mixture fitting
+fit26: two-pattern mixture fitting
 ===================================
 
-``Fit26`` estimates the fraction of two known reference patterns in one measured
+``fit26`` estimates the fraction of two known reference patterns in one measured
 histogram. Use it when the shapes are fixed, for example from calibration or
 reference compounds, and only the mixture fraction is unknown.
 
-The optimized parameter is ``fraction_1``. ``Fit26`` also writes the complement,
-``1 - fraction_1``, and is therefore computed rather than fitted.
+The optimized parameter is ``fraction_1``. The fraction of the second pattern is
+``1 - fraction_1``.
 
 .. GENERATED FROM PYTHON SOURCE LINES 13-64
 
@@ -77,7 +77,7 @@ The optimized parameter is ``fraction_1``. ``Fit26`` also writes the complement,
     plt.legend()
     plt.show()
 
-    print("Fit26 pattern mixture")
+    print("fit26 pattern mixture")
     print("=====================")
     print(f"true fraction 1: {true_fraction_1:.3f}")
     print(f"fitted fraction 1: {result['x'][0]:.3f}")

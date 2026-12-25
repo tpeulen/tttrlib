@@ -1,0 +1,311 @@
+.. _api_reference_fcs:
+
+Correlation and fluctuations
+============================
+
+FCS, 2D fluorescence decay correlation, filtered FCS, PCH and FIDA.
+
+Functions
+---------
+
+.. _api-fdc_log:
+
+``fdc_log(macro_times, micro_times, dT_ticks, ddT_ticks, t_min, t_max, logt_imax, n_chunks, out, lint_bin_factor=1)``
+   The single-lag matrix -- ``fdc_scan_log`` with one lag, spelled out.
+
+.. _api-fdc_log_bin:
+
+``fdc_log_bin(tau_ticks, logt_ticks)``
+   The logarithmic bin a micro-time falls in, or -1 if it falls outside.
+
+.. _api-fdc_log_ticks:
+
+``fdc_log_ticks(t_imax, out)``
+   The logarithmic micro-time bin edges, in TCSPC ticks.
+
+.. _api-fdc_scan_axis:
+
+``fdc_scan_axis(macro_times, micro_times, lags, ddT_ticks, t_min, t_max, ticks, n_chunks, out, t_imax=0)``
+   One matrix per lag on a caller-supplied micro-time axis.
+
+.. _api-fdc_scan_log:
+
+``fdc_scan_log(macro_times, micro_times, lags, ddT_ticks, t_min, t_max, logt_imax, n_chunks, out, lint_bin_factor=1)``
+   One log-binned 2D-FDC matrix per lag, in a single pass over the stream.
+
+.. _api-fdc_scan_two_axes:
+
+``fdc_scan_two_axes(macro_times, micro_times, lags, ddT_ticks, t_min, t_max, ticks_a, ticks_b, n_chunks, out_a, out_b, t_imax=0)``
+   Two axes, one pass over the photons.
+
+.. _api-fdc_t_imax:
+
+``fdc_t_imax(span_ticks, lint_bin_factor)``
+   The reference's micro-time span, in ticks: what the log edges are built from, and the size of the linear axis in whole bins.
+
+.. _api-ffcs_correlation:
+
+``ffcs_correlation(tttr_list, ffcs_filter, species_pair, channel_pairs=((1, 5), (0, 4), (3, 7), (2, 6)), n_bins=8, n_casc=25, method='wahl')``
+   Species cross-correlation of filtered photon streams (SoftCorr "MCS").
+
+.. _api-fida_dvdx_gaussian:
+
+``fida_dvdx_gaussian(n_bins=256, x_min=1e-4)``
+   Spatial brightness profile w(x) for a 3-D Gaussian detection volume.
+
+.. _api-fida_pch:
+
+``fida_pch(k_max, species_flat, n_species, background=0.0, profile_flat={}, n_profile_bins=0, oversample=8)``
+   P(k) via the FIDA generating function (PGF/IFFT).
+
+.. _api-pch_mixture:
+
+``pch_mixture(k_max, brightnesses, avg_numbers)``
+   P(k) for a mixture of species via convolution.
+
+.. _api-pch_open_system:
+
+``pch_open_system(k_max, brightness, avg_n, max_n=30)``
+   P(k) for an open system with Poisson-distributed particle number.
+
+.. _api-pch_single_species:
+
+``pch_single_species(k_max, brightness, n_grid=1000, x_max=5.0)``
+   P(k) for a single molecule in a 3-D Gaussian detection volume.
+
+Classes
+-------
+
+.. list-table::
+   :widths: 30 70
+
+   * - :ref:`CorrelationCurveSettings <api-CorrelationCurveSettings>`
+     - C++ includes: CorrelatorCurve.h
+   * - :ref:`Correlator <api-Correlator>`
+     - C++ includes: Correlator.h
+   * - :ref:`CorrelatorCurve <api-CorrelatorCurve>`
+     - C++ includes: CorrelatorCurve.h
+   * - :ref:`CorrelatorPhotonStream <api-CorrelatorPhotonStream>`
+     - ``CorrelatorPhotonStream`` class gathers event times and weights.
+   * - :ref:`FfcsFilter <api-FfcsFilter>`
+     - Species filters of filtered FCS.
+
+.. _api-CorrelationCurveSettings:
+
+CorrelationCurveSettings
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+C++ includes: CorrelatorCurve.h
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``correlation_method``
+     -
+   * - ``get_ncorr``\ ()
+     - CorrelationCurveSettings::get_ncorr The number of points in a correlation curve.
+   * - ``macro_time_duration``
+     - Time calibration the duration of a single macro time unit.
+   * - ``n_bins``
+     - The number of bins (correlation channels) per cascade.
+   * - ``n_casc``
+     - The number of cascades that coarsen the data.
+
+`C++ page of CorrelationCurveSettings <../api/structCorrelationCurveSettings.html>`__
+
+.. _api-Correlator:
+
+Correlator
+~~~~~~~~~~
+
+C++ includes: Correlator.h
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``correlation``
+     -
+   * - ``correlation_method_names``\ ()
+     - Registered method names, sorted: the built-in table plus every kernel a drop-in plugin contributed (``tttrlib_correlation_method_v1``).
+   * - ``correlation_methods``\ ()
+     - The registered methods by name (built-ins installed on first use).
+   * - ``curve``
+     -
+   * - ``dt``\ ()
+     - Correlator::dt Computes the the time difference in macro time units the first and the last event.
+   * - ``get_corr``\ ()
+     - Correlator::get_corr Get the (unnormalized) correlation.
+   * - ``get_corr_normalized``\ ()
+     - Correlator::get_corr_normalized Get the normalized correlation.
+   * - ``get_curve``\ ()
+     - Correlator::get_curve get correlation
+   * - ``get_macrotimes``\ ()
+     - Correlator::get_macrotimes get event times of first and second correlation channel
+   * - ``get_tttr``\ ()
+     - Correlator::get_tttr
+   * - ``get_weights``\ ()
+     - Correlator::get_weights Returns ------- weights in first and second correlation channel
+   * - ``get_x_axis``\ ()
+     - Correlator::get_x_axis Get correlation bins (axis)
+   * - ``has_correlation_method``\ ()
+     - Whether ``name`` is a built-in or plugin method.
+   * - ``joined_correlation_method_names``\ ()
+     -
+   * - ``method``
+     -
+   * - ``n_bins``
+     -
+   * - ``n_casc``
+     -
+   * - ``p1``
+     -
+   * - ``p2``
+     -
+   * - ``register_correlation_method``\ ()
+     - Add or replace a method. Not thread-safe against concurrent ``run()``.
+   * - ``run``\ ()
+     - Correlator::run compute the correlation
+   * - ``set_events``\ ()
+     - Correlator::set_events Parameters ---------- \* \`time\` : events of the first correlation channel \* \`n_t1\` : The number of time events in the first channel \* \`w1\` : A vector of weights for the time events of the first channel \* \`n_weights_ch1\` : The number of weights of the first channel \* \`t2\` : A vector of the time events of the second channel \* \`n_t2\` : The number of time events in the second channel \* \`w2\` : A vector of weights for the time events of the second channel \* \`n_weights_ch2\` : The number of weights of the second channel
+   * - ``set_filter``\ ()
+     - Correlator::set_filter Updates the weights. Non-zero weights are assigned a filter value that is defined by a filter map and the micro time of the event.
+   * - ``set_macrotimes``\ ()
+     - Correlator::set_macrotimes Parameters ---------- \* \`t1\` : time events in the the first correlation channel \* \`n_t1\` : The number of time events in the first channel \* \`t1\` : time events in the the second correlation channel \* \`n_t2\` : The number of time events in the second channel
+   * - ``set_microtimes``\ ()
+     - Correlator::set_microtimes Add microtime information to event stream.
+   * - ``set_tttr``\ ()
+     - Correlator::set_tttr Sets the time and the weights using TTTR objects.
+   * - ``set_weights``\ ()
+     - Correlator::set_weights Set weights used for correlation.
+   * - ``species_matrix_correlation``\ ()
+     - Correlate a whole species weight matrix in ONE pass over the photon stream (the batched form of filtered FCS).
+   * - ``times``
+     -
+   * - ``tttr``
+     -
+   * - ``weights``
+     -
+   * - ``x``
+     -
+   * - ``x_axis``
+     -
+   * - ``y``
+     -
+
+`C++ page of Correlator <../api/classCorrelator.html>`__
+
+.. _api-CorrelatorCurve:
+
+CorrelatorCurve
+~~~~~~~~~~~~~~~
+
+C++ includes: CorrelatorCurve.h
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``get_corr``\ ()
+     - CorrelatorCurve::get_corr
+   * - ``get_corr_normalized``\ ()
+     - CorrelatorCurve::get_corr_normalized
+   * - ``get_x_axis``\ ()
+     - CorrelatorCurve::get_x_axis Get the x-axis of the correlation.
+   * - ``n_bins``
+     -
+   * - ``n_casc``
+     -
+   * - ``set_x_axis``\ ()
+     - CorrelatorCurve::set_x_axis Set the x-axis to arbitray bin values.
+   * - ``settings``
+     - Stores the settings of the correlation curve, i.e., the number of correlation bins.
+   * - ``size``\ ()
+     - CorrelatorCurve::size
+   * - ``x``
+     -
+   * - ``y``
+     -
+
+`C++ page of CorrelatorCurve <../api/classCorrelatorCurve.html>`__
+
+.. _api-CorrelatorPhotonStream:
+
+CorrelatorPhotonStream
+~~~~~~~~~~~~~~~~~~~~~~
+
+``CorrelatorPhotonStream`` class gathers event times and weights.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``clear``\ ()
+     - CorrelatorPhotonStream::clear
+   * - ``coarsen``\ ()
+     - CorrelatorPhotonStream::coarsen Coarsens the time events
+   * - ``dt``\ ()
+     - CorrelatorPhotonStream::dt
+   * - ``empty``\ ()
+     - CorrelatorPhotonStream::empty
+   * - ``get_time_axis_calibration``\ ()
+     - CorrelatorPhotonStream::get_time_axis_calibration Returns ------- The calibration of the time axis in seconds. The time axis calibration is the duration of a sync signal (macro time clock).
+   * - ``get_tttr``\ ()
+     - CorrelatorPhotonStream::get_tttr
+   * - ``make_fine``\ ()
+     - CorrelatorPhotonStream::make_fine
+   * - ``make_fine_times``\ ()
+     - CorrelatorPhotonStream::make_fine_times Changes the time events by adding the micro time to the macro time
+   * - ``mean_count_rate``\ ()
+     - CorrelatorPhotonStream::mean_count_rate
+   * - ``resize``\ ()
+     - CorrelatorPhotonStream::resize Parameters ---------- \* \`n\` : \* \`x\` : initial value of the weights
+   * - ``set_events``\ ()
+     - CorrelatorPhotonStream::set_events
+   * - ``set_time_axis_calibration``\ ()
+     - CorrelatorPhotonStream::set_time_axis_calibration Set time axis calibration. The time axis calibration if the duration of between two sync signals (macro time clock)
+   * - ``set_tttr``\ ()
+     - CorrelatorPhotonStream::set_tttr
+   * - ``set_weights``\ ()
+     - CorrelatorPhotonStream::set_weights
+   * - ``size``\ ()
+     - CorrelatorPhotonStream::size
+   * - ``sum_of_weights``\ ()
+     - CorrelatorPhotonStream::sum_of_weights
+   * - ``times``
+     - The array containing the time points of the first correlation channel.
+   * - ``weights``
+     - The array containing the weights of the first correlation channel.
+
+`C++ page of CorrelatorPhotonStream <../api/classCorrelatorPhotonStream.html>`__
+
+.. _api-FfcsFilter:
+
+FfcsFilter
+~~~~~~~~~~
+
+Species filters of filtered FCS.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``FORMAT``\ ()
+     - Create a new string object from the given object. If encoding or errors is specified, then the object must expose a data buffer that will be decoded using the given encoding and error handler. Otherwise, returns the result of object.__str_\_() (if defined) or repr(object). encoding defaults to sys.getdefaultencoding(). errors defaults to 'strict'.
+   * - ``VERSION``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``channels``
+     -
+   * - ``from_dict``\ ()
+     -
+   * - ``from_legacy_jef``\ ()
+     - Read a SoftCorr/FLF ``.jef`` filter file (big-endian).
+   * - ``identity_check``\ ()
+     - ``F @ P`` over all channels (identity for consistent filters and patterns); None without patterns.
+   * - ``load``\ ()
+     -
+   * - ``n_species``
+     -
+   * - ``save``\ ()
+     -
+   * - ``to_dict``\ ()
+     -
+   * - ``weights``\ ()
+     - Per-photon weights, array ``(n_species, n_photons)``. Photons of a channel without filter, or beyond its last bin, get weight 0.
+

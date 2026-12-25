@@ -1,0 +1,29 @@
+.. _api_reference:
+
+Python API reference
+====================
+
+Every class and function of ``tttrlib`` 0.27.0a1, made from the
+installed module when the documentation is built. Descriptions come from the C++
+headers; the `C++ reference <../api/index.html>`__ has the full comments, equations and
+parameters. The R, Java and JavaScript bindings carry the same names (:doc:`../languages`).
+
+Parameter units, ranges and defaults of the algorithms are data, not prose: read them
+with ``tttrlib.registry()`` and ``tttrlib.describe(name)`` (:doc:`../pipelines`).
+
+.. toctree::
+   :maxdepth: 1
+
+   core
+   io
+   tables
+   burst
+   fret
+   decay
+   fcs
+   hmm
+   pda
+   imaging
+   streaming
+   simulation
+   math

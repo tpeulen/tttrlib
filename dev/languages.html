@@ -19,7 +19,7 @@
 <meta name="description" content="tttrlib is one C++ core exposed to Python, R, Java and JavaScript through a shared SWIG interface. The same objects, the same algorithms, and the same file readers are available from every language..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-    <title>tttrlib in your language &#8212; tttrlib v0.27.0</title>
+    <title>tttrlib in your language &#8212; tttrlib v0.27.0a1</title>
   
   
   
@@ -56,7 +56,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="_static/documentation_options.js?v=3b7790a3"></script>
+    <script src="_static/documentation_options.js?v=7e87338b"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -77,10 +77,10 @@
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="tttrlib for R (r-tttrlib)" href="r-package.html" />
-    <link rel="prev" title="Quickstart" href="quickstart.html" />
+    <link rel="prev" title="Numerical kernels" href="reference/math.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.27.0" />
+  <meta name="docsearch:version" content="0.27.0a1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -152,8 +152,8 @@
       
     
     
-    <img src="_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0 - Home"/>
-    <img src="_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0 - Home"/>
+    <img src="_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
   
   
 </a></div>
@@ -169,6 +169,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="getting-started.html">
     Getting started
   </a>
@@ -176,29 +183,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="quickstart.html">
-    Quickstart
-  </a>
-</li>
-
-
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    tttrlib in your language
+  <a class="nav-link nav-internal" href="user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="r-package.html">
-    tttrlib for R (r-tttrlib)
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Example Gallery
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Python API reference
   </a>
 </li>
 
@@ -210,184 +210,9 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="modules/index.html">
-    Modules
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="auto_examples/index.html">
-    Example Gallery
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="troubleshooting.html">
-    Troubleshooting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="support.html">
-    Support
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#">
+    tttrlib in your language
   </a>
 </li>
 
@@ -400,43 +225,8 @@
 
 
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="changes.html">
-    Version 0.27
+  <a class="nav-link dropdown-item nav-internal" href="about.html">
+    Help and project
   </a>
 </li>
 
@@ -544,6 +334,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="getting-started.html">
     Getting started
   </a>
@@ -551,176 +348,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="quickstart.html">
-    Quickstart
-  </a>
-</li>
-
-
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    tttrlib in your language
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="modules/index.html">
-    Modules
+    User guide
   </a>
 </li>
 
@@ -733,29 +362,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="troubleshooting.html">
-    Troubleshooting
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Python API reference
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="support.html">
-    Support
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    tttrlib in your language
   </a>
 </li>
 
@@ -768,43 +383,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="changes.html">
-    Version 0.27
+  <a class="nav-link nav-internal" href="about.html">
+    Help and project
   </a>
 </li>
 
@@ -879,7 +459,12 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"></div>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="r-package.html">tttrlib for R (<code class="docutils literal notranslate"><span class="pre">r-tttrlib</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="imagej-plugin.html">tttrlib for Java &amp; the ImageJ/Fiji plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="javascript-package.html">tttrlib for JavaScript (Node.js)</a></li>
+</ul>
+</div>
 </nav></div>
         <div class="sidebar-primary-item">
 
@@ -1008,19 +593,18 @@ pip<span class="w"> </span>install<span class="w"> </span>tttrlib
 <input id="sd-tab-item-5" name="sd-tab-set-1" type="radio">
 <label class="sd-tab-label" data-sync-group="tab" data-sync-id="r" for="sd-tab-item-5">
 R</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># conda</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># conda, for released versions</span>
 mamba<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>-c<span class="w"> </span>tpeulen<span class="w"> </span>r-tttrlib
 </pre></div>
 </div>
-<p>Building from source is described in <a class="reference internal" href="r-package.html"><span class="doc">tttrlib for R (r-tttrlib)</span></a>.</p>
+<p>A pre-release is built from source: <a class="reference internal" href="r-package.html"><span class="doc">tttrlib for R (r-tttrlib)</span></a>.</p>
 </div>
 <input id="sd-tab-item-6" name="sd-tab-set-1" type="radio">
 <label class="sd-tab-label" data-sync-group="tab" data-sync-id="java" for="sd-tab-item-6">
 Java</label><div class="sd-tab-content docutils">
-<p>The easiest install is to download the ready-built plugin JAR
-<code class="docutils literal notranslate"><span class="pre">tttrlib_imagej-&lt;version&gt;.jar</span></code> from the latest
-<a class="reference external" href="https://github.com/Fluorescence-Tools/tttrlib/releases">GitHub release</a>
-(under <em>Assets</em>). It bundles the native library for Linux, macOS (Intel +
+<p>From version 0.27.0 on, the JAR <code class="docutils literal notranslate"><span class="pre">tttrlib_imagej-&lt;version&gt;.jar</span></code> is attached to the
+<a class="reference external" href="https://github.com/Fluorescence-Tools/tttrlib/releases">GitHub release</a>.
+It bundles the native library for Linux, macOS (Intel +
 Apple Silicon), and Windows — drop it on the class path, or into
 <code class="docutils literal notranslate"><span class="pre">Fiji.app/plugins</span></code> to use it as an ImageJ plugin. Details in
 <a class="reference internal" href="imagej-plugin.html"><span class="doc">tttrlib for Java &amp; the ImageJ/Fiji plugin</span></a>.</p>
@@ -1028,7 +612,7 @@ Apple Silicon), and Windows — drop it on the class path, or into
 <input id="sd-tab-item-7" name="sd-tab-set-1" type="radio">
 <label class="sd-tab-label" data-sync-group="tab" data-sync-id="javascript" for="sd-tab-item-7">
 JavaScript</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>npm<span class="w"> </span>install<span class="w"> </span>tttrlib
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>npm<span class="w"> </span>install<span class="w"> </span>tttrlib<span class="w">        </span><span class="c1"># once it is on npm; 0.27.0a1 is not</span>
 </pre></div>
 </div>
 <p>Or build the addon from the repository:</p>
@@ -1103,7 +687,7 @@ JavaScript</label><div class="sd-tab-content docutils">
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">microTimes</span><span class="p">[</span><span class="mf">0</span><span class="p">]);</span><span class="w">             </span><span class="c1">// first micro time</span>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">getUsedRoutingChannels</span><span class="p">());</span><span class="w">  </span><span class="c1">// Int8Array [0, 1, 8, 9]</span>
 
-<span class="c1">// Macro times exceed 2**53, so reduce them as BigInt, not as Number.</span>
+<span class="c1">// 64-bit integers: the sum exceeds 2**53, so add them as BigInt, not as Number.</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">data</span><span class="p">.</span><span class="nx">macroTimes</span><span class="p">.</span><span class="nx">reduce</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">b</span><span class="p">,</span><span class="w"> </span><span class="mi">0n</span><span class="p">);</span>
 </pre></div>
 </div>
@@ -1151,12 +735,13 @@ JavaScript</label><div class="sd-tab-content docutils">
 <section id="reconstruct-a-flim-image-clsm">
 <h2>Reconstruct a FLIM image (CLSM)<a class="headerlink" href="#reconstruct-a-flim-image-clsm" title="Link to this heading">#</a></h2>
 <p>Confocal image reconstruction and the fluorescence-lifetime (mean micro time)
-image are shared across all three bindings.</p>
+image are shared across all four bindings.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-16" name="sd-tab-set-4" type="radio">
 <label class="sd-tab-label" data-sync-group="tab" data-sync-id="python" for="sd-tab-item-16">
 Python</label><div class="sd-tab-content docutils">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">img</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">CLSMImage</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">fill</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">TTTR</span><span class="p">(</span><span class="s2">"image.ptu"</span><span class="p">)</span>
+<span class="n">img</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">CLSMImage</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">fill</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">intensity</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">get_intensity</span><span class="p">()</span>           <span class="c1"># (frames, lines, pixels)</span>
 <span class="n">lifetime</span>  <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">get_mean_micro_time</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># FastLifetime image</span>
 <span class="n">phasor</span>    <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">get_phasor</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>           <span class="c1"># g/s coordinates</span>
@@ -1191,7 +776,7 @@ Java</label><div class="sd-tab-content docutils">
 <label class="sd-tab-label" data-sync-group="tab" data-sync-id="javascript" for="sd-tab-item-19">
 JavaScript</label><div class="sd-tab-content docutils">
 <div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">img</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">tttrlib</span><span class="p">.</span><span class="nx">CLSMImage</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">intensity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">img</span><span class="p">.</span><span class="nx">getIntensity</span><span class="p">();</span><span class="w">      </span><span class="c1">// flat Uint32Array...</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">intensity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">img</span><span class="p">.</span><span class="nx">getIntensityU32</span><span class="p">();</span><span class="w">   </span><span class="c1">// flat Uint32Array...</span>
 <span class="nx">intensity</span><span class="p">.</span><span class="nx">shape</span><span class="p">;</span><span class="w">                            </span><span class="c1">// ...with [frames, lines, pixels]</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">lifetime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">img</span><span class="p">.</span><span class="nx">getMeanMicroTime</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
 </pre></div>
@@ -1202,12 +787,11 @@ JavaScript</label><div class="sd-tab-content docutils">
 <section id="how-consistent-are-the-bindings">
 <h2>How consistent are the bindings?<a class="headerlink" href="#how-consistent-are-the-bindings" title="Link to this heading">#</a></h2>
 <p>Because they all share the same C++ core, they return <strong>identical numbers</strong> on
-the same input. This is enforced in CI by a cross-language reference test suite
-(<code class="docutils literal notranslate"><span class="pre">test/python/*/test_*cross_language*.py</span></code>, <code class="docutils literal notranslate"><span class="pre">test/r/test_*.R</span></code>,
-<code class="docutils literal notranslate"><span class="pre">test/java/*Test.java</span></code>, <code class="docutils literal notranslate"><span class="pre">test/js/cross_language_reference.test.mjs</span></code>) that
-asserts the same canonical values — photon counts, routing channels, correlator
-curves, burst results, micro-time histograms, CLSM intensity / lifetime / phasor,
-decay-fit results (fit23–fit26), and PDA histograms — from every binding.</p>
+the same input. One list of cases with the expected numbers
+(<code class="docutils literal notranslate"><span class="pre">test/conformance/cases/</span></code>) is run by every binding in CI: photon counts, routing
+channels, correlation curves, burst results, micro-time histograms, image intensity,
+lifetime and phasor, decay fits, PDA histograms and tables. The result per case is in
+<a class="reference internal" href="conformance.html"><span class="doc">Cross-language conformance</span></a>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">tools/check_swig_multilang.sh</span></code> additionally generates all four wrappers from
 the shared interface fragments on every change, so a Python-only construct
 leaking into the language-neutral core is caught without a native build.</p>
@@ -1231,13 +815,15 @@ tttrlib calls in a <code class="docutils literal notranslate"><span class="pre">
 <section id="where-next">
 <h2>Where next<a class="headerlink" href="#where-next" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="getting-started.html"><span class="doc">Getting started</span></a> and <a class="reference internal" href="quickstart.html"><span class="doc">Quickstart</span></a> — the full Python walk-through.</p></li>
+<li><p><a class="reference internal" href="getting-started.html"><span class="doc">Getting started</span></a> — the first steps in Python.</p></li>
 <li><p><a class="reference internal" href="r-package.html"><span class="doc">tttrlib for R (r-tttrlib)</span></a> — installing and using the R package.</p></li>
 <li><p><a class="reference internal" href="imagej-plugin.html"><span class="doc">tttrlib for Java &amp; the ImageJ/Fiji plugin</span></a> — the ImageJ/Fiji plugin and the raw Java JAR.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ext/js/pkg/README.md</span></code> — the Node.js package, and <code class="docutils literal notranslate"><span class="pre">examples/js/ptu-webapp/</span></code>
 for a small web application built on it.</p></li>
-<li><p><a class="reference internal" href="modules/index.html"><span class="doc">Modules</span></a> — the complete API reference.</p></li>
+<li><p><a class="reference internal" href="reference/index.html"><span class="doc">Python API reference</span></a> — the complete API reference.</p></li>
 </ul>
+<div class="toctree-wrapper compound">
+</div>
 </section>
 </section>
 
@@ -1252,12 +838,12 @@ for a small web application built on it.</p></li>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="quickstart.html"
+       href="reference/math.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Quickstart</p>
+        <p class="prev-next-title">Numerical kernels</p>
       </div>
     </a>
     <a class="right-next"

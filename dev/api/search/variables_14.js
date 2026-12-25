@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['t0_0',['t0',['../classtttrlib_1_1SimDecay.html#a5d57620b62d7b15dada5cf055aa3f6ed',1,'tttrlib::SimDecay']]],
+  ['tail_5fstart_1',['tail_start',['../structDecayFitNExpOptions.html#ae08fe6c8a734720e4ae4cc10af8bd5d2',1,'DecayFitNExpOptions']]],
+  ['target_2',['target',['../structpto_1_1PtoTag.html#a743a744f16f91da81502a7c0b72fa68b',1,'pto::PtoTag::target'],['../structpto_1_1PtoAnnotation.html#a088443ec37c3ca73101574fc49a82fe3',1,'pto::PtoAnnotation::target'],['../structtttrlib_1_1io_1_1PtoTag.html#a743a744f16f91da81502a7c0b72fa68b',1,'tttrlib::io::PtoTag::target'],['../structtttrlib_1_1io_1_1PtoAnnotation.html#a088443ec37c3ca73101574fc49a82fe3',1,'tttrlib::io::PtoAnnotation::target']]],
+  ['tau_5fmin_3',['tau_min',['../structtttrlib_1_1HmmEmissionSpec.html#a5bf160976433bc23d8263eaf26f26bf3',1,'tttrlib::HmmEmissionSpec']]],
+  ['tcspc_5funit_4',['tcspc_unit',['../structtttrlib_1_1io_1_1PhotonHdf5Setup.html#a1f65dc0f1751395075d8eec224635f9b',1,'tttrlib::io::PhotonHdf5Setup']]],
+  ['tdc_5fps_5fper_5fcode_5',['tdc_ps_per_code',['../structtttrlib_1_1io_1_1TtrParams.html#a1c512825661fbb2e8199a5ad8281e9ac',1,'tttrlib::io::TtrParams']]],
+  ['threads_6',['threads',['../structtttrlib_1_1io_1_1CsvOptions.html#ad08ff8663d92e0e416cc318e5e805778',1,'tttrlib::io::CsvOptions::threads'],['../structtttrlib_1_1io_1_1CsvWriteOptions.html#ae0fbd3edda567277642347d3ec51c491',1,'tttrlib::io::CsvWriteOptions::threads']]],
+  ['time_7',['time',['../structpto_1_1PtoCue.html#a6e7f7823ebf73fe0603603ee6479b37b',1,'pto::PtoCue::time'],['../structtttrlib_1_1io_1_1PtoCue.html#a6e7f7823ebf73fe0603603ee6479b37b',1,'tttrlib::io::PtoCue::time']]],
+  ['time_5faxis_5fcalibration_8',['time_axis_calibration',['../classCorrelatorPhotonStream.html#ad7c6a19b98707117740d555cf3200afe',1,'CorrelatorPhotonStream']]],
+  ['time_5fper_5fpixel_5fs_9',['time_per_pixel_s',['../structCLSMImageInfo.html#a8861b62bcf2bff398e695c690576decd',1,'CLSMImageInfo']]],
+  ['times_10',['times',['../classCorrelatorPhotonStream.html#a3b0ac89c1441779d57a654008a0eceba',1,'CorrelatorPhotonStream']]],
+  ['timestamps_5funit_11',['timestamps_unit',['../structtttrlib_1_1io_1_1PhotonHdf5Setup.html#ac09cc5be528901ed592e793a4889f1e6',1,'tttrlib::io::PhotonHdf5Setup']]],
+  ['total_12',['total',['../structtttrlib_1_1ProgressEvent.html#a17253e354ed48fb038c79de66a0817e9',1,'tttrlib::ProgressEvent::total'],['../structpto_1_1Element.html#ac373baebcb6826313802bf255833f2fc',1,'pto::Element::total'],['../structtttrlib_1_1io_1_1Element.html#ac373baebcb6826313802bf255833f2fc',1,'tttrlib::io::Element::total']]],
+  ['train_13',['train',['../structpto_1_1Codec.html#a76efa40c29026c660509245843a7862c',1,'pto::Codec']]],
+  ['transform_14',['transform',['../structpto_1_1StoreOptions.html#aac63dd050868735ad1706727152181f5',1,'pto::StoreOptions']]],
+  ['trials_5fmodel_15',['trials_model',['../structtttrlib_1_1BayesianBlocksBurstSettings.html#ad29c22dd93374511ae889f2dc2a311f7',1,'tttrlib::BayesianBlocksBurstSettings::trials_model'],['../structtttrlib_1_1MaxTreeBurstSettings.html#ab63310c57efd03c50f17b8b46ab38f8d',1,'tttrlib::MaxTreeBurstSettings::trials_model']]],
+  ['trigger_5fcontrast_16',['trigger_contrast',['../structtttrlib_1_1BayesianBlocksBurstSettings.html#a2ca43094360c0776680be93f46fad530',1,'tttrlib::BayesianBlocksBurstSettings']]],
+  ['tttr_17',['tttr',['../classCLSMImage.html#a5e11cce3f2026c951bbbe27f5286d3d0',1,'CLSMImage']]],
+  ['tttrlib_5fversion_18',['tttrlib_version',['../structtttrlib__host__v1.html#a9b3bfa273615f9098c041a2c496bad59',1,'tttrlib_host_v1']]],
+  ['tw_19',['tw',['../classtttrlib_1_1SimMicrotimeEncoder.html#ac371e0f972f79af4fbd37f6792d3902c',1,'tttrlib::SimMicrotimeEncoder']]],
+  ['type_20',['type',['../unionbh__spcqc__record.html#a35c0366e365a23e6ac58dcfe660b957c',1,'bh_spcqc_record::type'],['../structtttrlib_1_1io_1_1BhSetParameter.html#aee36c5f1b8ce83a7ad086bd0e4ba8182',1,'tttrlib::io::BhSetParameter::type'],['../structpto_1_1ExprColumn.html#a680623521c8127b02495b5b54019bf40',1,'pto::ExprColumn::type'],['../structpto_1_1ColumnInfo.html#a0fc32c25cd01d8be0638336d47e9fb9f',1,'pto::ColumnInfo::type'],['../structtttrlib_1_1data_1_1ExprColumn.html#a680623521c8127b02495b5b54019bf40',1,'tttrlib::data::ExprColumn::type']]],
+  ['type_5fcode_21',['type_code',['../structphotonscore_1_1D7Dataset.html#aac482a04480d4d12c884732f1b3d0b36',1,'photonscore::D7Dataset::type_code'],['../structphotonscore_1_1D7WriteDataset.html#aa30f74ff3e27cb2cce9853c46223c118',1,'photonscore::D7WriteDataset::type_code']]]
+];

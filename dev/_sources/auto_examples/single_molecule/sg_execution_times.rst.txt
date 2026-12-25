@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.000** total execution time for 38 files **from auto_examples/single_molecule**:
+**00:00.000** total execution time for 40 files **from auto_examples/single_molecule**:
 
 .. container::
 
@@ -54,6 +54,9 @@ Computation times
      - 00:00.000
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_selection_advanced.py` (``plot_burst_selection_advanced.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_variance.py` (``plot_burst_variance.py``)
      - 00:00.000
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burstfilter_dynamic_enhanced.py` (``plot_burstfilter_dynamic_enhanced.py``)
@@ -129,6 +132,9 @@ Computation times
      - 00:00.000
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_pda_synthetic.py` (``plot_pda_synthetic.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_reference_decay_linearization.py` (``plot_reference_decay_linearization.py``)
      - 00:00.000
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_single_molecule_burst_selection.py` (``plot_single_molecule_burst_selection.py``)

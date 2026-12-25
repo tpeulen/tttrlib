@@ -4,16 +4,15 @@
 
 Version 0.27
 ============
-* **H2MM and BVA for dynamic FRET**: Two new C++ modules for sub-burst FRET
-  dynamics, exposed through SWIG. :class:`BVA` (Burst Variance Analysis) reports
-  per-burst proximity-ratio mean/std against the shot-noise line. :class:`H2MM`
-  is a photon-by-photon Hidden Markov Model engine (Baum-Welch EM + Viterbi)
-  ported from the ChiSurf numba engine; it reaches the same optimum as the
-  reference ``H2MM_C`` library **2.4× faster** with plain EM and **8.2× faster**
-  with SQUAREM acceleration (see :ref:`hmm_performance`), using sparse
-  unique-Δt caches, a deferred ρ contraction, and an allocation-free,
-  persistently-threaded (``std::thread``) kernel. Both consume bursts directly
-  from :class:`BurstFilter`. New guide: :ref:`hmm_bva_guide`.
+The summary, with the names that were removed, is in :doc:`whats_new/v0.27.0`; the
+development log is in the `changelog
+<https://github.com/Fluorescence-Tools/tttrlib/blob/dev/CHANGELOG.md>`__. Some details:
+
+* **Hidden Markov models and burst variance for dynamic FRET**: :class:`BurstVariance`
+  compares the spread of the proximity ratio within a burst with the shot noise.
+  :class:`HMM` fits hidden Markov models photon by photon (the H2MM algorithm) and reaches
+  the optimum of the reference ``H2MM_C`` 2.4 times faster, 8.2 times with SQUAREM
+  acceleration (:ref:`hmm_performance`). Guide: :ref:`hmm_bva_guide`.
 * **Becker & Hickl SPC-QC support**: New reader and writer for the ``.spc``
   files written by the SPC-QC modules, available as the container ``"SPC-QC"``
   and auto-detected, so ``tttrlib.TTTR("file.spc")`` picks it without help.
@@ -46,7 +45,7 @@ Version 0.27
   ``channel == 0`` is the sync input. It is now decoded as a photon on channel 0,
   matching PicoQuant's reference decoder and ``ptufile``; previously it was
   mislabelled as a marker, which under-counted photons on files that record the
-  sync. A cross-check against ``ptufile`` was added to the test suite.
+  sync. The input channels are numbered from 1. A cross-check against ``ptufile`` was added to the test suite.
 * **T2 <-> T3 record-mode conversion** is now a small NumPy helper,
   ``examples/tttr/t2_t3_conversion.py`` (``t2_to_t3`` / ``t3_to_t2``), rather than
   a C++ method: it rebuilds a second ``TTTR`` from the bulk arrays. ``t2_to_t3``

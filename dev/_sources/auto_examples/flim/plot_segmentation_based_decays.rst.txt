@@ -39,7 +39,7 @@ structures.
     6. Define pixel classes by image segmentation
     7. Apply pixel classes for analysis
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-56
+.. GENERATED FROM PYTHON SOURCE LINES 26-64
 
 .. code-block:: Python
 
@@ -54,6 +54,14 @@ structures.
     import skimage.util
     import scipy
     import scipy.ndimage
+
+
+    def remove_small(mask, min_size):
+        """Remove the objects of a mask that have fewer than ``min_size`` pixels."""
+        label, _ = scipy.ndimage.label(mask)
+        keep = np.bincount(label.ravel()) >= min_size
+        keep[0] = False
+        return keep[label]
 
 
     def plot_images(images, titles, cmaps=None, **kwargs):
@@ -74,12 +82,12 @@ structures.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-59
+.. GENERATED FROM PYTHON SOURCE LINES 65-67
 
 Make the `examples` package importable when this script is run directly,
 from any working directory.
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-75
+.. GENERATED FROM PYTHON SOURCE LINES 67-83
 
 .. code-block:: Python
 
@@ -100,14 +108,14 @@ from any working directory.
     sum_all = green_ch + red_ch
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-80
+.. GENERATED FROM PYTHON SOURCE LINES 84-88
 
 3. Pulsed interleaved excitation
 --------------------------------
 Split the data into prompt and delay.
 For a more detailed description see plot_pie_flim.py
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-90
+.. GENERATED FROM PYTHON SOURCE LINES 88-98
 
 .. code-block:: Python
 
@@ -122,12 +130,12 @@ For a more detailed description see plot_pie_flim.py
     delay_range = 11000, 25000
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-93
+.. GENERATED FROM PYTHON SOURCE LINES 99-101
 
 2. Create CLSM image container
 -------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 93-99
+.. GENERATED FROM PYTHON SOURCE LINES 101-107
 
 .. code-block:: Python
 
@@ -138,13 +146,13 @@ For a more detailed description see plot_pie_flim.py
     clsm_red_delay = tttrlib.CLSMImage(tttr_data=tttr_data, channels=red_ch, micro_time_ranges=[delay_range])
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 100-111
+.. GENERATED FROM PYTHON SOURCE LINES 108-119
 
 3. Intensity imaging
 --------------------
 Fills the CLSM image container with intensities
 An intensity image the number of counts in a pixel corresponds to the number of photons
-Red intensity is toatal intenstiy, ie, prompt + delayed excitation
+Red intensity is the total intensity, i.e. prompt + delayed excitation
 Fig. 4B Green, red prompt, red delay
 Sum over all frames
 The intensity images are a time-series (multiple frames). We sum over
@@ -152,7 +160,7 @@ all frames to improve the counting statistics
 Note: image shape is in the order of t-y-x, thus summation of over axis=0
 results in generating the t-projection
 
-.. GENERATED FROM PYTHON SOURCE LINES 111-127
+.. GENERATED FROM PYTHON SOURCE LINES 119-135
 
 .. code-block:: Python
 
@@ -173,12 +181,12 @@ results in generating the t-projection
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 128-130
+.. GENERATED FROM PYTHON SOURCE LINES 136-138
 
 Lifetime analysis
 ^^^^^^^^^^^^^^^^^
 
-.. GENERATED FROM PYTHON SOURCE LINES 130-146
+.. GENERATED FROM PYTHON SOURCE LINES 138-154
 
 .. code-block:: Python
 
@@ -199,12 +207,12 @@ Lifetime analysis
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 147-149
+.. GENERATED FROM PYTHON SOURCE LINES 155-157
 
 7. Image segmentation
 ---------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 149-156
+.. GENERATED FROM PYTHON SOURCE LINES 157-164
 
 .. code-block:: Python
 
@@ -216,7 +224,7 @@ Lifetime analysis
     # the region of interest and "0/FALSE" outside.
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 157-163
+.. GENERATED FROM PYTHON SOURCE LINES 165-171
 
 7.1 Segmentation of the vesicles
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -225,7 +233,7 @@ Here, first a Gaussian smoothing with a size of 1 sigma is applied,
 followed by thresholding using the method of Otsu.
 Finally, objects with a size smaller than 5 pixels are removed.
 
-.. GENERATED FROM PYTHON SOURCE LINES 163-185
+.. GENERATED FROM PYTHON SOURCE LINES 171-193
 
 .. code-block:: Python
 
@@ -246,13 +254,13 @@ Finally, objects with a size smaller than 5 pixels are removed.
         thresh_vesicles = ski.filters.threshold_otsu(gaussian_img)  # B. Determine Otsu threshold for each frame
         binary_temp = gaussian_img >= thresh_vesicles  # C. Intensities larger than threshold = TRUE /1
         # D. Remove small objects
-        cleaned_image = ski.morphology.remove_small_objects(binary_temp, min_vesicle_size)
+        cleaned_image = remove_small(binary_temp, min_vesicle_size)
         binary_img_vesicles.append(cleaned_image)
 
     vesicle_mask = (np.array(binary_img_vesicles, dtype=np.ubyte))
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 186-196
+.. GENERATED FROM PYTHON SOURCE LINES 194-204
 
 7.2 Segmentation of the cytoplasm
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -265,7 +273,7 @@ In the final steps, first small holes inside the cytoplasm area are closed,
 followed by the removal of small detected areas outside the main cell.
 Here, a minimal size threshold of 10'000 pixel is applied.
 
-.. GENERATED FROM PYTHON SOURCE LINES 196-217
+.. GENERATED FROM PYTHON SOURCE LINES 204-223
 
 .. code-block:: Python
 
@@ -283,15 +291,13 @@ Here, a minimal size threshold of 10'000 pixel is applied.
         binary_temp = median_img >= thresh_cyto*otsu_scaling_factor  # C. Intensities larger than threshold = TRUE /1
         # D. Fill holes in the cytoplasm
         bool_img = scipy.ndimage.binary_fill_holes(binary_temp)
-        segmentation_filled = np.copy(bool_img.astype(np.uint8))
         # E. Remove small speckles outside the large cell
-        small_aggregates_removed = ski.morphology.area_closing(ski.util.invert(segmentation_filled), area_threshold=minimal_size)
-        final_segmentation = ski.util.invert(small_aggregates_removed)
+        final_segmentation = remove_small(bool_img, minimal_size)
         binary_img_cytoplasm.append(final_segmentation)
     cytoplasm_mask = (np.array(binary_img_cytoplasm, dtype=np.ubyte))
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 218-233
+.. GENERATED FROM PYTHON SOURCE LINES 224-239
 
 7.3 Segmentation of nucleus
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -309,7 +315,7 @@ Finally, as the nucleus is characterized by being outside the way of the diffusi
 vesicles, we average the such obtained nucleus and generate an average nucleus by
 summing over all 400 frames and threshold this projection using the method of Otsu.
 
-.. GENERATED FROM PYTHON SOURCE LINES 233-272
+.. GENERATED FROM PYTHON SOURCE LINES 239-276
 
 .. code-block:: Python
 
@@ -333,16 +339,14 @@ summing over all 400 frames and threshold this projection using the method of Ot
         dilated_segmentation = ski.morphology.dilation(thresholded_image, ski.morphology.disk(dilation_radius))
         # D. Fill holes
         bool_img = scipy.ndimage.binary_fill_holes(dilated_segmentation)
-        segmentation_filled = np.copy(bool_img.astype(np.uint8))
         # E Remove small areas
-        small_areas_removed = ski.morphology.area_closing(ski.util.invert(segmentation_filled), area_threshold=minimal_nucleus_size)
-        # F. Combine with cytoplasm by multiplication of binary images
-        combination = np.zeros(small_areas_removed.shape, dtype=np.uint)
-        combination = input_img_cytoplasm * (small_areas_removed - 254)
+        small_areas_removed = remove_small(bool_img, minimal_nucleus_size)
+        # F. The nucleus is the part of the cell that is not bright
+        combination = input_img_cytoplasm.astype(bool) & ~small_areas_removed
         # G. Remove small areas at the cytoplasm border
-        cleaned_combination = ski.morphology.area_closing(ski.util.invert(combination), area_threshold=minimal_nucleus_size)
+        cleaned_combination = remove_small(combination, minimal_nucleus_size)
         # H. dilate Nucleus to make more "smooth"
-        dilated_combination = ski.morphology.dilation(ski.util.invert(cleaned_combination), ski.morphology.disk(dilation_radius))
+        dilated_combination = ski.morphology.dilation(cleaned_combination, ski.morphology.disk(dilation_radius))
         binary_img_nucleus.append(dilated_combination)
 
     # I. Average over all frames to get a smoother nucleus
@@ -350,17 +354,17 @@ summing over all 400 frames and threshold this projection using the method of Ot
     Otsu_thresh = ski.filters.threshold_otsu(averaged_img_nucleus)
     thresholded_img = averaged_img_nucleus > Otsu_thresh
     # J. Maybe required to removed smaller stuff
-    nucleus_mask_avg = ski.morphology.remove_small_objects(thresholded_img, min_size=minimal_nucleus_size)
+    nucleus_mask_avg = remove_small(thresholded_img, minimal_nucleus_size)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 273-277
+.. GENERATED FROM PYTHON SOURCE LINES 277-281
 
 In the next two steps, we clean up the cytoplasm and vesicles masks.
 First, we remove the nucleus and vesicles from the cytoplasm, and second
 we remove the vesicles inside the nucleus region - if any- and the vesicles
 beloging to the neighboring cell from the vesicles mask.
 
-.. GENERATED FROM PYTHON SOURCE LINES 279-286
+.. GENERATED FROM PYTHON SOURCE LINES 283-290
 
 7.4 Remove nucleus and vesicles from cytoplasm
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -370,7 +374,7 @@ Remember that all masks are filled with 0 and 1, thus 0*0 or 0*1 = 0,
 only those regions, where both, in the cytoplasm mask and the inverted mask,
 the value 1 is given, stay 1.
 
-.. GENERATED FROM PYTHON SOURCE LINES 286-308
+.. GENERATED FROM PYTHON SOURCE LINES 290-312
 
 .. code-block:: Python
 
@@ -397,7 +401,7 @@ the value 1 is given, stay 1.
     mask_cytoplasm = (np.array(cytoplasm_wo_nucleus_vesicles, dtype=np.ubyte))
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 309-314
+.. GENERATED FROM PYTHON SOURCE LINES 313-318
 
 7.5 Remove vesicles in nucleus regions and outside cell of interest
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -405,7 +409,7 @@ Here, the same strategy as for the cleaned up cytoplasm is used.
 First vesicles inside the nucleus are removed, followed by those outside the 
 main cell by multiplying with inverted masks.
 
-.. GENERATED FROM PYTHON SOURCE LINES 314-341
+.. GENERATED FROM PYTHON SOURCE LINES 318-345
 
 .. code-block:: Python
 
@@ -437,7 +441,7 @@ main cell by multiplying with inverted masks.
     plt.show()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 342-353
+.. GENERATED FROM PYTHON SOURCE LINES 346-357
 
 8. Apply pixel classes for analysis
 -----------------------------------
@@ -451,7 +455,7 @@ image summed over all frames.
 Next, the summed decays for all pixel and the three pixel classes are
 generated.
 
-.. GENERATED FROM PYTHON SOURCE LINES 353-417
+.. GENERATED FROM PYTHON SOURCE LINES 357-421
 
 .. code-block:: Python
 

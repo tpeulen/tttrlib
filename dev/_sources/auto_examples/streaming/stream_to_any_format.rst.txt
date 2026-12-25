@@ -17,7 +17,10 @@
 
 .. _sphx_glr_auto_examples_streaming_stream_to_any_format.py:
 
-Stream a photon measurement into every container that can take one.
+
+Stream a photon measurement into every container that can take one
+==================================================================
+
 
 The same four calls — create, append, checkpoint, close — against each format,
 so the differences between them are visible in one place. Run it and you get a
@@ -32,25 +35,33 @@ Two kinds of container, and the difference matters:
   the last record and the patch leaves a file claiming *fewer* records than it
   holds. The extra ones are ignored rather than misread.
 
-* **A container** (`.pto`) stores decoded columns and commits them. There is no
+* **A container** (``.pto``) stores decoded columns and commits them. There is no
   count to patch and no partial state a reader can see: a chunk is committed or
   it does not exist.
 
 Not streamable, and named rather than silently missing: Photon-HDF5 (a dataset
-tree), Photonscore `.photons` (position tables reconstructed at the end),
-BrightEyes `.ttr` (a bare word stream with no header), FLIM LABS (read-only).
+tree), Photonscore ``.photons`` (position tables reconstructed at the end),
+BrightEyes ``.ttr`` (a bare word stream with no header), FLIM LABS (read-only).
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-184
+.. GENERATED FROM PYTHON SOURCE LINES 27-195
 
 .. code-block:: Python
 
     import glob
     import os
+    import sys
     import tempfile
+    from pathlib import Path
 
     import numpy as np
 
     import tttrlib
+
+    # Make the `examples` package importable when this script is run directly,
+    # from any working directory.
+    sys.path[:0] = [str(_p) for _p in Path(__file__).resolve().parents
+                    if (_p / "examples" / "_example_data.py").is_file()][:1]
+    from examples._example_data import get_data_root
 
     # Container ids, from TTTRHeaderTypes.h.
     PQ_PTU, PQ_HT3 = 0, 1
@@ -91,7 +102,7 @@ BrightEyes `.ttr` (a bare word stream with no header), FLIM LABS (read-only).
         """A real measurement, truncated. Real data because the interesting part
         is the macro-time overflow handling, and synthetic events with a tidy
         clock would not exercise it."""
-        hits = sorted(glob.glob("tttr-data/**/*.ht3", recursive=True))
+        hits = sorted(glob.glob(str(get_data_root() / "**" / "*.ht3"), recursive=True))
         if not hits:
             raise SystemExit("no test data; run test/download_test_data.py first")
         t = tttrlib.TTTR(hits[0])

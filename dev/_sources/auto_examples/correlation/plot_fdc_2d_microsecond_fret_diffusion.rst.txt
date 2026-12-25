@@ -76,8 +76,8 @@ Diffusion per window is 2.4% of w0 and the kinetics stay continuous-time,
 so nothing in the reconstruction is load-bearing for the recovery.
 
 Method and provenance as in ``plot_fdc_2d.py`` (Ishii & Tahara 2013;
-Kondo et al. 2019). Full runtime ~4 minutes; the numbers above regenerate
-from the fixed seeds.
+Kondo et al. 2019). Full runtime 4 to 15 minutes, depending on the computer; the
+numbers above regenerate from the fixed seeds.
 
 .. GENERATED FROM PYTHON SOURCE LINES 63-214
 

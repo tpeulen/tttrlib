@@ -1,0 +1,1722 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Simulation" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="reference/simulation.html" />
+<meta property="og:site_name" content="tttrlib" />
+<meta property="og:description" content="The photon simulator and its samplers. Functions: sim_occupation_fractions(k, n_states, window, n_samples, p0, seed), Occupation-time fractions of an n-state chain over one window.,. sim_simd_backe..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_reference_simulation_93fe838d.png" />
+<meta property="og:image:alt" content="The photon simulator and its samplers. Functions: sim_occupation_fractions(k, n_states, window, n_samples, p0, seed), Occupation-time fractions of an n-state chain over one window.,. sim_simd_backe..." />
+<meta name="description" content="The photon simulator and its samplers. Functions: sim_occupation_fractions(k, n_states, window, n_samples, p0, seed), Occupation-time fractions of an n-state chain over one window.,. sim_simd_backe..." />
+<meta name="twitter:card" content="summary_large_image" />
+
+    <title>Simulation &#8212; tttrlib v0.27.0a1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=7e87338b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/simulation';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Numerical kernels" href="math.html" />
+    <link rel="prev" title="Live analysis" href="streaming.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.27.0a1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="core.html">Photon streams, headers, selections, setups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Files and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables.html">Data stores and PTO containers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="burst.html">Burst search and burst statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fret.html">Accurate FRET and corrections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decay.html">Fluorescence decays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fcs.html">Correlation and fluctuations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hmm.html">Hidden Markov models and kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="imaging.html">Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+</ul>
+</div>
+</nav></div>
+        <div class="sidebar-primary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/simulation.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Python API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Simulation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="simulation">
+<span id="api-reference-simulation"></span><h1>Simulation<a class="headerlink" href="#simulation" title="Link to this heading">#</a></h1>
+<p>The photon simulator and its samplers.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="simple" id="api-sim-occupation-fractions">
+<dt><code class="docutils literal notranslate"><span class="pre">sim_occupation_fractions(k,</span> <span class="pre">n_states,</span> <span class="pre">window,</span> <span class="pre">n_samples,</span> <span class="pre">p0,</span> <span class="pre">seed)</span></code></dt><dd><p>Occupation-time fractions of an n-state chain over one window.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-sim-simd-backend">
+<dt><code class="docutils literal notranslate"><span class="pre">sim_simd_backend()</span></code></dt><dd><p>Which vector backend this build uses: “neon”, “avx2”, “sse2” or “scalar”.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-sim-simd-lanes">
+<dt><code class="docutils literal notranslate"><span class="pre">sim_simd_lanes()</span></code></dt><dd><p>Lanes advanced per vector step.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-sim-state-at-times">
+<dt><code class="docutils literal notranslate"><span class="pre">sim_state_at_times(k,</span> <span class="pre">n_states,</span> <span class="pre">times,</span> <span class="pre">p0,</span> <span class="pre">seed)</span></code></dt><dd><p>State of the chain at each of a set of observation times.</p>
+</dd>
+</dl>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-simdecay"><span class="std std-ref">SimDecay</span></a></p></td>
+<td><p>Micro-time distribution of a simulated species: lifetimes, pattern, response.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-simemitter"><span class="std std-ref">SimEmitter</span></a></p></td>
+<td><p>A single point fluorophore instance.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-simencodedrecords"><span class="std std-ref">SimEncodedRecords</span></a></p></td>
+<td><p>Raw encoded record bytes plus the running macro-time-overflow counter.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-simengine"><span class="std std-ref">SimEngine</span></a></p></td>
+<td><p>Assembles a sample, an excitation grid and per-channel detection grids, …</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-simgrid"><span class="std std-ref">SimGrid</span></a></p></td>
+<td><p>A regular 3D scalar grid in physical (µm) coordinates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-simintegrator"><span class="std std-ref">SimIntegrator</span></a></p></td>
+<td><p>Engine time-step, stopping condition, RNG seeds, and RNG backend.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-simmarkerconfig"><span class="std std-ref">SimMarkerConfig</span></a></p></td>
+<td><p>Marker channel/type conventions (defaults match tttrlib::CLSMSettings).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-simmicrotimeencoder"><span class="std std-ref">SimMicrotimeEncoder</span></a></p></td>
+<td><p>Configurable encoder from abstract simulated photons to TCSPC records.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-simrandom"><span class="std std-ref">SimRandom</span></a></p></td>
+<td><p>MT19937 generator matching the legacy simulator stream (integers) with a …</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-simrandomv"><span class="std std-ref">SimRandomV</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kSimdLanes</span></code> independent xoshiro128+ generators advanced together.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-simrngstate"><span class="std std-ref">SimRngState</span></a></p></td>
+<td><p>Opaque, copyable MT19937 state (624 words + position) for save/restore.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-simscanner"><span class="std std-ref">SimScanner</span></a></p></td>
+<td><p>A discrete raster scan: geometry + per-pixel dwell times + marker convention.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-simspecies"><span class="std std-ref">SimSpecies</span></a></p></td>
+<td><p>Photophysical properties of one species/state.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-simstate"><span class="std std-ref">SimState</span></a></p></td>
+<td><p>An immutable snapshot of the live simulation (OpenMM-style <code class="docutils literal notranslate"><span class="pre">State</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-simsystem"><span class="std std-ref">SimSystem</span></a></p></td>
+<td><p>Defines what is in the simulated volume.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-simvectorgrid"><span class="std std-ref">SimVectorGrid</span></a></p></td>
+<td><p>Field of vectors on a grid, such as the flow velocity in a simulation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="simdecay">
+<span id="api-simdecay"></span><h3>SimDecay<a class="headerlink" href="#simdecay" title="Link to this heading">#</a></h3>
+<p>Micro-time distribution of a simulated species: lifetimes, pattern, response.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">convolve</span></code>()</p></td>
+<td><p>Full (linear) convolution of a decay with an IRF pattern, truncated to <code class="docutils literal notranslate"><span class="pre">sig</span></code> ‘s length.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code></p></td>
+<td><p>pattern bin width (ns) — the pattern’s own resolution/range</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">empty</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_pattern</span></code>()</p></td>
+<td><p>Build from an arbitrary (unnormalised) density over micro-time bins.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gaussian_irf</span></code>()</p></td>
+<td><p>A Gaussian IRF pattern (one convenient IRF shape; any array works as an IRF).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">multi_exponential</span></code>()</p></td>
+<td><p>Multi-exponential decay (no IRF).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">multi_exponential_pattern</span></code>()</p></td>
+<td><p>Unnormalised multi-exponential density Σ a_c·exp(-t/τ_c) over <code class="docutils literal notranslate"><span class="pre">n_bins</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">multi_exponential_with_irf</span></code>()</p></td>
+<td><p>Multi-exponential convolved with an arbitrary IRF pattern (bin width <code class="docutils literal notranslate"><span class="pre">dt</span></code>, starts at bin 0).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_bins</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pdf</span></code>()</p></td>
+<td><p>Normalised probability of micro-time bin <code class="docutils literal notranslate"><span class="pre">bin</span></code> (0 outside the axis).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">t0</span></code></p></td>
+<td><p>micro-time of pattern bin 0 (ns)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1SimDecay.html">C++ page of SimDecay</a></p>
+</section>
+<section id="simemitter">
+<span id="api-simemitter"></span><h3>SimEmitter<a class="headerlink" href="#simemitter" title="Link to this heading">#</a></h3>
+<p>A single point fluorophore instance.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mobile</span></code></p></td>
+<td><p>diffuses (with species D) when true</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">species</span></code></p></td>
+<td><p>species/state index</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">z</span></code></p></td>
+<td><p>position (µm)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1SimEmitter.html">C++ page of SimEmitter</a></p>
+</section>
+<section id="simencodedrecords">
+<span id="api-simencodedrecords"></span><h3>SimEncodedRecords<a class="headerlink" href="#simencodedrecords" title="Link to this heading">#</a></h3>
+<p>Raw encoded record bytes plus the running macro-time-overflow counter.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bytes</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mt_overflow</span></code></p></td>
+<td><p>total macro-time overflows accumulated (for streaming)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1SimEncodedRecords.html">C++ page of SimEncodedRecords</a></p>
+</section>
+<section id="simengine">
+<span id="api-simengine"></span><h3>SimEngine<a class="headerlink" href="#simengine" title="Link to this heading">#</a></h3>
+<p>Assembles a sample, an excitation grid and per-channel detection grids, and runs the simulation, accumulating abstract photon records.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alex_period</span></code>()</p></td>
+<td><p>macro-time units (0 = off)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">arrival_time</span></code>()</p></td>
+<td><p>data_t (within window)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">channel</span></code>()</p></td>
+<td><p>detector ch (or marker ch)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">current_window</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">default_json</span></code>()</p></td>
+<td><p>A documented default configuration as a JSON string (template for editing).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">diffusion_state</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">emission_state</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">emitting_molecule</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">emitting_species</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">encode</span></code>()</p></td>
+<td><p>Encode the accumulated records with <code class="docutils literal notranslate"><span class="pre">enc</span></code> (no array marshalling needed across the language boundary — convenience for the bindings).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">event_type</span></code>()</p></td>
+<td><p>0 = photon, 1 = marker</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_dict</span></code>()</p></td>
+<td><p>Build a SimEngine from a config dict — the JSON single entry point.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_json</span></code>()</p></td>
+<td><p>Build a fully-configured engine from a JSON config string. Seeds, RNG backend and scope, species, kinetics, background, box, population, excitation and per-channel detection fields, and discrete emitters are all JSON-driven. (Large multi-channel emitter TIFFs are still loaded via set_emitter_grid.) Returns a heap-allocated engine; the caller owns it (SWIG: newobject).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_state</span></code>()</p></td>
+<td><p>Immutable snapshot of the live molecules + counters (OpenMM-style <code class="docutils literal notranslate"><span class="pre">State</span></code>). Not meaningful in independent-molecule mode (which keeps no live pool).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_dipole_tensors</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">macro_window</span></code>()</p></td>
+<td><p>data_T</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">micro_time</span></code>()</p></td>
+<td><p>FLIM micro-time channel.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_lasers</span></code>()</p></td>
+<td><p>number of excitation lasers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_molecules</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_photons</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_state_events</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">photons</span></code>()</p></td>
+<td><p>The photon stream as a dict of numpy arrays (no VectorDouble wrapping):</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">run</span></code>()</p></td>
+<td><p>Advance the simulation until <code class="docutils literal notranslate"><span class="pre">n_ph_max</span></code> (or <code class="docutils literal notranslate"><span class="pre">max_windows</span></code>) is reached.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run_independent</span></code>()</p></td>
+<td><p>Independent single-molecule execution over a fixed horizon of <code class="docutils literal notranslate"><span class="pre">n_windows</span></code>: each molecule’s whole timeline is simulated on its own (coasting far from the focus, fine-stepping near it) and the photon streams are merged. Embarrassingly parallel across molecules. <code class="docutils literal notranslate"><span class="pre">run()</span></code> dispatches here when <code class="docutils literal notranslate"><span class="pre">independent_molecules</span></code> is set.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">run_independent_budgeted</span></code>()</p></td>
+<td><p>Independent mode under a photon budget. The independent engine is inherently fixed-duration — every molecule’s birth count <code class="docutils literal notranslate"><span class="pre">Poisson(rate_in·W)</span></code> and birth time <code class="docutils literal notranslate"><span class="pre">U[0,W)</span></code> are functions of the horizon <code class="docutils literal notranslate"><span class="pre">W</span></code>, so a short run cannot be extended without changing the realization. Instead the horizon is searched: simulate a cheap pilot, extrapolate the horizon needed for <code class="docutils literal notranslate"><span class="pre">n_ph_max</span></code> photons, re-simulate, and truncate the merged stream at exactly the budget. Every attempt reseeds the global streams, so the surviving realization is a pure function of (seeds, horizon) and does not depend on how many attempts preceded it. Stops at whichever of <code class="docutils literal notranslate"><span class="pre">n_ph_max</span></code> / <code class="docutils literal notranslate"><span class="pre">max_windows</span></code> binds first, matching the fixed- <code class="docutils literal notranslate"><span class="pre">dt</span></code> engine. Returns the horizon actually simulated.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run_scan</span></code>()</p></td>
+<td><p>Run a CLSM raster scan: for each pixel, position the fields and dwell, emitting photons + frame/line/pixel markers into the record stream (event_type 1 = marker). The resulting records build a marker-annotated <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> consumable by <code class="docutils literal notranslate"><span class="pre">CLSMImage</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_dipole_tensors</span></code>()</p></td>
+<td><p>Dipole-orientation tensors of the fields, from a vectorial optics model (Richards-Wolf focus, dipole-resolved detection through a pinhole and polarizers). <code class="docutils literal notranslate"><span class="pre">exc6</span></code>: 6 grids, the components xx yy zz xy xz yz of the photoselection tensor M = Re(E E*) per voxel. <code class="docutils literal notranslate"><span class="pre">det6</span></code>: n_channels x 6 grids (channel-major), the collection tensors C_j. When set, a species with anisotropy (r0, D_rot, l1 or l2 non-zero) under laser 0 is excited at rate 3 o.M.o (isotropic mean tr M) and each photon goes to channel j with weight q_j 3 e.C_j.e (isotropic mean tr C_j); unassigned weight is lost (exact thinning). The l1/l2 factors are not used then: the polarization mixing of the objective, its dependence on the pupil fill and the pinhole, and the polarizer leakage are in the tensors. The scalar excitation / detection grids should be tr M and tr C_j (isotropic species use them).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_num_threads</span></code>()</p></td>
+<td><p>Cap worker threads (0 = hardware concurrency). Set before <code class="docutils literal notranslate"><span class="pre">run()</span></code>/step().</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_parallel_threshold</span></code>()</p></td>
+<td><p>Parallelise a window only when this many molecules are alive (0 keeps the default).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_state_log</span></code>()</p></td>
+<td><p>Record the state trajectory: every species/state change, exactly when it happens.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_trajectory_reporter</span></code>()</p></td>
+<td><p>Record all molecules’ positions/state every <code class="docutils literal notranslate"><span class="pre">stride</span></code> windows (0 = off). Set before <code class="docutils literal notranslate"><span class="pre">run()</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">settings</span></code>()</p></td>
+<td><p>The integrator settings this engine was built with (dt, channel count, laser period,…). Read-only: the precomputed per-species tables depend on them, so they are fixed at construction.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">state_from</span></code>()</p></td>
+<td><p>-1 = birth</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">state_log</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">state_molecule</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">state_numpy</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">get_state()</span></code> as a dict of numpy arrays (window, n_photons, id, species, x, y, z).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">state_occupancy</span></code>()</p></td>
+<td><p>Fraction of each time bin that each molecule spent in each state.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">state_time</span></code>()</p></td>
+<td><p>within-window time</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">state_to</span></code>()</p></td>
+<td><p>-1 = death</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">state_trajectory</span></code>()</p></td>
+<td><p>The state trajectory as a dict of numpy arrays (see <code class="docutils literal notranslate"><span class="pre">set_state_log</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">state_window</span></code>()</p></td>
+<td><p>macro-window</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">step</span></code>()</p></td>
+<td><p>Advance exactly <code class="docutils literal notranslate"><span class="pre">n_windows</span></code> time windows (streaming/stepwise use).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">system</span></code>()</p></td>
+<td><p>The simulated sample (species, kinetics, background, box).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_tttr</span></code>()</p></td>
+<td><p>Encode the photon stream and return it as a <code class="docutils literal notranslate"><span class="pre">tttrlib.TTTR</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trajectory_frame</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trajectory_id</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trajectory_species</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trajectory_x</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trajectory_y</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trajectory_z</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_trajectory_hdf5</span></code>()</p></td>
+<td><p>Write the recorded trajectory to an HDF5 file (group /trajectory). Requires HDF5.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1SimEngine.html">C++ page of SimEngine</a></p>
+</section>
+<section id="simgrid">
+<span id="api-simgrid"></span><h3>SimGrid<a class="headerlink" href="#simgrid" title="Link to this heading">#</a></h3>
+<p>A regular 3D scalar grid in physical (µm) coordinates.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">an_amp_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">an_cxy_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">an_cz_</span></code></p></td>
+<td><p>amp, -2/w0², -2/z0²</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">analytic_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">analytic_gaussian3d</span></code>()</p></td>
+<td><p>Analytic 3D-Gaussian excitation field A·exp(-2((x²+y²)/w0² + z²/z0²)) — evaluated on the fly, no voxels. Drop-in replacement for <code class="docutils literal notranslate"><span class="pre">gaussian3d</span></code> in the engine.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">at</span></code>()</p></td>
+<td><p>Trilinearly interpolated value at physical position (x,y,z); 0 outside the grid (or the analytic Gaussian value when in analytic mode).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">at_voxel</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bb_x0_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bb_x1_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bb_y0_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bb_y1_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bb_z0_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bb_z1_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">build_bbox</span></code>()</p></td>
+<td><p>Build the reject box around voxels with value &gt; <code class="docutils literal notranslate"><span class="pre">threshold_frac</span></code> ·peak (abs). <code class="docutils literal notranslate"><span class="pre">threshold_frac</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code> bounds only strictly-nonzero voxels (exact early-out). A grid with no qualifying voxels, or <code class="docutils literal notranslate"><span class="pre">threshold_frac</span> <span class="pre">&gt;=</span> <span class="pre">1</span></code>, disables the box.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clear_bbox</span></code>()</p></td>
+<td><p>Disable the two-step reject (restore exact <code class="docutils literal notranslate"><span class="pre">at()</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dr_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dx</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dy</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dz</span></code></p></td>
+<td><p>voxel spacing (µm)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dzr_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_radial</span></code>()</p></td>
+<td><p>Fill a 3D grid from a radially-symmetric numeric/measured PSF sampled on the half-plane <code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">z)</span></code> with <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">sqrt(x²+y²)</span> <span class="pre">≥</span> <span class="pre">0</span></code> (PyBroMo <code class="docutils literal notranslate"><span class="pre">NumericPSF</span></code> convention).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_radial_table</span></code>()</p></td>
+<td><p>Keep a measured <code class="docutils literal notranslate"><span class="pre">(r,z)</span></code> PSF in its own coordinates instead of expanding it to a lattice. The input is already cylindrically symmetric, so this loses nothing.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gaussian3d</span></code>()</p></td>
+<td><p>Fill a grid from a 3D-Gaussian intensity <code class="docutils literal notranslate"><span class="pre">A·exp(-2((x²+y²)/w0²</span> <span class="pre">+</span> <span class="pre">z²/z0²))</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gaussian3d_radial</span></code>()</p></td>
+<td><p>Cylindrically symmetric variants: store the field on a <code class="docutils literal notranslate"><span class="pre">(rho,</span> <span class="pre">z)</span></code> table.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gaussian_lorentzian</span></code>()</p></td>
+<td><p>Fill a grid from the Gaussian–Lorentzian confocal MDF.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gaussian_lorentzian_radial</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_bbox</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">index</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nr_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">numeric_from_file</span></code>()</p></td>
+<td><p>Load a radial PSF from <code class="docutils literal notranslate"><span class="pre">.npy</span></code> (2D <code class="docutils literal notranslate"><span class="pre">[nz,nr]</span></code>), <code class="docutils literal notranslate"><span class="pre">.npz</span></code> (<code class="docutils literal notranslate"><span class="pre">rz</span></code> + steps) or <code class="docutils literal notranslate"><span class="pre">.mat</span></code> (PyBroMo) and build a SimGrid. <code class="docutils literal notranslate"><span class="pre">r_step</span></code>/<code class="docutils literal notranslate"><span class="pre">z_step</span></code> in µm.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">numeric_from_numpy</span></code>()</p></td>
+<td><p>Build a SimGrid from a numeric/measured radially-symmetric PSF.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nx</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ny</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nz</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nzr_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">radial_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">radial_extent</span></code>()</p></td>
+<td><p>Physical half-extents of the radial table (rho_max, |z|max); false when not radial.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rz_</span></code></p></td>
+<td><p>nr_ x nzr_, row-major [iz*nr_ + ir], r from 0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_voxel</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uniform</span></code>()</p></td>
+<td><p>A grid of constant value (e.g. a uniform detection profile / CEF = 1).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x0</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">y0</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">z0</span></code></p></td>
+<td><p>physical centre of voxel [0,0,0] (µm)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">zr0_</span></code></p></td>
+<td><p>r/z spacing and the z of row 0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1SimGrid.html">C++ page of SimGrid</a></p>
+</section>
+<section id="simintegrator">
+<span id="api-simintegrator"></span><h3>SimIntegrator<a class="headerlink" href="#simintegrator" title="Link to this heading">#</a></h3>
+<p>Engine time-step, stopping condition, RNG seeds, and RNG backend.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">active_margin</span></code></p></td>
+<td><p>Active-domain clipping (opt-in throughput; open-volume only). When &gt; 0, the simulation box is shrunk to the effective-focus AABB expanded by this margin (µm), and the population is rescaled to hold the configured concentration. Molecules far from the focus contribute no photons, so restricting diffusion/injection/killing to focus+margin cuts the wasted far-field work ∝ domain² (measured ~7× at box 10→3µm). It is a SPEED/ACCURACY KNOB, not free: • Pure diffusion / FCS: exact once the margin exceeds the spatial decorrelation length (~1–2 µm for typical confocal smFRET; count rate preserved to &lt;1%). • Internal kinetics (blinking / FRET-state dynamics): a molecule is born in a fixed state and must diffuse far enough to reach its stationary-state distribution BEFORE entering the focus. If the margin is smaller than the diffusion length over the state-relaxation time (√(2·D/k)), freshly-injected molecules reach the focus under-equilibrated and brightness is biased (measured up to +6% count rate for a ~2–3 ms⁻¹ blinker at margin 1.5µm). Use a margin ≳ √(2·D/k_min), or leave off for kinetics-sensitive observables. Default 0 = no clip (exact).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alex_marker_event_type</span></code></p></td>
+<td><p>event_type written for ALEX laser-switch markers (scan uses 1)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alex_markers</span></code></p></td>
+<td><p>emit a marker event at each laser switch (ground truth)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alex_period</span></code></p></td>
+<td><p>ALEX alternation period in macro-time units (same as dt).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">coast_safety</span></code></p></td>
+<td><p>coast step std ≤ (distance-to-boundary / coast_safety)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">drift_midpoint</span></code></p></td>
+<td><p>Integrate the flow drift with an explicit midpoint step (default) instead of plain Euler. Costs one extra field lookup per step, which on a grid field is the dominant cost: measured 9.7 s vs 6.9 s for a 400k-window Poiseuille run, i.e. about 30 % of the run time.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code></p></td>
+<td><p>diffusion/emission time-window length, in SECONDS (rate matrices are per second; the micro-time fields below are in ns — mixed on purpose, matching TCSPC practice)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fast_grid_bbox</span></code></p></td>
+<td><p>Two-step field lookup (opt-in throughput). When true, the engine builds a cheap bounding box (at <code class="docutils literal notranslate"><span class="pre">focus_threshold</span></code> ·peak) around each excitation/detection grid so <code class="docutils literal notranslate"><span class="pre">SimGrid::at</span></code> rejects far-from-focus queries with 6 comparisons before the trilinear interpolation. Drops the sub-threshold field tail — a speed/accuracy knob like <code class="docutils literal notranslate"><span class="pre">focus_threshold</span></code>; leave false to keep the fixed-dt path exact.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">focus_threshold</span></code></p></td>
+<td><p>fraction of peak excitation defining the focus AABB</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">independent_molecules</span></code></p></td>
+<td><p>Independent single-molecule execution (opt-in). Instead of stepping all molecules window-by-window, simulate each molecule’s whole timeline on its own — coasting far from the focus, fine-stepping near it — then merge the photon streams. Molecules do not interact, so this is exact up to the coast approximation, and removes the O(N) per-window sleeper bookkeeping, so the speedup grows with dilution. It is also embarrassingly parallel across molecules (no per-window barrier). Requires a fixed observation window (<code class="docutils literal notranslate"><span class="pre">max_windows</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>) and a stationary focus (ignored during a scan); implies coasting. Reuses the same per-(molecule,window) RNG keying, so output is thread-count-independent and statistically equivalent to the window engine.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">laser_period</span></code></p></td>
+<td><p>pulsed excitation period (ns); micro-time wraps modulo this</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_windows</span></code></p></td>
+<td><p>optional hard cap on windows (0 = unlimited)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">microtime_resolution</span></code></p></td>
+<td><p>ns per micro-time channel</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_coast_windows</span></code></p></td>
+<td><p>don’t sleep for fewer than this many windows</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_channels</span></code></p></td>
+<td><p>number of detection channels</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_microtime_channels</span></code></p></td>
+<td><p>number of micro-time channels</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_ph_max</span></code></p></td>
+<td><p>stop after this many photons</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">per_molecule_skip</span></code></p></td>
+<td><p>Per-molecule coasting (opt-in throughput). A molecule far from BOTH the focus and the box surface sleeps — its diffusion/state/emission are skipped — and is caught up exactly on wake. The coast is bounded by the molecule’s own distance to the nearest boundary (÷ coast_safety), so a sleeper can reach neither the focus (no missed photons) nor the surface (no missed open-volume deaths); surface flux injection is unchanged (still per-window), so the population stays balanced. When every molecule is asleep the engine fast-forwards to the earliest wake, batching background over the gap. Changes the exact RNG draw pattern (validated statistically). No effect during a scan.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rng_kind</span></code></p></td>
+<td><p>RNG backend</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rng_scope</span></code></p></td>
+<td><p>RNG stream granularity. PerMolecule (default): reproducible regardless of thread count (each molecule keyed by id+window). PerThread: one stream per worker, seeded once per window — faster/simpler but results depend on thread count and partition.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seed_diffusion</span></code></p></td>
+<td><p>RNG stream: diffusion, geometry, state transitions.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed_emission</span></code></p></td>
+<td><p>RNG stream: emission, channel choice, background.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1SimIntegrator.html">C++ page of SimIntegrator</a></p>
+</section>
+<section id="simmarkerconfig">
+<span id="api-simmarkerconfig"></span><h3>SimMarkerConfig<a class="headerlink" href="#simmarkerconfig" title="Link to this heading">#</a></h3>
+<p>Marker channel/type conventions (defaults match tttrlib::CLSMSettings).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">emit_line_stop</span></code></p></td>
+<td><p>emit a line-stop marker at line end</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">emit_pixel_markers</span></code></p></td>
+<td><p>emit a marker at each pixel start</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_event_type</span></code></p></td>
+<td><p>event_type of marker events (photons use 0)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">marker_frame</span></code></p></td>
+<td><p>routing channel(s) of frame markers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_line_start</span></code></p></td>
+<td><p>routing channel of line-start markers</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">marker_line_stop</span></code></p></td>
+<td><p>routing channel of line-stop markers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_pixel</span></code></p></td>
+<td><p>routing channel of pixel markers</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1SimMarkerConfig.html">C++ page of SimMarkerConfig</a></p>
+</section>
+<section id="simmicrotimeencoder">
+<span id="api-simmicrotimeencoder"></span><h3>SimMicrotimeEncoder<a class="headerlink" href="#simmicrotimeencoder" title="Link to this heading">#</a></h3>
+<p>Configurable encoder from abstract simulated photons to TCSPC records.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">F</span></code></p></td>
+<td><p>pulsed: integrated p(t) (inverse-CDF), else empty</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ch_conversion</span></code></p></td>
+<td><p>channel i -&gt; hardware channel ch_conversion[i]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">file_bytes</span></code>()</p></td>
+<td><p>Prepend the configured format’s file header to a raw record byte stream.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">laser_period</span></code></p></td>
+<td><p>ns</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lookup</span></code></p></td>
+<td><p>pulsed: start-index lookup, else empty</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">macro_time_clock</span></code></p></td>
+<td><p>value written into the file header</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">microtime_resolution</span></code></p></td>
+<td><p>ns per micro-time channel</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_channels</span></code></p></td>
+<td><p>number of detection channels</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_microtime_channels</span></code></p></td>
+<td><p>number of micro-time channels</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pulsed_exc</span></code></p></td>
+<td><p>0 = CW (deterministic micro-time), 1 = pulsed (inverse lookup)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reverse_tac</span></code></p></td>
+<td><p>false (default) = write the physical micro-time directly. true = write reversed TAC (B&amp;H reverse start-stop: raw ADC = n_microtime_channels-1 - micro_time); the SPC reader un-reverses, so a to_tttr round-trip needs true (SimEngine.to_tttr passes it by default).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tw</span></code></p></td>
+<td><p>macro-window (original time-window) length</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1SimMicrotimeEncoder.html">C++ page of SimMicrotimeEncoder</a></p>
+</section>
+<section id="simrandom">
+<span id="api-simrandom"></span><h3>SimRandom<a class="headerlink" href="#simrandom" title="Link to this heading">#</a></h3>
+<p>MT19937 generator matching the legacy simulator stream (integers) with a corrected symmetric normal variate.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">N</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">getState</span></code>()</p></td>
+<td><p>snapshot for resume</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">init_by_array</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">next_u32</span></code>()</p></td>
+<td><p>Alias for the raw 32-bit output, matching the other RNG backends’ interface (so the shared ziggurat sampler is generic over the backend).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">random0e1e</span></code>()</p></td>
+<td><p>(0,1) open interval — used for <code class="docutils literal notranslate"><span class="pre">-log(u)</span></code> exponential sampling.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">random0i1e</span></code>()</p></td>
+<td><p>[0,1) half-open interval.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">random0i1i</span></code>()</p></td>
+<td><p>[0,1] closed interval.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">random4nrm</span></code>()</p></td>
+<td><p>Symmetric raw variate in (-sqrt(2/e), sqrt(2/e)).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">randomNorm</span></code>()</p></td>
+<td><p>Standard normal via Leva’s ratio-of-uniforms (now symmetric — see random4nrm).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">randomUInt</span></code>()</p></td>
+<td><p>Raw 32-bit output on [0, 0xffffffff].</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">random_res53</span></code>()</p></td>
+<td><p>53-bit resolution real on [0,1).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reset</span></code>()</p></td>
+<td><p>Uniform per-molecule RNG interface: seed from hash(base, id, counter_start). Note: MT seeding runs a 624-word init loop — expensive when reseeded per draw batch.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code>()</p></td>
+<td><p>(re)initialise from a seed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">setState</span></code>()</p></td>
+<td><p>restore a snapshot</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1SimRandom.html">C++ page of SimRandom</a></p>
+</section>
+<section id="simrandomv">
+<span id="api-simrandomv"></span><h3>SimRandomV<a class="headerlink" href="#simrandomv" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">kSimdLanes</span></code> independent xoshiro128+ generators advanced together.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">draw</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kSimdLanes</span></code> normals, for bindings and tests.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">normals</span></code>()</p></td>
+<td><p>Return about `n` standard normals, drawn `sim_simd_lanes()` at a time.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed_lane</span></code>()</p></td>
+<td><p>Seed lane <code class="docutils literal notranslate"><span class="pre">k</span></code> with SplitMix32, so nearby keys decorrelate.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1SimRandomV.html">C++ page of SimRandomV</a></p>
+</section>
+<section id="simrngstate">
+<span id="api-simrngstate"></span><h3>SimRngState<a class="headerlink" href="#simrngstate" title="Link to this heading">#</a></h3>
+<p>Opaque, copyable MT19937 state (624 words + position) for save/restore.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">left</span></code></p></td>
+<td><p>words remaining before the next twist</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pos</span></code></p></td>
+<td><p>offset of the next word to emit (next - state)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">state</span></code></p></td>
+<td><p>624 state words</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1SimRngState.html">C++ page of SimRngState</a></p>
+</section>
+<section id="simscanner">
+<span id="api-simscanner"></span><h3>SimScanner<a class="headerlink" href="#simscanner" title="Link to this heading">#</a></h3>
+<p>A discrete raster scan: geometry + per-pixel dwell times + marker convention.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bidirectional</span></code></p></td>
+<td><p>serpentine line direction</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dwell</span></code></p></td>
+<td><p>ny*nx dwell times (row-major, same units as dt)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enabled</span></code></p></td>
+<td><p>false =&gt; stationary focus (FCS/point mode)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">markers</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">none</span></code>()</p></td>
+<td><p>Stationary focus (no scanning).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nx</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ny</span></code></p></td>
+<td><p>pixels per line, lines per frame</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">origin_x</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">origin_y</span></code></p></td>
+<td><p>world position of pixel (0,0)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pixel_dx</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pixel_dy</span></code></p></td>
+<td><p>µm per pixel step</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">raster</span></code>()</p></td>
+<td><p>Raster with an explicit per-pixel dwell array (length ny*nx).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uniform</span></code>()</p></td>
+<td><p>Raster with a single uniform dwell time for every pixel (convenience).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1SimScanner.html">C++ page of SimScanner</a></p>
+</section>
+<section id="simspecies">
+<span id="api-simspecies"></span><h3>SimSpecies<a class="headerlink" href="#simspecies" title="Link to this heading">#</a></h3>
+<p>Photophysical properties of one species/state.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></td>
+<td><p>translational diffusion coefficient, length²/macro-time (µm² per <code class="docutils literal notranslate"><span class="pre">SimIntegrator::dt</span></code> unit; the ms convention ⇒ µm²/ms). 0 = immobile. See the unit contract (macro vs micro-time).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">D_rot</span></code></p></td>
+<td><p>rotational diffusion coefficient</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decay</span></code></p></td>
+<td><p>micro-time (FLIM) decay pattern; empty = no micro-time</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">l1</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">l2</span></code></p></td>
+<td><p>polarisation mixing factors</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">q</span></code></p></td>
+<td><p>brightness per detection channel (photons/molecule/time)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">q_alex</span></code></p></td>
+<td><p>Per-laser brightness rows for ALEX: q_alex[laser][channel]. Empty (default) =&gt; the scalar <code class="docutils literal notranslate"><span class="pre">q</span></code> row is broadcast to every laser (back-compat). When non-empty it must have exactly n_lasers rows (each row per-detection-channel like <code class="docutils literal notranslate"><span class="pre">q</span></code>). Lets one doubly-labelled FRET molecule emit DD+DA under the green laser (row 0) and AA under the red laser (row 1).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">r0</span></code></p></td>
+<td><p>limiting anisotropy</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">v_scale</span></code></p></td>
+<td><p>coupling of this species to the global flow field (0 = not advected, e.g. a surface-bound state)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1SimSpecies.html">C++ page of SimSpecies</a></p>
+</section>
+<section id="simstate">
+<span id="api-simstate"></span><h3>SimState<a class="headerlink" href="#simstate" title="Link to this heading">#</a></h3>
+<p>An immutable snapshot of the live simulation (OpenMM-style <code class="docutils literal notranslate"><span class="pre">State</span></code>).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
+<td><p>molecule id per alive molecule</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_molecules</span></code></p></td>
+<td><p>number of alive molecules (== id.size())</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_photons</span></code></p></td>
+<td><p>photons generated so far</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">species</span></code></p></td>
+<td><p>current species/state index per molecule</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">window</span></code></p></td>
+<td><p>current macro-window index (T0)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">z</span></code></p></td>
+<td><p>positions (µm), one per alive molecule</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1SimState.html">C++ page of SimState</a></p>
+</section>
+<section id="simsystem">
+<span id="api-simsystem"></span><h3>SimSystem<a class="headerlink" href="#simsystem" title="Link to this heading">#</a></h3>
+<p>Defines what is in the simulated volume.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_fluorophore</span></code>()</p></td>
+<td><p>Add one explicit discrete emitter.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_species</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">background</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">background_decays</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">box_xy</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">box_z</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">emitters</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flow_field</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_flow</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_occlusion</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">k_nrad</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">k_rad</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_species</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">occlusion</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">population</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_background</span></code>()</p></td>
+<td><p>Background count rate per detection channel.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_background_decay</span></code>()</p></td>
+<td><p>Micro-time (FLIM) decay pattern for background photons (e.g. scatter/IRF or a flat “dark” distribution) so background carries a realistic micro-time instead of 0. <code class="docutils literal notranslate"><span class="pre">set_background_decay</span></code> broadcasts one pattern to all channels; <code class="docutils literal notranslate"><span class="pre">set_background_decays</span></code> gives one per channel. Empty vector =&gt; background micro-time 0.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_background_decays</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_box</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_emitter_grid</span></code>()</p></td>
+<td><p>Populate discrete emitters from a multi-channel INT grid (“single emitters”).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_flow_field</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_occlusion</span></code>()</p></td>
+<td><p>Occlusion mask: 0 = freely accessible, 1 = impermeable. Stored as occlusion (not accessibility) because <code class="docutils literal notranslate"><span class="pre">SimGrid::at</span></code> returns 0 outside the lattice, so “outside the mask” must read as free — the inverted spelling would put an invisible wall around the mask.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_population</span></code>()</p></td>
+<td><p>Open-volume FCS: expected number of molecules of a species (surface-flux injection).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_rate_matrices</span></code>()</p></td>
+<td><p>N×N transition rate matrices (row-major, i→j). Sizes must be n_species²·.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">species</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1SimSystem.html">C++ page of SimSystem</a></p>
+</section>
+<section id="simvectorgrid">
+<span id="api-simvectorgrid"></span><h3>SimVectorGrid<a class="headerlink" href="#simvectorgrid" title="Link to this heading">#</a></h3>
+<p>Field of vectors on a grid, such as the flow velocity in a simulation.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">at</span></code>()</p></td>
+<td><p>Velocity at a physical position; zero outside the lattice (<code class="docutils literal notranslate"><span class="pre">SimGrid::at</span></code> semantics).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bounds</span></code>()</p></td>
+<td><p>Physical AABB of the lattice; false for the uniform (lattice-free) field.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">empty</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_components</span></code>()</p></td>
+<td><p>Arbitrary field from three same-shaped component arrays (row-major, x fastest). NOT checked for divergence: a compressible field will concentrate molecules.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_numpy</span></code>()</p></td>
+<td><p>Build a SimVectorGrid from three same-shaped (nz, ny, nx) numpy arrays (µm per macro-time unit). Origins default to centring the lattice on (0, 0, 0).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_uniform</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_speed</span></code>()</p></td>
+<td><p>Largest |v| anywhere in the field (the coast bound and the dt guard need it).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_spacing</span></code>()</p></td>
+<td><p>Smallest voxel spacing; 0 for the uniform field.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">poiseuille</span></code>()</p></td>
+<td><p>Poiseuille (Hagen–Poiseuille) flow: v_axis = v_max·(1 − rho²/radius²) with rho the distance from the axis, clamped to 0 outside the pipe. axis: 0=x, 1=y, 2=z. Divergence-free and reproduced exactly by trilinear interpolation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rotation</span></code>()</p></td>
+<td><p>Rigid-body rotation about <code class="docutils literal notranslate"><span class="pre">axis</span></code> with angular velocity omega (rad / macro-time). Divergence-free and linear, so interpolation is exact.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uniform</span></code>()</p></td>
+<td><p>Constant field, evaluated analytically — exact everywhere, no lattice, no guards.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1SimVectorGrid.html">C++ page of SimVectorGrid</a></p>
+</section>
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">SimRecordFormat_BeckerHicklSpc</span></code>, <code class="docutils literal notranslate"><span class="pre">SimRecordFormat_PicoQuantHt3</span></code>, <code class="docutils literal notranslate"><span class="pre">SimRecordFormat_PicoQuantPtu</span></code>, <code class="docutils literal notranslate"><span class="pre">SimRngKind_Mt19937</span></code>, <code class="docutils literal notranslate"><span class="pre">SimRngKind_Pcg</span></code>, <code class="docutils literal notranslate"><span class="pre">SimRngKind_Philox</span></code>, <code class="docutils literal notranslate"><span class="pre">SimRngKind_Xoshiro</span></code>, <code class="docutils literal notranslate"><span class="pre">SimRngScope_PerMolecule</span></code>, <code class="docutils literal notranslate"><span class="pre">SimRngScope_PerThread</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="streaming.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Live analysis</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="math.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Numerical kernels</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simdecay">SimDecay</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simemitter">SimEmitter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simencodedrecords">SimEncodedRecords</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simengine">SimEngine</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simgrid">SimGrid</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simintegrator">SimIntegrator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simmarkerconfig">SimMarkerConfig</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simmicrotimeencoder">SimMicrotimeEncoder</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simrandom">SimRandom</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simrandomv">SimRandomV</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simrngstate">SimRngState</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simscanner">SimScanner</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simspecies">SimSpecies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simstate">SimState</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simsystem">SimSystem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simvectorgrid">SimVectorGrid</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/simulation.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

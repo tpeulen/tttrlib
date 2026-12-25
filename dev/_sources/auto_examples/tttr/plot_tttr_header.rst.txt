@@ -22,26 +22,15 @@
 TTTR-Header
 ===========
 
-Introduction
-============
-TTTR files can contain additional meta-data. In tttrlib the meta data can be
-accessed and edited via the TTTRHeader class. Some TTTR file formats such as the
-PTU format provide the option for arbitrary meta data. Other TTTR formats have
-defined / fixed headers. Some of the information that can be found in a TTTR file
-is listed in `Header tags sheet <https://docs.google.com/spreadsheets/d/1_xt3Yx3ucWLXfb14qbOEgX27CjcKeVyClbu7GdgSF8I/edit?usp=sharingL>`_.
-
-Note, the list of Header tags is by any means not comprehensive. If you have information
-on the used header tags. Please contact the authors of tttrlib to contribute
-to the list.
-
+A file carries more than photons: the clock, the instrument settings, and for some formats
+any number of named tags. :class:`tttrlib.TTTRHeader` reads and edits them. Which formats
+have which entries is on the pages in :doc:`/file-formats`.
 
 Accessing header data
 =====================
-Most TTTR container contain meta-data that can be accessed through ``tttrlib``.
-For that, a ``TTTR`` object provides a header attribute. The header attribute is
-of the type :class:`.Header`.
+A ``TTTR`` object has the attribute ``header``, a :class:`tttrlib.TTTRHeader`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-40
+.. GENERATED FROM PYTHON SOURCE LINES 14-29
 
 .. code-block:: Python
 
@@ -61,7 +50,7 @@ of the type :class:`.Header`.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-49
+.. GENERATED FROM PYTHON SOURCE LINES 30-38
 
 The most important attributes of the header are the :py:attr:`micro_time_resolution`
 and :py:attr:`macro_time_resolution`. Becker&Hickl Spc132 files files contain
@@ -72,7 +61,7 @@ that can be accessed via the :py:attr:`json` attribute of a header object. The
 :py:attr:`json` attribute of a header object is a JSON string. Setting the :py:attr:`json`
 attribute modifies the header / meta data of a TTTR object.
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-53
+.. GENERATED FROM PYTHON SOURCE LINES 38-42
 
 .. code-block:: Python
 
@@ -81,11 +70,11 @@ attribute modifies the header / meta data of a TTTR object.
     data = tttrlib.TTTR(str(DATA_ROOT / 'pq/ptu/pq_ptu_hh_t3.ptu'), 'PTU')
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-55
+.. GENERATED FROM PYTHON SOURCE LINES 43-44
 
 the header can be accesses by the method get_header or as a property
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-61
+.. GENERATED FROM PYTHON SOURCE LINES 44-50
 
 .. code-block:: Python
 
@@ -96,7 +85,7 @@ the header can be accesses by the method get_header or as a property
     print(header_dict)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-71
+.. GENERATED FROM PYTHON SOURCE LINES 51-60
 
 Time calibration data
 =====================
@@ -108,7 +97,7 @@ handled, meaning there is no need to worry. The ``macro_time`` and the
 
 The macro and micro time resolution is accessed as follows.
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-75
+.. GENERATED FROM PYTHON SOURCE LINES 60-64
 
 .. code-block:: Python
 
@@ -117,12 +106,12 @@ The macro and micro time resolution is accessed as follows.
     micro_time_resolution = data.header.micro_time_resolution
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-78
+.. GENERATED FROM PYTHON SOURCE LINES 65-67
 
 The number of micro time channels can be accessed as displayed below.
 The header can be accesses by the method get_header or as an property.
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-90
+.. GENERATED FROM PYTHON SOURCE LINES 67-79
 
 .. code-block:: Python
 
@@ -139,7 +128,7 @@ The header can be accesses by the method get_header or as an property.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-102
+.. GENERATED FROM PYTHON SOURCE LINES 80-91
 
 Note, the effective number of micro time channels, i.e., the number of micro time
 channels can be smaller than the actual number of micro time channels. For
@@ -153,7 +142,7 @@ Each TTTR object has an attribute that is an instance of the TTTRHeader class.
 This instance makes the meta-data contained in the TTTR file accessible.
 TTTRHeader objects can also be created independently of TTTR objects.
 
-.. GENERATED FROM PYTHON SOURCE LINES 102-106
+.. GENERATED FROM PYTHON SOURCE LINES 91-95
 
 .. code-block:: Python
 
@@ -162,14 +151,14 @@ TTTRHeader objects can also be created independently of TTTR objects.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 107-111
+.. GENERATED FROM PYTHON SOURCE LINES 96-100
 
 Modifying meta-data
 ===================
 The data containted in a TTTRHeader instance can be accesses as JSON string. The
 `JSON <https://www.json.org>`_ string.
 
-.. GENERATED FROM PYTHON SOURCE LINES 111-114
+.. GENERATED FROM PYTHON SOURCE LINES 100-103
 
 .. code-block:: Python
 
@@ -177,23 +166,17 @@ The data containted in a TTTRHeader instance can be accesses as JSON string. The
     header = tttrlib.TTTRHeader()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 115-117
+.. GENERATED FROM PYTHON SOURCE LINES 104-106
 
 The JSON string must contain a ``tags`` list. The ``tags`` list is a list of dictionarys
 in which each dictionary corresponds to a meta-data field in the header. For instance,
 
-.. GENERATED FROM PYTHON SOURCE LINES 117-120
+.. GENERATED FROM PYTHON SOURCE LINES 106-108
 
 .. code-block:: Python
 
 
     print(header.json) # '{\n "tags": []\n}'
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 121-123
-
-Different meta data fields are listed in
-`Header tags sheet <https://docs.google.com/spreadsheets/d/1_xt3Yx3ucWLXfb14qbOEgX27CjcKeVyClbu7GdgSF8I/edit?usp=sharingL>`_.
 
 
 .. _sphx_glr_download_auto_examples_tttr_plot_tttr_header.py:

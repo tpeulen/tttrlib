@@ -52,7 +52,7 @@ Installation & Setup:
       cd tttrlib
       pip install .
 
-  You will need Python (>=3.7), NumPy, and optionally Jupyter for running notebooks.
+  You will need Python (>=3.10), NumPy, and optionally Jupyter for running notebooks.
 
 The operations demonstrated in this script include:
   1. Reading a TTTR file
@@ -153,8 +153,8 @@ Selecting by count rate
 
 
     # Select events where the local count rate is below a threshold
-    # We use a window of 1000 macro time units and a maximum of 10 photons per window
-    indices_low_cr = data.get_time_window_ranges(1000, 10)
+    # We use a window of 1 ms and a maximum of 10 photons per window
+    indices_low_cr = data.get_selection_by_count_rate(1e-3, 10)
     data_low_cr = data[indices_low_cr]
     print("Number of events with low count rate:", len(data_low_cr))
 

@@ -7,19 +7,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="13.4.13. Photon distribution analysis - 1" />
+<meta property="og:title" content="Photon distribution analysis - 1" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="auto_examples/single_molecule/plot_single_molecule_pda_1.html" />
 <meta property="og:site_name" content="tttrlib" />
 <meta property="og:description" content="Photon distribution analysis: Theory: The library tttrlib provides the option to compute models for single molecule histograns using Photon Distribution Analysis (PDA) for scoring of realizations o..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_auto_examples_single_molecule_plot_single_molecule_pda_1_53c5c08e.png" />
+<meta property="og:image" content="_images/social_previews/summary_auto_examples_single_molecule_plot_single_molecule_pda_1_ca36035d.png" />
 <meta property="og:image:alt" content="Photon distribution analysis: Theory: The library tttrlib provides the option to compute models for single molecule histograns using Photon Distribution Analysis (PDA) for scoring of realizations o..." />
 <meta name="description" content="Photon distribution analysis: Theory: The library tttrlib provides the option to compute models for single molecule histograns using Photon Distribution Analysis (PDA) for scoring of realizations o..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-    <title>13.4.13. Photon distribution analysis - 1 &#8212; tttrlib v0.27.0</title>
+    <title>Photon distribution analysis - 1 &#8212; tttrlib v0.27.0a1</title>
   
   
   
@@ -56,7 +56,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../../_static/documentation_options.js?v=3b7790a3"></script>
+    <script src="../../_static/documentation_options.js?v=7e87338b"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -78,11 +78,11 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="author" title="About these documents" href="../../about.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="13.4.14. CLSM Super-Resolution (eSRRF) Method Limitations Demonstration" href="plot_clsm_superres_limitations.html" />
-    <link rel="prev" title="13.4.12. Kalman-filter burst detection on a count trace" href="plot_kalman_burst_detection.html" />
+    <link rel="next" title="CLSM Super-Resolution (eSRRF) Method Limitations Demonstration" href="plot_clsm_superres_limitations.html" />
+    <link rel="prev" title="Kalman-filter burst detection on a count trace" href="plot_kalman_burst_detection.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.27.0" />
+  <meta name="docsearch:version" content="0.27.0a1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -154,8 +154,8 @@
       
     
     
-    <img src="../../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0 - Home"/>
-    <img src="../../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0 - Home"/>
+    <img src="../../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
   
   
 </a></div>
@@ -171,6 +171,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../getting-started.html">
     Getting started
   </a>
@@ -178,29 +185,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../quickstart.html">
-    Quickstart
+  <a class="nav-link nav-internal" href="../../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Example Gallery
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../languages.html">
-    tttrlib in your language
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Python API reference
   </a>
 </li>
 
@@ -213,183 +213,8 @@
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="../../user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../modules/index.html">
-    Modules
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../index.html">
-    Example Gallery
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../troubleshooting.html">
-    Troubleshooting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../support.html">
-    Support
+  <a class="nav-link dropdown-item nav-internal" href="../../languages.html">
+    tttrlib in your language
   </a>
 </li>
 
@@ -402,43 +227,8 @@
 
 
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../changes.html">
-    Version 0.27
+  <a class="nav-link dropdown-item nav-internal" href="../../about.html">
+    Help and project
   </a>
 </li>
 
@@ -546,6 +336,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../getting-started.html">
     Getting started
   </a>
@@ -553,8 +350,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../quickstart.html">
-    Quickstart
+  <a class="nav-link nav-internal" href="../../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Python API reference
   </a>
 </li>
 
@@ -567,202 +378,6 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="../../user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../modules/index.html">
-    Modules
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../index.html">
-    Example Gallery
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../troubleshooting.html">
-    Troubleshooting
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../support.html">
-    Support
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../whats_new.html">
     Release History
   </a>
@@ -770,43 +385,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../changes.html">
-    Version 0.27
+  <a class="nav-link nav-internal" href="../../about.html">
+    Help and project
   </a>
 </li>
 
@@ -882,279 +462,347 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../../workflows.html">1. Workflow Index</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../tttr-core.html">2. TTTR Core, Selections, Masks, and I/O</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../file-formats.html">3. TTTR File Formats and Conversion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../burst-analysis.html">4. Burst Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pda-guide.html">5. Photon Distribution Analysis (PDA)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../fcs-correlation.html">6. FCS and Correlation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../clsm-flim-guide.html">7. CLSM, FLIM, and Image Workflows</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../localization-guide.html">8. Image Localization</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../fit-guide.html">9. Fluorescence Decay Fitting</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pipelines.html">10. Pipelines: reproducible data processing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">11. Drop-in plugins</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../tttr.html">12. TTTR objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../modules/tttr.html">12.1. TTTR files</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../beginner/index.html">Beginner Examples for tttrlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_00_tttr_files.html">Basic operations with TTTR files</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_06_record_kinds.html">Basic Example 6: photons and scanner markers in one record stream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_05_microscopy.html">Basic Example 5: Zeiss LSM 980 CLSM walkthrough</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_01_reading_files.html">Basic Example 1: Reading TTTR data</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_04_writing_files.html">Basic Example 4: Writing TTTR data and converting formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_02_basic_operations.html">Basic Example 2: Basic operations on TTTR objects (focused illustration)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_03_selections.html">Basic Example 3: Selections — count-rate filter, bursts, and intensity trace</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../correlation/index.html">Fluorescence correlation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_estimate_noise.html">Estimating the noise of the correlation curves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_sliced_correlation.html">Correlation of sliced TTTR objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_gated_correlation.html">Micro time gated correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_full_correlation.html">Full correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation.html">Confocor3 two channel cross-correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_normal_correlation.html">Normal multi-tau correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_correlation_cr_filter.html">Count rate filtered correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d.html">2D fluorescence-decay correlation (2D-FDC / 2D-FLCS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d_microsecond_fret.html">Microsecond dynamics: 2D-FDC on a single FRET molecule, T3-mode TTTR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation_merge.html">Confocor3 two channel cross-correlation (using merge method)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d_microsecond_fret_diffusion.html">Microsecond 2D-FDC with FREELY DIFFUSING molecules (tau_D = 2 ms)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_lifetime_fcs.html">Lifetime-filtered correlation (lifetime-FCS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d_dynamics_resolution.html">How fast, and how complex: 2D-FDC dynamics resolution on ground truth</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../flim/index.html">Fluorescence lifetime imaging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_intensity_image.html">Intensity image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_crop.html">Image cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_rebin.html">Image rebinning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_marker.html">Marker in Scanning microscopy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_transform.html">Image transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_mean_lifetime.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments_bg.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_pixel_masks.html">Using Pixel masks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_read_clsm_data.html">Reading of CLSM data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor.html">Phasor analysis of images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor_decay_stack.html">Phasors of a stack of decays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_tutorial_python.html">Tutorial: Image construction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_mle_lifetime.html">Lifetime and anisotropy of all pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_export_flim_tiff.html">Exporting FLIM images to TIFF (no ImageJ)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_flim_pie.html">FLIM-PIE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_imaging_representations.html">TTTR Image representations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_segmentation_based_decays.html">Image-based segmentation of FLIM data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../fluorescence_decay/index.html">Fluorescence decays</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit23.html">Polarization resolved lifetime MLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit26.html">fit26: two-pattern mixture fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_decay_fit_irf_bg.html">Fluorescence decay analysis - 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit24.html">fit24: bi-exponential decay model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit25.html">fit25: select from fixed lifetimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit23_usage_2.html">MLE fit23: Usage example 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_blind_irf_estimation.html">Blind IRF estimation from a fluorescence decay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_convolution_routines.html">Convolution routines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_pile_up.html">Pile-up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_convolution_methods.html">Convolving a decay: the recursion or the transform?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit23_benchmark_1.html">MLE fit23: Benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_decay_fit_interface.html">Fitting a decay: one interface</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../image_correlation/index.html">Image correlation spectroscopy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_tttrlib.html">Computing ICS data by tttrlib</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_numpy.html">Computing ICS data by numpy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_benchmark.html">Image correlation spectroscopy - benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_fit.html">Fitting ICS data by a RICS model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../miscellaneous/index.html">Miscellaneous</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_2D.html">Make a 2D Histogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_1D.html">Make a 1D Histogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_watershed_marching_squares.html">Region segmentation: watershed and iso-contours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_image_kernels.html">Image kernels: filter, find, and measure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_richardson_lucy_deconvolution.html">Richardson-Lucy deconvolution of an image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_benchmark.html">Benchmark of histogram routines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_registry_composition.html">The registry: discover algorithms and compose a pipeline</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../release_highlights/index.html">Release Highlights</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_24_0.html">Release Highlights for tttrlib 0.24</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_20_0.html">Release Highlights for tttrlib 0.23</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Single-molecule</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_single_molecule_mcs.html">Intensity traces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_pda_synthetic.html">PDA from a synthetic photon distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burst_variance.html">Burst variance: is a photon ratio constant inside a burst?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_single_molecule_burst_selection.html">Burst selection routines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_lattice_two_state.html">The HMM lattice on a two-state intensity trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_minimal.html">Minimal Microtime Range Selection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_background_rate.html">Estimating the background count rate from inter-photon times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burstfilter_with_selection.html">BurstFilter with TTTRSelection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burst_feature_clustering.html">Clustering burst features: k-means and HDBSCAN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_example_fixed.html">Microtime Range Selection Example (Fixed Version)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_reference_decay_linearization.html">TAC linearization from a reference-dye decay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_variational_bayes.html">Variational Bayes for the photon-stream HMM: posterior and ELBO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_clsm_superres_esrrf.html">CLSM Super-Resolution (eSRRF) Photon Reassignment Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_kalman_burst_detection.html">Kalman-filter burst detection on a count trace</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Photon distribution analysis - 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_clsm_superres_limitations.html">CLSM Super-Resolution (eSRRF) Method Limitations Demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burst_analysis_json.html">Burst Analysis with JSON Parameter Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burstml_two_state.html">BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_two_cde.html">2CDE: within-burst dynamics without a kinetic model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_clsm_superres_resolution_curve.html">CLSM Super-Resolution (eSRRF) Resolution Curve Demonstration (Unverified Toy Model)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_burst_pipeline.html">A full burst pipeline: simulate, search, select, resolve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_fret_burst_analysis.html">FRET Burst Analysis with BurstFilter Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_lifetime_posterior.html">Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burstfilter_dynamic_enhanced.html">Enhanced BurstFilter: Dynamic Parameter Changes Example</a></li>
 
 
 
 
-<li class="toctree-l2 has-children"><a class="reference internal" href="../tttr/index.html">12.6. Working with TTTR objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_transcode.html">12.6.1. TTTR writing / Transcode</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_header.html">12.6.2. TTTR-Header</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_microtime_histogram.html">12.6.3. Micro time histograms</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_write.html">12.6.4. TTTR writing / Modify CLSM files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_pto_bundle_files.html">12.6.5. Bundling a measurement’s files into a .pto</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_file_conversion.html">12.6.6. TTTR file conversion between formats</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_spcqc.html">12.6.7. Becker &amp; Hickl SPC-QC files and conversion</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_write_read_roundtrip_simulated.html">12.6.8. Write a simulated photon stream, read it back</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/t2_t3_conversion.html">12.6.9. Convert PicoQuant T2 &lt;-&gt; T3 record modes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_read_benchmark.html">12.6.10. TTTR reading benchmark</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_files.html">12.6.11. Working with TTTR files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/compression_example.html">12.6.12. TTTR compression examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_example.html">Microtime Range Selection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burst_analysis_with_filter.html">Burst Analysis with BurstFilter Class and Photon Masking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_analysis.html">Photon-by-photon HMM (H2MM) of smFRET dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_distance_refinement.html">Refining distances and kinetics together (3-state)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_bootstrap.html">Error bars on a maximum-likelihood fit, by resampling bursts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_microtime_linearization.html">Microtime Linearization</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="plot_01_burst_analysis.html">Burst Analysis Example with BurstFilter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_single_molecule_pda_2.html">Photon distribution analysis - 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_state_channels.html">HMM state decoding: faithful distributions and how to store them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_phasor_diagnostic.html">A phasor check on a converged fit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_alex_sm.html">ALEX analysis of Shimon Weiss lab <code class="docutils literal notranslate"><span class="pre">.sm</span></code> files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_blinking_acceptor.html">A blinking acceptor, and why intensity alone cannot see it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_coincidence.html">Two molecules in one burst: the confound you cannot filter out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_complete_burst_analysis_pipeline.html">Complete Burst Analysis Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burst_selection_advanced.html">Advanced Burst Selection Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burst_search_comparison.html">Benchmarking burst searches against a simulated ground truth</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tttr/index.html">Working with TTTR objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_transcode.html">TTTR writing / Transcode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_header.html">TTTR-Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_microtime_histogram.html">Micro time histograms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_read_benchmark.html">Time to read TTTR files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_write.html">TTTR writing / Modify CLSM files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_pto_bundle_files.html">Bundling a measurement’s files into a .pto</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_file_conversion.html">TTTR file conversion between formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_spcqc.html">Becker &amp; Hickl SPC-QC files and conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_write_read_roundtrip_simulated.html">Write a simulated photon stream, read it back</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/t2_t3_conversion.html">Convert PicoQuant T2 &lt;-&gt; T3 record modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_files.html">Working with TTTR files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/compression_example.html">TTTR compression examples</a></li>
 </ul>
 </details></li>
 </ul>
-</details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../single_molecule.html">13. Single-molecule fluorescence</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../modules/single-molecule.html">13.1. Burst Analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../modules/features.html">13.2. Fluorescence intensity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../modules/pda.html">13.3. Photon distribution analysis</a></li>
-<li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">13.4. Single-molecule</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="plot_single_molecule_mcs.html">13.4.1. Intensity traces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_pda_synthetic.html">13.4.2. PDA from a synthetic photon distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_single_molecule_burst_selection.html">13.4.3. Burst selection routines</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_lattice_two_state.html">13.4.4. The HMM lattice on a two-state intensity trace</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_microtime_selection_minimal.html">13.4.5. Minimal Microtime Range Selection Example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_background_rate.html">13.4.6. Estimating the background count rate from inter-photon times</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burstfilter_with_selection.html">13.4.7. BurstFilter with TTTRSelection Example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burst_feature_clustering.html">13.4.8. Clustering burst features: k-means and HDBSCAN</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_microtime_selection_example_fixed.html">13.4.9. Microtime Range Selection Example (Fixed Version)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_variational_bayes.html">13.4.10. Variational Bayes for the photon-stream HMM: posterior and ELBO</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_clsm_superres_esrrf.html">13.4.11. CLSM Super-Resolution (eSRRF) Photon Reassignment Example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_kalman_burst_detection.html">13.4.12. Kalman-filter burst detection on a count trace</a></li>
-<li class="toctree-l3 current active"><a class="current reference internal" href="#">13.4.13. Photon distribution analysis - 1</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_clsm_superres_limitations.html">13.4.14. CLSM Super-Resolution (eSRRF) Method Limitations Demonstration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burst_analysis_json.html">13.4.15. Burst Analysis with JSON Parameter Support</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_two_cde.html">13.4.16. 2CDE: within-burst dynamics without a kinetic model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burstml_two_state.html">13.4.17. BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_clsm_superres_resolution_curve.html">13.4.18. CLSM Super-Resolution (eSRRF) Resolution Curve Demonstration (Unverified Toy Model)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_burst_pipeline.html">13.4.19. A full burst pipeline: simulate, search, select, resolve</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_fret_burst_analysis.html">13.4.20. FRET Burst Analysis with BurstFilter Class</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_lifetime_posterior.html">13.4.21. Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burstfilter_dynamic_enhanced.html">13.4.22. Enhanced BurstFilter: Dynamic Parameter Changes Example</a></li>
-
-
-
-
-<li class="toctree-l3"><a class="reference internal" href="plot_microtime_selection_example.html">13.4.27. Microtime Range Selection Example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burst_analysis_with_filter.html">13.4.28. Burst Analysis with BurstFilter Class and Photon Masking</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_analysis.html">13.4.29. Photon-by-photon HMM (H2MM) of smFRET dynamics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_distance_refinement.html">13.4.30. Refining distances and kinetics together (3-state)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_bootstrap.html">13.4.31. Error bars on a maximum-likelihood fit, by resampling bursts</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_microtime_linearization.html">13.4.32. Microtime Linearization</a></li>
-
-
-
-
-
-
-
-<li class="toctree-l3"><a class="reference internal" href="plot_01_burst_analysis.html">13.4.40. Burst Analysis Example with BurstFilter</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_single_molecule_pda_2.html">13.4.41. Photon distribution analysis - 2</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_state_channels.html">13.4.42. HMM state decoding: faithful distributions and how to store them</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_phasor_diagnostic.html">13.4.43. A phasor check on a converged fit</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_alex_sm.html">13.4.44. ALEX analysis of Shimon Weiss lab <code class="docutils literal notranslate"><span class="pre">.sm</span></code> files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_blinking_acceptor.html">13.4.45. A blinking acceptor, and why intensity alone cannot see it</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_coincidence.html">13.4.46. Two molecules in one burst: the confound you cannot filter out</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_complete_burst_analysis_pipeline.html">13.4.47. Complete Burst Analysis Pipeline</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burst_selection_advanced.html">13.4.48. Advanced Burst Selection Analysis</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burst_search_comparison.html">13.4.49. Benchmarking burst searches against a simulated ground truth</a></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../imaging.html">14. Fluorescence imaging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../modules/imaging.html">14.1. Imaging</a></li>
-
-
-
-
-
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../../modules/imaging_mle.html">14.11. Polarization resolved lifetime MLE</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../modules/ics.html">14.12. Image correlation spectroscopy</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1"><a class="reference internal" href="../../tools.html">15. Tools</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../verbosity.html">16. Verbosity / Debug output</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../zreferences.html">17. References</a></li>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../microtime_linearization_example.html">Microtime linearization with channel-specific LUTs and shifts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../clsm_memory_usage_example.html">CLSM image memory usage reporting</a></li>
 </ul>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Example Gallery</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 has-children"><a class="reference internal" href="../beginner/index.html">Beginner Examples for tttrlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../beginner/plot_00_tttr_files.html">Basic operations with TTTR files</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../beginner/index.html">Beginner Examples for tttrlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_00_tttr_files.html">Basic operations with TTTR files</a></li>
 
-<li class="toctree-l3"><a class="reference internal" href="../beginner/plot_05_microscopy.html">Basic Example 5: Zeiss LSM 980 CLSM walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_06_record_kinds.html">Basic Example 6: photons and scanner markers in one record stream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_05_microscopy.html">Basic Example 5: Zeiss LSM 980 CLSM walkthrough</a></li>
 
 
-<li class="toctree-l3"><a class="reference internal" href="../beginner/plot_01_reading_files.html">Basic Example 1: Reading TTTR data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_01_reading_files.html">Basic Example 1: Reading TTTR data</a></li>
 
-<li class="toctree-l3"><a class="reference internal" href="../beginner/plot_04_writing_files.html">Basic Example 4: Writing TTTR data and converting formats</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../beginner/plot_02_basic_operations.html">Basic Example 2: Basic operations on TTTR objects (focused illustration)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../beginner/plot_03_selections.html">Basic Example 3: Selections — count-rate filter, bursts, and intensity trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_04_writing_files.html">Basic Example 4: Writing TTTR data and converting formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_02_basic_operations.html">Basic Example 2: Basic operations on TTTR objects (focused illustration)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_03_selections.html">Basic Example 3: Selections — count-rate filter, bursts, and intensity trace</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../correlation/index.html">Fluorescence correlation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../correlation/plot_estimate_noise.html">Estimating the noise of the correlation curves</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../correlation/plot_sliced_correlation.html">Correlation of sliced TTTR objects</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../correlation/plot_gated_correlation.html">Micro time gated correlation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../correlation/plot_full_correlation.html">Full correlation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation.html">Confocor3 two channel cross-correlation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../correlation/plot_normal_correlation.html">Normal multi-tau correlation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../correlation/plot_correlation_cr_filter.html">Count rate filtered correlation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../correlation/plot_fdc_2d.html">2D fluorescence-decay correlation (2D-FDC / 2D-FLCS)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../correlation/plot_fdc_2d_microsecond_fret.html">Microsecond dynamics: 2D-FDC on a single FRET molecule, T3-mode TTTR</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation_merge.html">Confocor3 two channel cross-correlation (using merge method)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../correlation/plot_fdc_2d_microsecond_fret_diffusion.html">Microsecond 2D-FDC with FREELY DIFFUSING molecules (tau_D = 2 ms)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../correlation/plot_lifetime_fcs.html">Lifetime-filtered correlation (lifetime-FCS)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../correlation/plot_fdc_2d_dynamics_resolution.html">How fast, and how complex: 2D-FDC dynamics resolution on ground truth</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../correlation/index.html">Fluorescence correlation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_estimate_noise.html">Estimating the noise of the correlation curves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_sliced_correlation.html">Correlation of sliced TTTR objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_gated_correlation.html">Micro time gated correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_full_correlation.html">Full correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation.html">Confocor3 two channel cross-correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_normal_correlation.html">Normal multi-tau correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_correlation_cr_filter.html">Count rate filtered correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d.html">2D fluorescence-decay correlation (2D-FDC / 2D-FLCS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d_microsecond_fret.html">Microsecond dynamics: 2D-FDC on a single FRET molecule, T3-mode TTTR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation_merge.html">Confocor3 two channel cross-correlation (using merge method)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d_microsecond_fret_diffusion.html">Microsecond 2D-FDC with FREELY DIFFUSING molecules (tau_D = 2 ms)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_lifetime_fcs.html">Lifetime-filtered correlation (lifetime-FCS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_fdc_2d_dynamics_resolution.html">How fast, and how complex: 2D-FDC dynamics resolution on ground truth</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../flim/index.html">Fluorescence lifetime imaging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_intensity_image.html">Intensity image</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_crop.html">Image cropping</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_rebin.html">Image rebinning</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_marker.html">Marker in Scanning microscopy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_lifetime_moments.html">Mean lifetime images</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_transform.html">Image transform</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_mean_lifetime.html">Mean lifetime images</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_lifetime_moments_bg.html">Mean lifetime images</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_pixel_masks.html">Using Pixel masks</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_read_clsm_data.html">Reading of CLSM data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_phasor.html">Phasor analysis of images</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_phasor_decay_stack.html">Phasors of a stack of decays</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_mle_lifetime.html">Lifetime analysis</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_tutorial_python.html">Tutorial: Image construction</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_export_flim_tiff.html">Exporting FLIM images to TIFF (no ImageJ)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_flim_pie.html">FLIM-PIE</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_imaging_representations.html">TTTR Image representations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../flim/plot_segmentation_based_decays.html">Image-based segmentation of FLIM data</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../flim/index.html">Fluorescence lifetime imaging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_intensity_image.html">Intensity image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_crop.html">Image cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_rebin.html">Image rebinning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_marker.html">Marker in Scanning microscopy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_transform.html">Image transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_mean_lifetime.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments_bg.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_pixel_masks.html">Using Pixel masks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_read_clsm_data.html">Reading of CLSM data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor.html">Phasor analysis of images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor_decay_stack.html">Phasors of a stack of decays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_tutorial_python.html">Tutorial: Image construction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_mle_lifetime.html">Lifetime and anisotropy of all pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_export_flim_tiff.html">Exporting FLIM images to TIFF (no ImageJ)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_flim_pie.html">FLIM-PIE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_imaging_representations.html">TTTR Image representations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_segmentation_based_decays.html">Image-based segmentation of FLIM data</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../fluorescence_decay/index.html">Fluorescence decays</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../fluorescence_decay/plot_fit23.html">Polarization resolved lifetime MLE</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../fluorescence_decay/plot_fit26.html">Fit26: two-pattern mixture fitting</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../fluorescence_decay/plot_decay_fit_irf_bg.html">Fluorescence decay analysis - 3</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../fluorescence_decay/plot_fit24.html">Fit24: bi-exponential decay model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../fluorescence_decay/plot_fit25.html">Fit25: select from fixed lifetimes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../fluorescence_decay/plot_fit23_usage_2.html">MLE fit23: Usage example 2</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../fluorescence_decay/plot_blind_irf_estimation.html">Blind IRF estimation from a fluorescence decay</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../fluorescence_decay/plot_convolution_routines.html">Convolution routines</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../fluorescence_decay/plot_pile_up.html">Pile-up</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../fluorescence_decay/plot_convolution_methods.html">Convolving a decay: the recursion or the transform?</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../fluorescence_decay/plot_fit23_benchmark_1.html">MLE fit23: Benchmark</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../fluorescence_decay/plot_decay_fit_interface.html">Fitting a decay: one interface</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../fluorescence_decay/index.html">Fluorescence decays</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit23.html">Polarization resolved lifetime MLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit26.html">fit26: two-pattern mixture fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_decay_fit_irf_bg.html">Fluorescence decay analysis - 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit24.html">fit24: bi-exponential decay model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit25.html">fit25: select from fixed lifetimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit23_usage_2.html">MLE fit23: Usage example 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_blind_irf_estimation.html">Blind IRF estimation from a fluorescence decay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_convolution_routines.html">Convolution routines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_pile_up.html">Pile-up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_convolution_methods.html">Convolving a decay: the recursion or the transform?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_fit23_benchmark_1.html">MLE fit23: Benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fluorescence_decay/plot_decay_fit_interface.html">Fitting a decay: one interface</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../image_correlation/index.html">Image correlation spectroscopy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../image_correlation/plot_imaging_ics_tttrlib.html">Computing ICS data by tttrlib</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../image_correlation/plot_imaging_ics_numpy.html">Computing ICS data by numpy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../image_correlation/plot_imaging_ics_benchmark.html">Image correlation spectroscopy - benchmark</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../image_correlation/plot_imaging_ics_fit.html">Fitting ICS data by a RICS model</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../image_correlation/index.html">Image correlation spectroscopy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_tttrlib.html">Computing ICS data by tttrlib</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_numpy.html">Computing ICS data by numpy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_benchmark.html">Image correlation spectroscopy - benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_correlation/plot_imaging_ics_fit.html">Fitting ICS data by a RICS model</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../miscellaneous/index.html">Miscellaneous</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../miscellaneous/plot_histogram_2D.html">Make a 2D Histogram</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../miscellaneous/plot_histogram_1D.html">Make a 1D Histogram</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../miscellaneous/plot_watershed_marching_squares.html">Region segmentation: watershed and iso-contours</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../miscellaneous/plot_image_kernels.html">Image kernels: filter, find, and measure</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../miscellaneous/plot_richardson_lucy_deconvolution.html">Richardson-Lucy deconvolution of an image</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../miscellaneous/plot_histogram_benchmark.html">Benchmark of histogram routines</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../miscellaneous/plot_registry_composition.html">The registry: discover algorithms and compose a pipeline</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ism/index.html">Super-resolution images</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ism/plot_s2ism_sectioning.html">s2ISM: super-resolution and optical sectioning at once</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ism/plot_tubulin_ism_simulation.html">Image scanning microscopy on a simulated tubulin network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ism/plot_sofism_simulation.html">SOFISM on a sample simulated with tttrlib’s photon simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ism/plot_ism_esrrf_comparison.html">ISM, SOFISM and eSRRF side by side on a resolution target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ism/plot_line_pattern_ism_simulation.html">ISM &amp; eSRRF Rayleigh Resolution Benchmark: 2D Diagonal Line Chirp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ism/ism_reconstruction.html">ISM reconstruction of a PTU file</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../release_highlights/index.html">Release Highlights</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_24_0.html">Release Highlights for tttrlib 0.24</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_20_0.html">Release Highlights for tttrlib 0.23</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../microscopy_localization/index.html">Image Localization Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../microscopy_localization/plot_image_localization.html">2D Gaussian image localization</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">13.4. Single-molecule</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="plot_single_molecule_mcs.html">13.4.1. Intensity traces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_pda_synthetic.html">13.4.2. PDA from a synthetic photon distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_single_molecule_burst_selection.html">13.4.3. Burst selection routines</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_lattice_two_state.html">13.4.4. The HMM lattice on a two-state intensity trace</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_microtime_selection_minimal.html">13.4.5. Minimal Microtime Range Selection Example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_background_rate.html">13.4.6. Estimating the background count rate from inter-photon times</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burstfilter_with_selection.html">13.4.7. BurstFilter with TTTRSelection Example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burst_feature_clustering.html">13.4.8. Clustering burst features: k-means and HDBSCAN</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_microtime_selection_example_fixed.html">13.4.9. Microtime Range Selection Example (Fixed Version)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_variational_bayes.html">13.4.10. Variational Bayes for the photon-stream HMM: posterior and ELBO</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_clsm_superres_esrrf.html">13.4.11. CLSM Super-Resolution (eSRRF) Photon Reassignment Example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_kalman_burst_detection.html">13.4.12. Kalman-filter burst detection on a count trace</a></li>
-<li class="toctree-l3 current active"><a class="current reference internal" href="#">13.4.13. Photon distribution analysis - 1</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_clsm_superres_limitations.html">13.4.14. CLSM Super-Resolution (eSRRF) Method Limitations Demonstration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burst_analysis_json.html">13.4.15. Burst Analysis with JSON Parameter Support</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_two_cde.html">13.4.16. 2CDE: within-burst dynamics without a kinetic model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burstml_two_state.html">13.4.17. BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_clsm_superres_resolution_curve.html">13.4.18. CLSM Super-Resolution (eSRRF) Resolution Curve Demonstration (Unverified Toy Model)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_burst_pipeline.html">13.4.19. A full burst pipeline: simulate, search, select, resolve</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_fret_burst_analysis.html">13.4.20. FRET Burst Analysis with BurstFilter Class</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_lifetime_posterior.html">13.4.21. Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burstfilter_dynamic_enhanced.html">13.4.22. Enhanced BurstFilter: Dynamic Parameter Changes Example</a></li>
-
-
-
-
-<li class="toctree-l3"><a class="reference internal" href="plot_microtime_selection_example.html">13.4.27. Microtime Range Selection Example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burst_analysis_with_filter.html">13.4.28. Burst Analysis with BurstFilter Class and Photon Masking</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_analysis.html">13.4.29. Photon-by-photon HMM (H2MM) of smFRET dynamics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_distance_refinement.html">13.4.30. Refining distances and kinetics together (3-state)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_bootstrap.html">13.4.31. Error bars on a maximum-likelihood fit, by resampling bursts</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_microtime_linearization.html">13.4.32. Microtime Linearization</a></li>
-
-
-
-
-
-
-
-<li class="toctree-l3"><a class="reference internal" href="plot_01_burst_analysis.html">13.4.40. Burst Analysis Example with BurstFilter</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_single_molecule_pda_2.html">13.4.41. Photon distribution analysis - 2</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_state_channels.html">13.4.42. HMM state decoding: faithful distributions and how to store them</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_phasor_diagnostic.html">13.4.43. A phasor check on a converged fit</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_alex_sm.html">13.4.44. ALEX analysis of Shimon Weiss lab <code class="docutils literal notranslate"><span class="pre">.sm</span></code> files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_blinking_acceptor.html">13.4.45. A blinking acceptor, and why intensity alone cannot see it</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_hmm_coincidence.html">13.4.46. Two molecules in one burst: the confound you cannot filter out</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_complete_burst_analysis_pipeline.html">13.4.47. Complete Burst Analysis Pipeline</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burst_selection_advanced.html">13.4.48. Advanced Burst Selection Analysis</a></li>
-<li class="toctree-l3"><a class="reference internal" href="plot_burst_search_comparison.html">13.4.49. Benchmarking burst searches against a simulated ground truth</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../miscellaneous/index.html">Miscellaneous</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_2D.html">Make a 2D Histogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_1D.html">Make a 1D Histogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_watershed_marching_squares.html">Region segmentation: watershed and iso-contours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_image_kernels.html">Image kernels: filter, find, and measure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_richardson_lucy_deconvolution.html">Richardson-Lucy deconvolution of an image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_benchmark.html">Benchmark of histogram routines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_registry_composition.html">The registry: discover algorithms and compose a pipeline</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../tttr/index.html">12.6. Working with TTTR objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_transcode.html">12.6.1. TTTR writing / Transcode</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_header.html">12.6.2. TTTR-Header</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_microtime_histogram.html">12.6.3. Micro time histograms</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_write.html">12.6.4. TTTR writing / Modify CLSM files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_pto_bundle_files.html">12.6.5. Bundling a measurement’s files into a .pto</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_file_conversion.html">12.6.6. TTTR file conversion between formats</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_spcqc.html">12.6.7. Becker &amp; Hickl SPC-QC files and conversion</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_write_read_roundtrip_simulated.html">12.6.8. Write a simulated photon stream, read it back</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/t2_t3_conversion.html">12.6.9. Convert PicoQuant T2 &lt;-&gt; T3 record modes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_read_benchmark.html">12.6.10. TTTR reading benchmark</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/plot_tttr_files.html">12.6.11. Working with TTTR files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../tttr/compression_example.html">12.6.12. TTTR compression examples</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../release_highlights/index.html">Release Highlights</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_24_0.html">Release Highlights for tttrlib 0.24</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_20_0.html">Release Highlights for tttrlib 0.23</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="../microtime_linearization_example.html">Microtime linearization with channel-specific LUTs and shifts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../clsm_memory_usage_example.html">CLSM image memory usage reporting</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Single-molecule</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_single_molecule_mcs.html">Intensity traces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_pda_synthetic.html">PDA from a synthetic photon distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burst_variance.html">Burst variance: is a photon ratio constant inside a burst?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_single_molecule_burst_selection.html">Burst selection routines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_lattice_two_state.html">The HMM lattice on a two-state intensity trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_minimal.html">Minimal Microtime Range Selection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_background_rate.html">Estimating the background count rate from inter-photon times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burstfilter_with_selection.html">BurstFilter with TTTRSelection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burst_feature_clustering.html">Clustering burst features: k-means and HDBSCAN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_example_fixed.html">Microtime Range Selection Example (Fixed Version)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_reference_decay_linearization.html">TAC linearization from a reference-dye decay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_variational_bayes.html">Variational Bayes for the photon-stream HMM: posterior and ELBO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_clsm_superres_esrrf.html">CLSM Super-Resolution (eSRRF) Photon Reassignment Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_kalman_burst_detection.html">Kalman-filter burst detection on a count trace</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Photon distribution analysis - 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_clsm_superres_limitations.html">CLSM Super-Resolution (eSRRF) Method Limitations Demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burst_analysis_json.html">Burst Analysis with JSON Parameter Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burstml_two_state.html">BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_two_cde.html">2CDE: within-burst dynamics without a kinetic model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_clsm_superres_resolution_curve.html">CLSM Super-Resolution (eSRRF) Resolution Curve Demonstration (Unverified Toy Model)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_burst_pipeline.html">A full burst pipeline: simulate, search, select, resolve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_fret_burst_analysis.html">FRET Burst Analysis with BurstFilter Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_lifetime_posterior.html">Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burstfilter_dynamic_enhanced.html">Enhanced BurstFilter: Dynamic Parameter Changes Example</a></li>
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_example.html">Microtime Range Selection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burst_analysis_with_filter.html">Burst Analysis with BurstFilter Class and Photon Masking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_analysis.html">Photon-by-photon HMM (H2MM) of smFRET dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_distance_refinement.html">Refining distances and kinetics together (3-state)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_bootstrap.html">Error bars on a maximum-likelihood fit, by resampling bursts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_microtime_linearization.html">Microtime Linearization</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="plot_01_burst_analysis.html">Burst Analysis Example with BurstFilter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_single_molecule_pda_2.html">Photon distribution analysis - 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_state_channels.html">HMM state decoding: faithful distributions and how to store them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_phasor_diagnostic.html">A phasor check on a converged fit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_alex_sm.html">ALEX analysis of Shimon Weiss lab <code class="docutils literal notranslate"><span class="pre">.sm</span></code> files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_blinking_acceptor.html">A blinking acceptor, and why intensity alone cannot see it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_coincidence.html">Two molecules in one burst: the confound you cannot filter out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_complete_burst_analysis_pipeline.html">Complete Burst Analysis Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burst_selection_advanced.html">Advanced Burst Selection Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_burst_search_comparison.html">Benchmarking burst searches against a simulated ground truth</a></li>
 </ul>
 </details></li>
-
-
+<li class="toctree-l1 has-children"><a class="reference internal" href="../streaming/index.html">Streaming / Real-Time Analysis Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../streaming/plot_streaming_bursts.html">Streaming Burst Detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../streaming/plot_streaming_flim.html">Streaming FLIM Phasor and Decay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../streaming/stream_to_many_consumers.html">One photon stream, one file, and live analysis in a single pass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../streaming/plot_streaming_correlation.html">Streaming FCS Correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../streaming/stream_to_any_format.html">Stream a photon measurement into every container that can take one</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tttr/index.html">Working with TTTR objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_transcode.html">TTTR writing / Transcode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_header.html">TTTR-Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_microtime_histogram.html">Micro time histograms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_read_benchmark.html">Time to read TTTR files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_write.html">TTTR writing / Modify CLSM files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_pto_bundle_files.html">Bundling a measurement’s files into a .pto</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_file_conversion.html">TTTR file conversion between formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_spcqc.html">Becker &amp; Hickl SPC-QC files and conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_write_read_roundtrip_simulated.html">Write a simulated photon stream, read it back</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/t2_t3_conversion.html">Convert PicoQuant T2 &lt;-&gt; T3 record modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_files.html">Working with TTTR files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/compression_example.html">TTTR compression examples</a></li>
+</ul>
+</details></li>
 </ul>
 </div>
 </nav></div>
@@ -1204,15 +852,12 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../../user_guide.html" class="nav-link">User Guide</a></li>
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Example Gallery</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../../single_molecule.html" class="nav-link"><span class="section-number">13. </span>Single-molecule fluorescence</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Single-molecule</a></li>
     
-    
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link"><span class="section-number">13.4. </span>Single-molecule</a></li>
-    
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">13.4.13. </span>Photon distribution analysis - 1</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Photon distribution analysis - 1</span></li>
   </ul>
 </nav>
 </div>
@@ -1235,11 +880,11 @@
 to download the full example code.</p>
 </div>
 <section class="sphx-glr-example-title" id="photon-distribution-analysis-1">
-<span id="sphx-glr-auto-examples-single-molecule-plot-single-molecule-pda-1-py"></span><h1><span class="section-number">13.4.13. </span>Photon distribution analysis - 1<a class="headerlink" href="#photon-distribution-analysis-1" title="Link to this heading">#</a></h1>
+<span id="sphx-glr-auto-examples-single-molecule-plot-single-molecule-pda-1-py"></span><h1>Photon distribution analysis - 1<a class="headerlink" href="#photon-distribution-analysis-1" title="Link to this heading">#</a></h1>
 <section id="photon-distribution-analysis">
-<h2><span class="section-number">13.4.13.1. </span>Photon distribution analysis<a class="headerlink" href="#photon-distribution-analysis" title="Link to this heading">#</a></h2>
+<h2>Photon distribution analysis<a class="headerlink" href="#photon-distribution-analysis" title="Link to this heading">#</a></h2>
 <section id="theory">
-<h3><span class="section-number">13.4.13.1.1. </span>Theory<a class="headerlink" href="#theory" title="Link to this heading">#</a></h3>
+<h3>Theory<a class="headerlink" href="#theory" title="Link to this heading">#</a></h3>
 <p>The library tttrlib provides the option to compute models for single molecule
 histograns using Photon Distribution Analysis (PDA) for scoring of realizations
 of models by experimental single molecule histograms <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../zreferences.html#id52" title="Stanislav Kalinin, Suren Felekyan, Matthew Antonik, and Claus A. M. Seidel. Probability distribution analysis of single-molecule fluorescence anisotropy and resonance energy transfer. The Journal of Physical Chemistry B, 111(34):10253–10262, 2007.">KFAS07a</a>]</span>.</p>
@@ -1248,7 +893,7 @@ of models by experimental single molecule histograms <span class="bibtex-citatio
 <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../../zreferences.html#id51" title="Matthew Antonik, Suren Felekyan, Alexander Gaiduk, and Claus A. M. Seidel. Separating structural heterogeneities from stochastic variations in fluorescence resonance energy transfer distributions via photon distribution analysis. The Journal of Physical Chemistry B, 110(13):6970–6978, 2006.">AFGS06a</a>]</span>.</p>
 </section>
 <section id="tttrlib-pda-objects">
-<h3><span class="section-number">13.4.13.1.2. </span>tttrlib.Pda objects<a class="headerlink" href="#tttrlib-pda-objects" title="Link to this heading">#</a></h3>
+<h3>tttrlib.Pda objects<a class="headerlink" href="#tttrlib-pda-objects" title="Link to this heading">#</a></h3>
 <p>To create a PDA model first create an instance of the <code class="docutils literal notranslate"><span class="pre">tttrlib.Pda</span></code> class. The
 Pda class implements a Photon Distribution Analysis algorithm for photons that
 are registed in two detection channels (channel 1 and channel 2). These two channels
@@ -1406,7 +1051,7 @@ can be used. The scoring is described elsewhere <span class="bibtex-citation" id
 </div>
 </section>
 <section id="example-analysis-of-experimental-data">
-<h3><span class="section-number">13.4.13.1.3. </span>Example analysis of experimental data<a class="headerlink" href="#example-analysis-of-experimental-data" title="Link to this heading">#</a></h3>
+<h3>Example analysis of experimental data<a class="headerlink" href="#example-analysis-of-experimental-data" title="Link to this heading">#</a></h3>
 <p>In this section a small single-molecule dataset will be loaded and analyzed with
 by optimizing a set of parameters to experimental histograms using the <code class="docutils literal notranslate"><span class="pre">tttrlib.Pda</span></code>
 class and basic <a class="reference external" href="https://www.scipy.org/">SciPy</a> functions. The photons that
@@ -1454,7 +1099,7 @@ in a tw as an input.</p>
 </span><span class="n">channels_2</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">]</span>  <span class="c1"># 1,9 are red channels</span><span class="w">
 </span><span class="n">minimum_number_of_photons</span> <span class="o">=</span> <span class="mi">20</span><span class="w">
 </span><span class="n">maximum_number_of_photons</span> <span class="o">=</span> <span class="mi">150</span><span class="w">
-</span><span class="n">minimum_time_window_length</span> <span class="o">=</span> <span class="mf">1.0</span><span class="w">
+</span><span class="n">minimum_time_window_length</span> <span class="o">=</span> <span class="mf">1.0e-3</span>  <span class="c1"># seconds</span><span class="w">
 </span><span class="w">
 </span><span class="n">s1s2_e</span><span class="p">,</span> <span class="n">ps</span><span class="p">,</span> <span class="n">tttr_indices</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">Pda</span><span class="o">.</span><span class="n">compute_experimental_histograms</span><span class="p">(</span><span class="w">
 </span>    <span class="n">tttr_data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span><span class="w">
@@ -1715,7 +1360,7 @@ needs to be deconvolved from the experimental P(S) <span class="bibtex-citation"
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">13.4.12. </span>Kalman-filter burst detection on a count trace</p>
+        <p class="prev-next-title">Kalman-filter burst detection on a count trace</p>
       </div>
     </a>
     <a class="right-next"
@@ -1723,7 +1368,7 @@ needs to be deconvolved from the experimental P(S) <span class="bibtex-citation"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">13.4.14. </span>CLSM Super-Resolution (eSRRF) Method Limitations Demonstration</p>
+        <p class="prev-next-title">CLSM Super-Resolution (eSRRF) Method Limitations Demonstration</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1746,10 +1391,10 @@ needs to be deconvolved from the experimental P(S) <span class="bibtex-citation"
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#photon-distribution-analysis">13.4.13.1. Photon distribution analysis</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#theory">13.4.13.1.1. Theory</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tttrlib-pda-objects">13.4.13.1.2. tttrlib.Pda objects</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-analysis-of-experimental-data">13.4.13.1.3. Example analysis of experimental data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#photon-distribution-analysis">Photon distribution analysis</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#theory">Theory</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tttrlib-pda-objects">tttrlib.Pda objects</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-analysis-of-experimental-data">Example analysis of experimental data</a></li>
 </ul>
 </li>
 </ul>

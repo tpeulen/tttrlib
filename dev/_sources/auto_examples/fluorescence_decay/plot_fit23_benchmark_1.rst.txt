@@ -21,7 +21,7 @@
 ===============================
 MLE fit23: Benchmark
 ===============================
-This is a benchmark of ``fit2x.DecayFit.fit23`` that implements an maximum likelihood estimator
+This is a benchmark of the model ``fit23``, a maximum likelihood estimator
 to determine a fluorescence lifetime and a rotational correlation time for time
 and polarization resolved fluorescence decays with low photon counts.
 

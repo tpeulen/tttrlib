@@ -1,0 +1,22 @@
+var searchData=
+[
+  ['b_0',['B',['../structDecayFitIntegrateSignals.html#aed560286e3af4e2a14b8b90cd81d7c00',1,'DecayFitIntegrateSignals']]],
+  ['background_1',['background',['../structtttrlib__fit__problem__v1.html#aa8f2b7981a293ed790199d0c9e70d44d',1,'tttrlib_fit_problem_v1::background'],['../classDecayFitProblem.html#a1100b2544b2cf9c6b8fecd4f39803428',1,'DecayFitProblem::background'],['../structtttrlib_1_1HmmEmissionSpec.html#a132084f7b397897d3a07422677635a4c',1,'tttrlib::HmmEmissionSpec::background']]],
+  ['background_5fcount_2',['background_count',['../classDecayFitProblem.html#a22f7a7204175fdc24aec02a47969fcbd',1,'DecayFitProblem']]],
+  ['background_5foff_5fratio_3',['background_off_ratio',['../structtttrlib_1_1MaxTreeBurstSettings.html#a8659d5510e7f0e1e08bc4ef24c28e17a',1,'tttrlib::MaxTreeBurstSettings']]],
+  ['background_5fwindow_4',['background_window',['../structtttrlib_1_1BayesianBlocksBurstSettings.html#ac9f2754e52d7d62b2666850914200ff6',1,'tttrlib::BayesianBlocksBurstSettings::background_window'],['../structtttrlib_1_1MaxTreeBurstSettings.html#aecc7311353ce51e8d96b1cadbc3d6718',1,'tttrlib::MaxTreeBurstSettings::background_window']]],
+  ['beta_5',['beta',['../structtttrlib_1_1FretFactors.html#a60104e39ac07f67df74d873d5c09fe2a',1,'tttrlib::FretFactors']]],
+  ['bexpected_6',['Bexpected',['../structDecayFitIntegrateSignals.html#ae72e526b279a8e548d9649f01640a738',1,'DecayFitIntegrateSignals']]],
+  ['bg_5faa_7',['bg_aa',['../structtttrlib_1_1FretFactors.html#a3f10a43090f1e82ef913f17216e4c947',1,'tttrlib::FretFactors']]],
+  ['bg_5fda_8',['bg_da',['../structtttrlib_1_1FretFactors.html#ac9d9ad1fccd02c97277a1a051dddee0f',1,'tttrlib::FretFactors']]],
+  ['bg_5fdd_9',['bg_dd',['../structtttrlib_1_1FretFactors.html#ad7fda7cc638605a3dbf3cc767a862faf',1,'tttrlib::FretFactors']]],
+  ['bic_10',['bic',['../structtttrlib_1_1BurstMLFitResult.html#a59374dcca4cd3f677fe1e0ceb0df9381',1,'tttrlib::BurstMLFitResult']]],
+  ['bidirectional_11',['bidirectional',['../classtttrlib_1_1SimScanner.html#ae27ee020fe1c54bf53677f016498cb61',1,'tttrlib::SimScanner']]],
+  ['bidirectional_5fscan_12',['bidirectional_scan',['../classCLSMSettings.html#a16a7ff7361d6c25f42c53ed4b5146b64',1,'CLSMSettings::bidirectional_scan'],['../structCLSMImageInfo.html#a4d6a26ea4dce3432ad31d6bd89df5d20',1,'CLSMImageInfo::bidirectional_scan']]],
+  ['block_5frows_13',['block_rows',['../structtttrlib_1_1io_1_1CsvWriteOptions.html#a97f36415280bf42e31505f5264fc9882',1,'tttrlib::io::CsvWriteOptions']]],
+  ['block_5fsize_14',['block_size',['../structtttrlib_1_1io_1_1CsvOptions.html#ab93e28bf3bba64e6877de2ce62fb556e',1,'tttrlib::io::CsvOptions']]],
+  ['bp_15',['Bp',['../structDecayFitIntegrateSignals.html#adf20dcae9f4194efc096bccd8426eb9f',1,'DecayFitIntegrateSignals']]],
+  ['bs_16',['Bs',['../structDecayFitIntegrateSignals.html#a41d5fcd9e74ea6cbf7b0e11ef45e7418',1,'DecayFitIntegrateSignals']]],
+  ['build_5fpixels_17',['build_pixels',['../classCLSMSettings.html#ad115ca30c42e9b2c686c5452490cbced',1,'CLSMSettings']]],
+  ['bytes_5fper_5frecord_18',['bytes_per_record',['../structtttrlib_1_1ContainerRecords.html#a1e41594e8de082acb5ef4ea48012b172',1,'tttrlib::ContainerRecords']]]
+];

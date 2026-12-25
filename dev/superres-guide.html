@@ -19,7 +19,7 @@
 <meta name="description" content="tttrlib.CLSMSuperRes collects the super-resolution reconstructions for confocal laser-scanning data. They fall into two families that sharpen an image for quite different reasons, and the distincti..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Super-resolution: eSRRF, ISM, SOFISM and s²ISM &#8212; tttrlib v0.27.0</title>
+    <title>Super-resolution: eSRRF, ISM, SOFISM and s²ISM &#8212; tttrlib v0.27.0a1</title>
   
   
   
@@ -56,7 +56,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="_static/documentation_options.js?v=3b7790a3"></script>
+    <script src="_static/documentation_options.js?v=7e87338b"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -78,11 +78,11 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Photon-simulation guide (smFRET / MFD)" href="simulator-guide.html" />
-    <link rel="prev" title="7. CLSM, FLIM, and Image Workflows" href="clsm-flim-guide.html" />
+    <link rel="next" title="Image Localization" href="localization-guide.html" />
+    <link rel="prev" title="Images: intensity, lifetime and phasor" href="clsm-flim-guide.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.27.0" />
+  <meta name="docsearch:version" content="0.27.0a1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -154,8 +154,8 @@
       
     
     
-    <img src="_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0 - Home"/>
-    <img src="_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0 - Home"/>
+    <img src="_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
   
   
 </a></div>
@@ -171,36 +171,36 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="getting-started.html">
     Getting started
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="quickstart.html">
-    Quickstart
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="languages.html">
-    tttrlib in your language
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Example Gallery
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Python API reference
   </a>
 </li>
 
@@ -213,183 +213,8 @@
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="modules/index.html">
-    Modules
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="auto_examples/index.html">
-    Example Gallery
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="troubleshooting.html">
-    Troubleshooting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="support.html">
-    Support
+  <a class="nav-link dropdown-item nav-internal" href="languages.html">
+    tttrlib in your language
   </a>
 </li>
 
@@ -402,43 +227,8 @@
 
 
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="changes.html">
-    Version 0.27
+  <a class="nav-link dropdown-item nav-internal" href="about.html">
+    Help and project
   </a>
 </li>
 
@@ -546,183 +336,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="getting-started.html">
     Getting started
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="quickstart.html">
-    Quickstart
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="languages.html">
-    tttrlib in your language
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="modules/index.html">
-    Modules
+    User guide
   </a>
 </li>
 
@@ -735,29 +364,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="troubleshooting.html">
-    Troubleshooting
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Python API reference
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="support.html">
-    Support
+  <a class="nav-link nav-internal" href="languages.html">
+    tttrlib in your language
   </a>
 </li>
 
@@ -770,43 +385,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="changes.html">
-    Version 0.27
+  <a class="nav-link nav-internal" href="about.html">
+    Help and project
   </a>
 </li>
 
@@ -881,7 +461,78 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"></div>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="workflows.html">Which guide do I need?</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Photons, files and tables</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="tttr-core.html">Photon streams: read, select, join, write</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="file-formats.html">TTTR File Formats and Conversion</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="formats/index.html">File formats, one page each</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="formats/picoquant-ptu.html">PicoQuant PTU (<code class="docutils literal notranslate"><span class="pre">.ptu</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/picoquant-ht3.html">PicoQuant HT3 (<code class="docutils literal notranslate"><span class="pre">.ht3</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/becker-hickl-spc.html">Becker &amp; Hickl SPC (<code class="docutils literal notranslate"><span class="pre">.spc</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/photon-hdf5.html">Photon-HDF5 (<code class="docutils literal notranslate"><span class="pre">.h5,</span> <span class="pre">.hdf5</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/zeiss-confocor3.html">Zeiss ConfoCor3 (<code class="docutils literal notranslate"><span class="pre">.raw</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/single-molecule-sm.html">Single-molecule (SM) (<code class="docutils literal notranslate"><span class="pre">.sm</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/photonscore-lincam.html">Photonscore LINCam (<code class="docutils literal notranslate"><span class="pre">.photons</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/brighteyes-ttm.html">BrightEyes-TTM (<code class="docutils literal notranslate"><span class="pre">.ttr</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/flim-labs-stt1.html">FLIM LABS time tagger (<code class="docutils literal notranslate"><span class="pre">.bin</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/pto.html">PTO — the PhoTon cOntainer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/pto-mfdb.html">PTO.MFDB — the MMFDB profile of the photon container</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="saving-tables.html">Tables: DataStore, CSV and HDF5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detector-setup.html">Detectors and excitation windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alex-alternation-fold.html">Folding the µs-ALEX alternation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-analysis.html">Analysis during the measurement</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Single molecules</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="burst-analysis.html">Burst search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="burst-pipeline.html">Burst tables: the pipeline and the photon-wise fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="accurate-fret.html">Accurate FRET efficiencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pda-guide.html">Photon distribution analysis (PDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hmm-bva.html">Dynamic FRET: HMM and BVA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hmm-state-decoding.html">HMM state decoding: distributions, not winner-takes-all</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Decays and correlations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="fit-guide.html">Fitting fluorescence decays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tac-linearization.html">Linearizing micro times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fcs-correlation.html">Correlation: FCS, FCCS and filtered FCS</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Images</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="clsm-flim-guide.html">Images: intensity, lifetime and phasor</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Super-resolution: eSRRF, ISM, SOFISM and s²ISM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="localization-guide.html">Image Localization</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="simulator-guide.html">Photon-simulation guide (smFRET / MFD)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numerical-kernels.html">General numerical tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pipelines.html">Pipelines: reproducible data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Drop-in plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Theory and notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/index.html">Topic notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/correlation.html">Correlators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/decay.html">Fluorescence decay and lifetime analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/clsm_superres.html">Super-resolution for CLSM: eSRRF, ISM, SOFISM and s²ISM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/single-molecule.html">Single molecule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/features.html">Fluorescence intensity analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/hmm_bva.html">Dynamic FRET: HMM and BVA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="streaming_tutorial.html">Streaming / Real-Time Analysis with tttrlib</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
 </nav></div>
         <div class="sidebar-primary-item">
 
@@ -928,6 +579,9 @@
         <i class="fa-solid fa-home"></i>
       </a>
     </li>
+    
+    <li class="breadcrumb-item"><a href="user_guide.html" class="nav-link">User guide</a></li>
+    
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Super-resolution: eSRRF, ISM, SOFISM and s²ISM</span></li>
   </ul>
 </nav>
@@ -996,11 +650,13 @@ see <code class="docutils literal notranslate"><span class="pre">CLSMSuperRes.fr
 <li><p>eSRRF — Laine <em>et al.</em>, <em>Nat. Methods</em> <strong>20</strong>, 1949 (2023),
 <a class="reference external" href="https://doi.org/10.1038/s41592-023-02057-w">doi:10.1038/s41592-023-02057-w</a>.
 Ported from NanoJ-eSRRF.</p></li>
-<li><p>ISM / adaptive pixel reassignment — Tortarolo <em>et al.</em>,
-<em>Nat. Commun.</em> <strong>13</strong>, 7929 (2022),
-<a class="reference external" href="https://doi.org/10.1038/s41467-022-35333-y">doi:10.1038/s41467-022-35333-y</a>.
+<li><p>ISM / adaptive pixel reassignment — Castello <em>et al.</em>,
+<em>Nat. Methods</em> <strong>16</strong>, 175 (2019),
+<a class="reference external" href="https://doi.org/10.1038/s41592-018-0291-9">doi:10.1038/s41592-018-0291-9</a>.
 Ported from BrightEyes-ISM <code class="docutils literal notranslate"><span class="pre">APR_lib</span></code>.</p></li>
-<li><p>Focus-ISM — same reference; ported from BrightEyes-ISM <code class="docutils literal notranslate"><span class="pre">FocusISM_lib</span></code>.</p></li>
+<li><p>Focus-ISM — Tortarolo <em>et al.</em>, <em>Nat. Commun.</em> <strong>13</strong>, 7723 (2022),
+<a class="reference external" href="https://doi.org/10.1038/s41467-022-35333-y">doi:10.1038/s41467-022-35333-y</a>.
+Ported from BrightEyes-ISM <code class="docutils literal notranslate"><span class="pre">FocusISM_lib</span></code>.</p></li>
 <li><p>SOFISM — Sroda <em>et al.</em>, <em>Optica</em> <strong>7</strong>, 1308 (2020),
 <a class="reference external" href="https://doi.org/10.1364/OPTICA.399600">doi:10.1364/OPTICA.399600</a>.</p></li>
 <li><p>s²ISM — Zunino <em>et al.</em>, <em>Nat. Photonics</em> (2025),
@@ -1038,7 +694,7 @@ the output.</p>
 <strong>not monotonic</strong>: it can recover contrast at separations where the pairs
 have already merged, by splitting a merged blur into an artificial doublet.
 Judge a resolution claim only where every wider feature is also resolved.
-See <span class="xref std std-ref">sphx_glr_auto_examples_ism_plot_ism_esrrf_comparison.py</span>.</p>
+See <a class="reference internal" href="auto_examples/ism/plot_ism_esrrf_comparison.html#sphx-glr-auto-examples-ism-plot-ism-esrrf-comparison-py"><span class="std std-ref">ISM, SOFISM and eSRRF side by side on a resolution target</span></a>.</p>
 </div>
 </section>
 <section id="array-detector-reconstructions">
@@ -1092,8 +748,10 @@ fluctuations must be resolved <em>within a pixel dwell</em>. Blinking slower tha
 the dwell leaves nothing to correlate, and a static sample yields no signal
 at all — a fact worth using as a control on real data.</p>
 </div>
-<p>The optional Fourier reweighting of the paper multiplies the spectrum by
-<span class="math notranslate nohighlight">\(W(k) = 1/(\mathrm{OTF}^2(k) + \varepsilon)\)</span>:</p>
+<p>An optional Wiener-type reweighting multiplies the spectrum by
+<span class="math notranslate nohighlight">\(W(k) = 1/(\mathrm{OTF}^2(k) + \varepsilon)\)</span>. It is not the filter of Sroda
+<em>et al.</em>, who use <span class="math notranslate nohighlight">\(1/(\mathrm{MTF}(k) + \varepsilon k/k_{max})\)</span> with the
+transfer function of the SOFISM image and cut at <span class="math notranslate nohighlight">\(k_{max}\)</span>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sharper</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">CLSMSuperRes</span><span class="o">.</span><span class="n">fourier_reweight</span><span class="p">(</span><span class="n">sofism</span><span class="p">,</span> <span class="n">otf</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1145,13 +803,13 @@ structure over a dark background, prefer SOFISM or plain APR.</p>
 <section id="worked-examples">
 <h2>Worked examples<a class="headerlink" href="#worked-examples" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><span class="xref std std-ref">sphx_glr_auto_examples_ism_plot_ism_esrrf_comparison.py</span> — all methods on
+<li><p><a class="reference internal" href="auto_examples/ism/plot_ism_esrrf_comparison.html#sphx-glr-auto-examples-ism-plot-ism-esrrf-comparison-py"><span class="std std-ref">ISM, SOFISM and eSRRF side by side on a resolution target</span></a> — all methods on
 one resolution target, with measured modulation depth</p></li>
-<li><p><span class="xref std std-ref">sphx_glr_auto_examples_ism_plot_sofism_simulation.py</span> — SOFISM on an
+<li><p><a class="reference internal" href="auto_examples/ism/plot_sofism_simulation.html#sphx-glr-auto-examples-ism-plot-sofism-simulation-py"><span class="std std-ref">SOFISM on a sample simulated with tttrlib’s photon simulator</span></a> — SOFISM on an
 acquisition from tttrlib’s own photon simulator, with a static control</p></li>
-<li><p><span class="xref std std-ref">sphx_glr_auto_examples_ism_plot_s2ism_sectioning.py</span> — sectioning a
+<li><p><a class="reference internal" href="auto_examples/ism/plot_s2ism_sectioning.html#sphx-glr-auto-examples-ism-plot-s2ism-sectioning-py"><span class="std std-ref">s2ISM: super-resolution and optical sectioning at once</span></a> — sectioning a
 sharp object out of an out-of-focus halo</p></li>
-<li><p><span class="xref std std-ref">sphx_glr_auto_examples_ism_plot_tubulin_ism_simulation.py</span> — a tubulin
+<li><p><a class="reference internal" href="auto_examples/ism/plot_tubulin_ism_simulation.html#sphx-glr-auto-examples-ism-plot-tubulin-ism-simulation-py"><span class="std std-ref">Image scanning microscopy on a simulated tubulin network</span></a> — a tubulin
 phantom through a simulated SPAD array</p></li>
 <li><p><a class="reference internal" href="auto_examples/single_molecule/plot_clsm_superres_limitations.html#sphx-glr-auto-examples-single-molecule-plot-clsm-superres-limitations-py"><span class="std std-ref">CLSM Super-Resolution (eSRRF) Method Limitations Demonstration</span></a>
 — where eSRRF misleads</p></li>
@@ -1176,15 +834,15 @@ phantom through a simulated SPAD array</p></li>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">7. </span>CLSM, FLIM, and Image Workflows</p>
+        <p class="prev-next-title">Images: intensity, lifetime and phasor</p>
       </div>
     </a>
     <a class="right-next"
-       href="simulator-guide.html"
+       href="localization-guide.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Photon-simulation guide (smFRET / MFD)</p>
+        <p class="prev-next-title">Image Localization</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

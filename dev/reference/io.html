@@ -1,0 +1,1412 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Files and tables" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="reference/io.html" />
+<meta property="og:site_name" content="tttrlib" />
+<meta property="og:description" content="Readers, writers, the PTO container, CSV, HDF5, MAT and TIFF. Functions: bh_set(filename=None, content=None), The whole.set sidecar of a Becker &amp; Hickl.spc, as a dict.,. can_stream(container_ty..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_reference_io_c39137a1.png" />
+<meta property="og:image:alt" content="Readers, writers, the PTO container, CSV, HDF5, MAT and TIFF. Functions: bh_set(filename=None, content=None), The whole.set sidecar of a Becker &amp; Hickl.spc, as a dict.,. can_stream(container_ty..." />
+<meta name="description" content="Readers, writers, the PTO container, CSV, HDF5, MAT and TIFF. Functions: bh_set(filename=None, content=None), The whole.set sidecar of a Becker &amp; Hickl.spc, as a dict.,. can_stream(container_ty..." />
+<meta name="twitter:card" content="summary_large_image" />
+
+    <title>Files and tables &#8212; tttrlib v0.27.0a1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=7e87338b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/io';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Data stores and PTO containers" href="tables.html" />
+    <link rel="prev" title="Photon streams, headers, selections, setups" href="core.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.27.0a1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="core.html">Photon streams, headers, selections, setups</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Files and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables.html">Data stores and PTO containers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="burst.html">Burst search and burst statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fret.html">Accurate FRET and corrections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decay.html">Fluorescence decays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fcs.html">Correlation and fluctuations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hmm.html">Hidden Markov models and kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="imaging.html">Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+</ul>
+</div>
+</nav></div>
+        <div class="sidebar-primary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/io.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Python API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Files and tables</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="files-and-tables">
+<span id="api-reference-io"></span><h1>Files and tables<a class="headerlink" href="#files-and-tables" title="Link to this heading">#</a></h1>
+<p>Readers, writers, the PTO container, CSV, HDF5, MAT and TIFF.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="simple" id="api-bh-set">
+<dt><code class="docutils literal notranslate"><span class="pre">bh_set(filename=None,</span> <span class="pre">content=None)</span></code></dt><dd><p>The whole <code class="docutils literal notranslate"><span class="pre">.set</span></code> sidecar of a Becker &amp; Hickl <code class="docutils literal notranslate"><span class="pre">.spc</span></code>, as a dict.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-can-stream">
+<dt><code class="docutils literal notranslate"><span class="pre">can_stream(container_type)</span></code></dt><dd><p>True if anything can stream into this container type.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-container-chunks">
+<dt><code class="docutils literal notranslate"><span class="pre">container_chunks(spec,</span> <span class="pre">chunk=1048576,</span> <span class="pre">container_type=-1)</span></code></dt><dd><p>Read a container’s records in pieces, decoding each into one TTTR.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-container-events">
+<dt><code class="docutils literal notranslate"><span class="pre">container_events(spec,</span> <span class="pre">first_record=0,</span> <span class="pre">n_records=0,</span> <span class="pre">container_type=-1)</span></code></dt><dd><p>Read a range of records out of a container, decoded.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-decode-records">
+<dt><code class="docutils literal notranslate"><span class="pre">decode_records(buffer,</span> <span class="pre">record_type,</span> <span class="pre">state=None,</span> <span class="pre">tttr=None)</span></code></dt><dd><p>Decode a buffer of undecoded records into a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hdf5-bytes-read">
+<dt><code class="docutils literal notranslate"><span class="pre">hdf5_bytes_read()</span></code></dt><dd><p>How many bytes this reader has moved since the process started.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hdf5-table-available">
+<dt><code class="docutils literal notranslate"><span class="pre">hdf5_table_available()</span></code></dt><dd><p>True when tttrlib was built with HDF5 support (<code class="docutils literal notranslate"><span class="pre">BUILD_PHOTON_HDF</span></code>). The functions below all fail cleanly when it is false.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hdf5-table-groups">
+<dt><code class="docutils literal notranslate"><span class="pre">hdf5_table_groups(filename)</span></code></dt><dd><p>What tables does this file hold?</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hdf5-table-has">
+<dt><code class="docutils literal notranslate"><span class="pre">hdf5_table_has(filename,</span> <span class="pre">group=&quot;/&quot;)</span></code></dt><dd><p>Whether one particular group holds a table. Agrees with <code class="docutils literal notranslate"><span class="pre">hdf5_table_groups</span></code> for every group, and is silent on any input.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hdf5-table-remove">
+<dt><code class="docutils literal notranslate"><span class="pre">hdf5_table_remove(filename,</span> <span class="pre">group)</span></code></dt><dd><p>Drop a group and everything under it.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-imappend">
+<dt><code class="docutils literal notranslate"><span class="pre">imappend(path,</span> <span class="pre">page,</span> <span class="pre">compression='none')</span></code></dt><dd><p>Append one page to a (multi-page) TIFF file, creating the file when it does not exist.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-imread">
+<dt><code class="docutils literal notranslate"><span class="pre">imread(path,</span> <span class="pre">squeeze=True)</span></code></dt><dd><p>Read a TIFF file into a NumPy array, auto-detecting the pixel type.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-imwrite">
+<dt><code class="docutils literal notranslate"><span class="pre">imwrite(path,</span> <span class="pre">data,</span> <span class="pre">compression='lzw',</span> <span class="pre">axes=None,</span> <span class="pre">resolution=None,</span> <span class="pre">metadata=None)</span></code></dt><dd><p>Write a NumPy array to a (multi-page) TIFF file.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-infer-csv-columns">
+<dt><code class="docutils literal notranslate"><span class="pre">infer_csv_columns(filename,</span> <span class="pre">options=tttrlib::io::CsvOptions())</span></code></dt><dd><p>What the reader would infer, without building the store.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-mat-data-type-size">
+<dt><code class="docutils literal notranslate"><span class="pre">mat_data_type_size(mi_type)</span></code></dt><dd><p>Bytes per element of an miTYPE, 0 for a type that is not a plain array.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-native-to-utf8">
+<dt><code class="docutils literal notranslate"><span class="pre">native_to_utf8(native_str)</span></code></dt><dd><p>Converts a string from the system’s native encoding to UTF-8.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-open-file">
+<dt><code class="docutils literal notranslate"><span class="pre">open_file(filename,</span> <span class="pre">mode,</span> <span class="pre">report=True)</span></code></dt><dd><p>Opens a file with support for non-ASCII filenames.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-parse-set">
+<dt><code class="docutils literal notranslate"><span class="pre">parse_set(content)</span></code></dt><dd><p>Parse a “.set” sidecar the caller already has as bytes.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-classify-path">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_classify_path(path)</span></code></dt><dd><p>What a path holds: its bytes where they say, its name where they do not.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-read-events">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_read_events(spec,</span> <span class="pre">first_event,</span> <span class="pre">n_events,</span> <span class="pre">out)</span></code></dt><dd><p>Read a range of events out of a photon object, into a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-read-csv">
+<dt><code class="docutils literal notranslate"><span class="pre">read_csv(filename,</span> <span class="pre">delimiter=',',</span> <span class="pre">quote='&quot;',</span> <span class="pre">has_header=True,</span> <span class="pre">use_float32=False,</span> <span class="pre">threads=0,</span> <span class="pre">block_size=16777216,</span> <span class="pre">newlines_in_values=False,</span> <span class="pre">na_values=None,</span> <span class="pre">text_columns=None,</span> <span class="pre">comment=None)</span></code></dt><dd><p>Read a CSV into a DataStore, in parallel, without an intermediate copy.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-read-csv-column-names">
+<dt><code class="docutils literal notranslate"><span class="pre">read_csv_column_names(filename,</span> <span class="pre">options=tttrlib::io::CsvOptions())</span></code></dt><dd><p>Column names, from the header row or generated. Cheap: reads one line.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-read-csv-into">
+<dt><code class="docutils literal notranslate"><span class="pre">read_csv_into(out,</span> <span class="pre">filename,</span> <span class="pre">options=tttrlib::io::CsvOptions())</span></code></dt><dd><p>Read into an existing store.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-read-hdf5">
+<dt><code class="docutils literal notranslate"><span class="pre">read_hdf5(filename,</span> <span class="pre">group='/',</span> <span class="pre">with_groups=True,</span> <span class="pre">columns=None,</span> <span class="pre">first_row=0,</span> <span class="pre">n_rows=0)</span></code></dt><dd><p>Read a columnar HDF5 table, and the tree under it, into a DataStore.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-read-hdf5-table">
+<dt><code class="docutils literal notranslate"><span class="pre">read_hdf5_table(filename,</span> <span class="pre">group=&quot;/&quot;,</span> <span class="pre">with_groups=True)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">read_hdf5_table_into</span></code>. Returns by value, which for a large table means a second copy at the peak – prefer the in-place form from a binding.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-read-hdf5-table-columns">
+<dt><code class="docutils literal notranslate"><span class="pre">read_hdf5_table_columns(filename,</span> <span class="pre">group=&quot;/&quot;)</span></code></dt><dd><p>The column names, in order, without reading any data.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-read-hdf5-table-into">
+<dt><code class="docutils literal notranslate"><span class="pre">read_hdf5_table_into(out,</span> <span class="pre">filename,</span> <span class="pre">group=&quot;/&quot;,</span> <span class="pre">with_groups=True)</span></code></dt><dd><p>Read a columnar HDF5 table into <code class="docutils literal notranslate"><span class="pre">out</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-read-set-file">
+<dt><code class="docutils literal notranslate"><span class="pre">read_set_file(filename)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">parse_set</span></code>, for a sidecar on disk. Empty if the file cannot be read.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-read-table">
+<dt><code class="docutils literal notranslate"><span class="pre">read_table(spec,</span> <span class="pre">group='',</span> <span class="pre">columns=None,</span> <span class="pre">first_row=0,</span> <span class="pre">n_rows=0)</span></code></dt><dd><p>Read a table, or part of one, whatever format it is in.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-read-table-into">
+<dt><code class="docutils literal notranslate"><span class="pre">read_table_into(out,</span> <span class="pre">spec,</span> <span class="pre">group=&quot;&quot;,</span> <span class="pre">columns={},</span> <span class="pre">first_row=0,</span> <span class="pre">n_rows=0)</span></code></dt><dd><p>Read a table, or part of one, whatever format it is in.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-replace-file">
+<dt><code class="docutils literal notranslate"><span class="pre">replace_file(_from,</span> <span class="pre">to)</span></code></dt><dd><p>Move <code class="docutils literal notranslate"><span class="pre">from</span></code> onto <code class="docutils literal notranslate"><span class="pre">to</span></code>, replacing <code class="docutils literal notranslate"><span class="pre">to</span></code> if it is already there.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-table-columns">
+<dt><code class="docutils literal notranslate"><span class="pre">table_columns(spec,</span> <span class="pre">group=&quot;&quot;)</span></code></dt><dd><p>The column names of one group, in order, without reading any data.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-table-format-name">
+<dt><code class="docutils literal notranslate"><span class="pre">table_format_name(f)</span></code></dt><dd><p>The reader’s name for a format, for a message a human has to act on.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-table-format-of">
+<dt><code class="docutils literal notranslate"><span class="pre">table_format_of(spec)</span></code></dt><dd><p>Which format a spec names, from the file rather than from its name.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-table-groups">
+<dt><code class="docutils literal notranslate"><span class="pre">table_groups(spec)</span></code></dt><dd><p>Every group path in the table, depth first. Empty for a spec that names no table – a question, unlike <code class="docutils literal notranslate"><span class="pre">read_table</span></code>, so it is silent on any input.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-table-has">
+<dt><code class="docutils literal notranslate"><span class="pre">table_has(spec,</span> <span class="pre">group=&quot;&quot;)</span></code></dt><dd><p>Whether the spec names a readable table, and that group in it. Silent on any input, including files that are not tables: probing is a normal thing to do.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-tiff-dtype">
+<dt><code class="docutils literal notranslate"><span class="pre">tiff_dtype(path)</span></code></dt><dd><p>NumPy-style name (“uint16”, “float32”,…) of the pixel type of <code class="docutils literal notranslate"><span class="pre">path</span></code>. Convenience for language wrappers that dispatch on a dtype string.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-tiff-dtype-name">
+<dt><code class="docutils literal notranslate"><span class="pre">tiff_dtype_name(dt)</span></code></dt><dd><p>NumPy-style name (“uint16”, “float32”,…) of a <code class="docutils literal notranslate"><span class="pre">TiffDType</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-tiff-info">
+<dt><code class="docutils literal notranslate"><span class="pre">tiff_info(path)</span></code></dt><dd><p>Read only the header of <code class="docutils literal notranslate"><span class="pre">path</span></code> (no pixel decoding).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-tiff-metadata">
+<dt><code class="docutils literal notranslate"><span class="pre">tiff_metadata(path)</span></code></dt><dd><p>Describe the layout of a TIFF file without decoding its pixels.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-utf8-to-native">
+<dt><code class="docutils literal notranslate"><span class="pre">utf8_to_native(utf8_str)</span></code></dt><dd><p>Converts a UTF-8 encoded string to the system’s native encoding for file operations.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-write-csv">
+<dt><code class="docutils literal notranslate"><span class="pre">write_csv(filename,</span> <span class="pre">store,</span> <span class="pre">delimiter=',',</span> <span class="pre">quote='&quot;',</span> <span class="pre">header=True,</span> <span class="pre">quoting='needed',</span> <span class="pre">eol='\\n',</span> <span class="pre">na_rep='',</span> <span class="pre">nan_rep='nan',</span> <span class="pre">true_string='true',</span> <span class="pre">false_string='false',</span> <span class="pre">float_precision=0,</span> <span class="pre">float_decimals=-1,</span> <span class="pre">keep_decimal_point=False,</span> <span class="pre">selected_only=True,</span> <span class="pre">columns=None,</span> <span class="pre">metadata='none',</span> <span class="pre">comment='#',</span> <span class="pre">threads=0,</span> <span class="pre">block_rows=16384)</span></code></dt><dd><p>Write a DataStore as CSV, in parallel.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-write-csv-string">
+<dt><code class="docutils literal notranslate"><span class="pre">write_csv_string(store,</span> <span class="pre">options=tttrlib::io::CsvWriteOptions())</span></code></dt><dd><p>For a caller that is about to put the text somewhere that is not a filesystem – a socket, a clipboard, a test. The whole table is in memory twice at the moment it returns, which is exactly why the file path does not go through here.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-write-hdf5">
+<dt><code class="docutils literal notranslate"><span class="pre">write_hdf5(filename,</span> <span class="pre">store,</span> <span class="pre">group='/',</span> <span class="pre">compression=0,</span> <span class="pre">mode=None)</span></code></dt><dd><p>Write a DataStore as a columnar HDF5 table.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-write-hdf5-table">
+<dt><code class="docutils literal notranslate"><span class="pre">write_hdf5_table(filename,</span> <span class="pre">store,</span> <span class="pre">group=&quot;/&quot;,</span> <span class="pre">compression=0,</span> <span class="pre">mode=Update)</span></code></dt><dd><p>Write a store as a columnar HDF5 table.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-write-table">
+<dt><code class="docutils literal notranslate"><span class="pre">write_table(spec,</span> <span class="pre">store,</span> <span class="pre">group=&quot;&quot;,</span> <span class="pre">replace_file=False)</span></code></dt><dd><p>Write a store as a table, in the format the spec names.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-zlib-deflate">
+<dt><code class="docutils literal notranslate"><span class="pre">zlib_deflate(in_data,</span> <span class="pre">n_data)</span></code></dt><dd><p>zlib (RFC 1950) compression: LZ77 over a 32 KiB window, fixed Huffman codes.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-zlib-inflate">
+<dt><code class="docutils literal notranslate"><span class="pre">zlib_inflate(in_data,</span> <span class="pre">n_data)</span></code></dt><dd><p>zlib (RFC 1950) decompression of <code class="docutils literal notranslate"><span class="pre">n_data</span></code> bytes.</p>
+</dd>
+</dl>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-bhsetparameter"><span class="std std-ref">BhSetParameter</span></a></p></td>
+<td><p>One parameter of a “.set” sidecar, as the file spells it.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-csvoptions"><span class="std std-ref">CsvOptions</span></a></p></td>
+<td><p>How a CSV file is read: delimiter, quotes, header, precision, threads.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-csvwriteoptions"><span class="std std-ref">CsvWriteOptions</span></a></p></td>
+<td><p>How a CSV file is written: delimiter, quoting, number format, columns.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-matfile"><span class="std std-ref">MatFile</span></a></p></td>
+<td><p>A Level-5 MAT-file as a flat tree of arrays.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-photonsink"><span class="std std-ref">PhotonSink</span></a></p></td>
+<td><p>Anything that ingests photons as they arrive.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-photonstreamhub"><span class="std std-ref">PhotonStreamHub</span></a></p></td>
+<td><p>One photon stream, many consumers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-ptofile"><span class="std std-ref">PtoFile</span></a></p></td>
+<td><p>A PTO file, open for reading or for writing, with tttrlib’s photon knowledge.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-ptophotonstream"><span class="std std-ref">PtoPhotonStream</span></a></p></td>
+<td><p>Photons into a container as they are measured.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-tiffinfo"><span class="std std-ref">TiffInfo</span></a></p></td>
+<td><p>Header description of a TIFF file seen as an (n_frames, height, width) stack.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-tttrstreamwriter"><span class="std std-ref">TTTRStreamWriter</span></a></p></td>
+<td><p>Photons to a file as they are measured, for any format that can take them.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="bhsetparameter">
+<span id="api-bhsetparameter"></span><h3>BhSetParameter<a class="headerlink" href="#bhsetparameter" title="Link to this heading">#</a></h3>
+<p>One parameter of a “.set” sidecar, as the file spells it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">group</span></code></p></td>
+<td><p>The two-letter line tag: “SP” system parameter, “PR” printer/plot, “DI” display, “TR” trace, “WI” window. Empty for the <code class="docutils literal notranslate"><span class="pre">key:</span> <span class="pre">value</span></code> lines of the identification block.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>The parameter name, e.g. “SP_IMG_X”. For the trace and window blocks, which are indexed rather than named, whatever stands before the bracket – e.g. “#1 *NO *3”.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">section</span></code></p></td>
+<td><p>The block it was found in: “IDENTIFICATION”, “SYS_PARA”, “TRACE_PARA”, “WIND_PARA”, or the name of the enclosing <code class="docutils literal notranslate"><span class="pre">*SECTION</span></code> when there is no <code class="docutils literal notranslate"><span class="pre">NAME_BEGIN:</span></code> marker.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>The type letter the file declares: I, F, B, S or C. Empty when the line carries none.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">value</span></code></p></td>
+<td><p>The value, verbatim and untouched.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1io_1_1BhSetParameter.html">C++ page of BhSetParameter</a></p>
+</section>
+<section id="csvoptions">
+<span id="api-csvoptions"></span><h3>CsvOptions<a class="headerlink" href="#csvoptions" title="Link to this heading">#</a></h3>
+<p>How a CSV file is read: delimiter, quotes, header, precision, threads.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">block_size</span></code></p></td>
+<td><p>Target bytes per parallel block. Boundaries move to the next record end.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comment</span></code></p></td>
+<td><p>Lines beginning with this are not data. <code class="docutils literal notranslate"><span class="pre">\0</span></code> (the default) is off.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delimiter</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">force_text_columns</span></code></p></td>
+<td><p>Explicit types by column name, bypassing inference for those columns.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_header</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">na_values</span></code></p></td>
+<td><p>Values read as “missing”: the row is marked invalid in that column.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">newlines_in_values</span></code></p></td>
+<td><p>Whether a quoted value may contain a raw newline.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quote</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">threads</span></code></p></td>
+<td><p>0 to decide, 1 to force serial, or an explicit count.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_float32</span></code></p></td>
+<td><p>Store inferred floating-point columns as float32. Half the memory, and more than the precision a plot axis can show.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1io_1_1CsvOptions.html">C++ page of CsvOptions</a></p>
+</section>
+<section id="csvwriteoptions">
+<span id="api-csvwriteoptions"></span><h3>CsvWriteOptions<a class="headerlink" href="#csvwriteoptions" title="Link to this heading">#</a></h3>
+<p>How a CSV file is written: delimiter, quoting, number format, columns.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Metadata_Leading</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Metadata_Off</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Metadata_Trailing</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">block_rows</span></code></p></td>
+<td><p>Rows per parallel block. Also the flush granularity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">columns</span></code></p></td>
+<td><p>Which columns, by name and in this order. Empty for all of them, in store order. A name that is not a column is an error, not a skip.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comment</span></code></p></td>
+<td><p>The character a metadata line begins with.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delimiter</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eol</span></code></p></td>
+<td><p>“\n”, or “\r\n” for the strict RFC 4180 reading. Both read back.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">false_string</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float_decimals</span></code></p></td>
+<td><p>Digits after the decimal point, as printf’s <code class="docutils literal notranslate"><span class="pre">%.&lt;n&gt;f</span></code>, or -1 to leave the choice to <code class="docutils literal notranslate"><span class="pre">float_precision</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float_precision</span></code></p></td>
+<td><p>Significant digits for real columns, or 0 for the shortest text that reads back as the same double.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_header</span></code></p></td>
+<td><p>Write the column names as the first row.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">keep_decimal_point</span></code></p></td>
+<td><p>Write an integral value in a real column with a trailing “.0”.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code></p></td>
+<td><p>Write the store’s description as JSON Lines, before or after the data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nan_string</span></code></p></td>
+<td><p>What a float <code class="docutils literal notranslate"><span class="pre">NaN</span></code> is written as.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">null_string</span></code></p></td>
+<td><p>What an invalid (missing) value is written as. Empty is what the reader’s default <code class="docutils literal notranslate"><span class="pre">na_values</span></code> takes back as missing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quote</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quoting</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selected_only</span></code></p></td>
+<td><p>Write only the selected rows, when the store is gated. False writes the whole table and ignores the selection.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">threads</span></code></p></td>
+<td><p>0 to decide, 1 to force serial, or an explicit count.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">true_string</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1io_1_1CsvWriteOptions.html">C++ page of CsvWriteOptions</a></p>
+</section>
+<section id="matfile">
+<span id="api-matfile"></span><h3>MatFile<a class="headerlink" href="#matfile" title="Link to this heading">#</a></h3>
+<p>A Level-5 MAT-file as a flat tree of arrays.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_child</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_node</span></code>()</p></td>
+<td><p>Append an array; returns its index. <code class="docutils literal notranslate"><span class="pre">real_type</span></code> / <code class="docutils literal notranslate"><span class="pre">imag_type</span></code> are miTYPEs (ignored for cells and structs).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_node_field_name</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_top_level</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">big_endian</span></code>()</p></td>
+<td><p>True when the file was written big-endian (“MI”).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">header_text</span></code>()</p></td>
+<td><p>The 116-byte descriptive text, trailing blanks and NULs removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_nodes</span></code>()</p></td>
+<td><p>Number of nodes, top-level and nested.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_children</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_class</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_class_name</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_complex</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_dims</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_error</span></code>()</p></td>
+<td><p>Why an MAT_UNREADABLE node could not be read.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_field_name</span></code>()</p></td>
+<td><p>Name of field <code class="docutils literal notranslate"><span class="pre">k</span></code> (fields are exposed one at a time so no binding needs a string-vector type).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_global</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_imag</span></code>()</p></td>
+<td><p>Payload bytes of the imaginary part (empty unless complex).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_imag_type</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_logical</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_n_fields</span></code>()</p></td>
+<td><p>Number of struct/object fields.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_name</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_real</span></code>()</p></td>
+<td><p>Payload bytes of the real (or only) part.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_real_type</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read</span></code>()</p></td>
+<td><p>Read <code class="docutils literal notranslate"><span class="pre">filename</span></code>, replacing the current contents.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_buffer</span></code>()</p></td>
+<td><p>Parse a whole file already in memory.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">save</span></code>()</p></td>
+<td><p>Write the file. Each variable becomes one miCOMPRESSED element when <code class="docutils literal notranslate"><span class="pre">compress</span></code> is set, a plain miMATRIX otherwise.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">save_buffer</span></code>()</p></td>
+<td><p>The whole file as bytes, as <code class="docutils literal notranslate"><span class="pre">save()</span></code> would write it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_header_text</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_node_class_name</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_node_imag</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_node_real</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">top_level</span></code>()</p></td>
+<td><p>The variables, in file order.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">version</span></code>()</p></td>
+<td><p>The header’s version word (0x0100 for every Level-5 writer).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1io_1_1MatFile.html">C++ page of MatFile</a></p>
+</section>
+<section id="photonsink">
+<span id="api-photonsink"></span><h3>PhotonSink<a class="headerlink" href="#photonsink" title="Link to this heading">#</a></h3>
+<p>Anything that ingests photons as they arrive.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flush</span></code>()</p></td>
+<td><p>Finish whatever is pending. A hub calls this on every sink at the end.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_header</span></code>()</p></td>
+<td><p>The clocks and the instrument header. Called once, before any events.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sink_name</span></code>()</p></td>
+<td><p>What to call this sink when something goes wrong with it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">submit</span></code>()</p></td>
+<td><p>Take <code class="docutils literal notranslate"><span class="pre">n</span></code> events. The four arrays are parallel and equal length.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">submit_events</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">submit</span></code> with a length per array, for callers that pass arrays.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1io_1_1PhotonSink.html">C++ page of PhotonSink</a></p>
+</section>
+<section id="photonstreamhub">
+<span id="api-photonstreamhub"></span><h3>PhotonStreamHub<a class="headerlink" href="#photonstreamhub" title="Link to this heading">#</a></h3>
+<p>One photon stream, many consumers.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_sink</span></code>()</p></td>
+<td><p>Attach a consumer. Not owned; it must outlive the hub.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">error</span></code>()</p></td>
+<td><p>Why the last submit or flush returned false.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">failed_sinks</span></code>()</p></td>
+<td><p>Sinks that have failed, by name, in the order they failed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flush</span></code>()</p></td>
+<td><p>Finish whatever is pending. A hub calls this on every sink at the end.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_events</span></code>()</p></td>
+<td><p>Events handed to this hub.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_sinks</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">remove_sink</span></code>()</p></td>
+<td><p>Detach a consumer. Safe to call for one that was never attached.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_header</span></code>()</p></td>
+<td><p>The clocks and the instrument header. Called once, before any events.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sink_name</span></code>()</p></td>
+<td><p>What to call this sink when something goes wrong with it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">submit</span></code>()</p></td>
+<td><p>Feed every attached sink.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1io_1_1PhotonStreamHub.html">C++ page of PhotonStreamHub</a></p>
+</section>
+<section id="ptofile">
+<span id="api-ptofile"></span><h3>PtoFile<a class="headerlink" href="#ptofile" title="Link to this heading">#</a></h3>
+<p>A PTO file, open for reading or for writing, with tttrlib’s photon knowledge.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_inspection_data</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_inspection_decay</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_inspection_metadata</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_inspection_trace</span></code>()</p></td>
+<td><p>Embed cheap inspection data (time trace, fluorescence decays, <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> metadata) into the PTO container.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_sidecar_file</span></code>()</p></td>
+<td><p>Add a measurement that stays in its own file beside the container.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">build_cues</span></code>()</p></td>
+<td><p>Index a photon payload: where every <code class="docutils literal notranslate"><span class="pre">every_n_events</span></code> -th event is.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">classify</span></code>()</p></td>
+<td><p>pto_classify_path: the sniffers first, then the extension table.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">create</span></code>()</p></td>
+<td><p>Create an empty container, replacing anything already at <code class="docutils literal notranslate"><span class="pre">filename</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1io_1_1PtoFile.html">C++ page of PtoFile</a></p>
+</section>
+<section id="ptophotonstream">
+<span id="api-ptophotonstream"></span><h3>PtoPhotonStream<a class="headerlink" href="#ptophotonstream" title="Link to this heading">#</a></h3>
+<p>Photons into a container as they are measured.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_chunks</span></code>()</p></td>
+<td><p>How many chunk objects have been committed.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1io_1_1PtoPhotonStream.html">C++ page of PtoPhotonStream</a></p>
+</section>
+<section id="tiffinfo">
+<span id="api-tiffinfo"></span><h3>TiffInfo<a class="headerlink" href="#tiffinfo" title="Link to this heading">#</a></h3>
+<p>Header description of a TIFF file seen as an (n_frames, height, width) stack.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">description</span></code></p></td>
+<td><p>Raw ImageDescription tag of the first page, “” when absent. A flat page count cannot say whether six pages are 2 frames x 3 colours or 6 frames; ImageJ writes that split here as “channels=3\nframes=2\n…”, so the language wrappers parse it into an axis order. Kept as the raw string: the tag is also used for free-form text by other writers.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dtype</span></code></p></td>
+<td><p>native pixel type of the first page</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">height</span></code></p></td>
+<td><p>rows (image length), equal across pages</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_frames</span></code></p></td>
+<td><p>number of pages / z-slices</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">width</span></code></p></td>
+<td><p>columns (image width), equal across pages</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x_resolution</span></code></p></td>
+<td><p>pixels per unit across, 0 when absent</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">y_resolution</span></code></p></td>
+<td><p>pixels per unit down, 0 when absent</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1TiffInfo.html">C++ page of TiffInfo</a></p>
+</section>
+<section id="tttrstreamwriter">
+<span id="api-tttrstreamwriter"></span><h3>TTTRStreamWriter<a class="headerlink" href="#tttrstreamwriter" title="Link to this heading">#</a></h3>
+<p>Photons to a file as they are measured, for any format that can take them.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append</span></code>()</p></td>
+<td><p>Hand over events. Copies and returns; does no file I/O.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">auto_checkpoint</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">buffer_limit</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">checkpoint</span></code>()</p></td>
+<td><p>Drain everything appended so far to disk and make it durable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">close</span></code>()</p></td>
+<td><p>Drain, checkpoint, stop the writer thread, close. Also done by the destructor.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">create</span></code>()</p></td>
+<td><p>Open <code class="docutils literal notranslate"><span class="pre">filename</span></code> and start the writer thread.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">error</span></code>()</p></td>
+<td><p>Why the last call returned false.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flush</span></code>()</p></td>
+<td><p>Finish whatever is pending. A hub calls this on every sink at the end.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_open</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_buffered</span></code>()</p></td>
+<td><p>Events handed over but not yet on disk.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_committed</span></code>()</p></td>
+<td><p>Events a reader would get from the file right now.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_dropped</span></code>()</p></td>
+<td><p>Photons lost. Always zero, and public so a test can say so.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_stalls</span></code>()</p></td>
+<td><p>How often <code class="docutils literal notranslate"><span class="pre">append</span></code> had to wait for the disk. The backpressure signal.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_auto_checkpoint</span></code>()</p></td>
+<td><p>Write a chunk automatically once this many events are buffered.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_buffer_limit</span></code>()</p></td>
+<td><p>How many events may sit in memory before <code class="docutils literal notranslate"><span class="pre">append</span></code> blocks.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sink_name</span></code>()</p></td>
+<td><p>What to call this sink when something goes wrong with it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stall_nanoseconds</span></code>()</p></td>
+<td><p>Nanoseconds <code class="docutils literal notranslate"><span class="pre">append</span></code> has spent waiting, in total.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">submit</span></code>()</p></td>
+<td><p>Take <code class="docutils literal notranslate"><span class="pre">n</span></code> events. The four arrays are parallel and equal length.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1io_1_1TTTRStreamWriter.html">C++ page of TTTRStreamWriter</a></p>
+</section>
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">CsvColumnKind_Boolean</span></code>, <code class="docutils literal notranslate"><span class="pre">CsvColumnKind_Integer</span></code>, <code class="docutils literal notranslate"><span class="pre">CsvColumnKind_Null</span></code>, <code class="docutils literal notranslate"><span class="pre">CsvColumnKind_Real</span></code>, <code class="docutils literal notranslate"><span class="pre">CsvColumnKind_Text</span></code>, <code class="docutils literal notranslate"><span class="pre">CsvQuoting_All</span></code>, <code class="docutils literal notranslate"><span class="pre">CsvQuoting_Needed</span></code>, <code class="docutils literal notranslate"><span class="pre">CsvQuoting_Never</span></code>, <code class="docutils literal notranslate"><span class="pre">Hdf5WriteMode_Truncate</span></code>, <code class="docutils literal notranslate"><span class="pre">Hdf5WriteMode_Update</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_CELL</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_CHAR</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_DOUBLE</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_FUNCTION</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_INT16</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_INT32</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_INT64</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_INT8</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_OBJECT</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_OPAQUE</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_SINGLE</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_SPARSE</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_STRUCT</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_UINT16</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_UINT32</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_UINT64</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_UINT8</span></code>, <code class="docutils literal notranslate"><span class="pre">MAT_UNREADABLE</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_COMPRESSED</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_DOUBLE</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_INT16</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_INT32</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_INT64</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_INT8</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_MATRIX</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_SINGLE</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_UINT16</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_UINT32</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_UINT64</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_UINT8</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_UTF16</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_UTF32</span></code>, <code class="docutils literal notranslate"><span class="pre">MI_UTF8</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_CONFOCOR3</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_GENERIC_T2</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_GENERIC_T3</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_HHT2v1</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_HHT2v2</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_HHT3v1</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_HHT3v2</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_ITT1</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_MARKER</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_PHOTON</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_PHT2</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_PHT3</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_SF_HT3</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_SM</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_SPC130</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_SPC600_256</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_SPC600_4096</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_SPCQC_X04</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_SPCQC_X06</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_STT1</span></code>, <code class="docutils literal notranslate"><span class="pre">RECORD_TTR</span></code>, <code class="docutils literal notranslate"><span class="pre">TableFormat_Csv</span></code>, <code class="docutils literal notranslate"><span class="pre">TableFormat_Hdf5</span></code>, <code class="docutils literal notranslate"><span class="pre">TableFormat_Pto</span></code>, <code class="docutils literal notranslate"><span class="pre">TableFormat_Store</span></code>, <code class="docutils literal notranslate"><span class="pre">TableFormat_Unknown</span></code>, <code class="docutils literal notranslate"><span class="pre">TiffDType_Float32</span></code>, <code class="docutils literal notranslate"><span class="pre">TiffDType_Float64</span></code>, <code class="docutils literal notranslate"><span class="pre">TiffDType_Int16</span></code>, <code class="docutils literal notranslate"><span class="pre">TiffDType_Int32</span></code>, <code class="docutils literal notranslate"><span class="pre">TiffDType_Int8</span></code>, <code class="docutils literal notranslate"><span class="pre">TiffDType_UInt16</span></code>, <code class="docutils literal notranslate"><span class="pre">TiffDType_UInt32</span></code>, <code class="docutils literal notranslate"><span class="pre">TiffDType_UInt8</span></code>, <code class="docutils literal notranslate"><span class="pre">TiffDType_Unknown</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="core.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Photon streams, headers, selections, setups</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tables.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Data stores and PTO containers</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bhsetparameter">BhSetParameter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#csvoptions">CsvOptions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#csvwriteoptions">CsvWriteOptions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matfile">MatFile</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#photonsink">PhotonSink</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#photonstreamhub">PhotonStreamHub</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ptofile">PtoFile</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ptophotonstream">PtoPhotonStream</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tiffinfo">TiffInfo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tttrstreamwriter">TTTRStreamWriter</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/io.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1569 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Hidden Markov models and kinetics" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="reference/hmm.html" />
+<meta property="og:site_name" content="tttrlib" />
+<meta property="og:description" content="The photon-by-photon HMM, state decoding, posterior sampling and rate matrices. Functions: digamma(x), Digamma\psi(x) for strictly positive x.,. dirichlet(alpha, n, out, key, counter), Dirichlet dr..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_reference_hmm_1ff4f77b.png" />
+<meta property="og:image:alt" content="The photon-by-photon HMM, state decoding, posterior sampling and rate matrices. Functions: digamma(x), Digamma\psi(x) for strictly positive x.,. dirichlet(alpha, n, out, key, counter), Dirichlet dr..." />
+<meta name="description" content="The photon-by-photon HMM, state decoding, posterior sampling and rate matrices. Functions: digamma(x), Digamma\psi(x) for strictly positive x.,. dirichlet(alpha, n, out, key, counter), Dirichlet dr..." />
+<meta name="twitter:card" content="summary_large_image" />
+
+    <title>Hidden Markov models and kinetics &#8212; tttrlib v0.27.0a1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=7e87338b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/hmm';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Photon distribution analysis" href="pda.html" />
+    <link rel="prev" title="Correlation and fluctuations" href="fcs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.27.0a1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="core.html">Photon streams, headers, selections, setups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Files and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables.html">Data stores and PTO containers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="burst.html">Burst search and burst statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fret.html">Accurate FRET and corrections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decay.html">Fluorescence decays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fcs.html">Correlation and fluctuations</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Hidden Markov models and kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="imaging.html">Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+</ul>
+</div>
+</nav></div>
+        <div class="sidebar-primary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/hmm.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Python API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Hidden Markov models and kinetics</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="hidden-markov-models-and-kinetics">
+<span id="api-reference-hmm"></span><h1>Hidden Markov models and kinetics<a class="headerlink" href="#hidden-markov-models-and-kinetics" title="Link to this heading">#</a></h1>
+<p>The photon-by-photon HMM, state decoding, posterior sampling and rate matrices.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="simple" id="api-digamma">
+<dt><code class="docutils literal notranslate"><span class="pre">digamma(x)</span></code></dt><dd><p>Digamma <span class="math notranslate nohighlight">\(\psi(x)\)</span> for strictly positive <span class="math notranslate nohighlight">\(x\)</span>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-dirichlet">
+<dt><code class="docutils literal notranslate"><span class="pre">dirichlet(alpha,</span> <span class="pre">n,</span> <span class="pre">out,</span> <span class="pre">key,</span> <span class="pre">counter)</span></code></dt><dd><p>Dirichlet draw in place: <code class="docutils literal notranslate"><span class="pre">out[i]</span> <span class="pre">~</span> <span class="pre">Dir(alpha)</span></code>, normalised.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-dirichlet-kl">
+<dt><code class="docutils literal notranslate"><span class="pre">dirichlet_kl(dir_a,</span> <span class="pre">dir_b)</span></code></dt><dd><p><span class="math notranslate nohighlight">\(\mathrm{KL}(\mathrm{Dir}(\mathbf{a}) \| \mathrm{Dir}(\mathbf{b}))\)</span> for a single row of length <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-dirichlet-variates">
+<dt><code class="docutils literal notranslate"><span class="pre">dirichlet_variates(dir_alpha,</span> <span class="pre">key,</span> <span class="pre">counter,</span> <span class="pre">n)</span></code></dt><dd><p>Dirichlet random numbers of the sampler of the hidden Markov model.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-emission-from-efficiencies">
+<dt><code class="docutils literal notranslate"><span class="pre">emission_from_efficiencies(efficiencies)</span></code></dt><dd><p>Build a two-colour emission matrix from per-state FRET efficiencies. Returns (n_states * 2): column 0 = donor (1-E), column 1 = acceptor (E).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-equilibrium-populations">
+<dt><code class="docutils literal notranslate"><span class="pre">equilibrium_populations(rate_matrix,</span> <span class="pre">n)</span></code></dt><dd><p>Solve for equilibrium populations via augmented linear least-squares.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fit-vb">
+<dt><code class="docutils literal notranslate"><span class="pre">fit_vb(hmm,</span> <span class="pre">init,</span> <span class="pre">restraints=None,</span> <span class="pre">max_iter=300,</span> <span class="pre">tol=1e-7)</span></code></dt><dd><p>Mean-field VB over <span class="math notranslate nohighlight">\((\pi, A, B)\)</span> with Dirichlet factors.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-gamma-variate">
+<dt><code class="docutils literal notranslate"><span class="pre">gamma_variate(shape,</span> <span class="pre">key,</span> <span class="pre">counter)</span></code></dt><dd><p>Gamma(shape, 1) variate, Marsaglia-Tsang.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-gamma-variates">
+<dt><code class="docutils literal notranslate"><span class="pre">gamma_variates(shape,</span> <span class="pre">key,</span> <span class="pre">counter,</span> <span class="pre">n)</span></code></dt><dd><p>Gamma random numbers of the sampler of the hidden Markov model.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-generator-from-rate-matrix">
+<dt><code class="docutils literal notranslate"><span class="pre">generator_from_rate_matrix(rate_matrix,</span> <span class="pre">n)</span></code></dt><dd><p>Build the CTMC generator from a rate matrix. Column-sum-zero convention.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hmm-max-channel">
+<dt><code class="docutils literal notranslate"><span class="pre">hmm_max_channel(bits)</span></code></dt><dd><p>Largest routing-channel id a record field of <code class="docutils literal notranslate"><span class="pre">bits</span></code> can hold.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-normal">
+<dt><code class="docutils literal notranslate"><span class="pre">normal(key,</span> <span class="pre">counter)</span></code></dt><dd><p>Standard normal (Box-Muller), consuming two counter positions.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-rate-matrix-from-rates">
+<dt><code class="docutils literal notranslate"><span class="pre">rate_matrix_from_rates(rates,</span> <span class="pre">n_states)</span></code></dt><dd><p>Build a full rate matrix from a flat list of off-diagonal rates. Flat order: source-major, skipping diagonal: [s0-&gt;s1, s0-&gt;s2, s1-&gt;s0,…]</p>
+</dd>
+</dl>
+<dl class="simple" id="api-rates-from-rate-matrix">
+<dt><code class="docutils literal notranslate"><span class="pre">rates_from_rate_matrix(matrix,</span> <span class="pre">n)</span></code></dt><dd><p>Extract flat off-diagonal rates from a full rate matrix.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-unit">
+<dt><code class="docutils literal notranslate"><span class="pre">unit(key,</span> <span class="pre">counter)</span></code></dt><dd><p>Uniform in [0,1) from a counter-based hash — thread-count independent.</p>
+</dd>
+</dl>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-gopichszabo"><span class="std std-ref">GopichSzabo</span></a></p></td>
+<td><p>Gopich-Szabo photon-by-photon likelihood engine.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-hmm"><span class="std std-ref">HMM</span></a></p></td>
+<td><p>Photon-by-photon Hidden Markov Model engine.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-hmmchannelmap"><span class="std std-ref">HmmChannelMap</span></a></p></td>
+<td><p>Routing-channel ids allocated by a state split.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-hmmconstraints"><span class="std std-ref">HmmConstraints</span></a></p></td>
+<td><p>Fixed entries of π, A and B for an <code class="docutils literal notranslate"><span class="pre">(n_states,</span> <span class="pre">p)</span></code> model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-hmmemissionspec"><span class="std std-ref">HmmEmissionSpec</span></a></p></td>
+<td><p>A per-state, per-stream emission specification over a micro-time axis.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-hmmeval"><span class="std std-ref">HmmEval</span></a></p></td>
+<td><p>One E-step’s sufficient statistics and score, for an external model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-hmmlifetimespectrum"><span class="std std-ref">HmmLifetimeSpectrum</span></a></p></td>
+<td><p>One state’s decay in one stream: <span class="math notranslate nohighlight">\(\sum_c a_c \exp(-t/\tau_c)\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-hmmmodel"><span class="std std-ref">HmmModel</span></a></p></td>
+<td><p>An <code class="docutils literal notranslate"><span class="pre">HMM</span></code> model (<span class="math notranslate nohighlight">\(\lambda = \{\pi, A, B\}\)</span>) plus diagnostics.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-hmmposterior"><span class="std std-ref">HmmPosterior</span></a></p></td>
+<td><p>Draws from the posterior over <span class="math notranslate nohighlight">\((\pi, A, B)\)</span>, plus diagnostics.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-hmmrestraints"><span class="std std-ref">HmmRestraints</span></a></p></td>
+<td><p>Scored priors for an <code class="docutils literal notranslate"><span class="pre">(n_states,</span> <span class="pre">p)</span></code> model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-hmmstatesidecar"><span class="std std-ref">HmmStateSidecar</span></a></p></td>
+<td><p>A decoded per-photon state assignment, persisted as a msgpack sidecar.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-hmmvb"><span class="std std-ref">HmmVB</span></a></p></td>
+<td><p>A variational posterior over <span class="math notranslate nohighlight">\((\pi, A, B)\)</span>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="gopichszabo">
+<span id="api-gopichszabo"></span><h3>GopichSzabo<a class="headerlink" href="#gopichszabo" title="Link to this heading">#</a></h3>
+<p>Gopich-Szabo photon-by-photon likelihood engine.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_valid</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code>()</p></td>
+<td><p>Total log-likelihood of all bursts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_colors</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_states</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">relaxation_times</span></code>()</p></td>
+<td><p>Relaxation times: -1/Re(lambda) for non-zero eigenvalues.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_scheme</span></code>()</p></td>
+<td><p>Set the kinetic scheme. rate_matrix is column-major (n*n), emission is row-major (n_states * n_colors). Returns false if the rate matrix is too degenerate to diagonalise.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">viterbi</span></code>()</p></td>
+<td><p>Viterbi decoding of a single burst.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1GopichSzabo.html">C++ page of GopichSzabo</a></p>
+</section>
+<section id="hmm">
+<span id="api-hmm"></span><h3>HMM<a class="headerlink" href="#hmm" title="Link to this heading">#</a></h3>
+<p>Photon-by-photon Hidden Markov Model engine.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">build_channel_map</span></code>()</p></td>
+<td><p>Allocate the routing-channel ids a state split will write.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">evaluate</span></code>()</p></td>
+<td><p>One E-step: log-likelihood, sufficient statistics and score.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">factory_model</span></code>()</p></td>
+<td><p>Build a reasonable initial model for EM (near-identity transitions, spread emission profiles).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ffbs_paths</span></code>()</p></td>
+<td><p>Draw whole trajectories from P(path | data) (forward filtering, backward sampling).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit</span></code>()</p></td>
+<td><p>Fit an <code class="docutils literal notranslate"><span class="pre">n_states</span></code> model, keeping the best of <code class="docutils literal notranslate"><span class="pre">n_restarts</span></code> runs.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code>()</p></td>
+<td><p>Per-photon posterior state probabilities.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_gap_slot</span></code>()</p></td>
+<td><p>Per-photon slot of <span class="math notranslate nohighlight">\(\Delta t\)</span> to the next photon; <code class="docutils literal notranslate"><span class="pre">-1</span></code> at each burst end.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_micro_time_bin_width_ns</span></code>()</p></td>
+<td><p>Width of one micro-time bin in ns, or 0 when it was never supplied.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_bursts</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_micro_bins</span></code>()</p></td>
+<td><p>Micro-time bins per stream; <code class="docutils literal notranslate"><span class="pre">1</span></code> for the stream-only alphabet.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_photons</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_source_photons</span></code>()</p></td>
+<td><p>Number of photons in the source <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> (0 when set through <code class="docutils literal notranslate"><span class="pre">set_bursts</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_streams</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_symbols</span></code>()</p></td>
+<td><p>Alphabet size the emission table must have: <code class="docutils literal notranslate"><span class="pre">n_streams</span> <span class="pre">*</span> <span class="pre">n_micro_bins</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_offsets</span></code>()</p></td>
+<td><p>CSR burst offsets, length <code class="docutils literal notranslate"><span class="pre">get_n_bursts()</span> <span class="pre">+</span> <span class="pre">1</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_photon_index</span></code>()</p></td>
+<td><p>Index in the source <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> of each photon in the CSR layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_streams</span></code>()</p></td>
+<td><p>Per-photon stream index (CSR values), length <code class="docutils literal notranslate"><span class="pre">get_n_photons()</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_unique_dt</span></code>()</p></td>
+<td><p>Sorted unique inter-photon gaps used to key the caches.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jitter_path</span></code>()</p></td>
+<td><p>Draw each photon’s state independently from its gamma row.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">occupancy</span></code>()</p></td>
+<td><p>Fraction of photons in each state.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">optimize</span></code>()</p></td>
+<td><p>Baum-Welch (EM) optimisation of an <code class="docutils literal notranslate"><span class="pre">HMM</span></code> model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">photon_states</span></code>()</p></td>
+<td><p>Spread a CSR-ordered decode over the full source photon range.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon_stream_index</span></code>()</p></td>
+<td><p>Per-photon stream index over the full source photon range. <code class="docutils literal notranslate"><span class="pre">HMM_UNASSIGNED</span></code> where no burst/stream claimed the photon.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">posterior</span></code>()</p></td>
+<td><p>Per-photon posterior state probabilities <span class="math notranslate nohighlight">\(\gamma\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sample</span></code>()</p></td>
+<td><p>Blocked Gibbs: draw from the posterior over <span class="math notranslate nohighlight">\((\pi, A, B)\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sample_paths</span></code>()</p></td>
+<td><p>Draw whole state trajectories from <span class="math notranslate nohighlight">\(P(\text{path} \mid \text{data})\)</span> (FFBS).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sample_states</span></code>()</p></td>
+<td><p>Draw each photon’s state independently from its <span class="math notranslate nohighlight">\(\gamma\)</span> row.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_bursts</span></code>()</p></td>
+<td><p>Load per-burst photon streams into the engine’s CSR layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_bursts_from_filter</span></code>()</p></td>
+<td><p>Convenience: build photon-stream data from a <code class="docutils literal notranslate"><span class="pre">BurstFilter</span></code>’s bursts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_bursts_from_tttr</span></code>()</p></td>
+<td><p>Build the engine’s photon-stream data directly from a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> and a set of bursts, classifying each photon into a stream.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_bursts_micro</span></code>()</p></td>
+<td><p>Load bursts on the product alphabet: stream × micro-time bin.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulate_bursts</span></code>()</p></td>
+<td><p>Monte-Carlo sample photon streams from a model along given time axes. The hidden chain is advanced tick-by-tick with the one-step <code class="docutils literal notranslate"><span class="pre">trans</span></code> matrix (exercises the exact <span class="math notranslate nohighlight">\(A^{\Delta t}\)</span> propagation).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">split_routing_channels</span></code>()</p></td>
+<td><p>Copy <code class="docutils literal notranslate"><span class="pre">src</span></code> with each photon’s routing channel replaced by the id <code class="docutils literal notranslate"><span class="pre">map</span></code> allocated for it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">state_sidecar</span></code>()</p></td>
+<td><p>Bundle a decode into the sidecar object (Path B).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">viterbi</span></code>()</p></td>
+<td><p>Most-likely hidden-state path per photon (Viterbi) plus ICL.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">viterbi_path</span></code>()</p></td>
+<td><p>Return (path, icl): per-photon Viterbi state path and ICL score.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1HMM.html">C++ page of HMM</a></p>
+</section>
+<section id="hmmchannelmap">
+<span id="api-hmmchannelmap"></span><h3>HmmChannelMap<a class="headerlink" href="#hmmchannelmap" title="Link to this heading">#</a></h3>
+<p>Routing-channel ids allocated by a state split.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">allocate</span></code>()</p></td>
+<td><p>Build a map from a bare list of source channels.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">channel_for</span></code>()</p></td>
+<td><p>Allocated id for a (stream, state) pair, or <code class="docutils literal notranslate"><span class="pre">-1</span></code> if out of range.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">channels</span></code></p></td>
+<td><p>Allocated id per (stream, state), row-major <code class="docutils literal notranslate"><span class="pre">[stream</span> <span class="pre">*</span> <span class="pre">n_states</span> <span class="pre">+</span> <span class="pre">state]</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">channels_np</span></code></p></td>
+<td><p>Allocated routing-channel ids as an (n_streams, n_states) array.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compressed_channels</span></code></p></td>
+<td><p>Compressed id each <code class="docutils literal notranslate"><span class="pre">used_channels</span></code> entry was moved to (<code class="docutils literal notranslate"><span class="pre">0..k-1</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compressed_for</span></code>()</p></td>
+<td><p>Compressed id for an original source channel, or <code class="docutils literal notranslate"><span class="pre">-1</span></code> if unknown.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_json</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">highest_channel</span></code>()</p></td>
+<td><p>Highest id the split will write; <code class="docutils literal notranslate"><span class="pre">-1</span></code> for an empty map.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_channel</span></code></p></td>
+<td><p>Largest id the target container’s record field can hold.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_states</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_streams</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">source_map</span></code></p></td>
+<td><p>{original source channel: compressed id} for the untouched photons.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_dict</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">used_channels</span></code></p></td>
+<td><p>Source routing-channel ids that were in use, ascending.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1HmmChannelMap.html">C++ page of HmmChannelMap</a></p>
+</section>
+<section id="hmmconstraints">
+<span id="api-hmmconstraints"></span><h3>HmmConstraints<a class="headerlink" href="#hmmconstraints" title="Link to this heading">#</a></h3>
+<p>Fixed entries of π, A and B for an <code class="docutils literal notranslate"><span class="pre">(n_states,</span> <span class="pre">p)</span></code> model.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fix_emission</span></code>()</p></td>
+<td><p>Pin one emission probability, e.g. a donor-only (dark acceptor) state.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fix_initial</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fix_transition</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fixed_obs</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fixed_prior</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fixed_trans</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_json_string</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">impose</span></code>()</p></td>
+<td><p>Impose the fixed entries on an already-normalised block.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_empty</span></code>()</p></td>
+<td><p>True when nothing is pinned.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_states</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_symbols</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json_string</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">validate</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1HmmConstraints.html">C++ page of HmmConstraints</a></p>
+</section>
+<section id="hmmemissionspec">
+<span id="api-hmmemissionspec"></span><h3>HmmEmissionSpec<a class="headerlink" href="#hmmemissionspec" title="Link to this heading">#</a></h3>
+<p>A per-state, per-stream emission specification over a micro-time axis.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">background</span></code></p></td>
+<td><p>Optional background shape per stream, <code class="docutils literal notranslate"><span class="pre">n_streams</span> <span class="pre">*</span> <span class="pre">n_micro_bins</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">background_fraction</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">build</span></code>()</p></td>
+<td><p>The emission table, <code class="docutils literal notranslate"><span class="pre">n_states</span> <span class="pre">*</span> <span class="pre">(n_streams</span> <span class="pre">*</span> <span class="pre">n_micro_bins)</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">build_np</span></code>()</p></td>
+<td><p>Emission table as (n_states, n_streams, n_micro_bins).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code></p></td>
+<td><p>Micro-time axis of the bins (ns): bin <code class="docutils literal notranslate"><span class="pre">k</span></code> covers <code class="docutils literal notranslate"><span class="pre">t0</span> <span class="pre">+</span> <span class="pre">k*dt</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_counts</span></code>()</p></td>
+<td><p>M-step: re-fit the parameters from expected counts, and rebuild.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">irf</span></code></p></td>
+<td><p>IRF pattern on the same axis; empty means no convolution (delta IRF).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">irf_center</span></code></p></td>
+<td><p>Gaussian IRF as <code class="docutils literal notranslate"><span class="pre">(centre,</span> <span class="pre">FWHM)</span></code> in ns — the analytic path.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">irf_fwhm</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_micro_bins</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_states</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_streams</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pattern</span></code></p></td>
+<td><p>Measured decay patterns, one per (state, stream); empty = unused.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sample_counts</span></code>()</p></td>
+<td><p>Gibbs counterpart of <code class="docutils literal notranslate"><span class="pre">fit_counts</span></code>: draw the parameters, and rebuild.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_background</span></code>()</p></td>
+<td><p>Set the background shape from any sequence, `n_streams * n_micro_bins`.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_irf</span></code>()</p></td>
+<td><p>Set the IRF from any sequence (list, tuple, NumPy array).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_model</span></code>()</p></td>
+<td><p>Write this spec’s table into `model.obs`, tagging its alphabet.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_pattern</span></code>()</p></td>
+<td><p>Use a measured decay pattern for one (state, stream).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_spectrum</span></code>()</p></td>
+<td><p>Set one (state, stream) decay; grows nothing, so the spec must be sized.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_stream_probability</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spectrum</span></code></p></td>
+<td><p>Decay per (state, stream), <code class="docutils literal notranslate"><span class="pre">n_states</span> <span class="pre">*</span> <span class="pre">n_streams</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stream_probability</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P(stream</span> <span class="pre">|</span> <span class="pre">state)</span></code>, <code class="docutils literal notranslate"><span class="pre">n_states</span> <span class="pre">*</span> <span class="pre">n_streams</span></code>; rows are normalised in <code class="docutils literal notranslate"><span class="pre">build()</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">t0</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tau_max</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tau_min</span></code></p></td>
+<td><p>Search box for the fitted lifetime, ns. A lifetime is positive and physically bounded, so a box is the honest form – and it is where a prior would attach if one is supplied later.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uniform</span></code>()</p></td>
+<td><p>A spec with flat stream splits and one mono-exponential decay everywhere.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1HmmEmissionSpec.html">C++ page of HmmEmissionSpec</a></p>
+</section>
+<section id="hmmeval">
+<span id="api-hmmeval"></span><h3>HmmEval<a class="headerlink" href="#hmmeval" title="Link to this heading">#</a></h3>
+<p>One E-step’s sufficient statistics and score, for an external model.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_obs</span></code></p></td>
+<td><p>Expected per-(state, symbol) counts, <code class="docutils literal notranslate"><span class="pre">n_states</span> <span class="pre">*</span> <span class="pre">n_symbols</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_obs_np</span></code>()</p></td>
+<td><p>Expected per-(state, symbol) counts as (n_states, n_symbols).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">loglik</span></code></p></td>
+<td><p>Marginal log-likelihood of the model under the loaded data.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">posterior_sd_analytic</span></code>()</p></td>
+<td><p>Closed-form posterior sd of (prior, trans, obs) — **a lower bound**.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prior_counts</span></code></p></td>
+<td><p>Expected initial-state counts, <code class="docutils literal notranslate"><span class="pre">n_states</span></code> (summed over bursts).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">score</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\partial \log L / \partial \theta\)</span>, packed as <code class="docutils literal notranslate"><span class="pre">[prior</span> <span class="pre">|</span> <span class="pre">trans</span> <span class="pre">|</span> <span class="pre">obs]</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">score_np</span></code>()</p></td>
+<td><p>Score split back into (prior, trans, obs) blocks.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_dict</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xi</span></code></p></td>
+<td><p>Expected one-tick transition counts, <code class="docutils literal notranslate"><span class="pre">n_states</span> <span class="pre">*</span> <span class="pre">n_states</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xi_np</span></code></p></td>
+<td><p>Expected one-tick transition counts as (n_states, n_states).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1HmmEval.html">C++ page of HmmEval</a></p>
+</section>
+<section id="hmmlifetimespectrum">
+<span id="api-hmmlifetimespectrum"></span><h3>HmmLifetimeSpectrum<a class="headerlink" href="#hmmlifetimespectrum" title="Link to this heading">#</a></h3>
+<p>One state’s decay in one stream: <span class="math notranslate nohighlight">\(\sum_c a_c \exp(-t/\tau_c)\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">amplitudes</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lifetimes</span></code></p></td>
+<td><p>ns; entries &lt;= 0 are ignored</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1HmmLifetimeSpectrum.html">C++ page of HmmLifetimeSpectrum</a></p>
+</section>
+<section id="hmmmodel">
+<span id="api-hmmmodel"></span><h3>HmmModel<a class="headerlink" href="#hmmmodel" title="Link to this heading">#</a></h3>
+<p>An <code class="docutils literal notranslate"><span class="pre">HMM</span></code> model (<span class="math notranslate nohighlight">\(\lambda = \{\pi, A, B\}\)</span>) plus diagnostics.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bic</span></code>()</p></td>
+<td><p>Bayesian information criterion <span class="math notranslate nohighlight">\(-2\log L + k\ln N_{phot}\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">converged</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">loglik</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">logpost</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loglik</span> <span class="pre">+</span> <span class="pre">log</span> <span class="pre">p(theta)</span></code> — the objective the fit actually climbed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_free</span></code>()</p></td>
+<td><p>Number of free parameters (used by BIC/ICL).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_iter</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_micro_bins</span></code></p></td>
+<td><p>Micro-time bins per stream; <code class="docutils literal notranslate"><span class="pre">1</span></code> for the stream-only alphabet.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_phot</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_states</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_states_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_streams</span></code>()</p></td>
+<td><p>Detection streams; equals <code class="docutils literal notranslate"><span class="pre">n_symbols()</span></code> unless a micro-time axis is set.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_streams_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_symbols</span></code>()</p></td>
+<td><p>Alphabet size — the width of <code class="docutils literal notranslate"><span class="pre">obs</span></code>, i.e. <code class="docutils literal notranslate"><span class="pre">n_streams</span> <span class="pre">*</span> <span class="pre">n_micro_bins</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_symbols_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">normalize</span></code>()</p></td>
+<td><p>Renormalise <code class="docutils literal notranslate"><span class="pre">prior</span></code> and the rows of <code class="docutils literal notranslate"><span class="pre">trans</span></code> and <code class="docutils literal notranslate"><span class="pre">obs</span></code> in place.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">obs</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">obs_micro_np</span></code></p></td>
+<td><p>Emission table as (n_states, n_streams, n_micro_bins).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">obs_np</span></code></p></td>
+<td><p>Emission table as (n_states, n_symbols).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prior</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prior_np</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_dict</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trans</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trans_np</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1HmmModel.html">C++ page of HmmModel</a></p>
+</section>
+<section id="hmmposterior">
+<span id="api-hmmposterior"></span><h3>HmmPosterior<a class="headerlink" href="#hmmposterior" title="Link to this heading">#</a></h3>
+<p>Draws from the posterior over <span class="math notranslate nohighlight">\((\pi, A, B)\)</span>, plus diagnostics.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diagnostics</span></code>()</p></td>
+<td><p>Worst split-Rhat and smallest ESS – the two numbers to check first.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">draw</span></code>()</p></td>
+<td><p>One draw’s parameter block (unrelabelled).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">draws</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[chain][draw][par]</span></code>, row-major, unrelabelled.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">draws_np</span></code></p></td>
+<td><p>All draws as (n_chains, n_draws, n_par) – unrelabelled, as sampled.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ess</span></code>()</p></td>
+<td><p>Split-chain effective sample size per parameter (relabelled draws).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval</span></code>()</p></td>
+<td><p>Equal-tailed credible interval as ((lo…), (hi…)) per block.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">loglik</span></code></p></td>
+<td><p>Log-likelihood of each draw, <code class="docutils literal notranslate"><span class="pre">[chain][draw]</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">loglik_np</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mean</span></code>()</p></td>
+<td><p>Posterior mean of every parameter, after canonical relabelling.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mean_model</span></code>()</p></td>
+<td><p>Posterior mean as (prior, trans, obs), canonically relabelled.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_chains</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_draws</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_par</span></code></p></td>
+<td><p>Parameters per draw: <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">+</span> <span class="pre">n*n</span> <span class="pre">+</span> <span class="pre">n*n_symbols</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_states</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_symbols</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quantile</span></code>()</p></td>
+<td><p>Posterior quantile <code class="docutils literal notranslate"><span class="pre">q</span></code> in [0,1], after canonical relabelling.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rhat</span></code>()</p></td>
+<td><p>Split- <span class="math notranslate nohighlight">\(\hat R\)</span> per parameter (relabelled draws; ArviZ <code class="docutils literal notranslate"><span class="pre">rhat(method=&quot;split&quot;)</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sd</span></code>()</p></td>
+<td><p>Posterior standard deviation, after canonical relabelling.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sd_model</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1HmmPosterior.html">C++ page of HmmPosterior</a></p>
+</section>
+<section id="hmmrestraints">
+<span id="api-hmmrestraints"></span><h3>HmmRestraints<a class="headerlink" href="#hmmrestraints" title="Link to this heading">#</a></h3>
+<p>Scored priors for an <code class="docutils literal notranslate"><span class="pre">(n_states,</span> <span class="pre">p)</span></code> model.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_pseudocounts</span></code>()</p></td>
+<td><p>Add the Dirichlet pseudo-counts to one block of raw expected counts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_obs</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_obs_np</span></code></p></td>
+<td><p>Emission-row Dirichlet concentrations as an (n, p) array.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_prior</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_trans</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_trans_np</span></code></p></td>
+<td><p>Transition-row Dirichlet concentrations as an (n, n) array.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decay_log_prior</span></code>()</p></td>
+<td><p>Log-density of the decay priors at <code class="docutils literal notranslate"><span class="pre">values</span></code> for one state; 0 when none set.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_json_string</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_flat</span></code>()</p></td>
+<td><p>True when nothing is restrained; MAP is then identical to MLE, bit for bit.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_prior</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sum</span> <span class="pre">(alpha</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">log</span> <span class="pre">theta</span></code> — the parameter-dependent log prior.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_states</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_symbols</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_alpha_obs</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_alpha_prior</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_alpha_trans</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_decay_prior</span></code>()</p></td>
+<td><p>Prior on a decay parameter, indexed by <code class="docutils literal notranslate"><span class="pre">(state,</span> <span class="pre">parameter)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sticky</span></code>()</p></td>
+<td><p>Diagonal-dominant transition restraint — states persist.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json_string</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1HmmRestraints.html">C++ page of HmmRestraints</a></p>
+</section>
+<section id="hmmstatesidecar">
+<span id="api-hmmstatesidecar"></span><h3>HmmStateSidecar<a class="headerlink" href="#hmmstatesidecar" title="Link to this heading">#</a></h3>
+<p>A decoded per-photon state assignment, persisted as a msgpack sidecar.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">channel_map</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">count_state</span></code>()</p></td>
+<td><p>Number of photons assigned to <code class="docutils literal notranslate"><span class="pre">state</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decoder</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;viterbi&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;jitter&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;ffbs&quot;</span></code> — how <code class="docutils literal notranslate"><span class="pre">states</span></code> was produced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_channel_map</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">indices_for_state</span></code>()</p></td>
+<td><p>Source photon indices assigned to `state`.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mask_for_state</span></code>()</p></td>
+<td><p>Mask selecting exactly the photons in <code class="docutils literal notranslate"><span class="pre">state</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td><p>Model the decode ran under.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_states</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_streams</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code></p></td>
+<td><p>Seed of the draw (meaningless for <code class="docutils literal notranslate"><span class="pre">&quot;viterbi&quot;</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_arrays</span></code>()</p></td>
+<td><p>Fill <code class="docutils literal notranslate"><span class="pre">states</span></code> and <code class="docutils literal notranslate"><span class="pre">streams</span></code> from plain arrays.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">states</span></code></p></td>
+<td><p>Per-photon state over the source photon range; <code class="docutils literal notranslate"><span class="pre">HMM_UNASSIGNED</span></code> for photons no burst/stream claimed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">states_np</span></code></p></td>
+<td><p>Per-photon state over the source range (255 = unassigned).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">streams</span></code></p></td>
+<td><p>Per-photon stream index over the same range, same sentinel.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">streams_np</span></code></p></td>
+<td><p>Per-photon stream index over the source range (255 = unassigned).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1HmmStateSidecar.html">C++ page of HmmStateSidecar</a></p>
+</section>
+<section id="hmmvb">
+<span id="api-hmmvb"></span><h3>HmmVB<a class="headerlink" href="#hmmvb" title="Link to this heading">#</a></h3>
+<p>A variational posterior over <span class="math notranslate nohighlight">\((\pi, A, B)\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_obs</span></code></p></td>
+<td><p>Posterior concentrations for emission rows <span class="math notranslate nohighlight">\(B_i\)</span>, row-major.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_prior</span></code></p></td>
+<td><p>Posterior concentration for the initial distribution <span class="math notranslate nohighlight">\(\pi\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_trans</span></code></p></td>
+<td><p>Posterior concentrations for transition rows <span class="math notranslate nohighlight">\(A_i\)</span>, row-major.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">converged</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">elbo</span></code></p></td>
+<td><p>Evidence lower bound at the returned posterior — Beal’s bound, the model-selection criterion.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">elbo_normalised</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loglik</span> <span class="pre">−</span> <span class="pre">ΣKL</span></code>, the value <code class="docutils literal notranslate"><span class="pre">elbo</span></code> reported before 2026-08-17 and the convergence variable of the iteration (<code class="docutils literal notranslate"><span class="pre">history</span></code> holds it per iteration). Equals <code class="docutils literal notranslate"><span class="pre">elbo</span> <span class="pre">+</span> <span class="pre">K(K−1)/2</span></code> nat up to the last update.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">history</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">elbo_normalised</span></code> per iteration (the convergence variable), for diagnostics.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">loglik</span></code></p></td>
+<td><p>Log-normaliser of the last E-step as the engine evaluates it — the geometric-mean weights with <span class="math notranslate nohighlight">\(\tilde A\)</span> ‘s rows normalised before the tick power (<code class="docutils literal notranslate"><span class="pre">HMM::evaluate</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">loglik_beal</span></code></p></td>
+<td><p>Data term of <code class="docutils literal notranslate"><span class="pre">elbo</span></code>: log-normaliser of the sub-stochastic forward pass at the returned posterior.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mean</span></code>()</p></td>
+<td><p>Posterior mean parameters, packaged as a model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_iter</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_micro_bins</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">std</span></code>()</p></td>
+<td><p>Marginal posterior standard deviations, packed as <code class="docutils literal notranslate"><span class="pre">[prior</span> <span class="pre">|</span> <span class="pre">trans</span> <span class="pre">|</span> <span class="pre">obs]</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1HmmVB.html">C++ page of HmmVB</a></p>
+</section>
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">HMM_DEFAULT_MAX_CHANNEL</span></code>, <code class="docutils literal notranslate"><span class="pre">HMM_UNASSIGNED</span></code>.</p>
+</section>
+<section id="containers-of-the-binding">
+<h2>Containers of the binding<a class="headerlink" href="#containers-of-the-binding" title="Link to this heading">#</a></h2>
+<p>Typed C++ vectors, maps and pairs that some calls take or return: <code class="docutils literal notranslate"><span class="pre">VectorHmmLifetimeSpectrum</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorUint8</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorVectorInt32</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorVectorInt64</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="fcs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Correlation and fluctuations</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="pda.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Photon distribution analysis</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gopichszabo">GopichSzabo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hmm">HMM</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hmmchannelmap">HmmChannelMap</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hmmconstraints">HmmConstraints</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hmmemissionspec">HmmEmissionSpec</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hmmeval">HmmEval</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hmmlifetimespectrum">HmmLifetimeSpectrum</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hmmmodel">HmmModel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hmmposterior">HmmPosterior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hmmrestraints">HmmRestraints</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hmmstatesidecar">HmmStateSidecar</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hmmvb">HmmVB</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#containers-of-the-binding">Containers of the binding</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/hmm.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

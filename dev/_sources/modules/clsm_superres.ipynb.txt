@@ -3,7 +3,22 @@
   {
    "cell_type": "markdown",
    "metadata": {},
-   "source": "# Super-resolution for CLSM: eSRRF, ISM, SOFISM and s\u00b2ISM\n\nEvery reconstruction in this notebook lives on `tttrlib.CLSMSuperRes`. They sharpen an image for genuinely different reasons, and knowing which is which decides what you can claim from a result:\n\n| Method | Exploits | Needs | Linear? |\n|---|---|---|---|\n| **eSRRF** | the *image* \u2014 gradients converge on an emitter | nothing else | no, can create structure |\n| **ISM (APR)** | the *detector* \u2014 each element sees a displaced PSF | an array detector | yes, photon-conserving |\n| **SOFISM** | the *emitters* \u2014 independent blinking | array **and** fluctuations | no, a cumulant |\n| **s\u00b2ISM** | a *PSF model* \u2014 joint inversion over axial planes | array and a PSF | no, iterative ML |\n\nReferences: eSRRF \u2014 [Laine *et al.*, Nat. Methods 20, 1949 (2023)](https://doi.org/10.1038/s41592-023-02057-w), ported from [NanoJ-eSRRF](https://github.com/HenriquesLab/NanoJ-eSRRF). ISM and focus-ISM \u2014 [Tortarolo *et al.*, Nat. Commun. 13, 7929 (2022)](https://doi.org/10.1038/s41467-022-35333-y), ported from [BrightEyes-ISM](https://github.com/VicidominiLab/BrightEyes-ISM). SOFISM \u2014 [Sroda *et al.*, Optica 7, 1308 (2020)](https://doi.org/10.1364/OPTICA.399600). s\u00b2ISM \u2014 [Zunino *et al.*, Nat. Photonics (2025)](https://doi.org/10.1038/s41566-025-01695-0).\n\nThe narrative guide is [Super-resolution: eSRRF, ISM, SOFISM and s\u00b2ISM](../superres-guide.rst)."
+   "source": [
+    "# Super-resolution for CLSM: eSRRF, ISM, SOFISM and s\u00b2ISM\n",
+    "\n",
+    "Every reconstruction in this notebook lives on `tttrlib.CLSMSuperRes`. They sharpen an image for genuinely different reasons, and knowing which is which decides what you can claim from a result:\n",
+    "\n",
+    "| Method | Exploits | Needs | Linear? |\n",
+    "|---|---|---|---|\n",
+    "| **eSRRF** | the *image* \u2014 gradients converge on an emitter | nothing else | no, can create structure |\n",
+    "| **ISM (APR)** | the *detector* \u2014 each element sees a displaced PSF | an array detector | yes, photon-conserving |\n",
+    "| **SOFISM** | the *emitters* \u2014 independent blinking | array **and** fluctuations | no, a cumulant |\n",
+    "| **s\u00b2ISM** | a *PSF model* \u2014 joint inversion over axial planes | array and a PSF | no, iterative ML |\n",
+    "\n",
+    "References: eSRRF \u2014 [Laine *et al.*, Nat. Methods 20, 1949 (2023)](https://doi.org/10.1038/s41592-023-02057-w), ported from [NanoJ-eSRRF](https://github.com/HenriquesLab/NanoJ-eSRRF). ISM (pixel reassignment) \u2014 [Castello *et al.*, Nat. Methods 16, 175 (2019)](https://doi.org/10.1038/s41592-018-0291-9), and focus-ISM \u2014 [Tortarolo *et al.*, Nat. Commun. 13, 7723 (2022)](https://doi.org/10.1038/s41467-022-35333-y), both, ported from [BrightEyes-ISM](https://github.com/VicidominiLab/BrightEyes-ISM). SOFISM \u2014 [Sroda *et al.*, Optica 7, 1308 (2020)](https://doi.org/10.1364/OPTICA.399600). s\u00b2ISM \u2014 [Zunino *et al.*, Nat. Photonics (2025)](https://doi.org/10.1038/s41566-025-01695-0).\n",
+    "\n",
+    "The narrative guide is [Super-resolution: eSRRF, ISM, SOFISM and s\u00b2ISM](../superres-guide.rst)."
+   ]
   },
   {
    "cell_type": "code",

@@ -19,7 +19,7 @@
 <meta name="description" content="The analysis of signals by correlation functions is a common approach to study fluctuations signal time evolutions. Fluorescence correlation spectroscopy (FCS), a relatively old technique, original..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Correlators &#8212; tttrlib v0.27.0</title>
+    <title>Correlators &#8212; tttrlib v0.27.0a1</title>
   
   
   
@@ -56,7 +56,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../_static/documentation_options.js?v=3b7790a3"></script>
+    <script src="../_static/documentation_options.js?v=7e87338b"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -78,11 +78,11 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Fluorescence correlation spectroscopy" href="fcs.html" />
-    <link rel="prev" title="Modules" href="index.html" />
+    <link rel="next" title="Fluorescence decay and lifetime analysis" href="decay.html" />
+    <link rel="prev" title="Topic notebooks" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.27.0" />
+  <meta name="docsearch:version" content="0.27.0a1" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -154,8 +154,8 @@
       
     
     
-    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0 - Home"/>
-    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
   
   
 </a></div>
@@ -171,36 +171,36 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../getting-started.html">
     Getting started
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../quickstart.html">
-    Quickstart
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../languages.html">
-    tttrlib in your language
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Python API reference
   </a>
 </li>
 
@@ -213,183 +213,8 @@
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="index.html">
-    Modules
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../auto_examples/index.html">
-    Example Gallery
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../troubleshooting.html">
-    Troubleshooting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../support.html">
-    Support
+  <a class="nav-link dropdown-item nav-internal" href="../languages.html">
+    tttrlib in your language
   </a>
 </li>
 
@@ -402,43 +227,8 @@
 
 
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../changes.html">
-    Version 0.27
+  <a class="nav-link dropdown-item nav-internal" href="../about.html">
+    Help and project
   </a>
 </li>
 
@@ -546,183 +336,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../getting-started.html">
     Getting started
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../quickstart.html">
-    Quickstart
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../languages.html">
-    tttrlib in your language
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="index.html">
-    Modules
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
   </a>
 </li>
 
@@ -735,29 +364,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../troubleshooting.html">
-    Troubleshooting
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Python API reference
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../support.html">
-    Support
+  <a class="nav-link nav-internal" href="../languages.html">
+    tttrlib in your language
   </a>
 </li>
 
@@ -770,43 +385,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../changes.html">
-    Version 0.27
+  <a class="nav-link nav-internal" href="../about.html">
+    Help and project
   </a>
 </li>
 
@@ -881,38 +461,83 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="tttr.html">12.1. TTTR files</a></li>
-
-
-
-
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Correlators</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fcs.html">Fluorescence correlation spectroscopy</a></li>
-<li class="toctree-l1"><a class="reference internal" href="decay.html">Fluorescence decay and lifetime analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="imaging.html">14.1. Imaging</a></li>
-
-
-
-
-
-
-
-
-
-<li class="toctree-l1"><a class="reference internal" href="imaging_mle.html">14.11. Polarization resolved lifetime MLE</a></li>
-<li class="toctree-l1"><a class="reference internal" href="single-molecule.html">13.1. Burst Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="pda.html">13.3. Photon distribution analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hmm_bva.html">Dynamic FRET: HMM and BVA</a></li>
-<li class="toctree-l1"><a class="reference internal" href="features.html">13.2. Fluorescence intensity analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ics.html">14.12. Image correlation spectroscopy</a></li>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../workflows.html">Which guide do I need?</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Photons, files and tables</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../tttr-core.html">Photon streams: read, select, join, write</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../file-formats.html">TTTR File Formats and Conversion</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../formats/index.html">File formats, one page each</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../formats/picoquant-ptu.html">PicoQuant PTU (<code class="docutils literal notranslate"><span class="pre">.ptu</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/picoquant-ht3.html">PicoQuant HT3 (<code class="docutils literal notranslate"><span class="pre">.ht3</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/becker-hickl-spc.html">Becker &amp; Hickl SPC (<code class="docutils literal notranslate"><span class="pre">.spc</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/photon-hdf5.html">Photon-HDF5 (<code class="docutils literal notranslate"><span class="pre">.h5,</span> <span class="pre">.hdf5</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/zeiss-confocor3.html">Zeiss ConfoCor3 (<code class="docutils literal notranslate"><span class="pre">.raw</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/single-molecule-sm.html">Single-molecule (SM) (<code class="docutils literal notranslate"><span class="pre">.sm</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/photonscore-lincam.html">Photonscore LINCam (<code class="docutils literal notranslate"><span class="pre">.photons</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/brighteyes-ttm.html">BrightEyes-TTM (<code class="docutils literal notranslate"><span class="pre">.ttr</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/flim-labs-stt1.html">FLIM LABS time tagger (<code class="docutils literal notranslate"><span class="pre">.bin</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/pto.html">PTO — the PhoTon cOntainer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/pto-mfdb.html">PTO.MFDB — the MMFDB profile of the photon container</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../saving-tables.html">Tables: DataStore, CSV and HDF5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../detector-setup.html">Detectors and excitation windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../alex-alternation-fold.html">Folding the µs-ALEX alternation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../live-analysis.html">Analysis during the measurement</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Single molecules</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../burst-analysis.html">Burst search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../burst-pipeline.html">Burst tables: the pipeline and the photon-wise fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../accurate-fret.html">Accurate FRET efficiencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pda-guide.html">Photon distribution analysis (PDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hmm-bva.html">Dynamic FRET: HMM and BVA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hmm-state-decoding.html">HMM state decoding: distributions, not winner-takes-all</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Decays and correlations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../fit-guide.html">Fitting fluorescence decays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tac-linearization.html">Linearizing micro times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fcs-correlation.html">Correlation: FCS, FCCS and filtered FCS</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Images</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../clsm-flim-guide.html">Images: intensity, lifetime and phasor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../superres-guide.html">Super-resolution: eSRRF, ISM, SOFISM and s²ISM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../localization-guide.html">Image Localization</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../simulator-guide.html">Photon-simulation guide (smFRET / MFD)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../numerical-kernels.html">General numerical tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pipelines.html">Pipelines: reproducible data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Drop-in plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Theory and notebooks</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Topic notebooks</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Correlators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="decay.html">Fluorescence decay and lifetime analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clsm_superres.html">Super-resolution for CLSM: eSRRF, ISM, SOFISM and s²ISM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="single-molecule.html">Single molecule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">Fluorescence intensity analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hmm_bva.html">Dynamic FRET: HMM and BVA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../streaming_tutorial.html">Streaming / Real-Time Analysis with tttrlib</a></li>
+</ul>
+</details></li>
 </ul>
 </div>
 </nav></div>
         <div class="sidebar-primary-item">
 
   <div class="tocsection sourcelink">
-    <a href="../_sources/modules/correlation.ipynb.txt">
+    <a href="../_sources/modules/correlation.rst.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
@@ -955,7 +580,10 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Modules</a></li>
+    <li class="breadcrumb-item"><a href="../user_guide.html" class="nav-link">User guide</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Topic notebooks</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Correlators</span></li>
   </ul>
@@ -974,24 +602,45 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="Correlators">
-<h1>Correlators<a class="headerlink" href="#Correlators" title="Link to this heading">#</a></h1>
-<p>The analysis of signals by correlation functions is a common approach to study fluctuations signal time evolutions. Fluorescence correlation spectroscopy (FCS), a relatively old technique, originally introduced by Elson, Magde, and Webb in the early seventies, correlation functions are computed for fluorescence signals and the obtained correlation functions are analyzed to recover kinetic information, e.g. on molecular kinetics or diffusion :cite:<code class="docutils literal notranslate"><span class="pre">elson201340,Elson1974,magde1972</span></code>.</p>
-<p>The normalized cross-correlation function of the signal <span class="math notranslate nohighlight">\(S_A\)</span> and the signal <span class="math notranslate nohighlight">\(S_B\)</span> that were registered by channel <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>, respectively, is:</p>
+  <section id="correlators">
+<h1>Correlators<a class="headerlink" href="#correlators" title="Link to this heading">#</a></h1>
+<p>The analysis of signals by correlation functions is a common approach to study fluctuations signal time evolutions.
+Fluorescence correlation spectroscopy (FCS), a relatively old technique, originally introduced by Elson, Magde, and
+Webb in the early seventies, correlation functions are computed for fluorescence signals and the obtained
+correlation functions are analyzed to recover kinetic information, e.g. on molecular kinetics or diffusion
+<span class="bibtex-citation" id="id1">[<a class="reference internal" href="../zreferences.html#id66" title="Elliot L Elson. 40 years of fcs: how it all began. Methods in enzymology, 518:1–10, 2013.">Els13</a>, <a class="reference internal" href="../zreferences.html#id67" title="Elliot L Elson and Douglas Magde. Fluorescence correlation spectroscopy. i. conceptual basis and theory. Biopolymers: Original Research on Biomolecules, 13(1):1–27, 1974.">EM74</a>, <a class="reference internal" href="../zreferences.html#id68" title="Douglas Magde, Elliot Elson, and Watt W Webb. Thermodynamic fluctuations in a reacting system—measurement by fluorescence correlation spectroscopy. Physical Review Letters, 29(11):705, 1972.">MEW72</a>]</span>.</p>
+<p>The normalized cross-correlation function of the signal <span class="math notranslate nohighlight">\(S_A\)</span> and the signal <span class="math notranslate nohighlight">\(S_B\)</span> that were registered by
+channel <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>, respectively, is:</p>
 <div class="math notranslate nohighlight">
 \[G_{AB} (t_{c}) = \frac{\langle S_A(t) S_B (t+t_c) \rangle}{\langle S_A(t) \rangle \langle S_B(t) \rangle}.\]</div>
-<p>Here, <span class="math notranslate nohighlight">\(t\)</span> is the time and <span class="math notranslate nohighlight">\(t_c\)</span> is the correlation time (lag time). If <span class="math notranslate nohighlight">\(A=B\)</span> then <span class="math notranslate nohighlight">\(G_{AB}(t_c)\)</span> is a auto correlation function . If <span class="math notranslate nohighlight">\(A \neq B\)</span> then <span class="math notranslate nohighlight">\(G_{AB}(t_c)\)</span> is a cross-correlation function.</p>
-<p>Computed auto (FCS) and cross-correlation functions (FCCS) can be analyzed to derive rate constants of interest. FCS and FCCS can provide a dynamic pattern or “fingerprint” of a probed specimen. FCS can be combined with FRET :cite:<code class="docutils literal notranslate"><span class="pre">slaughter2004single,torres2007measuring</span></code> to cover structural fluctuations over a time range of nanoseconds to seconds and study conformational dynamics of biomolecules, complex formation, folding and catalysis
-cite:<code class="docutils literal notranslate"><span class="pre">johnson2006calmodulin,price2011fret,price2010detecting,slaughter2004single,slaughter2005single,slaughter2005conformational,gurunathan2010fret,levitus2010relaxation,al2005fluorescence,torres2007measuring</span></code>. Practical aspects of FRET-FCS were reviewed in detail in :cite:<code class="docutils literal notranslate"><span class="pre">felekyan2013analyzing</span></code>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">tttrlib</span></code> implements fast and accurate algorithms for cross-correlation over arbitrary time lags for photon timestamps registered in an asynchronous photon counting mode. The cross-correlation algorithms are commonly used in physics or biophysics for techniques such as fluorescence correlation spectroscopy (FCS) but can be used for other analysis.</p>
-<p>The algorithms can handels computing cross-correlation over log-spaced to covering several orders of magnitude for <a class="reference external" href="https://aip.scitation.org/doi/10.1063/1.1946088">full correlations</a> from picoseconds to seconds. The algorithms are implemented in C/C++ are are outlined in more detail in:</p>
+<p>Here, <span class="math notranslate nohighlight">\(t\)</span> is the time and <span class="math notranslate nohighlight">\(t_c\)</span> is the correlation time (lag time). If <span class="math notranslate nohighlight">\(A=B\)</span> then <span class="math notranslate nohighlight">\(G_{AB}(t_c)\)</span> is an autocorrelation
+function. If <span class="math notranslate nohighlight">\(A \neq B\)</span> then <span class="math notranslate nohighlight">\(G_{AB}(t_c)\)</span> is a cross-correlation function.</p>
+<p>Computed auto (FCS) and cross-correlation functions (FCCS) can be analyzed to derive rate
+constants of interest. FCS and FCCS can provide a dynamic pattern or “fingerprint” of a probed specimen.
+FCS can be combined with FRET <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../zreferences.html#id7" title="Brian D Slaughter, Michael W Allen, Jay R Unruh, Ramona J Bieber Urbauer, and Carey K Johnson. Single-molecule resonance energy transfer and fluorescence correlation spectroscopy of calmodulin in solution. The Journal of Physical Chemistry B, 108(29):10388–10397, 2004.">SAU+04</a>, <a class="reference internal" href="../zreferences.html#id13" title="Tedman Torres and Marcia Levitus. Measuring conformational dynamics: a new fcs-fret approach. The Journal of Physical Chemistry B, 111(25):7392–7400, 2007.">TL07</a>]</span> to cover
+structural fluctuations over a time range of nanoseconds to seconds and study
+conformational dynamics of biomolecules, complex formation, folding and catalysis <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../zreferences.html#id5" title="Wajih Al-Soufi, Belén Reija, Mercedes Novo, Suren Felekyan, Ralf Kühnemuth, and Claus AM Seidel. Fluorescence correlation spectroscopy, a tool to investigate supramolecular dynamics: inclusion complexes of pyronines with cyclodextrin. Journal of the American Chemical Society, 127(24):8775–8784, 2005.">ASRN+05</a>, <a class="reference internal" href="../zreferences.html#id39" title="Kaushik Gurunathan and Marcia Levitus. Fret fluctuation spectroscopy of diffusing biopolymers: contributions of conformational dynamics and translational diffusion. The Journal of Physical Chemistry B, 114(2):980–986, 2010.">GL10</a>, <a class="reference internal" href="../zreferences.html#id8" title="Carey K Johnson. Calmodulin, conformational states, and calcium signaling. a single-molecule perspective. Biochemistry, 45(48):14233–14246, 2006.">Joh06</a>, <a class="reference internal" href="../zreferences.html#id6" title="Marcia Levitus. Relaxation kinetics by fluorescence correlation spectroscopy: determination of kinetic parameters in the presence of fluorescent impurities. The journal of physical chemistry letters, 1(9):1346–1350, 2010.">Lev10</a>, <a class="reference internal" href="../zreferences.html#id9" title="E Shane Price, Marek Aleksiejew, and Carey K Johnson. Fret-fcs detection of intralobe dynamics in calmodulin. The Journal of Physical Chemistry B, 115(29):9320–9326, 2011.">PAJ11</a>, <a class="reference internal" href="../zreferences.html#id12" title="E Shane Price, Matthew S DeVore, and Carey K Johnson. Detecting intramolecular dynamics and multiple forster resonance energy transfer states by fluorescence correlation spectroscopy. The Journal of Physical Chemistry B, 114(17):5895–5902, 2010.">PDJ10</a>, <a class="reference internal" href="../zreferences.html#id7" title="Brian D Slaughter, Michael W Allen, Jay R Unruh, Ramona J Bieber Urbauer, and Carey K Johnson. Single-molecule resonance energy transfer and fluorescence correlation spectroscopy of calmodulin in solution. The Journal of Physical Chemistry B, 108(29):10388–10397, 2004.">SAU+04</a>, <a class="reference internal" href="../zreferences.html#id10" title="Brian D Slaughter, Ramona J Bieber-Urbauer, and Carey K Johnson. Single-molecule tracking of sub-millisecond domain motion in calmodulin. The Journal of Physical Chemistry B, 109(26):12658–12662, 2005.">SBUJ05</a>, <a class="reference internal" href="../zreferences.html#id11" title="Brian D Slaughter, Jay R Unruh, Michael W Allen, Ramona J Bieber Urbauer, and Carey K Johnson. Conformational substates of calmodulin revealed by single-pair fluorescence resonance energy transfer: influence of solution conditions and oxidative modification. Biochemistry, 44(10):3694–3707, 2005.">SUA+05</a>, <a class="reference internal" href="../zreferences.html#id13" title="Tedman Torres and Marcia Levitus. Measuring conformational dynamics: a new fcs-fret approach. The Journal of Physical Chemistry B, 111(25):7392–7400, 2007.">TL07</a>]</span>. Practical aspects of FRET-FCS were reviewed in detail in <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../zreferences.html#id4" title="Suren Felekyan, Hugo Sanabria, Stanislav Kalinin, Ralf Kühnemuth, and Claus AM Seidel. Analyzing förster resonance energy transfer with fluctuation algorithms. Methods in enzymology, 519:39–85, 2013.">FSK+13</a>]</span>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tttrlib</span></code> implements fast and accurate algorithms for cross-correlation over
+arbitrary time lags for photon timestamps registered in an asynchronous
+photon counting mode. The cross-correlation algorithms are commonly used in physics or
+biophysics for techniques such as fluorescence correlation spectroscopy (FCS) but can be
+used for other analysis.</p>
+<p>The algorithms compute cross-correlations over logarithmically spaced lag times that cover
+several orders of magnitude for <a class="reference external" href="https://aip.scitation.org/doi/10.1063/1.1946088">full correlations</a>
+from picoseconds to seconds. The algorithms are implemented in C++ and are outlined in
+more detail in:</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://opg.optica.org/oe/fulltext.cfm?uri=oe-11-26-3583&amp;id=78223">Wahl et al., Opt.Express</a></p></li>
 <li><p><a class="reference external" href="https://aip.scitation.org/doi/10.1063/1.1946088">Felekyan et al., Rev.Sci.Inst.(2005)</a></p></li>
 <li><p><a class="reference external" href="https://opg.optica.org/ol/abstract.cfm?uri=ol-31-6-829">Laurence et al., Opt.Lett (2006)</a></p></li>
 </ul>
-<p>The described algorithms were modified to account for arbitrary (non-integer) weights for facilitating the implementation of <a class="reference external" href="https://aip.scitation.org/doi/10.1063/1.1863399">lifetime</a> or <a class="reference external" href="https://chemistry-europe.onlinelibrary.wiley.com/doi/10.1002/cphc.201100897">filtered correlations</a>.</p>
-<p>Correlation functions can be analyzed by dedicated open tools such as <a class="reference external" href="https://github.com/fluorescence-tools/chisurf/">ChiSurf</a>, <a class="reference external" href="https://github.com/FCS-analysis/PyCorrFit">PyCorrFit</a>, <a class="reference external" href="https://github.com/fluorescence-tools/pam">PAM</a>, or generic curve analysis software.</p>
+<p>The described algorithms were modified to account for arbitrary (non-integer) weights for
+facilitating the implementation of <a class="reference external" href="https://aip.scitation.org/doi/10.1063/1.1863399">lifetime</a> or
+<a class="reference external" href="https://chemistry-europe.onlinelibrary.wiley.com/doi/10.1002/cphc.201100897">filtered correlations</a>.</p>
+<p>Correlation functions can be analyzed by dedicated open tools
+such as <a class="reference external" href="https://github.com/fluorescence-tools/chisurf/">ChiSurf</a>,
+<a class="reference external" href="https://github.com/FCS-analysis/PyCorrFit">PyCorrFit</a>, <a class="reference external" href="https://github.com/fluorescence-tools/pam">PAM</a>,
+or generic curve analysis software.</p>
 </section>
 
 
@@ -1010,15 +659,15 @@ cite:<code class="docutils literal notranslate"><span class="pre">johnson2006cal
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Modules</p>
+        <p class="prev-next-title">Topic notebooks</p>
       </div>
     </a>
     <a class="right-next"
-       href="fcs.html"
+       href="decay.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Fluorescence correlation spectroscopy</p>
+        <p class="prev-next-title">Fluorescence decay and lifetime analysis</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1036,7 +685,7 @@ cite:<code class="docutils literal notranslate"><span class="pre">johnson2006cal
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="../_sources/modules/correlation.ipynb.txt">
+    <a href="../_sources/modules/correlation.rst.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>

@@ -11,7 +11,7 @@ The example provides a unified framework that includes:
 1. **Native tttrlib burst detection** using both sliding window and CUSUM/SPRT algorithms
 2. **Automatic GMM-based burst classification** for unsupervised burst identification
 3. **Manual Gaussian fitting** for user-controlled burst selection and parameter tuning
-4. **ALEX configuration support** with dual-channel (green/red) analysis
+4. **Two colours** (green/red), as the proximity ratio of every burst
 5. **Comprehensive visualization** and data export capabilities
 
 This example is designed to replicate and extend the functionality of the
@@ -19,9 +19,8 @@ ChiSurf burst_selection plugin using only tttrlib and standard Python libraries.
 
 Data Requirements
 -----------------
-- Brick-Mic ALEX HDF5 files (included in tttr-data package)
-- Uses routing channels: 0 = green photons, 1 = red photons
-- Compatible with PIE (Pulsed Interleaved Excitation) data
+- A freely diffusing DNA sample from the tttrlib test data
+- Uses routing channels: 0 and 8 = green photons, 1 and 9 = red photons
 
 Key Methods Demonstrated
 ------------------------
@@ -33,6 +32,7 @@ Key Methods Demonstrated
 
 import json
 import os
+import tempfile
 import time
 from datetime import datetime
 from collections import OrderedDict
@@ -205,7 +205,7 @@ class GaussianMixtureHistogramFitter:
 def load_tttr_data(file_path: str) -> tttrlib.TTTR:
     """Load TTTR data with proper error handling."""
     try:
-        tttr = tttrlib.TTTR(file_path, 'PHOTON-HDF5')
+        tttr = tttrlib.TTTR(file_path)
         if len(tttr) == 0:
             raise RuntimeError(f"No photons loaded from {file_path}. File may be empty or path incorrect.")
         print(f"Loaded {len(tttr)} photons from {os.path.basename(file_path)}")
@@ -290,13 +290,13 @@ def extract_burst_properties(tttr: tttrlib.TTTR, bursts: Union[np.ndarray, tuple
     burst_data = []
     
     for i, (start, end) in enumerate(burst_ranges):
-        burst_photons = tttr[start:end]
+        burst_photons = tttr[start:end + 1]
         duration = (burst_photons.macro_times[-1] - burst_photons.macro_times[0]) * tttr.header.macro_time_resolution
         count_rate = len(burst_photons) / duration if duration > 0 else 0
         
         # Channel analysis (two-color configuration: green and red)
-        green_photons = len(burst_photons.get_selection_by_channel([0]))
-        red_photons = len(burst_photons.get_selection_by_channel([1]))
+        green_photons = len(burst_photons.get_selection_by_channel([0, 8]))
+        red_photons = len(burst_photons.get_selection_by_channel([1, 9]))
         total_photons = green_photons + red_photons
         
         # Calculate Proximity Ratio (E*) = red / (green + red)
@@ -508,11 +508,11 @@ def visualize_burst_analysis(tttr: tttrlib.TTTR, burst_properties: pd.DataFrame,
     plt.show()
 
 
-def export_results(burst_properties: pd.DataFrame, output_folder: str = "burst_results",
+def export_results(burst_properties: pd.DataFrame, output_folder: Optional[str] = None,
                  filename: str = "burst_analysis"):
     """Export burst analysis results to various formats."""
     
-    output_path = Path(output_folder)
+    output_path = Path(output_folder or tempfile.mkdtemp())
     output_path.mkdir(exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     base_filename = f"{filename}_{timestamp}"
@@ -562,7 +562,7 @@ def main():
             "Please set TTTRLIB_DATA to point to your tttr-data directory."
         )
     
-    data_path = data_root / "hdf" / "Brick-Mic" / "DNA_Alexa488-ATTO543-10sec" / "test80basic_0.h5"
+    data_path = data_root / "bh" / "bh_spc132_sm_dna" / "m000.spc"
     
     print(f"Loading data from: {data_path}")
     
@@ -599,13 +599,11 @@ def main():
         print("="*80)
         gauss_results = manual_gaussian_fit(burst_properties, parameter='proximity_ratio', n_components=3)
         
-        # Step 5: Visualization (commented out for faster execution - uncomment to enable)
+        # Step 5: Visualization
         print("\n" + "="*80)
         print("STEP 5: VISUALIZATION")
         print("="*80)
-        print("Skipping visualization for faster execution...")
-        # Uncomment the following line to enable visualization:
-        # visualize_burst_analysis(tttr, burst_properties, gmm_results=None, gauss_results=gauss_results)
+        visualize_burst_analysis(tttr, burst_properties, gmm_results=None, gauss_results=gauss_results)
         
         # Step 6: Export results
         print("\n" + "="*80)

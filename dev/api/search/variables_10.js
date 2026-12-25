@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['p0_0',['p0',['../structtttrlib_1_1BayesianBlocksBurstSettings.html#ab48bd5fdd033bdf6e5951401d80a4404',1,'tttrlib::BayesianBlocksBurstSettings']]],
+  ['pad_5fphotons_1',['pad_photons',['../structtttrlib_1_1BayesianBlocksBurstSettings.html#af0f3c4eb025924345efc8ce367b6d8c3',1,'tttrlib::BayesianBlocksBurstSettings']]],
+  ['parameters_2',['parameters',['../structDecayFitOutcome.html#a5b549f326a31327e6160c3cb984259ac',1,'DecayFitOutcome::parameters'],['../structDecayFitLinkedOutcome.html#a6fc3ccf20cec9e6ae8456dadd223db97',1,'DecayFitLinkedOutcome::parameters'],['../structDecayFitBatchOutcome.html#a31f566caf497a9a11f47fbc9831560f9',1,'DecayFitBatchOutcome::parameters']]],
+  ['parameters_5fschema_3',['parameters_schema',['../structtttrlib_1_1FileFormat.html#aa8f8ba9ff92b41ccf6ebdc6342f70901',1,'tttrlib::FileFormat']]],
+  ['params_4',['params',['../structtttrlib_1_1BurstMLFitResult.html#a454bb27d56191d958c1c1a270daaab58',1,'tttrlib::BurstMLFitResult']]],
+  ['params_5fschema_5',['params_schema',['../structtttrlib__container__v1.html#a7d3cbcfa7233619058b37432d844437a',1,'tttrlib_container_v1::params_schema'],['../structtttrlib__decay__fit__v1.html#ad998eb59db91a6caebac0c1a2ee5895f',1,'tttrlib_decay_fit_v1::params_schema'],['../structtttrlib__burst__search__v1.html#adb155904de5464b9b96ab08072186f3d',1,'tttrlib_burst_search_v1::params_schema'],['../structtttrlib__decay__prior__v1.html#a4e98db239bcc97b7baa202b7a85bfedf',1,'tttrlib_decay_prior_v1::params_schema']]],
+  ['parent_6',['parent',['../structtttrlib_1_1MaxTreeNode.html#abbfd172fb35e1c013ed3589d4142ab07',1,'tttrlib::MaxTreeNode']]],
+  ['path_7',['path',['../structtttrlib_1_1PluginRecord.html#a0fee954a4c65270f9d2fa7f7e04ad16e',1,'tttrlib::PluginRecord::path'],['../structpto_1_1LinkInfo.html#a03f176cb1ed277a6f8aa468fd4e352fb',1,'pto::LinkInfo::path'],['../structpto_1_1LinkCheck.html#ae73dedaf520459ad378aa5688a12b63d',1,'pto::LinkCheck::path']]],
+  ['pattern_8',['pattern',['../structtttrlib_1_1HmmEmissionSpec.html#a77059b39efff7929fc027952049dd0e3',1,'tttrlib::HmmEmissionSpec']]],
+  ['patterns_9',['patterns',['../structtttrlib__fit__problem__v1.html#ae6b3a4df9ab22afafc22776dcb9dcbab',1,'tttrlib_fit_problem_v1::patterns'],['../classDecayFitProblem.html#a1f3f3cd5f347c7b8f5ceb4f93c5b59f0',1,'DecayFitProblem::patterns']]],
+  ['per_5fchannel_10',['per_channel',['../structtttrlib_1_1BocpdBurstSettings.html#aae01ddf568d120d56665729ec37eaa55',1,'tttrlib::BocpdBurstSettings::per_channel'],['../structtttrlib_1_1KalmanBurstSettings.html#a72b25e3b41fde7fb25f87f0974ffd5a4',1,'tttrlib::KalmanBurstSettings::per_channel']]],
+  ['per_5fmolecule_5fskip_11',['per_molecule_skip',['../structtttrlib_1_1SimIntegrator.html#a7d59f466ce7561ad5a0a0e36f624113f',1,'tttrlib::SimIntegrator']]],
+  ['perimeter_12',['perimeter',['../structtttrlib_1_1ConvexHull2D.html#aba1a899b5b7ad830a129ef047bd96f55',1,'tttrlib::ConvexHull2D']]],
+  ['pf_13',['pF',['../classPda.html#aa87c2674bbfcbd283ab32d3b77d5c847',1,'Pda']]],
+  ['phase_14',['phase',['../structtttrlib_1_1ProgressEvent.html#a7e4575b9d215d300353c703f84c14a1e',1,'tttrlib::ProgressEvent']]],
+  ['pixel_5fdy_15',['pixel_dy',['../classtttrlib_1_1SimScanner.html#add5160f4f457ae7a1f5d6676823c372c',1,'tttrlib::SimScanner']]],
+  ['pixel_5fresolution_5fum_16',['pixel_resolution_um',['../structCLSMImageInfo.html#a2ec9d9057e4bde08e26582dae3053d37',1,'CLSMImageInfo']]],
+  ['pos_17',['pos',['../structtttrlib_1_1SimRngState.html#ac5b2bc8edece871cb70903f68564ace1',1,'tttrlib::SimRngState']]],
+  ['prior_5fcount_18',['prior_count',['../structtttrlib_1_1BocpdBurstSettings.html#a6a5608f5c6a14055fd79bef7f174cd2c',1,'tttrlib::BocpdBurstSettings']]],
+  ['prior_5fcounts_19',['prior_counts',['../structtttrlib_1_1HmmEval.html#a805c887a20284aa365a3e6321d9143a8',1,'tttrlib::HmmEval']]],
+  ['prior_5fduration_20',['prior_duration',['../structtttrlib_1_1BocpdBurstSettings.html#a7073af541471112dc6f88c6385c40a2f',1,'tttrlib::BocpdBurstSettings']]],
+  ['priors_21',['priors',['../classDecayFitConstraints.html#a36fd2e5d38bcc93aca0fd0f9f70fba35',1,'DecayFitConstraints']]],
+  ['problem_22',['problem',['../structDecayFitContext.html#adba113ad75eac4aeb1e0a8bdea4ae983',1,'DecayFitContext']]],
+  ['provider_23',['provider',['../structtttrlib_1_1AlgorithmDescriptor.html#afd809becf9e2dee3acc29f4bddd5d9ed',1,'tttrlib::AlgorithmDescriptor']]],
+  ['pulsed_5fexc_24',['pulsed_exc',['../classtttrlib_1_1SimMicrotimeEncoder.html#a91db9a3a47c9f67c279f5ff9f5115c52',1,'tttrlib::SimMicrotimeEncoder']]]
+];

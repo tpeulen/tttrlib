@@ -20,7 +20,7 @@ Measured on this machine (2026-08-16, three seeds per point, 5 s stream
 ~2.5 M photons each, lag window ddT = 2 clocks = 75 ns effective span):
 
 =========== ============= ==============
-true        fitted (3-seed mean)  error
+true        fitted (mean) error
 =========== ============= ==============
 200 ns      155 ns        22 %
 500 ns      396 ns        21 %
@@ -51,7 +51,8 @@ Method and provenance as in ``plot_fdc_2d.py``: Ishii & Tahara, J. Phys.
 Chem. B 117(39), 11414-11422 and 11423-11432 (2013), doi:10.1021/jp406861u,
 doi:10.1021/jp406864e; Kondo et al., Proc. Natl. Acad. Sci. USA 116(23),
 11247-11252 (2019), doi:10.1073/pnas.1821207116 — the µs-ms single-molecule
-application whose acquisition geometry this example imitates.
+application whose acquisition geometry this example imitates. Full runtime up to 20
+minutes, depending on the computer; the numbers above regenerate from the fixed seeds.
 """
 
 import matplotlib.pyplot as plt

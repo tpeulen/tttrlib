@@ -1,0 +1,872 @@
+.. _api_reference_decay:
+
+Fluorescence decays
+===================
+
+Decay models, priors, convolution, phasors, pattern fits and linearization.
+
+Functions
+---------
+
+.. _api-add_pile_up_to_model:
+
+``add_pile_up_to_model(model, decay, repetition_rate, instrument_dead_time, measurement_time, pile_up_model="coates", start=0, stop=-1)``
+   Add a pile-up distortion to the model function.
+
+.. _api-blind_irf_estimate:
+
+``blind_irf_estimate(data, n_samples, n_channels, dt=1.0, rl_iterations=500, regularization=3, sg_window=11, sg_order=3)``
+   Estimate IRF from fluorescence decay data via blind deconvolution.
+
+.. _api-blind_irf_estimate_array:
+
+``blind_irf_estimate_array(blind_irf_data, dt=1.0, rl_iterations=500, regularization=3, sg_window=11, sg_order=3)``
+   Response function of every channel estimated from the decays alone; one column per channel, same shape out.
+
+.. _api-decay_fit23_model_curve:
+
+``decay_fit23_model_curve(param, irf, bg, dt, corrections, model)``
+   The model of ``fit23`` for ``[tau, gamma, r0, rho]``, parallel then perpendicular.
+
+.. _api-decay_fit_default_links:
+
+``decay_fit_default_links(name, n=0)``
+   Link vector holding every parameter the registry marks ``fixed_default``.
+
+.. _api-decay_fit_is_registered:
+
+``decay_fit_is_registered(name)``
+   Whether ``name`` is already a registered fit, without registering the built-ins first.
+
+.. _api-decay_fit_names:
+
+``decay_fit_names()``
+   Names of every registered fit model.
+
+.. _api-decay_fit_parameter_names:
+
+``decay_fit_parameter_names(name, n=0)``
+   Parameter-slot names of ``name``, in flattened order.
+
+.. _api-decay_fit_result_names:
+
+``decay_fit_result_names(name, n=0)``
+   Result-column names of ``name``, in flattened order.
+
+.. _api-decay_fit_setup_names:
+
+``decay_fit_setup_names(name)``
+   Setup-slot names of ``name``, in flattened order.
+
+.. _api-decay_fit_setup_vector:
+
+``decay_fit_setup_vector(name, values_json="{}")``
+   Build ``name's`` flat setup vector from named values.
+
+.. _api-decay_pattern_fit:
+
+``decay_pattern_fit(data, patterns, mode, reg_strength=0.0, max_iter=200, tol=1e-8)``
+   Fit non-negative amplitudes of N fixed patterns against ``data``.
+
+.. _api-default_links:
+
+``default_links(name, n=None, free=None)``
+   Build a link vector holding everything the registry marks fixed.
+
+.. _api-dfa_convolve:
+
+``dfa_convolve(rates, weights, irf, n_bins, shift_bins, method)``
+   Periodic decay of a rate spectrum convolved with a response, which may be shifted by a fraction of a bin.
+
+.. _api-dfa_convolved_decay:
+
+``dfa_convolved_decay(rates, weights, irf, n_bins, shift_bins)``
+   ``dfa_convolve`` with the method chosen by the library.
+
+.. _api-dfa_periodic_decay:
+
+``dfa_periodic_decay(rates, weights, n_bins)``
+   Decay of a rate spectrum under periodic excitation, rates per bin.
+
+.. _api-dfa_vv_vh_convolved:
+
+``dfa_vv_vh_convolved(kd, pd, kf, pf, ka, pa, r0, g, irf, n_bins, shift_bins, method)``
+   ``dfa_vv_vh_decay`` convolved with the response function.
+
+.. _api-dfa_vv_vh_decay:
+
+``dfa_vv_vh_decay(kd, pd, kf, pf, ka, pa, r0, g, n_bins)``
+   Parallel and perpendicular decay for spectra of donor, FRET and rotation rates.
+
+.. _api-discriminate_small_amplitudes:
+
+``discriminate_small_amplitudes(lifetime_spectrum, amplitude_threshold)``
+   Threshold the amplitudes
+
+.. _api-fconv:
+
+``fconv(fit, irf, x, start=0, stop=-1, dt=1.0)``
+   Convolve lifetime spectrum with instrument response (fast convolution, low repetition rate).
+
+.. _api-fconv_cs_time_axis:
+
+``fconv_cs_time_axis(inplace_output, time_axis, instrument_response_function, lifetime_spectrum, convolution_start=0, convolution_stop=-1)``
+   Compute the fluorescence decay for a lifetime spectrum and a instrument response function.
+
+.. _api-fconv_per:
+
+``fconv_per(fit, irf, x, period, start=0, stop=-1, dt=1.0)``
+   Convolve lifetime spectrum with instrument response (fast convolution, high repetition rate).
+
+.. _api-fconv_per_cs:
+
+``fconv_per_cs(fit, irf, x, period, conv_stop=-1, stop=-1, dt=1.0)``
+   Convolve lifetime spectrum - fast convolution, high repetition rate, with convolution stop.
+
+.. _api-fconv_per_cs_2ch:
+
+``fconv_per_cs_2ch(fit0, fit1, x0, x1, lamp0, lamp1, numexp, stop, n_points, period, conv_stop, dt)``
+   Two-channel periodic convolution (as fconv\_per\_cs) for a pair of detection channels that share the same set of lifetimes (e.g. the parallel and perpendicular channels of a polarisation-resolved decay).
+
+.. _api-fconv_per_cs_jacobian:
+
+``fconv_per_cs_jacobian(fit, jacobian, irf, x, period, time_shift=0.0, conv_stop=-1, stop=-1, dt=1.0)``
+   Model curve and its exact derivatives, in one pass.
+
+.. _api-fconv_per_cs_time_axis:
+
+``fconv_per_cs_time_axis(model, time_axis, irf, lifetime_spectrum, convolution_start=0, convolution_stop=-1, period=100.0)``
+   Compute the fluorescence decay for a lifetime spectrum and a instrument response function considering periodic excitation.
+
+.. _api-fconv_per_simd:
+
+``fconv_per_simd(fit, irf, x, period, start=0, stop=-1, dt=1.0)``
+   Convolve lifetime spectrum with instrument response (fast convolution, high repetition rate), SIMD optimized version.
+
+.. _api-fconv_ref:
+
+``fconv_ref(fit, irf, x, tauref, start=0, stop=-1, dt=1.0)``
+   Convolve lifetime spectrum - fast convolution with reference compound decay.
+
+.. _api-fconv_simd:
+
+``fconv_simd(fit, irf, x, start=0, stop=-1, dt=1.0)``
+   Convolve lifetime spectrum with instrument response (fast convolution, SIMD optimized for large lifetime spectra).
+
+.. _api-fit_image:
+
+``fit_image(fit, problem, cube, x0, constraints, min_counts=1)``
+   Fit every pixel of an image stack, masking the ones with too few photons.
+
+.. _api-fit_linked:
+
+``fit_linked(model, prototype, data_matrix, n_rows, n_cols, x0, constraints, max_iterations=0)``
+   Fit many measurements together, with parameters shared between them.
+
+.. _api-fit_names:
+
+``fit_names()``
+   Names of every registered decay fit.
+
+.. _api-install_plugin_decay_fits:
+
+``install_plugin_decay_fits()``
+   Accept decay fit models from plugins.
+
+.. _api-parameter_vector:
+
+``parameter_vector(name, n=None, **values)``
+   Build a model's flat parameter vector from its registry schema.
+
+.. _api-rescale:
+
+``rescale(fit, decay, start=0, stop=-1)``
+   Scale model function to the data (old version).
+
+.. _api-rescale_w:
+
+``rescale_w(fit, decay, w_sq, start=0, stop=-1)``
+   Scale model function to the data (with weights).
+
+.. _api-rescale_w_bg:
+
+``rescale_w_bg(fit, decay, w_sq, bg, start=0, stop=-1)``
+   Scale the model function to the data considering weights and background.
+
+.. _api-result_names:
+
+``result_names(name, n=None)``
+   Column names of a model's flat result vector, in order.
+
+.. _api-results_as_dict:
+
+``results_as_dict(name, results, n=None)``
+   Name a flat result vector's columns.
+
+.. _api-sconv:
+
+``sconv(fit, irf, model, start=0, stop=-1)``
+   Convolve fluorescence decay curve with irf.
+
+.. _api-setup_vector:
+
+``setup_vector(name, **values)``
+   Build a model's flat setup vector from its registry schema.
+
+.. _api-shift_lamp:
+
+``shift_lamp(lamp, lampsh, ts=0.0, out_value=0.0)``
+   shift instrumnet response function
+
+Classes
+-------
+
+.. list-table::
+   :widths: 30 70
+
+   * - :ref:`BetaPrior <api-BetaPrior>`
+     - Beta on the open unit interval — for fractions and mixing ratios.
+   * - :ref:`DecayFit2 <api-DecayFit2>`
+     - An owning, value-semantic handle on a fit model.
+   * - :ref:`DecayFitBatchOutcome <api-DecayFitBatchOutcome>`
+     - What a batch of fits produced; all arrays are row-major.
+   * - :ref:`DecayFitConstraints <api-DecayFitConstraints>`
+     - Which parameters are fitted, which are held, and which move together.
+   * - :ref:`DecayFitLinkedOutcome <api-DecayFitLinkedOutcome>`
+     - What a linked batch produced — one joint fit over many measurements.
+   * - :ref:`DecayFitNExp <api-DecayFitNExp>`
+     - General bounded multi-exponential reconvolution by Poisson maximum likelihood.
+   * - :ref:`DecayFitNExpOptions <api-DecayFitNExpOptions>`
+     - Controls the bounded multi-exponential Poisson reconvolution fit.
+   * - :ref:`DecayFitNExpResult <api-DecayFitNExpResult>`
+     - Result of one profiled multi-exponential Poisson fit.
+   * - :ref:`DecayFitOutcome <api-DecayFitOutcome>`
+     - What one fit produced.
+   * - :ref:`DecayFitPrior <api-DecayFitPrior>`
+     - Log-density of one scalar parameter, and the bounds it implies.
+   * - :ref:`DecayFitProblem <api-DecayFitProblem>`
+     - The measurement a decay model is fitted to.
+   * - :ref:`ExponentialPrior <api-ExponentialPrior>`
+     - Exponential on :math:`x \ge loc` — a decaying preference for small values.
+   * - :ref:`FitNExp <api-FitNExp>`
+     - Bounded multi-exponential reconvolution by Poisson maximum likelihood.
+   * - :ref:`GammaPrior <api-GammaPrior>`
+     - Gamma with shape ``alpha`` and rate ``beta``, shifted by ``loc``.
+   * - :ref:`HalfNormalPrior <api-HalfNormalPrior>`
+     - Half-normal on :math:`x \ge loc` — a soft positivity prior.
+   * - :ref:`LogNormalPrior <api-LogNormalPrior>`
+     - Log-normal on :math:`x > 0` — the natural prior for a rate or a lifetime.
+   * - :ref:`NormalPrior <api-NormalPrior>`
+     - Gaussian :math:`\mathcal{N}(\mu, \sigma^2)` — the Tikhonov/ridge prior.
+   * - :ref:`PatternFitResult <api-PatternFitResult>`
+     - Result of a pattern-mixture fit.
+   * - :ref:`ProductPrior <api-ProductPrior>`
+     - Product of independent priors on the same parameter.
+   * - :ref:`TruncatedNormalPrior <api-TruncatedNormalPrior>`
+     - Gaussian restricted to ``[lb, ub]``.
+   * - :ref:`UniformPrior <api-UniformPrior>`
+     - Flat inside ``[lb, ub]``, impossible outside — a bound, expressed as a prior.
+
+.. _api-BetaPrior:
+
+BetaPrior
+~~~~~~~~~
+
+Beta on the open unit interval — for fractions and mixing ratios.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``kind``\ ()
+     - Serialisation tag; must match the Python implementation's ``kind``.
+   * - ``lnpdf``\ ()
+     - Log prior density at ``x``, or ``-inf`` outside the support.
+   * - ``mode``\ ()
+     - Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.
+   * - ``support``\ ()
+     - Hard ``(lower, upper)`` support, handed to the optimiser as box bounds. Smooth unbounded priors return ``(-inf, +inf)`` and act through ``residuals`` instead.
+   * - ``to_json``\ ()
+     - State dict, ``kind`` plus the distribution parameters.
+
+`C++ page of BetaPrior <../api/classBetaPrior.html>`__
+
+.. _api-DecayFit2:
+
+DecayFit2
+~~~~~~~~~
+
+An owning, value-semantic handle on a fit model.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``evaluate``\ ()
+     - Score ``parameters`` without optimising.
+   * - ``fit``\ ()
+     - Optimise from ``parameters``.
+   * - ``fit_linked``\ ()
+     - Fit every row together, with parameters shared between rows.
+   * - ``fit_many``\ ()
+     - Fit every row of ``data_matrix``, each independently.
+   * - ``lnprob``\ ()
+     - Log posterior at ``parameters`` — log likelihood plus log prior.
+   * - ``model_curve``\ ()
+     - The model curve at ``parameters``, with no reference to the data.
+   * - ``n_parameters``\ ()
+     -
+   * - ``n_results``\ ()
+     -
+   * - ``name``\ ()
+     - Registry key of the wrapped model.
+   * - ``supports_gradient``\ ()
+     -
+   * - ``supports_lnprob``\ ()
+     -
+   * - ``supports_model_curve``\ ()
+     - Whether ``model_curve`` is available for this model.
+
+`C++ page of DecayFit2 <../api/classDecayFit2.html>`__
+
+.. _api-DecayFitBatchOutcome:
+
+DecayFitBatchOutcome
+~~~~~~~~~~~~~~~~~~~~
+
+What a batch of fits produced; all arrays are row-major.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``objective``
+     - One objective per row.
+   * - ``parameters``
+     - ``n_rows * n_parameters`` fitted parameters.
+   * - ``results``
+     - ``n_rows * n_results`` results.
+
+`C++ page of DecayFitBatchOutcome <../api/structDecayFitBatchOutcome.html>`__
+
+.. _api-DecayFitConstraints:
+
+DecayFitConstraints
+~~~~~~~~~~~~~~~~~~~
+
+Which parameters are fitted, which are held, and which move together.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``all_free``\ ()
+     - All parameters free.
+   * - ``code``\ ()
+     - Link code of slot ``i``, treating an absent vector as all-free.
+   * - ``from_fixed_mask``\ ()
+     - Translate a legacy boolean mask (non-zero meaning fixed).
+   * - ``from_json``\ ()
+     -
+   * - ``get_json``\ ()
+     -
+   * - ``is_fixed``\ ()
+     -
+   * - ``link``
+     - One entry per parameter slot; empty means "everything free".
+   * - ``prior``\ ()
+     - Prior on slot ``i``, or null.
+   * - ``priors``
+     - Optional prior per parameter slot; entries may be null.
+   * - ``set_json``\ ()
+     -
+   * - ``set_prior_json``\ ()
+     -
+   * - ``to_json``\ ()
+     -
+
+`C++ page of DecayFitConstraints <../api/classDecayFitConstraints.html>`__
+
+.. _api-DecayFitLinkedOutcome:
+
+DecayFitLinkedOutcome
+~~~~~~~~~~~~~~~~~~~~~
+
+What a linked batch produced — one joint fit over many measurements.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``converged``
+     - Whether the optimiser met its tolerance rather than hitting the limit.
+   * - ``iterations``
+     - Joint objective evaluations.
+   * - ``n_variables``
+     - Number of values actually searched over, after links and fixing.
+   * - ``objective``
+     - The joint objective actually minimised: the sum over rows, plus priors.
+   * - ``parameters``
+     - ``n_rows * n_parameters`` fitted parameters, row-major and expanded, so a linked value appears in every row that shares it.
+   * - ``results``
+     - ``n_rows * n_results`` results, harvested per row at the joint optimum.
+   * - ``row_objective``
+     - Objective of each row at the optimum.
+
+`C++ page of DecayFitLinkedOutcome <../api/structDecayFitLinkedOutcome.html>`__
+
+.. _api-DecayFitNExp:
+
+DecayFitNExp
+~~~~~~~~~~~~
+
+General bounded multi-exponential reconvolution by Poisson maximum likelihood.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``fit``\ ()
+     -
+   * - ``fit_batch_flat``\ ()
+     - Fit a row-major matrix without per-row model allocation in the returned value. n\_cols must equal irf.size() or 2\*irf.size().
+   * - ``fit_batch_flat_buffers``\ ()
+     - numpy-buffer overload: takes raw array pointers so Python can pass NumPy arrays directly (zero-copy) instead of boxing every element through a std::vector conversion. Output layout is the same as fit\_batch\_flat.
+   * - ``fit_buffers``\ ()
+     - numpy-buffer overload of fit(): the language binding passes array buffers directly (single copy each), avoiding the per-element Python list <-> std::vector marshalling that dominates a single small fit.
+   * - ``fit_fixed_lifetimes``\ ()
+     - Profile amplitudes by EM with every supplied lifetime held fixed. Fixed lifetimes must lie within the configured tau bounds; out-of-range values are rejected rather than silently clamped. This avoids constructing a mask at language-binding call sites and guarantees that no coordinate-search work is performed.
+   * - ``fit_fixed_lifetimes_buffers``\ ()
+     - numpy-buffer overload of ``fit_fixed_lifetimes()``.
+
+`C++ page of DecayFitNExp <../api/classDecayFitNExp.html>`__
+
+.. _api-DecayFitNExpOptions:
+
+DecayFitNExpOptions
+~~~~~~~~~~~~~~~~~~~
+
+Controls the bounded multi-exponential Poisson reconvolution fit.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``convolution_stop``
+     -
+   * - ``coordinate_grid_intervals``
+     - Number of log-spaced starting points for the per-lifetime global search. Higher is more robust against local minima but linearly slower; each visible basin is still Brent-refined. 24 is the robust default; a well-conditioned 1-2 exponential fit with a decent initial guess is typically fine at 8 (about 1.7x faster).
+   * - ``dt``
+     -
+   * - ``em_tolerance``
+     -
+   * - ``include_model``
+     -
+   * - ``initial_background_fraction``
+     -
+   * - ``lifetime_tolerance``
+     -
+   * - ``likelihood_tolerance``
+     -
+   * - ``max_em_iterations``
+     -
+   * - ``max_outer_iterations``
+     -
+   * - ``period``
+     -
+   * - ``tail_start``
+     - Tail-fit start channel. When >= 0 the fit is a tail fit: each exponential component is a pure decay ``exp(-(i - tail_start)*dt/tau)`` from ``tail_start`` (no IRF reconvolution — the IRF argument is ignored for the shape), and channels before ``tail_start`` are excluded from the likelihood. This is the standard approach for FRET sensitised-emission decays, whose rise/prompt is not a simple instrument response. -1 (the default) keeps the normal reconvolution fit.
+   * - ``tau_max``
+     -
+   * - ``tau_min``
+     -
+
+`C++ page of DecayFitNExpOptions <../api/structDecayFitNExpOptions.html>`__
+
+.. _api-DecayFitNExpResult:
+
+DecayFitNExpResult
+~~~~~~~~~~~~~~~~~~
+
+Result of one profiled multi-exponential Poisson fit.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``amplitudes``
+     -
+   * - ``background_amplitude``
+     -
+   * - ``converged``
+     -
+   * - ``em_iterations``
+     -
+   * - ``lifetimes``
+     -
+   * - ``model``
+     -
+   * - ``negative_log_likelihood``
+     -
+   * - ``outer_iterations``
+     -
+   * - ``photon_count``
+     -
+
+`C++ page of DecayFitNExpResult <../api/structDecayFitNExpResult.html>`__
+
+.. _api-DecayFitOutcome:
+
+DecayFitOutcome
+~~~~~~~~~~~~~~~
+
+What one fit produced.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``objective``
+     - The objective at the optimum — also ``results[0]`` for every model.
+   * - ``parameters``
+     - Fitted parameters, ``n_parameters`` long.
+   * - ``results``
+     - Results per ``results_schema``, ``n_results`` long.
+
+`C++ page of DecayFitOutcome <../api/structDecayFitOutcome.html>`__
+
+.. _api-DecayFitPrior:
+
+DecayFitPrior
+~~~~~~~~~~~~~
+
+Log-density of one scalar parameter, and the bounds it implies.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``from_json``\ ()
+     - Rebuild a prior from a ``to_json()`` / Python ``get_state()`` payload.
+   * - ``from_json_string``\ ()
+     -
+   * - ``get_json``\ ()
+     -
+   * - ``kOutsideSupportResidual``\ ()
+     - Convert a string or number to a floating point number, if possible.
+   * - ``kind``\ ()
+     - Serialisation tag; must match the Python implementation's ``kind``.
+   * - ``kinds``\ ()
+     -
+   * - ``kinds_table``\ ()
+     -
+   * - ``lnpdf``\ ()
+     - Log prior density at ``x``, or ``-inf`` outside the support.
+   * - ``mode``\ ()
+     - Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.
+   * - ``register_kind``\ ()
+     -
+   * - ``residuals``\ ()
+     - Residual entries appended to the data residuals for MAP fitting.
+   * - ``support``\ ()
+     - Hard ``(lower, upper)`` support, handed to the optimiser as box bounds. Smooth unbounded priors return ``(-inf, +inf)`` and act through ``residuals`` instead.
+   * - ``to_json``\ ()
+     - State dict, ``kind`` plus the distribution parameters.
+
+`C++ page of DecayFitPrior <../api/classDecayFitPrior.html>`__
+
+.. _api-DecayFitProblem:
+
+DecayFitProblem
+~~~~~~~~~~~~~~~
+
+The measurement a decay model is fitted to.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``background``
+     - Background/scatter pattern, sized like ``irf``. Not normalised here — a model normalises it the way its own objective requires.
+   * - ``background_count``
+     - Expected background photons of this decay (background rate x duration), or 0.
+   * - ``background_of``\ ()
+     - Start of channel ``c`` 's background, whether shared or per-channel.
+   * - ``data``
+     - Experimental histogram, ``n_channels * n_bins``, channel-major.
+   * - ``dt``
+     - Width of one micro-time bin, in the same unit as the model's lifetimes.
+   * - ``fit_start``
+     - First bin of each channel included in the objective.
+   * - ``fit_stop``
+     - One past the last bin of each channel included in the objective; negative means "to the end of the channel".
+   * - ``from_json``\ ()
+     - Restore the scalar fields written by ``to_json``.
+   * - ``get_json``\ ()
+     -
+   * - ``irf``
+     - Instrument response, either ``n_bins`` (shared by every channel) or ``n_channels * n_bins`` (one per channel). Both are accepted because a polarisation-resolved setup may or may not have measured the two detectors' responses separately; ``irf_is_per_channel()`` reports which.
+   * - ``irf_is_per_channel``\ ()
+     - True when ``irf`` holds one response per channel rather than one shared.
+   * - ``irf_of``\ ()
+     - Start of channel ``c`` 's IRF, whether shared or per-channel.
+   * - ``is_valid``\ ()
+     - True when the arrays are sized consistently enough to fit.
+   * - ``model``
+     - Model evaluated at the parameters of the last ``fit()`` or ``evaluate()``, sized and laid out exactly like ``data``.
+   * - ``n_bins``
+     - Number of micro-time bins per channel.
+   * - ``n_channels``
+     - Number of detection channels. Stored, never inferred from a size.
+   * - ``patterns``
+     - Additional fixed reference patterns, each sized like ``irf``.
+   * - ``require_valid``\ ()
+     - Throw ``std::invalid_argument`` describing the first inconsistency.
+   * - ``reset_model``\ ()
+     - Size ``model`` to ``data`` and zero it.
+   * - ``set_data``\ ()
+     - Replace the data with a new decay of the same shape.
+   * - ``set_json``\ ()
+     -
+   * - ``setup``
+     - Construction/correction inputs, flat, in the order given by the model's ``setup`` entry in the registry (``fit_setup`` category).
+   * - ``start_bin``\ ()
+     - First bin included in the objective, clamped into range.
+   * - ``stop_bin``\ ()
+     - One past the last bin included in the objective, clamped into range.
+   * - ``str``\ ()
+     -
+   * - ``to_json``\ ()
+     - Describe the problem (not its arrays) as JSON, for provenance records.
+   * - ``total_size``\ ()
+     - Total number of samples, ``n_channels * n_bins``.
+   * - ``validation_error``\ ()
+     - Reason the problem cannot be fitted, or an empty string.
+
+`C++ page of DecayFitProblem <../api/classDecayFitProblem.html>`__
+
+.. _api-ExponentialPrior:
+
+ExponentialPrior
+~~~~~~~~~~~~~~~~
+
+Exponential on :math:`x \ge loc` — a decaying preference for small values.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``kind``\ ()
+     - Serialisation tag; must match the Python implementation's ``kind``.
+   * - ``lnpdf``\ ()
+     - Log prior density at ``x``, or ``-inf`` outside the support.
+   * - ``mode``\ ()
+     - Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.
+   * - ``support``\ ()
+     - Hard ``(lower, upper)`` support, handed to the optimiser as box bounds. Smooth unbounded priors return ``(-inf, +inf)`` and act through ``residuals`` instead.
+   * - ``to_json``\ ()
+     - State dict, ``kind`` plus the distribution parameters.
+
+`C++ page of ExponentialPrior <../api/classExponentialPrior.html>`__
+
+.. _api-FitNExp:
+
+FitNExp
+~~~~~~~
+
+Bounded multi-exponential reconvolution by Poisson maximum likelihood.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``fit_many``\ ()
+     - Fit a matrix of decays (one row per decay) in batch.
+   * - ``fit_map``\ ()
+     - Fit every pixel of a decay image stack.
+
+.. _api-GammaPrior:
+
+GammaPrior
+~~~~~~~~~~
+
+Gamma with shape ``alpha`` and rate ``beta``, shifted by ``loc``.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``kind``\ ()
+     - Serialisation tag; must match the Python implementation's ``kind``.
+   * - ``lnpdf``\ ()
+     - Log prior density at ``x``, or ``-inf`` outside the support.
+   * - ``mode``\ ()
+     - Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.
+   * - ``support``\ ()
+     - Hard ``(lower, upper)`` support, handed to the optimiser as box bounds. Smooth unbounded priors return ``(-inf, +inf)`` and act through ``residuals`` instead.
+   * - ``to_json``\ ()
+     - State dict, ``kind`` plus the distribution parameters.
+
+`C++ page of GammaPrior <../api/classGammaPrior.html>`__
+
+.. _api-HalfNormalPrior:
+
+HalfNormalPrior
+~~~~~~~~~~~~~~~
+
+Half-normal on :math:`x \ge loc` — a soft positivity prior.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``kind``\ ()
+     - Serialisation tag; must match the Python implementation's ``kind``.
+   * - ``lnpdf``\ ()
+     - Log prior density at ``x``, or ``-inf`` outside the support.
+   * - ``mode``\ ()
+     - Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.
+   * - ``residuals``\ ()
+     - Residual entries appended to the data residuals for MAP fitting.
+   * - ``support``\ ()
+     - Hard ``(lower, upper)`` support, handed to the optimiser as box bounds. Smooth unbounded priors return ``(-inf, +inf)`` and act through ``residuals`` instead.
+   * - ``to_json``\ ()
+     - State dict, ``kind`` plus the distribution parameters.
+
+`C++ page of HalfNormalPrior <../api/classHalfNormalPrior.html>`__
+
+.. _api-LogNormalPrior:
+
+LogNormalPrior
+~~~~~~~~~~~~~~
+
+Log-normal on :math:`x > 0` — the natural prior for a rate or a lifetime.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``kind``\ ()
+     - Serialisation tag; must match the Python implementation's ``kind``.
+   * - ``lnpdf``\ ()
+     - Log prior density at ``x``, or ``-inf`` outside the support.
+   * - ``mode``\ ()
+     - Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.
+   * - ``residuals``\ ()
+     - Residual entries appended to the data residuals for MAP fitting.
+   * - ``support``\ ()
+     - Hard ``(lower, upper)`` support, handed to the optimiser as box bounds. Smooth unbounded priors return ``(-inf, +inf)`` and act through ``residuals`` instead.
+   * - ``to_json``\ ()
+     - State dict, ``kind`` plus the distribution parameters.
+
+`C++ page of LogNormalPrior <../api/classLogNormalPrior.html>`__
+
+.. _api-NormalPrior:
+
+NormalPrior
+~~~~~~~~~~~
+
+Gaussian :math:`\mathcal{N}(\mu, \sigma^2)` — the Tikhonov/ridge prior.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``kind``\ ()
+     - Serialisation tag; must match the Python implementation's ``kind``.
+   * - ``lnpdf``\ ()
+     - Log prior density at ``x``, or ``-inf`` outside the support.
+   * - ``mode``\ ()
+     - Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.
+   * - ``residuals``\ ()
+     - Exactly :math:`(x-\mu)/\sigma` — the closed form of the generic deviance.
+   * - ``to_json``\ ()
+     - State dict, ``kind`` plus the distribution parameters.
+
+`C++ page of NormalPrior <../api/classNormalPrior.html>`__
+
+.. _api-PatternFitResult:
+
+PatternFitResult
+~~~~~~~~~~~~~~~~
+
+Result of a pattern-mixture fit.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``amplitudes``
+     - one non-negative weight per pattern
+   * - ``chisq``
+     - \|\|sum\_k amplitude\_k \* pattern\_k - data\|\|^2
+   * - ``success``
+     -
+
+`C++ page of PatternFitResult <../api/structtttrlib_1_1PatternFitResult.html>`__
+
+.. _api-ProductPrior:
+
+ProductPrior
+~~~~~~~~~~~~
+
+Product of independent priors on the same parameter.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``components``\ ()
+     -
+   * - ``kind``\ ()
+     - Serialisation tag; must match the Python implementation's ``kind``.
+   * - ``lnpdf``\ ()
+     - Log prior density at ``x``, or ``-inf`` outside the support.
+   * - ``residuals``\ ()
+     - Residual entries appended to the data residuals for MAP fitting.
+   * - ``support``\ ()
+     - Hard ``(lower, upper)`` support, handed to the optimiser as box bounds. Smooth unbounded priors return ``(-inf, +inf)`` and act through ``residuals`` instead.
+   * - ``to_json``\ ()
+     - State dict, ``kind`` plus the distribution parameters.
+
+`C++ page of ProductPrior <../api/classProductPrior.html>`__
+
+.. _api-TruncatedNormalPrior:
+
+TruncatedNormalPrior
+~~~~~~~~~~~~~~~~~~~~
+
+Gaussian restricted to ``[lb, ub]``.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``kind``\ ()
+     - Serialisation tag; must match the Python implementation's ``kind``.
+   * - ``lnpdf``\ ()
+     - Log prior density at ``x``, or ``-inf`` outside the support.
+   * - ``mode``\ ()
+     - Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.
+   * - ``support``\ ()
+     - Hard ``(lower, upper)`` support, handed to the optimiser as box bounds. Smooth unbounded priors return ``(-inf, +inf)`` and act through ``residuals`` instead.
+   * - ``to_json``\ ()
+     - State dict, ``kind`` plus the distribution parameters.
+
+`C++ page of TruncatedNormalPrior <../api/classTruncatedNormalPrior.html>`__
+
+.. _api-UniformPrior:
+
+UniformPrior
+~~~~~~~~~~~~
+
+Flat inside ``[lb, ub]``, impossible outside — a bound, expressed as a prior.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``kind``\ ()
+     - Serialisation tag; must match the Python implementation's ``kind``.
+   * - ``lnpdf``\ ()
+     - Log prior density at ``x``, or ``-inf`` outside the support.
+   * - ``mode``\ ()
+     - Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.
+   * - ``residuals``\ ()
+     - Empty — the box is enforced through ``support()``.
+   * - ``support``\ ()
+     - Hard ``(lower, upper)`` support, handed to the optimiser as box bounds. Smooth unbounded priors return ``(-inf, +inf)`` and act through ``residuals`` instead.
+   * - ``to_json``\ ()
+     - State dict, ``kind`` plus the distribution parameters.
+
+`C++ page of UniformPrior <../api/classUniformPrior.html>`__
+
+Constants
+---------
+
+``PatternFitMode_kNone``, ``PatternFitMode_kTikhonov``.
+
+Containers of the binding
+-------------------------
+
+Typed C++ vectors, maps and pairs that some calls take or return: ``VectorChannelPtr``, ``VectorDecayFitPrior``, ``VectorDouble``, ``VectorInt32``, ``VectorString``.
+

@@ -492,13 +492,12 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "## Deprecated API\n",
+    "## Removed API\n",
     "\n",
     "The former per-estimator classes (`Fit23`/`Fit24`/`Fit25`/`Fit26`, the `fit23`-style\n",
-    "helpers, `DecayFitData`) still work from Python, warn on use, and are **removed in\n",
-    "0.29**. They are rebuilt on top of the interface above and return the same numbers.\n",
-    "Port to `DecayFit2`: the layouts then come from the registry, and the same code\n",
-    "works for every model.\n"
+    "helpers, `DecayFitData`) and their Python compatibility layer were removed in 0.27.\n",
+    "Use `DecayFit2` with `setup_vector`: the layouts come from the registry, and the same\n",
+    "code works for every model.\n"
    ]
   }
  ],

@@ -290,7 +290,7 @@ in a tw as an input.
     channels_2 = [1, 9]  # 1,9 are red channels
     minimum_number_of_photons = 20
     maximum_number_of_photons = 150
-    minimum_time_window_length = 1.0
+    minimum_time_window_length = 1.0e-3  # seconds
 
     s1s2_e, ps, tttr_indices = tttrlib.Pda.compute_experimental_histograms(
         tttr_data=data,

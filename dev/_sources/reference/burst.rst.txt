@@ -1,0 +1,717 @@
+.. _api_reference_burst:
+
+Burst search and burst statistics
+=================================
+
+Burst searches, filters, features, variance, 2CDE, recurrence, BurstML, PhotonMLE and the fused burst pipeline.
+
+Functions
+---------
+
+.. _api-estimate_n_trials:
+
+``estimate_n_trials(model, n_photons, m, n_tested)``
+   Estimate the number of independent trials a search performed.
+
+.. _api-li_ma_significance:
+
+``li_ma_significance(n_on, n_off, alpha)``
+   Li & Ma (1983) equation (17) on/off significance.
+
+.. _api-log_gamma_p:
+
+``log_gamma_p(a, x)``
+   Natural log of the regularized lower incomplete gamma :math:`P(a, x)`.
+
+.. _api-log_p_to_sigma:
+
+``log_p_to_sigma(log_p)``
+   Convert a log p-value to an equivalent one-sided Gaussian sigma.
+
+.. _api-log_poisson_upper_tail:
+
+``log_poisson_upper_tail(k, mu)``
+   :math:`\ln P(K \ge k)` for :math:`K \sim \mathrm{Poisson}(\mu)`.
+
+.. _api-max_tree_1d:
+
+``max_tree_1d(levels)``
+   Component tree of a signal, one row ``[level, lo, hi, parent]`` per node.
+
+.. _api-pair_statistics:
+
+``pair_statistics(burst_times, edges, edge_correction=True)``
+   Counted and expected burst pairs per lag bin.
+
+.. _api-poisson_significance:
+
+``poisson_significance(k, mu)``
+   Exact Poisson significance of k counts against mu expected.
+
+.. _api-recurrence_efficiencies:
+
+``recurrence_efficiencies(burst_times, efficiencies, e_min, e_max, dt_min, dt_max)``
+   FRET efficiencies of bursts recurring after an initial sub-population.
+
+.. _api-register_photon_mle_model:
+
+``register_photon_mle_model()``
+   Register the ``PhotonMLE`` decay-model adapter and its descriptor.
+
+.. _api-same_molecule_probability:
+
+``same_molecule_probability(burst_times, tau_min=1e-3, tau_max=1.0, n_bins=50, edge_correction=True)``
+   Same-molecule probability P\_same(tau) = 1 - 1/G(tau).
+
+.. _api-sigma_for_false_alarm_rate:
+
+``sigma_for_false_alarm_rate(far_per_second, acquisition_seconds, n_trials)``
+   Detection threshold in sigma for a target false-alarm rate.
+
+Classes
+-------
+
+.. list-table::
+   :widths: 30 70
+
+   * - :ref:`BurstFeature <api-BurstFeature>`
+     - Base class for per-burst features.
+   * - :ref:`BurstFeatureExtractor <api-BurstFeatureExtractor>`
+     - Size, duration, rate and photons per channel of the bursts of a ...
+   * - :ref:`BurstFilter <api-BurstFilter>`
+     - Burst analysis and filtering class for ``TTTR`` data.
+   * - :ref:`BurstML <api-BurstML>`
+     - Maximum-likelihood analysis of single-molecule FRET bursts from freely ...
+   * - :ref:`BurstMLFitResult <api-BurstMLFitResult>`
+     - Fit result returned by ``BurstML::fit()``.
+   * - :ref:`BurstPipeline <api-BurstPipeline>`
+     - The fused burst pipeline; see the file header.
+   * - :ref:`BurstPipelineResult <api-BurstPipelineResult>`
+     - Columns produced by a ``BurstPipeline`` run, owned here.
+   * - :ref:`BurstVariance <api-BurstVariance>`
+     - Sub-burst variance of a two-stream photon ratio — the engine behind BVA ...
+   * - :ref:`PhotonMLE <api-PhotonMLE>`
+     - Photon-by-photon micro-time maximum-likelihood fit of bursts (lifetime, ...
+   * - :ref:`PhotonMLEResult <api-PhotonMLEResult>`
+     - Per-burst results of a ``PhotonMLE`` batch, one column per quantity.
+   * - :ref:`StrictBackground <api-StrictBackground>`
+     - The strict background selection, kept so the caller can tighten it.
+   * - :ref:`StrictBackgroundResult <api-StrictBackgroundResult>`
+     - Result of the strict background-photon selection.
+   * - :ref:`TwoCDE <api-TwoCDE>`
+     - Two-Channel ``Kernel`` Density Estimator dynamics features (2CDE).
+
+.. _api-BurstFeature:
+
+BurstFeature
+~~~~~~~~~~~~
+
+Base class for per-burst features.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``GAUSSIAN``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``LAPLACE``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``get_alternation_offset``\ ()
+     - Alternation offset in macro-time ticks.
+   * - ``get_alternation_period``\ ()
+     - Alternation period in macro-time ticks (0 when none is set).
+   * - ``get_result``\ ()
+     - Primary per-burst feature result (one value per burst; NaN where undefined).
+   * - ``get_tttr``\ ()
+     - ``TTTR`` photon stream the burst indices refer to.
+   * - ``result``
+     - Per-burst feature result as a NumPy array (NaN where undefined).
+   * - ``set_alternation``\ ()
+     - The µs-ALEX alternation the macro-phase windows refer to.
+   * - ``set_stream``\ ()
+     - Define (or redefine) a named photon stream.
+   * - ``set_stream_channel_ranges``\ ()
+     - Apply detector-specific inclusive micro-time gates to a stream. The gates intersect the stream's excitation windows. A channel without gates (or given an empty list) accepts all micro times. Redefining the stream clears its detector gates; define the stream before setting them.
+
+`C++ page of BurstFeature <../api/classtttrlib_1_1BurstFeature.html>`__
+
+.. _api-BurstFeatureExtractor:
+
+BurstFeatureExtractor
+~~~~~~~~~~~~~~~~~~~~~
+
+Size, duration, rate and photons per channel of the bursts of a ``BurstFilter``.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``burst_properties``
+     - Return per-burst properties as a NumPy structured array. Fields: - start (int64): start index - stop (int64): stop index - size (int64): number of photons (counts) - duration (float64): duration in seconds - count_rate (float64): photons per second
+   * - ``channel_indices``\ ()
+     - Return a dict[str, list[list[int64]]] with per-channel photon indices per burst. Indices are ragged lists of lists. Uses the JSON path to avoid SWIG map proxy differences.
+   * - ``channel_photons``\ ()
+     - Return a dict[str, np.ndarray[int64]] with per-burst photon counts per channel. Counts are integers. Uses the JSON path to avoid SWIG map proxy differences.
+   * - ``fret_efficiencies``
+     - Return FRET efficiencies as a NumPy array of shape (n_bursts,).
+   * - ``get_burst_channel_indices``\ ()
+     -
+   * - ``get_burst_channel_photons``\ ()
+     -
+   * - ``get_burst_properties``\ ()
+     -
+   * - ``get_fret_efficiencies``\ ()
+     -
+   * - ``json``
+     -
+   * - ``to_dict``\ ()
+     - Return BurstFeatureExtractor data as a Python dict parsed from JSON string. This keeps the interop boundary to C++ as JSON strings while giving convenient Python access to the content.
+   * - ``to_json_string``\ ()
+     -
+
+`C++ page of BurstFeatureExtractor <../api/classtttrlib_1_1BurstFeatureExtractor.html>`__
+
+.. _api-BurstFilter:
+
+BurstFilter
+~~~~~~~~~~~
+
+Burst analysis and filtering class for ``TTTR`` data.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``add_channel``\ ()
+     - Add a channel definition.
+   * - ``add_channel_from_dict``\ ()
+     - Add a channel from a dictionary specification
+   * - ``apply_mask``\ ()
+     - Apply a ``TTTRMask`` to filter bursts.
+   * - ``burst_properties``
+     - Get all burst properties as a structured NumPy array.
+   * - ``bursts_from_mask``\ ()
+     - Intervals of consecutive selected photons in a boolean mask.
+   * - ``clear_channels``\ ()
+     - Clear all channels.
+   * - ``clear_filters``\ ()
+     - Clear all applied filters and reset to raw bursts.
+   * - ``clear_photon_mask``\ ()
+     - Clear the photon mask.
+   * - ``create_burst_mask``\ ()
+     - Create a burst mask from detected bursts.
+   * - ``estimate_background``\ ()
+     - Estimate background rates.
+   * - ``filter_by_background``\ ()
+     - Filter bursts by background ratio and return as NumPy-compatible arrays.
+   * - ``filter_by_duration``\ ()
+     - Filter bursts by duration and return as NumPy-compatible arrays.
+   * - ``filter_by_size``\ ()
+     - Filter bursts by size and return as NumPy-compatible arrays.
+   * - ``find_bursts``\ ()
+     - Find bursts and return as NumPy-compatible arrays.
+   * - ``from_dict``\ ()
+     - Load parameters from Python dict.
+   * - ``from_json``\ ()
+     - Load burst parameters from JSON.
+   * - ``from_json_string``\ ()
+     -
+   * - ``get_all_burst_properties``\ ()
+     - Get all burst properties as a matrix.
+   * - ``get_burst_channel_indices``\ ()
+     - Get photon indices for each channel in a burst.
+   * - ``get_burst_channel_indices_dict``\ ()
+     - Get photon indices for each channel in a specific burst
+   * - ``get_burst_channel_photons``\ ()
+     - Get photon counts for each channel in a burst.
+   * - ``get_burst_channel_photons_dict``\ ()
+     - Get photon counts for each channel in a specific burst
+   * - ``get_burst_count``\ ()
+     - Get the number of detected bursts.
+   * - ``get_burst_indices``\ ()
+     - Get the current (filtered) bursts as an interleaved index vector ``[s0,e0,s1,e1,...]`` for use by BVA / ``HMM`` and other C++ callers.
+   * - ``get_burst_mask``\ ()
+     - Get the current burst mask.
+   * - ``get_burst_photons``\ ()
+     - Create ``TTTR`` object containing only photons from selected bursts.
+   * - ``get_burst_properties``\ ()
+     - Get burst properties (size, duration, count rate, etc.).
+   * - ``get_bursts``\ ()
+     - Get detected bursts as NumPy-compatible arrays.
+   * - ``get_channel``\ ()
+     - Get a channel by name.
+   * - ``get_channel_count``\ ()
+     - Get number of defined channels.
+   * - ``get_channel_names``\ ()
+     - Get all channel names.
+   * - ``get_channels_as_json``\ ()
+     - Get channels as JSON string.
+   * - ``get_photon_mask``\ ()
+     - Get the current photon mask.
+   * - ``get_tttr``\ ()
+     - Get the ``TTTR`` data the bursts refer to.
+   * - ``has_photon_mask``\ ()
+     - Check if photon mask is set.
+   * - ``has_raw_bursts``
+     - Check if raw bursts are available.
+   * - ``json``
+     - JSON string representation of the BurstFilter parameters/state.
+   * - ``load_channels_from_json``\ ()
+     - Load channels from JSON string.
+   * - ``load_channels_from_json_dict``\ ()
+     - Load channels from a list of dictionaries
+   * - ``load_parameters``\ ()
+     - Load parameters from a JSON file.
+   * - ``merge_bursts``\ ()
+     - Merge bursts and return as NumPy-compatible arrays.
+   * - ``reapply_filters``\ ()
+     - Reapply all filters with current parameters to raw bursts.
+   * - ``remove_channel``\ ()
+     - Remove a channel by name.
+   * - ``reset_to_raw_bursts``\ ()
+     - Reset to raw (unfiltered) bursts, undoing all filtering.
+   * - ``save_parameters``\ ()
+     - Save parameters to a JSON file.
+   * - ``set_background_parameters``\ ()
+     - Set background estimation parameters.
+   * - ``set_burst_mask``\ ()
+     - Set a burst mask.
+   * - ``set_burst_parameters``\ ()
+     - Set burst search parameters.
+   * - ``set_photon_mask``\ ()
+     - Set photon mask for pre-filtering (channel, microtime, etc).
+   * - ``to_dict``\ ()
+     - Parse JSON string to Python dict.
+   * - ``to_json``\ ()
+     - Serialize burst parameters to JSON.
+   * - ``to_json_string``\ ()
+     -
+
+`C++ page of BurstFilter <../api/classtttrlib_1_1BurstFilter.html>`__
+
+.. _api-BurstML:
+
+BurstML
+~~~~~~~
+
+Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (FRET\_burstML, Gopich, Kim & Chung 2023).
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``clear_microtime_emissions``\ ()
+     - Restore the original colour-only photon observations.
+   * - ``fit``\ ()
+     - Fit burst data to recover parameters.
+   * - ``get_jmax``\ ()
+     -
+   * - ``get_n_colours``\ ()
+     -
+   * - ``get_n_states``\ ()
+     -
+   * - ``get_n_th``\ ()
+     -
+   * - ``get_qmax``\ ()
+     -
+   * - ``get_t_th``\ ()
+     -
+   * - ``n_bursts``\ ()
+     - Number of bursts currently loaded.
+   * - ``n_photons``\ ()
+     - Total photon count across all bursts.
+   * - ``neg_log_likelihood``\ ()
+     - Evaluate negative log-likelihood for a given parameter set. Exposed for testing and manual optimisation.
+   * - ``num_bursts``
+     -
+   * - ``set_burst_data``\ ()
+     - Photon data for a set of bursts. All bursts concatenated.
+   * - ``set_jmax``\ ()
+     -
+   * - ``set_microtime_emissions``\ ()
+     - Attach micro-time emission probabilities to the loaded photons.
+   * - ``set_n_colours``\ ()
+     -
+   * - ``set_n_states``\ ()
+     -
+   * - ``set_n_th``\ ()
+     -
+   * - ``set_qmax``\ ()
+     -
+   * - ``set_t_th``\ ()
+     -
+
+`C++ page of BurstML <../api/classtttrlib_1_1BurstML.html>`__
+
+.. _api-BurstMLFitResult:
+
+BurstMLFitResult
+~~~~~~~~~~~~~~~~
+
+Fit result returned by ``BurstML::fit()``.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``bic``
+     - Bayesian Information Criterion.
+   * - ``errors``
+     - parameter uncertainties (from Hessian)
+   * - ``iterations``
+     - optimiser iterations
+   * - ``log_likelihood``
+     - maximised log-likelihood
+   * - ``params``
+     - fitted parameters (physical)
+   * - ``status``
+     - convergence code (2,3=converged, 0=maxiter)
+
+`C++ page of BurstMLFitResult <../api/structtttrlib_1_1BurstMLFitResult.html>`__
+
+.. _api-BurstPipeline:
+
+BurstPipeline
+~~~~~~~~~~~~~
+
+The fused burst pipeline; see the file header.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``calls``\ ()
+     - Number of calls into this object (``run``, ``decays``, ``fit``,...), for crossing counts.
+   * - ``cancel``\ ()
+     - Ask a running call to stop at the next chunk.
+   * - ``config``\ ()
+     - The configuration, as given.
+   * - ``decays``\ ()
+     - The decays of given bursts, without a search.
+   * - ``fit``\ ()
+     - Fit the CSR decays of ``result`` in place and add the fit columns to it.
+   * - ``photon_mle``\ ()
+     - Photon-by-photon micro-time ML fits (``PhotonMLE``) of the bursts of ``result``.
+   * - ``photon_mle_fit23_compatible``\ ()
+     - Whether ``photon_mle`` supports the exact fit23 compatibility fallback.
+   * - ``progress_bursts``\ ()
+     - Bursts finished so far.
+   * - ``progress_fits``\ ()
+     - Bursts fitted so far (all fitted detectors of a burst count as one).
+   * - ``progress_photons``\ ()
+     - Photons the current or last call has read.
+   * - ``progress_total``\ ()
+     - Photons of the measurement the current or last call reads.
+   * - ``run``\ ()
+     - Search, select, summarise and histogram ``tttr``; fits too when ``fits`` is set.
+   * - ``set_burst_backgrounds``\ ()
+     - One background pattern per burst for fit entry ``fit_index``.
+
+`C++ page of BurstPipeline <../api/classtttrlib_1_1BurstPipeline.html>`__
+
+.. _api-BurstPipelineResult:
+
+BurstPipelineResult
+~~~~~~~~~~~~~~~~~~~
+
+Columns produced by a ``BurstPipeline`` run, owned here.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``cancelled``\ ()
+     - True when the run was stopped by ``BurstPipeline::cancel()``.
+   * - ``column_names``\ ()
+     - Names of every scalar column, float64 ones first.
+   * - ``column_view``\ ()
+     - Zero-copy view of the column \*name\* (float64 or int64).
+   * - ``columns``\ ()
+     - Every column as ``{name: view}``; no data is copied.
+   * - ``decay_group_channels``\ ()
+     - Channels of decay group ``g``, in the detector's order (P at even, S at odd positions).
+   * - ``decay_group_name``\ ()
+     - Name of decay group ``g:`` the first detector that uses its channel list.
+   * - ``decay_group_of``\ ()
+     - Index of the decay group of detector ``name``, or -1.
+   * - ``decay_n_bins``\ ()
+     - Bins per polarisation of decay group ``g``.
+   * - ``decay_sum``\ ()
+     - Summed decay of every burst, ``2 * n_bins`` int64 (zero-copy).
+   * - ``decays``\ ()
+     - CSR decays of decay group \*group\* (an index or a detector name).
+   * - ``dense_decays``\ ()
+     - The CSR decays of \*group\* as a dense ``(n_rows, 2 * n_bins)`` int64 matrix.
+   * - ``has_column``\ ()
+     - Whether a float64 column of that name exists.
+   * - ``has_index_column``\ ()
+     - Whether an int64 column of that name exists.
+   * - ``histogram_channels``\ ()
+     - Routing channels of the rows of ``outside_histogram``.
+   * - ``histogram_length``\ ()
+     - Bins per row of ``outside_histogram``.
+   * - ``n_bursts``\ ()
+     - Number of bursts (rows of every burst column).
+   * - ``n_decay_groups``\ ()
+     - Number of decay groups (one per distinct detector channel list).
+   * - ``outside_histogram``\ ()
+     - Raw micro-time histogram of the photons outside every burst.
+   * - ``stats``\ ()
+     - Timing, counts and sizes of the run (``stats_json`` parsed).
+   * - ``stats_json``\ ()
+     - Timing, sizes and counters of the run, as JSON.
+
+`C++ page of BurstPipelineResult <../api/classtttrlib_1_1BurstPipelineResult.html>`__
+
+.. _api-BurstVariance:
+
+BurstVariance
+~~~~~~~~~~~~~
+
+Sub-burst variance of a two-stream photon ratio — the engine behind BVA and SVA.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``ANISOTROPY``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``PHOTONS``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``RATIO``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``TIME``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``chi2``
+     - Per-burst binomial chi-square (NaN: untested or pooled ratio 0 or 1).
+   * - ``classify``\ ()
+     - 1 where sd <= bound, 0 where sd > bound, -1 where either is not finite.
+   * - ``compute``\ ()
+     - Slice every burst and reduce its slices.
+   * - ``compute_bursts``\ ()
+     -
+   * - ``get_chi2``\ ()
+     - Binomial chi-square per burst (NaN: untested, or pooled ratio 0 or 1).
+   * - ``get_mean``\ ()
+     - Mean of the slice statistic per burst (NaN: untested); alias of::get\_result.
+   * - ``get_mean_slice_photons``\ ()
+     - Mean photon number of the counted slices per burst (NaN: untested).
+   * - ``get_n_slices``\ ()
+     - Counted slices per burst.
+   * - ``get_pooled_statistic``\ ()
+     - The statistic of the pooled counts per burst (the ratio itself for::RATIO; NaN: untested).
+   * - ``get_ratio``\ ()
+     - Pooled ratio sum n\_A / sum N per burst (NaN: untested).
+   * - ``get_sd``\ ()
+     - SD of the slice statistic per burst (NaN: untested).
+   * - ``get_slice_a``\ ()
+     - Stream-A photon number of every counted slice (aligned with::get\_slice\_photons).
+   * - ``get_slice_duration``\ ()
+     - Duration of every counted slice in time-axis units: last minus first photon of a photon slice, the window length of a time window (aligned with::get\_slice\_photons).
+   * - ``get_slice_owner``\ ()
+     - Burst index of every counted slice (aligned with::get\_slice\_photons).
+   * - ``get_slice_photons``\ ()
+     - Photon number of every counted slice of every tested burst, in burst order.
+   * - ``get_tested``\ ()
+     - 1 where a burst is tested (``min_slices`` counted slices), else 0.
+   * - ``mean``
+     - Per-burst mean of the slice ratios (NaN: untested).
+   * - ``mean_slice_photons``
+     - Mean photon number of the counted slices per burst (NaN: untested).
+   * - ``n_slices``
+     - Counted slices per burst.
+   * - ``pooled``
+     - Per-burst statistic of the pooled counts (NaN: untested).
+   * - ``ratio``
+     - Per-burst pooled ratio sum n_A / sum N (NaN: untested).
+   * - ``sd``
+     - Per-burst SD of the slice ratios (NaN: untested).
+   * - ``set_masks``\ ()
+     - Per-photon stream membership instead of channel/micro-time streams.
+   * - ``set_statistic``\ ()
+     - The slice statistic:::RATIO (default) or::ANISOTROPY of A = parallel and B = perpendicular photons with the G factor and the l1, l2 polarisation mixing.
+   * - ``set_stream_a``\ ()
+     - The numerator stream A of the ratio n\_A / (n\_A + n\_B).
+   * - ``set_stream_b``\ ()
+     - The complement stream B of the ratio n\_A / (n\_A + n\_B).
+   * - ``set_time_axis``\ ()
+     - Slice on this per-photon time axis instead of the macro times.
+   * - ``shot_noise_sd``\ ()
+     - Shot-noise SD of a static ratio: sqrt(phi \* p (1 - p) / n), elementwise.
+   * - ``slice_a``
+     - Stream-A photon number of every counted slice.
+   * - ``slice_duration``
+     - Duration of every counted slice in time-axis units.
+   * - ``slice_owner``
+     - Burst index of every counted slice.
+   * - ``slice_photons``
+     - Photon number of every counted slice of the tested bursts, in burst order.
+   * - ``static_bound``\ ()
+     - Per-burst static bound: quantile of the slice SD of a simulated static molecule.
+   * - ``tested``
+     - True where a burst has ``min_slices`` counted slices.
+   * - ``transform``\ ()
+     - The statistic of n\_A out of n photons (the configured transform).
+
+`C++ page of BurstVariance <../api/classtttrlib_1_1BurstVariance.html>`__
+
+.. _api-PhotonMLE:
+
+PhotonMLE
+~~~~~~~~~
+
+Photon-by-photon micro-time maximum-likelihood fit of bursts (lifetime, rotation, background fraction, scatter), one detector per object.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``fit23_objective``\ ()
+     - Log-likelihood of one burst at ``params = [tau, gamma, r0, rho, sigma]``.
+   * - ``fit_csr``\ ()
+     - Fit CSR decay rows; optional burst durations (ms, one per row) for the background count prior.
+   * - ``fit_photons``\ ()
+     - Fit bursts; optional durations are in milliseconds.
+   * - ``fit_tttr``\ ()
+     - Fit bursts read from a ``TTTR`` in place: burst ``b`` is photons ``[first[b], last[b]]`` (inclusive), classified by ``channels``. No copy.
+   * - ``info``\ ()
+     - The resolved configuration and table geometry, as a dict.
+   * - ``info_json``\ ()
+     - The resolved configuration and table geometry, as JSON.
+   * - ``irf_fwhm``\ ()
+     - The IRF's full width at half maximum, ns.
+   * - ``log_likelihood``\ ()
+     -
+   * - ``photon_log_prob``\ ()
+     - Per-photon log-probability at ``params`` (``-inf`` -free: a photon outside the windows gets NaN). For combining with a macro-time model (``BurstML``).
+   * - ``table_bytes``\ ()
+     - Bytes of the table.
+   * - ``table_du``\ ()
+     - Spacing of the ``log k`` grid.
+   * - ``table_nodes``\ ()
+     - Nodes of the ``log k`` grid.
+   * - ``table_seconds``\ ()
+     - Seconds the table took to build.
+   * - ``table_step``\ ()
+     - IRF bins per table cell (the coarsening ``m``).
+
+`C++ page of PhotonMLE <../api/classtttrlib_1_1PhotonMLE.html>`__
+
+.. _api-PhotonMLEResult:
+
+PhotonMLEResult
+~~~~~~~~~~~~~~~
+
+Per-burst results of a ``PhotonMLE`` batch, one column per quantity.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``column_names``\ ()
+     -
+   * - ``column_view``\ ()
+     - Zero-copy view of the column \*name\* (float64 or int64); keeps this result alive.
+   * - ``columns``\ ()
+     - Every column as ``{name: view}``; nothing is copied.
+   * - ``has_column``\ ()
+     -
+   * - ``has_index_column``\ ()
+     -
+   * - ``n_bursts``\ ()
+     -
+   * - ``stats_json``\ ()
+     - Wall seconds of the batch, threads used, and table use, as JSON.
+
+`C++ page of PhotonMLEResult <../api/classtttrlib_1_1PhotonMLEResult.html>`__
+
+.. _api-StrictBackground:
+
+StrictBackground
+~~~~~~~~~~~~~~~~
+
+The strict background selection, kept so the caller can tighten it.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``factor``\ ()
+     - ``(m - 1) / Gamma(m - 1).quantile(false_alarm)``: rate to threshold factor.
+   * - ``gap_rate``\ ()
+     - Rate (kHz) from the gaps inside the current selection, or ``fallback``.
+   * - ``keep_at``\ ()
+     - The selection at local-rate threshold ``threshold_khz`` (kHz).
+   * - ``rate_scale_at``\ ()
+     - ``rate_scale`` of the current selection at ``rate_khz``.
+   * - ``select``\ ()
+     - Run the iteration; returns the selection it settled on.
+
+`C++ page of StrictBackground <../api/classtttrlib_1_1StrictBackground.html>`__
+
+.. _api-StrictBackgroundResult:
+
+StrictBackgroundResult
+~~~~~~~~~~~~~~~~~~~~~~
+
+Result of the strict background-photon selection.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``histogram``
+     - Kept-photon micro-time histograms, ``(len(histogram_channels()), length)`` int64 view.
+   * - ``histogram_channels``\ ()
+     - Routing channels of the histogram rows.
+   * - ``inner_gaps``
+     - Gaps (between consecutive kept selected photons) behind the last rate.
+   * - ``iterations``
+     -
+   * - ``length``
+     - Bins per histogram row (raw micro-time channels).
+   * - ``photons``
+     -
+   * - ``rate_khz``
+     -
+   * - ``rate_scale``
+     -
+   * - ``seconds``
+     -
+   * - ``selected_photons``
+     -
+   * - ``threshold_khz``
+     -
+   * - ``total_seconds``
+     -
+
+`C++ page of StrictBackgroundResult <../api/structtttrlib_1_1StrictBackgroundResult.html>`__
+
+.. _api-TwoCDE:
+
+TwoCDE
+~~~~~~
+
+Two-Channel ``Kernel`` Density Estimator dynamics features (2CDE).
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``ALEX_2CDE``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``FRET_2CDE``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``compute``\ ()
+     - Compute the per-burst 2CDE feature value into::get\_result.
+   * - ``compute_bursts``\ ()
+     -
+   * - ``excitation_separated``\ ()
+     - Whether the donor- and acceptor-excitation streams are separated by excitation: both carry micro-time windows (PIE) and none of one overlaps one of the other, or an alternation period is set and both carry macro-phase windows (µs-ALEX) that do not overlap. Detector channels alone do not separate excitation.
+   * - ``get_two_cde``\ ()
+     - Per-burst 2CDE value (alias of::get\_result).
+   * - ``set_acceptor``\ ()
+     - FRET-2CDE acceptor stream: acceptor detector(s) under donor excitation (DexAem). ``micro_time_ranges``: inclusive PIE windows; ``macro_phase_ranges``: µs-ALEX phase windows [start, stop) in macro ticks (needs::set\_alternation).
+   * - ``set_acceptor_excitation``\ ()
+     - ALEX-2CDE acceptor-excitation stream: acceptor detector(s) under acceptor excitation (AexAem). ``micro_time_ranges``: inclusive PIE windows; ``macro_phase_ranges``: µs-ALEX phase windows [start, stop) in macro ticks (needs::set\_alternation).
+   * - ``set_donor``\ ()
+     - FRET-2CDE donor stream: donor detector(s) under donor excitation (DexDem). ``micro_time_ranges``: inclusive PIE windows; ``macro_phase_ranges``: µs-ALEX phase windows [start, stop) in macro ticks (needs::set\_alternation).
+   * - ``set_donor_excitation``\ ()
+     - ALEX-2CDE donor-excitation stream: every detector under donor excitation (DexDem + DexAem). ``micro_time_ranges``: inclusive PIE windows; ``macro_phase_ranges``: µs-ALEX phase windows [start, stop) in macro ticks (needs::set\_alternation).
+   * - ``two_cde``
+     - Per-burst 2CDE value as a NumPy array (NaN where undefined).
+
+`C++ page of TwoCDE <../api/classtttrlib_1_1TwoCDE.html>`__
+
+Constants
+---------
+
+``BURST_COLUMN_HINTS``, ``BURST_DETECTOR_ROLE_WORDS``, ``SignificanceMode_kGaussian``, ``SignificanceMode_kLiMa``, ``SignificanceMode_kPoisson``, ``TrialsModel_kIndependentWindows``, ``TrialsModel_kTestedComponents``.
+

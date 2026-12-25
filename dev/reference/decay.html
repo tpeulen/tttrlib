@@ -1,0 +1,1724 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Fluorescence decays" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="reference/decay.html" />
+<meta property="og:site_name" content="tttrlib" />
+<meta property="og:description" content="Decay models, priors, convolution, phasors, pattern fits and linearization. Functions: add_pile_up_to_model(model, decay, repetition_rate, instrument_dead_time, measurement_time, pile_up_model=&quo..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_reference_decay_558cd6a0.png" />
+<meta property="og:image:alt" content="Decay models, priors, convolution, phasors, pattern fits and linearization. Functions: add_pile_up_to_model(model, decay, repetition_rate, instrument_dead_time, measurement_time, pile_up_model=&quo..." />
+<meta name="description" content="Decay models, priors, convolution, phasors, pattern fits and linearization. Functions: add_pile_up_to_model(model, decay, repetition_rate, instrument_dead_time, measurement_time, pile_up_model=&quo..." />
+<meta name="twitter:card" content="summary_large_image" />
+
+    <title>Fluorescence decays &#8212; tttrlib v0.27.0a1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=7e87338b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/decay';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Correlation and fluctuations" href="fcs.html" />
+    <link rel="prev" title="Accurate FRET and corrections" href="fret.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.27.0a1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="core.html">Photon streams, headers, selections, setups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Files and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables.html">Data stores and PTO containers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="burst.html">Burst search and burst statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fret.html">Accurate FRET and corrections</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Fluorescence decays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fcs.html">Correlation and fluctuations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hmm.html">Hidden Markov models and kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="imaging.html">Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+</ul>
+</div>
+</nav></div>
+        <div class="sidebar-primary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/decay.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Python API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Fluorescence decays</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="fluorescence-decays">
+<span id="api-reference-decay"></span><h1>Fluorescence decays<a class="headerlink" href="#fluorescence-decays" title="Link to this heading">#</a></h1>
+<p>Decay models, priors, convolution, phasors, pattern fits and linearization.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="simple" id="api-add-pile-up-to-model">
+<dt><code class="docutils literal notranslate"><span class="pre">add_pile_up_to_model(model,</span> <span class="pre">decay,</span> <span class="pre">repetition_rate,</span> <span class="pre">instrument_dead_time,</span> <span class="pre">measurement_time,</span> <span class="pre">pile_up_model=&quot;coates&quot;,</span> <span class="pre">start=0,</span> <span class="pre">stop=-1)</span></code></dt><dd><p>Add a pile-up distortion to the model function.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-blind-irf-estimate">
+<dt><code class="docutils literal notranslate"><span class="pre">blind_irf_estimate(data,</span> <span class="pre">n_samples,</span> <span class="pre">n_channels,</span> <span class="pre">dt=1.0,</span> <span class="pre">rl_iterations=500,</span> <span class="pre">regularization=3,</span> <span class="pre">sg_window=11,</span> <span class="pre">sg_order=3)</span></code></dt><dd><p>Estimate IRF from fluorescence decay data via blind deconvolution.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-blind-irf-estimate-array">
+<dt><code class="docutils literal notranslate"><span class="pre">blind_irf_estimate_array(blind_irf_data,</span> <span class="pre">dt=1.0,</span> <span class="pre">rl_iterations=500,</span> <span class="pre">regularization=3,</span> <span class="pre">sg_window=11,</span> <span class="pre">sg_order=3)</span></code></dt><dd><p>Response function of every channel estimated from the decays alone; one column per channel, same shape out.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-decay-fit23-model-curve">
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit23_model_curve(param,</span> <span class="pre">irf,</span> <span class="pre">bg,</span> <span class="pre">dt,</span> <span class="pre">corrections,</span> <span class="pre">model)</span></code></dt><dd><p>The model of <code class="docutils literal notranslate"><span class="pre">fit23</span></code> for <code class="docutils literal notranslate"><span class="pre">[tau,</span> <span class="pre">gamma,</span> <span class="pre">r0,</span> <span class="pre">rho]</span></code>, parallel then perpendicular.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-decay-fit-default-links">
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_default_links(name,</span> <span class="pre">n=0)</span></code></dt><dd><p>Link vector holding every parameter the registry marks <code class="docutils literal notranslate"><span class="pre">fixed_default</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-decay-fit-is-registered">
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_is_registered(name)</span></code></dt><dd><p>Whether <code class="docutils literal notranslate"><span class="pre">name</span></code> is already a registered fit, without registering the built-ins first.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-decay-fit-names">
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_names()</span></code></dt><dd><p>Names of every registered fit model.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-decay-fit-parameter-names">
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_parameter_names(name,</span> <span class="pre">n=0)</span></code></dt><dd><p>Parameter-slot names of <code class="docutils literal notranslate"><span class="pre">name</span></code>, in flattened order.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-decay-fit-result-names">
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_result_names(name,</span> <span class="pre">n=0)</span></code></dt><dd><p>Result-column names of <code class="docutils literal notranslate"><span class="pre">name</span></code>, in flattened order.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-decay-fit-setup-names">
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_setup_names(name)</span></code></dt><dd><p>Setup-slot names of <code class="docutils literal notranslate"><span class="pre">name</span></code>, in flattened order.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-decay-fit-setup-vector">
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_setup_vector(name,</span> <span class="pre">values_json=&quot;{}&quot;)</span></code></dt><dd><p>Build <code class="docutils literal notranslate"><span class="pre">name's</span></code> flat setup vector from named values.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-decay-pattern-fit">
+<dt><code class="docutils literal notranslate"><span class="pre">decay_pattern_fit(data,</span> <span class="pre">patterns,</span> <span class="pre">mode,</span> <span class="pre">reg_strength=0.0,</span> <span class="pre">max_iter=200,</span> <span class="pre">tol=1e-8)</span></code></dt><dd><p>Fit non-negative amplitudes of N fixed patterns against <code class="docutils literal notranslate"><span class="pre">data</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-default-links">
+<dt><code class="docutils literal notranslate"><span class="pre">default_links(name,</span> <span class="pre">n=None,</span> <span class="pre">free=None)</span></code></dt><dd><p>Build a link vector holding everything the registry marks fixed.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-dfa-convolve">
+<dt><code class="docutils literal notranslate"><span class="pre">dfa_convolve(rates,</span> <span class="pre">weights,</span> <span class="pre">irf,</span> <span class="pre">n_bins,</span> <span class="pre">shift_bins,</span> <span class="pre">method)</span></code></dt><dd><p>Periodic decay of a rate spectrum convolved with a response, which may be shifted by a fraction of a bin.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-dfa-convolved-decay">
+<dt><code class="docutils literal notranslate"><span class="pre">dfa_convolved_decay(rates,</span> <span class="pre">weights,</span> <span class="pre">irf,</span> <span class="pre">n_bins,</span> <span class="pre">shift_bins)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">dfa_convolve</span></code> with the method chosen by the library.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-dfa-periodic-decay">
+<dt><code class="docutils literal notranslate"><span class="pre">dfa_periodic_decay(rates,</span> <span class="pre">weights,</span> <span class="pre">n_bins)</span></code></dt><dd><p>Decay of a rate spectrum under periodic excitation, rates per bin.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-dfa-vv-vh-convolved">
+<dt><code class="docutils literal notranslate"><span class="pre">dfa_vv_vh_convolved(kd,</span> <span class="pre">pd,</span> <span class="pre">kf,</span> <span class="pre">pf,</span> <span class="pre">ka,</span> <span class="pre">pa,</span> <span class="pre">r0,</span> <span class="pre">g,</span> <span class="pre">irf,</span> <span class="pre">n_bins,</span> <span class="pre">shift_bins,</span> <span class="pre">method)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">dfa_vv_vh_decay</span></code> convolved with the response function.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-dfa-vv-vh-decay">
+<dt><code class="docutils literal notranslate"><span class="pre">dfa_vv_vh_decay(kd,</span> <span class="pre">pd,</span> <span class="pre">kf,</span> <span class="pre">pf,</span> <span class="pre">ka,</span> <span class="pre">pa,</span> <span class="pre">r0,</span> <span class="pre">g,</span> <span class="pre">n_bins)</span></code></dt><dd><p>Parallel and perpendicular decay for spectra of donor, FRET and rotation rates.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-discriminate-small-amplitudes">
+<dt><code class="docutils literal notranslate"><span class="pre">discriminate_small_amplitudes(lifetime_spectrum,</span> <span class="pre">amplitude_threshold)</span></code></dt><dd><p>Threshold the amplitudes</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fconv">
+<dt><code class="docutils literal notranslate"><span class="pre">fconv(fit,</span> <span class="pre">irf,</span> <span class="pre">x,</span> <span class="pre">start=0,</span> <span class="pre">stop=-1,</span> <span class="pre">dt=1.0)</span></code></dt><dd><p>Convolve lifetime spectrum with instrument response (fast convolution, low repetition rate).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fconv-cs-time-axis">
+<dt><code class="docutils literal notranslate"><span class="pre">fconv_cs_time_axis(inplace_output,</span> <span class="pre">time_axis,</span> <span class="pre">instrument_response_function,</span> <span class="pre">lifetime_spectrum,</span> <span class="pre">convolution_start=0,</span> <span class="pre">convolution_stop=-1)</span></code></dt><dd><p>Compute the fluorescence decay for a lifetime spectrum and a instrument response function.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fconv-per">
+<dt><code class="docutils literal notranslate"><span class="pre">fconv_per(fit,</span> <span class="pre">irf,</span> <span class="pre">x,</span> <span class="pre">period,</span> <span class="pre">start=0,</span> <span class="pre">stop=-1,</span> <span class="pre">dt=1.0)</span></code></dt><dd><p>Convolve lifetime spectrum with instrument response (fast convolution, high repetition rate).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fconv-per-cs">
+<dt><code class="docutils literal notranslate"><span class="pre">fconv_per_cs(fit,</span> <span class="pre">irf,</span> <span class="pre">x,</span> <span class="pre">period,</span> <span class="pre">conv_stop=-1,</span> <span class="pre">stop=-1,</span> <span class="pre">dt=1.0)</span></code></dt><dd><p>Convolve lifetime spectrum - fast convolution, high repetition rate, with convolution stop.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fconv-per-cs-2ch">
+<dt><code class="docutils literal notranslate"><span class="pre">fconv_per_cs_2ch(fit0,</span> <span class="pre">fit1,</span> <span class="pre">x0,</span> <span class="pre">x1,</span> <span class="pre">lamp0,</span> <span class="pre">lamp1,</span> <span class="pre">numexp,</span> <span class="pre">stop,</span> <span class="pre">n_points,</span> <span class="pre">period,</span> <span class="pre">conv_stop,</span> <span class="pre">dt)</span></code></dt><dd><p>Two-channel periodic convolution (as fconv_per_cs) for a pair of detection channels that share the same set of lifetimes (e.g. the parallel and perpendicular channels of a polarisation-resolved decay).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fconv-per-cs-jacobian">
+<dt><code class="docutils literal notranslate"><span class="pre">fconv_per_cs_jacobian(fit,</span> <span class="pre">jacobian,</span> <span class="pre">irf,</span> <span class="pre">x,</span> <span class="pre">period,</span> <span class="pre">time_shift=0.0,</span> <span class="pre">conv_stop=-1,</span> <span class="pre">stop=-1,</span> <span class="pre">dt=1.0)</span></code></dt><dd><p>Model curve and its exact derivatives, in one pass.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fconv-per-cs-time-axis">
+<dt><code class="docutils literal notranslate"><span class="pre">fconv_per_cs_time_axis(model,</span> <span class="pre">time_axis,</span> <span class="pre">irf,</span> <span class="pre">lifetime_spectrum,</span> <span class="pre">convolution_start=0,</span> <span class="pre">convolution_stop=-1,</span> <span class="pre">period=100.0)</span></code></dt><dd><p>Compute the fluorescence decay for a lifetime spectrum and a instrument response function considering periodic excitation.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fconv-per-simd">
+<dt><code class="docutils literal notranslate"><span class="pre">fconv_per_simd(fit,</span> <span class="pre">irf,</span> <span class="pre">x,</span> <span class="pre">period,</span> <span class="pre">start=0,</span> <span class="pre">stop=-1,</span> <span class="pre">dt=1.0)</span></code></dt><dd><p>Convolve lifetime spectrum with instrument response (fast convolution, high repetition rate), SIMD optimized version.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fconv-ref">
+<dt><code class="docutils literal notranslate"><span class="pre">fconv_ref(fit,</span> <span class="pre">irf,</span> <span class="pre">x,</span> <span class="pre">tauref,</span> <span class="pre">start=0,</span> <span class="pre">stop=-1,</span> <span class="pre">dt=1.0)</span></code></dt><dd><p>Convolve lifetime spectrum - fast convolution with reference compound decay.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fconv-simd">
+<dt><code class="docutils literal notranslate"><span class="pre">fconv_simd(fit,</span> <span class="pre">irf,</span> <span class="pre">x,</span> <span class="pre">start=0,</span> <span class="pre">stop=-1,</span> <span class="pre">dt=1.0)</span></code></dt><dd><p>Convolve lifetime spectrum with instrument response (fast convolution, SIMD optimized for large lifetime spectra).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fit-image">
+<dt><code class="docutils literal notranslate"><span class="pre">fit_image(fit,</span> <span class="pre">problem,</span> <span class="pre">cube,</span> <span class="pre">x0,</span> <span class="pre">constraints,</span> <span class="pre">min_counts=1)</span></code></dt><dd><p>Fit every pixel of an image stack, masking the ones with too few photons.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fit-linked">
+<dt><code class="docutils literal notranslate"><span class="pre">fit_linked(model,</span> <span class="pre">prototype,</span> <span class="pre">data_matrix,</span> <span class="pre">n_rows,</span> <span class="pre">n_cols,</span> <span class="pre">x0,</span> <span class="pre">constraints,</span> <span class="pre">max_iterations=0)</span></code></dt><dd><p>Fit many measurements together, with parameters shared between them.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fit-names">
+<dt><code class="docutils literal notranslate"><span class="pre">fit_names()</span></code></dt><dd><p>Names of every registered decay fit.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-install-plugin-decay-fits">
+<dt><code class="docutils literal notranslate"><span class="pre">install_plugin_decay_fits()</span></code></dt><dd><p>Accept decay fit models from plugins.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-parameter-vector">
+<dt><code class="docutils literal notranslate"><span class="pre">parameter_vector(name,</span> <span class="pre">n=None,</span> <span class="pre">**values)</span></code></dt><dd><p>Build a model’s flat parameter vector from its registry schema.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-rescale">
+<dt><code class="docutils literal notranslate"><span class="pre">rescale(fit,</span> <span class="pre">decay,</span> <span class="pre">start=0,</span> <span class="pre">stop=-1)</span></code></dt><dd><p>Scale model function to the data (old version).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-rescale-w">
+<dt><code class="docutils literal notranslate"><span class="pre">rescale_w(fit,</span> <span class="pre">decay,</span> <span class="pre">w_sq,</span> <span class="pre">start=0,</span> <span class="pre">stop=-1)</span></code></dt><dd><p>Scale model function to the data (with weights).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-rescale-w-bg">
+<dt><code class="docutils literal notranslate"><span class="pre">rescale_w_bg(fit,</span> <span class="pre">decay,</span> <span class="pre">w_sq,</span> <span class="pre">bg,</span> <span class="pre">start=0,</span> <span class="pre">stop=-1)</span></code></dt><dd><p>Scale the model function to the data considering weights and background.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-result-names">
+<dt><code class="docutils literal notranslate"><span class="pre">result_names(name,</span> <span class="pre">n=None)</span></code></dt><dd><p>Column names of a model’s flat result vector, in order.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-results-as-dict">
+<dt><code class="docutils literal notranslate"><span class="pre">results_as_dict(name,</span> <span class="pre">results,</span> <span class="pre">n=None)</span></code></dt><dd><p>Name a flat result vector’s columns.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-sconv">
+<dt><code class="docutils literal notranslate"><span class="pre">sconv(fit,</span> <span class="pre">irf,</span> <span class="pre">model,</span> <span class="pre">start=0,</span> <span class="pre">stop=-1)</span></code></dt><dd><p>Convolve fluorescence decay curve with irf.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-setup-vector">
+<dt><code class="docutils literal notranslate"><span class="pre">setup_vector(name,</span> <span class="pre">**values)</span></code></dt><dd><p>Build a model’s flat setup vector from its registry schema.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-shift-lamp">
+<dt><code class="docutils literal notranslate"><span class="pre">shift_lamp(lamp,</span> <span class="pre">lampsh,</span> <span class="pre">ts=0.0,</span> <span class="pre">out_value=0.0)</span></code></dt><dd><p>shift instrumnet response function</p>
+</dd>
+</dl>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-betaprior"><span class="std std-ref">BetaPrior</span></a></p></td>
+<td><p>Beta on the open unit interval — for fractions and mixing ratios.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-decayfit2"><span class="std std-ref">DecayFit2</span></a></p></td>
+<td><p>An owning, value-semantic handle on a fit model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-decayfitbatchoutcome"><span class="std std-ref">DecayFitBatchOutcome</span></a></p></td>
+<td><p>What a batch of fits produced; all arrays are row-major.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-decayfitconstraints"><span class="std std-ref">DecayFitConstraints</span></a></p></td>
+<td><p>Which parameters are fitted, which are held, and which move together.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-decayfitlinkedoutcome"><span class="std std-ref">DecayFitLinkedOutcome</span></a></p></td>
+<td><p>What a linked batch produced — one joint fit over many measurements.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-decayfitnexp"><span class="std std-ref">DecayFitNExp</span></a></p></td>
+<td><p>General bounded multi-exponential reconvolution by Poisson maximum likelihood.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-decayfitnexpoptions"><span class="std std-ref">DecayFitNExpOptions</span></a></p></td>
+<td><p>Controls the bounded multi-exponential Poisson reconvolution fit.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-decayfitnexpresult"><span class="std std-ref">DecayFitNExpResult</span></a></p></td>
+<td><p>Result of one profiled multi-exponential Poisson fit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-decayfitoutcome"><span class="std std-ref">DecayFitOutcome</span></a></p></td>
+<td><p>What one fit produced.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-decayfitprior"><span class="std std-ref">DecayFitPrior</span></a></p></td>
+<td><p>Log-density of one scalar parameter, and the bounds it implies.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-decayfitproblem"><span class="std std-ref">DecayFitProblem</span></a></p></td>
+<td><p>The measurement a decay model is fitted to.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-exponentialprior"><span class="std std-ref">ExponentialPrior</span></a></p></td>
+<td><p>Exponential on <span class="math notranslate nohighlight">\(x \ge loc\)</span> — a decaying preference for small values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-fitnexp"><span class="std std-ref">FitNExp</span></a></p></td>
+<td><p>Bounded multi-exponential reconvolution by Poisson maximum likelihood.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-gammaprior"><span class="std std-ref">GammaPrior</span></a></p></td>
+<td><p>Gamma with shape <code class="docutils literal notranslate"><span class="pre">alpha</span></code> and rate <code class="docutils literal notranslate"><span class="pre">beta</span></code>, shifted by <code class="docutils literal notranslate"><span class="pre">loc</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-halfnormalprior"><span class="std std-ref">HalfNormalPrior</span></a></p></td>
+<td><p>Half-normal on <span class="math notranslate nohighlight">\(x \ge loc\)</span> — a soft positivity prior.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-lognormalprior"><span class="std std-ref">LogNormalPrior</span></a></p></td>
+<td><p>Log-normal on <span class="math notranslate nohighlight">\(x &gt; 0\)</span> — the natural prior for a rate or a lifetime.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-normalprior"><span class="std std-ref">NormalPrior</span></a></p></td>
+<td><p>Gaussian <span class="math notranslate nohighlight">\(\mathcal{N}(\mu, \sigma^2)\)</span> — the Tikhonov/ridge prior.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-patternfitresult"><span class="std std-ref">PatternFitResult</span></a></p></td>
+<td><p>Result of a pattern-mixture fit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-productprior"><span class="std std-ref">ProductPrior</span></a></p></td>
+<td><p>Product of independent priors on the same parameter.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-truncatednormalprior"><span class="std std-ref">TruncatedNormalPrior</span></a></p></td>
+<td><p>Gaussian restricted to <code class="docutils literal notranslate"><span class="pre">[lb,</span> <span class="pre">ub]</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-uniformprior"><span class="std std-ref">UniformPrior</span></a></p></td>
+<td><p>Flat inside <code class="docutils literal notranslate"><span class="pre">[lb,</span> <span class="pre">ub]</span></code>, impossible outside — a bound, expressed as a prior.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="betaprior">
+<span id="api-betaprior"></span><h3>BetaPrior<a class="headerlink" href="#betaprior" title="Link to this heading">#</a></h3>
+<p>Beta on the open unit interval — for fractions and mixing ratios.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
+<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
+<td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
+<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classBetaPrior.html">C++ page of BetaPrior</a></p>
+</section>
+<section id="decayfit2">
+<span id="api-decayfit2"></span><h3>DecayFit2<a class="headerlink" href="#decayfit2" title="Link to this heading">#</a></h3>
+<p>An owning, value-semantic handle on a fit model.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">evaluate</span></code>()</p></td>
+<td><p>Score <code class="docutils literal notranslate"><span class="pre">parameters</span></code> without optimising.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit</span></code>()</p></td>
+<td><p>Optimise from <code class="docutils literal notranslate"><span class="pre">parameters</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit_linked</span></code>()</p></td>
+<td><p>Fit every row together, with parameters shared between rows.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_many</span></code>()</p></td>
+<td><p>Fit every row of <code class="docutils literal notranslate"><span class="pre">data_matrix</span></code>, each independently.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lnprob</span></code>()</p></td>
+<td><p>Log posterior at <code class="docutils literal notranslate"><span class="pre">parameters</span></code> — log likelihood plus log prior.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_curve</span></code>()</p></td>
+<td><p>The model curve at <code class="docutils literal notranslate"><span class="pre">parameters</span></code>, with no reference to the data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_parameters</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_results</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>()</p></td>
+<td><p>Registry key of the wrapped model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">supports_gradient</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">supports_lnprob</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">supports_model_curve</span></code>()</p></td>
+<td><p>Whether <code class="docutils literal notranslate"><span class="pre">model_curve</span></code> is available for this model.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classDecayFit2.html">C++ page of DecayFit2</a></p>
+</section>
+<section id="decayfitbatchoutcome">
+<span id="api-decayfitbatchoutcome"></span><h3>DecayFitBatchOutcome<a class="headerlink" href="#decayfitbatchoutcome" title="Link to this heading">#</a></h3>
+<p>What a batch of fits produced; all arrays are row-major.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">objective</span></code></p></td>
+<td><p>One objective per row.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parameters</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_rows</span> <span class="pre">*</span> <span class="pre">n_parameters</span></code> fitted parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">results</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_rows</span> <span class="pre">*</span> <span class="pre">n_results</span></code> results.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structDecayFitBatchOutcome.html">C++ page of DecayFitBatchOutcome</a></p>
+</section>
+<section id="decayfitconstraints">
+<span id="api-decayfitconstraints"></span><h3>DecayFitConstraints<a class="headerlink" href="#decayfitconstraints" title="Link to this heading">#</a></h3>
+<p>Which parameters are fitted, which are held, and which move together.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">all_free</span></code>()</p></td>
+<td><p>All parameters free.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">code</span></code>()</p></td>
+<td><p>Link code of slot <code class="docutils literal notranslate"><span class="pre">i</span></code>, treating an absent vector as all-free.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_fixed_mask</span></code>()</p></td>
+<td><p>Translate a legacy boolean mask (non-zero meaning fixed).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_json</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_json</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_fixed</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link</span></code></p></td>
+<td><p>One entry per parameter slot; empty means “everything free”.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prior</span></code>()</p></td>
+<td><p>Prior on slot <code class="docutils literal notranslate"><span class="pre">i</span></code>, or null.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">priors</span></code></p></td>
+<td><p>Optional prior per parameter slot; entries may be null.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_json</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_prior_json</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classDecayFitConstraints.html">C++ page of DecayFitConstraints</a></p>
+</section>
+<section id="decayfitlinkedoutcome">
+<span id="api-decayfitlinkedoutcome"></span><h3>DecayFitLinkedOutcome<a class="headerlink" href="#decayfitlinkedoutcome" title="Link to this heading">#</a></h3>
+<p>What a linked batch produced — one joint fit over many measurements.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">converged</span></code></p></td>
+<td><p>Whether the optimiser met its tolerance rather than hitting the limit.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">iterations</span></code></p></td>
+<td><p>Joint objective evaluations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_variables</span></code></p></td>
+<td><p>Number of values actually searched over, after links and fixing.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">objective</span></code></p></td>
+<td><p>The joint objective actually minimised: the sum over rows, plus priors.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parameters</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_rows</span> <span class="pre">*</span> <span class="pre">n_parameters</span></code> fitted parameters, row-major and expanded, so a linked value appears in every row that shares it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">results</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_rows</span> <span class="pre">*</span> <span class="pre">n_results</span></code> results, harvested per row at the joint optimum.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">row_objective</span></code></p></td>
+<td><p>Objective of each row at the optimum.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structDecayFitLinkedOutcome.html">C++ page of DecayFitLinkedOutcome</a></p>
+</section>
+<section id="decayfitnexp">
+<span id="api-decayfitnexp"></span><h3>DecayFitNExp<a class="headerlink" href="#decayfitnexp" title="Link to this heading">#</a></h3>
+<p>General bounded multi-exponential reconvolution by Poisson maximum likelihood.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_batch_flat</span></code>()</p></td>
+<td><p>Fit a row-major matrix without per-row model allocation in the returned value. n_cols must equal irf.size() or 2*irf.size().</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit_batch_flat_buffers</span></code>()</p></td>
+<td><p>numpy-buffer overload: takes raw array pointers so Python can pass NumPy arrays directly (zero-copy) instead of boxing every element through a std::vector conversion. Output layout is the same as fit_batch_flat.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_buffers</span></code>()</p></td>
+<td><p>numpy-buffer overload of fit(): the language binding passes array buffers directly (single copy each), avoiding the per-element Python list &lt;-&gt; std::vector marshalling that dominates a single small fit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit_fixed_lifetimes</span></code>()</p></td>
+<td><p>Profile amplitudes by EM with every supplied lifetime held fixed. Fixed lifetimes must lie within the configured tau bounds; out-of-range values are rejected rather than silently clamped. This avoids constructing a mask at language-binding call sites and guarantees that no coordinate-search work is performed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_fixed_lifetimes_buffers</span></code>()</p></td>
+<td><p>numpy-buffer overload of <code class="docutils literal notranslate"><span class="pre">fit_fixed_lifetimes()</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classDecayFitNExp.html">C++ page of DecayFitNExp</a></p>
+</section>
+<section id="decayfitnexpoptions">
+<span id="api-decayfitnexpoptions"></span><h3>DecayFitNExpOptions<a class="headerlink" href="#decayfitnexpoptions" title="Link to this heading">#</a></h3>
+<p>Controls the bounded multi-exponential Poisson reconvolution fit.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">convolution_stop</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coordinate_grid_intervals</span></code></p></td>
+<td><p>Number of log-spaced starting points for the per-lifetime global search. Higher is more robust against local minima but linearly slower; each visible basin is still Brent-refined. 24 is the robust default; a well-conditioned 1-2 exponential fit with a decent initial guess is typically fine at 8 (about 1.7x faster).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">em_tolerance</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">include_model</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">initial_background_fraction</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lifetime_tolerance</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">likelihood_tolerance</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_em_iterations</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_outer_iterations</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">period</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tail_start</span></code></p></td>
+<td><p>Tail-fit start channel. When &gt;= 0 the fit is a tail fit: each exponential component is a pure decay <code class="docutils literal notranslate"><span class="pre">exp(-(i</span> <span class="pre">-</span> <span class="pre">tail_start)*dt/tau)</span></code> from <code class="docutils literal notranslate"><span class="pre">tail_start</span></code> (no IRF reconvolution — the IRF argument is ignored for the shape), and channels before <code class="docutils literal notranslate"><span class="pre">tail_start</span></code> are excluded from the likelihood. This is the standard approach for FRET sensitised-emission decays, whose rise/prompt is not a simple instrument response. -1 (the default) keeps the normal reconvolution fit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tau_max</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tau_min</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structDecayFitNExpOptions.html">C++ page of DecayFitNExpOptions</a></p>
+</section>
+<section id="decayfitnexpresult">
+<span id="api-decayfitnexpresult"></span><h3>DecayFitNExpResult<a class="headerlink" href="#decayfitnexpresult" title="Link to this heading">#</a></h3>
+<p>Result of one profiled multi-exponential Poisson fit.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">amplitudes</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">background_amplitude</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">converged</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">em_iterations</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lifetimes</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">negative_log_likelihood</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outer_iterations</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon_count</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structDecayFitNExpResult.html">C++ page of DecayFitNExpResult</a></p>
+</section>
+<section id="decayfitoutcome">
+<span id="api-decayfitoutcome"></span><h3>DecayFitOutcome<a class="headerlink" href="#decayfitoutcome" title="Link to this heading">#</a></h3>
+<p>What one fit produced.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">objective</span></code></p></td>
+<td><p>The objective at the optimum — also <code class="docutils literal notranslate"><span class="pre">results[0]</span></code> for every model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parameters</span></code></p></td>
+<td><p>Fitted parameters, <code class="docutils literal notranslate"><span class="pre">n_parameters</span></code> long.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">results</span></code></p></td>
+<td><p>Results per <code class="docutils literal notranslate"><span class="pre">results_schema</span></code>, <code class="docutils literal notranslate"><span class="pre">n_results</span></code> long.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structDecayFitOutcome.html">C++ page of DecayFitOutcome</a></p>
+</section>
+<section id="decayfitprior">
+<span id="api-decayfitprior"></span><h3>DecayFitPrior<a class="headerlink" href="#decayfitprior" title="Link to this heading">#</a></h3>
+<p>Log-density of one scalar parameter, and the bounds it implies.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_json</span></code>()</p></td>
+<td><p>Rebuild a prior from a <code class="docutils literal notranslate"><span class="pre">to_json()</span></code> / Python <code class="docutils literal notranslate"><span class="pre">get_state()</span></code> payload.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_json_string</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_json</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kOutsideSupportResidual</span></code>()</p></td>
+<td><p>Convert a string or number to a floating point number, if possible.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kinds</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kinds_table</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
+<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
+<td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">register_kind</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">residuals</span></code>()</p></td>
+<td><p>Residual entries appended to the data residuals for MAP fitting.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
+<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classDecayFitPrior.html">C++ page of DecayFitPrior</a></p>
+</section>
+<section id="decayfitproblem">
+<span id="api-decayfitproblem"></span><h3>DecayFitProblem<a class="headerlink" href="#decayfitproblem" title="Link to this heading">#</a></h3>
+<p>The measurement a decay model is fitted to.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">background</span></code></p></td>
+<td><p>Background/scatter pattern, sized like <code class="docutils literal notranslate"><span class="pre">irf</span></code>. Not normalised here — a model normalises it the way its own objective requires.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">background_count</span></code></p></td>
+<td><p>Expected background photons of this decay (background rate x duration), or 0.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">background_of</span></code>()</p></td>
+<td><p>Start of channel <code class="docutils literal notranslate"><span class="pre">c</span></code> ‘s background, whether shared or per-channel.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data</span></code></p></td>
+<td><p>Experimental histogram, <code class="docutils literal notranslate"><span class="pre">n_channels</span> <span class="pre">*</span> <span class="pre">n_bins</span></code>, channel-major.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code></p></td>
+<td><p>Width of one micro-time bin, in the same unit as the model’s lifetimes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_start</span></code></p></td>
+<td><p>First bin of each channel included in the objective.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit_stop</span></code></p></td>
+<td><p>One past the last bin of each channel included in the objective; negative means “to the end of the channel”.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_json</span></code>()</p></td>
+<td><p>Restore the scalar fields written by <code class="docutils literal notranslate"><span class="pre">to_json</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_json</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">irf</span></code></p></td>
+<td><p>Instrument response, either <code class="docutils literal notranslate"><span class="pre">n_bins</span></code> (shared by every channel) or <code class="docutils literal notranslate"><span class="pre">n_channels</span> <span class="pre">*</span> <span class="pre">n_bins</span></code> (one per channel). Both are accepted because a polarisation-resolved setup may or may not have measured the two detectors’ responses separately; <code class="docutils literal notranslate"><span class="pre">irf_is_per_channel()</span></code> reports which.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">irf_is_per_channel</span></code>()</p></td>
+<td><p>True when <code class="docutils literal notranslate"><span class="pre">irf</span></code> holds one response per channel rather than one shared.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">irf_of</span></code>()</p></td>
+<td><p>Start of channel <code class="docutils literal notranslate"><span class="pre">c</span></code> ‘s IRF, whether shared or per-channel.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_valid</span></code>()</p></td>
+<td><p>True when the arrays are sized consistently enough to fit.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td><p>Model evaluated at the parameters of the last <code class="docutils literal notranslate"><span class="pre">fit()</span></code> or <code class="docutils literal notranslate"><span class="pre">evaluate()</span></code>, sized and laid out exactly like <code class="docutils literal notranslate"><span class="pre">data</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_bins</span></code></p></td>
+<td><p>Number of micro-time bins per channel.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_channels</span></code></p></td>
+<td><p>Number of detection channels. Stored, never inferred from a size.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">patterns</span></code></p></td>
+<td><p>Additional fixed reference patterns, each sized like <code class="docutils literal notranslate"><span class="pre">irf</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">require_valid</span></code>()</p></td>
+<td><p>Throw <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code> describing the first inconsistency.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reset_model</span></code>()</p></td>
+<td><p>Size <code class="docutils literal notranslate"><span class="pre">model</span></code> to <code class="docutils literal notranslate"><span class="pre">data</span></code> and zero it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_data</span></code>()</p></td>
+<td><p>Replace the data with a new decay of the same shape.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_json</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">setup</span></code></p></td>
+<td><p>Construction/correction inputs, flat, in the order given by the model’s <code class="docutils literal notranslate"><span class="pre">setup</span></code> entry in the registry (<code class="docutils literal notranslate"><span class="pre">fit_setup</span></code> category).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">start_bin</span></code>()</p></td>
+<td><p>First bin included in the objective, clamped into range.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stop_bin</span></code>()</p></td>
+<td><p>One past the last bin included in the objective, clamped into range.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">str</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td><p>Describe the problem (not its arrays) as JSON, for provenance records.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">total_size</span></code>()</p></td>
+<td><p>Total number of samples, <code class="docutils literal notranslate"><span class="pre">n_channels</span> <span class="pre">*</span> <span class="pre">n_bins</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">validation_error</span></code>()</p></td>
+<td><p>Reason the problem cannot be fitted, or an empty string.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classDecayFitProblem.html">C++ page of DecayFitProblem</a></p>
+</section>
+<section id="exponentialprior">
+<span id="api-exponentialprior"></span><h3>ExponentialPrior<a class="headerlink" href="#exponentialprior" title="Link to this heading">#</a></h3>
+<p>Exponential on <span class="math notranslate nohighlight">\(x \ge loc\)</span> — a decaying preference for small values.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
+<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
+<td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
+<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classExponentialPrior.html">C++ page of ExponentialPrior</a></p>
+</section>
+<section id="fitnexp">
+<span id="api-fitnexp"></span><h3>FitNExp<a class="headerlink" href="#fitnexp" title="Link to this heading">#</a></h3>
+<p>Bounded multi-exponential reconvolution by Poisson maximum likelihood.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit_many</span></code>()</p></td>
+<td><p>Fit a matrix of decays (one row per decay) in batch.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_map</span></code>()</p></td>
+<td><p>Fit every pixel of a decay image stack.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="gammaprior">
+<span id="api-gammaprior"></span><h3>GammaPrior<a class="headerlink" href="#gammaprior" title="Link to this heading">#</a></h3>
+<p>Gamma with shape <code class="docutils literal notranslate"><span class="pre">alpha</span></code> and rate <code class="docutils literal notranslate"><span class="pre">beta</span></code>, shifted by <code class="docutils literal notranslate"><span class="pre">loc</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
+<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
+<td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
+<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classGammaPrior.html">C++ page of GammaPrior</a></p>
+</section>
+<section id="halfnormalprior">
+<span id="api-halfnormalprior"></span><h3>HalfNormalPrior<a class="headerlink" href="#halfnormalprior" title="Link to this heading">#</a></h3>
+<p>Half-normal on <span class="math notranslate nohighlight">\(x \ge loc\)</span> — a soft positivity prior.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
+<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
+<td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">residuals</span></code>()</p></td>
+<td><p>Residual entries appended to the data residuals for MAP fitting.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
+<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classHalfNormalPrior.html">C++ page of HalfNormalPrior</a></p>
+</section>
+<section id="lognormalprior">
+<span id="api-lognormalprior"></span><h3>LogNormalPrior<a class="headerlink" href="#lognormalprior" title="Link to this heading">#</a></h3>
+<p>Log-normal on <span class="math notranslate nohighlight">\(x &gt; 0\)</span> — the natural prior for a rate or a lifetime.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
+<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
+<td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">residuals</span></code>()</p></td>
+<td><p>Residual entries appended to the data residuals for MAP fitting.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
+<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classLogNormalPrior.html">C++ page of LogNormalPrior</a></p>
+</section>
+<section id="normalprior">
+<span id="api-normalprior"></span><h3>NormalPrior<a class="headerlink" href="#normalprior" title="Link to this heading">#</a></h3>
+<p>Gaussian <span class="math notranslate nohighlight">\(\mathcal{N}(\mu, \sigma^2)\)</span> — the Tikhonov/ridge prior.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
+<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
+<td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">residuals</span></code>()</p></td>
+<td><p>Exactly <span class="math notranslate nohighlight">\((x-\mu)/\sigma\)</span> — the closed form of the generic deviance.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classNormalPrior.html">C++ page of NormalPrior</a></p>
+</section>
+<section id="patternfitresult">
+<span id="api-patternfitresult"></span><h3>PatternFitResult<a class="headerlink" href="#patternfitresult" title="Link to this heading">#</a></h3>
+<p>Result of a pattern-mixture fit.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">amplitudes</span></code></p></td>
+<td><p>one non-negative weight per pattern</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chisq</span></code></p></td>
+<td><p>||sum_k amplitude_k * pattern_k - data||^2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">success</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1PatternFitResult.html">C++ page of PatternFitResult</a></p>
+</section>
+<section id="productprior">
+<span id="api-productprior"></span><h3>ProductPrior<a class="headerlink" href="#productprior" title="Link to this heading">#</a></h3>
+<p>Product of independent priors on the same parameter.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">components</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
+<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">residuals</span></code>()</p></td>
+<td><p>Residual entries appended to the data residuals for MAP fitting.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
+<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classProductPrior.html">C++ page of ProductPrior</a></p>
+</section>
+<section id="truncatednormalprior">
+<span id="api-truncatednormalprior"></span><h3>TruncatedNormalPrior<a class="headerlink" href="#truncatednormalprior" title="Link to this heading">#</a></h3>
+<p>Gaussian restricted to <code class="docutils literal notranslate"><span class="pre">[lb,</span> <span class="pre">ub]</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
+<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
+<td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
+<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classTruncatedNormalPrior.html">C++ page of TruncatedNormalPrior</a></p>
+</section>
+<section id="uniformprior">
+<span id="api-uniformprior"></span><h3>UniformPrior<a class="headerlink" href="#uniformprior" title="Link to this heading">#</a></h3>
+<p>Flat inside <code class="docutils literal notranslate"><span class="pre">[lb,</span> <span class="pre">ub]</span></code>, impossible outside — a bound, expressed as a prior.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
+<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
+<td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">residuals</span></code>()</p></td>
+<td><p>Empty — the box is enforced through <code class="docutils literal notranslate"><span class="pre">support()</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
+<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classUniformPrior.html">C++ page of UniformPrior</a></p>
+</section>
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">PatternFitMode_kNone</span></code>, <code class="docutils literal notranslate"><span class="pre">PatternFitMode_kTikhonov</span></code>.</p>
+</section>
+<section id="containers-of-the-binding">
+<h2>Containers of the binding<a class="headerlink" href="#containers-of-the-binding" title="Link to this heading">#</a></h2>
+<p>Typed C++ vectors, maps and pairs that some calls take or return: <code class="docutils literal notranslate"><span class="pre">VectorChannelPtr</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorDecayFitPrior</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorDouble</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorInt32</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorString</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="fret.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Accurate FRET and corrections</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="fcs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Correlation and fluctuations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#betaprior">BetaPrior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decayfit2">DecayFit2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decayfitbatchoutcome">DecayFitBatchOutcome</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decayfitconstraints">DecayFitConstraints</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decayfitlinkedoutcome">DecayFitLinkedOutcome</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decayfitnexp">DecayFitNExp</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decayfitnexpoptions">DecayFitNExpOptions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decayfitnexpresult">DecayFitNExpResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decayfitoutcome">DecayFitOutcome</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decayfitprior">DecayFitPrior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decayfitproblem">DecayFitProblem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exponentialprior">ExponentialPrior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fitnexp">FitNExp</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gammaprior">GammaPrior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#halfnormalprior">HalfNormalPrior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lognormalprior">LogNormalPrior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#normalprior">NormalPrior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#patternfitresult">PatternFitResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#productprior">ProductPrior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#truncatednormalprior">TruncatedNormalPrior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uniformprior">UniformPrior</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#containers-of-the-binding">Containers of the binding</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/decay.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+
+
+.. _sphx_glr_auto_examples_ism:
+
+.. _ism_examples:
+
+Super-resolution images
+-----------------------
+
+Pixel reassignment (ISM), SOFISM, s2ISM and eSRRF on simulated samples, where the true
+structure is known. Guide: :doc:`/superres-guide`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="s2ISM (Zunino et al., Nat. Photonics (2025)) is not a reassignment method. It treats the detector array as N_{ch} images of one object seen through N_{ch} different PSFs and inverts them jointly by multi-image Richardson-Lucy:">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_s2ism_sectioning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/plot_s2ism_sectioning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">s2ISM: super-resolution and optical sectioning at once</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A 5x5 SPAD array looks at a synthetic microtubule phantom. Each detector element sees the object through its own displaced PSF, and the reconstructions below undo that displacement in different ways:">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_tubulin_ism_simulation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/plot_tubulin_ism_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Image scanning microscopy on a simulated tubulin network</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="SOFISM -- super-resolution optical fluctuation image scanning microscopy (Sroda et al., Optica 7, 1308 (2020)) -- multiplies two independent resolution mechanisms. ISM reassigns each detector element&#x27;s image by half its offset; SOFI replaces the mean signal by a second-order cumulant of the temporal fluctuations, whose effective PSF is the product of two elements&#x27; PSFs. A pair of elements acts as one virtual detector midway between them, so the pair&#x27;s correlation image is reassigned by \vec{v}_{ij} = (\vec{v}_i + \vec{v}_j)/2.">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_sofism_simulation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/plot_sofism_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SOFISM on a sample simulated with tttrlib's photon simulator</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The super-resolution families in tttrlib.CLSMSuperRes sharpen an image for different reasons, and they behave differently when pushed:">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_ism_esrrf_comparison_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/plot_ism_esrrf_comparison`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ISM, SOFISM and eSRRF side by side on a resolution target</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Which line pairs can the super-resolution methods still separate? The sample is a set of diagonal lines (45°) whose distance falls from 300 nm to 90 nm. For every method the figure shows the reconstructed image, its profile across the lines beside the true one, and the difference of the two.">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_line_pattern_ism_simulation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/plot_line_pattern_ism_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ISM & eSRRF Rayleigh Resolution Benchmark: 2D Diagonal Line Chirp</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This script loads a PTU file via tttrlib, constructs a CLSMImage with split_by_channel=True (so that detector elements are exposed as frames), and performs Adaptive Pixel Reassignment (APR) and optionally Focus-ISM background rejection using tttrlib.CLSMSuperRes. No BrightEyes dependencies.">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_ism_reconstruction_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/ism_reconstruction`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ISM reconstruction of a PTU file</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/ism/plot_s2ism_sectioning
+   /auto_examples/ism/plot_tubulin_ism_simulation
+   /auto_examples/ism/plot_sofism_simulation
+   /auto_examples/ism/plot_ism_esrrf_comparison
+   /auto_examples/ism/plot_line_pattern_ism_simulation
+   /auto_examples/ism/ism_reconstruction
+

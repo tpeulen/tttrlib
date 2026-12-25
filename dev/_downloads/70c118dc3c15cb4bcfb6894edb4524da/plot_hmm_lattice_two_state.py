@@ -1,7 +1,7 @@
 """The HMM lattice on a two-state intensity trace
 ==============================================
 
-`tttrlib`'s ``hmm_*`` functions are the log-domain hidden-Markov recursions
+``tttrlib``'s ``hmm_*`` functions are the log-domain hidden-Markov recursions
 over a **caller-supplied** frame-probability matrix ``log_frameprob`` of shape
 (T × K): forward pass, a fused backward / posteriors / ξ sweep, and Viterbi.
 Emissions are the caller's business — a Gaussian mixture, a Poisson rate, a

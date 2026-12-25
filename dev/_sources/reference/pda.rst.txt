@@ -1,0 +1,182 @@
+.. _api_reference_pda:
+
+Photon distribution analysis
+============================
+
+PDA histograms and burst-wise likelihoods.
+
+Functions
+---------
+
+.. _api-channel_probabilities_3c:
+
+``channel_probabilities_3c(transfer, excitation, emission, K, n_channels)``
+   Compute per-channel photon probabilities from a transfer matrix.
+
+.. _api-channel_probabilities_batch:
+
+``channel_probabilities_batch(distance_grid, forster_radii, excitation, emission, M, K, n_channels)``
+   Batched forward model: transfer + channel probabilities over a grid.
+
+.. _api-gauss_hermite_grid:
+
+``gauss_hermite_grid(means, cholesky, nodes_1d, weights_1d, K, truncate=0.0)``
+   Gauss-Hermite quadrature grid for a multivariate Gaussian species.
+
+.. _api-species_forward_model:
+
+``species_forward_model(means, cholesky, nodes_1d, weights_1d, forster_radii, excitation, emission, K, n_channels)``
+   Full forward model: average channel probabilities over a quadrature grid.
+
+.. _api-transfer_matrix_3c:
+
+``transfer_matrix_3c(distances, forster_radii, K=3)``
+   Compute the upper-triangular FRET transfer matrix from distances.
+
+Classes
+-------
+
+.. list-table::
+   :widths: 30 70
+
+   * - :ref:`Pda <api-Pda>`
+     - Photon Distribution Analysis class for computing histograms.
+   * - :ref:`PdaBurstLikelihood <api-PdaBurstLikelihood>`
+     - Burst-wise photon-partition likelihood for K-channel PDA.
+   * - :ref:`PdaCallback <api-PdaCallback>`
+     - C++ includes: PdaCallback.h
+
+.. _api-Pda:
+
+Pda
+~~~
+
+Photon Distribution Analysis class for computing histograms.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``PDA_DEFAULT``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``PDA_OPTIMIZED``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``S1S2_pF``\ ()
+     - Pda::S1S2_pF calculating p(G,R), several ratios using the same same P(F)
+   * - ``S1S2_pF_optimized``\ ()
+     - Calculates p(G,R) for several ratios using the same P(F) (optimized).
+   * - ``append``\ ()
+     - Pda::append Appends a species.
+   * - ``background_ch1``
+     -
+   * - ``background_ch2``
+     -
+   * - ``clear_probability_ch1``\ ()
+     - Pda::clear_probability_ch1 Clears the model and removes all species.
+   * - ``compute_experimental_histograms``\ ()
+     - Pda::compute_experimental_histograms Parameters ---------- \* \`tttr_data[in]\` : \* \`s1s2[out]\` : \* \`dim1[out]\` : \* \`dim2[out]\` : \* \`ps[out]\` : \* \`dim_ps[out]\` : \* \`channels_1\` : routing channel numbers that are used for the first channel in the S1S2 matrix. Photons with this channel number are counted and increment values in the S1S2 matrix. \* \`channels_2\` : routing channel numbers that are used for the second channel in the S1S2 matrix.Photons with this channel number are counted and increment values in the S1S2 matrix. \* \`maximum_number_of_photons\` : The maximum number of photons in the computed S1S2 matrix \* \`minimum_number_of_photons\` : The minimum number of photons in a time window and in the S1S2 matrix \* \`minimum_time_window_length\` : The minimum length of a time windows in units of milli seconds.
+   * - ``conv_pF``\ ()
+     - Pda::conv_pF Convolves the Fluorescence matrix F1F2 with the background to yield the signal matrix S1S2
+   * - ``evaluate``\ ()
+     - Pda::evaluate Computes the S1S2 histogram.
+   * - ``getPF``\ ()
+     - Pda::getPF Set the probability P(F)
+   * - ``get_1dhistogram``\ ()
+     - Pda::get_1dhistogram Returns a one dimensional histogram of the 2D counting array of the two channels.
+   * - ``get_1dhistogram_per_species``\ ()
+     - One projected 1D histogram per species, each at amplitude 1.
+   * - ``get_S1S2_matrix``\ ()
+     - Pda::get_S1S2_matrix Returns the S1S2 matrix that contains the photon counts in the two channels
+   * - ``get_amplitudes``\ ()
+     - Pda::get_amplitudes Returns the amplitudes of the species
+   * - ``get_implementation``\ ()
+     - Get the current PDA implementation.
+   * - ``get_probabilities_ch1``\ ()
+     - Pda::get_probabilities_ch1 Returns the amplitudes of the species
+   * - ``get_probability_spectrum_ch1``\ ()
+     - Pda::get_probability_spectrum_ch1 Get the theoretical probability spectrum of detecting a photon in the first channel
+   * - ``hist2d_nmax``
+     -
+   * - ``hist2d_nmin``
+     -
+   * - ``hist2d_valid``
+     -
+   * - ``hist_sgsr_valid``
+     -
+   * - ``histogram_function``
+     -
+   * - ``pf``
+     -
+   * - ``poisson_0toN``\ ()
+     - Pda::poisson_0toN Writes a Poisson distribution with an average lam, for 0..N into a vector starting at a specified index.
+   * - ``probabilities_ch1``
+     -
+   * - ``s1s2``
+     -
+   * - ``setPF``\ ()
+     - Pda::setPF Set the probability P(F)
+   * - ``set_amplitudes``\ ()
+     - Pda::set_amplitudes Sets the amplitudes of the species.
+   * - ``set_callback``\ ()
+     - Pda::set_callback Set the callback (cb) for the computation of a 1D histogram.
+   * - ``set_implementation``\ ()
+     - Set the PDA implementation.
+   * - ``set_probabilities_ch1``\ ()
+     - Pda::set_probabilities_ch1 Sets the theoretical probabilities for detecting a the species in the first channel.
+   * - ``set_probability_spectrum_ch1``\ ()
+     - Pda::set_probability_spectrum_ch1 Set the theoretical probability spectrum of detecting a photon in the first channel
+   * - ``species_amplitudes``
+     -
+   * - ``spectrum_ch1``
+     -
+
+`C++ page of Pda <../api/classPda.html>`__
+
+.. _api-PdaBurstLikelihood:
+
+PdaBurstLikelihood
+~~~~~~~~~~~~~~~~~~
+
+Burst-wise photon-partition likelihood for K-channel PDA.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``get_boxes``\ ()
+     - Background box currently in use, one entry per channel.
+   * - ``get_n_bursts``\ ()
+     -
+   * - ``get_n_channels``\ ()
+     -
+   * - ``log_background_correction``\ ()
+     - Exact, untruncated log background correction for one burst.
+   * - ``log_likelihood``\ ()
+     - log L of every burst under one set of channel probabilities.
+   * - ``log_likelihood_grid``\ ()
+     - The full (n\_points x n\_bursts) grid of log likelihoods.
+   * - ``log_multinomial_pmf``\ ()
+     - Log multinomial probability of ``counts`` under probabilities ``p``.
+   * - ``total_log_likelihood``\ ()
+     - Sum over bursts of log L, for a grid of probability vectors.
+
+`C++ page of PdaBurstLikelihood <../api/classPdaBurstLikelihood.html>`__
+
+.. _api-PdaCallback:
+
+PdaCallback
+~~~~~~~~~~~
+
+C++ includes: PdaCallback.h
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``run``\ ()
+     - PdaCallback::run
+
+`C++ page of PdaCallback <../api/classPdaCallback.html>`__
+
+Constants
+---------
+
+``PDA_DEFAULT``, ``PDA_OPTIMIZED``.
+

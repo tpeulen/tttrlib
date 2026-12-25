@@ -11,15 +11,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="getting-started.html" />
 <meta property="og:site_name" content="tttrlib" />
-<meta property="og:description" content="This guide gives a short path from installation to first analysis. It assumes basic familiarity with time-resolved fluorescence data, but it does not assume knowledge of tttrlib’s API. What tttrlib..." />
+<meta property="og:description" content="This page goes from a file to a decay, a correlation curve, a list of bursts and an image. You need to know what a photon stream is, but nothing about tttrlib. To install it, see Installation. Exam..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_getting-started_a40670b6.png" />
-<meta property="og:image:alt" content="This guide gives a short path from installation to first analysis. It assumes basic familiarity with time-resolved fluorescence data, but it does not assume knowledge of tttrlib’s API. What tttrlib..." />
-<meta name="description" content="This guide gives a short path from installation to first analysis. It assumes basic familiarity with time-resolved fluorescence data, but it does not assume knowledge of tttrlib’s API. What tttrlib..." />
+<meta property="og:image" content="_images/social_previews/summary_getting-started_a9bfda8f.png" />
+<meta property="og:image:alt" content="This page goes from a file to a decay, a correlation curve, a list of bursts and an image. You need to know what a photon stream is, but nothing about tttrlib. To install it, see Installation. Exam..." />
+<meta name="description" content="This page goes from a file to a decay, a correlation curve, a list of bursts and an image. You need to know what a photon stream is, but nothing about tttrlib. To install it, see Installation. Exam..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Getting started &#8212; tttrlib v0.27.0</title>
+    <title>Getting started &#8212; tttrlib v0.27.0a1</title>
   
   
   
@@ -56,7 +56,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="_static/documentation_options.js?v=3b7790a3"></script>
+    <script src="_static/documentation_options.js?v=7e87338b"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -76,11 +76,11 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Quickstart" href="quickstart.html" />
-    <link rel="prev" title="tttrlib" href="index.html" />
+    <link rel="next" title="User guide" href="user_guide.html" />
+    <link rel="prev" title="Installation" href="install.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.27.0" />
+  <meta name="docsearch:version" content="0.27.0a1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -152,8 +152,8 @@
       
     
     
-    <img src="_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0 - Home"/>
-    <img src="_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0 - Home"/>
+    <img src="_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
   
   
 </a></div>
@@ -168,6 +168,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="install.html">
+    Installation
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#">
     Getting started
@@ -176,29 +183,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="quickstart.html">
-    Quickstart
+  <a class="nav-link nav-internal" href="user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="languages.html">
-    tttrlib in your language
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Example Gallery
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Python API reference
   </a>
 </li>
 
@@ -211,183 +211,8 @@
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="modules/index.html">
-    Modules
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="auto_examples/index.html">
-    Example Gallery
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="troubleshooting.html">
-    Troubleshooting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="support.html">
-    Support
+  <a class="nav-link dropdown-item nav-internal" href="languages.html">
+    tttrlib in your language
   </a>
 </li>
 
@@ -400,43 +225,8 @@
 
 
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="changes.html">
-    Version 0.27
+  <a class="nav-link dropdown-item nav-internal" href="about.html">
+    Help and project
   </a>
 </li>
 
@@ -543,6 +333,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="install.html">
+    Installation
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#">
     Getting started
@@ -551,176 +348,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="quickstart.html">
-    Quickstart
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="languages.html">
-    tttrlib in your language
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="modules/index.html">
-    Modules
+    User guide
   </a>
 </li>
 
@@ -733,29 +362,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="troubleshooting.html">
-    Troubleshooting
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Python API reference
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="support.html">
-    Support
+  <a class="nav-link nav-internal" href="languages.html">
+    tttrlib in your language
   </a>
 </li>
 
@@ -768,43 +383,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="changes.html">
-    Version 0.27
+  <a class="nav-link nav-internal" href="about.html">
+    Help and project
   </a>
 </li>
 
@@ -945,153 +525,117 @@
                   
   <section id="getting-started">
 <span id="getting-started-detailed"></span><h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h1>
-<p>This guide gives a short path from installation to first analysis. It assumes
-basic familiarity with time-resolved fluorescence data, but it does not assume
-knowledge of tttrlib’s API.</p>
-<section id="what-tttrlib-provides">
-<h2>What tttrlib provides<a class="headerlink" href="#what-tttrlib-provides" title="Link to this heading">#</a></h2>
-<p>tttrlib works with photon-by-photon TTTR streams. A loaded
-<code class="docutils literal notranslate"><span class="pre">tttrlib.TTTR</span></code> object exposes the core arrays used in most analyses:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">macro_times</span></code>: experiment time or sync-pulse index.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">micro_times</span></code>: delay after excitation.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">routing_channels</span></code>: detector or routing channel identifiers.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">event_types</span></code>: photon, marker, overflow, and related event classes.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">header</span></code>: instrument and file metadata.</p></li>
-</ul>
-<p>From the same object you can select photons, build histograms, fit decays,
-compute correlations, run burst searches, or reconstruct images.</p>
-</section>
-<section id="installation">
-<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h2>
-<p>For a new environment, Miniforge with the <code class="docutils literal notranslate"><span class="pre">mamba</span></code> solver is recommended.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>tttrlib-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11
-conda<span class="w"> </span>activate<span class="w"> </span>tttrlib-env
-</pre></div>
-</div>
-<p>On macOS and Linux, install from Bioconda:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mamba<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>-c<span class="w"> </span>bioconda<span class="w"> </span>tttrlib
-</pre></div>
-</div>
-<p>On Windows, install from the <code class="docutils literal notranslate"><span class="pre">tpeulen</span></code> channel:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mamba<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>tpeulen<span class="w"> </span>tttrlib
-</pre></div>
-</div>
-<p>You can also install from PyPI:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>tttrlib
-</pre></div>
-</div>
-<p>For a development checkout:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/fluorescence-tools/tttrlib.git
-<span class="nb">cd</span><span class="w"> </span>tttrlib
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
-</pre></div>
-</div>
-</section>
-<section id="first-file">
-<h2>First file<a class="headerlink" href="#first-file" title="Link to this heading">#</a></h2>
-<p>Load a TTTR file by filename. The file type is inferred when possible.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">tttrlib</span>
-
-<span class="n">tttr</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">TTTR</span><span class="p">(</span><span class="s2">"path/to/photon_stream.ptu"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tttr</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">tttr</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">json</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>If type inference is not sufficient for a file, pass the file type explicitly:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tttr</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">TTTR</span><span class="p">(</span><span class="s2">"path/to/photon_stream.ptu"</span><span class="p">,</span> <span class="s2">"PTU"</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-<section id="common-first-operations">
-<h2>Common first operations<a class="headerlink" href="#common-first-operations" title="Link to this heading">#</a></h2>
-<p>Access the raw timing arrays:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">macro</span> <span class="o">=</span> <span class="n">tttr</span><span class="o">.</span><span class="n">macro_times</span>
-<span class="n">micro</span> <span class="o">=</span> <span class="n">tttr</span><span class="o">.</span><span class="n">micro_times</span>
-<span class="n">routing</span> <span class="o">=</span> <span class="n">tttr</span><span class="o">.</span><span class="n">routing_channels</span>
-</pre></div>
-</div>
-<p>Select photons from one or more routing channels:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">selection</span> <span class="o">=</span> <span class="n">tttr</span><span class="o">.</span><span class="n">get_selection_by_channel</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
-<span class="n">selected</span> <span class="o">=</span> <span class="n">tttr</span><span class="p">[</span><span class="n">selection</span><span class="p">]</span>
-</pre></div>
-</div>
-<p>Create a micro-time decay histogram:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-
-<span class="n">counts</span><span class="p">,</span> <span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="n">tttr</span><span class="o">.</span><span class="n">micro_times</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">256</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>Compute a correlation curve:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">correlator</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">Correlator</span><span class="p">(</span><span class="n">channels</span><span class="o">=</span><span class="p">([</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">]),</span> <span class="n">tttr</span><span class="o">=</span><span class="n">tttr</span><span class="p">)</span>
-<span class="n">taus</span> <span class="o">=</span> <span class="n">correlator</span><span class="o">.</span><span class="n">x_axis</span>
-<span class="n">amplitudes</span> <span class="o">=</span> <span class="n">correlator</span><span class="o">.</span><span class="n">correlation</span>
-</pre></div>
-</div>
-<p>Reconstruct a CLSM intensity image:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">image_data</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">TTTR</span><span class="p">(</span><span class="s2">"path/to/image.ptu"</span><span class="p">)</span>
-<span class="n">clsm</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">CLSMImage</span><span class="p">(</span><span class="n">image_data</span><span class="p">)</span>
-<span class="n">clsm</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">micro_time_ranges</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">16000</span><span class="p">]])</span>
-<span class="n">intensity</span> <span class="o">=</span> <span class="n">clsm</span><span class="o">.</span><span class="n">intensity</span>
-</pre></div>
-</div>
-</section>
+<p>This page goes from a file to a decay, a correlation curve, a list of bursts and
+an image. You need to know what a photon stream is, but nothing about tttrlib.
+To install it, see <a class="reference internal" href="install.html"><span class="doc">Installation</span></a>.</p>
 <section id="example-data">
 <h2>Example data<a class="headerlink" href="#example-data" title="Link to this heading">#</a></h2>
-<p>The example scripts and gallery read from small demonstration TTTR files that
-are distributed separately from the source tree. Download and unpack them with
-<code class="docutils literal notranslate"><span class="pre">curl</span></code> or <code class="docutils literal notranslate"><span class="pre">wget</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-O<span class="w"> </span>https://www.peulen.xyz/downloads/tttr-data/tttr-data.zip
-unzip<span class="w"> </span>tttr-data.zip
+<p>The snippets below use two files of the
+<a class="reference external" href="https://www.peulen.xyz/downloads/tttr-data/">example data</a>. Any file of your
+own does as well.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-o<span class="w"> </span>measurement.ptu<span class="w"> </span>https://www.peulen.xyz/downloads/tttr-data/pq/ptu/pq_ptu_hh_t3.ptu
+curl<span class="w"> </span>-o<span class="w"> </span>image.ptu<span class="w"> </span>https://www.peulen.xyz/downloads/tttr-data/imaging/leica/sp8/da/G-28_C-28_S1_6_1.ptu
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://www.peulen.xyz/downloads/tttr-data/tttr-data.zip
-unzip<span class="w"> </span>tttr-data.zip
-</pre></div>
-</div>
-<p>Then point the examples at the unpacked folder with the <code class="docutils literal notranslate"><span class="pre">TTTRLIB_DATA</span></code>
-environment variable:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TTTRLIB_DATA</span><span class="o">=</span>/path/to/tttr-data
+<p>The gallery reads all its files from one folder. To run it on your computer,
+download the folder (about 1.5 GB) and tell the examples where it is:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>-r<span class="w"> </span>-np<span class="w"> </span>-nH<span class="w"> </span>--cut-dirs<span class="o">=</span><span class="m">1</span><span class="w"> </span>-R<span class="w"> </span><span class="s1">'index.html*'</span><span class="w"> </span>https://www.peulen.xyz/downloads/tttr-data/
+<span class="nb">export</span><span class="w"> </span><span class="nv">TTTRLIB_DATA</span><span class="o">=</span><span class="nv">$PWD</span>/tttr-data
 </pre></div>
 </div>
 </section>
-<section id="example-driven-learning">
-<h2>Example-driven learning<a class="headerlink" href="#example-driven-learning" title="Link to this heading">#</a></h2>
-<p>The most useful documentation path is the executable example gallery. Each
-example is a complete script with the selections, parameters, and plotting code
-kept next to the result.</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="auto_examples/tttr/index.html"><span class="doc">Working with TTTR objects</span></a> covers file reading, headers, selections, and
-transcoding.</p></li>
-<li><p><a class="reference internal" href="auto_examples/correlation/index.html"><span class="doc">Fluorescence correlation</span></a> covers autocorrelation and
-cross-correlation workflows.</p></li>
-<li><p><a class="reference internal" href="auto_examples/fluorescence_decay/index.html"><span class="doc">Fluorescence decays</span></a> covers decay fitting and
-convolution.</p></li>
-<li><p><a class="reference internal" href="auto_examples/flim/index.html"><span class="doc">Fluorescence lifetime imaging</span></a> covers CLSM and FLIM image workflows.</p></li>
-<li><p><a class="reference internal" href="auto_examples/single_molecule/index.html"><span class="doc">Single-molecule</span></a> covers burst selection, MCS, and
-PDA-oriented examples.</p></li>
-</ul>
+<section id="read-a-file">
+<h2>Read a file<a class="headerlink" href="#read-a-file" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">tttrlib</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">TTTR</span><span class="p">(</span><span class="s2">"measurement.ptu"</span><span class="p">)</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>                      <span class="c1"># number of events</span>
+<span class="n">data</span><span class="o">.</span><span class="n">get_used_routing_channels</span><span class="p">()</span>
+<span class="n">data</span><span class="o">.</span><span class="n">acquisition_time</span>          <span class="c1"># seconds</span>
+<span class="n">data</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">json</span>               <span class="c1"># everything the file says about the measurement</span>
+</pre></div>
+</div>
+<p>The format is recognised from the content and the name of the file. If that
+fails, name it: <code class="docutils literal notranslate"><span class="pre">tttrlib.TTTR(&quot;measurement.ptu&quot;,</span> <span class="pre">&quot;PTU&quot;)</span></code>. The names are in
+<code class="docutils literal notranslate"><span class="pre">tttrlib.TTTR.get_supported_container_names()</span></code>, the formats in
+<a class="reference internal" href="file-formats.html"><span class="doc">TTTR File Formats and Conversion</span></a>.</p>
+<p>A photon has four numbers, and each is a NumPy array over all events:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">.</span><span class="n">macro_times</span>        <span class="c1"># time since the start, in clock ticks</span>
+<span class="n">data</span><span class="o">.</span><span class="n">micro_times</span>        <span class="c1"># delay after the laser pulse, in TAC channels</span>
+<span class="n">data</span><span class="o">.</span><span class="n">routing_channels</span>   <span class="c1"># which detector</span>
+<span class="n">data</span><span class="o">.</span><span class="n">event_types</span>        <span class="c1"># photon (0) or marker</span>
+
+<span class="n">seconds</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">macro_times</span> <span class="o">*</span> <span class="n">data</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">macro_time_resolution</span>
+<span class="n">nanoseconds</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">micro_times</span> <span class="o">*</span> <span class="n">data</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">micro_time_resolution</span> <span class="o">*</span> <span class="mf">1e9</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Resolutions in the header are always in <strong>seconds</strong>, for every file format.</p>
+</div>
 </section>
-<section id="supported-file-families">
-<h2>Supported file families<a class="headerlink" href="#supported-file-families" title="Link to this heading">#</a></h2>
-<p>tttrlib currently supports:</p>
-<ul class="simple">
-<li><p>PicoQuant PTU and HT3 data, including T2 and T3 records.</p></li>
-<li><p>Becker &amp; Hickl SPC data.</p></li>
-<li><p>Photon-HDF5 files.</p></li>
-</ul>
-<p>When requesting support for another format, provide a small example file,
-expected metadata, and at least one expected analysis result. That makes it
-possible to add regression coverage.</p>
+<section id="select-photons">
+<h2>Select photons<a class="headerlink" href="#select-photons" title="Link to this heading">#</a></h2>
+<p>A selection is an array of indices. Indexing with it gives a new <code class="docutils literal notranslate"><span class="pre">TTTR</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">green</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">data</span><span class="o">.</span><span class="n">get_selection_by_channel</span><span class="p">([</span><span class="mi">0</span><span class="p">])]</span>
+<span class="n">first_million</span> <span class="o">=</span> <span class="n">data</span><span class="p">[:</span><span class="mi">1_000_000</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>More ways to select (time windows, count rates, masks) are in <a class="reference internal" href="tttr-core.html"><span class="doc">Photon streams: read, select, join, write</span></a>.</p>
+</section>
+<section id="decay-histogram">
+<h2>Decay histogram<a class="headerlink" href="#decay-histogram" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">counts</span><span class="p">,</span> <span class="n">time_axis</span> <span class="o">=</span> <span class="n">green</span><span class="o">.</span><span class="n">get_microtime_histogram</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>   <span class="c1"># 8 TAC channels per bin</span>
+</pre></div>
+</div>
+<p>Fit it as described in <a class="reference internal" href="fit-guide.html"><span class="doc">Fitting fluorescence decays</span></a>.</p>
+</section>
+<section id="correlation-curve">
+<h2>Correlation curve<a class="headerlink" href="#correlation-curve" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">correlator</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">Correlator</span><span class="p">(</span><span class="n">channels</span><span class="o">=</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">]),</span> <span class="n">tttr</span><span class="o">=</span><span class="n">data</span><span class="p">)</span>
+<span class="n">tau</span> <span class="o">=</span> <span class="n">correlator</span><span class="o">.</span><span class="n">x_axis</span>            <span class="c1"># seconds</span>
+<span class="n">g</span> <span class="o">=</span> <span class="n">correlator</span><span class="o">.</span><span class="n">correlation</span>
+</pre></div>
+</div>
+</section>
+<section id="bursts">
+<h2>Bursts<a class="headerlink" href="#bursts" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># at least L photons; m consecutive photons within T seconds</span>
+<span class="n">bursts</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">burst_search</span><span class="p">(</span><span class="n">L</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">bursts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>            <span class="c1"># photon indices, both inclusive</span>
+</pre></div>
+</div>
+<p>For tables of burst properties see <a class="reference internal" href="burst-pipeline.html"><span class="doc">Burst tables: the pipeline and the photon-wise fit</span></a>.</p>
+</section>
+<section id="image">
+<h2>Image<a class="headerlink" href="#image" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">image_data</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">TTTR</span><span class="p">(</span><span class="s2">"image.ptu"</span><span class="p">)</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">CLSMImage</span><span class="p">(</span><span class="n">image_data</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="n">image_data</span><span class="o">.</span><span class="n">get_used_routing_channels</span><span class="p">())</span>
+<span class="n">image</span><span class="o">.</span><span class="n">intensity</span><span class="o">.</span><span class="n">shape</span>              <span class="c1"># (frames, lines, pixels)</span>
+</pre></div>
+</div>
+<p>The scan geometry comes from the header of the file. Lifetime images, phasors and
+files without such a header are in <a class="reference internal" href="clsm-flim-guide.html"><span class="doc">Images: intensity, lifetime and phasor</span></a>.</p>
+</section>
+<section id="save">
+<h2>Save<a class="headerlink" href="#save" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">green</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"green.ptu"</span><span class="p">)</span>                       <span class="c1"># photons</span>
+<span class="n">store</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">DataStore</span><span class="p">(</span><span class="s2">"decay"</span><span class="p">)</span>             <span class="c1"># a table</span>
+<span class="n">store</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"time"</span><span class="p">,</span> <span class="n">time_axis</span><span class="p">)</span>
+<span class="n">store</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"counts"</span><span class="p">,</span> <span class="n">counts</span><span class="p">)</span>
+<span class="n">tttrlib</span><span class="o">.</span><span class="n">write_store</span><span class="p">(</span><span class="s2">"decay.pto"</span><span class="p">,</span> <span class="n">store</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Tables, CSV and HDF5: <a class="reference internal" href="saving-tables.html"><span class="doc">Tables: DataStore, CSV and HDF5</span></a>.</p>
 </section>
 <section id="where-to-go-next">
 <h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="quickstart.html"><span class="doc">Quickstart</span></a> for short copy-paste examples.</p></li>
-<li><p><a class="reference internal" href="user_guide.html"><span class="doc">User Guide</span></a> for the domain-oriented manual.</p></li>
-<li><p><a class="reference internal" href="modules/index.html"><span class="doc">Modules</span></a> for notebook-style topic pages.</p></li>
-<li><p><a class="reference internal" href="auto_examples/index.html"><span class="doc">Example Gallery</span></a> for executable gallery scripts.</p></li>
-<li><p><a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting</span></a> if a file does not load or an analysis looks empty.</p></li>
+<li><p><a class="reference internal" href="workflows.html"><span class="doc">Which guide do I need?</span></a>: from the question you have to the guide that answers it.</p></li>
+<li><p><a class="reference internal" href="auto_examples/index.html"><span class="doc">Example Gallery</span></a>: complete scripts with figures.</p></li>
+<li><p><a class="reference internal" href="reference/index.html"><span class="doc">Python API reference</span></a>: every class and function.</p></li>
+<li><p><a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting and help</span></a>: a file does not load or a result is empty.</p></li>
 </ul>
 </section>
 </section>
@@ -1107,20 +651,20 @@ possible to add regression coverage.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="index.html"
+       href="install.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">tttrlib</p>
+        <p class="prev-next-title">Installation</p>
       </div>
     </a>
     <a class="right-next"
-       href="quickstart.html"
+       href="user_guide.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Quickstart</p>
+        <p class="prev-next-title">User guide</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1143,13 +687,14 @@ possible to add regression coverage.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-tttrlib-provides">What tttrlib provides</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#first-file">First file</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-first-operations">Common first operations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-data">Example data</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-driven-learning">Example-driven learning</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-file-families">Supported file families</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#read-a-file">Read a file</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#select-photons">Select photons</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decay-histogram">Decay histogram</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#correlation-curve">Correlation curve</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bursts">Bursts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#image">Image</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#save">Save</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-go-next">Where to go next</a></li>
 </ul>
   </nav></div>

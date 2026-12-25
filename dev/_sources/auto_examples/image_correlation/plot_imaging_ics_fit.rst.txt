@@ -22,7 +22,7 @@
 Fitting ICS data by a RICS model
 ================================
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-240
+.. GENERATED FROM PYTHON SOURCE LINES 7-239
 
 .. code-block:: Python
 
@@ -34,7 +34,6 @@ Fitting ICS data by a RICS model
     import pylab as plt
     import mpl_toolkits.mplot3d
     import matplotlib.patches
-    import skimage as ski
 
 
     def rics_simple(
@@ -167,7 +166,7 @@ Fitting ICS data by a RICS model
 
 
     from examples._example_data import get_data_path
-    img = ski.io.imread(str(get_data_path('imaging/ics/RICS_EGFPGFP.tif')))
+    img = tttrlib.imread(str(get_data_path('imaging/ics/RICS_EGFPGFP.tif')))
 
     x_range = [100, 200]
     y_range = [100, 200]

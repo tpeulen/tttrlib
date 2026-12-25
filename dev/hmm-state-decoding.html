@@ -19,7 +19,7 @@
 <meta name="description" content="Fitting an HMM tells you how many states there are and what they look like. Using it means going one step further and asking which state each photon belongs to. That step is called decoding, and wh..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-    <title>HMM state decoding: distributions, not winner-takes-all &#8212; tttrlib v0.27.0</title>
+    <title>HMM state decoding: distributions, not winner-takes-all &#8212; tttrlib v0.27.0a1</title>
   
   
   
@@ -56,7 +56,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="_static/documentation_options.js?v=3b7790a3"></script>
+    <script src="_static/documentation_options.js?v=7e87338b"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -78,11 +78,11 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="5. Photon Distribution Analysis (PDA)" href="pda-guide.html" />
+    <link rel="next" title="Fitting fluorescence decays" href="fit-guide.html" />
     <link rel="prev" title="Dynamic FRET: HMM and BVA" href="hmm-bva.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.27.0" />
+  <meta name="docsearch:version" content="0.27.0a1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -154,8 +154,8 @@
       
     
     
-    <img src="_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0 - Home"/>
-    <img src="_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0 - Home"/>
+    <img src="_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
   
   
 </a></div>
@@ -171,36 +171,36 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="getting-started.html">
     Getting started
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="quickstart.html">
-    Quickstart
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="languages.html">
-    tttrlib in your language
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Example Gallery
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Python API reference
   </a>
 </li>
 
@@ -213,183 +213,8 @@
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="modules/index.html">
-    Modules
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="auto_examples/index.html">
-    Example Gallery
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="troubleshooting.html">
-    Troubleshooting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="support.html">
-    Support
+  <a class="nav-link dropdown-item nav-internal" href="languages.html">
+    tttrlib in your language
   </a>
 </li>
 
@@ -402,43 +227,8 @@
 
 
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="changes.html">
-    Version 0.27
+  <a class="nav-link dropdown-item nav-internal" href="about.html">
+    Help and project
   </a>
 </li>
 
@@ -546,183 +336,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="getting-started.html">
     Getting started
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="quickstart.html">
-    Quickstart
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="languages.html">
-    tttrlib in your language
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="modules/index.html">
-    Modules
+    User guide
   </a>
 </li>
 
@@ -735,29 +364,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="troubleshooting.html">
-    Troubleshooting
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Python API reference
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="support.html">
-    Support
+  <a class="nav-link nav-internal" href="languages.html">
+    tttrlib in your language
   </a>
 </li>
 
@@ -770,43 +385,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="changes.html">
-    Version 0.27
+  <a class="nav-link nav-internal" href="about.html">
+    Help and project
   </a>
 </li>
 
@@ -881,7 +461,78 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"></div>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="workflows.html">Which guide do I need?</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Photons, files and tables</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="tttr-core.html">Photon streams: read, select, join, write</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="file-formats.html">TTTR File Formats and Conversion</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="formats/index.html">File formats, one page each</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="formats/picoquant-ptu.html">PicoQuant PTU (<code class="docutils literal notranslate"><span class="pre">.ptu</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/picoquant-ht3.html">PicoQuant HT3 (<code class="docutils literal notranslate"><span class="pre">.ht3</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/becker-hickl-spc.html">Becker &amp; Hickl SPC (<code class="docutils literal notranslate"><span class="pre">.spc</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/photon-hdf5.html">Photon-HDF5 (<code class="docutils literal notranslate"><span class="pre">.h5,</span> <span class="pre">.hdf5</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/zeiss-confocor3.html">Zeiss ConfoCor3 (<code class="docutils literal notranslate"><span class="pre">.raw</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/single-molecule-sm.html">Single-molecule (SM) (<code class="docutils literal notranslate"><span class="pre">.sm</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/photonscore-lincam.html">Photonscore LINCam (<code class="docutils literal notranslate"><span class="pre">.photons</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/brighteyes-ttm.html">BrightEyes-TTM (<code class="docutils literal notranslate"><span class="pre">.ttr</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/flim-labs-stt1.html">FLIM LABS time tagger (<code class="docutils literal notranslate"><span class="pre">.bin</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/pto.html">PTO — the PhoTon cOntainer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formats/pto-mfdb.html">PTO.MFDB — the MMFDB profile of the photon container</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="saving-tables.html">Tables: DataStore, CSV and HDF5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detector-setup.html">Detectors and excitation windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alex-alternation-fold.html">Folding the µs-ALEX alternation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-analysis.html">Analysis during the measurement</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Single molecules</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="burst-analysis.html">Burst search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="burst-pipeline.html">Burst tables: the pipeline and the photon-wise fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="accurate-fret.html">Accurate FRET efficiencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pda-guide.html">Photon distribution analysis (PDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hmm-bva.html">Dynamic FRET: HMM and BVA</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">HMM state decoding: distributions, not winner-takes-all</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Decays and correlations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="fit-guide.html">Fitting fluorescence decays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tac-linearization.html">Linearizing micro times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fcs-correlation.html">Correlation: FCS, FCCS and filtered FCS</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Images</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="clsm-flim-guide.html">Images: intensity, lifetime and phasor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="superres-guide.html">Super-resolution: eSRRF, ISM, SOFISM and s²ISM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="localization-guide.html">Image Localization</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="simulator-guide.html">Photon-simulation guide (smFRET / MFD)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numerical-kernels.html">General numerical tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pipelines.html">Pipelines: reproducible data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Drop-in plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Theory and notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/index.html">Topic notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/correlation.html">Correlators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/decay.html">Fluorescence decay and lifetime analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/clsm_superres.html">Super-resolution for CLSM: eSRRF, ISM, SOFISM and s²ISM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/single-molecule.html">Single molecule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/features.html">Fluorescence intensity analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/hmm_bva.html">Dynamic FRET: HMM and BVA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="streaming_tutorial.html">Streaming / Real-Time Analysis with tttrlib</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
 </nav></div>
         <div class="sidebar-primary-item">
 
@@ -928,6 +579,9 @@
         <i class="fa-solid fa-home"></i>
       </a>
     </li>
+    
+    <li class="breadcrumb-item"><a href="user_guide.html" class="nav-link">User guide</a></li>
+    
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">HMM state decoding: distributions, not winner-takes-all</span></li>
   </ul>
 </nav>
@@ -1024,10 +678,8 @@ regression in the decoders shows up as a quality change, not just a speed one.</
 <div class="math notranslate nohighlight">
 \[\gamma_t(i) = P(s_t = i \mid \text{data}, \lambda)
             = \frac{\alpha_t(i)\,\beta_t(i)}{\sum_j \alpha_t(j)\,\beta_t(j)}\]</div>
-<p>from the scaled forward-backward recursion — the same array the reference
-<code class="docutils literal notranslate"><span class="pre">H2MM_C</span></code> implementation calls <code class="docutils literal notranslate"><span class="pre">gamma</span></code>, so the numbers are directly
-comparable. tttrlib’s E-step has always formed it internally and contracted it
-away; <code class="xref py py-meth docutils literal notranslate"><span class="pre">tttrlib.HMM.posterior()</span></code> now returns it.</p>
+<p>from the scaled forward-backward recursion. <code class="docutils literal notranslate"><span class="pre">H2MM_C</span></code> calls the same array
+<code class="docutils literal notranslate"><span class="pre">gamma</span></code>, so the numbers are directly comparable.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">tttrlib</span>
 
 <span class="n">engine</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">HMM</span><span class="p">()</span>
@@ -1290,25 +942,15 @@ map when Path A also ran — so a decode is reproducible from the file alone.</p
 </section>
 <section id="formats-msgpack-for-large-outputs">
 <h2><a class="toc-backref" href="#id6" role="doc-backlink">Formats: msgpack for large outputs</a><a class="headerlink" href="#formats-msgpack-for-large-outputs" title="Link to this heading">#</a></h2>
-<p><strong>msgpack is the convention for tttrlib outputs that scale with the photon
-count.</strong> It costs no new dependency: nlohmann/json is already vendored and
-provides <code class="docutils literal notranslate"><span class="pre">to_msgpack</span></code> / <code class="docutils literal notranslate"><span class="pre">from_msgpack</span></code> plus a <code class="docutils literal notranslate"><span class="pre">json::binary</span></code> value type,
-which msgpack encodes as a native <code class="docutils literal notranslate"><span class="pre">bin</span></code> field — packed arrays travel as bytes
-rather than as base64 or per-element decimal text. JSON stays the right choice
-for small, human-readable payloads.</p>
-<p>The same change fixed a serialisation defect found while building this feature.
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">tttrlib.TTTRMask.to_json()</span></code> emits one JSON integer <strong>per event</strong>, so a
-10 M-photon mask is roughly 20 MB of text. <code class="xref py py-class docutils literal notranslate"><span class="pre">tttrlib.TTTRMask</span></code> now also
-has:</p>
+<p>Outputs with one value per photon are stored as msgpack, a binary form of JSON that
+most languages can read. JSON is for small files. A <code class="xref py py-class docutils literal notranslate"><span class="pre">tttrlib.TTTRMask</span></code> of 10 M
+photons takes about 20 MB as JSON and 1.25 MB as msgpack:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">payload</span> <span class="o">=</span> <span class="n">mask</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">()</span>          <span class="c1"># msgpack; the bit-packed words verbatim</span>
 <span class="n">mask</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
 <span class="n">mask</span><span class="o">.</span><span class="n">write_msgpack</span><span class="p">(</span><span class="s2">"mask.msgpack"</span><span class="p">)</span>
 <span class="n">mask</span><span class="o">.</span><span class="n">read_msgpack</span><span class="p">(</span><span class="s2">"mask.msgpack"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>which is <code class="docutils literal notranslate"><span class="pre">size/8</span></code> bytes plus a small header — over an order of magnitude
-smaller than the JSON form. <code class="docutils literal notranslate"><span class="pre">to_json</span></code> remains for small masks and for
-compatibility with existing payloads.</p>
 </section>
 <section id="choosing-a-decoder">
 <h2><a class="toc-backref" href="#id7" role="doc-backlink">Choosing a decoder</a><a class="headerlink" href="#choosing-a-decoder" title="Link to this heading">#</a></h2>
@@ -1389,11 +1031,11 @@ them back and show the per-state decays agree.</p></li>
       </div>
     </a>
     <a class="right-next"
-       href="pda-guide.html"
+       href="fit-guide.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">5. </span>Photon Distribution Analysis (PDA)</p>
+        <p class="prev-next-title">Fitting fluorescence decays</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

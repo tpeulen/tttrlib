@@ -1,0 +1,885 @@
+.. _api_reference_fret:
+
+Accurate FRET and corrections
+=============================
+
+Correction factors, calibration, uncertainties, cross-talk and background.
+
+Functions
+---------
+
+.. _api-accurate_fret:
+
+``accurate_fret(i_dd, i_da, i_aa=None, *, factors=None, uncertainties=None, tau_f=None, line=None, labels=None)``
+   Accurate per-burst E and S, their errors, distances and population summaries.
+
+.. _api-apparent_es:
+
+``apparent_es(i_dd, i_da, i_aa=None)``
+   Apparent (uncorrected) proximity ratio ``E`` and raw stoichiometry ``S``.
+
+.. _api-auto_calibrate:
+
+``auto_calibrate(columns, constants=None, options=None, progress=None)``
+   Determine all FRET correction factors automatically from one measurement.
+
+.. _api-best_gaussian_mixture_1d:
+
+``best_gaussian_mixture_1d(x, *, max_components=4, min_weight=0.02)``
+   BIC-selected ``gaussian_mixture_1d``, with ``"bic_by_k"`` of every fit tried.
+
+.. _api-best_gaussian_mixture_nd:
+
+``best_gaussian_mixture_nd(x, *, max_components=6, min_weight=0.02)``
+   BIC-selected ``gaussian_mixture_nd`` over 1 .. ``max_components``.
+
+.. _api-beta_from_stoichiometry:
+
+``beta_from_stoichiometry(i_dd, i_da, i_aa, *, gamma, alpha=0.0, delta=0.0, bg_dd=0.0, bg_da=0.0, bg_aa=0.0, target=0.5)``
+   beta that centres one 1:1-labelled population at ``S = target`` (1.0 without signal).
+
+.. _api-calibration_report:
+
+``calibration_report(result, messages_before=())``
+   Summarize an ``auto_calibrate`` result without inferring identification.
+
+.. _api-classify_es_populations:
+
+``classify_es_populations(stoichiometry, efficiency=None, *, donor_only_above=0.75, acceptor_only_below=0.25, max_components=4, max_fret_populations=3, min_population=20, reference_sigma=2.0, method='auto')``
+   Find donor-only, acceptor-only and FRET bursts without manual gates.
+
+.. _api-classify_populations_hdbscan:
+
+``classify_populations_hdbscan(columns, names=None, *, donor_only_above=0.75, acceptor_only_below=0.25, min_population=20, min_probability=0.9, min_cluster_fraction=0.02, min_cluster_size=0, min_samples=0, max_points=10000, selection='leaf', epsilon=0.0, width_floor=None)``
+   Donor-only, acceptor-only and FRET bursts by density-based clustering (HDBSCAN).
+
+.. _api-classify_populations_nd:
+
+``classify_populations_nd(columns, names=None, *, donor_only_above=0.75, acceptor_only_below=0.25, max_components=6, min_population=20, min_probability=0.9)``
+   Donor-only, acceptor-only and FRET bursts from every declared dimension.
+
+.. _api-correct_three_cube:
+
+``correct_three_cube(i_dd, i_da, i_aa, gamma, alpha, delta, bg_dd=0.0, bg_da=0.0, bg_aa=0.0)``
+   Three-cube ratiometric FRET correction.
+
+.. _api-correct_three_cube_batch:
+
+``correct_three_cube_batch(i_dd, i_da, i_aa, gamma, alpha, delta, bg_dd=0.0, bg_da=0.0, bg_aa=0.0)``
+   Vectorized three-cube correction for multiple bursts.
+
+.. _api-corrected_es:
+
+``corrected_es(i_dd, i_da, i_aa=None, *, gamma=1.0, alpha=0.0, beta=1.0, delta=0.0, bg_dd=0.0, bg_da=0.0, bg_aa=0.0)``
+   Fully corrected per-burst FRET efficiency ``E`` and stoichiometry ``S``.
+
+.. _api-corrected_es_general:
+
+``corrected_es_general(intensity, excitation, emission, *, background=None, pairs=None, unmix='naive', ridge=0.0)``
+   Corrected pairwise FRET efficiencies from the light-path crosstalk matrices.
+
+.. _api-corrected_es_matrix:
+
+``corrected_es_matrix(intensity, gamma, alpha, delta=None, background=None, pairs=None)``
+   Corrected pairwise FRET efficiencies for an N-chromophore system.
+
+.. _api-direct_excitation_from_acceptor_only:
+
+``direct_excitation_from_acceptor_only(i_da, i_aa, i_dd=None, *, alpha=0.0, bg_dd=0.0, bg_da=0.0, bg_aa=0.0)``
+   Direct excitation ``delta = <i_da - bg_da - alpha (i_dd - bg_dd)> / <i_aa - bg_aa>``.
+
+.. _api-distance_from_efficiency:
+
+``distance_from_efficiency(efficiency, r0, *, sigma_efficiency=None, sigma_r0=0.0)``
+   ``R = R0 (1/E - 1)^(1/6)`` and its error; NaN outside ``0 < E < 1``.
+
+.. _api-efficiency_uncertainty:
+
+``efficiency_uncertainty(efficiency, f_dd, f_aa=None, *, gamma=1.0, sigma_gamma=0.0, sigma_alpha=0.0, sigma_delta=0.0, sigma_statistical=None)``
+   Propagate the gamma/alpha/delta uncertainties into the efficiency.
+
+.. _api-estimate_background_rate:
+
+``estimate_background_rate(interphoton_times_ms, bin_size_ms=0.1, tail_fraction=0.5)``
+   Estimate background rate from inter-photon arrival times.
+
+.. _api-flag_dimension_outliers:
+
+``flag_dimension_outliers(columns, names=None, *, es_lo=-0.2, es_hi=1.2, tau_max=20.0, r_lo=-0.5, r_hi=1.0, fence=1.0, quantile=0.025)``
+   Per-dimension outliers of the gating columns, before any scaling.
+
+.. _api-gamma_from_lifetime:
+
+``gamma_from_lifetime(i_dd, i_da, tau_f, *, line, i_aa=None, alpha=0.0, delta=0.0, bg_dd=0.0, bg_da=0.0, bg_aa=0.0, labels=None, min_population=20, efficiency_window=(0.05, 0.95))``
+   gamma from the donor lifetime and a static FRET line, one estimate per population.
+
+.. _api-gated_stream_columns:
+
+``gated_stream_columns(names)``
+   The ALEX/PIE channels among a burst table's window x detector columns.
+
+.. _api-gaussian_mixture_1d:
+
+``gaussian_mixture_1d(x, n_components, *, n_iterations=300, tolerance=1e-07, sigma_floor=0.001, init='auto')``
+   Fit a deterministic one-dimensional Gaussian mixture by EM.
+
+.. _api-gaussian_mixture_nd:
+
+``gaussian_mixture_nd(x, n_components, *, n_iterations=300, tolerance=1e-07, sigma_floor=0.001)``
+   Diagonal-covariance Gaussian mixture over the columns of ``x`` (n_rows, n_dims).
+
+.. _api-global_es_correction:
+
+``global_es_correction(i_dd, i_da, i_aa, labels, *, alpha=0.0, delta=0.0)``
+   gamma and beta from the ``1/S = Omega + Sigma E`` line over >= 2 populations.
+
+.. _api-guess_burst_columns:
+
+``guess_burst_columns(names, extra_hints=None)``
+   Map the channel roles ``i_dd``/``i_da``/``i_aa``/``tau_f`` onto column names.
+
+.. _api-invert_mixing_ridge:
+
+``invert_mixing_ridge(matrix, measured, n_sources, n_detectors, ridge=0.0)``
+   Matrix pseudo-inverse via normal equations (A^T A + lambda I)^-1 A^T.
+
+.. _api-leakage_from_donor_only:
+
+``leakage_from_donor_only(i_dd, i_da, *, bg_dd=0.0, bg_da=0.0)``
+   Donor leakage ``alpha = <i_da - bg_da> / <i_dd - bg_dd>`` of donor-only bursts.
+
+.. _api-lightpath_correction_factors:
+
+``lightpath_correction_factors(c_gd, c_rd, c_ra, ex_ag, ex_ar, *, gG=1.0, gR=1.0, qy_d=1.0, qy_a=1.0)``
+   gamma/alpha/delta from light-path emission (``c_xy``) and excitation (``ex_ay``) cells.
+
+.. _api-rcm_from_dye_solutions:
+
+``rcm_from_dye_solutions(donor_sample_rates, acceptor_sample_rates, absorbance_ratio, detector_assignment, anisotropy=(0.0, 0.0))``
+   Routing/detection-correction matrix (RCM) from dye-solution measurements.
+
+.. _api-refine_gamma:
+
+``refine_gamma(i_dd, i_da, i_aa, labels, *, alpha=0.0, delta=0.0, prior=None, data_sigma=None, n_bootstrap=60, seed=0, indices=None)``
+   Precision-weighted gamma from the 1/S vs E fit and a ``(mu, sigma)`` prior.
+
+.. _api-species_factors:
+
+``species_factors(i_dd, i_da, i_aa, probabilities, *, factors=None, tau_d=None, tau_a=None, line=None, sigma_model=0.01)``
+   Shared versus species-specific gamma for given FRET populations.
+
+.. _api-split_fret_subpopulations:
+
+``split_fret_subpopulations(efficiency, *, max_populations=3, min_population=20, min_separation=0.05, min_fraction=0.1)``
+   Sub-population index per doubly labelled burst, by increasing efficiency.
+
+Classes
+-------
+
+.. list-table::
+   :widths: 30 70
+
+   * - :ref:`AccurateFretResult <api-AccurateFretResult>`
+     - Per-burst accurate E/S, their errors, distances and population summaries.
+   * - :ref:`AutoCalibrateOptions <api-AutoCalibrateOptions>`
+     - Options of ``auto_calibrate``. A prior with a negative or NaN sigma is absent.
+   * - :ref:`AutoCalibration <api-AutoCalibration>`
+     - State and result of the automatic calibration.
+   * - :ref:`DistanceResult <api-DistanceResult>`
+     - Distance R = R0 (1/E - 1)^(1/6) and its error.
+   * - :ref:`EfficiencyUncertainty <api-EfficiencyUncertainty>`
+     - Calibration uncertainty of the efficiency, per element.
+   * - :ref:`EsResult <api-EsResult>`
+     - Per-burst efficiency, stoichiometry and sensitised emission.
+   * - :ref:`FretDimensionOutliers <api-FretDimensionOutliers>`
+     - Bursts outside the physical range or the robust limits, per dimension.
+   * - :ref:`FretFactors <api-FretFactors>`
+     - The correction factors, backgrounds and Förster radius of one two-colour ...
+   * - :ref:`FretPopulation <api-FretPopulation>`
+     - Summary of one population: mean E (nanmean), its standard error (nanstd / ...
+   * - :ref:`FretPopulationSplit <api-FretPopulationSplit>`
+     - Bursts sorted into donor only, acceptor only and FRET populations.
+   * - :ref:`LifetimeGamma <api-LifetimeGamma>`
+     - Per-population gamma from the donor lifetime and a static FRET line.
+   * - :ref:`MixtureNdResult <api-MixtureNdResult>`
+     - A fitted diagonal-covariance Gaussian mixture.
+   * - :ref:`MixtureResult <api-MixtureResult>`
+     - A fitted one-dimensional Gaussian mixture, components sorted by mean.
+   * - :ref:`PairEsResult <api-PairEsResult>`
+     - Pairwise corrected efficiencies of an N-chromophore measurement.
+   * - :ref:`SpeciesFactors <api-SpeciesFactors>`
+     - Result of ``species_factors``.
+
+.. _api-AccurateFretResult:
+
+AccurateFretResult
+~~~~~~~~~~~~~~~~~~
+
+Per-burst accurate E/S, their errors, distances and population summaries.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``deviation``
+     -
+   * - ``distance``
+     -
+   * - ``es``
+     -
+   * - ``factors``
+     -
+   * - ``has_deviation``
+     -
+   * - ``populations``
+     -
+   * - ``sigma_E``
+     -
+   * - ``sigma_E_systematic``
+     -
+   * - ``sigma_distance``
+     -
+
+`C++ page of AccurateFretResult <../api/structtttrlib_1_1AccurateFretResult.html>`__
+
+.. _api-AutoCalibrateOptions:
+
+AutoCalibrateOptions
+~~~~~~~~~~~~~~~~~~~~
+
+Options of ``auto_calibrate``. A prior with a negative or NaN sigma is absent.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``acceptor_only_below``
+     -
+   * - ``alpha_hi``
+     -
+   * - ``alpha_lo``
+     -
+   * - ``alpha_prior_mu``
+     -
+   * - ``alpha_prior_sigma``
+     -
+   * - ``assume_one_to_one``
+     -
+   * - ``beta_hi``
+     -
+   * - ``beta_lo``
+     -
+   * - ``bg_hi``
+     -
+   * - ``bg_lo``
+     -
+   * - ``delta_hi``
+     -
+   * - ``delta_lo``
+     -
+   * - ``delta_prior_mu``
+     -
+   * - ``delta_prior_sigma``
+     -
+   * - ``dimensions``
+     -
+   * - ``donor_lifetime``
+     -
+   * - ``donor_only_above``
+     -
+   * - ``e_min_significance``
+     -
+   * - ``gamma_hi``
+     -
+   * - ``gamma_lo``
+     -
+   * - ``gamma_prior_mu``
+     -
+   * - ``gamma_prior_sigma``
+     -
+   * - ``gamma_source``
+     -
+   * - ``hdbscan_epsilon``
+     -
+   * - ``hdbscan_max_points``
+     -
+   * - ``hdbscan_min_cluster_fraction``
+     -
+   * - ``hdbscan_min_cluster_size``
+     -
+   * - ``hdbscan_min_samples``
+     -
+   * - ``hdbscan_selection``
+     -
+   * - ``line_efficiency``
+     -
+   * - ``line_tau_f``
+     -
+   * - ``max_components_nd``
+     -
+   * - ``max_fret_populations``
+     -
+   * - ``min_population``
+     -
+   * - ``min_probability``
+     -
+   * - ``n_bootstrap``
+     -
+   * - ``n_iterations``
+     -
+   * - ``outlier_es_hi``
+     -
+   * - ``outlier_es_lo``
+     -
+   * - ``outlier_fence``
+     -
+   * - ``outlier_quantile``
+     -
+   * - ``outlier_r_hi``
+     -
+   * - ``outlier_r_lo``
+     -
+   * - ``outlier_tau_max``
+     -
+   * - ``population_method``
+     -
+   * - ``r0_hi``
+     -
+   * - ``r0_lo``
+     -
+   * - ``remove_outliers``
+     -
+   * - ``seed``
+     -
+   * - ``sigma_model``
+     -
+   * - ``species_factors``
+     -
+   * - ``tolerance``
+     -
+   * - ``use_priors``
+     -
+
+`C++ page of AutoCalibrateOptions <../api/structtttrlib_1_1AutoCalibrateOptions.html>`__
+
+.. _api-AutoCalibration:
+
+AutoCalibration
+~~~~~~~~~~~~~~~
+
+State and result of the automatic calibration.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``boot_alpha``
+     -
+   * - ``boot_beta``
+     -
+   * - ``boot_delta``
+     -
+   * - ``boot_draws``
+     -
+   * - ``boot_gamma``
+     -
+   * - ``boot_resamples``
+     -
+   * - ``cancelled``
+     -
+   * - ``converged``
+     -
+   * - ``data_aa``
+     -
+   * - ``data_da``
+     -
+   * - ``data_dd``
+     -
+   * - ``data_extra``
+     -
+   * - ``data_tau``
+     -
+   * - ``estimated_alpha``
+     -
+   * - ``estimated_beta``
+     - beta came from the 1/S = Omega + Sigma\*E fit over >= 2 FRET populations (false when it was kept, or set by the 1:1-labelling assumption from a single population)
+   * - ``estimated_delta``
+     -
+   * - ``estimated_gamma``
+     -
+   * - ``extra_names``
+     -
+   * - ``factors``
+     -
+   * - ``gamma_data``
+     -
+   * - ``gamma_es``
+     -
+   * - ``gamma_lifetime``
+     -
+   * - ``gamma_lifetime_sigma``
+     -
+   * - ``gamma_posterior``
+     -
+   * - ``gamma_prior``
+     -
+   * - ``has_lifetime_gamma``
+     -
+   * - ``has_species``
+     -
+   * - ``has_split``
+     -
+   * - ``iteration_messages``
+     -
+   * - ``iterations``
+     -
+   * - ``line_efficiency``
+     -
+   * - ``line_tau_f``
+     -
+   * - ``messages``
+     -
+   * - ``populations``
+     -
+   * - ``previous``
+     -
+   * - ``sigma_alpha``
+     -
+   * - ``sigma_beta``
+     -
+   * - ``sigma_delta``
+     -
+   * - ``sigma_gamma``
+     -
+   * - ``sigma_r0``
+     -
+   * - ``species``
+     -
+   * - ``split``
+     -
+   * - ``tau_a``
+     -
+   * - ``tau_d0``
+     -
+   * - ``tau_d0_source``
+     -
+
+`C++ page of AutoCalibration <../api/structtttrlib_1_1AutoCalibration.html>`__
+
+.. _api-DistanceResult:
+
+DistanceResult
+~~~~~~~~~~~~~~
+
+Distance R = R0 (1/E - 1)^(1/6) and its error.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``distance``
+     -
+   * - ``sigma``
+     -
+
+`C++ page of DistanceResult <../api/structtttrlib_1_1DistanceResult.html>`__
+
+.. _api-EfficiencyUncertainty:
+
+EfficiencyUncertainty
+~~~~~~~~~~~~~~~~~~~~~
+
+Calibration uncertainty of the efficiency, per element.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``d_alpha``
+     -
+   * - ``d_delta``
+     -
+   * - ``d_gamma``
+     -
+   * - ``statistical``
+     -
+   * - ``systematic``
+     -
+   * - ``total``
+     -
+
+`C++ page of EfficiencyUncertainty <../api/structtttrlib_1_1EfficiencyUncertainty.html>`__
+
+.. _api-EsResult:
+
+EsResult
+~~~~~~~~
+
+Per-burst efficiency, stoichiometry and sensitised emission.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``E``
+     -
+   * - ``S``
+     -
+   * - ``fc``
+     -
+   * - ``has_s``
+     -
+
+`C++ page of EsResult <../api/structtttrlib_1_1EsResult.html>`__
+
+.. _api-FretDimensionOutliers:
+
+FretDimensionOutliers
+~~~~~~~~~~~~~~~~~~~~~
+
+Bursts outside the physical range or the robust limits, per dimension.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``dimensions``
+     -
+   * - ``hi``
+     -
+   * - ``lo``
+     -
+   * - ``n_fence``
+     -
+   * - ``n_range``
+     -
+   * - ``outlier``
+     -
+
+.. _api-FretFactors:
+
+FretFactors
+~~~~~~~~~~~
+
+The correction factors, backgrounds and Förster radius of one two-colour calibration.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``alpha``
+     - donor leakage into the acceptor channel
+   * - ``beta``
+     - excitation-flux ratio (stoichiometry only)
+   * - ``bg_aa``
+     - background of I\_AA per burst
+   * - ``bg_da``
+     - background of I\_DA per burst
+   * - ``bg_dd``
+     - background of I\_DD per burst
+   * - ``delta``
+     - direct acceptor excitation, relative to I\_AA
+   * - ``gamma``
+     - detection / quantum-yield ratio
+   * - ``r0``
+     - Förster radius in Å
+
+`C++ page of FretFactors <../api/structtttrlib_1_1FretFactors.html>`__
+
+.. _api-FretPopulation:
+
+FretPopulation
+~~~~~~~~~~~~~~
+
+Summary of one population: mean E (nanmean), its standard error (nanstd / sqrt(n)), the mean per-burst systematic error, their quadrature sum ``sigma_E``, mean S, and the distance of the mean E with its error. With lifetimes: the mean finite tau\_f and, with a line, E\_line(tau\_f) and deviation = E - E\_line.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``E``
+     -
+   * - ``E_line``
+     -
+   * - ``S``
+     -
+   * - ``deviation``
+     -
+   * - ``distance``
+     -
+   * - ``has_line``
+     -
+   * - ``has_tau``
+     -
+   * - ``label``
+     -
+   * - ``n``
+     -
+   * - ``sigma_E``
+     -
+   * - ``sigma_E_statistical``
+     -
+   * - ``sigma_E_systematic``
+     -
+   * - ``sigma_distance``
+     -
+   * - ``tau_f``
+     -
+
+`C++ page of FretPopulation <../api/structtttrlib_1_1FretPopulation.html>`__
+
+.. _api-FretPopulationSplit:
+
+FretPopulationSplit
+~~~~~~~~~~~~~~~~~~~
+
+Bursts sorted into donor only, acceptor only and FRET populations.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``acceptor_only``
+     -
+   * - ``bic_k``
+     -
+   * - ``bic_values``
+     -
+   * - ``cluster_labels``
+     -
+   * - ``component_means``
+     -
+   * - ``component_sigmas``
+     -
+   * - ``component_weights``
+     -
+   * - ``dimensions``
+     -
+   * - ``donor_only``
+     -
+   * - ``fret``
+     -
+   * - ``fret_labels``
+     -
+   * - ``fret_probabilities``
+     -
+   * - ``membership``
+     -
+   * - ``method``
+     -
+   * - ``n_fret_populations``
+     -
+   * - ``noise``
+     -
+   * - ``outlier``
+     -
+   * - ``outlier_dimensions``
+     -
+   * - ``outlier_fence``
+     -
+   * - ``outlier_hi``
+     -
+   * - ``outlier_lo``
+     -
+   * - ``outlier_range``
+     -
+   * - ``threshold_hi``
+     -
+   * - ``threshold_lo``
+     -
+
+.. _api-LifetimeGamma:
+
+LifetimeGamma
+~~~~~~~~~~~~~
+
+Per-population gamma from the donor lifetime and a static FRET line.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``e_line``
+     -
+   * - ``gamma``
+     -
+   * - ``gammas``
+     -
+   * - ``labels``
+     -
+   * - ``n``
+     -
+   * - ``sigma``
+     -
+   * - ``tau_f``
+     -
+
+`C++ page of LifetimeGamma <../api/structtttrlib_1_1LifetimeGamma.html>`__
+
+.. _api-MixtureNdResult:
+
+MixtureNdResult
+~~~~~~~~~~~~~~~
+
+A fitted diagonal-covariance Gaussian mixture.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``bic``
+     -
+   * - ``bic_k``
+     -
+   * - ``bic_values``
+     -
+   * - ``labels``
+     -
+   * - ``log_likelihood``
+     -
+   * - ``means``
+     -
+   * - ``n_components``
+     -
+   * - ``n_dims``
+     -
+   * - ``n_iter``
+     -
+   * - ``responsibilities``
+     -
+   * - ``sigmas``
+     -
+   * - ``weights``
+     -
+
+`C++ page of MixtureNdResult <../api/structtttrlib_1_1MixtureNdResult.html>`__
+
+.. _api-MixtureResult:
+
+MixtureResult
+~~~~~~~~~~~~~
+
+A fitted one-dimensional Gaussian mixture, components sorted by mean.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``bic``
+     -
+   * - ``bic_k``
+     -
+   * - ``bic_values``
+     -
+   * - ``labels``
+     -
+   * - ``log_likelihood``
+     -
+   * - ``means``
+     -
+   * - ``n_components``
+     -
+   * - ``n_iter``
+     -
+   * - ``responsibilities``
+     -
+   * - ``sigmas``
+     -
+   * - ``weights``
+     -
+
+`C++ page of MixtureResult <../api/structtttrlib_1_1MixtureResult.html>`__
+
+.. _api-PairEsResult:
+
+PairEsResult
+~~~~~~~~~~~~
+
+Pairwise corrected efficiencies of an N-chromophore measurement.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``E``
+     -
+   * - ``acceptor``
+     -
+   * - ``donor``
+     -
+   * - ``fc``
+     -
+   * - ``n_bursts``
+     -
+
+`C++ page of PairEsResult <../api/structtttrlib_1_1PairEsResult.html>`__
+
+.. _api-SpeciesFactors:
+
+SpeciesFactors
+~~~~~~~~~~~~~~
+
+Result of ``species_factors``.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``E``
+     -
+   * - ``E_pop``
+     -
+   * - ``S``
+     -
+   * - ``S_pop``
+     -
+   * - ``beta``
+     -
+   * - ``beta_shared``
+     -
+   * - ``beta_species``
+     -
+   * - ``bic_shared``
+     -
+   * - ``bic_species``
+     -
+   * - ``chi2_shared``
+     -
+   * - ``chi2_species``
+     -
+   * - ``e_line``
+     -
+   * - ``gamma``
+     -
+   * - ``gamma_shared``
+     -
+   * - ``gamma_species``
+     -
+   * - ``identifiable``
+     -
+   * - ``k_shared``
+     -
+   * - ``k_species``
+     -
+   * - ``n_eff``
+     -
+   * - ``n_obs``
+     -
+   * - ``n_populations``
+     -
+   * - ``selected``
+     -
+   * - ``sigma_beta``
+     -
+   * - ``sigma_beta_shared``
+     -
+   * - ``sigma_beta_species``
+     -
+   * - ``sigma_gamma``
+     -
+   * - ``sigma_gamma_shared``
+     -
+   * - ``sigma_gamma_species``
+     -
+   * - ``tau_a``
+     -
+   * - ``tau_d``
+     -
+
+`C++ page of SpeciesFactors <../api/structtttrlib_1_1SpeciesFactors.html>`__
+
+Constants
+---------
+
+``AFRET_DIMENSIONS``, ``AFRET_POPULATION_METHODS``.
+
+Containers of the binding
+-------------------------
+
+Typed C++ vectors, maps and pairs that some calls take or return: ``VectorFretPopulation``.
+

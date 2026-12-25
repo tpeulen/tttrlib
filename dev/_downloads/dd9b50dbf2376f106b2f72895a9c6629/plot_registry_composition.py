@@ -111,7 +111,7 @@ print(f"significance: median {np.median(sigma):.1f} sigma, "
 
 # %%
 # 4. The pipeline as a document -- JSON, ``.pto``, mmfdb
-# -----------------------------------------------------
+# ------------------------------------------------------
 # ``Pipeline`` is the same composition as a *document*: it states its format
 # and version, the tttrlib version that wrote it, and per step the mmfdb
 # ``operation_type``. That is what makes a data-processing run reproducible --

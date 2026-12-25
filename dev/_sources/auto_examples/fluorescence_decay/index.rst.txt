@@ -42,7 +42,7 @@ routines, and demonstrations of different fit configurations and benchmarks.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Fit26 estimates the fraction of two known reference patterns in one measured histogram. Use it when the shapes are fixed, for example from calibration or reference compounds, and only the mixture fraction is unknown.">
+    <div class="sphx-glr-thumbcontainer" tooltip="fit26 estimates the fraction of two known reference patterns in one measured histogram. Use it when the shapes are fixed, for example from calibration or reference compounds, and only the mixture fraction is unknown.">
 
 .. only:: html
 
@@ -53,7 +53,7 @@ routines, and demonstrations of different fit configurations and benchmarks.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Fit26: two-pattern mixture fitting</div>
+      <div class="sphx-glr-thumbnail-title">fit26: two-pattern mixture fitting</div>
     </div>
 
 
@@ -76,7 +76,7 @@ routines, and demonstrations of different fit configurations and benchmarks.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Fit24 fits a bi-exponential fluorescence decay model in Jordi format. Use it when the data contain two lifetime components and anisotropy is not part of the model.">
+    <div class="sphx-glr-thumbcontainer" tooltip="fit24 fits a bi-exponential fluorescence decay model in Jordi format. Use it when the data contain two lifetime components and anisotropy is not part of the model.">
 
 .. only:: html
 
@@ -87,13 +87,13 @@ routines, and demonstrations of different fit configurations and benchmarks.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Fit24: bi-exponential decay model</div>
+      <div class="sphx-glr-thumbnail-title">fit24: bi-exponential decay model</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Fit25 compares four candidate lifetimes and returns the lifetime that best describes a polarization-resolved Jordi-format decay. Use it when candidate lifetimes are known from calibration or a model grid and the question is which candidate explains the measured photons best.">
+    <div class="sphx-glr-thumbcontainer" tooltip="fit25 compares four candidate lifetimes and returns the lifetime that best describes a polarization-resolved Jordi-format decay. Use it when candidate lifetimes are known from calibration or a model grid and the question is which candidate explains the measured photons best.">
 
 .. only:: html
 
@@ -104,7 +104,7 @@ routines, and demonstrations of different fit configurations and benchmarks.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Fit25: select from fixed lifetimes</div>
+      <div class="sphx-glr-thumbnail-title">fit25: select from fixed lifetimes</div>
     </div>
 
 

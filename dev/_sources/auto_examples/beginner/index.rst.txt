@@ -46,6 +46,23 @@ cannot be found.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="1. Loads a Becker &amp; Hickl SPC-130 image scan (pixel clock, line clock, frame clock). 2. Asks tttrlib.CLSMImage what every record is: get_record_kinds names    each record by the marker channels the file header and the reading routine imply. 3. Counts the records of each kind and draws the first line of the scan as a    strip: one tick per record, coloured by kind.">
+
+.. only:: html
+
+  .. image:: /auto_examples/beginner/images/thumb/sphx_glr_plot_06_record_kinds_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/beginner/plot_06_record_kinds`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Basic Example 6: photons and scanner markers in one record stream</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="1. Load the Zeiss LSM 980 confocal TTTR file used in the tests. 2. Build a tttrlib.CLSMImage object with matching parameters. 3. Visualise a frame projection and the corresponding mean micro-time map.">
 
 .. only:: html
@@ -140,6 +157,7 @@ cannot be found.
    :hidden:
 
    /auto_examples/beginner/plot_00_tttr_files
+   /auto_examples/beginner/plot_06_record_kinds
    /auto_examples/beginner/plot_05_microscopy
    /auto_examples/beginner/plot_01_reading_files
    /auto_examples/beginner/plot_04_writing_files

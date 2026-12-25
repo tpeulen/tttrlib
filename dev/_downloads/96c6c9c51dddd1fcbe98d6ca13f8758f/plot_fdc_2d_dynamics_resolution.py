@@ -25,9 +25,9 @@ Measured on this machine (2026-08-16, seed-replicated as stated):
 
 * **Two-state sweep**: every relaxation from 50 ms to 10 s is recovered
   within 25% (e.g. 0.05 -> 0.038 s, 0.5 -> 0.451 s, 2 -> 1.754 s,
-  10 -> 7.99 s). Below the lag-window width (ddT = 80 ms: 10 ms and 20 ms
-  cases) the coupling is gone before the first usable lag and nothing is
-  recoverable -- the resolution floor is the *window*, not the photon pass.
+  10 -> 7.99 s). At 10 ms and 20 ms the coupling is gone before the first
+  usable lag (half the lag window ddT = 80 ms) and nothing is recoverable
+  -- the resolution floor is the *window*, not the photon pass.
 * **Three-state chain**: on the three-seed-averaged curve the
   two-exponential fit returns 0.86 s and 7.9 s against 1 s and 10 s true
   (both within 25%), and the single-exponential control (4.96 s) fits

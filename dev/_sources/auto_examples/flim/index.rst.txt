@@ -229,24 +229,7 @@ segmentation-driven decays, and common image operations.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Lifetime analysis">
-
-.. only:: html
-
-  .. image:: /auto_examples/flim/images/thumb/sphx_glr_plot_mle_lifetime_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/flim/plot_mle_lifetime`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Lifetime analysis</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="For any productive applications it is recommended to use the built-in tttrlib CLSM functions.">
+    <div class="sphx-glr-thumbcontainer" tooltip="How the photons of a laser scanning microscope become an image, written out in NumPy. For your own data use tttrlib.CLSMImage, which does the same in C++ for the marker conventions of the common microscopes.">
 
 .. only:: html
 
@@ -258,6 +241,23 @@ segmentation-driven decays, and common image operations.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Tutorial: Image construction</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The pixels of a confocal image hold few photons. A maximum-likelihood fit of the parallel and the perpendicular decay together (``fit23``) gives a lifetime without bias from about a hundred photons on. tttrlib.fit_image fits all pixels in C++.">
+
+.. only:: html
+
+  .. image:: /auto_examples/flim/images/thumb/sphx_glr_plot_mle_lifetime_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/flim/plot_mle_lifetime`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Lifetime and anisotropy of all pixels</div>
     </div>
 
 
@@ -351,8 +351,8 @@ segmentation-driven decays, and common image operations.
    /auto_examples/flim/plot_read_clsm_data
    /auto_examples/flim/plot_phasor
    /auto_examples/flim/plot_phasor_decay_stack
-   /auto_examples/flim/plot_mle_lifetime
    /auto_examples/flim/plot_tutorial_python
+   /auto_examples/flim/plot_mle_lifetime
    /auto_examples/flim/plot_export_flim_tiff
    /auto_examples/flim/plot_flim_pie
    /auto_examples/flim/plot_imaging_representations

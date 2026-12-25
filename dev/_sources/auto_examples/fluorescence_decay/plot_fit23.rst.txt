@@ -34,45 +34,46 @@ in time-resolved single-molecule spectroscopy or fluorescence lifetime imaging (
 ``fit23`` optimizes a single rotational correlation time :math:`\rho` and a
 fluorescence lifetime :math:`\tau` to a polarization resolved fluorescence decay
 considering the fraction of scattered light and instrument response function in
-the two detection channels for the parallel and perpendicular fluorescence. Fit23
+the two detection channels for the parallel and perpendicular fluorescence. ``fit23``
 operates on fluorescence decays in the :term:`Jordi-format`.
 
 ``fit23`` is intended to be used for data with very few photons, e.g. for pixel analysis
 in fluorescence lifetime image microscopy (FLIM) or for single-molecule spectroscopy.
 The fit implements a maximum likelihood estimator as previously described :cite:`maus2001experimental`.
 Briefly, the MLE fit quality parameter 2I* = :math:`-2\ln L(n,g)` (where :math:`L`
-is the likelihood function, :math:`n` are the experimental counts, and :math:`g`
-is the model function) is minimized. The model function :math:`g` under magic-angle
-is given by:
+is the likelihood function relative to that of a perfect model, :math:`n` are the
+experimental counts, and :math:`g` is the model function) is minimized. For a decay
+without polarization the model function :math:`g` is:
 
 .. math::
 
-   g_i = N_g \left[
+   g_i = N \left[
        (1-\gamma)
-       \frac{irf_i \ast \exp(iT/k\tau) + c}
-            {\sum_{i=0}^{k}irf_i \ast \exp(iT/k\tau) + c}
-       + \gamma \frac{bg_i}{\sum_i^{k} bg_i}
+       \frac{irf_i \ast \exp(-iT/k\tau)}
+            {\sum_{i=1}^{k}irf_i \ast \exp(-iT/k\tau)}
+       + \gamma \frac{bg_i}{\sum_{i=1}^{k} bg_i}
    \right]
 
-:math:`N_e` is not a fitting parameter but set to the experimental number of
-photons :math:`N`, :math:`\ast` is the convolution operation, :math:`\tau` is the
+:math:`N` is not a fitting parameter but the measured number of photons,
+:math:`T` is the time range of the :math:`k` channels, :math:`\gamma` is the fraction of
+scattered light, :math:`\ast` is the convolution operation, :math:`\tau` is the
 fluorescence lifetime, :math:`irf` is the instrument response function, :math:`i`
-is the channel number, :math:`bg_i` is the background count in the channel :math:`i`,
+is the channel number, and :math:`bg_i` is the background count in the channel :math:`i`.
 
 The convolution by fit23 is computed recursively and accounts for high repetition
 rates:
 
 .. math::
 
-   irf_i \ast \exp(iT/k\tau) =
+   irf_i \ast \exp(-iT/k\tau) =
        \sum_{j=1}^{min(i,l)} irf_j \exp(-(i-j)T/k\tau)
        + \sum_{j=i+1}^{k} irf_j \exp(-(i+k-j)T/k\tau)
 
 The anisotropy treated as previously described :cite:`schaffer_identification_1999`.
-The correction factors needed for a correct anisotropy used by ``fit2x`` are
+The correction factors needed for a correct anisotropy used by ``fit23`` are
 defined in the glossary (:term:`Anisotropy`).
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-63
+.. GENERATED FROM PYTHON SOURCE LINES 59-64
 
 .. code-block:: Python
 
@@ -82,13 +83,13 @@ defined in the glossary (:term:`Anisotropy`).
     import tttrlib
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 64-67
+.. GENERATED FROM PYTHON SOURCE LINES 65-68
 
 First, we define our instrument response function (IRF) and the data array. Both,
 the IRF and the data are stacked arrays that contain the fluorescence decay histograms
 of the parallel and perpendicular detection channels.
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-81
+.. GENERATED FROM PYTHON SOURCE LINES 68-82
 
 .. code-block:: Python
 
@@ -107,7 +108,7 @@ of the parallel and perpendicular detection channels.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-92
+.. GENERATED FROM PYTHON SOURCE LINES 83-93
 
 Second, a set of constant parameters needs to be specified that define instrumental
 parameters. To analyze the decay the time-resolution of the histogram bins (dt),
@@ -120,7 +121,7 @@ defines the convolution range is needed. The parameter ``background`` is an arra
 that defines a non-constant offset that gets scaled by :math:`\gamma` (the fraction
 of scattered light).
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-98
+.. GENERATED FROM PYTHON SOURCE LINES 93-99
 
 .. code-block:: Python
 
@@ -131,13 +132,13 @@ of scattered light).
         convolution_stop=31)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-102
+.. GENERATED FROM PYTHON SOURCE LINES 100-103
 
 The setup and the IRF build the model once; it is immutable, so the same
 instance fits any number of decays. The measurement itself lives in a
 ``DecayFitProblem``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 102-110
+.. GENERATED FROM PYTHON SOURCE LINES 103-111
 
 .. code-block:: Python
 
@@ -150,13 +151,13 @@ instance fits any number of decays. The measurement itself lives in a
     problem.data = tttrlib.VectorDouble(np.asarray(data, dtype=float).tolist())
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 111-114
+.. GENERATED FROM PYTHON SOURCE LINES 112-115
 
 The link vector says what the optimiser may move: ``0`` free, ``-1`` held.
 Here the lifetime and the rotational correlation time are fitted while the
 scatter fraction and the fundamental anisotropy are held.
 
-.. GENERATED FROM PYTHON SOURCE LINES 114-120
+.. GENERATED FROM PYTHON SOURCE LINES 115-121
 
 .. code-block:: Python
 
@@ -167,13 +168,13 @@ scatter fraction and the fundamental anisotropy are held.
     outcome = fit23.fit(x0, constraints, problem)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 121-124
+.. GENERATED FROM PYTHON SOURCE LINES 122-125
 
 The outcome carries the fitted ``parameters``, the ``objective`` (2I*), and a
 vector of ``results`` whose columns the registry names. The fitted curve is
 left on ``problem.model``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 124-140
+.. GENERATED FROM PYTHON SOURCE LINES 125-141
 
 .. code-block:: Python
 

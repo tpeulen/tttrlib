@@ -1,7 +1,7 @@
 """
-========================================
+=========================================
 Richardson-Lucy deconvolution of an image
-========================================
+=========================================
 
 A microscope records the sample convolved with its point spread function
 (PSF), plus photon noise. Deconvolution tries to invert that. Two estimators

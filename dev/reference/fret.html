@@ -1,0 +1,1802 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Accurate FRET and corrections" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="reference/fret.html" />
+<meta property="og:site_name" content="tttrlib" />
+<meta property="og:description" content="Correction factors, calibration, uncertainties, cross-talk and background. Functions: accurate_fret(i_dd, i_da, i_aa=None, *, factors=None, uncertainties=None, tau_f=None, line=None, labels=None), ..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_reference_fret_809ce3e5.png" />
+<meta property="og:image:alt" content="Correction factors, calibration, uncertainties, cross-talk and background. Functions: accurate_fret(i_dd, i_da, i_aa=None, *, factors=None, uncertainties=None, tau_f=None, line=None, labels=None), ..." />
+<meta name="description" content="Correction factors, calibration, uncertainties, cross-talk and background. Functions: accurate_fret(i_dd, i_da, i_aa=None, *, factors=None, uncertainties=None, tau_f=None, line=None, labels=None), ..." />
+<meta name="twitter:card" content="summary_large_image" />
+
+    <title>Accurate FRET and corrections &#8212; tttrlib v0.27.0a1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=7e87338b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/fret';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Fluorescence decays" href="decay.html" />
+    <link rel="prev" title="Burst search and burst statistics" href="burst.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.27.0a1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="core.html">Photon streams, headers, selections, setups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Files and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables.html">Data stores and PTO containers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="burst.html">Burst search and burst statistics</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Accurate FRET and corrections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decay.html">Fluorescence decays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fcs.html">Correlation and fluctuations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hmm.html">Hidden Markov models and kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="imaging.html">Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+</ul>
+</div>
+</nav></div>
+        <div class="sidebar-primary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/fret.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Python API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Accurate FRET and corrections</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="accurate-fret-and-corrections">
+<span id="api-reference-fret"></span><h1>Accurate FRET and corrections<a class="headerlink" href="#accurate-fret-and-corrections" title="Link to this heading">#</a></h1>
+<p>Correction factors, calibration, uncertainties, cross-talk and background.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="simple" id="api-accurate-fret">
+<dt><code class="docutils literal notranslate"><span class="pre">accurate_fret(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">i_aa=None,</span> <span class="pre">*,</span> <span class="pre">factors=None,</span> <span class="pre">uncertainties=None,</span> <span class="pre">tau_f=None,</span> <span class="pre">line=None,</span> <span class="pre">labels=None)</span></code></dt><dd><p>Accurate per-burst E and S, their errors, distances and population summaries.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-apparent-es">
+<dt><code class="docutils literal notranslate"><span class="pre">apparent_es(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">i_aa=None)</span></code></dt><dd><p>Apparent (uncorrected) proximity ratio <code class="docutils literal notranslate"><span class="pre">E</span></code> and raw stoichiometry <code class="docutils literal notranslate"><span class="pre">S</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-auto-calibrate">
+<dt><code class="docutils literal notranslate"><span class="pre">auto_calibrate(columns,</span> <span class="pre">constants=None,</span> <span class="pre">options=None,</span> <span class="pre">progress=None)</span></code></dt><dd><p>Determine all FRET correction factors automatically from one measurement.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-best-gaussian-mixture-1d">
+<dt><code class="docutils literal notranslate"><span class="pre">best_gaussian_mixture_1d(x,</span> <span class="pre">*,</span> <span class="pre">max_components=4,</span> <span class="pre">min_weight=0.02)</span></code></dt><dd><p>BIC-selected <code class="docutils literal notranslate"><span class="pre">gaussian_mixture_1d</span></code>, with <code class="docutils literal notranslate"><span class="pre">&quot;bic_by_k&quot;</span></code> of every fit tried.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-best-gaussian-mixture-nd">
+<dt><code class="docutils literal notranslate"><span class="pre">best_gaussian_mixture_nd(x,</span> <span class="pre">*,</span> <span class="pre">max_components=6,</span> <span class="pre">min_weight=0.02)</span></code></dt><dd><p>BIC-selected <code class="docutils literal notranslate"><span class="pre">gaussian_mixture_nd</span></code> over 1 .. <code class="docutils literal notranslate"><span class="pre">max_components</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-beta-from-stoichiometry">
+<dt><code class="docutils literal notranslate"><span class="pre">beta_from_stoichiometry(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">i_aa,</span> <span class="pre">*,</span> <span class="pre">gamma,</span> <span class="pre">alpha=0.0,</span> <span class="pre">delta=0.0,</span> <span class="pre">bg_dd=0.0,</span> <span class="pre">bg_da=0.0,</span> <span class="pre">bg_aa=0.0,</span> <span class="pre">target=0.5)</span></code></dt><dd><p>beta that centres one 1:1-labelled population at <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">target</span></code> (1.0 without signal).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-calibration-report">
+<dt><code class="docutils literal notranslate"><span class="pre">calibration_report(result,</span> <span class="pre">messages_before=())</span></code></dt><dd><p>Summarize an <code class="docutils literal notranslate"><span class="pre">auto_calibrate</span></code> result without inferring identification.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-classify-es-populations">
+<dt><code class="docutils literal notranslate"><span class="pre">classify_es_populations(stoichiometry,</span> <span class="pre">efficiency=None,</span> <span class="pre">*,</span> <span class="pre">donor_only_above=0.75,</span> <span class="pre">acceptor_only_below=0.25,</span> <span class="pre">max_components=4,</span> <span class="pre">max_fret_populations=3,</span> <span class="pre">min_population=20,</span> <span class="pre">reference_sigma=2.0,</span> <span class="pre">method='auto')</span></code></dt><dd><p>Find donor-only, acceptor-only and FRET bursts without manual gates.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-classify-populations-hdbscan">
+<dt><code class="docutils literal notranslate"><span class="pre">classify_populations_hdbscan(columns,</span> <span class="pre">names=None,</span> <span class="pre">*,</span> <span class="pre">donor_only_above=0.75,</span> <span class="pre">acceptor_only_below=0.25,</span> <span class="pre">min_population=20,</span> <span class="pre">min_probability=0.9,</span> <span class="pre">min_cluster_fraction=0.02,</span> <span class="pre">min_cluster_size=0,</span> <span class="pre">min_samples=0,</span> <span class="pre">max_points=10000,</span> <span class="pre">selection='leaf',</span> <span class="pre">epsilon=0.0,</span> <span class="pre">width_floor=None)</span></code></dt><dd><p>Donor-only, acceptor-only and FRET bursts by density-based clustering (HDBSCAN).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-classify-populations-nd">
+<dt><code class="docutils literal notranslate"><span class="pre">classify_populations_nd(columns,</span> <span class="pre">names=None,</span> <span class="pre">*,</span> <span class="pre">donor_only_above=0.75,</span> <span class="pre">acceptor_only_below=0.25,</span> <span class="pre">max_components=6,</span> <span class="pre">min_population=20,</span> <span class="pre">min_probability=0.9)</span></code></dt><dd><p>Donor-only, acceptor-only and FRET bursts from every declared dimension.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-correct-three-cube">
+<dt><code class="docutils literal notranslate"><span class="pre">correct_three_cube(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">i_aa,</span> <span class="pre">gamma,</span> <span class="pre">alpha,</span> <span class="pre">delta,</span> <span class="pre">bg_dd=0.0,</span> <span class="pre">bg_da=0.0,</span> <span class="pre">bg_aa=0.0)</span></code></dt><dd><p>Three-cube ratiometric FRET correction.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-correct-three-cube-batch">
+<dt><code class="docutils literal notranslate"><span class="pre">correct_three_cube_batch(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">i_aa,</span> <span class="pre">gamma,</span> <span class="pre">alpha,</span> <span class="pre">delta,</span> <span class="pre">bg_dd=0.0,</span> <span class="pre">bg_da=0.0,</span> <span class="pre">bg_aa=0.0)</span></code></dt><dd><p>Vectorized three-cube correction for multiple bursts.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-corrected-es">
+<dt><code class="docutils literal notranslate"><span class="pre">corrected_es(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">i_aa=None,</span> <span class="pre">*,</span> <span class="pre">gamma=1.0,</span> <span class="pre">alpha=0.0,</span> <span class="pre">beta=1.0,</span> <span class="pre">delta=0.0,</span> <span class="pre">bg_dd=0.0,</span> <span class="pre">bg_da=0.0,</span> <span class="pre">bg_aa=0.0)</span></code></dt><dd><p>Fully corrected per-burst FRET efficiency <code class="docutils literal notranslate"><span class="pre">E</span></code> and stoichiometry <code class="docutils literal notranslate"><span class="pre">S</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-corrected-es-general">
+<dt><code class="docutils literal notranslate"><span class="pre">corrected_es_general(intensity,</span> <span class="pre">excitation,</span> <span class="pre">emission,</span> <span class="pre">*,</span> <span class="pre">background=None,</span> <span class="pre">pairs=None,</span> <span class="pre">unmix='naive',</span> <span class="pre">ridge=0.0)</span></code></dt><dd><p>Corrected pairwise FRET efficiencies from the light-path crosstalk matrices.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-corrected-es-matrix">
+<dt><code class="docutils literal notranslate"><span class="pre">corrected_es_matrix(intensity,</span> <span class="pre">gamma,</span> <span class="pre">alpha,</span> <span class="pre">delta=None,</span> <span class="pre">background=None,</span> <span class="pre">pairs=None)</span></code></dt><dd><p>Corrected pairwise FRET efficiencies for an N-chromophore system.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-direct-excitation-from-acceptor-only">
+<dt><code class="docutils literal notranslate"><span class="pre">direct_excitation_from_acceptor_only(i_da,</span> <span class="pre">i_aa,</span> <span class="pre">i_dd=None,</span> <span class="pre">*,</span> <span class="pre">alpha=0.0,</span> <span class="pre">bg_dd=0.0,</span> <span class="pre">bg_da=0.0,</span> <span class="pre">bg_aa=0.0)</span></code></dt><dd><p>Direct excitation <code class="docutils literal notranslate"><span class="pre">delta</span> <span class="pre">=</span> <span class="pre">&lt;i_da</span> <span class="pre">-</span> <span class="pre">bg_da</span> <span class="pre">-</span> <span class="pre">alpha</span> <span class="pre">(i_dd</span> <span class="pre">-</span> <span class="pre">bg_dd)&gt;</span> <span class="pre">/</span> <span class="pre">&lt;i_aa</span> <span class="pre">-</span> <span class="pre">bg_aa&gt;</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-distance-from-efficiency">
+<dt><code class="docutils literal notranslate"><span class="pre">distance_from_efficiency(efficiency,</span> <span class="pre">r0,</span> <span class="pre">*,</span> <span class="pre">sigma_efficiency=None,</span> <span class="pre">sigma_r0=0.0)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">R0</span> <span class="pre">(1/E</span> <span class="pre">-</span> <span class="pre">1)^(1/6)</span></code> and its error; NaN outside <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;</span> <span class="pre">E</span> <span class="pre">&lt;</span> <span class="pre">1</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-efficiency-uncertainty">
+<dt><code class="docutils literal notranslate"><span class="pre">efficiency_uncertainty(efficiency,</span> <span class="pre">f_dd,</span> <span class="pre">f_aa=None,</span> <span class="pre">*,</span> <span class="pre">gamma=1.0,</span> <span class="pre">sigma_gamma=0.0,</span> <span class="pre">sigma_alpha=0.0,</span> <span class="pre">sigma_delta=0.0,</span> <span class="pre">sigma_statistical=None)</span></code></dt><dd><p>Propagate the gamma/alpha/delta uncertainties into the efficiency.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-estimate-background-rate">
+<dt><code class="docutils literal notranslate"><span class="pre">estimate_background_rate(interphoton_times_ms,</span> <span class="pre">bin_size_ms=0.1,</span> <span class="pre">tail_fraction=0.5)</span></code></dt><dd><p>Estimate background rate from inter-photon arrival times.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-flag-dimension-outliers">
+<dt><code class="docutils literal notranslate"><span class="pre">flag_dimension_outliers(columns,</span> <span class="pre">names=None,</span> <span class="pre">*,</span> <span class="pre">es_lo=-0.2,</span> <span class="pre">es_hi=1.2,</span> <span class="pre">tau_max=20.0,</span> <span class="pre">r_lo=-0.5,</span> <span class="pre">r_hi=1.0,</span> <span class="pre">fence=1.0,</span> <span class="pre">quantile=0.025)</span></code></dt><dd><p>Per-dimension outliers of the gating columns, before any scaling.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-gamma-from-lifetime">
+<dt><code class="docutils literal notranslate"><span class="pre">gamma_from_lifetime(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">tau_f,</span> <span class="pre">*,</span> <span class="pre">line,</span> <span class="pre">i_aa=None,</span> <span class="pre">alpha=0.0,</span> <span class="pre">delta=0.0,</span> <span class="pre">bg_dd=0.0,</span> <span class="pre">bg_da=0.0,</span> <span class="pre">bg_aa=0.0,</span> <span class="pre">labels=None,</span> <span class="pre">min_population=20,</span> <span class="pre">efficiency_window=(0.05,</span> <span class="pre">0.95))</span></code></dt><dd><p>gamma from the donor lifetime and a static FRET line, one estimate per population.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-gated-stream-columns">
+<dt><code class="docutils literal notranslate"><span class="pre">gated_stream_columns(names)</span></code></dt><dd><p>The ALEX/PIE channels among a burst table’s window x detector columns.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-gaussian-mixture-1d">
+<dt><code class="docutils literal notranslate"><span class="pre">gaussian_mixture_1d(x,</span> <span class="pre">n_components,</span> <span class="pre">*,</span> <span class="pre">n_iterations=300,</span> <span class="pre">tolerance=1e-07,</span> <span class="pre">sigma_floor=0.001,</span> <span class="pre">init='auto')</span></code></dt><dd><p>Fit a deterministic one-dimensional Gaussian mixture by EM.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-gaussian-mixture-nd">
+<dt><code class="docutils literal notranslate"><span class="pre">gaussian_mixture_nd(x,</span> <span class="pre">n_components,</span> <span class="pre">*,</span> <span class="pre">n_iterations=300,</span> <span class="pre">tolerance=1e-07,</span> <span class="pre">sigma_floor=0.001)</span></code></dt><dd><p>Diagonal-covariance Gaussian mixture over the columns of <code class="docutils literal notranslate"><span class="pre">x</span></code> (n_rows, n_dims).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-global-es-correction">
+<dt><code class="docutils literal notranslate"><span class="pre">global_es_correction(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">i_aa,</span> <span class="pre">labels,</span> <span class="pre">*,</span> <span class="pre">alpha=0.0,</span> <span class="pre">delta=0.0)</span></code></dt><dd><p>gamma and beta from the <code class="docutils literal notranslate"><span class="pre">1/S</span> <span class="pre">=</span> <span class="pre">Omega</span> <span class="pre">+</span> <span class="pre">Sigma</span> <span class="pre">E</span></code> line over &gt;= 2 populations.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-guess-burst-columns">
+<dt><code class="docutils literal notranslate"><span class="pre">guess_burst_columns(names,</span> <span class="pre">extra_hints=None)</span></code></dt><dd><p>Map the channel roles <code class="docutils literal notranslate"><span class="pre">i_dd</span></code>/<code class="docutils literal notranslate"><span class="pre">i_da</span></code>/<code class="docutils literal notranslate"><span class="pre">i_aa</span></code>/<code class="docutils literal notranslate"><span class="pre">tau_f</span></code> onto column names.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-invert-mixing-ridge">
+<dt><code class="docutils literal notranslate"><span class="pre">invert_mixing_ridge(matrix,</span> <span class="pre">measured,</span> <span class="pre">n_sources,</span> <span class="pre">n_detectors,</span> <span class="pre">ridge=0.0)</span></code></dt><dd><p>Matrix pseudo-inverse via normal equations (A^T A + lambda I)^-1 A^T.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-leakage-from-donor-only">
+<dt><code class="docutils literal notranslate"><span class="pre">leakage_from_donor_only(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">*,</span> <span class="pre">bg_dd=0.0,</span> <span class="pre">bg_da=0.0)</span></code></dt><dd><p>Donor leakage <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">&lt;i_da</span> <span class="pre">-</span> <span class="pre">bg_da&gt;</span> <span class="pre">/</span> <span class="pre">&lt;i_dd</span> <span class="pre">-</span> <span class="pre">bg_dd&gt;</span></code> of donor-only bursts.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-lightpath-correction-factors">
+<dt><code class="docutils literal notranslate"><span class="pre">lightpath_correction_factors(c_gd,</span> <span class="pre">c_rd,</span> <span class="pre">c_ra,</span> <span class="pre">ex_ag,</span> <span class="pre">ex_ar,</span> <span class="pre">*,</span> <span class="pre">gG=1.0,</span> <span class="pre">gR=1.0,</span> <span class="pre">qy_d=1.0,</span> <span class="pre">qy_a=1.0)</span></code></dt><dd><p>gamma/alpha/delta from light-path emission (<code class="docutils literal notranslate"><span class="pre">c_xy</span></code>) and excitation (<code class="docutils literal notranslate"><span class="pre">ex_ay</span></code>) cells.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-rcm-from-dye-solutions">
+<dt><code class="docutils literal notranslate"><span class="pre">rcm_from_dye_solutions(donor_sample_rates,</span> <span class="pre">acceptor_sample_rates,</span> <span class="pre">absorbance_ratio,</span> <span class="pre">detector_assignment,</span> <span class="pre">anisotropy=(0.0,</span> <span class="pre">0.0))</span></code></dt><dd><p>Routing/detection-correction matrix (RCM) from dye-solution measurements.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-refine-gamma">
+<dt><code class="docutils literal notranslate"><span class="pre">refine_gamma(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">i_aa,</span> <span class="pre">labels,</span> <span class="pre">*,</span> <span class="pre">alpha=0.0,</span> <span class="pre">delta=0.0,</span> <span class="pre">prior=None,</span> <span class="pre">data_sigma=None,</span> <span class="pre">n_bootstrap=60,</span> <span class="pre">seed=0,</span> <span class="pre">indices=None)</span></code></dt><dd><p>Precision-weighted gamma from the 1/S vs E fit and a <code class="docutils literal notranslate"><span class="pre">(mu,</span> <span class="pre">sigma)</span></code> prior.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-species-factors">
+<dt><code class="docutils literal notranslate"><span class="pre">species_factors(i_dd,</span> <span class="pre">i_da,</span> <span class="pre">i_aa,</span> <span class="pre">probabilities,</span> <span class="pre">*,</span> <span class="pre">factors=None,</span> <span class="pre">tau_d=None,</span> <span class="pre">tau_a=None,</span> <span class="pre">line=None,</span> <span class="pre">sigma_model=0.01)</span></code></dt><dd><p>Shared versus species-specific gamma for given FRET populations.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-split-fret-subpopulations">
+<dt><code class="docutils literal notranslate"><span class="pre">split_fret_subpopulations(efficiency,</span> <span class="pre">*,</span> <span class="pre">max_populations=3,</span> <span class="pre">min_population=20,</span> <span class="pre">min_separation=0.05,</span> <span class="pre">min_fraction=0.1)</span></code></dt><dd><p>Sub-population index per doubly labelled burst, by increasing efficiency.</p>
+</dd>
+</dl>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-accuratefretresult"><span class="std std-ref">AccurateFretResult</span></a></p></td>
+<td><p>Per-burst accurate E/S, their errors, distances and population summaries.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-autocalibrateoptions"><span class="std std-ref">AutoCalibrateOptions</span></a></p></td>
+<td><p>Options of <code class="docutils literal notranslate"><span class="pre">auto_calibrate</span></code>. A prior with a negative or NaN sigma is absent.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-autocalibration"><span class="std std-ref">AutoCalibration</span></a></p></td>
+<td><p>State and result of the automatic calibration.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-distanceresult"><span class="std std-ref">DistanceResult</span></a></p></td>
+<td><p>Distance R = R0 (1/E - 1)^(1/6) and its error.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-efficiencyuncertainty"><span class="std std-ref">EfficiencyUncertainty</span></a></p></td>
+<td><p>Calibration uncertainty of the efficiency, per element.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-esresult"><span class="std std-ref">EsResult</span></a></p></td>
+<td><p>Per-burst efficiency, stoichiometry and sensitised emission.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-fretdimensionoutliers"><span class="std std-ref">FretDimensionOutliers</span></a></p></td>
+<td><p>Bursts outside the physical range or the robust limits, per dimension.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-fretfactors"><span class="std std-ref">FretFactors</span></a></p></td>
+<td><p>The correction factors, backgrounds and Förster radius of one two-colour …</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-fretpopulation"><span class="std std-ref">FretPopulation</span></a></p></td>
+<td><p>Summary of one population: mean E (nanmean), its standard error (nanstd / …</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-fretpopulationsplit"><span class="std std-ref">FretPopulationSplit</span></a></p></td>
+<td><p>Bursts sorted into donor only, acceptor only and FRET populations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-lifetimegamma"><span class="std std-ref">LifetimeGamma</span></a></p></td>
+<td><p>Per-population gamma from the donor lifetime and a static FRET line.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-mixturendresult"><span class="std std-ref">MixtureNdResult</span></a></p></td>
+<td><p>A fitted diagonal-covariance Gaussian mixture.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-mixtureresult"><span class="std std-ref">MixtureResult</span></a></p></td>
+<td><p>A fitted one-dimensional Gaussian mixture, components sorted by mean.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-pairesresult"><span class="std std-ref">PairEsResult</span></a></p></td>
+<td><p>Pairwise corrected efficiencies of an N-chromophore measurement.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-speciesfactors"><span class="std std-ref">SpeciesFactors</span></a></p></td>
+<td><p>Result of <code class="docutils literal notranslate"><span class="pre">species_factors</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="accuratefretresult">
+<span id="api-accuratefretresult"></span><h3>AccurateFretResult<a class="headerlink" href="#accuratefretresult" title="Link to this heading">#</a></h3>
+<p>Per-burst accurate E/S, their errors, distances and population summaries.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deviation</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">distance</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">es</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">factors</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_deviation</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">populations</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_E</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_E_systematic</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_distance</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1AccurateFretResult.html">C++ page of AccurateFretResult</a></p>
+</section>
+<section id="autocalibrateoptions">
+<span id="api-autocalibrateoptions"></span><h3>AutoCalibrateOptions<a class="headerlink" href="#autocalibrateoptions" title="Link to this heading">#</a></h3>
+<p>Options of <code class="docutils literal notranslate"><span class="pre">auto_calibrate</span></code>. A prior with a negative or NaN sigma is absent.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">acceptor_only_below</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_hi</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_lo</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_prior_mu</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_prior_sigma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assume_one_to_one</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">beta_hi</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">beta_lo</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bg_hi</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bg_lo</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delta_hi</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">delta_lo</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delta_prior_mu</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">delta_prior_sigma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dimensions</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">donor_lifetime</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">donor_only_above</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">e_min_significance</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_hi</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_lo</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_prior_mu</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_prior_sigma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_source</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hdbscan_epsilon</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hdbscan_max_points</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hdbscan_min_cluster_fraction</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hdbscan_min_cluster_size</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hdbscan_min_samples</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hdbscan_selection</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">line_efficiency</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">line_tau_f</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_components_nd</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_fret_populations</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_population</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_probability</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bootstrap</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_iterations</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_es_hi</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_es_lo</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_fence</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_quantile</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_r_hi</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_r_lo</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_tau_max</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">population_method</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">r0_hi</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">r0_lo</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remove_outliers</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_model</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">species_factors</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tolerance</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">use_priors</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1AutoCalibrateOptions.html">C++ page of AutoCalibrateOptions</a></p>
+</section>
+<section id="autocalibration">
+<span id="api-autocalibration"></span><h3>AutoCalibration<a class="headerlink" href="#autocalibration" title="Link to this heading">#</a></h3>
+<p>State and result of the automatic calibration.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">boot_alpha</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">boot_beta</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">boot_delta</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">boot_draws</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">boot_gamma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">boot_resamples</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cancelled</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">converged</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data_aa</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data_da</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data_dd</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data_extra</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data_tau</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">estimated_alpha</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">estimated_beta</span></code></p></td>
+<td><p>beta came from the 1/S = Omega + Sigma*E fit over &gt;= 2 FRET populations (false when it was kept, or set by the 1:1-labelling assumption from a single population)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">estimated_delta</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">estimated_gamma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">extra_names</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">factors</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_data</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_es</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_lifetime</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_lifetime_sigma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_posterior</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_prior</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_lifetime_gamma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_species</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_split</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">iteration_messages</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">iterations</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">line_efficiency</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">line_tau_f</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">messages</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">populations</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">previous</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_alpha</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_beta</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_delta</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_gamma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_r0</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">species</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">split</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tau_a</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tau_d0</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tau_d0_source</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1AutoCalibration.html">C++ page of AutoCalibration</a></p>
+</section>
+<section id="distanceresult">
+<span id="api-distanceresult"></span><h3>DistanceResult<a class="headerlink" href="#distanceresult" title="Link to this heading">#</a></h3>
+<p>Distance R = R0 (1/E - 1)^(1/6) and its error.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">distance</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1DistanceResult.html">C++ page of DistanceResult</a></p>
+</section>
+<section id="efficiencyuncertainty">
+<span id="api-efficiencyuncertainty"></span><h3>EfficiencyUncertainty<a class="headerlink" href="#efficiencyuncertainty" title="Link to this heading">#</a></h3>
+<p>Calibration uncertainty of the efficiency, per element.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">d_alpha</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">d_delta</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">d_gamma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">statistical</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">systematic</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">total</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1EfficiencyUncertainty.html">C++ page of EfficiencyUncertainty</a></p>
+</section>
+<section id="esresult">
+<span id="api-esresult"></span><h3>EsResult<a class="headerlink" href="#esresult" title="Link to this heading">#</a></h3>
+<p>Per-burst efficiency, stoichiometry and sensitised emission.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">S</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fc</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_s</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1EsResult.html">C++ page of EsResult</a></p>
+</section>
+<section id="fretdimensionoutliers">
+<span id="api-fretdimensionoutliers"></span><h3>FretDimensionOutliers<a class="headerlink" href="#fretdimensionoutliers" title="Link to this heading">#</a></h3>
+<p>Bursts outside the physical range or the robust limits, per dimension.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dimensions</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hi</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lo</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_fence</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_range</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="fretfactors">
+<span id="api-fretfactors"></span><h3>FretFactors<a class="headerlink" href="#fretfactors" title="Link to this heading">#</a></h3>
+<p>The correction factors, backgrounds and Förster radius of one two-colour calibration.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha</span></code></p></td>
+<td><p>donor leakage into the acceptor channel</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">beta</span></code></p></td>
+<td><p>excitation-flux ratio (stoichiometry only)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bg_aa</span></code></p></td>
+<td><p>background of I_AA per burst</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bg_da</span></code></p></td>
+<td><p>background of I_DA per burst</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bg_dd</span></code></p></td>
+<td><p>background of I_DD per burst</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">delta</span></code></p></td>
+<td><p>direct acceptor excitation, relative to I_AA</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code></p></td>
+<td><p>detection / quantum-yield ratio</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">r0</span></code></p></td>
+<td><p>Förster radius in Å</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1FretFactors.html">C++ page of FretFactors</a></p>
+</section>
+<section id="fretpopulation">
+<span id="api-fretpopulation"></span><h3>FretPopulation<a class="headerlink" href="#fretpopulation" title="Link to this heading">#</a></h3>
+<p>Summary of one population: mean E (nanmean), its standard error (nanstd / sqrt(n)), the mean per-burst systematic error, their quadrature sum <code class="docutils literal notranslate"><span class="pre">sigma_E</span></code>, mean S, and the distance of the mean E with its error. With lifetimes: the mean finite tau_f and, with a line, E_line(tau_f) and deviation = E - E_line.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">E_line</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">S</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deviation</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">distance</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_line</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_tau</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">label</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_E</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_E_statistical</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_E_systematic</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_distance</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tau_f</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1FretPopulation.html">C++ page of FretPopulation</a></p>
+</section>
+<section id="fretpopulationsplit">
+<span id="api-fretpopulationsplit"></span><h3>FretPopulationSplit<a class="headerlink" href="#fretpopulationsplit" title="Link to this heading">#</a></h3>
+<p>Bursts sorted into donor only, acceptor only and FRET populations.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">acceptor_only</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bic_k</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bic_values</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cluster_labels</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">component_means</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">component_sigmas</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">component_weights</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dimensions</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">donor_only</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fret</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fret_labels</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fret_probabilities</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">membership</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_fret_populations</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">noise</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outlier</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_dimensions</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_fence</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_hi</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_lo</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outlier_range</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">threshold_hi</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">threshold_lo</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="lifetimegamma">
+<span id="api-lifetimegamma"></span><h3>LifetimeGamma<a class="headerlink" href="#lifetimegamma" title="Link to this heading">#</a></h3>
+<p>Per-population gamma from the donor lifetime and a static FRET line.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">e_line</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gammas</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">labels</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tau_f</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1LifetimeGamma.html">C++ page of LifetimeGamma</a></p>
+</section>
+<section id="mixturendresult">
+<span id="api-mixturendresult"></span><h3>MixtureNdResult<a class="headerlink" href="#mixturendresult" title="Link to this heading">#</a></h3>
+<p>A fitted diagonal-covariance Gaussian mixture.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bic</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bic_k</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bic_values</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">labels</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">means</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_components</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_dims</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_iter</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">responsibilities</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigmas</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weights</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1MixtureNdResult.html">C++ page of MixtureNdResult</a></p>
+</section>
+<section id="mixtureresult">
+<span id="api-mixtureresult"></span><h3>MixtureResult<a class="headerlink" href="#mixtureresult" title="Link to this heading">#</a></h3>
+<p>A fitted one-dimensional Gaussian mixture, components sorted by mean.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bic</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bic_k</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bic_values</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">labels</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">means</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_components</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_iter</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">responsibilities</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigmas</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weights</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1MixtureResult.html">C++ page of MixtureResult</a></p>
+</section>
+<section id="pairesresult">
+<span id="api-pairesresult"></span><h3>PairEsResult<a class="headerlink" href="#pairesresult" title="Link to this heading">#</a></h3>
+<p>Pairwise corrected efficiencies of an N-chromophore measurement.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">acceptor</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">donor</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fc</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_bursts</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1PairEsResult.html">C++ page of PairEsResult</a></p>
+</section>
+<section id="speciesfactors">
+<span id="api-speciesfactors"></span><h3>SpeciesFactors<a class="headerlink" href="#speciesfactors" title="Link to this heading">#</a></h3>
+<p>Result of <code class="docutils literal notranslate"><span class="pre">species_factors</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">E_pop</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">S</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">S_pop</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">beta</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">beta_shared</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">beta_species</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bic_shared</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bic_species</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chi2_shared</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chi2_species</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">e_line</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_shared</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma_species</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">identifiable</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">k_shared</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">k_species</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_eff</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_obs</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_populations</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">selected</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_beta</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_beta_shared</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_beta_species</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_gamma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_gamma_shared</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_gamma_species</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tau_a</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tau_d</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1SpeciesFactors.html">C++ page of SpeciesFactors</a></p>
+</section>
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">AFRET_DIMENSIONS</span></code>, <code class="docutils literal notranslate"><span class="pre">AFRET_POPULATION_METHODS</span></code>.</p>
+</section>
+<section id="containers-of-the-binding">
+<h2>Containers of the binding<a class="headerlink" href="#containers-of-the-binding" title="Link to this heading">#</a></h2>
+<p>Typed C++ vectors, maps and pairs that some calls take or return: <code class="docutils literal notranslate"><span class="pre">VectorFretPopulation</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="burst.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Burst search and burst statistics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="decay.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Fluorescence decays</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#accuratefretresult">AccurateFretResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#autocalibrateoptions">AutoCalibrateOptions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#autocalibration">AutoCalibration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#distanceresult">DistanceResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#efficiencyuncertainty">EfficiencyUncertainty</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#esresult">EsResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fretdimensionoutliers">FretDimensionOutliers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fretfactors">FretFactors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fretpopulation">FretPopulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fretpopulationsplit">FretPopulationSplit</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lifetimegamma">LifetimeGamma</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mixturendresult">MixtureNdResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mixtureresult">MixtureResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pairesresult">PairEsResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#speciesfactors">SpeciesFactors</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#containers-of-the-binding">Containers of the binding</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/fret.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

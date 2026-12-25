@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['conf_0',['conf',['../namespaceconf.html',1,'']]]
+  ['dfa_0',['dfa',['../namespacedfa.html',1,'']]]
 ];

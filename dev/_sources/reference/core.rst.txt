@@ -1,0 +1,1685 @@
+.. _api_reference_core:
+
+Photon streams, headers, selections, setups
+===========================================
+
+The ``TTTR`` container, its header, masks and ranges, the detector setup reader, data stores, histograms and the registry.
+
+Functions
+---------
+
+.. _api-algorithm_capabilities:
+
+``algorithm_capabilities()``
+   The capabilities that have at least one registration, in registration order.
+
+.. _api-algorithm_key:
+
+``algorithm_key(d)``
+   The registry key of ``d:`` ``name``, or ``operation_type`` when ``name`` is empty.
+
+.. _api-algorithm_operations_json:
+
+``algorithm_operations_json()``
+   The ``can_replay`` registrations, in the shape the ``operation`` registry category uses, so the provenance system reads live registrations and hand-authored entries through one accessor.
+
+.. _api-algorithms_json:
+
+``algorithms_json(capability)``
+   The registry entries of one capability as JSON; ``tttrlib.registry()`` gives them parsed.
+
+.. _api-api_index:
+
+``api_index()``
+   A complete index of every tttrlib class, method and function, as a dict.
+
+.. _api-as_micro_time_windows:
+
+``as_micro_time_windows(value)``
+   \*value\* as a windows record; raises ``TypeError`` for bare ``{name: [start, stop]}`` windows, which do not say which channel width they are in. ``None`` is the empty record.
+
+.. _api-bincount1D:
+
+``bincount1D(bincount_data, bincount_out)``
+   Counts of every value of an integer array, into an array the caller gives.
+
+.. _api-category_axis_for:
+
+``category_axis_for(c)``
+   A category axis over a string column's dictionary.
+
+.. _api-compose:
+
+``compose(*steps)``
+   Chain registry entries into one callable pipeline.
+
+.. _api-compute_intensity_trace:
+
+``compute_intensity_trace(input, time_window_length, macro_time_resolution=1.0)``
+   Computes a intensity trace for a sequence of time events
+
+.. _api-container_n_records:
+
+``container_n_records(spec, container_type=-1)``
+   How many records a container holds, or 0 if it cannot say.
+
+.. _api-container_read_events:
+
+``container_read_events(spec, first, n, out, container_type=-1)``
+   Records [ ``first``, ``first`` + ``n``) of a container, decoded into ``out``.
+
+.. _api-container_read_records:
+
+``container_read_records(spec, first, n, container_type=-1)``
+   Records [ ``first``, ``first`` + ``n``) of a container, undecoded.
+
+.. _api-container_records:
+
+``container_records(spec, container_type=-1)``
+   Describe a container's record stream without decoding it.
+
+.. _api-container_supports_ranged_reads:
+
+``container_supports_ranged_reads(container_type)``
+   True if ``container_type`` can be read in pieces.
+
+.. _api-decodable_record_types:
+
+``decodable_record_types()``
+   Every record type ``record_type_is_decodable`` accepts, ascending.
+
+.. _api-defaults:
+
+``defaults(name)``
+   The parameter defaults of a registry entry, as a dict.
+
+.. _api-describe:
+
+``describe(name)``
+   One registry entry by name, whatever category it is in.
+
+.. _api-experimental:
+
+``experimental(cls)``
+   Decorator to mark a class as experimental.
+
+.. _api-fill_histogram:
+
+``fill_histogram(h, store, columns, weight=-1, n_threads=0)``
+   Fill a histogram from store columns.
+
+.. _api-fill_histogram_sample:
+
+``fill_histogram_sample(h, store, columns, sample, weight=-1)``
+   Fill a Mean or WeightedMean histogram with a SAMPLE column, binned by the coordinate columns.
+
+.. _api-find_algorithm:
+
+``find_algorithm(key)``
+   Look up one registration. Null when it is not registered. The descriptor registered under ``key`` (``name``, else ``operation_type``), or nullptr.
+
+.. _api-fit_models_json:
+
+``fit_models_json()``
+   The lifetime fit models (``fit`` category), as a JSON string.
+
+.. _api-fit_objectives_json:
+
+``fit_objectives_json()``
+   The selectable fit objectives (``objective`` category), as a JSON string.
+
+.. _api-fit_setup_json:
+
+``fit_setup_json()``
+   The shared construction inputs (``fit_setup`` category), as JSON.
+
+.. _api-get_supported_filetypes:
+
+``get_supported_filetypes()``
+   Returns a list of supported file extensions.
+
+.. _api-histogram1D_double:
+
+``histogram1D_double(data, weights, bin_edges, hist, axis_type, use_weights, n_threads_requested=0)``
+   templateparam ------------- \* \`T\` :
+
+.. _api-histogram1D_int:
+
+``histogram1D_int(data, weights, bin_edges, hist, axis_type, use_weights, n_threads_requested=0)``
+   templateparam ------------- \* \`T\` :
+
+.. _api-histogram1D_range_double:
+
+``histogram1D_range_double(data, weights, lo, hi, n_bins, hist, log, use_weights, n_threads_requested=0)``
+   ``histogram1D_double`` with equal bins from ``lo`` to ``hi``.
+
+.. _api-histogram2d:
+
+``histogram2d(x, y, bins=10, range=None, weights=None, threads=0, flow=False)``
+   Like numpy.histogram2d, returning ``(H, xedges, yedges)``.
+
+.. _api-histogram2D_double:
+
+``histogram2D_double(data_x, data_y, weights, bin_edges_x, bin_edges_y, hist, axis_type_x, axis_type_y, use_weights, n_threads_requested=0)``
+   Two-dimensional histogram of double values with given bin edges.
+
+.. _api-histogram2D_int:
+
+``histogram2D_int(data_x, data_y, weights, bin_edges_x, bin_edges_y, hist, axis_type_x, axis_type_y, use_weights, n_threads_requested=0)``
+   Two-dimensional histogram of integers with given bin edges.
+
+.. _api-histogram2D_range_double:
+
+``histogram2D_range_double(data_x, data_y, weights, lo_x, hi_x, n_bins_x, lo_y, hi_y, n_bins_y, hist, log_x, log_y, use_weights, n_threads_requested=0)``
+   Two-dimensional histogram with equal bins between two limits.
+
+.. _api-histogram_fill_threads:
+
+``histogram_fill_threads(n_points, n_bins, n_requested=0)``
+   How many threads to fill with, or 1 to stay on the serial path.
+
+.. _api-histogram_should_partition:
+
+``histogram_should_partition(n_bins, n_threads)``
+   True when private per-thread copies would exceed the scratch budget, so the partitioned strategy should be used instead. See histogram\_partitioned\_fill.
+
+.. _api-histogramdd:
+
+``histogramdd(sample, bins=10, range=None, weights=None, threads=0, flow=False)``
+   Like numpy.histogramdd, returning ``(H, [edges, ...])``.
+
+.. _api-inferTTTRContainerTypeFromExtension:
+
+``inferTTTRContainerTypeFromExtension(fn)``
+   Infers a ``TTTR`` container type from a filename extension only.
+
+.. _api-inferTTTRFileType:
+
+``inferTTTRFileType(fn)``
+   Determines the type of the ``TTTR`` file based on its content.
+
+.. _api-is_micro_time_windows:
+
+``is_micro_time_windows(value)``
+   Whether \*value\* is a windows record (has ``windows`` and ``micro_time_resolution_ps``).
+
+.. _api-isBH132File:
+
+``isBH132File(filename)``
+   Checks if the given file is a BH132 file.
+
+.. _api-isBHSPCQCFile:
+
+``isBHSPCQCFile(filename)``
+   Checks if the given file is a Becker & Hickl SPC-QC file.
+
+.. _api-isCZConfocor3File:
+
+``isCZConfocor3File(filename)``
+   Determines if the given file is a Carl Zeiss Confocor3 (CZ Confocor3) raw data file.
+
+.. _api-isFlimLabsITT1File:
+
+``isFlimLabsITT1File(filename)``
+   Checks if the given file is a FLIM LABS intensity tracing time tagger.
+
+.. _api-isFlimLabsSTT1File:
+
+``isFlimLabsSTT1File(filename)``
+   Checks if the given file is a FLIM LABS spectroscopy time tagger.
+
+.. _api-isHDF5File:
+
+``isHDF5File(filename)``
+   Checks if the given file is an HDF5 file.
+
+.. _api-isHT3File:
+
+``isHT3File(filename)``
+   Checks if the given file is an HT3 file.
+
+.. _api-isPhotonsFile:
+
+``isPhotonsFile(filename)``
+   Checks if the given file is a Photonscore ".photons" (D7) file.
+
+.. _api-isPTUFile:
+
+``isPTUFile(filename)``
+   Checks if the given file is a PTU file.
+
+.. _api-isSMFile:
+
+``isSMFile(filename)``
+   Checks if the given file is an SM file.
+
+.. _api-make_bin_edges_double:
+
+``make_bin_edges_double(edges_out, lo, hi, log)``
+   Bin edges with equal steps, linear or logarithmic.
+
+.. _api-mark_experimental:
+
+``mark_experimental(cls, message=None)``
+   Mark a class as experimental by patching its __init_\_ and docstring.
+
+.. _api-micro_time_mask:
+
+``micro_time_mask(micro_times, ranges, inclusive=False)``
+   Photons whose micro time is in any of \*ranges\* (half-open, or inclusive with \*inclusive\*); no ranges: every photon. A boolean array like \*micro_times\*.
+
+.. _api-micro_time_windows:
+
+``micro_time_windows(windows=None, gates=None, micro_time_resolution_ps=None)``
+   The record windows and gates travel in (see above): half-open integer ranges, a ``None`` window left out, a non-positive width read as unknown (``None``).
+
+.. _api-micro_time_windows_at:
+
+``micro_time_windows_at(record, micro_time_resolution)``
+   \*record\* in channels of \*micro_time_resolution\* (s): the same time spans, bounds rounded to the nearest channel, and the record says the new width. A record of unknown width is returned unchanged (its channels cannot be converted; it stays ``None``).
+
+.. _api-micro_time_windows_setup:
+
+``micro_time_windows_setup(record, setup=None)``
+   \*setup\* (or an empty one) with the record's windows, its gates on the setup's detectors (a detector the record gives no gate is ungated) and ``tttr_reading.micro_time_resolution`` set to the record's width (ps; left out when the width is unknown).
+
+.. _api-operation_registry_json:
+
+``operation_registry_json()``
+   The pipeline operation catalog (``operation`` category), as JSON.
+
+.. _api-polarization_channels:
+
+``polarization_channels(detector, single_is_both=True)``
+   A detector's ``(parallel, perpendicular)`` routing channels: explicit ``ch_p`` / ``ch_s``, else ``chs`` split even (parallel) / odd (perpendicular). A single channel is both with \*single_is_both\* (intensity images), else parallel only (VV/VH histograms, MLE).
+
+.. _api-ranges_by_time_window:
+
+``ranges_by_time_window(input, minimum_window_length, maximum_window_length=-1, minimum_number_of_photons_in_time_window=-1, maximum_number_of_photons_in_time_window=-1, macro_time_calibration=1.0, invert=False)``
+   Returns time windows (tw), i.e., the start and the stop indices for a minimum tw size, a minimum number of photons in a tw.
+
+.. _api-ranges_from_inclusive:
+
+``ranges_from_inclusive(ranges)``
+   Inclusive ``(start, stop)`` ranges as half-open ``[start, stop + 1)``.
+
+.. _api-ranges_to_inclusive:
+
+``ranges_to_inclusive(ranges)``
+   Half-open ``[start, stop)`` ranges as inclusive ``(start, stop - 1)`` (what BurstVariance, TwoCDE, BurstFeature and CLSMImage.fill take).
+
+.. _api-record_bytes:
+
+``record_bytes(record_type)``
+   Bytes one record of ``record_type`` occupies in a stream, or 0.
+
+.. _api-record_stream_supported:
+
+``record_stream_supported(container_type, record_type=-1)``
+   True if ``container_type`` can be streamed into as a record stream.
+
+.. _api-record_type_is_decodable:
+
+``record_type_is_decodable(record_type)``
+   True if a buffer of these records can be decoded on its own.
+
+.. _api-record_type_name:
+
+``record_type_name(record_type)``
+   A stable name for ``record_type``, e.g. "SPC-130".
+
+.. _api-register_algorithm:
+
+``register_algorithm(desc)``
+   Register one algorithm.
+
+.. _api-register_algorithm_json:
+
+``register_algorithm_json(capability, key, entry_json)``
+   Register one algorithm from a complete JSON entry.
+
+.. _api-registry:
+
+``registry(category=None)``
+   Machine-readable description of what tttrlib can do, as a dict.
+
+.. _api-registry_categories:
+
+``registry_categories()``
+   Names of the available registry categories.
+
+.. _api-registry_category_json:
+
+``registry_category_json(category)``
+   One category of the registry, as a JSON string.
+
+.. _api-registry_json:
+
+``registry_json()``
+   The whole registry: ``{category: {name: entry}}``, as a JSON string.
+
+.. _api-rescale_micro_time_ranges:
+
+``rescale_micro_time_ranges(ranges, from_resolution, to_resolution)``
+   Ranges given in channels of \*from_resolution\* (s) in channels of \*to_resolution\*: the same time span, bounds rounded to the nearest channel. A dict of ranges (windows) or of range lists (gates) keeps its shape.
+
+.. _api-resolve:
+
+``resolve(name)``
+   The callable a registry entry names, ready to call.
+
+.. _api-run_step:
+
+``run_step(ctx)``
+   Run one tttrlib step of an mmfdb workflow.
+
+.. _api-selection_by_count_rate:
+
+``selection_by_count_rate(time, time_window, n_ph_max, macro_time_calibration=1.0, invert=False, make_mask=False)``
+   A count rate (cr) filter that returns an array containing a list of indices where the cr was smaller than a specified cr.
+
+.. _api-setup_channel_map:
+
+``setup_channel_map(setup, ungated_means_all=False, per_detector_without_windows=False)``
+   The window x detector stream map: ``{"<window>_<detector>": [{"window_range", "detector_chs", "micro_time_range"}, ...]}``, one entry per gate. \*ungated_means_all\*: a detector without gates gets one entry with gate ``None`` (all photons). \*per_detector_without_windows\*: a setup without windows gives one stream per detector (``"<detector>"``, window ``None``).
+
+.. _api-setup_definition:
+
+``setup_definition(setup)``
+   The definition itself: \*setup\*, or its ``"data"`` when wrapped (``{}`` for a non-dict).
+
+.. _api-setup_detectors:
+
+``setup_detectors(setup)``
+   ``{detector: [routing channels]}`` of the detectors that name channels.
+
+.. _api-setup_gates:
+
+``setup_gates(setup)``
+   ``{detector: [[start, stop), ...]}`` -- the micro-time gates of the gated detectors.
+
+.. _api-setup_macro_time_resolution:
+
+``setup_macro_time_resolution(setup)``
+   The setup's macro-time tick in seconds (``tttr_reading.macro_time_resolution``, ns); ``None`` when it does not say.
+
+.. _api-setup_micro_time_resolution:
+
+``setup_micro_time_resolution(setup)``
+   The micro-time channel width of the setup's windows and gates, in seconds (``None`` when the setup does not say). ``tttr_reading.micro_time_resolution`` is in ps, as the setup editors write it; ``micro_time_resolution_unit`` (``ps`` / ``ns`` / ``s``) says otherwise.
+
+.. _api-setup_micro_time_windows:
+
+``setup_micro_time_windows(setup)``
+   A setup's windows and detector gates with the channel width they are in (the record).
+
+.. _api-setup_windows:
+
+``setup_windows(setup)``
+   ``{window: [start, stop)}`` -- the setup's excitation windows (a ``None`` window is left out).
+
+.. _api-tttr_index_out_of_range:
+
+``tttr_index_out_of_range(index, size)``
+   Raises the error for a photon index beyond the end.
+
+.. _api-tttrContainerCanonicalExtension:
+
+``tttrContainerCanonicalExtension(container_type)``
+   Returns the canonical filename extension for a container type.
+
+Classes
+-------
+
+.. list-table::
+   :widths: 30 70
+
+   * - :ref:`AlgorithmDescriptor <api-AlgorithmDescriptor>`
+     - What an algorithm declares about itself.
+   * - :ref:`AlternationFold <api-AlternationFold>`
+     - Folds the laser alternation of µs-ALEX data out of the macro-time clock.
+   * - :ref:`Axis <api-Axis>`
+     - One axis of a histogram.
+   * - :ref:`AxisOptions <api-AxisOptions>`
+     - Per-axis options.
+   * - :ref:`Channel <api-Channel>`
+     - Represents a detection channel with routing channels and microtime ranges.
+   * - :ref:`ContainerRecords <api-ContainerRecords>`
+     - What a container holds, learned without decoding any of it.
+   * - :ref:`doubleAxis <api-doubleAxis>`
+     - C++ includes: HistogramAxis.h
+   * - :ref:`doubleHistogram <api-doubleHistogram>`
+     - C++ includes: Histogram.h
+   * - :ref:`ExperimentalWarning <api-ExperimentalWarning>`
+     - Warning for experimental features.
+   * - :ref:`HistogramNd <api-HistogramNd>`
+     - An N-dimensional histogram over ``Axis`` axes.
+   * - :ref:`MicrotimeLinearization <api-MicrotimeLinearization>`
+     - Microtime linearization.
+   * - :ref:`Pipeline <api-Pipeline>`
+     - A sequence of registered operations, as a document.
+   * - :ref:`RecordStreamWriter <api-RecordStreamWriter>`
+     - Streaming into any vendor container that is a header plus records.
+   * - :ref:`ReferenceDecayLinearization <api-ReferenceDecayLinearization>`
+     - TAC code widths from reference-dye decays, for when no flat-light ...
+   * - :ref:`TTTR <api-TTTR>`
+     - Time-Tagged Time-Resolved (``TTTR``) data class.
+   * - :ref:`TTTRDecodeState <api-TTTRDecodeState>`
+     - What a record stream carries from one chunk of it to the next.
+   * - :ref:`TTTRHeader <api-TTTRHeader>`
+     - C++ includes: TTTRHeader.h
+   * - :ref:`TTTRMask <api-TTTRMask>`
+     - C++ includes: TTTRMask.h
+   * - :ref:`TTTRRange <api-TTTRRange>`
+     - Represents a range of ``TTTR`` indices.
+   * - :ref:`TTTRSelection <api-TTTRSelection>`
+     - C++ includes: TTTRSelection.h
+
+.. _api-AlgorithmDescriptor:
+
+AlgorithmDescriptor
+~~~~~~~~~~~~~~~~~~~
+
+What an algorithm declares about itself.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``can_replay``
+     - re-executable from settings + inputs
+   * - ``capability``
+     - "burst\_search", "decay\_fit", "fcs",...
+   * - ``description``
+     - Full prose: what it does, when it is the right choice, what it assumes and where it stops being valid. This is what a user reads instead of the source when deciding whether the algorithm suits their data.
+   * - ``dispatch_name``
+     - The method a caller invokes to run this, when one exists as an attribute on the object -- emitted as ``method``, which is the key the burst\_search and fit categories have always carried and which a UI dispatches on. An algorithm reachable only by name (a plugin's) leaves this empty, and that absence is the signal those consumers already read.
+   * - ``display_name``
+     - human label
+   * - ``extra_json``
+     - A JSON object whose keys are merged into the emitted entry after the generic ones, so a capability can carry what only it needs -- a fit's ``params_schema`` / ``results_schema`` / ``setup`` link / ``n_patterns`` / ``supports_lnprob``, an operation's ``data_format`` / ``kind`` / structured ``inputs`` -- without the descriptor growing a field per capability. Key order is preserved (ordered\_json), which is what the fit parameter flattening rule depends on. Empty means nothing extra.
+   * - ``impl``
+     - capability-specific, opaque here
+   * - ``inputs_json``
+     - required/optional inputs
+   * - ``name``
+     - The registry key -- what a caller names the entry by (``registry("fit") ["fit23"]``, ``burst_search_by_name("maxtree")``). Unique within the registry. Empty means "same as operation\_type", which is the common case; emitted as ``name``.
+   * - ``operation_type``
+     - The mmfdb ``operation_type`` this algorithm performs, e.g. "fcs\_correlation". Not necessarily unique: two entries can perform the same operation type on different inputs (the burst-MLE fit on the green and on the red detector both are ``burst_lifetime_fitting``).
+   * - ``outputs_json``
+     - produced columns (mmfdb items)
+   * - ``provider``
+     - "builtin" unless a plugin supplied it. Emitted as ``provider``.
+   * - ``references_json``
+     - JSON array of citation objects, so a user knows what to cite. Fields: type, authors, title, year, and where applicable journal, volume, pages, doi, url.
+   * - ``row_grain``
+     - "burst", "curve\_point", "photon",...
+   * - ``settings_schema``
+     - JSON Schema of the parameters.
+   * - ``summary``
+     - one line, for lists and tooltips
+
+`C++ page of AlgorithmDescriptor <../api/structtttrlib_1_1AlgorithmDescriptor.html>`__
+
+.. _api-AlternationFold:
+
+AlternationFold
+~~~~~~~~~~~~~~~
+
+Folds the laser alternation of µs-ALEX data out of the macro-time clock.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``common_window_length``
+     -
+   * - ``equal_slots``\ ()
+     - n equal slots, the first starting at phase ``offset``.
+   * - ``fold``\ ()
+     - Folded time of one photon.
+   * - ``fold_macro_times``\ ()
+     - Folds raw macro times; the phase is (t - period\_shift) mod period.
+   * - ``fold_with_phases``\ ()
+     - Folds macro times whose alternation phase is stored as the micro time.
+   * - ``from_windows``\ ()
+     - Places the slots so that every excitation window lies inside one.
+   * - ``get_common_window_length``\ ()
+     - Length of the common (aligned) window in macro ticks; 0 when the windows are not aligned.
+   * - ``get_period``\ ()
+     - Alternation period in macro-time ticks (0 for a default-constructed fold).
+   * - ``get_slot_length``\ ()
+     - Length of the longest slot, in macro-time ticks: the folded period.
+   * - ``get_slot_starts``\ ()
+     - Slot start phases, ascending.
+   * - ``get_tick_scale``\ ()
+     - Real macro-time ticks per folded tick, P / L (2 for two equal slots).
+   * - ``in_common_window``\ ()
+     - Whether a photon of this phase lies in the common window of the aligned excitations.
+   * - ``is_valid``\ ()
+     - True when the fold is usable (a period and at least one slot).
+   * - ``period``
+     -
+   * - ``slot_length``
+     -
+   * - ``slot_starts``
+     -
+   * - ``tick_scale``
+     -
+
+`C++ page of AlternationFold <../api/classAlternationFold.html>`__
+
+.. _api-Axis:
+
+Axis
+~~~~
+
+One axis of a histogram.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``bin_center``\ ()
+     -
+   * - ``bin_lower``\ ()
+     - Lower edge of bin i. For Category and Boolean this is the bin number.
+   * - ``bin_upper``\ ()
+     -
+   * - ``boolean``\ ()
+     -
+   * - ``category``\ ()
+     - One bin per listed value, in the order given.
+   * - ``centers``
+     - Bin centres -- what you plot against.
+   * - ``edges``
+     - The n+1 bin edges, so a caller can label the axis it asked for.
+   * - ``extent``\ ()
+     - Number of stored bins, including flow.
+   * - ``get_centers``\ ()
+     -
+   * - ``get_edges``\ ()
+     - The n+1 edges of the axis, into a caller-owned array.
+   * - ``get_widths``\ ()
+     -
+   * - ``hi``\ ()
+     -
+   * - ``index``\ ()
+     - The bin for ``x``.
+   * - ``integer``\ ()
+     - One bin per integer in [lo, hi).
+   * - ``kind``\ ()
+     -
+   * - ``label``\ ()
+     -
+   * - ``lo``\ ()
+     -
+   * - ``log``\ ()
+     -
+   * - ``needs_growth``\ ()
+     - Can this axis grow to include ``x`` ? See AxisOptions::growth.
+   * - ``options``\ ()
+     -
+   * - ``pow_axis``\ ()
+     -
+   * - ``regular``\ ()
+     -
+   * - ``set_label``\ ()
+     -
+   * - ``size``\ ()
+     - Number of value bins, not counting flow.
+   * - ``slot``\ ()
+     - Storage slot for the result of ``index()``, or -1 when there is no bin for it.
+   * - ``sqrt_axis``\ ()
+     -
+   * - ``traits``
+     - The axis options, as a dict.
+   * - ``variable``\ ()
+     - n\_edges values in ascending order; the axis has n\_edges-1 bins.
+   * - ``widths``
+     - Bin widths. Not constant for a log, pow or variable axis, which is exactly when a caller needs them: a density is counts / width.
+
+`C++ page of Axis <../api/classtttrlib_1_1hist_1_1Axis.html>`__
+
+.. _api-AxisOptions:
+
+AxisOptions
+~~~~~~~~~~~
+
+Per-axis options.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``circular``
+     -
+   * - ``circular_``\ ()
+     -
+   * - ``closed_upper``
+     - Include the axis's own upper bound in the last bin.
+   * - ``flow``\ ()
+     -
+   * - ``growing``\ ()
+     -
+   * - ``growth``
+     -
+   * - ``none``\ ()
+     -
+   * - ``overflow``
+     -
+   * - ``underflow``
+     -
+
+`C++ page of AxisOptions <../api/structtttrlib_1_1hist_1_1AxisOptions.html>`__
+
+.. _api-Channel:
+
+Channel
+~~~~~~~
+
+Represents a detection channel with routing channels and microtime ranges.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``add_component``\ ()
+     - Add a routing channel with microtime range.
+   * - ``add_routing_channel``\ ()
+     - Add a routing channel with optional microtime range
+   * - ``clear_components``\ ()
+     - Clear all components.
+   * - ``from_json``\ ()
+     - Deserialize channel from JSON.
+   * - ``from_json_string``\ ()
+     -
+   * - ``get_component_count``\ ()
+     - Get number of components.
+   * - ``get_components``\ ()
+     - Get all components.
+   * - ``get_components_as_list``\ ()
+     - Get all components as a list of dicts
+   * - ``get_name``\ ()
+     - Get channel name.
+   * - ``set_name``\ ()
+     - Set channel name.
+   * - ``to_json``\ ()
+     - Serialize channel to JSON.
+   * - ``to_json_string``\ ()
+     -
+
+`C++ page of Channel <../api/classtttrlib_1_1Channel.html>`__
+
+.. _api-ContainerRecords:
+
+ContainerRecords
+~~~~~~~~~~~~~~~~
+
+What a container holds, learned without decoding any of it.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``bytes_per_record``
+     - Bytes per record. Fixed by the encoding: 4 almost everywhere, 6 for SPC-600 in 4096-channel mode.
+   * - ``container_type``
+     - The container this was read as, resolved from the file when not given.
+   * - ``n_records``
+     - How many records, from the file size and the header's record width.
+   * - ``ranged``
+     - False when this container cannot be read in pieces; ``reason`` says why.
+   * - ``reason``
+     - Empty on success. Otherwise the named decline -- which format it is and what about it makes a range meaningless.
+   * - ``record_type``
+     - The record encoding, including the ones only the record stream reveals (an HT3 that turns out to be SF-compressed). -1 when unknown.
+   * - ``records_begin``
+     - Absolute file offset of the first record, i.e. where the header ended.
+
+`C++ page of ContainerRecords <../api/structtttrlib_1_1ContainerRecords.html>`__
+
+.. _api-doubleAxis:
+
+doubleAxis
+~~~~~~~~~~
+
+C++ includes: HistogramAxis.h
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``getBinIdx``\ ()
+     - HistogramAxis::getBinIdx
+   * - ``getBins``\ ()
+     - HistogramAxis::getBins
+   * - ``getName``\ ()
+     - HistogramAxis::getName
+   * - ``getNumberOfBins``\ ()
+     - HistogramAxis::getNumberOfBins
+   * - ``setAxisType``\ ()
+     - HistogramAxis::setAxisType
+   * - ``setName``\ ()
+     - HistogramAxis::setName
+   * - ``update``\ ()
+     - HistogramAxis::update Recalculates the bin edges of the axis
+
+.. _api-doubleHistogram:
+
+doubleHistogram
+~~~~~~~~~~~~~~~
+
+C++ includes: Histogram.h
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``get_axis``\ ()
+     - Histogram::get_axis
+   * - ``get_histogram``\ ()
+     - Histogram::get_histogram
+   * - ``set_axis``\ ()
+     - Histogram::set_axis
+   * - ``update``\ ()
+     - Histogram::update
+
+.. _api-ExperimentalWarning:
+
+ExperimentalWarning
+~~~~~~~~~~~~~~~~~~~
+
+Warning for experimental features.
+
+.. _api-HistogramNd:
+
+HistogramNd
+~~~~~~~~~~~
+
+An N-dimensional histogram over ``Axis`` axes.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``add``\ ()
+     - Add another histogram bin by bin.
+   * - ``at``\ ()
+     - Value at per-axis bin indices, which may be AXIS\_UNDERFLOW or size().
+   * - ``axes``
+     - The axes, as a list.
+   * - ``axis``\ ()
+     -
+   * - ``can_view``\ ()
+     - Whether a zero-copy view can be handed out safely.
+   * - ``counts``\ ()
+     - Entries per bin (Mean), or the sum of weights (WeightedMean).
+   * - ``crop``\ ()
+     - Like ``slice``, but what falls outside is discarded, flow included.
+   * - ``empty``\ ()
+     -
+   * - ``fill``\ ()
+     - Add points.
+   * - ``fill_1d``\ ()
+     - Fill a 1-D histogram from a plain array.
+   * - ``fill_1d_sample``\ ()
+     - Add points carrying a SAMPLE, for a profile histogram.
+   * - ``fill_1d_sample_weighted``\ ()
+     - ``fill_1d_sample``. Separate from the unweighted form for the same reason ``fill_1d`` is: a binding folds (pointer, length) into one array parameter, leaving no spelling of "no array" to default to.
+   * - ``fill_1d_weighted``\ ()
+     - ``fill_1d``
+   * - ``fill_2d``\ ()
+     - Fill a 2-D histogram from two plain arrays.
+   * - ``fill_2d_sample``\ ()
+     - ``fill_1d_sample``
+   * - ``fill_2d_sample_weighted``\ ()
+     - ``fill_1d_sample_weighted``
+   * - ``fill_2d_weighted``\ ()
+     - ``fill_2d``
+   * - ``fill_profile``\ ()
+     - Add points carrying a sample, for a Mean or WeightedMean histogram.
+   * - ``fill_rows``\ ()
+     - Fill from one row-major (n\_rows, n\_cols) array, a point per row.
+   * - ``fill_rows_weighted``\ ()
+     - ``fill_rows``
+   * - ``get_counts``\ ()
+     - Profiles: the entry count (Mean) or the sum of weights (WeightedMean).
+   * - ``get_mean_variances``\ ()
+     - The variance OF THE MEAN -- the squared standard error.
+   * - ``get_means``\ ()
+     - The per-bin mean of a profile, into a caller-owned array.
+   * - ``get_sample_variances``\ ()
+     - The SAMPLE variance of the values that landed in each bin.
+   * - ``get_shape``\ ()
+     - Stored size of each axis, flow included.
+   * - ``get_values``\ ()
+     - Values including flow bins, as a fresh malloc'd array the caller owns.
+   * - ``get_values_view``\ ()
+     - The value buffer itself, not a copy.
+   * - ``get_values_without_flow``\ ()
+     - Values with the flow bins removed.
+   * - ``get_variances``\ ()
+     - Sum of squared weights; empty unless tracking variance.
+   * - ``get_variances_view``\ ()
+     - ``get_values_view``
+   * - ``is_profile``\ ()
+     -
+   * - ``mean``\ ()
+     - The per-bin mean of a profile histogram.
+   * - ``mean_variance``\ ()
+     - Variance OF THE MEAN -- the squared standard error, for error bars.
+   * - ``ndim``
+     -
+   * - ``project``\ ()
+     - Sum over every axis except the listed ones.
+   * - ``rank``\ ()
+     -
+   * - ``rebin``\ ()
+     - Merge every ``group`` adjacent bins of axis ``dim``.
+   * - ``reset``\ ()
+     - Zero every bin, keeping the axes.
+   * - ``sample_variance``\ ()
+     - How spread out the samples in each bin were. \\see mean_variance
+   * - ``scale``\ ()
+     - Multiply every bin by ``factor``. Variances scale by the square.
+   * - ``set_at``\ ()
+     -
+   * - ``shape``
+     - Shape WITHOUT flow bins -- what \`view()\` returns by default.
+   * - ``shrink``\ ()
+     - Restrict axis ``dim`` to the bins overlapping [lo, hi).
+   * - ``size``\ ()
+     -
+   * - ``slice``\ ()
+     - Keep bins [begin, end) of axis ``dim``, discarding the rest.
+   * - ``storage``\ ()
+     -
+   * - ``sum``\ ()
+     - include the flow bins.
+   * - ``to_numpy``\ ()
+     - \`(values, edges_0, edges_1, ...)\`, the shape numpy.histogramdd returns.
+   * - ``tracks_variance``\ ()
+     -
+   * - ``values``\ ()
+     -
+   * - ``values_without_flow``\ ()
+     - The interior of the histogram -- flow bins removed -- in C order.
+   * - ``variance_view``\ ()
+     - Sum of squared weights, or None when the histogram does not track it.
+   * - ``variances``\ ()
+     - Sum of squared weights, empty unless tracking variance.
+   * - ``view``\ ()
+     - The bin values as a numpy array, without copying.
+
+`C++ page of HistogramNd <../api/classtttrlib_1_1hist_1_1HistogramNd.html>`__
+
+.. _api-MicrotimeLinearization:
+
+MicrotimeLinearization
+~~~~~~~~~~~~~~~~~~~~~~
+
+Microtime linearization.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``get_channel_lut``\ ()
+     - Get linearization LUT for a specific routing channel.
+   * - ``get_channel_luts_as_array``\ ()
+     - Get all channel LUTs as a 2D array.
+   * - ``get_channel_shift``\ ()
+     - Get shift value for a specific routing channel.
+   * - ``get_channel_shifts_as_array``\ ()
+     - Get all channel shifts as a 1D array.
+   * - ``has_luts``\ ()
+     - Check if any channels have LUTs configured.
+   * - ``linearize``\ ()
+     - Linearize microtimes using configured LUTs and shifts.
+   * - ``set_channel_lut``\ ()
+     - Set linearization LUT for a specific routing channel.
+   * - ``set_channel_luts_from_array``\ ()
+     - Set all channel LUTs from a 2D array.
+   * - ``set_channel_shift``\ ()
+     - Set shift value for a specific routing channel.
+   * - ``set_channel_shifts_from_array``\ ()
+     - Set all channel shifts from a 1D array.
+
+`C++ page of MicrotimeLinearization <../api/classMicrotimeLinearization.html>`__
+
+.. _api-Pipeline:
+
+Pipeline
+~~~~~~~~
+
+A sequence of registered operations, as a document.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``PTO_NAME_TAG``\ ()
+     - Create a new string object from the given object. If encoding or errors is specified, then the object must expose a data buffer that will be decoded using the given encoding and error handler. Otherwise, returns the result of object.__str_\_() (if defined) or repr(object). encoding defaults to sys.getdefaultencoding(). errors defaults to 'strict'.
+   * - ``PTO_TAG``\ ()
+     - Create a new string object from the given object. If encoding or errors is specified, then the object must expose a data buffer that will be decoded using the given encoding and error handler. Otherwise, returns the result of object.__str_\_() (if defined) or repr(object). encoding defaults to sys.getdefaultencoding(). errors defaults to 'strict'.
+   * - ``PTO_VERSION_TAG``\ ()
+     - Create a new string object from the given object. If encoding or errors is specified, then the object must expose a data buffer that will be decoded using the given encoding and error handler. Otherwise, returns the result of object.__str_\_() (if defined) or repr(object). encoding defaults to sys.getdefaultencoding(). errors defaults to 'strict'.
+   * - ``describe``\ ()
+     - One line per step: what it is, and what implements it.
+   * - ``from_dict``\ ()
+     - Rebuild a pipeline from a document.
+   * - ``from_json``\ ()
+     - Read a pipeline from a JSON string.
+   * - ``from_mmfdb``\ ()
+     - Read an mmfdb workflow document, keeping the steps tttrlib can run.
+   * - ``from_pto``\ ()
+     - Read the pipeline a ``.pto`` container carries.
+   * - ``load``\ ()
+     - Read a pipeline from a ``.json`` file, or from a ``.pto`` container.
+   * - ``run``\ ()
+     - Execute the steps in order, threading the value through.
+   * - ``save``\ ()
+     - Write the document to a ``.json`` file.
+   * - ``then``\ ()
+     - Append a step and return a NEW pipeline (pipelines are values).
+   * - ``to_dict``\ ()
+     - The pipeline as a plain dict -- the document.
+   * - ``to_json``\ ()
+     - The document as a JSON string.
+   * - ``to_mmfdb``\ ()
+     - The pipeline as an \*\*mmfdb workflow\*\* document (schema version 1).
+   * - ``to_pto``\ ()
+     - Store the document in a ``.pto`` container, as mmfdb names it.
+
+.. _api-RecordStreamWriter:
+
+RecordStreamWriter
+~~~~~~~~~~~~~~~~~~
+
+Streaming into any vendor container that is a header plus records.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``n_records``\ ()
+     - Records written so far.
+
+`C++ page of RecordStreamWriter <../api/classtttrlib_1_1io_1_1RecordStreamWriter.html>`__
+
+.. _api-ReferenceDecayLinearization:
+
+ReferenceDecayLinearization
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+TAC code widths from reference-dye decays, for when no flat-light measurement exists.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``add_decay``\ ()
+     - Add the decay histogram of a reference dye.
+   * - ``add_flat``\ ()
+     - Add a flat histogram (uncorrelated light: buffer, dark counts, room light) of the same channel and TAC settings over [start, stop).
+   * - ``compute``\ ()
+     - Run the estimate; throws std::invalid\_argument on inconsistent input.
+   * - ``get_amplitudes``\ ()
+     - a\_k per histogram (zero for flat ones).
+   * - ``get_backgrounds``\ ()
+     - b\_k per histogram, counts per unit time.
+   * - ``get_channels``\ ()
+     -
+   * - ``get_covered``\ ()
+     - 1 where a decay or flat histogram covers the code, else 0.
+   * - ``get_inl``\ ()
+     - The slow non-linearity S per code.
+   * - ``get_inl_coefficients``\ ()
+     - Legendre coefficients kappa\_1..kappa\_p of S.
+   * - ``get_iterations``\ ()
+     -
+   * - ``get_lifetime``\ ()
+     -
+   * - ``get_lifetime_error``\ ()
+     - Fisher standard error of the lifetime, from the last joint fit (the widths held fixed: a lower bound).
+   * - ``get_linearization``\ ()
+     - Stage 2 of a two-stage correction: the linearization table on the bins of get\_time\_lut(channel, ntac\_required, smooth\_window). A decay model multiplied by it gives the expected counts of photons re-binned with that LUT: it is the part of the widths the smoothed LUT left out (code-to-code DNL, waves), w / smoothed w, carried to the corrected bins and smoothed with a Hann window of half-width ``lin_window`` bins (the reference's counting noise). Mean one over the recorded bins, one elsewhere. The photons then carry only the smooth LUT's noise; the rest goes into the model, where it adds no noise to the data.
+   * - ``get_ntac_fract``\ ()
+     - Cumulative widths scaled to ``ntac_required`` bins: the NTAC\_fract table the stochastic re-binning of a flat-light LUT takes.
+   * - ``get_time_lut``\ ()
+     - The NTAC\_fract table on a time axis: ``ntac_required`` bins span one laser period, each period / ntac\_required wide, and the first code of the range starts bin 0. The recorded part of the TAC then lies at its true times from bin 0, and the part of the period it did not record is the empty bins at the end, so a model that wraps at ntac\_required bins wraps at the period. Codes below the range map to 0; a range longer than one period throws (the code width is wrong). ``smooth_window`` > 0 builds it from the widths smoothed with a Hann window of that half-width (codes): stage 1 of a two-stage correction (see get\_linearization).
+   * - ``get_width_errors``\ ()
+     - Poisson error of w; zero where the code is not covered.
+   * - ``get_widths``\ ()
+     - Code widths w (mean one over the usable range).
+   * - ``set_fixed_lifetime``\ ()
+     - Fix the lifetime (an external input, used as given); a value <= 0 fits it.
+   * - ``set_free_edges``\ ()
+     - Free widths in the first ``start_codes`` and the last ``end_codes`` of the range.
+   * - ``set_gap_window``\ ()
+     - Half-width (codes) of the local fit that gives the widths between the windows.
+   * - ``set_initial_lifetime``\ ()
+     - Starting value of the lifetime fit. Default 3 (unit of the period).
+   * - ``set_inl_order``\ ()
+     - Order p (0..3) of the slow non-linearity S. Default 1.
+   * - ``set_iterations``\ ()
+     - Iteration limit and the convergence threshold on d in units of its Poisson error.
+   * - ``set_range``\ ()
+     - Usable range [start, stop): Legendre coordinate and normalisation. Default: all codes.
+   * - ``set_window``\ ()
+     - Half-width of the Hann window that defines the local mean of d, in codes. Default 128 (64 aliases against a missing code every 16 codes: chi2/n 3.8 instead of 1.2).
+
+`C++ page of ReferenceDecayLinearization <../api/classReferenceDecayLinearization.html>`__
+
+.. _api-TTTR:
+
+TTTR
+~~~~
+
+Time-Tagged Time-Resolved (``TTTR``) data class.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``Get``\ ()
+     - TTTR::Get Make shared pointer.
+   * - ``acquisition_time``
+     -
+   * - ``alex_to_microtime``\ ()
+     - Assigns a microtime based on the alternating-laser excitation (ALEX) period.
+   * - ``allocate_memory_for_records``\ ()
+     - Allocates memory for storing time-tagged records.
+   * - ``append``\ ()
+     - TTTR::append
+   * - ``append_event``\ ()
+     - TTTR::append_event
+   * - ``append_events``\ ()
+     - TTTR::append_events
+   * - ``apply_channel_luts``\ ()
+     - Apply channel LUTs and shifts to this TTTR object.
+   * - ``apply_container_channels``\ ()
+     - Apply the channel conventions a container keeps outside its records.
+   * - ``apply_luts_and_shifts``\ ()
+     - Apply LUTs and microtime shifts per routing channel to the loaded ``TTTR`` data.
+   * - ``burst_confidence``\ ()
+     - How strongly the data supports each burst, in sigma.
+   * - ``burst_search``\ ()
+     - Sliding window burst search.
+   * - ``burst_search_algorithms``\ ()
+     - The available burst searches as a dict, keyed by algorithm name.
+   * - ``burst_search_algorithms_json``\ ()
+     - Machine-readable description of every available burst search, as JSON.
+   * - ``burst_search_bayesian_blocks``\ ()
+     - Burst search by Bayesian Blocks behind a two-stage trigger.
+   * - ``burst_search_bocpd``\ ()
+     - Bayesian Online Changepoint Detection burst search.
+   * - ``burst_search_by_name``\ ()
+     - Run a burst search selected by name, filling in the registry defaults.
+   * - ``burst_search_coincident``\ ()
+     - Bursts that appear in several detector groups at once.
+   * - ``burst_search_cusum_sprt``\ ()
+     -
+   * - ``burst_search_defaults``\ ()
+     - Default parameters of ``algorithm`` as a ``{name: value}`` dict.
+   * - ``burst_search_kalman``\ ()
+     - Threshold-free burst search by max-tree attribute filtering.
+   * - ``burst_search_lee``\ ()
+     - Lee-filtered inter-photon-time search (the burstwise search of the legacy Seidel-lab "Paris" software). Every inter-photon time is replaced by mu + var / (var + s0^2) \* (dt - mu), mu and var over the 2m+1 inter-photon times around it (edge-padded); a burst is a run of filtered times below ``threshold``, kept when its core holds at least ``L`` photons, then widened by ``plus_minus`` photons on each side. ``threshold`` and ``s0`` in seconds.
+   * - ``burst_search_maxtree``\ ()
+     -
+   * - ``burst_search_plugin``\ ()
+     - Run a burst search a plugin provided.
+   * - ``burst_search_sliding_window``\ ()
+     - Defaults mirror the burst-search registry, which is what ``burst_search_by_name`` and any UI built on it advertise; a test asserts the two stay in step.
+   * - ``capacity``
+     - the capacity of allocated memory (for efficient resizing)
+   * - ``compress_macro_times``\ ()
+     - Compresses macro times using delta encoding.
+   * - ``compute_count_rate``\ ()
+     - TTTR::compute_count_rate Compute the count rate
+   * - ``compute_mean_lifetime``\ ()
+     - TTTR::compute_mean_lifetime Compute a mean lifetime by the moments of the decay and the instrument response function.
+   * - ``compute_mean_microtime``\ ()
+     - TTTR::compute_mean_microtime
+   * - ``compute_microtime_histogram``\ ()
+     - TTTR::compute_microtime_histogram Computes a histogram of the TTTR data's micro times
+   * - ``copy_from``\ ()
+     - TTTR::copy_from Copy the information from another TTTR object
+   * - ``data``\ ()
+     - The columnar table the events live in (macro time, micro time, routing channel, event type): a column's ``numpy()`` is a zero-copy view of the photons.
+   * - ``deallocate_memory_of_records``\ ()
+     - Deallocates memory used for storing time-tagged records.
+   * - ``decode_records``\ ()
+     - Decode a buffer of undecoded records and append the events.
+   * - ``decompress_macro_times``\ ()
+     - Decompresses macro times from delta encoding.
+   * - ``disable_macro_time_compression``\ ()
+     - Disables delta compression for macro times.
+   * - ``enable_macro_time_compression``\ ()
+     - Enables keyframe-based delta compression for macro times.
+   * - ``event_types``
+     -
+   * - ``find_used_routing_channels``\ ()
+     - Traverses the routing channel array and identifies used routing channel numbers.
+   * - ``get_alternation_period``\ ()
+     - The alternation period the micro times are phases of, or 0.
+   * - ``get_auto_compress_on_read``\ ()
+     - Checks if automatic compression on read is enabled.
+   * - ``get_capacity``\ ()
+     - Returns the current memory capacity in number of events.
+   * - ``get_channel_luts``\ ()
+     - Get channel LUTs as a 2D numpy array.
+   * - ``get_channel_shifts``\ ()
+     - Get channel shifts as a 1D numpy array.
+   * - ``get_container_parameters``\ ()
+     - The reader parameters set by ``set_container_parameters``, or "".
+   * - ``get_count_rate``\ ()
+     - TTTR::get_count_rate
+   * - ``get_event_type``\ ()
+     - TTTR::get_event_type Parameters ---------- \* \`output\` : Pointer to the output array \* \`n_output\` : Pointer to the number of elements in the output array
+   * - ``get_event_type_at``\ ()
+     - Gets an event type value at a specific index.
+   * - ``get_filename``\ ()
+     - TTTR::get_filename getFilename Getter for the filename of the TTTR file
+   * - ``get_folded_macro_times``\ ()
+     - Macro times with the µs-ALEX laser alternation folded out.
+   * - ``get_header``\ ()
+     - TTTR::get_header Get header returns the header (if present) as a map of strings.
+   * - ``get_intensity_trace``\ ()
+     - TTTR::get_intensity_trace Returns a intensity trace that is computed for a specified integration window
+   * - ``get_macro_time_at``\ ()
+     - Gets a macro time value at a specific index (transparent compression).
+   * - ``get_macro_time_compression_ratio``\ ()
+     - Returns the compression ratio for macro times.
+   * - ``get_macro_times``\ ()
+     - TTTR::get_macro_times Returns an array containing the macro times of the valid TTTR events.
+   * - ``get_mean_microtime``\ ()
+     - TTTR::get_mean_microtime
+   * - ``get_memory_usage_bytes``\ ()
+     - Returns the memory usage in bytes.
+   * - ``get_micro_time_at``\ ()
+     - Gets a micro time value at a specific index.
+   * - ``get_micro_times``\ ()
+     - TTTR::get_micro_times Returns an array containing the micro times of the valid TTTR events.
+   * - ``get_microtime_histogram``\ ()
+     - TTTR::get_microtime_histogram
+   * - ``get_mt_linearizer``\ ()
+     - Get the ``MicrotimeLinearization`` instance.
+   * - ``get_n_events``\ ()
+     - TTTR::get_n_events Returns the number of events in the TTTR file for cases no selection is specified otherwise the number of selected events is returned.
+   * - ``get_n_valid_events``\ ()
+     - TTTR::get_n_valid_events Returns ------- number of valid events in the TTTR file
+   * - ``get_number_of_micro_time_channels``\ ()
+     - TTTR::get_number_of_micro_time_channels Returns the number of micro time channels that fit between two macro time clocks.
+   * - ``get_number_of_records_by_file_size``\ ()
+     - TTTR::get_number_of_records_by_file_size Determines the number of records in a TTTR files (not for use with HDF5)
+   * - ``get_ranges_by_time_window``\ ()
+     - TTTR::get_ranges_by_time_window Returns time windows (tw), i.e., the start and the stop indices for a minimum tw size, a minimum number of photons in a tw.
+   * - ``get_records_begin``\ ()
+     - Absolute file offset of the first record, i.e. where the header ended.
+   * - ``get_routing_channel``\ ()
+     - TTTR::get_routing_channel Returns an array containing the routing channel numbers of the valid TTTR events.
+   * - ``get_routing_channel_at``\ ()
+     - Gets a routing channel value at a specific index.
+   * - ``get_selection_by_channel``\ ()
+     - TTTR::get_selection_by_channel Get events indices by the routing channel number
+   * - ``get_selection_by_count_rate``\ ()
+     - TTTR::get_selection_by_count_rate List of indices where the count rate is smaller than a maximum count rate
+   * - ``get_supported_container_names``\ ()
+     - Retrieves a list of supported container names.
+   * - ``get_time_window_ranges``\ ()
+     - TTTR::get_time_window_ranges Returns time windows (tw), i.e., the start and the stop indices for a minimum tw size, a minimum number of photons in a tw.
+   * - ``get_tttr_by_channel``\ ()
+     - TTTR::get_tttr_by_channel
+   * - ``get_tttr_by_count_rate``\ ()
+     - TTTR::get_tttr_by_count_rate
+   * - ``get_tttr_by_selection``\ ()
+     - TTTR::get_tttr_by_selection Get a ptr to a TTTR object that is based on a selection on the current TTTR object. A selection is an array of indices of the TTTR events.
+   * - ``get_tttr_container_type``\ ()
+     - TTTR::get_tttr_container_type Returns ------- the container type that was used to open the file
+   * - ``get_tttr_record_type``\ ()
+     - Which record layout the header settled on, including the ones only the record stream reveals (a HydraHarp v1 HT3 that turns out to be SF-compressed).
+   * - ``get_used_memory``\ ()
+     - Bytes the event arrays occupy.
+   * - ``get_used_routing_channels``\ ()
+     - TTTR::get_used_routing_channels Returns an array containing the routing channel numbers that are contained (used) in the TTTR file.
+   * - ``is_macro_time_compression_enabled``\ ()
+     - Checks if macro time compression is enabled.
+   * - ``macro_time_offset``
+     -
+   * - ``macro_times``
+     -
+   * - ``mean_lifetime``\ ()
+     - TTTR::mean_lifetime Compute the mean lifetime by the moments of the decay and the instrument response function.
+   * - ``merge``\ ()
+     -
+   * - ``micro_times``
+     -
+   * - ``n_records_in_file``
+     - the number of time tagged data records in the ``TTTR`` file
+   * - ``n_records_read``
+     - the number of read time tagged data
+   * - ``n_valid_events``
+     - the number of valid read records (excluded overflow and invalid records)
+   * - ``open_embedded``\ ()
+     - Parse an embedded stream's header and decode none of it.
+   * - ``read_embedded``\ ()
+     - Read a record-stream container that begins partway into a file.
+   * - ``read_embedded_range``\ ()
+     - Decode only part of an embedded record stream.
+   * - ``read_file``\ ()
+     - TTTR::read_file Reads the TTTR data contained in a file into the TTTR object
+   * - ``read_flimlabs_file``\ ()
+     - Read a FLIM LABS time-tagger (.bin) file. See ``io_fl.h``.
+   * - ``read_hdf_file``\ ()
+     - Reads the essential content from a Photon HDF file.
+   * - ``read_plugin_file``\ ()
+     - Read through a container contributed by a plugin.
+   * - ``read_ps_file``\ ()
+     - Reads a Photonscore LINCam ".photons" (D7) file into a flat photon stream.
+   * - ``read_records``\ ()
+     - Reads a specified number of records from the file.
+   * - ``read_sm_file``\ ()
+     - Reads the essential content from a SM file.
+   * - ``read_ttr_file``\ ()
+     - Read a BrightEyes-TTM raw (.ttr) stream. See ``io_be.h``.
+   * - ``reallocate_memory_for_records``\ ()
+     - Reallocates memory for storing time-tagged records with capacity management.
+   * - ``reserve``\ ()
+     - Reserves memory for a specified number of events.
+   * - ``routing_channels``
+     -
+   * - ``select``\ ()
+     - TTTR::select
+   * - ``set_auto_compress_on_read``\ ()
+     - Sets whether to automatically compress macro times when reading files.
+   * - ``set_channel_luts``\ ()
+     - Set channel LUTs from a 2D numpy array.
+   * - ``set_channel_shifts``\ ()
+     - Set channel shifts from a 1D numpy array.
+   * - ``set_container_parameters``\ ()
+     - Tell the reader what the file does not say about itself.
+   * - ``set_event_type_at``\ ()
+     - Sets an event type value at a specific index.
+   * - ``set_header``\ ()
+     - TTTR::set_header Set header.
+   * - ``set_macro_time_at``\ ()
+     - Sets a macro time value at a specific index (transparent compression).
+   * - ``set_micro_time_at``\ ()
+     - Sets a micro time value at a specific index.
+   * - ``set_mt_linearizer``\ ()
+     - Set the ``MicrotimeLinearization`` instance (copied; the caller keeps ownership of the object passed in, so a binding's proxy may delete it freely). Null resets to an empty linearizer.
+   * - ``set_routing_channel``\ ()
+     - Replaces the routing channel of every event.
+   * - ``set_routing_channel_at``\ ()
+     - Sets a routing channel value at a specific index.
+   * - ``shift_macro_time``\ ()
+     - TTTR::shift_macro_time Shift the macro time by a constant
+   * - ``shift_micro_time_by_channel``\ ()
+     - Shift the micro‐time of all events on a given routing channel.
+   * - ``shrink_to_fit``\ ()
+     - Shrinks the allocated memory to fit exactly the number of valid events.
+   * - ``size``\ ()
+     - TTTR::size
+   * - ``update_microtime_resolution_after_lut``\ ()
+     - Update microtime resolution after LUT application.
+   * - ``write``\ ()
+     - TTTR::write Write the contents of a opened TTTR file to a new TTTR file.
+   * - ``write_cz_events``\ ()
+     - Write events from the ``TTTR`` object to a file as CZ ConfoCor3 raw records.
+   * - ``write_hdf_file``\ ()
+     - Writes the content of the ``TTTR`` object to a Photon-HDF5 file.
+   * - ``write_header``\ ()
+     - TTTR::write_header
+   * - ``write_hht2v1_events``\ ()
+     - Write events from the ``TTTR`` object to a file as HHT2v1 (T2 mode).
+   * - ``write_hht2v2_events``\ ()
+     - Write events from the ``TTTR`` object to a file as HHT2v2 (T2 mode).
+   * - ``write_hht3v1_events``\ ()
+     - Write events from the ``TTTR`` object to a file as HHT3v1.
+   * - ``write_hht3v2_events``\ ()
+     - TTTR::write_hht3v2_events
+   * - ``write_pht2_events``\ ()
+     - Write events from the ``TTTR`` object to a file as PicoHarp T2.
+   * - ``write_pht3_events``\ ()
+     - Write events from the ``TTTR`` object to a file as PicoHarp T3.
+   * - ``write_ps_file``\ ()
+     - Writes the ``TTTR`` data to a Photonscore ".photons" (D7) file.
+   * - ``write_sf_ht3_events``\ ()
+     - Write events from the ``TTTR`` object to a file as SF-compressed HT3.
+   * - ``write_sm_events``\ ()
+     - Write events from the ``TTTR`` object to a file as SM records.
+   * - ``write_sm_trailer``\ ()
+     - The 26 zero bytes an.sm file ends with.
+   * - ``write_spc132_events``\ ()
+     - TTTR::write_spc132_events
+   * - ``write_spc600_256_events``\ ()
+     - Write events from the ``TTTR`` object to a file as SPC-600 (256 channel mode).
+   * - ``write_spc600_4096_events``\ ()
+     - Write events from the ``TTTR`` object to a file as SPC-600 (4096 channel mode).
+   * - ``write_spcqc_events``\ ()
+     - Write events from the ``TTTR`` object to a file as SPC-QC.
+   * - ``write_ttr_file``\ ()
+     - Write a BrightEyes-TTM raw (.ttr) stream. See ``io_be.h``.
+
+`C++ page of TTTR <../api/classTTTR.html>`__
+
+.. _api-TTTRDecodeState:
+
+TTTRDecodeState
+~~~~~~~~~~~~~~~
+
+What a record stream carries from one chunk of it to the next.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``n_events``
+     - Events the decoder emitted so far. Fewer than n\_records: an overflow record and an invalid record are not events.
+   * - ``n_records``
+     - Records handed to the decoder so far, valid or not.
+   * - ``overflow_counter``
+     - Macro time overflows counted so far. This is the part that matters.
+   * - ``reset``\ ()
+     - Forget the stream and start again.
+
+`C++ page of TTTRDecodeState <../api/structTTTRDecodeState.html>`__
+
+.. _api-TTTRHeader:
+
+TTTRHeader
+~~~~~~~~~~
+
+C++ includes: TTTRHeader.h
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``add_tag``\ ()
+     - TTTRHeader::add_tag Add a meta data tag. If the tag already exists the value of the meta data tag is replaced.
+   * - ``add_tags``\ ()
+     -
+   * - ``data``
+     - Backwards-compatible property returning tags as a dict keyed by tag name.
+   * - ``end``\ ()
+     - TTTRHeader::end
+   * - ``ensure_minimal_tags``\ ()
+     - Ensure the header carries the minimal metadata a container needs.
+   * - ``find_tag``\ ()
+     - TTTRHeader::find_tag Find the index of a tag in the JSON data by name type and index
+   * - ``get_bytes_per_record``\ ()
+     - TTTRHeader::get_bytes_per_record Stores the bytes per TTTR record of the associated TTTR file This attribute is changed when a header is read
+   * - ``get_effective_number_of_micro_time_channels``\ ()
+     - TTTRHeader::get_effective_number_of_micro_time_channels The number of micro time channels that fit between two macro times.
+   * - ``get_json``\ ()
+     - TTTRHeader::get_json Get a representation of the TTTRHeader meta data as a JSON string
+   * - ``get_line_duration``\ ()
+     - TTTRHeader::get_line_duration Duration of a line in LSM in units of macro time clock.
+   * - ``get_pixel_duration``\ ()
+     - TTTRHeader::get_pixel_duration Duration of a pixel in LSM in units of macro time clock.
+   * - ``get_tag``\ ()
+     - TTTRHeader::get_tag Get a tag / entry from the meta data list in a JSON dict
+   * - ``json``
+     -
+   * - ``macro_time_resolution``
+     -
+   * - ``micro_time_resolution``
+     -
+   * - ``number_of_micro_time_channels``
+     -
+   * - ``parse_bh_set``\ ()
+     - ``read_bh_set_file``, for a sidecar supplied as bytes.
+   * - ``read_bh132_header``\ ()
+     - TTTRHeader::read_bh132_header Reads the header of a Becker&Hickel SPC132 file and sets the reading routing
+   * - ``read_bh_set_file``\ ()
+     - Reads a Becker & Hickl.set file and extracts imaging parameters.
+   * - ``read_bh_spc600_header``\ ()
+     - SPC-600/630 first frame (macro time clock, routing bits); see ``io_bh.h``.
+   * - ``read_bh_spcqc_header``\ ()
+     - Reads the header of a Becker & Hickl SPC-QC file.
+   * - ``read_cz_confocor3_header``\ ()
+     - Reads the header of a Carl Zeiss (CZ) Confocor3 file and sets the reading routing.
+   * - ``read_ht3_header``\ ()
+     - TTTRHeader::read_ht3_header Reads the header of a ht3 file and sets the reading routing for
+   * - ``read_photon_hdf5_setup``\ ()
+     -
+   * - ``read_ptu_header``\ ()
+     - TTTRHeader::read_ptu_header Reads the header of a ptu file and sets the reading routing for
+   * - ``read_sm_header``\ ()
+     - Reads and parses the header of an SM (Single molecule) record from the given file. The parsed information is stored in the provided JSON object ``j``.
+   * - ``set_blob_tag``\ ()
+     - Set an arbitrary binary-blob metadata tag by name (e.g. the HT3 ImgHdr scan/marker configuration vector)
+   * - ``set_float_tag``\ ()
+     - Set an arbitrary floating-point metadata tag by name.
+   * - ``set_int_tag``\ ()
+     - Set an arbitrary integer metadata tag by name.
+   * - ``set_json``\ ()
+     - TTTRHeader::set_json Set / update the TTTRHeader meta data using a JSON string
+   * - ``set_macro_time_resolution``\ ()
+     - Set the macro (global) time resolution in seconds.
+   * - ``set_micro_time_resolution``\ ()
+     - Set the microtime resolution in nanoseconds.
+   * - ``set_number_of_micro_time_channels``\ ()
+     - Set the total number of micro time channels.
+   * - ``set_string_tag``\ ()
+     - Set an arbitrary ANSI-string metadata tag by name.
+   * - ``set_tag``\ ()
+     - Set the tag with given name and value. If idx is provided (not -1), overwrite any existing tag matching name+idx; otherwise operate on the tag with name and idx=-1.
+   * - ``size``\ ()
+     - TTTRHeader::size Number of meta data entries
+   * - ``tag``\ ()
+     -
+   * - ``tags``
+     -
+   * - ``to_csv``\ ()
+     - Export the TTTR header tags as a CSV table.
+   * - ``tttr_container_type``
+     -
+   * - ``tttr_record_type``
+     -
+   * - ``write_bh_set_file``\ ()
+     - Writes a Becker & Hickl.set sidecar file with imaging parameters.
+   * - ``write_cz_confocor3_header``\ ()
+     - Write a Carl Zeiss ConfoCor3 raw-data header to a file
+   * - ``write_ht3_header``\ ()
+     - Write a HT3 header to a file
+   * - ``write_ptu_header``\ ()
+     - Write a PTU header to a file
+   * - ``write_sm_header``\ ()
+     - Write a SM header to a file
+   * - ``write_spc132_header``\ ()
+     - Write a spc132 header to a file
+   * - ``write_spc600_header``\ ()
+     - Write the SPC-600/630 first frame (macro time clock, routing bits) to ``fn``.
+   * - ``write_spcqc_header``\ ()
+     - Write a Becker & Hickl SPC-QC header to a file
+
+`C++ page of TTTRHeader <../api/classTTTRHeader.html>`__
+
+.. _api-TTTRMask:
+
+TTTRMask
+~~~~~~~~
+
+C++ includes: TTTRMask.h
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``flip``\ ()
+     -
+   * - ``from_bytes``\ ()
+     - Load a mask from a msgpack payload produced by ``to_bytes``.
+   * - ``from_json``\ ()
+     - Load ``TTTRMask`` from JSON string.
+   * - ``from_msgpack``\ ()
+     - Load from a msgpack buffer produced by ``to_msgpack``.
+   * - ``get_indices``\ ()
+     - Get indices of selected or masked elements as a list
+   * - ``get_mask``\ ()
+     - Get mask as numpy array (wrapper for get_mask_array)
+   * - ``get_mask_array``\ ()
+     - TTTRMask::get_mask
+   * - ``get_selected_ranges``\ ()
+     - Get selected ranges as a list of (start, stop) tuples
+   * - ``mask``
+     - Get mask as numpy array (optimized, zero-copy view of C++ memory)
+   * - ``read_msgpack``\ ()
+     - Load a mask written by ``write_msgpack``.
+   * - ``select_channels``\ ()
+     - TTTRMask::select_channels Selects a subset of indices by a list of routing channel numbers.
+   * - ``select_count_rate``\ ()
+     - TTTRMask::select_count_rate Selects a subset of indices a count rate of a sliding time-window
+   * - ``select_microtime_ranges``\ ()
+     - TTTRMask::select_microtime_ranges Masks outside the provides micro time ranges
+   * - ``set_mask``\ ()
+     - Set mask from numpy array or list (wrapper for set_mask_array)
+   * - ``set_mask_array``\ ()
+     - TTTRMask::set_mask
+   * - ``set_tttr``\ ()
+     - TTTRMask::set_tttr
+   * - ``size``\ ()
+     - TTTRMask::size
+   * - ``to_bytes``\ ()
+     - Serialize the mask to a msgpack payload.
+   * - ``to_json``\ ()
+     - Serialize ``TTTRMask`` to JSON string.
+   * - ``to_msgpack``\ ()
+     - Serialize to msgpack, carrying the bit-packed words verbatim.
+   * - ``write_msgpack``\ ()
+     - Write ``to_msgpack`` straight to a file.
+
+`C++ page of TTTRMask <../api/classTTTRMask.html>`__
+
+.. _api-TTTRRange:
+
+TTTRRange
+~~~~~~~~~
+
+Represents a range of ``TTTR`` indices.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``accumulate_moments``\ ()
+     - Accumulate the zeroth (count) and first (sum of micro times) moments of this range into the given accumulators, in place and without copying the index vector.
+   * - ``clear``\ ()
+     - TTTRRange::clear Clears the TTTR index vector.
+   * - ``compute_mean_lifetime``\ ()
+     - TTTRRange::compute_mean_lifetime Compute the average lifetime for a set of TTTR indices
+   * - ``from_json``\ ()
+     - Load ``TTTRRange`` from JSON string.
+   * - ``get_duration``\ ()
+     - TTTRRange::get_duration The difference between the start and the stop time of a range.
+   * - ``get_mean_lifetime``\ ()
+     - TTTRRange::get_mean_lifetime Return the average lifetime
+   * - ``get_mean_microtime``\ ()
+     - TTTRRange::get_mean_microtime Computes to the mean micro time (in units of the micro channel resolution).
+   * - ``get_microtime_histogram``\ ()
+     - TTTRRange::get_microtime_histogram
+   * - ``get_start_stop_time``\ ()
+     - TTTRRange::get_start_stop_time A vector of the start and stop time.
+   * - ``get_start_time``\ ()
+     - TTTRRange::get_start_time The start time of the TTTR range object.
+   * - ``get_stop_time``\ ()
+     - TTTRRange::get_stop_time The stop time of the TTTR range object.
+   * - ``get_tttr_indices``\ ()
+     - TTTRRange::get_tttr_indices A vector containing a set of TTTR indices that was assigned to the range.
+   * - ``insert``\ ()
+     - TTTRRange::insert Append a index to the TTTR index vector.
+   * - ``shrink_to_fit``\ ()
+     - Shrink vector capacity to fit actual size.
+   * - ``size``\ ()
+     - TTTRRange::size
+   * - ``start``
+     -
+   * - ``start_stop``
+     -
+   * - ``stop``
+     -
+   * - ``strip``\ ()
+     - TTTRRange::strip Strip tttr_indices from a range starting at tttr_indices[offset] the tttr_indices need to be sorted in ascending size
+   * - ``to_json``\ ()
+     - Serialize ``TTTRRange`` to JSON string.
+   * - ``tttr_indices``
+     - Zero-copy access to TTTR indices as numpy array.
+
+`C++ page of TTTRRange <../api/classTTTRRange.html>`__
+
+.. _api-TTTRSelection:
+
+TTTRSelection
+~~~~~~~~~~~~~
+
+C++ includes: TTTRSelection.h
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``SelectionChannelFlip``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``SelectionDense``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``SelectionFrameTime``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``SelectionFrameZStack``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``SelectionInverted``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``clear``\ ()
+     - TTTRRange::clear Clears the TTTR index vector.
+   * - ``from_json``\ ()
+     - Load ``TTTRSelection`` from JSON string.
+   * - ``get_index_count``\ ()
+     -
+   * - ``get_range_start``\ ()
+     -
+   * - ``get_range_stop``\ ()
+     -
+   * - ``get_selection_flags``\ ()
+     -
+   * - ``get_tttr_indices``\ ()
+     - TTTRRange::get_tttr_indices A vector containing a set of TTTR indices that was assigned to the range.
+   * - ``has_channel_flip``\ ()
+     -
+   * - ``insert``\ ()
+     - TTTRRange::insert Append a index to the TTTR index vector.
+   * - ``is_dense``\ ()
+     -
+   * - ``is_inverted``\ ()
+     -
+   * - ``is_sparse``\ ()
+     -
+   * - ``is_time_series_frame``\ ()
+     -
+   * - ``is_z_stack_frame``\ ()
+     -
+   * - ``set_channel_flip``\ ()
+     -
+   * - ``set_dense``\ ()
+     -
+   * - ``set_inverted``\ ()
+     -
+   * - ``set_range``\ ()
+     -
+   * - ``set_range_start``\ ()
+     -
+   * - ``set_range_stop``\ ()
+     -
+   * - ``set_selection_flags``\ ()
+     -
+   * - ``set_time_series_frame``\ ()
+     -
+   * - ``set_z_stack_frame``\ ()
+     -
+   * - ``start``
+     -
+   * - ``start_stop``
+     -
+   * - ``stop``
+     -
+   * - ``to_json``\ ()
+     - Serialize ``TTTRSelection`` to JSON string.
+   * - ``tttr_indices``
+     - Zero-copy access to TTTR indices as numpy array.
+
+`C++ page of TTTRSelection <../api/classTTTRSelection.html>`__
+
+Constants
+---------
+
+``AXIS_UNDERFLOW``, ``AxisKind_Boolean``, ``AxisKind_Category``, ``AxisKind_Integer``, ``AxisKind_Log``, ``AxisKind_Pow``, ``AxisKind_Regular``, ``AxisKind_Sqrt``, ``AxisKind_Variable``, ``HistStorage_Counts``, ``HistStorage_Mean``, ``HistStorage_Weight``, ``HistStorage_WeightedMean``, ``PIPELINE_FORMAT``, ``PIPELINE_FORMAT_VERSION``.
+
+Containers of the binding
+-------------------------
+
+Typed C++ vectors, maps and pairs that some calls take or return: ``AxisVector``, ``BhSetParameterVector``, ``MapIntInt``, ``MapIntVectorFloat``, ``MapShortVectorDouble``, ``MapSignedCharInt``, ``MapStringInt``, ``MapStringString``, ``PairDouble``, ``PairInt``, ``PairInt64``, ``PairInt64T``, ``PairVectorDouble``, ``PairVectorInt64``, ``SetInt32``, ``SwigPyIterator``, ``TTTRPair``, ``VectorBool``, ``VectorFloat``, ``VectorInt16``, ``VectorInt64``, ``VectorInt64T``, ``VectorInt8``, ``VectorPairDouble``, ``VectorPairInt``, ``VectorPairInt64``, ``VectorPairInt64T``, ``VectorSimDecay``, ``VectorSimGrid``, ``VectorSimSpecies``, ``VectorUint128``, ``VectorUint16``, ``VectorUint32``, ``VectorUint32_3D``, ``VectorUint64``.
+

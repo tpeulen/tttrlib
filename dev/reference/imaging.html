@@ -1,0 +1,1882 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Images" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="reference/imaging.html" />
+<meta property="og:site_name" content="tttrlib" />
+<meta property="og:description" content="CLSM reconstruction, super-resolution and localization. Functions: airy_psf(shape, na: &#x27;float&#x27;, wavelength_nm: &#x27;float&#x27;, pixel_size_nm: &#x27;float&#x27;, centre=None) -&gt; &#x2..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_reference_imaging_b0c2d60e.png" />
+<meta property="og:image:alt" content="CLSM reconstruction, super-resolution and localization. Functions: airy_psf(shape, na: &#x27;float&#x27;, wavelength_nm: &#x27;float&#x27;, pixel_size_nm: &#x27;float&#x27;, centre=None) -&gt; &#x2..." />
+<meta name="description" content="CLSM reconstruction, super-resolution and localization. Functions: airy_psf(shape, na: &#x27;float&#x27;, wavelength_nm: &#x27;float&#x27;, pixel_size_nm: &#x27;float&#x27;, centre=None) -&gt; &#x2..." />
+<meta name="twitter:card" content="summary_large_image" />
+
+    <title>Images &#8212; tttrlib v0.27.0a1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=7e87338b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/imaging';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Live analysis" href="streaming.html" />
+    <link rel="prev" title="Photon distribution analysis" href="pda.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.27.0a1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="core.html">Photon streams, headers, selections, setups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Files and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables.html">Data stores and PTO containers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="burst.html">Burst search and burst statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fret.html">Accurate FRET and corrections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decay.html">Fluorescence decays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fcs.html">Correlation and fluctuations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hmm.html">Hidden Markov models and kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+</ul>
+</div>
+</nav></div>
+        <div class="sidebar-primary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/imaging.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Python API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Images</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="images">
+<span id="api-reference-imaging"></span><h1>Images<a class="headerlink" href="#images" title="Link to this heading">#</a></h1>
+<p>CLSM reconstruction, super-resolution and localization.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="simple" id="api-airy-psf">
+<dt><code class="docutils literal notranslate"><span class="pre">airy_psf(shape,</span> <span class="pre">na:</span> <span class="pre">'float',</span> <span class="pre">wavelength_nm:</span> <span class="pre">'float',</span> <span class="pre">pixel_size_nm:</span> <span class="pre">'float',</span> <span class="pre">centre=None)</span> <span class="pre">-&gt;</span> <span class="pre">'np.ndarray'</span></code></dt><dd><p>Scalar diffraction-limited PSF: the Airy pattern <code class="docutils literal notranslate"><span class="pre">(2</span> <span class="pre">J1(v)</span> <span class="pre">/</span> <span class="pre">v)</span> <span class="pre">**</span> <span class="pre">2</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-detector-grid">
+<dt><code class="docutils literal notranslate"><span class="pre">detector_grid(n_side:</span> <span class="pre">'int',</span> <span class="pre">geometry:</span> <span class="pre">'str'</span> <span class="pre">=</span> <span class="pre">'rect')</span> <span class="pre">-&gt;</span> <span class="pre">'np.ndarray'</span></code></dt><dd><p>Normalized coordinates of the detector element centres.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-jones-vector">
+<dt><code class="docutils literal notranslate"><span class="pre">jones_vector(polarization,</span> <span class="pre">angle_deg:</span> <span class="pre">'float'</span> <span class="pre">=</span> <span class="pre">0.0)</span></code></dt><dd><p>Jones vector of the light entering the objective pupil.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-psf-volume">
+<dt><code class="docutils literal notranslate"><span class="pre">psf_volume(shape,</span> <span class="pre">na:</span> <span class="pre">'float',</span> <span class="pre">wavelength_nm:</span> <span class="pre">'float',</span> <span class="pre">pixel_size_nm:</span> <span class="pre">'float',</span> <span class="pre">z_step_nm:</span> <span class="pre">'float'</span> <span class="pre">=</span> <span class="pre">100.0,</span> <span class="pre">n_immersion:</span> <span class="pre">'float'</span> <span class="pre">=</span> <span class="pre">1.518,</span> <span class="pre">polarization='circular',</span> <span class="pre">angle_deg:</span> <span class="pre">'float'</span> <span class="pre">=</span> <span class="pre">0.0,</span> <span class="pre">model:</span> <span class="pre">'str'</span> <span class="pre">=</span> <span class="pre">'vectorial',</span> <span class="pre">n_theta:</span> <span class="pre">'int'</span> <span class="pre">=</span> <span class="pre">300)</span> <span class="pre">-&gt;</span> <span class="pre">'np.ndarray'</span></code></dt><dd><p>A 3-D PSF stack as a plain numpy array, ready to save or view.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-vectorial-psf">
+<dt><code class="docutils literal notranslate"><span class="pre">vectorial_psf(shape,</span> <span class="pre">na:</span> <span class="pre">'float',</span> <span class="pre">wavelength_nm:</span> <span class="pre">'float',</span> <span class="pre">pixel_size_nm:</span> <span class="pre">'float',</span> <span class="pre">n_immersion:</span> <span class="pre">'float'</span> <span class="pre">=</span> <span class="pre">1.518,</span> <span class="pre">polarization='circular',</span> <span class="pre">angle_deg:</span> <span class="pre">'float'</span> <span class="pre">=</span> <span class="pre">0.0,</span> <span class="pre">z_nm:</span> <span class="pre">'float'</span> <span class="pre">=</span> <span class="pre">0.0,</span> <span class="pre">centre=None,</span> <span class="pre">n_theta:</span> <span class="pre">'int'</span> <span class="pre">=</span> <span class="pre">300,</span> <span class="pre">normalize:</span> <span class="pre">'bool'</span> <span class="pre">=</span> <span class="pre">True)</span> <span class="pre">-&gt;</span> <span class="pre">'np.ndarray'</span></code></dt><dd><p>Vectorial (polarization-aware) PSF from the Richards-Wolf integral.</p>
+</dd>
+</dl>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-clsmframe"><span class="std std-ref">CLSMFrame</span></a></p></td>
+<td><p>C++ includes: CLSMFrame.h</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-clsmimage"><span class="std std-ref">CLSMImage</span></a></p></td>
+<td><p>C++ includes: CLSMImage.h</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-clsmimageinfo"><span class="std std-ref">CLSMImageInfo</span></a></p></td>
+<td><p>Container-agnostic CLSM imaging metadata parsed from a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> header.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-clsmline"><span class="std std-ref">CLSMLine</span></a></p></td>
+<td><p>C++ includes: CLSMLine.h</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-clsmpixel"><span class="std std-ref">CLSMPixel</span></a></p></td>
+<td><p>C++ includes: CLSMPixel.h</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-clsmsettings"><span class="std std-ref">CLSMSettings</span></a></p></td>
+<td><p>C++ includes: CLSMImage.h</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-clsmsuperres"><span class="std std-ref">CLSMSuperRes</span></a></p></td>
+<td><p>Super-resolution reconstructions for CLSM data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-decayphasor"><span class="std std-ref">DecayPhasor</span></a></p></td>
+<td><p>Utility class for computing phasor values in decay analysis.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-gaussdatatype"><span class="std std-ref">GaussDataType</span></a></p></td>
+<td><p>Image, model and size, as the Gaussian fit of <code class="docutils literal notranslate"><span class="pre">ImageLocalizer</span></code> uses them.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-gaussianfitresult"><span class="std std-ref">GaussianFitResult</span></a></p></td>
+<td><p>Container describing the outcome of a Gaussian localisation fit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-imagelocalizer"><span class="std std-ref">ImageLocalizer</span></a></p></td>
+<td><p>High level helper exposing numpy friendly localisation methods.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-localization"><span class="std std-ref">localization</span></a></p></td>
+<td><p>Gaussian fit of a spot; use <code class="docutils literal notranslate"><span class="pre">ImageLocalizer</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-optscluster"><span class="std std-ref">OptsCluster</span></a></p></td>
+<td><p>Settings of the spot search: background, shape, number of peaks.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-resultscluster"><span class="std std-ref">ResultsCluster</span></a></p></td>
+<td><p>Position, width, background and counts of a fitted spot.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-vector-clsmframe"><span class="std std-ref">vector_CLSMFrame</span></a></p></td>
+<td><p>C++ list of frames.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-vector-clsmline"><span class="std std-ref">vector_CLSMLine</span></a></p></td>
+<td><p>C++ list of lines.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-vector-clsmpixel"><span class="std std-ref">vector_CLSMPixel</span></a></p></td>
+<td><p>C++ list of pixels.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="clsmframe">
+<span id="api-clsmframe"></span><h3>CLSMFrame<a class="headerlink" href="#clsmframe" title="Link to this heading">#</a></h3>
+<p>C++ includes: CLSMFrame.h</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append</span></code>()</p></td>
+<td><p>CLSMFrame::append Append a line to the current frame</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">copy</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crop</span></code>()</p></td>
+<td><p>CLSMFrame::crop Crops a frame</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_intensity</span></code>()</p></td>
+<td><p>Get the intensity array for this frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_intensity_u32</span></code>()</p></td>
+<td><p>Get the intensity array for this frame with 32-bit counters.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_lines</span></code>()</p></td>
+<td><p>CLSMFrame::get_lines</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_memory_usage_bytes</span></code>()</p></td>
+<td><p>Get the memory usage of this frame in bytes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
+<td><p>TTTRSelection::get_tttr</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">intensity</span></code></p></td>
+<td><p>Get the intensity array for this frame.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_lines</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">np</span></code>()</p></td>
+<td><p>NumPy =====</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_tttr</span></code>()</p></td>
+<td><p>TTTRSelection::set_tttr</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shape</span></code></p></td>
+<td><p>Return the shape of the frame.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tttr_indices</span></code></p></td>
+<td><p>Zero-copy access to TTTR indices as numpy array.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classCLSMFrame.html">C++ page of CLSMFrame</a></p>
+</section>
+<section id="clsmimage">
+<span id="api-clsmimage"></span><h3>CLSMImage<a class="headerlink" href="#clsmimage" title="Link to this heading">#</a></h3>
+<p>C++ includes: CLSMImage.h</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append</span></code>()</p></td>
+<td><p>CLSMImage::append Append a frame to the CLSM image.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">classify_records</span></code>()</p></td>
+<td><p>Classify every record of a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object as photon or marker kind.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">classify_records_events</span></code>()</p></td>
+<td><p>classify_records on raw record arrays (the <code class="docutils literal notranslate"><span class="pre">*_events</span></code> form).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear</span></code>()</p></td>
+<td><p>CLSMImage::clear Clear tttr_indices stored in the pixels</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clear_pixels</span></code>()</p></td>
+<td><p>CLSMImage::clear_pixels</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_frc</span></code>()</p></td>
+<td><p>Compute the Fourier Ring Correlation (FRC) between two 2-D images.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_ics</span></code>()</p></td>
+<td><p>CLSMImage::compute_ics Computes an image correlation via FFTs for a set of frames</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">copy</span></code>()</p></td>
+<td><p>CLSMImage::copy Copy the information from another CLSMImage object</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crop</span></code>()</p></td>
+<td><p>CLSMImage::crop Crop the image</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">detect_bh_frame1_extra_line</span></code>()</p></td>
+<td><p>Detect if BH SPC-130 Frame 1 has an extra initialization line.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fill</span></code>()</p></td>
+<td><p>CLSMImage::fill Fill the tttr_indices of the pixels with the indices of the channels that are within a pixel</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill_pixels</span></code>()</p></td>
+<td><p>CLSMImage::fill_pixels</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame_at</span></code>()</p></td>
+<td><p>The frame at a flat index over all channels; negative counts from the end. Throws std::out_of_range beyond the frames.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">getPixel</span></code>()</p></td>
+<td><p>CLSMImage::getPixel</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_channel_frame_count</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_channel_frame_offset</span></code>()</p></td>
+<td><p>First flat frame index of a channel (see get_channel_of_frame).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_channel_of_frame</span></code>()</p></td>
+<td><p>Channel a flat frame index belongs to. Frames of one channel are stored as a contiguous block, so this is the inverse of get_frame_for_channel. Returns 0 for an unsplit image and -1 for an out-of-range index.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_cumulative_durations</span></code>()</p></td>
+<td><p>Cumulative dwell times of one line (empty when out of range or unset). The durations apply to all frames; frame_idx only needs to be &gt;= 0.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_decay_irf_offset</span></code>()</p></td>
+<td><p>Estimate the instrument-response (IRF) offset from the decay rise.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_decay_of_pixels</span></code>()</p></td>
+<td><p>CLSMImage::get_decay_of_pixels Computes micro time histograms for the stacks of images and a selection of pixels. Photons in pixels that are selected by the selection array contribute to the returned array of micro time histograms.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_decay_of_pixels_v</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_fcs_image</span></code>()</p></td>
+<td><p>CLSMImage::get_fcs_image Computes the an image where pixels are correlation curves</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_fluorescence_decay</span></code>()</p></td>
+<td><p>CLSMImage::get_fluorescence_decay Computes an image stack where the value of each pixel corresponds to a histogram of micro times in each pixel. The micro times can be coarsened by integer numbers.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_fluorescence_decay_v</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_frame_edges</span></code>()</p></td>
+<td><p>CLSMImage::get_frame_edges Get the tttr indices of frame markers for a SP8</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_frame_for_channel</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_frames</span></code>()</p></td>
+<td><p>CLSMImage::get_frames Get the frames in the CLSMImage.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_frc</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_image_info</span></code>()</p></td>
+<td><p>Get formatted image information from metadata.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_intensity</span></code>()</p></td>
+<td><p>CLSMImage::get_intensity Intensity image.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_intensity_masked</span></code>()</p></td>
+<td><p>Compute an intensity image directly from a per-event acceptance bitmask on the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> stream, without filling pixels (“virtual fill”).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_intensity_u32</span></code>()</p></td>
+<td><p>Computes an intensity image with 32-bit photon counters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_line_duration</span></code>()</p></td>
+<td><p>CLSMImage::get_line_duration Obtain line duration (in milliseconds)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_line_edges</span></code>()</p></td>
+<td><p>CLSMImage::get_line_edges Read start stop marker to identify line edges.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_line_edges_by_duration</span></code>()</p></td>
+<td><p>CLSMImage::get_line_edges_by_duration Read start marker and use line duration as stop.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_mean_lifetime</span></code>()</p></td>
+<td><p>CLSMImage::get_mean_lifetime Computes an image of average lifetimes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_mean_micro_time</span></code>()</p></td>
+<td><p>CLSMImage::get_mean_micro_time Calculates an image stack where the value of each pixel corresponds to the mean micro time (in units of the micro channel resolution).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_memory_usage_bytes</span></code>()</p></td>
+<td><p>Get the total memory usage of the <code class="docutils literal notranslate"><span class="pre">CLSMImage</span></code> in bytes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_memory_usage_detailed</span></code>()</p></td>
+<td><p>Get detailed memory usage statistics for the <code class="docutils literal notranslate"><span class="pre">CLSMImage</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_metadata</span></code>()</p></td>
+<td><p>Extract all image-related metadata from TTTR header.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_phasor</span></code>()</p></td>
+<td><p>CLSMImage::get_phasor Computes the phasor values for every pixel</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_phasor_v</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_photon_positions</span></code>()</p></td>
+<td><p>Get per-photon positions with exact fractional x coordinates.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_pixel_duration</span></code>()</p></td>
+<td><p>CLSMImage::get_pixel_duration Obtain pixel duration in milliseconds.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_pixel_duration_matrix</span></code>()</p></td>
+<td><p>Get the per-pixel dwell times as a newly allocated flat row-major 2D array (nx lines, ny pixels per line). Outputs nullptr / 0 when no matrix is set. The caller owns the array.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_record_kinds</span></code>()</p></td>
+<td><p>The kind of every record of this image’s <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data (CLSMRecordKind).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_roi</span></code>()</p></td>
+<td><p>CLSMImage::get_roi Copies a region of interest (ROI) into a new image and does some background correction.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_settings</span></code>()</p></td>
+<td><p>CLSMImage::get_settings</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
+<td><p>CLSMImage::get_tttr</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr_indices</span></code>()</p></td>
+<td><p>Get the sorted <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> indices of all photons contained in the image.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_non_uniform_durations</span></code>()</p></td>
+<td><p>True when a per-pixel dwell time matrix is set.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">intensity</span></code></p></td>
+<td><p>Return photon counts without the legacy 16-bit pixel-counter wrap.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_event</span></code></p></td>
+<td><p>The event type used for the marker.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">marker_frame</span></code></p></td>
+<td><p>Vector containing the tttr indices of the frame markers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_line_start</span></code></p></td>
+<td><p>Defines the marker for a line start.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">marker_line_stop</span></code></p></td>
+<td><p>Defines the marker for a line stop.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_channels</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_frames</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_lines</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_pixel</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">np</span></code>()</p></td>
+<td><p>NumPy =====</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_clsm_settings</span></code>()</p></td>
+<td><p>CLSM settings read from the TTTR header, as the constructor resolves them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reading_routine</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rebin</span></code>()</p></td>
+<td><p>CLSMImage::rebin Rebin a CLSMImage</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reshape</span></code>()</p></td>
+<td><p>Reshape the image from (n_frames × n_lines × n_pixel) into (new_n_frames × new_n_lines × new_n_pixel). The total number of pixels must remain constant. After calling reshape, pixel (f, l, p) in the old layout moves to the new position in row‐major order.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_pixel_duration_matrix</span></code>()</p></td>
+<td><p>Set per-pixel dwell times used by <code class="docutils literal notranslate"><span class="pre">fill()</span></code> to assign photons to pixels.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_tttr</span></code>()</p></td>
+<td><p>CLSMImage::set_tttr</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shape</span></code></p></td>
+<td><p>Return the shape of the CLSM image.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
+<td><p>CLSMImage::size Get the number of frames in the CLSMImage.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">skip_after_last_frame_marker</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">skip_before_first_frame_marker</span></code></p></td>
+<td><p>CLSM <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data starts can have incomplete frame. Thus skipping data can make sense</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">split_frames_by_channel</span></code>()</p></td>
+<td><p>Split frames by routing channel.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stack_frames</span></code>()</p></td>
+<td><p>CLSMImage::stack_frames</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">strip</span></code>()</p></td>
+<td><p>CLSMImage::strip Strips tttr_indices from all pixels in Image assumes that each tttr index is only once in an image</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to1D</span></code>()</p></td>
+<td><p>CLSMImage::to1D Convert frame, line, and pixel to 1D index.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to3D</span></code>()</p></td>
+<td><p>CLSMImage::to3D Convert 1D index to frame, line, and pixel.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transform</span></code>()</p></td>
+<td><p>CLSMImage::transform Moves the content of the Pixels</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tttr_indices</span></code></p></td>
+<td><p>Zero-copy access to TTTR indices as numpy array.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classCLSMImage.html">C++ page of CLSMImage</a></p>
+</section>
+<section id="clsmimageinfo">
+<span id="api-clsmimageinfo"></span><h3>CLSMImageInfo<a class="headerlink" href="#clsmimageinfo" title="Link to this heading">#</a></h3>
+<p>Container-agnostic CLSM imaging metadata parsed from a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> header.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">acceleration</span></code></p></td>
+<td><p>Scan acceleration (ImgHdr_Acceleration).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bidirectional_scan</span></code></p></td>
+<td><p>Bidirectional scan flag (ImgHdr_BiDirect).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">container_type</span></code></p></td>
+<td><p>Source container type (see <code class="docutils literal notranslate"><span class="pre">TTTRHeaderTypes.h</span></code>, e.g. PQ_PTU_CONTAINER).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dimensions</span></code></p></td>
+<td><p>Raster dimensionality (ImgHdr_Dimensions, typically 2 or 3).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_header</span></code>()</p></td>
+<td><p>Parse CLSM imaging metadata from a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> header. Handles the marker encoding differences between containers (PTU 2^idx vs HT3 raw) and the geometry/calibration tags common to imaging acquisitions.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_line_markers</span></code></p></td>
+<td><p>Whether the header actually carried line-marker tags.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ident</span></code></p></td>
+<td><p>PicoQuant hardware identifier (ImgHdr_Ident).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_valid</span></code>()</p></td>
+<td><p>True when geometry could be read from the header.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">line_duration_macro</span></code>()</p></td>
+<td><p>Line duration in macro-time units (pixel_duration * n_pixel).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">line_frequency_hz</span></code></p></td>
+<td><p>Nominal line scan frequency in Hz (ImgHdr_LineFrequency).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">macro_time_resolution_s</span></code></p></td>
+<td><p>Macro-time clock resolution in seconds (MeasDesc_GlobalResolution).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">marker_event_type</span></code></p></td>
+<td><p>Event type that marks a marker event (usually 1).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_frame_start</span></code></p></td>
+<td><p>Routing channel(s) of the frame-start markers.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">marker_line_start</span></code></p></td>
+<td><p>Routing channel of the line-start marker.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_line_start_raw</span></code></p></td>
+<td><p>Raw, undecoded ImgHdr_LineStart / ImgHdr_LineStop values. The default routine decodes PTU marker indices into routing channels (2^idx), but the Leica SP8 routine uses the raw values, so both are kept.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">marker_line_stop</span></code></p></td>
+<td><p>Routing channel of the line-stop marker.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_line_stop_raw</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">micro_time_resolution_s</span></code></p></td>
+<td><p>Micro-time clock resolution in seconds (MeasDesc_Resolution).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_frames</span></code></p></td>
+<td><p>Number of frames (ImgHdr_MaxFrames; 0 when not recorded).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_lines</span></code></p></td>
+<td><p>Number of lines per frame (ImgHdr_PixY).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_pixel</span></code></p></td>
+<td><p>Number of pixels per line (ImgHdr_PixX).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pixel_duration_macro</span></code>()</p></td>
+<td><p>Dwell time per magnified pixel in macro-time units (rounds time_per_pixel_s / macro_time_resolution_s).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pixel_resolution_um</span></code></p></td>
+<td><p>Physical pixel size in microns (ImgHdr_PixResol).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reading_routine</span></code></p></td>
+<td><p>Reading routine implied by the header (CLSM_DEFAULT when not indicated). A BH SPC measurement records BH_SPC_ReadingRoutine, which selects CLSM_BH_SPC130 together with that instrument’s marker conventions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scan_direction</span></code></p></td>
+<td><p>Scan direction (ImgHdr_ScanDirection).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">skip_before_first_frame_marker</span></code></p></td>
+<td><p>Skip events before the first frame marker (BH SPC scans start mid-frame).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">time_per_pixel_s</span></code></p></td>
+<td><p>Nominal dwell time per pixel in seconds (ImgHdr_TimePerPixel).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_pixel_markers</span></code></p></td>
+<td><p>Photons are binned by pixel-clock marker events rather than by dwell time. Becker &amp; Hickl records this as SP_PIX_CLK in the.set sidecar, normalized to the BH_UsePixelClock header tag.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x0</span></code></p></td>
+<td><p>Scan start coordinates (ImgHdr_X0/Y0/Z0).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">y0</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">z0</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structCLSMImageInfo.html">C++ page of CLSMImageInfo</a></p>
+</section>
+<section id="clsmline">
+<span id="api-clsmline"></span><h3>CLSMLine<a class="headerlink" href="#clsmline" title="Link to this heading">#</a></h3>
+<p>C++ includes: CLSMLine.h</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append</span></code>()</p></td>
+<td><p>CLSMLine::append</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crop</span></code>()</p></td>
+<td><p>CLSMLine::crop</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_cumulative_durations</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_memory_usage_bytes</span></code>()</p></td>
+<td><p>Get the memory usage of this line in bytes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_pixel_duration_for</span></code>()</p></td>
+<td><p>Like get_pixel_duration() but derives the per-pixel dwell time from an externally supplied pixel count (the image’s n_pixel) instead of this line’s materialized pixel vector <code class="docutils literal notranslate"><span class="pre">size()</span></code>. Identical to get_pixel_duration() once pixels are built (then <code class="docutils literal notranslate"><span class="pre">size()</span></code> == n_pixel), but also correct when the pixels were never allocated (the “virtual fill” intensity path).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_pixel_durations</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_pixels</span></code>()</p></td>
+<td><p>CLSMLine::get_pixels</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
+<td><p>TTTRSelection::get_tttr</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_non_uniform_durations</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_pixel</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pixel_duration</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_pixel_duration</span></code>()</p></td>
+<td><p>CLSMLine::set_pixel_duration</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_pixel_durations</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_tttr</span></code>()</p></td>
+<td><p>TTTRSelection::set_tttr</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tttr_indices</span></code></p></td>
+<td><p>Zero-copy access to TTTR indices as numpy array.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classCLSMLine.html">C++ page of CLSMLine</a></p>
+</section>
+<section id="clsmpixel">
+<span id="api-clsmpixel"></span><h3>CLSMPixel<a class="headerlink" href="#clsmpixel" title="Link to this heading">#</a></h3>
+<p>C++ includes: CLSMPixel.h</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_memory_usage_bytes</span></code>()</p></td>
+<td><p>Get the memory usage of this pixel in bytes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_dense</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_inverted</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tttr_indices</span></code></p></td>
+<td><p>Zero-copy access to TTTR indices as numpy array.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classCLSMPixel.html">C++ page of CLSMPixel</a></p>
+</section>
+<section id="clsmsettings">
+<span id="api-clsmsettings"></span><h3>CLSMSettings<a class="headerlink" href="#clsmsettings" title="Link to this heading">#</a></h3>
+<p>C++ includes: CLSMImage.h</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bidirectional_scan</span></code></p></td>
+<td><p>If true, every odd‐indexed line was scanned in reverse direction. After filling pixels, call CLSMImage::handleBidirectionalScanning() to flip them.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">build_pixels</span></code></p></td>
+<td><p>If false, skip eager allocation of the per-pixel photon-index containers during construction. The frame/line structure is still built, so the single-pass “virtual fill” intensity path (get_intensity_masked) works and is faster, but fill()/pixel access is not available until pixels are materialized. Default true keeps the classic behaviour.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_event_type</span></code></p></td>
+<td><p>The event type to interpret as a “marker” for frame/line.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">marker_frame_start</span></code></p></td>
+<td><p>Vector of <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> indices that mark the start of each frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_line_start</span></code></p></td>
+<td><p>Marker for a line start (routing channel or micro‐time channel).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">marker_line_stop</span></code></p></td>
+<td><p>Marker for a line stop (routing channel or micro‐time channel).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_pixel</span></code></p></td>
+<td><p>The routing channel of the pixel markers (Becker &amp; Hickl mode).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_lines</span></code></p></td>
+<td><p>Number of lines per frame. If -1, auto‐detect based on first frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_pixel_per_line</span></code></p></td>
+<td><p>Number of pixels per line. If 0, it will be auto‐determined from the first frame.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reading_routine</span></code></p></td>
+<td><p>Which reading routine to use (e.g. CLSM_SP5, CLSM_SP8, or CLSM_DEFAULT).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">skip_after_last_frame_marker</span></code></p></td>
+<td><p>Skip events after the last frame marker?</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">skip_before_first_frame_marker</span></code></p></td>
+<td><p>Skip events before the first frame marker?</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">split_by_channel</span></code></p></td>
+<td><p>When true, split frames into separate channel groups using channel-flip markers. When false (default), keep a flat single-channel view regardless of flips.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_pixel_markers</span></code></p></td>
+<td><p>If true, use markers to determine pixel edges (Becker &amp; Hickl mode).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classCLSMSettings.html">C++ page of CLSMSettings</a></p>
+</section>
+<section id="clsmsuperres">
+<span id="api-clsmsuperres"></span><h3>CLSMSuperRes<a class="headerlink" href="#clsmsuperres" title="Link to this heading">#</a></h3>
+<p>Super-resolution reconstructions for CLSM data.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">airy_psf</span></code>()</p></td>
+<td><p>Scalar diffraction-limited PSF: the Airy pattern <code class="docutils literal notranslate"><span class="pre">(2</span> <span class="pre">J1(v)</span> <span class="pre">/</span> <span class="pre">v)</span> <span class="pre">**</span> <span class="pre">2</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">apr_reconstruction</span></code>()</p></td>
+<td><p>Adaptive pixel reassignment of an array-detector cube; returns (1, ny, nx).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">detector_grid</span></code>()</p></td>
+<td><p>Normalized coordinates of the detector element centres.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">focus_reconstruction</span></code>()</p></td>
+<td><p>Focus-ISM: returns (3, ny, nx) = in-focus signal, background, APR sum.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fourier_reweight</span></code>()</p></td>
+<td><p>Wiener-type Fourier reweighting of a SOFISM image: multiply the spectrum by W(k) = 1 / (OTF(k)^2 + epsilon). (Sroda et al., Optica 7, 1308, use another filter: 1 / (MTF(k) + epsilon k / k_max), cut off at k_max.)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frc_curve</span></code>()</p></td>
+<td><p>Fourier ring correlation of two images that differ only in their noise.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frc_resolution</span></code>()</p></td>
+<td><p>Resolution from the FRC curve of two independent images.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_photon_positions</span></code>()</p></td>
+<td><p>Get per-photon positions from a <code class="docutils literal notranslate"><span class="pre">CLSMImage</span></code> (exact fractional x).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jones_vector</span></code>()</p></td>
+<td><p>Jones vector of the light entering the objective pupil.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psf_volume</span></code>()</p></td>
+<td><p>A 3-D PSF stack as a plain numpy array, ready to save or view.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read_tiff</span></code>()</p></td>
+<td><p>Read a TIFF stack as a float64 array.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reassign_photons</span></code>()</p></td>
+<td><p>Redistribute the photons of a CLSMImage onto an M-times finer raster.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rgc_map</span></code>()</p></td>
+<td><p>Radial Gradient Convergence map of a 2-D image on an M-times finer grid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">s2ism_reconstruction</span></code>()</p></td>
+<td><p>s2ISM: joint super-resolution and optical sectioning by adaptive maximum-likelihood deconvolution over a stack of axial planes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shift_vectors</span></code>()</p></td>
+<td><p>Per-element shift vectors of an array-detector cube, as (n_det, 2) = (dy, dx).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sofism_reconstruction</span></code>()</p></td>
+<td><p>SOFISM image from a time-resolved array-detector acquisition.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">temporal_combine</span></code>()</p></td>
+<td><p>Combine a stack of per-frame images: AVG, VAR, TAC2 or INT.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vectorial_psf</span></code>()</p></td>
+<td><p>Vectorial (polarization-aware) PSF from the Richards-Wolf integral.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write</span></code>()</p></td>
+<td><p>Write reassigned photons to a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> file with magnified raster.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classCLSMSuperRes.html">C++ page of CLSMSuperRes</a></p>
+</section>
+<section id="decayphasor">
+<span id="api-decayphasor"></span><h3>DecayPhasor<a class="headerlink" href="#decayphasor" title="Link to this heading">#</a></h3>
+<p>Utility class for computing phasor values in decay analysis.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_phasor</span></code>()</p></td>
+<td><p>DecayPhasor::compute_phasor Compute the phasor (g,s) for a selection of micro times</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_phasor_bincounts</span></code>()</p></td>
+<td><p>DecayPhasor::compute_phasor_bincounts Compute the phasor (g,s) for a histogram / bincounts</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_phasor_bincounts_batch</span></code>()</p></td>
+<td><p>The phasor of every row of a (n_decays x n_bins) histogram stack in one call – <code class="docutils literal notranslate"><span class="pre">compute_phasor_bincounts</span></code> for each row, with the cos/sin table shared and the rows in parallel.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_phasor_selection</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">g</span></code>()</p></td>
+<td><p>DecayPhasor::g https://journals.plos.org/plosone/article/file?type=supplementary&amp;id=info:doi/10.1371/journal.pone.0194578.s001</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">phasor_of_bincounts</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">s</span></code>()</p></td>
+<td><p>DecayPhasor::s https://journals.plos.org/plosone/article/file?type=supplementary&amp;id=info:doi/10.1371/journal.pone.0194578.s001</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classDecayPhasor.html">C++ page of DecayPhasor</a></p>
+</section>
+<section id="gaussdatatype">
+<span id="api-gaussdatatype"></span><h3>GaussDataType<a class="headerlink" href="#gaussdatatype" title="Link to this heading">#</a></h3>
+<p>Image, model and size, as the Gaussian fit of <code class="docutils literal notranslate"><span class="pre">ImageLocalizer</span></code> uses them.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xlen</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ylen</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structGaussDataType.html">C++ page of GaussDataType</a></p>
+</section>
+<section id="gaussianfitresult">
+<span id="api-gaussianfitresult"></span><h3>GaussianFitResult<a class="headerlink" href="#gaussianfitresult" title="Link to this heading">#</a></h3>
+<p>Container describing the outcome of a Gaussian localisation fit.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">amplitude</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">background</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">center</span></code></p></td>
+<td><p>Return the fitted centre position (x, y) within the ROI.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chi2</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ellipticity</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">success</span></code></p></td>
+<td><p>Return <code class="docutils literal notranslate"><span class="pre">True</span></code> when the fit converged successfully.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_global</span></code>()</p></td>
+<td><p>Return the fitted centre in global coordinates.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="imagelocalizer">
+<span id="api-imagelocalizer"></span><h3>ImageLocalizer<a class="headerlink" href="#imagelocalizer" title="Link to this heading">#</a></h3>
+<p>High level helper exposing numpy friendly localisation methods.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit</span></code>()</p></td>
+<td><p>Fit a two-dimensional Gaussian to the provided image data.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_numpy</span></code>()</p></td>
+<td><p>NumPy-optimized fit method that works directly with NumPy arrays.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model_image</span></code>()</p></td>
+<td><p>Generate a Gaussian model for the provided parameters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="localization">
+<span id="api-localization"></span><h3>localization<a class="headerlink" href="#localization" title="Link to this heading">#</a></h3>
+<p>Gaussian fit of a spot; use <code class="docutils literal notranslate"><span class="pre">ImageLocalizer</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit2DGaussian</span></code>()</p></td>
+<td><p>fit2DGaussian initializes optimisation routine</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit2DGaussian_array</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit2DGaussian_numpy</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model2DGaussian_array</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model2DGaussian_numpy</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classlocalization.html">C++ page of localization</a></p>
+</section>
+<section id="optscluster">
+<span id="api-optscluster"></span><h3>OptsCluster<a class="headerlink" href="#optscluster" title="Link to this heading">#</a></h3>
+<p>Settings of the spot search: background, shape, number of peaks.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">background</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">elliptical_circular</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit2DGauss</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">free_fixed</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">maxNPeaks</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">must_converge</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structOptsCluster.html">C++ page of OptsCluster</a></p>
+</section>
+<section id="resultscluster">
+<span id="api-resultscluster"></span><h3>ResultsCluster<a class="headerlink" href="#resultscluster" title="Link to this heading">#</a></h3>
+<p>Position, width, background and counts of a fitted spot.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ncounts</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">background</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chi2</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">imageID</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">intensity</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lm_message</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_x</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_y</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">peak_x</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">peak_y</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pixelID</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_x</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_y</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">std</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structResultsCluster.html">C++ page of ResultsCluster</a></p>
+</section>
+<section id="vector-clsmframe">
+<span id="api-vector-clsmframe"></span><h3>vector_CLSMFrame<a class="headerlink" href="#vector-clsmframe" title="Link to this heading">#</a></h3>
+<p>C++ list of frames.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assign</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">back</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">begin</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">capacity</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">empty</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">end</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">erase</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">front</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_allocator</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">insert</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">iterator</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pop</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pop_back</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_back</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rbegin</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rend</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reserve</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resize</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">swap</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="vector-clsmline">
+<span id="api-vector-clsmline"></span><h3>vector_CLSMLine<a class="headerlink" href="#vector-clsmline" title="Link to this heading">#</a></h3>
+<p>C++ list of lines.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assign</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">back</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">begin</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">capacity</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">empty</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">end</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">erase</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">front</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_allocator</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">insert</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">iterator</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pop</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pop_back</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_back</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rbegin</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rend</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reserve</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resize</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">swap</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="vector-clsmpixel">
+<span id="api-vector-clsmpixel"></span><h3>vector_CLSMPixel<a class="headerlink" href="#vector-clsmpixel" title="Link to this heading">#</a></h3>
+<p>C++ list of pixels.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assign</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">back</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">begin</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">capacity</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">empty</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">end</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">erase</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">front</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_allocator</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">insert</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">iterator</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pop</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pop_back</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_back</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rbegin</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rend</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reserve</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resize</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">swap</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">CLSM_BH_SPC130</span></code>, <code class="docutils literal notranslate"><span class="pre">CLSM_DEFAULT</span></code>, <code class="docutils literal notranslate"><span class="pre">CLSM_MARKER_NO_STOP</span></code>, <code class="docutils literal notranslate"><span class="pre">CLSM_RECORD_FRAME_MARKER</span></code>, <code class="docutils literal notranslate"><span class="pre">CLSM_RECORD_LINE_START_MARKER</span></code>, <code class="docutils literal notranslate"><span class="pre">CLSM_RECORD_LINE_STOP_MARKER</span></code>, <code class="docutils literal notranslate"><span class="pre">CLSM_RECORD_OTHER_MARKER</span></code>, <code class="docutils literal notranslate"><span class="pre">CLSM_RECORD_PHOTON</span></code>, <code class="docutils literal notranslate"><span class="pre">CLSM_RECORD_PIXEL_MARKER</span></code>, <code class="docutils literal notranslate"><span class="pre">CLSM_SP5</span></code>, <code class="docutils literal notranslate"><span class="pre">CLSM_SP8</span></code>, <code class="docutils literal notranslate"><span class="pre">MARKER_POSITION_X</span></code>, <code class="docutils literal notranslate"><span class="pre">MARKER_POSITION_Y</span></code>, <code class="docutils literal notranslate"><span class="pre">SuperResMethod_ESRRF</span></code>, <code class="docutils literal notranslate"><span class="pre">SuperResMethod_ESRRF_ISM</span></code>, <code class="docutils literal notranslate"><span class="pre">SuperResMethod_ISM</span></code>, <code class="docutils literal notranslate"><span class="pre">SuperResMethod_SOFI</span></code>, <code class="docutils literal notranslate"><span class="pre">SuperResMethod_UNIFORM</span></code>.</p>
+</section>
+<section id="containers-of-the-binding">
+<h2>Containers of the binding<a class="headerlink" href="#containers-of-the-binding" title="Link to this heading">#</a></h2>
+<p>Typed C++ vectors, maps and pairs that some calls take or return: <code class="docutils literal notranslate"><span class="pre">VectorDouble_2D</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="pda.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Photon distribution analysis</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="streaming.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Live analysis</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clsmframe">CLSMFrame</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clsmimage">CLSMImage</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clsmimageinfo">CLSMImageInfo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clsmline">CLSMLine</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clsmpixel">CLSMPixel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clsmsettings">CLSMSettings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clsmsuperres">CLSMSuperRes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decayphasor">DecayPhasor</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gaussdatatype">GaussDataType</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gaussianfitresult">GaussianFitResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imagelocalizer">ImageLocalizer</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#localization">localization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optscluster">OptsCluster</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resultscluster">ResultsCluster</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vector-clsmframe">vector_CLSMFrame</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vector-clsmline">vector_CLSMLine</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vector-clsmpixel">vector_CLSMPixel</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#containers-of-the-binding">Containers of the binding</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/imaging.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

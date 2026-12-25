@@ -36,6 +36,14 @@ import scipy
 import scipy.ndimage
 
 
+def remove_small(mask, min_size):
+    """Remove the objects of a mask that have fewer than ``min_size`` pixels."""
+    label, _ = scipy.ndimage.label(mask)
+    keep = np.bincount(label.ravel()) >= min_size
+    keep[0] = False
+    return keep[label]
+
+
 def plot_images(images, titles, cmaps=None, **kwargs):
     # Define convenience function for plotting
     if cmaps is None:
@@ -101,7 +109,7 @@ clsm_red_delay = tttrlib.CLSMImage(tttr_data=tttr_data, channels=red_ch, micro_t
 # --------------------
 # Fills the CLSM image container with intensities
 # An intensity image the number of counts in a pixel corresponds to the number of photons
-# Red intensity is toatal intenstiy, ie, prompt + delayed excitation
+# Red intensity is the total intensity, i.e. prompt + delayed excitation
 # Fig. 4B Green, red prompt, red delay
 # Sum over all frames
 # The intensity images are a time-series (multiple frames). We sum over
@@ -177,7 +185,7 @@ for image in filled_frames:
     thresh_vesicles = ski.filters.threshold_otsu(gaussian_img)  # B. Determine Otsu threshold for each frame
     binary_temp = gaussian_img >= thresh_vesicles  # C. Intensities larger than threshold = TRUE /1
     # D. Remove small objects
-    cleaned_image = ski.morphology.remove_small_objects(binary_temp, min_vesicle_size)
+    cleaned_image = remove_small(binary_temp, min_vesicle_size)
     binary_img_vesicles.append(cleaned_image)
 
 vesicle_mask = (np.array(binary_img_vesicles, dtype=np.ubyte))
@@ -207,10 +215,8 @@ for image in filled_frames:
     binary_temp = median_img >= thresh_cyto*otsu_scaling_factor  # C. Intensities larger than threshold = TRUE /1
     # D. Fill holes in the cytoplasm
     bool_img = scipy.ndimage.binary_fill_holes(binary_temp)
-    segmentation_filled = np.copy(bool_img.astype(np.uint8))
     # E. Remove small speckles outside the large cell
-    small_aggregates_removed = ski.morphology.area_closing(ski.util.invert(segmentation_filled), area_threshold=minimal_size)
-    final_segmentation = ski.util.invert(small_aggregates_removed)
+    final_segmentation = remove_small(bool_img, minimal_size)
     binary_img_cytoplasm.append(final_segmentation)
 cytoplasm_mask = (np.array(binary_img_cytoplasm, dtype=np.ubyte))
 
@@ -250,16 +256,14 @@ for image in filled_frames:
     dilated_segmentation = ski.morphology.dilation(thresholded_image, ski.morphology.disk(dilation_radius))
     # D. Fill holes
     bool_img = scipy.ndimage.binary_fill_holes(dilated_segmentation)
-    segmentation_filled = np.copy(bool_img.astype(np.uint8))
     # E Remove small areas
-    small_areas_removed = ski.morphology.area_closing(ski.util.invert(segmentation_filled), area_threshold=minimal_nucleus_size)
-    # F. Combine with cytoplasm by multiplication of binary images
-    combination = np.zeros(small_areas_removed.shape, dtype=np.uint)
-    combination = input_img_cytoplasm * (small_areas_removed - 254)
+    small_areas_removed = remove_small(bool_img, minimal_nucleus_size)
+    # F. The nucleus is the part of the cell that is not bright
+    combination = input_img_cytoplasm.astype(bool) & ~small_areas_removed
     # G. Remove small areas at the cytoplasm border
-    cleaned_combination = ski.morphology.area_closing(ski.util.invert(combination), area_threshold=minimal_nucleus_size)
+    cleaned_combination = remove_small(combination, minimal_nucleus_size)
     # H. dilate Nucleus to make more "smooth"
-    dilated_combination = ski.morphology.dilation(ski.util.invert(cleaned_combination), ski.morphology.disk(dilation_radius))
+    dilated_combination = ski.morphology.dilation(cleaned_combination, ski.morphology.disk(dilation_radius))
     binary_img_nucleus.append(dilated_combination)
 
 # I. Average over all frames to get a smoother nucleus
@@ -267,7 +271,7 @@ averaged_img_nucleus = np.sum(binary_img_nucleus, axis=0).astype(dtype=np.int64)
 Otsu_thresh = ski.filters.threshold_otsu(averaged_img_nucleus)
 thresholded_img = averaged_img_nucleus > Otsu_thresh
 # J. Maybe required to removed smaller stuff
-nucleus_mask_avg = ski.morphology.remove_small_objects(thresholded_img, min_size=minimal_nucleus_size)
+nucleus_mask_avg = remove_small(thresholded_img, minimal_nucleus_size)
 
 #%%
 # In the next two steps, we clean up the cytoplasm and vesicles masks.

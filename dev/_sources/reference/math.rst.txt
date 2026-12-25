@@ -1,0 +1,700 @@
+.. _api_reference_math:
+
+Numerical kernels
+=================
+
+Clustering, embedding, image filters, deconvolution, HMM lattices and statistics.
+
+Functions
+---------
+
+.. _api-compress_on_read_enabled:
+
+``compress_on_read_enabled()``
+   True when macro times are compressed while a file is read (the default).
+
+.. _api-configure_openmp:
+
+``configure_openmp(verbose=False)``
+   Sets the number of threads from the environment; returns the number in use.
+
+.. _api-convex_hull_2d_flat:
+
+``convex_hull_2d_flat(xy)``
+   Binding facade: vertices, then equations, area and perimeter, in malloc'd buffers.
+
+.. _api-core_distances:
+
+``core_distances(input, k)``
+   Distance from every row of ``input`` to its ``k`` -th nearest neighbour.
+
+.. _api-counts_from_events_2d:
+
+``counts_from_events_2d(input, n_output1, n_output2)``
+   Bin ``(n_events, 2)`` photons onto a grid.
+
+.. _api-detect_features:
+
+``detect_features(has_avx, has_fma)``
+   Which vector instructions the processor has; use ``get_avx_enabled()``.
+
+.. _api-edge_less:
+
+``edge_less(w1, u1, v1, w2, u2, v2)``
+   Total order on weighted edges: weight first, then the sorted endpoint pair. Read the header comment before changing it -- it is a compatibility surface.
+
+.. _api-embedding_trustworthiness:
+
+``embedding_trustworthiness(data, embedding, n_neighbors)``
+   Trustworthiness (Venna & Kaski 2001), as scikit-learn's ``manifold.trustworthiness``: how far the ``n_neighbors`` nearest neighbours in the embedding are from being neighbours in the data. 1 is perfect.
+
+.. _api-estimate_drift:
+
+``estimate_drift(reference, image, max_shift=8)``
+   Frame-to-frame translation: pyramid SAD search with parabolic sub-pixel refinement. Returns ``(dx, dy, score)``, where ``reference[r, c] ~= image[r + dy, c + dx]`` and \`score\` is the mean absolute difference at the optimum (0 on a flat pair means \*no information\*, not a perfect match).
+
+.. _api-estimate_drift_f64:
+
+``estimate_drift_f64(ref, img, max_shift)``
+   Pyramid drift estimation; fills ``dx``, ``dy``, returns the SAD score.
+
+.. _api-events_from_counts_2d:
+
+``events_from_counts_2d(input, seed)``
+   Photons from a 2-D histogram, as ``(total_counts, 2)``.
+
+.. _api-fcluster:
+
+``fcluster(Z, t, criterion='inconsistent', depth=2, R=None, monocrit=None)``
+   Flat clusters from a linkage matrix (scipy.cluster.hierarchy.fcluster).
+
+.. _api-gaussian_blur:
+
+``gaussian_blur(image, sigma)``
+   Fast 3-box blur (sigma-independent cost, replicated edges). Not scipy-exact: ~5% of a direct gaussian on band-limited input.
+
+.. _api-gaussian_blur_f64:
+
+``gaussian_blur_f64(src, sigma)``
+   3-box fast gaussian, sigma-independent cost, replicated edges.
+
+.. _api-get_avx_compiled:
+
+``get_avx_compiled()``
+   True when this build contains code for AVX.
+
+.. _api-get_avx_enabled:
+
+``get_avx_enabled()``
+   True when AVX is used on this computer.
+
+.. _api-get_fma_enabled:
+
+``get_fma_enabled()``
+   True when FMA is used on this computer.
+
+.. _api-get_neon_compiled:
+
+``get_neon_compiled()``
+   True when this build contains code for NEON.
+
+.. _api-get_neon_enabled:
+
+``get_neon_enabled()``
+   True when NEON is used on this computer.
+
+.. _api-get_openmp_enabled:
+
+``get_openmp_enabled()``
+   True when this build uses several threads.
+
+.. _api-get_openmp_num_threads:
+
+``get_openmp_num_threads()``
+   Number of threads.
+
+.. _api-hdbscan:
+
+``hdbscan(x, min_cluster_size=5, min_samples=None, alpha=1.0, cluster_selection_method='eom', allow_single_cluster=False, cluster_selection_epsilon=0.0, max_cluster_size=0)``
+   Density-based clustering of an ``(n_samples, n_features)`` table.
+
+.. _api-hdbscan_cluster_stability:
+
+``hdbscan_cluster_stability(parents, children, lambdas, sizes)``
+   Each cluster's stability: the quantity excess of mass optimises.
+
+.. _api-hdbscan_condensed_tree:
+
+``hdbscan_condensed_tree(sources, targets, weights, min_cluster_size)``
+   Single-linkage dendrogram from an MST, condensed at min\_cluster\_size.
+
+.. _api-hdbscan_label_points:
+
+``hdbscan_label_points(parents, children, is_selected, n_points)``
+   Collapse unselected clusters into their parents; return each point's root.
+
+.. _api-hdbscan_membership_strengths:
+
+``hdbscan_membership_strengths(parents, children, lambdas, roots)``
+   How firmly each point belongs to the cluster it landed in.
+
+.. _api-hdbscan_select_clusters:
+
+``hdbscan_select_clusters(parents, children, lambdas, sizes, method, allow_single_cluster, cluster_selection_epsilon, max_cluster_size)``
+   Which clusters of a condensed tree to keep: the ``is_selected`` that ``hdbscan_label_points`` expects.
+
+.. _api-hierarchy_fcluster_flat:
+
+``hierarchy_fcluster_flat(Z, criterion, t, depth, R, monocrit)``
+   ``hierarchy_fcluster``; ``R`` / ``monocrit`` may be empty arrays.
+
+.. _api-hierarchy_inconsistent_flat:
+
+``hierarchy_inconsistent_flat(Z, depth)``
+   ``hierarchy_inconsistent``; malloc'd ``(n-1)*4`` result.
+
+.. _api-hierarchy_linkage_flat:
+
+``hierarchy_linkage_flat(condensed, method)``
+   ``hierarchy_linkage`` over a condensed matrix; malloc'd ``(n-1)*4`` result.
+
+.. _api-hmm_backward_log:
+
+``hmm_backward_log(log_transmat, log_frameprob, bwd)``
+   Fill the log backward lattice.
+
+.. _api-hmm_backward_posteriors_xi:
+
+``hmm_backward_posteriors_xi(log_transmat, log_frameprob, fwd, log_prob, posteriors, xi_sum)``
+   One backward sweep: state posteriors, and expected transition counts.
+
+.. _api-hmm_estep_log:
+
+``hmm_estep_log(log_startprob, log_transmat, log_frameprob, lengths, fwd, posteriors, xi_sum, log_prob_per_seq)``
+   A whole E-step over concatenated sequences, in one call.
+
+.. _api-hmm_forward_log:
+
+``hmm_forward_log(log_startprob, log_transmat, log_frameprob, fwd)``
+   Fill the log forward lattice and return the log-likelihood.
+
+.. _api-hmm_logsumexp:
+
+``hmm_logsumexp(values)``
+   log(sum(exp(v))) computed without overflow; -inf in, -inf out.
+
+.. _api-hmm_viterbi_log:
+
+``hmm_viterbi_log(log_startprob, log_transmat, log_frameprob, state_sequence)``
+   Most probable state path, and its log-probability.
+
+.. _api-image_features_to_points:
+
+``image_features_to_points(features, mask=None, standardize=True)``
+   Per-pixel feature vectors of an image, as rows to embed.
+
+.. _api-image_histogram:
+
+``image_histogram(image, lo, hi, mask=None)``
+   Value histogram over the inclusive span ``[lo, hi]``; values outside the span are skipped. \`image\` is 2-D float64 or uint16; \`mask\`, when given, is a boolean/uint8 array of the same shape (False pixels are skipped). Returns the 1-D count array.
+
+.. _api-image_moments_f64:
+
+``image_moments_f64(src, mask)``
+   Intensity-weighted moments; ``*out`` receives 6 doubles (m00, m10, m01, m11, m20, m02). ``mask`` may be null and must match.
+
+.. _api-inconsistent:
+
+``inconsistent(Z, d=2)``
+   Inconsistency statistics of a linkage matrix, ``d`` levels deep: ``(n - 1, 4)``.
+
+.. _api-init_auto_compress_on_read:
+
+``init_auto_compress_on_read()``
+   Reads the setting for compressed macro times when the library is loaded.
+
+.. _api-integral_image_u16:
+
+``integral_image_u16(src)``
+   Summed-area table of a uint16 image: ``*sum`` is a new ``(rows+1)*(cols+1)`` uint64 buffer in the zero-padded layout.
+
+.. _api-is_false_value:
+
+``is_false_value(value)``
+   True for texts that switch a setting off, such as ``0`` or ``false``.
+
+.. _api-is_feature_enabled_by_env:
+
+``is_feature_enabled_by_env(env_var_name, default_value)``
+   Value of a setting given as an environment variable.
+
+.. _api-jitter_coordinates_2d:
+
+``jitter_coordinates_2d(input, widths, seed)``
+   Dither ``(n_events, rank)`` coordinates, returning a new array.
+
+.. _api-kalman_filter:
+
+``kalman_filter(y, x0, P0, Q, dt, r_scale)``
+   Run the Kalman filter recursion over an entire count-rate trace.
+
+.. _api-kdtree_query:
+
+``kdtree_query(tree, points, k)``
+   k nearest neighbours of each query row: ``n_points * k`` indices and Euclidean distances, each row ascending in (distance, index). Rows past the tree's size are padded with index ``n_samples`` and distance ``inf``, as scipy pads them.
+
+.. _api-kdtree_query_ball_point:
+
+``kdtree_query_ball_point(tree, points, r, p)``
+   Neighbours within ``r`` of each query row in CSR form: ``offsets`` has ``n_points + 1`` entries, the hits of row q are ``index[offsets[q]:offsets[q+1]]``, sorted ascending.
+
+.. _api-kdtree_query_pairs:
+
+``kdtree_query_pairs(tree, r, p)``
+   All pairs ``i < j`` within ``r``, flat ``[i0, j0, i1, j1,...]``, sorted.
+
+.. _api-kmeans:
+
+``kmeans(data, n_clusters, uniforms, n_init, max_iter, tol)``
+   The whole k-means fit: n\_init restarts of greedy k-means++ seeding followed by Lloyd sweeps; the lowest-inertia restart wins.
+
+.. _api-kmeans_n_uniforms:
+
+``kmeans_n_uniforms(n_clusters, n_init=1)``
+   Number of uniforms \`kmeans\` consumes: n_init \* n_clusters \* (2 + int(ln n_clusters)).
+
+.. _api-kmeans_uniforms:
+
+``kmeans_uniforms(n_clusters, n_init=1, seed=None)``
+   A stream of the right length from ``numpy.random.default_rng(seed)``.
+
+.. _api-laplace:
+
+``laplace(image)``
+   Laplace-8 second derivative (8\*center minus 8 neighbours), replicated edges, float64 out.
+
+.. _api-laplace8_f64:
+
+``laplace8_f64(src)``
+   Second derivative with eight neighbours, image in double precision.
+
+.. _api-linear_sum_assignment:
+
+``linear_sum_assignment(cost_matrix, maximize=False)``
+   Solve the linear sum assignment problem (scipy.optimize semantics).
+
+.. _api-linkage:
+
+``linkage(y, method='single')``
+   Agglomerative clustering of a condensed distance matrix (scipy.cluster.hierarchy).
+
+.. _api-lsap_solve:
+
+``lsap_solve(cost, maximize)``
+   Binding facade: rows and columns concatenated, ``2 * min(n_rows, n_cols)`` entries in a malloc'd buffer.
+
+.. _api-marching_squares:
+
+``marching_squares(image, level, vertex_connect_high)``
+   Iso-level contour segments through a 2D image, by marching squares.
+
+.. _api-max_filter:
+
+``max_filter(image, shape='square3x3')``
+   Window maximum (morphological dilation), 2-D float64 or uint16.
+
+.. _api-max_filter_f64:
+
+``max_filter_f64(src, shape)``
+   ``max_filter`` for images in double precision.
+
+.. _api-max_filter_u16:
+
+``max_filter_u16(src, shape)``
+   ``max_filter`` for images in 16-bit integers.
+
+.. _api-median_filter:
+
+``median_filter(image, shape='square3x3')``
+   Median of each pixel's window, replicated edges. Exact on integer pixels (sliding histogram); \`image\` is 2-D float64 or uint16.
+
+.. _api-median_filter_f64:
+
+``median_filter_f64(src, shape)``
+   ``median_filter`` for images in double precision.
+
+.. _api-median_filter_u16:
+
+``median_filter_u16(src, shape)``
+   ``median_filter`` for images in 16-bit integers.
+
+.. _api-midpoint_filter:
+
+``midpoint_filter(image, shape='square3x3')``
+   Window midpoint ``(min + max) / 2``, 2-D float64 or uint16.
+
+.. _api-midpoint_filter_f64:
+
+``midpoint_filter_f64(src, shape)``
+   ``midpoint_filter`` for images in double precision.
+
+.. _api-midpoint_filter_u16:
+
+``midpoint_filter_u16(src, shape)``
+   ``midpoint_filter`` for images in 16-bit integers.
+
+.. _api-min_filter:
+
+``min_filter(image, shape='square3x3')``
+   Window minimum (morphological erosion), 2-D float64 or uint16.
+
+.. _api-min_filter_f64:
+
+``min_filter_f64(src, shape)``
+   ``min_filter`` for images in double precision.
+
+.. _api-min_filter_u16:
+
+``min_filter_u16(src, shape)``
+   ``min_filter`` for images in 16-bit integers.
+
+.. _api-moments:
+
+``moments(image, mask=None)``
+   Intensity-weighted image moments ``(m00, m10, m01, m11, m20, m02)`` about the pixel-corner origin; the intensity centroid is ``(m10/m00, m01/m00)`` in (x, y). Optional boolean mask of the same shape.
+
+.. _api-mutual_reachability_mst:
+
+``mutual_reachability_mst(input, min_samples, alpha)``
+   Minimum spanning tree of the mutual-reachability graph of ``input``. The result is ``(n_samples - 1) x 3``, each row ``[source, target, weight]``, in the total order documented at the top of this file.
+
+.. _api-ndi_binary_erosion:
+
+``ndi_binary_erosion(bsrc, shape, footprint, wshape, origins, border_value, invert, mask, iterations)``
+   Binary erosion, or with ``invert`` the dilation scipy builds from it. An empty ``mask`` means no mask. ``changed`` reports the last pass.
+
+.. _api-ndi_correlate:
+
+``ndi_correlate(src, shape, weights, wshape, mode, cval, origins)``
+   N-D correlate with flat ``weights`` of shape ``wshape``.
+
+.. _api-ndi_correlate1d:
+
+``ndi_correlate1d(src, shape, axis, weights, mode, cval, origin)``
+   correlate1d over a flat C-order array of shape ``shape`` (see ``NdImage.h``).
+
+.. _api-ndi_euclidean_feature_transform:
+
+``ndi_euclidean_feature_transform(bsrc, shape, sampling)``
+   Exact Euclidean feature transform; ``ndim * size`` int32 coordinates, component-major. An empty ``sampling`` means unit spacing.
+
+.. _api-ndi_find_objects:
+
+``ndi_find_objects(labels, shape, max_label)``
+   Bounding boxes of labels 1..max\_label, ``2 * ndim`` entries each, -1 if absent.
+
+.. _api-ndi_label:
+
+``ndi_label(bsrc, shape, footprint)``
+   Connected-component labels (int64, 0 = background) and their count.
+
+.. _api-ndi_map_coordinates:
+
+``ndi_map_coordinates(src, shape, coords, order, mode, cval, nprepad)``
+   Sample a prefiltered array at ``n_points`` coordinates (``ndim * n_points``, axis-major).
+
+.. _api-ndi_min_or_max_filter:
+
+``ndi_min_or_max_filter(src, shape, footprint, wshape, mode, cval, origins, minimum)``
+   Minimum (``minimum != 0``) or maximum over a flat boolean footprint.
+
+.. _api-ndi_min_or_max_filter1d:
+
+``ndi_min_or_max_filter1d(src, shape, axis, size, mode, cval, origin, minimum)``
+   Sliding minimum (``minimum != 0``) or maximum of ``size`` samples along ``axis``.
+
+.. _api-ndi_rank_filter:
+
+``ndi_rank_filter(src, shape, footprint, wshape, rank, mode, cval, origins)``
+   The ``rank`` -th smallest value over a flat boolean footprint.
+
+.. _api-ndi_shift:
+
+``ndi_shift(src, shape, shifts, order, mode, cval, nprepad)``
+   ``scipy.ndimage.shift`` of a prefiltered (and ``nprepad`` -padded) array.
+
+.. _api-ndi_spline_filter1d:
+
+``ndi_spline_filter1d(src, shape, axis, order, mode)``
+   B-spline prefilter along ``axis``, returned as a new array.
+
+.. _api-ndi_uniform_filter1d:
+
+``ndi_uniform_filter1d(src, shape, axis, size, mode, cval, origin)``
+   uniform\_filter1d (running box mean) along ``axis``.
+
+.. _api-pdist:
+
+``pdist(X)``
+   Condensed Euclidean distances between the rows of ``X`` (scipy.spatial.distance.pdist order).
+
+.. _api-points_to_label_image:
+
+``points_to_label_image(labels, index, shape, fill=-1)``
+   Cluster labels of embedded pixels back into an ``shape`` label image; pixels that were not embedded get ``fill``.
+
+.. _api-rect_sum_u64:
+
+``rect_sum_u64(integral, cols, r0, c0, r1, c1)``
+   Sum over the inclusive rectangle [r0, r1] x [c0, c1] of an integral\_image\_u16 table.
+
+.. _api-resize:
+
+``resize(image, drows, dcols, method='area')``
+   Resample \`image\` (2-D float64 or uint16) to ``(drows, dcols)``. \`method\` is 'area' (box average, the decimation kernel), 'bilinear' or 'bicubic' (Keys a=-0.5, the display upscale).
+
+.. _api-resize_area_f64:
+
+``resize_area_f64(src, drows, dcols)``
+   Resize by averaging over the area of a pixel, image in double precision.
+
+.. _api-resize_area_u16:
+
+``resize_area_u16(src, drows, dcols)``
+   Resize by averaging over the area of a pixel, image in 16-bit integers.
+
+.. _api-resize_bicubic_f64:
+
+``resize_bicubic_f64(src, drows, dcols)``
+   Resize with cubic interpolation, image in double precision.
+
+.. _api-resize_bicubic_u16:
+
+``resize_bicubic_u16(src, drows, dcols)``
+   Resize with cubic interpolation, image in 16-bit integers.
+
+.. _api-resize_bilinear_f64:
+
+``resize_bilinear_f64(src, drows, dcols)``
+   Resize with linear interpolation, image in double precision.
+
+.. _api-resize_bilinear_u16:
+
+``resize_bilinear_u16(src, drows, dcols)``
+   Resize with linear interpolation, image in 16-bit integers.
+
+.. _api-richardson_lucy_2d:
+
+``richardson_lucy_2d(input, psf, n_iter, clip, filter_epsilon, acceleration)``
+   2-D Richardson-Lucy. See the n-D overload for what the parameters mean.
+
+.. _api-richardson_lucy_3d:
+
+``richardson_lucy_3d(input, psf, n_iter, clip, filter_epsilon, acceleration)``
+   3-D Richardson-Lucy, for an axial stack.
+
+.. _api-richardson_lucy_events_2d:
+
+``richardson_lucy_events_2d(input, psf, n_output1, n_output2, n_iter, psf_oversampling)``
+   2-D Richardson-Lucy from a photon list. ``coordinates`` is ``(n_events, 2)``.
+
+.. _api-safe_getenv:
+
+``safe_getenv(env_var_name, buffer, buffer_size)``
+   Reads an environment variable.
+
+.. _api-sample_from_cdf:
+
+``sample_from_cdf(sampling_axis, sampling_cdf, n, normalize=True)``
+   Sample an axis by inverting a tabulated cumulative distribution.
+
+.. _api-scan_blur_kernel_1d:
+
+``scan_blur_kernel_1d(dwell_seconds, jitter_seconds, resolution_seconds, oversampling, include_dwell)``
+   The scan blur kernel, as a 1-D array.
+
+.. _api-signal_curfit_fixed:
+
+``signal_curfit_fixed(x, y, w, xb, xe, k, interior)``
+   FITPACK curfit with fixed interior knots (scipy's splrep(t=...)).
+
+.. _api-signal_lfilter:
+
+``signal_lfilter(b, a, src)``
+   Filter one line with the rational transfer function b(z)/a(z).
+
+.. _api-signal_splev:
+
+``signal_splev(t, c, k, x, ext)``
+   FITPACK splev: evaluate a spline (t, c, k) at x.
+
+.. _api-sobel_dx:
+
+``sobel_dx(image)``
+   Horizontal Sobel derivative, replicated edges, float64 out.
+
+.. _api-sobel_dx_f64:
+
+``sobel_dx_f64(src)``
+   Derivatives: signed, same extents as the input.
+
+.. _api-sobel_dy:
+
+``sobel_dy(image)``
+   Vertical Sobel derivative, replicated edges, float64 out.
+
+.. _api-sobel_dy_f64:
+
+``sobel_dy_f64(src)``
+   ``sobel_dy`` for images in double precision.
+
+.. _api-tsne:
+
+``tsne(data, n_components=2, perplexity=30.0, early_exaggeration=12.0, learning_rate='auto', max_iter=1000, n_iter_without_progress=300, min_grad_norm=1e-07, init='pca', method='barnes_hut', angle=0.5, random_state=0, return_info=False)``
+   t-SNE embedding of the rows of ``data`` (scikit-learn's ``TSNE``).
+
+.. _api-tsne_embed:
+
+``tsne_embed(data, init, n_components, perplexity, early_exaggeration, learning_rate, max_iter, n_iter_without_progress, min_grad_norm, method, angle)``
+   The t-SNE embedding.
+
+.. _api-tsne_joint_probabilities:
+
+``tsne_joint_probabilities(data, perplexity)``
+   Joint probabilities P over all pairs (exact t-SNE): the conditional affinities at the given perplexity, symmetrised and normalised, floored at machine epsilon. Returns the dense ``n x n`` matrix (zero diagonal) that scikit-learn's ``squareform(_joint_probabilities(...))`` gives.
+
+.. _api-tsne_joint_probabilities_nn:
+
+``tsne_joint_probabilities_nn(data, perplexity)``
+   Joint probabilities over the ``min(n-1, floor(3*perplexity+1))`` nearest neighbours (Barnes-Hut t-SNE), as a sparse symmetric matrix in COO form, entries sorted by (row, col), summing to one.
+
+.. _api-umap:
+
+``umap(data, n_components=2, n_neighbors=15, min_dist=0.1, spread=1.0, n_epochs=None, learning_rate=1.0, negative_sample_rate=5, repulsion_strength=1.0, local_connectivity=1.0, set_op_mix_ratio=1.0, init='spectral', a=None, b=None, random_state=0)``
+   UMAP embedding of the rows of ``data`` (umap-learn's ``UMAP``).
+
+.. _api-umap_embed:
+
+``umap_embed(data, init, n_components, n_neighbors, min_dist, spread, n_epochs, learning_rate, negative_sample_rate, repulsion_strength, local_connectivity, set_op_mix_ratio, a, b, seed)``
+   The UMAP embedding.
+
+.. _api-umap_find_ab_params:
+
+``umap_find_ab_params(spread, min_dist)``
+   The ``a``, ``b`` of the low-dimensional membership 1 / (1 + a d^(2b)), fitted by least squares to the target curve umap-learn fits (300 points on [0, 3\*spread]: one below ``min_dist``, exp(-(d - min\_dist)/spread) above).
+
+.. _api-umap_fuzzy_graph:
+
+``umap_fuzzy_graph(data, n_neighbors, local_connectivity, set_op_mix_ratio)``
+   The fuzzy simplicial set (the symmetric UMAP graph) over the exact ``n_neighbors`` nearest neighbours, as COO entries sorted by (row, col). ``set_op_mix_ratio`` 1 is the fuzzy union, 0 the intersection.
+
+.. _api-umap_spectral_layout:
+
+``umap_spectral_layout(row, col, value, n_samples, n_components, seed)``
+   UMAP's spectral initialisation of a graph (COO, both directions): the eigenvectors 2..n\_components+1 of its normalised Laplacian, as umap-learn's ``spectral_layout``, by thick-restart Lanczos. Throws when the solve does not converge (a disconnected or degenerate graph); ``umap_embed`` then falls back to a random start, as umap-learn does.
+
+.. _api-value_histogram_f64:
+
+``value_histogram_f64(src, lo, hi, mask)``
+   Value histogram over [lo, hi]; ``*hist`` receives ``floor(hi-lo)+1`` counts (``*n_bins`` the length). ``mask`` may be null and must match the image.
+
+.. _api-value_histogram_u16:
+
+``value_histogram_u16(src, lo, hi, mask)``
+   Counts of the values between two limits, with an optional mask, image in 16-bit integers.
+
+.. _api-warp_affine:
+
+``warp_affine(image, matrix)``
+   Affine warp, bilinear, replicated border. \`matrix\` is the 2x3 row-major \*forward\* map (OpenCV ``warpAffine`` convention): ``dst(x, y) = src(m^-1 (x, y))``.
+
+.. _api-warp_affine_f64:
+
+``warp_affine_f64(src, matrix)``
+   Affine warp through the inverse of ``matrix`` (2x3 row-major forward map, OpenCV convention); ``matrix`` has 6 entries.
+
+.. _api-watershed:
+
+``watershed(image, markers, mask=None, connectivity=1)``
+   Marker-based watershed of \`image\` (2-D float64), scikit-image-exact.
+
+.. _api-weighted_choice:
+
+``weighted_choice(sampling_weights, n)``
+   Draw indices in proportion to a weight vector.
+
+.. _api-wiener_deconvolve_2d:
+
+``wiener_deconvolve_2d(input, psf, balance)``
+   2-D Wiener deconvolution.
+
+Classes
+-------
+
+.. list-table::
+   :widths: 30 70
+
+   * - :ref:`ConvexHull2D <api-ConvexHull2D>`
+     - Convex hull of 2-D points, shaped like ``scipy.spatial.ConvexHull``.
+   * - :ref:`HdbscanResult <api-HdbscanResult>`
+     - Labels, membership probabilities and persistence of ``hdbscan``.
+   * - :ref:`KDTree <api-KDTree>`
+     - A static k-d tree over a row-major (n\_samples x n\_features) table.
+
+.. _api-ConvexHull2D:
+
+ConvexHull2D
+~~~~~~~~~~~~
+
+Convex hull of 2-D points, shaped like ``scipy.spatial.ConvexHull``.
+
+`C++ page of ConvexHull2D <../api/structtttrlib_1_1ConvexHull2D.html>`__
+
+.. _api-HdbscanResult:
+
+HdbscanResult
+~~~~~~~~~~~~~
+
+Labels, membership probabilities and persistence of ``hdbscan``.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``labels``\ ()
+     - Alias for field number 0
+   * - ``persistence``\ ()
+     - Alias for field number 2
+   * - ``probabilities``\ ()
+     - Alias for field number 1
+
+.. _api-KDTree:
+
+KDTree
+~~~~~~
+
+A static k-d tree over a row-major (n\_samples x n\_features) table.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``core_distances``\ ()
+     - Distance to the ``k`` -th nearest neighbour of every point in the tree. ``k`` counts the point itself, so ``k == 1`` gives zeros.
+   * - ``default_leaf_size``\ ()
+     - Leaf size to build with when the caller has no opinion.
+   * - ``mst_prim``\ ()
+     - The same tree, in the same order, by Prim's algorithm: ``O(n^2 d)``, no tree, no pruning, nothing clever. It is kept because it is obviously correct, which makes it the thing the Borůvka above is checked against — the two must return the same tree edge for edge, and that is what proves the total edge order is doing its job. It was also the faster of the two above about ten dimensions until the tie comparison moved into distance space; that is no longer true at any dimension measured, so nothing dispatches to it.
+   * - ``mutual_reachability_mst``\ ()
+     - Minimum spanning tree of the mutual-reachability graph, as ``3 * (n-1)`` doubles laid out row-major as ``[source, target, weight]`` with ``source < target``, sorted in the total edge order (``edge_less``) -- which is what the linkage downstream requires and what makes the result reproducible under ties.
+   * - ``n_features``\ ()
+     -
+   * - ``n_samples``\ ()
+     -
+   * - ``query``\ ()
+     - Distances and indices of the \`k\` nearest neighbours (scipy cKDTree.query, p=2).
+   * - ``query_ball_point``\ ()
+     - Indices within \`r\` of \`x\` in the Minkowski \`p\`-norm, boundary included.
+   * - ``query_pairs``\ ()
+     - All pairs (i, j), i < j, within \`r\` (scipy cKDTree.query_pairs).
+
+`C++ page of KDTree <../api/classtttrlib_1_1KDTree.html>`__
+

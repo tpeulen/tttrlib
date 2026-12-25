@@ -3,84 +3,48 @@
 Configuration
 =============
 
-tttrlib can be configured through environment variables to control various aspects of its behavior, such as verbosity, compression, and randomization.
+tttrlib reads these environment variables. Set them before Python starts; most are
+read once. A switch is off for ``0``, ``false``, ``no`` and ``off``.
 
-Environment Variables
----------------------
+.. list-table::
+   :header-rows: 1
+   :widths: 30 16 54
 
-TTTRLIB_VERBOSE
-~~~~~~~~~~~~~~~
+   * - Variable
+     - Default
+     - Meaning
+   * - ``TTTRLIB_VERBOSE``
+     - off
+     - Print what readers and algorithms do to the standard error stream. Include
+       this output when you report a problem with a file.
+   * - ``TTTRLIB_NUM_THREADS``
+     - all cores
+     - Number of threads; ``OMP_NUM_THREADS`` is used when it is not set.
+   * - ``TTTRLIB_USE_OPENMP``
+     - on
+     - Use several threads at all.
+   * - ``TTTRLIB_USE_AVX``, ``TTTRLIB_USE_FMA``, ``TTTRLIB_USE_NEON``
+     - on
+     - Use the vector instructions of the processor. They are detected at run time;
+       switch them off to compare with the plain code.
+   * - ``TTTR_COMPRESS_ON_READ``
+     - on
+     - Keep the macro times of a file compressed in memory.
+   * - ``TTTR_RNG_SEED``
+     - ``20260731``
+     - Seed of the random numbers (simulator, bootstrap). ``0`` takes the clock.
+   * - ``TTTR_RNG_ENGINE``
+     - ``philox``
+     - Random number generator: ``philox``, ``pcg``, ``splitmix64`` or ``mt19937``.
+   * - ``TTTR_RND_SEED``
+     - ``0``
+     - Seed of the micro-time randomisation in ``TTTR.apply_channel_luts``.
+   * - ``TTTRLIB_PLUGIN_PATH``, ``TTTRLIB_PLUGINS``
+     - unset
+     - Where plugins are, and which may load (:doc:`plugins`).
 
-Enable detailed debug logging and diagnostic output to stderr.
+.. code-block:: bash
 
-- **Default:** ``0`` (disabled)
-- **Type:** Boolean (truthy/falsy)
-- **Description:** Controls verbose output from internal components (e.g., header parsing progress)
-
-**Truthy values** (enable verbosity): ``1``, ``true``, ``yes``, ``on``, ``debug``
-
-**Falsy values** (disable verbosity): ``0``, ``false``, ``no``, ``off``, or empty string
-
-**Examples:**
-
-- Linux/macOS (Bash):
-
-  .. code-block:: bash
-
-     export TTTRLIB_VERBOSE=1
-
-- Windows CMD:
-
-  .. code-block:: bash
-
-     set TTTRLIB_VERBOSE=1
-
-- Windows PowerShell:
-
-  .. code-block:: bash
-
-     $env:TTTRLIB_VERBOSE = "1"
-
-TTTR_COMPRESS_ON_READ
-~~~~~~~~~~~~~~~~~~~~~
-
-Controls whether TTTR data is compressed when read from disk.
-
-- **Default:** enabled
-- **Type:** Boolean (truthy/falsy)
-- **Description:** Compression improves memory efficiency for large datasets, but may impact performance for small or random access patterns
-
-**Falsy values** (disable compression): ``0``, ``false``, ``off`` (case-insensitive)
-
-**Note:** Non-sequential selections automatically avoid compression for correctness, regardless of this setting.
-
-TTTR_RND_SEED
-~~~~~~~~~~~~~
-
-Random seed for microtime linearization in ``apply_channel_luts()``.
-
-- **Default:** ``0``
-- **Type:** Integer
-- **Description:** Controls randomization in microtime linearization for reproducible results
-
-Set to an integer value for reproducible linearization results when applying channel LUTs. If not set or invalid, defaults to 0 (deterministic behavior).
-
-**Examples:**
-
-- Linux/macOS (Bash):
-
-  .. code-block:: bash
-
-     export TTTR_RND_SEED=42
-
-- Windows CMD:
-
-  .. code-block:: bash
-
-     set TTTR_RND_SEED=42
-
-- Windows PowerShell:
-
-  .. code-block:: bash
-
-     $env:TTTR_RND_SEED = "42"
+   export TTTRLIB_VERBOSE=1          # Linux, macOS
+   set TTTRLIB_VERBOSE=1             # Windows, cmd
+   $env:TTTRLIB_VERBOSE = "1"        # Windows, PowerShell

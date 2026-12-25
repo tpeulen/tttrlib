@@ -40,23 +40,24 @@ In this example:
 The source code of this example can be used to build analysis pipelines to mix and match
 different software.
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-32
+.. GENERATED FROM PYTHON SOURCE LINES 25-33
 
 .. code-block:: Python
 
     import os
     from pathlib import Path
     import json
+    import tempfile
     import tttrlib
     import numpy as np
     import pylab as plt
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-34
+.. GENERATED FROM PYTHON SOURCE LINES 34-35
 
 Use TTTRLIB_DATA if set, otherwise fall back to repository layout
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-94
+.. GENERATED FROM PYTHON SOURCE LINES 35-95
 
 .. code-block:: Python
 
@@ -75,7 +76,7 @@ Use TTTRLIB_DATA if set, otherwise fall back to repository layout
             for line in frame:
                 for pixel in line:
                     if pixel.size() < n_min:
-                        idx_del += pixel.tttr_indices
+                        idx_del.extend(pixel.tttr_indices)
         return idx_del
 
 
@@ -90,7 +91,7 @@ Use TTTRLIB_DATA if set, otherwise fall back to repository layout
     d2.header.set_json(json.dumps(header_dict))
 
     # Assign events to the empty / new TTTR container
-    # only selecting pixels with more than 10 photons.
+    # only selecting pixels with 10 photons or more.
     # This selection only serves as an example. Any other selection
     # will also work.
     n_ph_min = 10
@@ -104,7 +105,7 @@ Use TTTRLIB_DATA if set, otherwise fall back to repository layout
     d2.append_events(**events)
 
     # Write the new TTTR container to a file
-    fn_stripped = "o4.ptu"
+    fn_stripped = str(Path(tempfile.mkdtemp()) / "stripped.ptu")
     d2.write(fn_stripped)
 
     # Read the file (to make sure everything worked)
@@ -115,7 +116,7 @@ Use TTTRLIB_DATA if set, otherwise fall back to repository layout
     plt.imshow(clsm_stripped.intensity[0])
     plt.show()
 
-    # The slection worked.
+    # The selection worked.
     plt.hist(clsm_stripped.intensity.flatten(), bins=20, range=(1, 20))
     plt.hist(clsm.intensity.flatten(), bins=20, range=(1, 20))
     plt.show()

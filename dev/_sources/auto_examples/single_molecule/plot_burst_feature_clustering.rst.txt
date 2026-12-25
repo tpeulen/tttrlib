@@ -26,14 +26,14 @@ Two questions recur: *how many populations are there* and *which burst belongs
 to which*. tttrlib ships the two standard answers as compiled kernels, ported
 bit-for-bit from ChiSurf and validated against scikit-learn:
 
-**k-means** (`tttrlib.kmeans`)
+**k-means** (``tttrlib.kmeans``)
     Lloyd's algorithm with greedy k-means++ seeding (2 + ⌊ln k⌋ candidate
     draws per centre, Arthur & Vassilvitskii 2007). The seeding consumes
     *caller-supplied* uniforms, so a fit is reproducible from a stream you own —
     the kernel draws no randomness. From the same seed it lands on the same
     fixed point as scikit-learn's ``KMeans(algorithm="lloyd")`` to 1e-14.
 
-**HDBSCAN** (`tttrlib.hdbscan`, Campello, Moulavi & Sander 2013)
+**HDBSCAN** (``tttrlib.hdbscan``, Campello, Moulavi & Sander 2013)
     Density-based, no ``k``. One call runs the whole pipeline —
     ``core_distances`` → ``mutual_reachability_mst`` →
     ``hdbscan_condensed_tree`` → ``hdbscan_select_clusters`` →

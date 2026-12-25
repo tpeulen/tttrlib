@@ -1,0 +1,1633 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Burst search and burst statistics" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="reference/burst.html" />
+<meta property="og:site_name" content="tttrlib" />
+<meta property="og:description" content="Burst searches, filters, features, variance, 2CDE, recurrence, BurstML, PhotonMLE and the fused burst pipeline. Functions: estimate_n_trials(model, n_photons, m, n_tested), Estimate the number of i..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_reference_burst_895e2d2f.png" />
+<meta property="og:image:alt" content="Burst searches, filters, features, variance, 2CDE, recurrence, BurstML, PhotonMLE and the fused burst pipeline. Functions: estimate_n_trials(model, n_photons, m, n_tested), Estimate the number of i..." />
+<meta name="description" content="Burst searches, filters, features, variance, 2CDE, recurrence, BurstML, PhotonMLE and the fused burst pipeline. Functions: estimate_n_trials(model, n_photons, m, n_tested), Estimate the number of i..." />
+<meta name="twitter:card" content="summary_large_image" />
+
+    <title>Burst search and burst statistics &#8212; tttrlib v0.27.0a1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=7e87338b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/burst';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Accurate FRET and corrections" href="fret.html" />
+    <link rel="prev" title="Data stores and PTO containers" href="tables.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.27.0a1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="core.html">Photon streams, headers, selections, setups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Files and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables.html">Data stores and PTO containers</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Burst search and burst statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fret.html">Accurate FRET and corrections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decay.html">Fluorescence decays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fcs.html">Correlation and fluctuations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hmm.html">Hidden Markov models and kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="imaging.html">Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+</ul>
+</div>
+</nav></div>
+        <div class="sidebar-primary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/burst.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Python API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Burst search and burst statistics</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="burst-search-and-burst-statistics">
+<span id="api-reference-burst"></span><h1>Burst search and burst statistics<a class="headerlink" href="#burst-search-and-burst-statistics" title="Link to this heading">#</a></h1>
+<p>Burst searches, filters, features, variance, 2CDE, recurrence, BurstML, PhotonMLE and the fused burst pipeline.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="simple" id="api-estimate-n-trials">
+<dt><code class="docutils literal notranslate"><span class="pre">estimate_n_trials(model,</span> <span class="pre">n_photons,</span> <span class="pre">m,</span> <span class="pre">n_tested)</span></code></dt><dd><p>Estimate the number of independent trials a search performed.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-li-ma-significance">
+<dt><code class="docutils literal notranslate"><span class="pre">li_ma_significance(n_on,</span> <span class="pre">n_off,</span> <span class="pre">alpha)</span></code></dt><dd><p>Li &amp; Ma (1983) equation (17) on/off significance.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-log-gamma-p">
+<dt><code class="docutils literal notranslate"><span class="pre">log_gamma_p(a,</span> <span class="pre">x)</span></code></dt><dd><p>Natural log of the regularized lower incomplete gamma <span class="math notranslate nohighlight">\(P(a, x)\)</span>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-log-p-to-sigma">
+<dt><code class="docutils literal notranslate"><span class="pre">log_p_to_sigma(log_p)</span></code></dt><dd><p>Convert a log p-value to an equivalent one-sided Gaussian sigma.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-log-poisson-upper-tail">
+<dt><code class="docutils literal notranslate"><span class="pre">log_poisson_upper_tail(k,</span> <span class="pre">mu)</span></code></dt><dd><p><span class="math notranslate nohighlight">\(\ln P(K \ge k)\)</span> for <span class="math notranslate nohighlight">\(K \sim \mathrm{Poisson}(\mu)\)</span>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-max-tree-1d">
+<dt><code class="docutils literal notranslate"><span class="pre">max_tree_1d(levels)</span></code></dt><dd><p>Component tree of a signal, one row <code class="docutils literal notranslate"><span class="pre">[level,</span> <span class="pre">lo,</span> <span class="pre">hi,</span> <span class="pre">parent]</span></code> per node.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pair-statistics">
+<dt><code class="docutils literal notranslate"><span class="pre">pair_statistics(burst_times,</span> <span class="pre">edges,</span> <span class="pre">edge_correction=True)</span></code></dt><dd><p>Counted and expected burst pairs per lag bin.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-poisson-significance">
+<dt><code class="docutils literal notranslate"><span class="pre">poisson_significance(k,</span> <span class="pre">mu)</span></code></dt><dd><p>Exact Poisson significance of k counts against mu expected.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-recurrence-efficiencies">
+<dt><code class="docutils literal notranslate"><span class="pre">recurrence_efficiencies(burst_times,</span> <span class="pre">efficiencies,</span> <span class="pre">e_min,</span> <span class="pre">e_max,</span> <span class="pre">dt_min,</span> <span class="pre">dt_max)</span></code></dt><dd><p>FRET efficiencies of bursts recurring after an initial sub-population.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-register-photon-mle-model">
+<dt><code class="docutils literal notranslate"><span class="pre">register_photon_mle_model()</span></code></dt><dd><p>Register the <code class="docutils literal notranslate"><span class="pre">PhotonMLE</span></code> decay-model adapter and its descriptor.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-same-molecule-probability">
+<dt><code class="docutils literal notranslate"><span class="pre">same_molecule_probability(burst_times,</span> <span class="pre">tau_min=1e-3,</span> <span class="pre">tau_max=1.0,</span> <span class="pre">n_bins=50,</span> <span class="pre">edge_correction=True)</span></code></dt><dd><p>Same-molecule probability P_same(tau) = 1 - 1/G(tau).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-sigma-for-false-alarm-rate">
+<dt><code class="docutils literal notranslate"><span class="pre">sigma_for_false_alarm_rate(far_per_second,</span> <span class="pre">acquisition_seconds,</span> <span class="pre">n_trials)</span></code></dt><dd><p>Detection threshold in sigma for a target false-alarm rate.</p>
+</dd>
+</dl>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-burstfeature"><span class="std std-ref">BurstFeature</span></a></p></td>
+<td><p>Base class for per-burst features.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-burstfeatureextractor"><span class="std std-ref">BurstFeatureExtractor</span></a></p></td>
+<td><p>Size, duration, rate and photons per channel of the bursts of a …</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-burstfilter"><span class="std std-ref">BurstFilter</span></a></p></td>
+<td><p>Burst analysis and filtering class for <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-burstml"><span class="std std-ref">BurstML</span></a></p></td>
+<td><p>Maximum-likelihood analysis of single-molecule FRET bursts from freely …</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-burstmlfitresult"><span class="std std-ref">BurstMLFitResult</span></a></p></td>
+<td><p>Fit result returned by <code class="docutils literal notranslate"><span class="pre">BurstML::fit()</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-burstpipeline"><span class="std std-ref">BurstPipeline</span></a></p></td>
+<td><p>The fused burst pipeline; see the file header.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-burstpipelineresult"><span class="std std-ref">BurstPipelineResult</span></a></p></td>
+<td><p>Columns produced by a <code class="docutils literal notranslate"><span class="pre">BurstPipeline</span></code> run, owned here.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-burstvariance"><span class="std std-ref">BurstVariance</span></a></p></td>
+<td><p>Sub-burst variance of a two-stream photon ratio — the engine behind BVA …</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-photonmle"><span class="std std-ref">PhotonMLE</span></a></p></td>
+<td><p>Photon-by-photon micro-time maximum-likelihood fit of bursts (lifetime, …</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-photonmleresult"><span class="std std-ref">PhotonMLEResult</span></a></p></td>
+<td><p>Per-burst results of a <code class="docutils literal notranslate"><span class="pre">PhotonMLE</span></code> batch, one column per quantity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-strictbackground"><span class="std std-ref">StrictBackground</span></a></p></td>
+<td><p>The strict background selection, kept so the caller can tighten it.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-strictbackgroundresult"><span class="std std-ref">StrictBackgroundResult</span></a></p></td>
+<td><p>Result of the strict background-photon selection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-twocde"><span class="std std-ref">TwoCDE</span></a></p></td>
+<td><p>Two-Channel <code class="docutils literal notranslate"><span class="pre">Kernel</span></code> Density Estimator dynamics features (2CDE).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="burstfeature">
+<span id="api-burstfeature"></span><h3>BurstFeature<a class="headerlink" href="#burstfeature" title="Link to this heading">#</a></h3>
+<p>Base class for per-burst features.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GAUSSIAN</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LAPLACE</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_alternation_offset</span></code>()</p></td>
+<td><p>Alternation offset in macro-time ticks.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_alternation_period</span></code>()</p></td>
+<td><p>Alternation period in macro-time ticks (0 when none is set).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_result</span></code>()</p></td>
+<td><p>Primary per-burst feature result (one value per burst; NaN where undefined).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TTTR</span></code> photon stream the burst indices refer to.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">result</span></code></p></td>
+<td><p>Per-burst feature result as a NumPy array (NaN where undefined).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_alternation</span></code>()</p></td>
+<td><p>The µs-ALEX alternation the macro-phase windows refer to.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_stream</span></code>()</p></td>
+<td><p>Define (or redefine) a named photon stream.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_stream_channel_ranges</span></code>()</p></td>
+<td><p>Apply detector-specific inclusive micro-time gates to a stream. The gates intersect the stream’s excitation windows. A channel without gates (or given an empty list) accepts all micro times. Redefining the stream clears its detector gates; define the stream before setting them.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1BurstFeature.html">C++ page of BurstFeature</a></p>
+</section>
+<section id="burstfeatureextractor">
+<span id="api-burstfeatureextractor"></span><h3>BurstFeatureExtractor<a class="headerlink" href="#burstfeatureextractor" title="Link to this heading">#</a></h3>
+<p>Size, duration, rate and photons per channel of the bursts of a <code class="docutils literal notranslate"><span class="pre">BurstFilter</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">burst_properties</span></code></p></td>
+<td><p>Return per-burst properties as a NumPy structured array. Fields: - start (int64): start index - stop (int64): stop index - size (int64): number of photons (counts) - duration (float64): duration in seconds - count_rate (float64): photons per second</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">channel_indices</span></code>()</p></td>
+<td><p>Return a dict[str, list[list[int64]]] with per-channel photon indices per burst. Indices are ragged lists of lists. Uses the JSON path to avoid SWIG map proxy differences.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">channel_photons</span></code>()</p></td>
+<td><p>Return a dict[str, np.ndarray[int64]] with per-burst photon counts per channel. Counts are integers. Uses the JSON path to avoid SWIG map proxy differences.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fret_efficiencies</span></code></p></td>
+<td><p>Return FRET efficiencies as a NumPy array of shape (n_bursts,).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_channel_indices</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_channel_photons</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_properties</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_fret_efficiencies</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">json</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_dict</span></code>()</p></td>
+<td><p>Return BurstFeatureExtractor data as a Python dict parsed from JSON string. This keeps the interop boundary to C++ as JSON strings while giving convenient Python access to the content.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json_string</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1BurstFeatureExtractor.html">C++ page of BurstFeatureExtractor</a></p>
+</section>
+<section id="burstfilter">
+<span id="api-burstfilter"></span><h3>BurstFilter<a class="headerlink" href="#burstfilter" title="Link to this heading">#</a></h3>
+<p>Burst analysis and filtering class for <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_channel</span></code>()</p></td>
+<td><p>Add a channel definition.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_channel_from_dict</span></code>()</p></td>
+<td><p>Add a channel from a dictionary specification</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply_mask</span></code>()</p></td>
+<td><p>Apply a <code class="docutils literal notranslate"><span class="pre">TTTRMask</span></code> to filter bursts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">burst_properties</span></code></p></td>
+<td><p>Get all burst properties as a structured NumPy array.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bursts_from_mask</span></code>()</p></td>
+<td><p>Intervals of consecutive selected photons in a boolean mask.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear_channels</span></code>()</p></td>
+<td><p>Clear all channels.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clear_filters</span></code>()</p></td>
+<td><p>Clear all applied filters and reset to raw bursts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear_photon_mask</span></code>()</p></td>
+<td><p>Clear the photon mask.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">create_burst_mask</span></code>()</p></td>
+<td><p>Create a burst mask from detected bursts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">estimate_background</span></code>()</p></td>
+<td><p>Estimate background rates.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">filter_by_background</span></code>()</p></td>
+<td><p>Filter bursts by background ratio and return as NumPy-compatible arrays.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">filter_by_duration</span></code>()</p></td>
+<td><p>Filter bursts by duration and return as NumPy-compatible arrays.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">filter_by_size</span></code>()</p></td>
+<td><p>Filter bursts by size and return as NumPy-compatible arrays.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">find_bursts</span></code>()</p></td>
+<td><p>Find bursts and return as NumPy-compatible arrays.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_dict</span></code>()</p></td>
+<td><p>Load parameters from Python dict.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_json</span></code>()</p></td>
+<td><p>Load burst parameters from JSON.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_json_string</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_all_burst_properties</span></code>()</p></td>
+<td><p>Get all burst properties as a matrix.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_channel_indices</span></code>()</p></td>
+<td><p>Get photon indices for each channel in a burst.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_channel_indices_dict</span></code>()</p></td>
+<td><p>Get photon indices for each channel in a specific burst</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_channel_photons</span></code>()</p></td>
+<td><p>Get photon counts for each channel in a burst.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_channel_photons_dict</span></code>()</p></td>
+<td><p>Get photon counts for each channel in a specific burst</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_count</span></code>()</p></td>
+<td><p>Get the number of detected bursts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_indices</span></code>()</p></td>
+<td><p>Get the current (filtered) bursts as an interleaved index vector <code class="docutils literal notranslate"><span class="pre">[s0,e0,s1,e1,...]</span></code> for use by BVA / <code class="docutils literal notranslate"><span class="pre">HMM</span></code> and other C++ callers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_mask</span></code>()</p></td>
+<td><p>Get the current burst mask.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_photons</span></code>()</p></td>
+<td><p>Create <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object containing only photons from selected bursts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_properties</span></code>()</p></td>
+<td><p>Get burst properties (size, duration, count rate, etc.).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_bursts</span></code>()</p></td>
+<td><p>Get detected bursts as NumPy-compatible arrays.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_channel</span></code>()</p></td>
+<td><p>Get a channel by name.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_channel_count</span></code>()</p></td>
+<td><p>Get number of defined channels.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_channel_names</span></code>()</p></td>
+<td><p>Get all channel names.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_channels_as_json</span></code>()</p></td>
+<td><p>Get channels as JSON string.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_photon_mask</span></code>()</p></td>
+<td><p>Get the current photon mask.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
+<td><p>Get the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data the bursts refer to.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_photon_mask</span></code>()</p></td>
+<td><p>Check if photon mask is set.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_raw_bursts</span></code></p></td>
+<td><p>Check if raw bursts are available.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">json</span></code></p></td>
+<td><p>JSON string representation of the BurstFilter parameters/state.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">load_channels_from_json</span></code>()</p></td>
+<td><p>Load channels from JSON string.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">load_channels_from_json_dict</span></code>()</p></td>
+<td><p>Load channels from a list of dictionaries</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">load_parameters</span></code>()</p></td>
+<td><p>Load parameters from a JSON file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">merge_bursts</span></code>()</p></td>
+<td><p>Merge bursts and return as NumPy-compatible arrays.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reapply_filters</span></code>()</p></td>
+<td><p>Reapply all filters with current parameters to raw bursts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">remove_channel</span></code>()</p></td>
+<td><p>Remove a channel by name.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reset_to_raw_bursts</span></code>()</p></td>
+<td><p>Reset to raw (unfiltered) bursts, undoing all filtering.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">save_parameters</span></code>()</p></td>
+<td><p>Save parameters to a JSON file.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_background_parameters</span></code>()</p></td>
+<td><p>Set background estimation parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_burst_mask</span></code>()</p></td>
+<td><p>Set a burst mask.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_burst_parameters</span></code>()</p></td>
+<td><p>Set burst search parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_photon_mask</span></code>()</p></td>
+<td><p>Set photon mask for pre-filtering (channel, microtime, etc).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_dict</span></code>()</p></td>
+<td><p>Parse JSON string to Python dict.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
+<td><p>Serialize burst parameters to JSON.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json_string</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1BurstFilter.html">C++ page of BurstFilter</a></p>
+</section>
+<section id="burstml">
+<span id="api-burstml"></span><h3>BurstML<a class="headerlink" href="#burstml" title="Link to this heading">#</a></h3>
+<p>Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (FRET_burstML, Gopich, Kim &amp; Chung 2023).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clear_microtime_emissions</span></code>()</p></td>
+<td><p>Restore the original colour-only photon observations.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit</span></code>()</p></td>
+<td><p>Fit burst data to recover parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_jmax</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_colours</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_states</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_th</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_qmax</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_t_th</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_bursts</span></code>()</p></td>
+<td><p>Number of bursts currently loaded.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_photons</span></code>()</p></td>
+<td><p>Total photon count across all bursts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">neg_log_likelihood</span></code>()</p></td>
+<td><p>Evaluate negative log-likelihood for a given parameter set. Exposed for testing and manual optimisation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_bursts</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_burst_data</span></code>()</p></td>
+<td><p>Photon data for a set of bursts. All bursts concatenated.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_jmax</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_microtime_emissions</span></code>()</p></td>
+<td><p>Attach micro-time emission probabilities to the loaded photons.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_n_colours</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_n_states</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_n_th</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_qmax</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_t_th</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1BurstML.html">C++ page of BurstML</a></p>
+</section>
+<section id="burstmlfitresult">
+<span id="api-burstmlfitresult"></span><h3>BurstMLFitResult<a class="headerlink" href="#burstmlfitresult" title="Link to this heading">#</a></h3>
+<p>Fit result returned by <code class="docutils literal notranslate"><span class="pre">BurstML::fit()</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bic</span></code></p></td>
+<td><p>Bayesian Information Criterion.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">errors</span></code></p></td>
+<td><p>parameter uncertainties (from Hessian)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">iterations</span></code></p></td>
+<td><p>optimiser iterations</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code></p></td>
+<td><p>maximised log-likelihood</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">params</span></code></p></td>
+<td><p>fitted parameters (physical)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
+<td><p>convergence code (2,3=converged, 0=maxiter)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1BurstMLFitResult.html">C++ page of BurstMLFitResult</a></p>
+</section>
+<section id="burstpipeline">
+<span id="api-burstpipeline"></span><h3>BurstPipeline<a class="headerlink" href="#burstpipeline" title="Link to this heading">#</a></h3>
+<p>The fused burst pipeline; see the file header.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calls</span></code>()</p></td>
+<td><p>Number of calls into this object (<code class="docutils literal notranslate"><span class="pre">run</span></code>, <code class="docutils literal notranslate"><span class="pre">decays</span></code>, <code class="docutils literal notranslate"><span class="pre">fit</span></code>,…), for crossing counts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cancel</span></code>()</p></td>
+<td><p>Ask a running call to stop at the next chunk.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">config</span></code>()</p></td>
+<td><p>The configuration, as given.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decays</span></code>()</p></td>
+<td><p>The decays of given bursts, without a search.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit</span></code>()</p></td>
+<td><p>Fit the CSR decays of <code class="docutils literal notranslate"><span class="pre">result</span></code> in place and add the fit columns to it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">photon_mle</span></code>()</p></td>
+<td><p>Photon-by-photon micro-time ML fits (<code class="docutils literal notranslate"><span class="pre">PhotonMLE</span></code>) of the bursts of <code class="docutils literal notranslate"><span class="pre">result</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon_mle_fit23_compatible</span></code>()</p></td>
+<td><p>Whether <code class="docutils literal notranslate"><span class="pre">photon_mle</span></code> supports the exact fit23 compatibility fallback.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">progress_bursts</span></code>()</p></td>
+<td><p>Bursts finished so far.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">progress_fits</span></code>()</p></td>
+<td><p>Bursts fitted so far (all fitted detectors of a burst count as one).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">progress_photons</span></code>()</p></td>
+<td><p>Photons the current or last call has read.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">progress_total</span></code>()</p></td>
+<td><p>Photons of the measurement the current or last call reads.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run</span></code>()</p></td>
+<td><p>Search, select, summarise and histogram <code class="docutils literal notranslate"><span class="pre">tttr</span></code>; fits too when <code class="docutils literal notranslate"><span class="pre">fits</span></code> is set.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_burst_backgrounds</span></code>()</p></td>
+<td><p>One background pattern per burst for fit entry <code class="docutils literal notranslate"><span class="pre">fit_index</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1BurstPipeline.html">C++ page of BurstPipeline</a></p>
+</section>
+<section id="burstpipelineresult">
+<span id="api-burstpipelineresult"></span><h3>BurstPipelineResult<a class="headerlink" href="#burstpipelineresult" title="Link to this heading">#</a></h3>
+<p>Columns produced by a <code class="docutils literal notranslate"><span class="pre">BurstPipeline</span></code> run, owned here.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cancelled</span></code>()</p></td>
+<td><p>True when the run was stopped by <code class="docutils literal notranslate"><span class="pre">BurstPipeline::cancel()</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">column_names</span></code>()</p></td>
+<td><p>Names of every scalar column, float64 ones first.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">column_view</span></code>()</p></td>
+<td><p>Zero-copy view of the column *name* (float64 or int64).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">columns</span></code>()</p></td>
+<td><p>Every column as <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">view}</span></code>; no data is copied.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decay_group_channels</span></code>()</p></td>
+<td><p>Channels of decay group <code class="docutils literal notranslate"><span class="pre">g</span></code>, in the detector’s order (P at even, S at odd positions).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decay_group_name</span></code>()</p></td>
+<td><p>Name of decay group <code class="docutils literal notranslate"><span class="pre">g:</span></code> the first detector that uses its channel list.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decay_group_of</span></code>()</p></td>
+<td><p>Index of the decay group of detector <code class="docutils literal notranslate"><span class="pre">name</span></code>, or -1.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decay_n_bins</span></code>()</p></td>
+<td><p>Bins per polarisation of decay group <code class="docutils literal notranslate"><span class="pre">g</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decay_sum</span></code>()</p></td>
+<td><p>Summed decay of every burst, <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">n_bins</span></code> int64 (zero-copy).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decays</span></code>()</p></td>
+<td><p>CSR decays of decay group *group* (an index or a detector name).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dense_decays</span></code>()</p></td>
+<td><p>The CSR decays of *group* as a dense <code class="docutils literal notranslate"><span class="pre">(n_rows,</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">n_bins)</span></code> int64 matrix.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_column</span></code>()</p></td>
+<td><p>Whether a float64 column of that name exists.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_index_column</span></code>()</p></td>
+<td><p>Whether an int64 column of that name exists.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">histogram_channels</span></code>()</p></td>
+<td><p>Routing channels of the rows of <code class="docutils literal notranslate"><span class="pre">outside_histogram</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">histogram_length</span></code>()</p></td>
+<td><p>Bins per row of <code class="docutils literal notranslate"><span class="pre">outside_histogram</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bursts</span></code>()</p></td>
+<td><p>Number of bursts (rows of every burst column).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_decay_groups</span></code>()</p></td>
+<td><p>Number of decay groups (one per distinct detector channel list).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outside_histogram</span></code>()</p></td>
+<td><p>Raw micro-time histogram of the photons outside every burst.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stats</span></code>()</p></td>
+<td><p>Timing, counts and sizes of the run (<code class="docutils literal notranslate"><span class="pre">stats_json</span></code> parsed).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stats_json</span></code>()</p></td>
+<td><p>Timing, sizes and counters of the run, as JSON.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1BurstPipelineResult.html">C++ page of BurstPipelineResult</a></p>
+</section>
+<section id="burstvariance">
+<span id="api-burstvariance"></span><h3>BurstVariance<a class="headerlink" href="#burstvariance" title="Link to this heading">#</a></h3>
+<p>Sub-burst variance of a two-stream photon ratio — the engine behind BVA and SVA.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANISOTROPY</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PHOTONS</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RATIO</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TIME</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chi2</span></code></p></td>
+<td><p>Per-burst binomial chi-square (NaN: untested or pooled ratio 0 or 1).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">classify</span></code>()</p></td>
+<td><p>1 where sd &lt;= bound, 0 where sd &gt; bound, -1 where either is not finite.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute</span></code>()</p></td>
+<td><p>Slice every burst and reduce its slices.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_bursts</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_chi2</span></code>()</p></td>
+<td><p>Binomial chi-square per burst (NaN: untested, or pooled ratio 0 or 1).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_mean</span></code>()</p></td>
+<td><p>Mean of the slice statistic per burst (NaN: untested); alias of::get_result.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_mean_slice_photons</span></code>()</p></td>
+<td><p>Mean photon number of the counted slices per burst (NaN: untested).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_slices</span></code>()</p></td>
+<td><p>Counted slices per burst.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_pooled_statistic</span></code>()</p></td>
+<td><p>The statistic of the pooled counts per burst (the ratio itself for::RATIO; NaN: untested).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_ratio</span></code>()</p></td>
+<td><p>Pooled ratio sum n_A / sum N per burst (NaN: untested).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_sd</span></code>()</p></td>
+<td><p>SD of the slice statistic per burst (NaN: untested).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_slice_a</span></code>()</p></td>
+<td><p>Stream-A photon number of every counted slice (aligned with::get_slice_photons).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_slice_duration</span></code>()</p></td>
+<td><p>Duration of every counted slice in time-axis units: last minus first photon of a photon slice, the window length of a time window (aligned with::get_slice_photons).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_slice_owner</span></code>()</p></td>
+<td><p>Burst index of every counted slice (aligned with::get_slice_photons).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_slice_photons</span></code>()</p></td>
+<td><p>Photon number of every counted slice of every tested burst, in burst order.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tested</span></code>()</p></td>
+<td><p>1 where a burst is tested (<code class="docutils literal notranslate"><span class="pre">min_slices</span></code> counted slices), else 0.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mean</span></code></p></td>
+<td><p>Per-burst mean of the slice ratios (NaN: untested).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mean_slice_photons</span></code></p></td>
+<td><p>Mean photon number of the counted slices per burst (NaN: untested).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_slices</span></code></p></td>
+<td><p>Counted slices per burst.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pooled</span></code></p></td>
+<td><p>Per-burst statistic of the pooled counts (NaN: untested).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ratio</span></code></p></td>
+<td><p>Per-burst pooled ratio sum n_A / sum N (NaN: untested).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sd</span></code></p></td>
+<td><p>Per-burst SD of the slice ratios (NaN: untested).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_masks</span></code>()</p></td>
+<td><p>Per-photon stream membership instead of channel/micro-time streams.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_statistic</span></code>()</p></td>
+<td><p>The slice statistic:::RATIO (default) or::ANISOTROPY of A = parallel and B = perpendicular photons with the G factor and the l1, l2 polarisation mixing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_stream_a</span></code>()</p></td>
+<td><p>The numerator stream A of the ratio n_A / (n_A + n_B).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_stream_b</span></code>()</p></td>
+<td><p>The complement stream B of the ratio n_A / (n_A + n_B).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_time_axis</span></code>()</p></td>
+<td><p>Slice on this per-photon time axis instead of the macro times.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shot_noise_sd</span></code>()</p></td>
+<td><p>Shot-noise SD of a static ratio: sqrt(phi * p (1 - p) / n), elementwise.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slice_a</span></code></p></td>
+<td><p>Stream-A photon number of every counted slice.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slice_duration</span></code></p></td>
+<td><p>Duration of every counted slice in time-axis units.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slice_owner</span></code></p></td>
+<td><p>Burst index of every counted slice.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slice_photons</span></code></p></td>
+<td><p>Photon number of every counted slice of the tested bursts, in burst order.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">static_bound</span></code>()</p></td>
+<td><p>Per-burst static bound: quantile of the slice SD of a simulated static molecule.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tested</span></code></p></td>
+<td><p>True where a burst has <code class="docutils literal notranslate"><span class="pre">min_slices</span></code> counted slices.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transform</span></code>()</p></td>
+<td><p>The statistic of n_A out of n photons (the configured transform).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1BurstVariance.html">C++ page of BurstVariance</a></p>
+</section>
+<section id="photonmle">
+<span id="api-photonmle"></span><h3>PhotonMLE<a class="headerlink" href="#photonmle" title="Link to this heading">#</a></h3>
+<p>Photon-by-photon micro-time maximum-likelihood fit of bursts (lifetime, rotation, background fraction, scatter), one detector per object.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit23_objective</span></code>()</p></td>
+<td><p>Log-likelihood of one burst at <code class="docutils literal notranslate"><span class="pre">params</span> <span class="pre">=</span> <span class="pre">[tau,</span> <span class="pre">gamma,</span> <span class="pre">r0,</span> <span class="pre">rho,</span> <span class="pre">sigma]</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_csr</span></code>()</p></td>
+<td><p>Fit CSR decay rows; optional burst durations (ms, one per row) for the background count prior.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit_photons</span></code>()</p></td>
+<td><p>Fit bursts; optional durations are in milliseconds.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_tttr</span></code>()</p></td>
+<td><p>Fit bursts read from a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> in place: burst <code class="docutils literal notranslate"><span class="pre">b</span></code> is photons <code class="docutils literal notranslate"><span class="pre">[first[b],</span> <span class="pre">last[b]]</span></code> (inclusive), classified by <code class="docutils literal notranslate"><span class="pre">channels</span></code>. No copy.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">info</span></code>()</p></td>
+<td><p>The resolved configuration and table geometry, as a dict.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">info_json</span></code>()</p></td>
+<td><p>The resolved configuration and table geometry, as JSON.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">irf_fwhm</span></code>()</p></td>
+<td><p>The IRF’s full width at half maximum, ns.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon_log_prob</span></code>()</p></td>
+<td><p>Per-photon log-probability at <code class="docutils literal notranslate"><span class="pre">params</span></code> (<code class="docutils literal notranslate"><span class="pre">-inf</span></code> -free: a photon outside the windows gets NaN). For combining with a macro-time model (<code class="docutils literal notranslate"><span class="pre">BurstML</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">table_bytes</span></code>()</p></td>
+<td><p>Bytes of the table.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table_du</span></code>()</p></td>
+<td><p>Spacing of the <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">k</span></code> grid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">table_nodes</span></code>()</p></td>
+<td><p>Nodes of the <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">k</span></code> grid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table_seconds</span></code>()</p></td>
+<td><p>Seconds the table took to build.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">table_step</span></code>()</p></td>
+<td><p>IRF bins per table cell (the coarsening <code class="docutils literal notranslate"><span class="pre">m</span></code>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1PhotonMLE.html">C++ page of PhotonMLE</a></p>
+</section>
+<section id="photonmleresult">
+<span id="api-photonmleresult"></span><h3>PhotonMLEResult<a class="headerlink" href="#photonmleresult" title="Link to this heading">#</a></h3>
+<p>Per-burst results of a <code class="docutils literal notranslate"><span class="pre">PhotonMLE</span></code> batch, one column per quantity.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">column_names</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">column_view</span></code>()</p></td>
+<td><p>Zero-copy view of the column *name* (float64 or int64); keeps this result alive.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">columns</span></code>()</p></td>
+<td><p>Every column as <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">view}</span></code>; nothing is copied.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_column</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_index_column</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bursts</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stats_json</span></code>()</p></td>
+<td><p>Wall seconds of the batch, threads used, and table use, as JSON.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1PhotonMLEResult.html">C++ page of PhotonMLEResult</a></p>
+</section>
+<section id="strictbackground">
+<span id="api-strictbackground"></span><h3>StrictBackground<a class="headerlink" href="#strictbackground" title="Link to this heading">#</a></h3>
+<p>The strict background selection, kept so the caller can tighten it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">factor</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(m</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">/</span> <span class="pre">Gamma(m</span> <span class="pre">-</span> <span class="pre">1).quantile(false_alarm)</span></code>: rate to threshold factor.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gap_rate</span></code>()</p></td>
+<td><p>Rate (kHz) from the gaps inside the current selection, or <code class="docutils literal notranslate"><span class="pre">fallback</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">keep_at</span></code>()</p></td>
+<td><p>The selection at local-rate threshold <code class="docutils literal notranslate"><span class="pre">threshold_khz</span></code> (kHz).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rate_scale_at</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rate_scale</span></code> of the current selection at <code class="docutils literal notranslate"><span class="pre">rate_khz</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select</span></code>()</p></td>
+<td><p>Run the iteration; returns the selection it settled on.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1StrictBackground.html">C++ page of StrictBackground</a></p>
+</section>
+<section id="strictbackgroundresult">
+<span id="api-strictbackgroundresult"></span><h3>StrictBackgroundResult<a class="headerlink" href="#strictbackgroundresult" title="Link to this heading">#</a></h3>
+<p>Result of the strict background-photon selection.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">histogram</span></code></p></td>
+<td><p>Kept-photon micro-time histograms, <code class="docutils literal notranslate"><span class="pre">(len(histogram_channels()),</span> <span class="pre">length)</span></code> int64 view.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">histogram_channels</span></code>()</p></td>
+<td><p>Routing channels of the histogram rows.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inner_gaps</span></code></p></td>
+<td><p>Gaps (between consecutive kept selected photons) behind the last rate.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">iterations</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">length</span></code></p></td>
+<td><p>Bins per histogram row (raw micro-time channels).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">photons</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rate_khz</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rate_scale</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seconds</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">selected_photons</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">threshold_khz</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">total_seconds</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structtttrlib_1_1StrictBackgroundResult.html">C++ page of StrictBackgroundResult</a></p>
+</section>
+<section id="twocde">
+<span id="api-twocde"></span><h3>TwoCDE<a class="headerlink" href="#twocde" title="Link to this heading">#</a></h3>
+<p>Two-Channel <code class="docutils literal notranslate"><span class="pre">Kernel</span></code> Density Estimator dynamics features (2CDE).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ALEX_2CDE</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FRET_2CDE</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute</span></code>()</p></td>
+<td><p>Compute the per-burst 2CDE feature value into::get_result.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_bursts</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">excitation_separated</span></code>()</p></td>
+<td><p>Whether the donor- and acceptor-excitation streams are separated by excitation: both carry micro-time windows (PIE) and none of one overlaps one of the other, or an alternation period is set and both carry macro-phase windows (µs-ALEX) that do not overlap. Detector channels alone do not separate excitation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_two_cde</span></code>()</p></td>
+<td><p>Per-burst 2CDE value (alias of::get_result).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_acceptor</span></code>()</p></td>
+<td><p>FRET-2CDE acceptor stream: acceptor detector(s) under donor excitation (DexAem). <code class="docutils literal notranslate"><span class="pre">micro_time_ranges</span></code>: inclusive PIE windows; <code class="docutils literal notranslate"><span class="pre">macro_phase_ranges</span></code>: µs-ALEX phase windows [start, stop) in macro ticks (needs::set_alternation).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_acceptor_excitation</span></code>()</p></td>
+<td><p>ALEX-2CDE acceptor-excitation stream: acceptor detector(s) under acceptor excitation (AexAem). <code class="docutils literal notranslate"><span class="pre">micro_time_ranges</span></code>: inclusive PIE windows; <code class="docutils literal notranslate"><span class="pre">macro_phase_ranges</span></code>: µs-ALEX phase windows [start, stop) in macro ticks (needs::set_alternation).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_donor</span></code>()</p></td>
+<td><p>FRET-2CDE donor stream: donor detector(s) under donor excitation (DexDem). <code class="docutils literal notranslate"><span class="pre">micro_time_ranges</span></code>: inclusive PIE windows; <code class="docutils literal notranslate"><span class="pre">macro_phase_ranges</span></code>: µs-ALEX phase windows [start, stop) in macro ticks (needs::set_alternation).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_donor_excitation</span></code>()</p></td>
+<td><p>ALEX-2CDE donor-excitation stream: every detector under donor excitation (DexDem + DexAem). <code class="docutils literal notranslate"><span class="pre">micro_time_ranges</span></code>: inclusive PIE windows; <code class="docutils literal notranslate"><span class="pre">macro_phase_ranges</span></code>: µs-ALEX phase windows [start, stop) in macro ticks (needs::set_alternation).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">two_cde</span></code></p></td>
+<td><p>Per-burst 2CDE value as a NumPy array (NaN where undefined).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1TwoCDE.html">C++ page of TwoCDE</a></p>
+</section>
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">BURST_COLUMN_HINTS</span></code>, <code class="docutils literal notranslate"><span class="pre">BURST_DETECTOR_ROLE_WORDS</span></code>, <code class="docutils literal notranslate"><span class="pre">SignificanceMode_kGaussian</span></code>, <code class="docutils literal notranslate"><span class="pre">SignificanceMode_kLiMa</span></code>, <code class="docutils literal notranslate"><span class="pre">SignificanceMode_kPoisson</span></code>, <code class="docutils literal notranslate"><span class="pre">TrialsModel_kIndependentWindows</span></code>, <code class="docutils literal notranslate"><span class="pre">TrialsModel_kTestedComponents</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tables.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Data stores and PTO containers</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="fret.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Accurate FRET and corrections</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#burstfeature">BurstFeature</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#burstfeatureextractor">BurstFeatureExtractor</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#burstfilter">BurstFilter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#burstml">BurstML</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#burstmlfitresult">BurstMLFitResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#burstpipeline">BurstPipeline</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#burstpipelineresult">BurstPipelineResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#burstvariance">BurstVariance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#photonmle">PhotonMLE</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#photonmleresult">PhotonMLEResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strictbackground">StrictBackground</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strictbackgroundresult">StrictBackgroundResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#twocde">TwoCDE</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/burst.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

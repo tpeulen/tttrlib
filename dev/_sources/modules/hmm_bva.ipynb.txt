@@ -6,15 +6,13 @@
    "source": [
     "# Dynamic FRET: HMM and BVA\n",
     "\n",
-    ".. _hmm_bva_notebook:\n",
-    "\n",
     "This notebook demonstrates the two tttrlib tools for **sub-burst FRET dynamics**\n",
     "on *simulated* data (no data files needed):\n",
     "\n",
-    "* :class:`~tttrlib.HMM` — a photon-by-photon Hidden Markov Model that infers the\n",
+    "* `HMM` — a photon-by-photon Hidden Markov Model that infers the\n",
     "  number of hidden FRET states, their emission (FRET) values and the transition\n",
     "  rates between them.\n",
-    "* :class:`~tttrlib.BVA` — Burst Variance Analysis, a model-free test that\n",
+    "* `BurstVariance` — burst variance analysis (BVA), a model-free test that\n",
     "  separates static from dynamic species by comparing the per-burst spread of the\n",
     "  proximity ratio against the shot-noise limit.\n"
    ]
@@ -40,8 +38,8 @@
     "\n",
     "We build a ground-truth HMM with two hidden states (a low-FRET and a\n",
     "high-FRET conformation) that slowly interconvert, then generate photon streams\n",
-    "along random burst time axes with :func:`HMM.simulate_bursts`. Stream ``0`` is\n",
-    "the donor channel, stream ``1`` the acceptor.\n"
+    "along random burst time axes with `HMM.simulate_bursts`. Stream `0` is\n",
+    "the donor channel, stream `1` the acceptor.\n"
    ]
   },
   {
@@ -134,7 +132,7 @@
    "source": [
     "## Burst Variance Analysis\n",
     "\n",
-    "BVA needs a :class:`~tttrlib.TTTR` photon stream. We build one in memory with two\n",
+    "The analysis needs a `TTTR` photon stream. We build one in memory with two\n",
     "channels (0 = donor, 1 = acceptor): a set of **static** bursts at a constant\n",
     "proximity ratio and a set of **dynamic** bursts that switch between low and high\n",
     "FRET within the burst. BVA should place the static bursts on the shot-noise line\n",
@@ -155,11 +153,11 @@
     "        for c in ch:\n",
     "            t += 1; macro.append(t); chan.append(int(c))\n",
     "        t += 1_000_000  # dark gap between bursts\n",
-    "        bounds.append((start, len(macro)))\n",
+    "        bounds.append((start, len(macro) - 1))\n",
     "    d = tttrlib.TTTR()\n",
     "    d.append_events(np.asarray(macro, np.uint64), np.zeros(len(macro), np.uint16),\n",
     "                    np.asarray(chan, np.int8), np.zeros(len(macro), np.int8), False, 0)\n",
-    "    return d, np.asarray(bounds, np.int64)  # (n, 2) [start, stop]\n",
+    "    return d, np.asarray(bounds, np.int64)  # (n, 2): first and last photon\n",
     "\n",
     "n_slice = 5\n",
     "static = [(rng.random(400) < 0.5).astype(int) for _ in range(200)]\n",
@@ -169,9 +167,12 @@
     "res = {}\n",
     "for name, b in [('static', static), ('dynamic', dynamic)]:\n",
     "    d, bounds = build_tttr(b)\n",
-    "    bva = tttrlib.BVA(d); bva.set_donor([0]); bva.set_acceptor([1])\n",
-    "    bva.compute(bounds, n_slice)   # positional: (n, 2) bursts, photons/slice\n",
-    "    res[name] = (bva.proximity_ratio_mean, bva.proximity_ratio_std)\n"
+    "    bva = tttrlib.BurstVariance(d)\n",
+    "    bva.set_stream_a([1]); bva.set_stream_b([0])    # acceptor, donor\n",
+    "    bva.compute(bounds, bva.PHOTONS, n_slice)\n",
+    "    res[name] = (bva.mean, bva.sd)\n",
+    "    static_share = np.mean(tttrlib.BurstVariance.classify(bva.sd, bva.static_bound()) == 1)\n",
+    "    print(f'{name}: {static_share:.0%} of the bursts within the 95 % limit of a static molecule')\n"
    ]
   },
   {
@@ -181,10 +182,10 @@
    "outputs": [],
    "source": [
     "p = np.linspace(0.01, 0.99, 200)\n",
-    "line_p, line_s = tttrlib.BVA.compute_static_bva_line(list(p), n_slice)\n",
+    "line_s = tttrlib.BurstVariance.shot_noise_sd(p, np.full(len(p), float(n_slice)))\n",
     "\n",
     "fig, ax = plt.subplots(figsize=(6, 5))\n",
-    "ax.plot(line_p, line_s, 'k-', lw=2, label='shot-noise (static) line')\n",
+    "ax.plot(p, line_s, 'k-', lw=2, label='shot-noise (static) line')\n",
     "ax.scatter(*res['static'], s=14, alpha=.5, label='static bursts')\n",
     "ax.scatter(*res['dynamic'], s=14, alpha=.5, label='dynamic bursts')\n",
     "ax.set(xlabel='proximity ratio mean', ylabel='proximity ratio std',\n",
@@ -199,8 +200,7 @@
    "source": [
     "The dynamic bursts sit clearly above the shot-noise line, while the static\n",
     "population hugs it — the signature BVA uses to flag conformational dynamics. See\n",
-    ":ref:`hmm_bva_guide` for the full API and :ref:`hmm_performance` for how the\n",
-    "H2MM engine compares to the reference ``H2MM_C`` library.\n"
+    "the guide [Dynamic FRET: HMM and BVA](../hmm-bva.rst) for the details.\n"
    ]
   }
  ],

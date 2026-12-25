@@ -1,0 +1,20 @@
+var searchData=
+[
+  ['abi_5fversion_0',['abi_version',['../structtttrlib__host__v1.html#a8bef82297aaf00cd9d13d34871994b29',1,'tttrlib_host_v1']]],
+  ['acceleration_1',['acceleration',['../structCLSMImageInfo.html#a902c17d26044537354160d466bab2141',1,'CLSMImageInfo']]],
+  ['accepted_2',['accepted',['../structtttrlib_1_1OptimizationStepResult.html#a47fe6ec002f1466b77941c38958a1bf4',1,'tttrlib::OptimizationStepResult']]],
+  ['active_5fmargin_3',['active_margin',['../structtttrlib_1_1SimIntegrator.html#aa93d367ab20a8f394748d8cf7fbc1be5',1,'tttrlib::SimIntegrator']]],
+  ['adc_4',['adc',['../unionbh__spcqc__record.html#a0ad1b0f09e8ea412a6853c08b72b6bb5',1,'bh_spcqc_record']]],
+  ['alex_5fmarker_5fevent_5ftype_5',['alex_marker_event_type',['../structtttrlib_1_1SimIntegrator.html#a751f623e68f1a3fd2d71b8fd2ecfa8b2',1,'tttrlib::SimIntegrator']]],
+  ['alex_5fmarkers_6',['alex_markers',['../structtttrlib_1_1SimIntegrator.html#a5e661e39c87349a1b100d8e4b3f29909',1,'tttrlib::SimIntegrator']]],
+  ['alex_5fperiod_7',['alex_period',['../structtttrlib_1_1SimIntegrator.html#a5a319464e66ac8b62cd218beb9b493aa',1,'tttrlib::SimIntegrator']]],
+  ['alpha_8',['alpha',['../structtttrlib_1_1OptimizationStepResult.html#ae65491bd8c2e33b1dd12cd35941f8d69',1,'tttrlib::OptimizationStepResult::alpha'],['../structtttrlib_1_1FretFactors.html#af214d559a92bc9d47689da09f0eea889',1,'tttrlib::FretFactors::alpha']]],
+  ['alpha_5fobs_9',['alpha_obs',['../structtttrlib_1_1HmmVB.html#a4ff6612a5af0fc8c0153a4bc40851318',1,'tttrlib::HmmVB']]],
+  ['alpha_5fprior_10',['alpha_prior',['../structtttrlib_1_1HmmVB.html#a449329daf3b7488a462e93d5d0be5d2c',1,'tttrlib::HmmVB']]],
+  ['alpha_5ftrans_11',['alpha_trans',['../structtttrlib_1_1HmmVB.html#a47a1c30b706d967dc2893b4e5707b127',1,'tttrlib::HmmVB']]],
+  ['amplitudes_12',['amplitudes',['../structtttrlib_1_1PatternFitResult.html#a4d33323efdf0f0bedd30e1f5460429af',1,'tttrlib::PatternFitResult']]],
+  ['an_5fcz_5f_13',['an_cz_',['../classtttrlib_1_1SimGrid.html#a7209b28c92e6efbc1a1406391dcd9b71',1,'tttrlib::SimGrid']]],
+  ['area_14',['area',['../structtttrlib_1_1ConvexHull2D.html#a3dab968004b1ac0d3b155f2855d1137d',1,'tttrlib::ConvexHull2D']]],
+  ['auto_5fcalibrate_5ftdc_15',['auto_calibrate_tdc',['../structtttrlib_1_1io_1_1TtrParams.html#a0cd856e1dd68ad6a46b1bf73a0369439',1,'tttrlib::io::TtrParams']]],
+  ['axis_5funderflow_16',['AXIS_UNDERFLOW',['../HistogramNd_8h.html#a43382df186c896cfe33fe12821608b45',1,'tttrlib::hist']]]
+];

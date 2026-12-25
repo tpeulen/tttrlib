@@ -1,187 +1,147 @@
 .. _clsm_flim_guide:
 
-CLSM, FLIM, and Image Workflows
-===============================
+Images: intensity, lifetime and phasor
+======================================
 
-CLSM and FLIM workflows turn a TTTR photon stream into image objects whose
-pixels still know which photons they contain. This makes it possible to compute
-intensity images, mean microtime images, lifetime maps, phasor maps, decay
-images, segmentation-based decays, and image correlation curves.
+A confocal microscope records one long photon stream and puts markers into it when a
+frame or a line begins and ends. ``CLSMImage`` uses these markers to sort the photons
+into frames, lines and pixels. Every pixel still knows its photons, so you can compute
+intensities, lifetimes, phasors and decays from the same image.
 
-Core Objects
-------------
+.. snippet-setup
 
-``CLSMSettings``
-   Describes marker channels, line/frame markers, reading routine, pixel counts,
-   and bidirectional scanning behavior.
+   example_data("imaging/zeiss/eGFP_bad_background/eGFP_bad_background.ptu", "image.ptu")
+   example_data("imaging/zeiss/eGFP_bad_background/IRF.ptu", "irf.ptu")
+   example_data("imaging/pq/ht3/pq_ht3_clsm.ht3", "image.ht3")
 
-``CLSMImage``
-   Stores frames, lines, pixels, photon index ranges, and derived images. It is
-   the main object for intensity, mean lifetime, phasor, decay image, pixel mask,
-   transform, crop, rebin, stack, and image correlation workflows.
-
-``CLSMFrame``, ``CLSMLine``, and ``CLSMPixel``
-   Hierarchical views into an image. They keep photon index ranges attached to
-   frame, line, and pixel positions, which is what makes later TTTR selections
-   possible.
-
-``CLSMSuperRes``
-   Super-resolution reconstructions on CLSM data: photon-level eSRRF
-   reassignment onto a finer raster, and the array-detector (ISM) methods --
-   shift-vector estimation, adaptive pixel reassignment and focus-ISM.
-
-Marker Routines
----------------
-
-``CLSM_DEFAULT``
-   Use when frame/line markers are represented directly by routing channels.
-
-``CLSM_SP5`` and ``CLSM_SP8``
-   Use for Leica data where marker information can be encoded differently from
-   normal photon events.
-
-``CLSM_BH_SPC130``
-   Use for Becker & Hickl SPC-130 CLSM files.
-
-Simple Path
------------
-
-Create an intensity image:
+Make an image
+-------------
 
 .. code-block:: python
 
-   data = tttrlib.TTTR("image.ht3", "HT3")
-   image = tttrlib.CLSMImage(data, fill=True, channels=[0])
-   intensity = image.intensity
+   import numpy as np
+   import tttrlib
 
-Use this path to verify marker settings before running more expensive pixel-wise
-analysis.
+   data = tttrlib.TTTR("image.ptu")
+   image = tttrlib.CLSMImage(data, channels=[0, 2])
+   image.intensity.shape                       # (frames, lines, pixels)
+   overview = image.intensity.sum(axis=0)
 
-What To Document In a CLSM/FLIM Result
---------------------------------------
+``channels`` are the detectors that fill the image. PTU files describe their scan in
+the header, so there is nothing else to say.
 
-A complete image workflow should report enough information to rebuild the image:
+Files without scan information
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Input stream
-   File type, routing channels, marker channels, and event-type assumptions.
+Then you name the markers. Find them in the documentation of the microscope, or look
+which channels occur as events that are not photons
+(:doc:`auto_examples/flim/plot_marker`).
 
-Image geometry
-   Number of frames, lines, pixels per line, bidirectional scanning, and whether
-   incomplete frames were kept or removed.
+.. code-block:: python
 
-Photon assignment
-   Whether ``fill=True`` was used, which channels are included, and whether the
-   result is frame-resolved or stacked.
+   ht3 = tttrlib.TTTR("image.ht3")
+   ht3_image = tttrlib.CLSMImage(
+       ht3,
+       marker_frame_start=[4],                 # channels of the markers
+       marker_line_start=1,
+       marker_line_stop=2,
+       marker_event_type=1,                    # markers are not photons (0)
+       n_pixel_per_line=256,
+       channels=[0, 1],
+   )
 
-Microtime calibration
-   TCSPC bin width, excitation period, microtime gate, and any binning factor.
+``reading_routine`` handles microscopes that encode markers in their own way:
+``CLSM_SP5`` and ``CLSM_SP8`` for Leica, ``CLSM_BH_SPC130`` for Becker & Hickl.
 
-Lifetime model
-   Moment, phasor, MLE, or decay-fit settings, including IRF and background
-   handling when fitted lifetimes are shown.
+Mean arrival time and mean lifetime
+-----------------------------------
 
-Analysis Paths
---------------
+.. code-block:: python
 
-Mean microtime and mean lifetime
-   Use ``CLSMImage.get_mean_micro_time_image`` or ``CLSMImage.get_mean_lifetime``
-   when moments are sufficient and a full parametric fit is unnecessary.
+   # mean micro time in seconds; -1 where a pixel has too few photons
+   arrival = image.get_mean_micro_time(data, minimum_number_of_photons=10, stack_frames=True)
+
+   # lifetime in nanoseconds from the first moments; 0 where a pixel has too few photons
+   irf = tttrlib.TTTR("irf.ptu")
+   irf = irf[irf.get_selection_by_channel([0, 2])]          # the same detectors
+   lifetime = image.get_mean_lifetime(
+       data, minimum_number_of_photons=10, tttr_irf=irf, stack_frames=True)
+
+The arrival time contains the position of the laser pulse; it is good for contrast, not
+as a lifetime. The mean lifetime subtracts the response function:
+:math:`\tau = M_1(\mathrm{decay}) / M_0(\mathrm{decay}) - M_1(\mathrm{IRF}) / M_0(\mathrm{IRF})`,
+where :math:`M_0` is the number of photons and :math:`M_1` the sum of their micro times
+:cite:`isenberg_studies_1973`. ``background_fraction`` with ``background`` subtracts a
+background pattern first.
+
+.. note::
+
+   ``stack_frames=True`` uses the photons of all frames of a pixel together. That is not
+   the average of the frame-wise images: a frame with two photons would count as much as
+   a frame with two hundred.
 
 Phasor
-   Use ``CLSMImage.get_phasor`` for fast visual separation of lifetime
-   populations and IRF-corrected phasor maps.
+------
 
-Fluorescence decay images
-   Use ``CLSMImage.get_fluorescence_decay`` or pixel-mask decay extraction when
-   a fitted model or segmentation-based decay is needed.
-
-MLE lifetime fitting
-   Use ``Fit23`` on pixel decay histograms when the photon counts are low but a
-   parametric lifetime estimate is required.
-
-Image correlation spectroscopy
-   Use ``CLSMImage.compute_ics`` and the image-correlation examples for spatial
-   or spatiotemporal correlation of image stacks.
-
-Pixel-Level Decay Workflow
---------------------------
-
-Use pixel-level decays when a map needs a model-based lifetime:
+A phasor puts every pixel at a point :math:`(g, s)`. Single-exponential decays lie on
+the half circle, mixtures inside it.
 
 .. code-block:: python
 
-   decay = image.get_fluorescence_decay(
-       frame=0,
-       line=42,
-       pixel=24,
-       micro_time_coarsening=4,
-   )
-   result = fit23(decay, irf=irf, background=background, dt=dt, period=period)
+   phasor = image.get_phasor(
+       tttr_data=data, tttr_irf=irf, minimum_number_of_photons=30, stack_frames=True)
+   g, s = phasor[..., 0], phasor[..., 1]       # -1 where a pixel has too few photons
 
-Document the minimum photon threshold used to include a pixel. Low-count pixels
-should be masked before producing maps that compare fitted parameters.
+``frequency=-1`` (the default) takes the repetition rate of the laser from the header.
+:doc:`auto_examples/flim/plot_phasor` shows the plot.
 
-Phasor Workflow
----------------
+Decays
+------
 
-Phasor maps are useful before parametric fitting because they quickly reveal
-mixed populations and pixels with poor signal:
+The decay of every pixel, or of a region:
 
 .. code-block:: python
 
-   g, s = image.get_phasor(
-       micro_time_coarsening=4,
-       first_valid_micro_time=0,
-       last_valid_micro_time=1024,
-   )
+   # (frames, lines, pixels, time channels); large, so coarsen and stack
+   decays = image.get_fluorescence_decay(
+       tttr_data=data, micro_time_coarsening=16, stack_frames=True)
 
-Keep the harmonic, microtime window, and IRF correction status with the plot.
+   # one decay of all pixels in a mask
+   mask = np.zeros(image.shape, dtype=np.uint8)
+   mask[:, 100:200, 100:200] = 1
+   region = image.get_decay_of_pixels(
+       tttr_data=data, mask=mask, tac_coarsening=16, stack_frames=True)
 
-Safe Transformations
---------------------
+Fit the decay of a region with :doc:`fit-guide`. For pixel-wise fits use ``FitNExp.fit_map``
+or ``tttrlib.fit_image``, which run over all pixels in C++
+(:doc:`auto_examples/flim/plot_mle_lifetime`).
 
-Cropping and rebinning preserve useful image summaries, but any operation that
-changes photon ordering can invalidate temporal workflows such as FCS, STICS, or
-pixel-level time correlation. Keep the original ``TTTR`` stream and record the
-transform chain when exporting transformed images.
+.. warning::
 
-Required Checks
----------------
+   ``get_fluorescence_decay`` counts in 8 bit. More than 255 photons in one channel of
+   one pixel overflow. Use ``get_decay_of_pixels`` for bright pixels and regions.
 
-Every CLSM/FLIM example should state:
+Image correlation
+-----------------
 
-* file type and marker routine,
-* frame/line/pixel dimensions,
-* selected routing channels,
-* whether pixels are filled,
-* whether frames are stacked,
-* microtime binning factor,
-* whether output arrays are frame-resolved or stacked.
+``CLSMImage.compute_ics`` correlates images in space (ICS, RICS); see
+:doc:`auto_examples/image_correlation/index`.
 
-Troubleshooting
----------------
+Before you trust an image
+-------------------------
 
-Empty image
-   Check marker channels, event type handling, reading routine, and whether
-   ``fill=True`` was used.
+* The shape is what the microscope was set to. Wrong markers give wrong shapes.
+* Edges are straight. A saw-tooth means bidirectional scanning: set
+  ``bidirectional_scan`` in ``CLSMSettings``.
+* Pixels with few photons are masked, not plotted.
+* The mean lifetime of the whole image agrees with the fit of its total decay.
 
-Incorrect dimensions
-   Verify the number of pixels per line and whether bidirectional scanning or
-   incomplete frames need handling.
-
-Unexpected lifetime map
-   Check IRF, background, microtime binning, and minimum photon threshold.
+If the image is empty, check ``channels`` first: ``data.get_used_routing_channels()``.
 
 Examples
 --------
 
-* :doc:`auto_examples/flim/plot_read_clsm_data`
-* :doc:`auto_examples/flim/plot_marker`
-* :doc:`auto_examples/flim/plot_intensity_image`
-* :doc:`auto_examples/flim/plot_imaging_representations`
-* :doc:`auto_examples/flim/plot_mean_lifetime`
-* :doc:`auto_examples/flim/plot_lifetime_moments`
-* :doc:`auto_examples/flim/plot_phasor`
-* :doc:`auto_examples/flim/plot_mle_lifetime`
-* :doc:`auto_examples/flim/plot_segmentation_based_decays`
+* :doc:`auto_examples/flim/index`
 * :doc:`auto_examples/image_correlation/index`
+
+Functions: :ref:`api_reference_imaging`.

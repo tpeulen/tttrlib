@@ -1,0 +1,1717 @@
+.. _api_reference_tables:
+
+Data stores and PTO containers
+==============================
+
+Columns, stores, paths, links and the container file, from the vendored ptolib.
+
+Functions
+---------
+
+.. _api-can_compress:
+
+``can_compress(name)``
+   Whether this build or a registered codec can encode the named format.
+
+.. _api-can_decompress:
+
+``can_decompress(name)``
+   Whether this build or a registered codec can decode the named format.
+
+.. _api-classify_by_extension:
+
+``classify_by_extension(path)``
+   What a name alone says a file is.
+
+.. _api-codecs:
+
+``codecs()``
+   The registered codec names.
+
+.. _api-column_type_name:
+
+``column_type_name(t)``
+   The dtype's name, as the bindings spell it. For error messages that have to say which two types would not combine.
+
+.. _api-column_type_size:
+
+``column_type_size(t)``
+   Bytes per element of a stored column, for reporting memory use.
+
+.. _api-concat:
+
+``concat(stores, axis='rows', join='outer', on_duplicate='refuse')``
+   Combine stores, the way ``pd.concat`` does.
+
+.. _api-data_store_report:
+
+``data_store_report()``
+   \`data_stores()\` as a table, for printing at a prompt.
+
+.. _api-data_stores:
+
+``data_stores()``
+   Every DataStore alive in this process, largest first.
+
+.. _api-datastore_index_out_of_range:
+
+``datastore_index_out_of_range(index, size)``
+   A bit per row.
+
+.. _api-deinterleave_burst_rows:
+
+``deinterleave_burst_rows(store)``
+   A burst table without the legacy ``.bur`` interleave and blank columns.
+
+.. _api-element_name:
+
+``element_name(id)``
+   The name of a known element id, or "" -- for tools that print a tree.
+
+.. _api-has_codec:
+
+``has_codec(name)``
+   Whether a codec of this name is registered.
+
+.. _api-has_link_resolver:
+
+``has_link_resolver(scheme)``
+   Whether a resolver is registered for ``scheme``.
+
+.. _api-histogram:
+
+``histogram(x, bins=10, range=None, weights=None, threads=0, flow=False)``
+   Like numpy.histogram, but returns ``(counts, edges)`` filled in parallel.
+
+.. _api-is_floating:
+
+``is_floating(t)``
+   Whether a column type can hold a NaN or an infinity at all.
+
+.. _api-is_link_uri:
+
+``is_link_uri(s)``
+   Whether ``s`` is a URI link target: ``scheme://...`` with a scheme of two or more characters (so a Windows drive ``C:/`` is a path, not a scheme).
+
+.. _api-is_pto_file:
+
+``is_pto_file(filename)``
+   True for a file that begins with an EBML header whose DocType is "pto". Silent on any input, including a missing file.
+
+.. _api-is_store_file:
+
+``is_store_file(filename)``
+   Whether this file begins with the store magic. Silent on any input, including a missing file: probing is a normal thing for a caller to do.
+
+.. _api-link_resolver_schemes:
+
+``link_resolver_schemes()``
+   The schemes with a registered resolver, sorted.
+
+.. _api-link_status_name:
+
+``link_status_name(s)``
+   "ok", "missing", "size changed", "hash changed".
+
+.. _api-link_uri_scheme:
+
+``link_uri_scheme(s)``
+   The scheme of a URI link target, lowercased; empty when ``s`` is not one.
+
+.. _api-live_data_store_bytes:
+
+``live_data_store_bytes()``
+   Total bytes held by every live store.
+
+.. _api-live_data_stores:
+
+``live_data_stores()``
+   Every store currently alive, largest first.
+
+.. _api-load_store:
+
+``load_store(filename, columns=None, group=None, first_row=0, n_rows=0)``
+   Read a native ``.dstore`` file back into a DataStore.
+
+.. _api-load_store_region:
+
+``load_store_region(filename, base, nbytes, columns=None, first_row=0, n_rows=0)``
+   Read a store that begins ``base`` bytes into ``filename``.
+
+.. _api-pack8:
+
+``pack8(x)``
+   Eight bytes to eight bits: bit k set where byte k is not zero. Branch-free, and eight rows per step rather than one.
+
+.. _api-popcount64:
+
+``popcount64(w)``
+   Set bits in a word. The compiler's instruction where the target has one; the parallel bit count otherwise, which is a dozen operations and no call.
+
+.. _api-pto_add_blob:
+
+``pto_add_blob(file, kind, data_format, name, data, operation_type='', parameters=None, **describe)``
+   Write an opaque payload and describe it (checksum and size included).
+
+.. _api-pto_add_store:
+
+``pto_add_store(file, kind, name, store, reserve=0)``
+   Add a ``DataStore`` as an object, encoded as ``dstore``.
+
+.. _api-pto_bundle:
+
+``pto_bundle(file, paths, link_sidecars=True)``
+   Bundle files and directories into an open container, one object each.
+
+.. _api-pto_bundle_files:
+
+``pto_bundle_files(file, paths, link_sidecars=True)``
+   Bundle files and directories into an open container, one object each.
+
+.. _api-pto_describe:
+
+``pto_describe(file, uid, data_format='', row_grain='', checksum='', size_bytes=0, mime_type='', file_path='', operation_type='', algorithm='', parameters=None, run='', derived_from=(), relationship_type='derived_from', source_row_column='', target_row_column='', software='', dictionary_version='', dictionary_hash='')``
+   Attach the artifact, operation and edge rows object \*uid\* stands for.
+
+.. _api-pto_events:
+
+``pto_events(spec, first_event=0, n_events=0)``
+   Read a range of events out of a photon object in a container.
+
+.. _api-pto_mark_sidecar:
+
+``pto_mark_sidecar(file, uid, primary)``
+   Record that ``uid`` accompanies ``primary``.
+
+.. _api-pto_parents:
+
+``pto_parents(file, uid)``
+   UIDs object \*uid\* was derived from (its ``_mmfdb_edge.source_node_id`` tags).
+
+.. _api-pto_read_blob:
+
+``pto_read_blob(file, uid, verify=True)``
+   An object's payload as ``bytes``, checked against its recorded SHA-256.
+
+.. _api-pto_read_store:
+
+``pto_read_store(file, uid, out)``
+   Read a ``dstore`` object back.
+
+.. _api-pto_settings_hash:
+
+``pto_settings_hash(settings)``
+   The run identity of an operation: SHA-256 of its settings as sorted JSON.
+
+.. _api-pto_store:
+
+``pto_store(file, uid, columns=None, first_row=0, n_rows=0)``
+   Read an embedded ``dstore`` object back as a DataStore.
+
+.. _api-pto_store_columns:
+
+``pto_store_columns(file, uid, group="")``
+   An embedded store's column names, without reading a single column. Empty if the object is not a ``dstore``.
+
+.. _api-pto_store_groups:
+
+``pto_store_groups(file, uid)``
+   An embedded store's group paths, without reading any data.
+
+.. _api-pto_store_region:
+
+``pto_store_region(file, uid)``
+   Where a ``dstore`` object's payload lies, ready to be read.
+
+.. _api-pto_tag:
+
+``pto_tag(file, uid, name, default='')``
+   The value of tag \*name\* on object \*uid\* (``0``: the file), or \*default\*.
+
+.. _api-pto_update_store:
+
+``pto_update_store(file, uid, store)``
+   Replace a ``dstore`` object's payload from a store, in place where it fits.
+
+.. _api-read_store:
+
+``read_store(filename)``
+   ``read_store_into``. Returns by value, which copies the whole tree at the peak -- prefer the in-place form from a binding.
+
+.. _api-read_store_into:
+
+``read_store_into(out, filename)``
+   Read a store file into ``out``, replacing whatever it held.
+
+.. _api-register_link_resolver:
+
+``register_link_resolver(scheme, fn)``
+   Register (or replace) the resolver for ``scheme`` (case-insensitive). Process-wide.
+
+.. _api-resolve_member:
+
+``resolve_member(file, member, target, why=None)``
+   Resolve a member path inside an open container.
+
+.. _api-save_store:
+
+``save_store(filename, store)``
+   Write a DataStore to a native ``.dstore`` file. \\see load_store.
+
+.. _api-set_simd_tier:
+
+``set_simd_tier(name)``
+   Choose the tier by name.
+
+.. _api-sha256_file:
+
+``sha256_file(path)``
+   The SHA-256 of a file, lowercase hex, read in blocks. Empty if it cannot be read.
+
+.. _api-sha256_hex:
+
+``sha256_hex(data)``
+   The SHA-256 of a buffer, lowercase hex.
+
+.. _api-simd_tier:
+
+``simd_tier()``
+   The SIMD instruction set the expression engine evaluates with.
+
+.. _api-split_address:
+
+``split_address(address)``
+   Split ``address`` into the container file and the member path.
+
+.. _api-split_encoding:
+
+``split_encoding(encoding)``
+   ``Encoding``
+
+.. _api-spread8:
+
+``spread8(bits)``
+   The inverse: eight bits to eight bytes of 0 or 1, byte k from bit k.
+
+.. _api-store_bytes_read:
+
+``store_bytes_read()``
+   How many bytes the store reader has moved since the process started.
+
+.. _api-store_columns:
+
+``store_columns(filename, group="")``
+   ``store_columns``, for a store in memory.
+
+.. _api-store_format_version:
+
+``store_format_version(filename)``
+   The format version word of a store file: 3 for a raw file, 4 for one with compressed blobs. 0 for a file that is not a store.
+
+.. _api-store_groups:
+
+``store_groups(filename)``
+   ``store_groups``, for a store in memory.
+
+.. _api-store_has:
+
+``store_has(filename, group="")``
+   Whether the file holds this group.
+
+.. _api-unregister_link_resolver:
+
+``unregister_link_resolver(scheme)``
+   Remove the resolver for ``scheme``; false if there was none.
+
+.. _api-write_store:
+
+``write_store(filename, store)``
+   Write a store, and everything under it, to ``filename``.
+
+Classes
+-------
+
+.. list-table::
+   :widths: 30 70
+
+   * - :ref:`Address <api-Address>`
+     - A container file and the member path inside it, split out of an address.
+   * - :ref:`AddressTarget <api-AddressTarget>`
+     - What a member path names inside an open container.
+   * - :ref:`BitMask <api-BitMask>`
+     - One bit per row: which rows of a column hold a value.
+   * - :ref:`Column <api-Column>`
+     - One column.
+   * - :ref:`ColumnInfo <api-ColumnInfo>`
+     - What StoreReader::info reports about one column.
+   * - :ref:`DataStore <api-DataStore>`
+     - A table of columns, all the same length.
+   * - :ref:`DataStoreInfo <api-DataStoreInfo>`
+     - What one live store is, for the registry.
+   * - :ref:`DataStoreRegistry <api-DataStoreRegistry>`
+     - Every store currently alive in the process.
+   * - :ref:`Element <api-Element>`
+     - One element of the file as ``File::elements`` reports it.
+   * - :ref:`Encoding <api-Encoding>`
+     - An object encoding split at its codec suffix.
+   * - :ref:`ExprColumn <api-ExprColumn>`
+     - One input column, as a pointer and a type.
+   * - :ref:`ExpressionEngine <api-ExpressionEngine>`
+     - An expression compiled to a block-vectorised program.
+   * - :ref:`LinkCandidate <api-LinkCandidate>`
+     - A file that may be a moved link target.
+   * - :ref:`LinkCheck <api-LinkCheck>`
+     - One link, checked.
+   * - :ref:`LinkInfo <api-LinkInfo>`
+     - What a link records.
+   * - :ref:`NaRange <api-NaRange>`
+     - A run of rows that were never measured, and why.
+   * - :ref:`Problem <api-Problem>`
+     - One thing ``File::verify`` found.
+   * - :ref:`PtoAnnotation <api-PtoAnnotation>`
+     - A note somebody wrote down. Prose for people, as against ``PtoTag``, which is values for programs.
+   * - :ref:`PtoCue <api-PtoCue>`
+     - One entry of a cue table: where an event ordinal sits in a payload.
+   * - :ref:`PtoExtent <api-PtoExtent>`
+     - A run of free space inside the file.
+   * - :ref:`PtoFileBase <api-PtoFileBase>`
+     - C++ base of ``PtoFile``.
+   * - :ref:`PtoFileType <api-PtoFileType>`
+     - What a file on disk would become inside a container.
+   * - :ref:`PtoLockedError <api-PtoLockedError>`
+     - Another process holds the container open for writing.
+   * - :ref:`PtoObject <api-PtoObject>`
+     - What the container knows about one payload without decoding it.
+   * - :ref:`PtoStoreStream <api-PtoStoreStream>`
+     - A ``dstore`` object being written at a container's tail: its header goes down first with wide, zero sizes, the store streams after it, and ``finish`` patches the sizes. Behind ``pto_add_store`` and the container form of ``StoreWriter``.
+   * - :ref:`PtoTag <api-PtoTag>`
+     - One piece of typed metadata, and what it is about.
+   * - :ref:`PtoWriteLock <api-PtoWriteLock>`
+     - One writer per container, across processes: an advisory ``flock``.
+   * - :ref:`SegmentInfo <api-SegmentInfo>`
+     - One segment of a column's values, as StoreReader::segment reports it.
+   * - :ref:`StoreOptions <api-StoreOptions>`
+     - How a store is written: which codec, if any, and how hard.
+   * - :ref:`StorePath <api-StorePath>`
+     - A path into a \`DataStore\` tree. Composed with ``/``, resolved on use.
+   * - :ref:`StoreReader <api-StoreReader>`
+     - Reads a store once and then serves columns from a memory map.
+   * - :ref:`StoreWriter <api-StoreWriter>`
+     - Writes a store column by column, in memory bounded by one segment per open ...
+
+.. _api-Address:
+
+Address
+~~~~~~~
+
+A container file and the member path inside it, split out of an address.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``container``
+     - the file part, as written; empty when not found
+   * - ``found``
+     - false when no prefix of the address is an existing file
+   * - ``member``
+     - the member path, ``/`` -joined; empty is the whole container
+
+`C++ page of Address <../api/structpto_1_1Address.html>`__
+
+.. _api-AddressTarget:
+
+AddressTarget
+~~~~~~~~~~~~~
+
+What a member path names inside an open container.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``rest``
+     -
+   * - ``uid``
+     -
+
+`C++ page of AddressTarget <../api/structpto_1_1AddressTarget.html>`__
+
+.. _api-BitMask:
+
+BitMask
+~~~~~~~
+
+One bit per row: which rows of a column hold a value.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``and_with``\ ()
+     -
+   * - ``andnot_with``\ ()
+     - Clear every bit that is set in ``o``.
+   * - ``any``\ ()
+     -
+   * - ``assign``\ ()
+     -
+   * - ``assign_words``\ ()
+     - The inverse of ``words`` -- take a mask back from packed words, for a loader that read them out of a file rather than computing them. Keeps the packing an implementation detail on both sides.
+   * - ``clear``\ ()
+     -
+   * - ``count``\ ()
+     - Number of set bits.
+   * - ``empty``\ ()
+     -
+   * - ``from_bytes``\ ()
+     - Set from a byte-per-row array, which is what numpy hands over.
+   * - ``invert``\ ()
+     -
+   * - ``n_words``\ ()
+     -
+   * - ``nbytes``\ ()
+     -
+   * - ``or_with``\ ()
+     -
+   * - ``set``\ ()
+     -
+   * - ``size``\ ()
+     -
+   * - ``test``\ ()
+     -
+   * - ``to_bytes``\ ()
+     - Expand into a caller-provided byte-per-row array. Takes a length because a language binding cannot pass a bare pointer safely.
+   * - ``words``\ ()
+     - Raw words, for building a mask 64 rows at a time rather than bit by bit.
+
+`C++ page of BitMask <../api/classpto_1_1BitMask.html>`__
+
+.. _api-Column:
+
+Column
+~~~~~~
+
+One column.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``add_na_range``\ ()
+     - Record ``[first, last)`` as never measured, with a reason.
+   * - ``append_codes``\ ()
+     -
+   * - ``append_f32``\ ()
+     -
+   * - ``append_f64``\ ()
+     - Append raw values of the column's own type, without an intermediate copy.
+   * - ``append_from``\ ()
+     - Append ``src`` 's values to this column.
+   * - ``append_i64``\ ()
+     -
+   * - ``append_missing``\ ()
+     - Extend by ``n`` rows that were never measured.
+   * - ``attribute``\ ()
+     - One attribute, or ``""`` when absent, so a caller never has to parse.
+   * - ``attribute_json``\ ()
+     - One attribute as JSON text, or ``""`` when absent.
+   * - ``bits``\ ()
+     - The packed bits of a Bool column, for a writer that moves memory rather than values. Empty for every other type, which have ``data_ptr``.
+   * - ``clear_mask``\ ()
+     -
+   * - ``codes``\ ()
+     - A string column's integer codes, as a zero-copy view.
+   * - ``codes_data``\ ()
+     -
+   * - ``codes_ptr``\ ()
+     -
+   * - ``copy_f64``\ ()
+     - Rows ``[first, first + n)`` widened to double, into ``out``.
+   * - ``data_ptr``\ ()
+     - The buffer itself, untyped.
+   * - ``dictionary``\ ()
+     -
+   * - ``dtype``
+     -
+   * - ``f32_data``\ ()
+     -
+   * - ``f32_ptr``\ ()
+     -
+   * - ``f64_data``\ ()
+     -
+   * - ``f64_ptr``\ ()
+     -
+   * - ``get_codes_view``\ ()
+     -
+   * - ``get_f32_view``\ ()
+     -
+   * - ``get_f64_view``\ ()
+     - Zero-copy views, valid while the column is alive and unmodified.
+   * - ``get_i16_view``\ ()
+     -
+   * - ``get_i32_view``\ ()
+     -
+   * - ``get_i64_view``\ ()
+     -
+   * - ``get_i8_view``\ ()
+     -
+   * - ``get_u16_view``\ ()
+     -
+   * - ``get_u32_view``\ ()
+     -
+   * - ``get_u64_view``\ ()
+     -
+   * - ``get_u8_view``\ ()
+     -
+   * - ``grow``\ ()
+     - Grow to ``n``, KEEPING what is already there.
+   * - ``has_mask``\ ()
+     - Whether a bit mask is allocated.
+   * - ``has_missing``\ ()
+     - Whether any row is not valid, in whichever form this column stores it.
+   * - ``i16_data``\ ()
+     -
+   * - ``i16_ptr``\ ()
+     -
+   * - ``i32_ptr``\ ()
+     -
+   * - ``i64_data``\ ()
+     -
+   * - ``i64_ptr``\ ()
+     -
+   * - ``i8_data``\ ()
+     -
+   * - ``i8_ptr``\ ()
+     -
+   * - ``is_numeric``\ ()
+     -
+   * - ``labels``\ ()
+     - The distinct values of a string column, in code order.
+   * - ``mask``\ ()
+     -
+   * - ``mask_non_finite``\ ()
+     - Mark every non-finite value invalid.
+   * - ``mask_numpy``\ ()
+     - The validity as a bool array, or None when every row is valid.
+   * - ``metadata``\ ()
+     - Everything known about the column, as a JSON object.
+   * - ``na_ranges``\ ()
+     - The runs recorded as not measured, in the order they were recorded.
+   * - ``name``\ ()
+     - The column's name, and the key it is looked up by.
+   * - ``nbytes``\ ()
+     - Bytes actually held -- CAPACITY, not size.
+   * - ``numpy``\ ()
+     - The column as a numpy array, without copying where possible.
+   * - ``push_string``\ ()
+     - Append one string, dictionary-encoded.
+   * - ``reserve``\ ()
+     - Room for ``n`` elements of the column's own type, for an appending loader.
+   * - ``resize``\ ()
+     - Size the column and hand out its buffer.
+   * - ``resize_uninitialized``\ ()
+     - Size the column WITHOUT initialising it.
+   * - ``set_attribute``\ ()
+     - Set one attribute to a string value, creating the description if there was none.
+   * - ``set_attribute_json``\ ()
+     - Set one attribute to a JSON value given as text.
+   * - ``set_bits``\ ()
+     - ``bits``. The inverse, for a loader reading packed words off disk -- eight times less to read than a byte per row, and no expansion pass.
+   * - ``set_bool``\ ()
+     -
+   * - ``set_codes``\ ()
+     - ``set_dictionary``. Codes must index into it.
+   * - ``set_dictionary``\ ()
+     - Install a dictionary and codes wholesale.
+   * - ``set_f32``\ ()
+     -
+   * - ``set_f64``\ ()
+     -
+   * - ``set_i16``\ ()
+     -
+   * - ``set_i32``\ ()
+     -
+   * - ``set_i64``\ ()
+     -
+   * - ``set_i8``\ ()
+     -
+   * - ``set_mask``\ ()
+     -
+   * - ``set_mask_bits``\ ()
+     - mask. The inverse, same reason.
+   * - ``set_metadata``\ ()
+     - Replace the description.
+   * - ``set_name``\ ()
+     - Set the name, and the ``name`` attribute of ``metadata`` with it.
+   * - ``set_numpy``\ ()
+     - Store a numpy array, keeping its dtype where there is a column for it.
+   * - ``set_u16``\ ()
+     -
+   * - ``set_u32``\ ()
+     -
+   * - ``set_u64``\ ()
+     -
+   * - ``set_u8``\ ()
+     -
+   * - ``set_units``\ ()
+     - Set the ``units`` attribute.
+   * - ``shrink_to_fit``\ ()
+     - Release any capacity beyond what is stored.
+   * - ``size``\ ()
+     -
+   * - ``string_at``\ ()
+     -
+   * - ``take_from``\ ()
+     - Gather rows ``rows[0..n)`` of ``src`` into this column, which is emptied first.
+   * - ``truncate``\ ()
+     - Keep the first ``n`` elements and drop the rest, without reallocating.
+   * - ``type``\ ()
+     -
+   * - ``u16_data``\ ()
+     -
+   * - ``u16_ptr``\ ()
+     -
+   * - ``u32_data``\ ()
+     -
+   * - ``u32_ptr``\ ()
+     -
+   * - ``u64_data``\ ()
+     -
+   * - ``u64_ptr``\ ()
+     -
+   * - ``u8_data``\ ()
+     -
+   * - ``u8_ptr``\ ()
+     -
+   * - ``units``\ ()
+     - The ``units`` attribute -- what this was built for. ``""`` when unsaid.
+   * - ``valid``\ ()
+     - Whether row ``i`` holds a measurement.
+   * - ``validity``\ ()
+     - Validity as a bit mask, whatever the storage.
+   * - ``value_at``\ ()
+     - The value of row ``i`` as a double, whatever the column holds.
+
+`C++ page of Column <../api/classpto_1_1Column.html>`__
+
+.. _api-ColumnInfo:
+
+ColumnInfo
+~~~~~~~~~~
+
+What StoreReader::info reports about one column.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``extent``
+     - a child level's extent: offsets only
+   * - ``n_rows``
+     -
+   * - ``n_segments``
+     - of the values blob
+   * - ``n_values``
+     - values; equals n\_rows unless ragged
+   * - ``name``
+     -
+   * - ``ragged``
+     - variable-length rows
+   * - ``raw_bytes``
+     - of the values blob, decoded
+   * - ``reference``
+     - rows stored against this column's (its parent level)
+   * - ``stored_bytes``
+     - of the values blob, as stored
+   * - ``type``
+     - of a value
+
+`C++ page of ColumnInfo <../api/structpto_1_1ColumnInfo.html>`__
+
+.. _api-DataStore:
+
+DataStore
+~~~~~~~~~
+
+A table of columns, all the same length.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``Combine_And``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``Combine_AndNot``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``Combine_Or``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``Combine_Replace``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``Join_Inner``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``Join_Outer``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``OnDuplicate_KeepFirst``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``OnDuplicate_Refuse``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``add``\ ()
+     - Add a column from a numpy array (or a sequence of strings).
+   * - ``add_column``\ ()
+     - Add an empty column and return its index.
+   * - ``add_group``\ ()
+     - \`columns\` is an optional ``{name: values}``, so a side table is one call:
+   * - ``append_columns``\ ()
+     - Put ``other`` 's columns beside this store's.
+   * - ``append_rows``\ ()
+     - Append ``other`` 's rows to this store.
+   * - ``apply_validity``\ ()
+     - Clear the bit of every row a referenced column marks as not measured.
+   * - ``clear_expression_cache``\ ()
+     - Drop compiled expressions; anything that moves a column must call this.
+   * - ``clear_groups``\ ()
+     - Drop every group, and everything under them. Invalidates any handle into the tree; the store's own columns are untouched.
+   * - ``clear_row_mask``\ ()
+     -
+   * - ``column``\ ()
+     -
+   * - ``column_by_name``\ ()
+     -
+   * - ``column_names``\ ()
+     - The columns of this store. A group is not a column and never appears here;
+   * - ``columns``
+     -
+   * - ``compact``\ ()
+     - A new store holding the rows the selection keeps.
+   * - ``compact_into``\ ()
+     - ``take_into``, for the rows the selection currently keeps. What every ``select_*`` was missing: 29 ways to express a gate and not one that yielded a store you could hand on or write back out.
+   * - ``copy``\ ()
+     - An independent copy of this store, tree and all.
+   * - ``copy_into``\ ()
+     - Fill ``out`` with an independent copy of this store, tree and all.
+   * - ``count_expression``\ ()
+     - How many rows an expression selects, without changing the selection or materialising a mask.
+   * - ``ensure_group``\ ()
+     - \`columns\` is an optional ``{name: values}``, so a side table is one call:
+   * - ``expression_cache_``
+     -
+   * - ``expression_mask``\ ()
+     - The rows an expression selects, without touching the selection.
+   * - ``find``\ ()
+     - The index of a column of this store, or -1.
+   * - ``glob``\ ()
+     - This store's own columns whose name matches \`pattern\`, as paths.
+   * - ``group``\ ()
+     - The group at ``path``.
+   * - ``group_names``\ ()
+     - Direct children, in the order they were added. Not alphabetical: insertion order is what a round trip has to preserve.
+   * - ``group_paths``\ ()
+     - Every descendant, depth first and parent before child, so every intermediate appears before anything under it.
+   * - ``groups``
+     - The direct child groups as ``{name: DataStore}``, in insertion order.
+   * - ``has_group``\ ()
+     -
+   * - ``has_row_mask``\ ()
+     -
+   * - ``histogram``\ ()
+     - Histogram one or more columns of this store.
+   * - ``id``\ ()
+     - Registry identity. Stable for the life of this instance.
+   * - ``inconsistent_columns``\ ()
+     - Every column of THIS store that disagrees with n\_rows(), by name.
+   * - ``interval``\ ()
+     - Narrow the selection by a closed (or half-open) interval on one column.
+   * - ``invert_selection``\ ()
+     - Flip the selection.
+   * - ``label``\ ()
+     - What this store is, for someone reading the registry listing.
+   * - ``memory_report``\ ()
+     - Bytes held, per column and in total -- for sizing a cache.
+   * - ``n_columns``\ ()
+     -
+   * - ``n_groups``\ ()
+     - Direct children only.
+   * - ``n_rows``\ ()
+     -
+   * - ``n_selected``\ ()
+     -
+   * - ``names``
+     -
+   * - ``nbytes``\ ()
+     - Total bytes held, by this store and every group under it.
+   * - ``paths``\ ()
+     - Every column in the tree, by path, depth first.
+   * - ``profile``\ ()
+     - Bin the store by \`names\` and hold the MEAN of another column per bin.
+   * - ``region``\ ()
+     - Select the rows inside a region drawn on the (x, y) plane.
+   * - ``release``\ ()
+     - Drop every column and free the memory, keeping the object.
+   * - ``remove_column``\ ()
+     - Drop a column and free it.
+   * - ``remove_group``\ ()
+     - False when there was no such group. Handles into the removed subtree die with it; handles to anything else survive.
+   * - ``rglob``\ ()
+     - Every column in the tree whose NAME matches \`pattern\`, as paths.
+   * - ``row_mask``\ ()
+     -
+   * - ``row_selected``\ ()
+     -
+   * - ``select``\ ()
+     - Set the row selection from a bool array, or None to clear it.
+   * - ``select_all``\ ()
+     - Everything selected.
+   * - ``select_all_recursive``\ ()
+     - Ungate this store and every group under it.
+   * - ``select_ellipse``\ ()
+     - Rows inside an ellipse centred at (cx, cy) with semi-axes (rx, ry), rotated by ``angle`` radians.
+   * - ``select_equal``\ ()
+     - Select the rows whose value in ``col`` equals ``value``. For categories and integer columns, where a range is the wrong question.
+   * - ``select_expression``\ ()
+     - Select the rows for which a boolean expression is true.
+   * - ``select_finite``\ ()
+     - Select the rows where every listed column has a finite, valid value.
+   * - ``select_interval``\ ()
+     - Select the rows whose value in ``col`` lies in an interval whose endpoints may each be open or closed.
+   * - ``select_mask_image``\ ()
+     - Rows whose (x, y) falls on a set pixel of a painted mask.
+   * - ``select_mask_rows``\ ()
+     - ``Combine`` a row-per-byte boolean mask into the selection.
+   * - ``select_none``\ ()
+     - Nothing selected.
+   * - ``select_none_recursive``\ ()
+     - ``select_all_recursive``. Selects nothing, everywhere; keeps the masks.
+   * - ``select_polygon``\ ()
+     - Rows inside a polygon, by the crossing-number rule.
+   * - ``select_quadratic``\ ()
+     - Rows where a quadratic form about (cx, cy) is at most ``threshold``.
+   * - ``select_range``\ ()
+     - Select the rows whose value in column ``col`` lies in [lo, hi).
+   * - ``select_rectangle``\ ()
+     - Rows inside the axis-aligned rectangle [x0, x1) x [y0, y1).
+   * - ``select_rows``\ ()
+     - Combine a boolean array into the selection.
+   * - ``selection``\ ()
+     - The current row selection as a bool array, or None.
+   * - ``set_label``\ ()
+     -
+   * - ``set_n_rows``\ ()
+     - Declare the row count.
+   * - ``set_row_mask``\ ()
+     -
+   * - ``set_row_mask_bits``\ ()
+     - ``BitMask::assign_words`` -- for a loader taking the selection back off disk in the form it is held in.
+   * - ``take``\ ()
+     - A new store holding rows \`rows\`, in that order.
+   * - ``take_into``\ ()
+     - Fill ``out`` with rows ``take_rows[0..n)`` of this store.
+   * - ``tree``\ ()
+     - The tree as text, for looking at an unfamiliar file.
+   * - ``walk``\ ()
+     - ``(path, DataStore)`` for this store and every group under it.
+   * - ``where``\ ()
+     - Narrow the selection by a condition on one column.
+   * - ``where_finite``\ ()
+     - Drop rows where any of \`columns\` is missing or non-finite.
+
+`C++ page of DataStore <../api/classpto_1_1DataStore.html>`__
+
+.. _api-DataStoreInfo:
+
+DataStoreInfo
+~~~~~~~~~~~~~
+
+What one live store is, for the registry.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``id``
+     -
+   * - ``label``
+     -
+   * - ``n_columns``
+     -
+   * - ``n_groups``
+     - Direct children, so a root that looks empty is not mistaken for one.
+   * - ``n_rows``
+     -
+   * - ``n_selected``
+     -
+   * - ``nbytes``
+     - The whole tree: this store's columns plus every group under it.
+
+`C++ page of DataStoreInfo <../api/structpto_1_1DataStoreInfo.html>`__
+
+.. _api-DataStoreRegistry:
+
+DataStoreRegistry
+~~~~~~~~~~~~~~~~~
+
+Every store currently alive in the process.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``add``\ ()
+     -
+   * - ``instance``\ ()
+     - The one registry in the process.
+   * - ``list``\ ()
+     - Snapshot of what is live. Defined after ``DataStore``, which it inspects.
+   * - ``remove``\ ()
+     -
+   * - ``size``\ ()
+     - Number of live stores.
+   * - ``total_bytes``\ ()
+     -
+
+`C++ page of DataStoreRegistry <../api/classpto_1_1DataStoreRegistry.html>`__
+
+.. _api-Element:
+
+Element
+~~~~~~~
+
+One element of the file as ``File::elements`` reports it.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``data_offset``
+     - where its payload begins
+   * - ``depth``
+     - 0 for a top-level element
+   * - ``id``
+     -
+   * - ``name``
+     - the element's name, or "" if unknown here
+   * - ``offset``
+     - where its header begins
+   * - ``size``
+     - payload octets
+   * - ``total``
+     - header plus payload
+
+`C++ page of Element <../api/structpto_1_1Element.html>`__
+
+.. _api-Encoding:
+
+Encoding
+~~~~~~~~
+
+An object encoding split at its codec suffix.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``codec``
+     - ``zstd``, ``brotli``, ``lz4``, ``deflate``, or empty
+   * - ``extra``
+     - the application's transforms after the codec: ``delta``, or empty
+   * - ``inner``
+     - what the bytes are once decoded: ``dstore``, ``row16``, ``json``
+
+`C++ page of Encoding <../api/structpto_1_1Encoding.html>`__
+
+.. _api-ExprColumn:
+
+ExprColumn
+~~~~~~~~~~
+
+One input column, as a pointer and a type.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``data``
+     - First element of the column, or of the one value when broadcasting.
+   * - ``is_vector``
+     - False for a single value broadcast over all rows.
+   * - ``type``
+     - How to read ``data``.
+
+`C++ page of ExprColumn <../api/structpto_1_1ExprColumn.html>`__
+
+.. _api-ExpressionEngine:
+
+ExpressionEngine
+~~~~~~~~~~~~~~~~
+
+An expression compiled to a block-vectorised program.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``cache_slots``\ ()
+     - How many block-sized slots the shared-subexpression cache asked for.
+   * - ``compile``\ ()
+     - Compile an expression, or report that this evaluator cannot.
+   * - ``compute_mask``\ ()
+     - Evaluate as a gate, writing one bit per row.
+   * - ``compute_values``\ ()
+     - Evaluate as a curve, writing one double per row.
+   * - ``expression``\ ()
+     - The expression as it was handed to ``compile``.
+   * - ``free_variables``\ ()
+     - The free names of an already-normalised expression.
+   * - ``normalise``\ ()
+     - Rewrite the Python and pandas spellings into the engine's own.
+   * - ``program_size``\ ()
+     - How many instructions the compiled program holds. For tests that pin what the folder and the subexpression pass actually did.
+   * - ``ready``\ ()
+     - Whether a program is compiled and can be evaluated.
+   * - ``variables``\ ()
+     - The free names of the expression, in first-appearance order.
+
+`C++ page of ExpressionEngine <../api/classpto_1_1ExpressionEngine.html>`__
+
+.. _api-LinkCandidate:
+
+LinkCandidate
+~~~~~~~~~~~~~
+
+A file that may be a moved link target.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``path``
+     -
+   * - ``size``
+     -
+   * - ``size_matches``
+     - the recorded size; a hash only says more on confirmation
+
+`C++ page of LinkCandidate <../api/structpto_1_1LinkCandidate.html>`__
+
+.. _api-LinkCheck:
+
+LinkCheck
+~~~~~~~~~
+
+One link, checked.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``path``
+     - as recorded
+   * - ``resolved``
+     - the file found, or empty when missing
+   * - ``status``
+     -
+   * - ``uid``
+     -
+   * - ``why``
+     - for a missing remote target: the resolver's reason
+
+`C++ page of LinkCheck <../api/structpto_1_1LinkCheck.html>`__
+
+.. _api-LinkInfo:
+
+LinkInfo
+~~~~~~~~
+
+What a link records.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``mtime``
+     - seconds since 1970; 0 when not recorded
+   * - ``path``
+     - as recorded: relative to the container's directory, or absolute
+   * - ``sha256``
+     - lowercase hex
+   * - ``size``
+     -
+   * - ``uid``
+     -
+   * - ``uri``
+     - where the file came from (fallback when the file is gone); may be empty
+
+`C++ page of LinkInfo <../api/structpto_1_1LinkInfo.html>`__
+
+.. _api-NaRange:
+
+NaRange
+~~~~~~~
+
+A run of rows that were never measured, and why.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``first``
+     -
+   * - ``last``
+     -
+   * - ``why``
+     -
+
+`C++ page of NaRange <../api/structpto_1_1NaRange.html>`__
+
+.. _api-Problem:
+
+Problem
+~~~~~~~
+
+One thing ``File::verify`` found.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``error``
+     - false for a warning (alignment, unknown ids)
+   * - ``message``
+     -
+   * - ``offset``
+     -
+
+`C++ page of Problem <../api/structpto_1_1Problem.html>`__
+
+.. _api-PtoAnnotation:
+
+PtoAnnotation
+~~~~~~~~~~~~~
+
+A note somebody wrote down. Prose for people, as against ``PtoTag``, which is values for programs.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``author``
+     -
+   * - ``first_row``
+     -
+   * - ``last_row``
+     - one past the end; both zero means all of it
+   * - ``target``
+     - 0 means the file
+   * - ``text``
+     -
+   * - ``when``
+     - nanoseconds since 2001-01-01 UTC, 0 if unset
+
+`C++ page of PtoAnnotation <../api/structpto_1_1PtoAnnotation.html>`__
+
+.. _api-PtoCue:
+
+PtoCue
+~~~~~~
+
+One entry of a cue table: where an event ordinal sits in a payload.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``event``
+     - event ordinal within the payload
+   * - ``offset``
+     - byte offset into the payload
+   * - ``time``
+     - macro time at that event, 0 if unrecorded
+
+`C++ page of PtoCue <../api/structpto_1_1PtoCue.html>`__
+
+.. _api-PtoExtent:
+
+PtoExtent
+~~~~~~~~~
+
+A run of free space inside the file.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``bytes``
+     -
+   * - ``offset``
+     -
+
+`C++ page of PtoExtent <../api/structpto_1_1PtoExtent.html>`__
+
+.. _api-PtoFileBase:
+
+PtoFileBase
+~~~~~~~~~~~
+
+C++ base of ``PtoFile``.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``Mode_ReadOnly``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``Mode_ReadWrite``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``Mode_Stream``\ ()
+     - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
+   * - ``add``\ ()
+     -
+   * - ``add_annotation``\ ()
+     -
+   * - ``add_coded``\ ()
+     -
+   * - ``add_file``\ ()
+     -
+   * - ``add_link``\ ()
+     -
+   * - ``add_tag``\ ()
+     -
+   * - ``add_uri_link``\ ()
+     -
+   * - ``annotations``\ ()
+     -
+   * - ``attach``\ ()
+     -
+   * - ``banner``\ ()
+     -
+   * - ``classify``\ ()
+     -
+   * - ``clear_annotations``\ ()
+     -
+   * - ``clear_cues``\ ()
+     -
+   * - ``clear_tags``\ ()
+     -
+   * - ``close``\ ()
+     -
+   * - ``commit``\ ()
+     -
+   * - ``compact``\ ()
+     -
+   * - ``create``\ ()
+     -
+   * - ``cues``\ ()
+     -
+   * - ``disassemble``\ ()
+     -
+   * - ``doctype_version``\ ()
+     -
+   * - ``ebml_offset``\ ()
+     -
+   * - ``elements``\ ()
+     -
+   * - ``error``\ ()
+     -
+   * - ``external_payload_path``\ ()
+     -
+   * - ``extract``\ ()
+     -
+   * - ``filename``\ ()
+     -
+   * - ``find``\ ()
+     -
+   * - ``find_all``\ ()
+     -
+   * - ``find_link_candidates``\ ()
+     -
+   * - ``flush``\ ()
+     -
+   * - ``free_extents``\ ()
+     -
+   * - ``generation``\ ()
+     -
+   * - ``has``\ ()
+     -
+   * - ``is_link``\ ()
+     -
+   * - ``is_open``\ ()
+     -
+   * - ``is_packed``\ ()
+     -
+   * - ``link``\ ()
+     -
+   * - ``mode``\ ()
+     -
+   * - ``n_objects``\ ()
+     -
+   * - ``object``\ ()
+     -
+   * - ``objects``\ ()
+     -
+   * - ``open``\ ()
+     -
+   * - ``open_address``\ ()
+     -
+   * - ``pack``\ ()
+     -
+   * - ``pack_all``\ ()
+     -
+   * - ``read``\ ()
+     -
+   * - ``read_stored``\ ()
+     -
+   * - ``relink``\ ()
+     -
+   * - ``remove``\ ()
+     -
+   * - ``resolve_link``\ ()
+     -
+   * - ``set_cues``\ ()
+     -
+   * - ``set_tag``\ ()
+     -
+   * - ``set_tags``\ ()
+     -
+   * - ``set_title``\ ()
+     -
+   * - ``set_writing_app``\ ()
+     -
+   * - ``tags``\ ()
+     -
+   * - ``tags_for``\ ()
+     -
+   * - ``title``\ ()
+     -
+   * - ``unpack``\ ()
+     -
+   * - ``update``\ ()
+     -
+   * - ``update_coded``\ ()
+     -
+   * - ``uuid``\ ()
+     -
+   * - ``verify``\ ()
+     -
+   * - ``verify_links``\ ()
+     -
+   * - ``writing_app``\ ()
+     -
+
+.. _api-PtoFileType:
+
+PtoFileType
+~~~~~~~~~~~
+
+What a file on disk would become inside a container.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``encoding``
+     - ptu, spc-130, csv, png, raw,...
+   * - ``kind``
+     - photons, table, spectrum, image, attachment
+   * - ``media_type``
+     - RFC 6838 type, empty when none is standard.
+
+`C++ page of PtoFileType <../api/structpto_1_1PtoFileType.html>`__
+
+.. _api-PtoLockedError:
+
+PtoLockedError
+~~~~~~~~~~~~~~
+
+Another process holds the container open for writing.
+
+.. _api-PtoObject:
+
+PtoObject
+~~~~~~~~~
+
+What the container knows about one payload without decoding it.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``capacity``
+     -
+   * - ``description``
+     -
+   * - ``encoding``
+     - dstore, ptu, hdf5, tiff, raw,...
+   * - ``kind``
+     - photons, table, spectrum, image, attachment
+   * - ``media_type``
+     -
+   * - ``name``
+     -
+   * - ``offset``
+     - Where the payload is in the file, and how much room it has. ``capacity`` is what an in-place update has to fit inside; see ``File::update``.
+   * - ``raw_size``
+     - The decoded size, when ``encoding`` carries a codec suffix and the writer recorded it; 0 otherwise.
+   * - ``rows``
+     - advisory; 0 if the writer did not say
+   * - ``size``
+     -
+   * - ``uid``
+     -
+
+`C++ page of PtoObject <../api/structpto_1_1PtoObject.html>`__
+
+.. _api-PtoStoreStream:
+
+PtoStoreStream
+~~~~~~~~~~~~~~
+
+A ``dstore`` object being written at a container's tail: its header goes down first with wide, zero sizes, the store streams after it, and ``finish`` patches the sizes. Behind ``pto_add_store`` and the container form of ``StoreWriter``.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``abandon``\ ()
+     -
+   * - ``at``
+     -
+   * - ``begin``\ ()
+     -
+   * - ``file``
+     -
+   * - ``finish``\ ()
+     - The store took ``n`` bytes; returns the object's uid, or 0.
+   * - ``handle``\ ()
+     - positioned at ``payload``
+   * - ``head_bytes``
+     -
+   * - ``kind``
+     -
+   * - ``name``
+     -
+   * - ``payload``\ ()
+     - where the store begins in the file
+   * - ``prefix_bytes``
+     -
+   * - ``uid``
+     -
+
+`C++ page of PtoStoreStream <../api/structpto_1_1detail_1_1PtoStoreStream.html>`__
+
+.. _api-PtoTag:
+
+PtoTag
+~~~~~~
+
+One piece of typed metadata, and what it is about.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``bytes``
+     -
+   * - ``d``
+     -
+   * - ``floats``
+     -
+   * - ``i``
+     -
+   * - ``index``
+     - Position within an array, or -1 for a scalar.
+   * - ``ints``
+     -
+   * - ``name``
+     - opaque to the container; ``pto.`` is reserved
+   * - ``source_type``
+     - The type code this tag had in the format it came from, so a PTU header can be written back bit-exact. Zero when it came from nowhere.
+   * - ``target``
+     - the object described; 0 means the file
+   * - ``text``
+     -
+   * - ``type``
+     -
+   * - ``u``
+     -
+   * - ``uids``
+     -
+
+`C++ page of PtoTag <../api/structpto_1_1PtoTag.html>`__
+
+.. _api-PtoWriteLock:
+
+PtoWriteLock
+~~~~~~~~~~~~
+
+One writer per container, across processes: an advisory ``flock``.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``SUFFIX``\ ()
+     - Create a new string object from the given object. If encoding or errors is specified, then the object must expose a data buffer that will be decoded using the given encoding and error handler. Otherwise, returns the result of object.__str_\_() (if defined) or repr(object). encoding defaults to sys.getdefaultencoding(). errors defaults to 'strict'.
+   * - ``acquire``\ ()
+     - Take the lock. :raises PtoLockedError: if another process has it.
+   * - ``release``\ ()
+     - Drop the lock and remove the sidecar.
+
+.. _api-SegmentInfo:
+
+SegmentInfo
+~~~~~~~~~~~
+
+One segment of a column's values, as StoreReader::segment reports it.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``first_row``
+     - ragged: first row that starts in it
+   * - ``first_value``
+     - index of its first value
+   * - ``n_rows``
+     - ragged: rows that start in it
+   * - ``n_values``
+     -
+   * - ``raw``
+     - mapped in place, no decode
+
+`C++ page of SegmentInfo <../api/structpto_1_1SegmentInfo.html>`__
+
+.. _api-StoreOptions:
+
+StoreOptions
+~~~~~~~~~~~~
+
+How a store is written: which codec, if any, and how hard.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``codec``
+     - "" for raw; "zstd", "brotli",...
+   * - ``level``
+     - the codec's default
+   * - ``min_bytes``
+     - smaller blobs stay raw
+   * - ``transform``
+     - delta for integers, shuffle for floats
+
+`C++ page of StoreOptions <../api/structpto_1_1StoreOptions.html>`__
+
+.. _api-StorePath:
+
+StorePath
+~~~~~~~~~
+
+A path into a \`DataStore\` tree. Composed with ``/``, resolved on use.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``column``
+     - The column this path names; \`TypeError\` when it names a group.
+   * - ``exists``\ ()
+     -
+   * - ``group``
+     - The group this path names; \`TypeError\` when it names a column.
+   * - ``histogram``\ ()
+     - Histogram this path.
+   * - ``name``
+     - The last component, or "" for the path to the store itself.
+   * - ``parent``
+     -
+   * - ``parts``
+     -
+   * - ``profile``\ ()
+     - \`DataStore.profile\`, reached through a path. \\see histogram.
+   * - ``resolve``\ ()
+     - The \`Column\` or \`DataStore\` this path names. Raises \`KeyError\`.
+
+.. _api-StoreReader:
+
+StoreReader
+~~~~~~~~~~~
+
+Reads a store once and then serves columns from a memory map.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``advise_sequential``\ ()
+     - Hint the operating system that a column is about to be read front to back.
+   * - ``columns``\ ()
+     -
+   * - ``extent``\ ()
+     - The rows of ``level`` that row ``parent_row`` of its parent owns: [first, end).
+   * - ``format_version``\ ()
+     -
+   * - ``has_column``\ ()
+     -
+   * - ``info``\ ()
+     -
+   * - ``levels``\ ()
+     - The child levels by path ("clusters/members"); each is also an extent column.
+   * - ``metadata``\ ()
+     - The column's description as JSON text; "" when it has none.
+   * - ``n_segments``\ ()
+     - Segments of a column's values, for streaming.
+   * - ``offsets``\ ()
+     - Ragged: offsets ``[first, first + n]`` into the values (``n + 1`` of them).
+   * - ``parent``\ ()
+     - The parent row that owns row ``row`` of ``level`` (a binary search).
+   * - ``read``\ ()
+     - Values ``[first, first + n)`` of a column (of a ragged column's values), decoded into ``out``.
+   * - ``row``\ ()
+     - Ragged: row ``row`` 's values, decoded into ``out`` (resized to fit, in bytes).
+   * - ``row_size``\ ()
+     - Ragged: the number of values in row ``row``.
+   * - ``row_view``\ ()
+     - Ragged: row ``row`` in place, or null when it is not raw; ``n`` gets its length.
+   * - ``segment``\ ()
+     -
+   * - ``segment_data``\ ()
+     - Segment ``k`` 's values: in place when raw, else decoded into ``scratch``.
+   * - ``segments_where``\ ()
+     - The data segments that may hold a value in [lo, hi]: by the zone map, or every segment without one.
+   * - ``view``\ ()
+     - The same in place, or null when the range is not inside one raw segment.
+   * - ``zone_map``\ ()
+     - Each data segment's {min, max}, when the writer recorded a zone map; else empty.
+
+`C++ page of StoreReader <../api/classpto_1_1StoreReader.html>`__
+
+.. _api-StoreWriter:
+
+StoreWriter
+~~~~~~~~~~~
+
+Writes a store column by column, in memory bounded by one segment per open column.
+
+.. list-table::
+   :widths: 30 70
+
+   * - ``add_column``\ ()
+     - A new column; returns its index.
+   * - ``add_level``\ ()
+     - A level of rows under the rows of ``parent`` (0: the root); returns its id.
+   * - ``append``\ ()
+     - Append ``n`` values to a fixed-width column.
+   * - ``append_children``\ ()
+     - The next row of ``level's`` parent owns the next ``n`` rows of ``level``.
+   * - ``append_row``\ ()
+     - Append one row of ``n`` values to a ragged column.
+   * - ``append_row_against``\ ()
+     - Append a row of a referencing column, given its parent's reference row and an alignment to it.
+   * - ``close``\ ()
+     - Flush, write the directory, rename into place (or size the container's object). False on an I/O error.
+   * - ``cut``\ ()
+     - End the current segment of every column here, so segment k of columns written in step covers the same rows (a chunk).
+   * - ``n_rows``\ ()
+     -
+   * - ``set_bit_width``\ ()
+     - Store a UInt8 column's values in ``bits`` bits each (1..7), packed.
+   * - ``set_compact_offsets``\ ()
+     - Ragged columns' offsets compact (the default) or raw.
+   * - ``set_dictionary``\ ()
+     - Compress a ragged column's segments with a shared dictionary (format 6; codecs that train one: zstd).
+   * - ``set_huffman``\ ()
+     - Huffman-code a UInt8 column's values, segment by segment (format 6).
+   * - ``set_literal_frequencies``\ ()
+     - Huffman-code the literals of ``column's`` scripts, by these 256 frequencies (codes of at most 12 bits); set before appending.
+   * - ``set_metadata``\ ()
+     - The column's description (JSON), as ``Column::set_metadata`` takes it.
+   * - ``set_reference``\ ()
+     - Store ``column's`` rows against the rows of ``reference`` (format 6).
+   * - ``set_zone_map``\ ()
+     - Record each data segment's smallest and largest value (format 6).
+   * - ``uid``\ ()
+     - The container object written, after ``close``; 0 for a file.
+
+`C++ page of StoreWriter <../api/classpto_1_1StoreWriter.html>`__
+
+Constants
+---------
+
+``ColumnType_Bool``, ``ColumnType_Float32``, ``ColumnType_Float64``, ``ColumnType_Int16``, ``ColumnType_Int32``, ``ColumnType_Int64``, ``ColumnType_Int8``, ``ColumnType_String``, ``ColumnType_UInt16``, ``ColumnType_UInt32``, ``ColumnType_UInt64``, ``ColumnType_UInt8``, ``ExprScalarType_Float32``, ``ExprScalarType_Float64``, ``ExprScalarType_Int16``, ``ExprScalarType_Int32``, ``ExprScalarType_Int64``, ``ExprScalarType_Int8``, ``ExprScalarType_UInt16``, ``ExprScalarType_UInt32``, ``ExprScalarType_UInt64``, ``ExprScalarType_UInt8``, ``LinkStatus_HashChanged``, ``LinkStatus_Missing``, ``LinkStatus_Ok``, ``LinkStatus_SizeChanged``, ``PTO_MFDB_ARTIFACT_ID``, ``PTO_MFDB_CHECKSUM``, ``PTO_MFDB_DATA_FORMAT``, ``PTO_MFDB_OPERATION_TYPE``, ``PTO_MFDB_RELATIONSHIP_TYPE``, ``PTO_MFDB_ROW_GRAIN``, ``PTO_MFDB_SETTINGS_HASH``, ``PTO_MFDB_SETTINGS_JSON``, ``PTO_MFDB_SOURCE_NODE_ID``, ``PtoType_Bytes``, ``PtoType_Date``, ``PtoType_Empty``, ``PtoType_Float``, ``PtoType_Floats``, ``PtoType_Int``, ``PtoType_Ints``, ``PtoType_Text``, ``PtoType_UID``, ``PtoType_UIDs``, ``PtoType_UInt``, ``kPtoLinkMtime``, ``kPtoLinkPath``, ``kPtoLinkSha256``, ``kPtoLinkSize``, ``kPtoLinkUri``, ``kPtoPackedMtime``, ``kPtoPackedPath``, ``kPtoPackedSha256``, ``kPtoPackedSize``, ``kPtoPackedUri``, ``kPtoSidecarTag``, ``kStoreExtension``, ``kStoreMagic``.
+
+Containers of the binding
+-------------------------
+
+Typed C++ vectors, maps and pairs that some calls take or return: ``DataStoreInfoVector``, ``LinkCandidateVector``, ``LinkCheckVector``, ``NaRangeVector``, ``PtoAnnotationVector``, ``PtoCueVector``, ``PtoElementVector``, ``PtoExtentVector``, ``PtoObjectVector``, ``PtoProblemVector``, ``PtoTagVector``.
+

@@ -11,15 +11,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="modules/hmm_bva.html" />
 <meta property="og:site_name" content="tttrlib" />
-<meta property="og:description" content="This notebook demonstrates the two tttrlib tools for sub-burst FRET dynamics on simulated data (no data files needed)::class:~tttrlib.HMM — a photon-by-photon Hidden Markov Model that infers the nu..." />
+<meta property="og:description" content="This notebook demonstrates the two tttrlib tools for sub-burst FRET dynamics on simulated data (no data files needed): HMM — a photon-by-photon Hidden Markov Model that infers the number of hidden ..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_modules_hmm_bva_0d82962b.png" />
-<meta property="og:image:alt" content="This notebook demonstrates the two tttrlib tools for sub-burst FRET dynamics on simulated data (no data files needed)::class:~tttrlib.HMM — a photon-by-photon Hidden Markov Model that infers the nu..." />
-<meta name="description" content="This notebook demonstrates the two tttrlib tools for sub-burst FRET dynamics on simulated data (no data files needed)::class:~tttrlib.HMM — a photon-by-photon Hidden Markov Model that infers the nu..." />
+<meta property="og:image" content="_images/social_previews/summary_modules_hmm_bva_4516973f.png" />
+<meta property="og:image:alt" content="This notebook demonstrates the two tttrlib tools for sub-burst FRET dynamics on simulated data (no data files needed): HMM — a photon-by-photon Hidden Markov Model that infers the number of hidden ..." />
+<meta name="description" content="This notebook demonstrates the two tttrlib tools for sub-burst FRET dynamics on simulated data (no data files needed): HMM — a photon-by-photon Hidden Markov Model that infers the number of hidden ..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Dynamic FRET: HMM and BVA &#8212; tttrlib v0.27.0</title>
+    <title>Dynamic FRET: HMM and BVA &#8212; tttrlib v0.27.0a1</title>
   
   
   
@@ -57,7 +57,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../_static/documentation_options.js?v=3b7790a3"></script>
+    <script src="../_static/documentation_options.js?v=7e87338b"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -79,11 +79,11 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Troubleshooting" href="../troubleshooting.html" />
-    <link rel="prev" title="Fluorescence decay and lifetime analysis" href="decay.html" />
+    <link rel="next" title="Streaming / Real-Time Analysis with tttrlib" href="../streaming_tutorial.html" />
+    <link rel="prev" title="Photon distribution analysis" href="pda.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.27.0" />
+  <meta name="docsearch:version" content="0.27.0a1" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -155,8 +155,8 @@
       
     
     
-    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0 - Home"/>
-    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
   
   
 </a></div>
@@ -172,36 +172,36 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../getting-started.html">
     Getting started
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../quickstart.html">
-    Quickstart
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../languages.html">
-    tttrlib in your language
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Python API reference
   </a>
 </li>
 
@@ -214,183 +214,8 @@
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="index.html">
-    Modules
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../auto_examples/index.html">
-    Example Gallery
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../troubleshooting.html">
-    Troubleshooting
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../support.html">
-    Support
+  <a class="nav-link dropdown-item nav-internal" href="../languages.html">
+    tttrlib in your language
   </a>
 </li>
 
@@ -403,43 +228,8 @@
 
 
 <li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../changes.html">
-    Version 0.27
+  <a class="nav-link dropdown-item nav-internal" href="../about.html">
+    Help and project
   </a>
 </li>
 
@@ -547,183 +337,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../getting-started.html">
     Getting started
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../quickstart.html">
-    Quickstart
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../languages.html">
-    tttrlib in your language
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../r-package.html">
-    tttrlib for R (r-tttrlib)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../imagej-plugin.html">
-    tttrlib for Java & the ImageJ/Fiji plugin
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../javascript-package.html">
-    tttrlib for JavaScript (Node.js)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../workflows.html">
-    Workflow Index
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../tttr-core.html">
-    TTTR Core, Selections, Masks, and I/O
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../file-formats.html">
-    TTTR File Formats and Conversion
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../formats/index.html">
-    File formats, one page each
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../saving-tables.html">
-    Saving a table
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../plugins.html">
-    Drop-in plugins
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../burst-analysis.html">
-    Burst Analysis
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../hmm-bva.html">
-    Dynamic FRET: HMM and BVA
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../hmm-state-decoding.html">
-    HMM state decoding: distributions, not winner-takes-all
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../pda-guide.html">
-    Photon Distribution Analysis (PDA)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../fcs-correlation.html">
-    FCS and Correlation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../clsm-flim-guide.html">
-    CLSM, FLIM, and Image Workflows
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../superres-guide.html">
-    Super-resolution: eSRRF, ISM, SOFISM and s²ISM
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../simulator-guide.html">
-    Photon-simulation guide (smFRET / MFD)
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../localization-guide.html">
-    Image Localization
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../fit-guide.html">
-    Fluorescence Decay Fitting
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../performance_guide.html">
-    Performance Guide
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../validation.html">
-    Validation against reference implementations
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../user_guide.html">
-    User Guide
-  </a>
-</li>
-
-
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="index.html">
-    Modules
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
   </a>
 </li>
 
@@ -736,29 +365,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../troubleshooting.html">
-    Troubleshooting
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Python API reference
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../docs-warning-burndown.html">
-    Documentation Warning Burn-Down
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../faq.html">
-    Frequently Asked Questions
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../support.html">
-    Support
+  <a class="nav-link nav-internal" href="../languages.html">
+    tttrlib in your language
   </a>
 </li>
 
@@ -771,43 +386,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../glossary.html">
-    Glossary
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../install.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../configuration.html">
-    Configuration
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contents.html">
-    Table Of Contents
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../roadmap.html">
-    Roadmap
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../changes.html">
-    Version 0.27
+  <a class="nav-link nav-internal" href="../about.html">
+    Help and project
   </a>
 </li>
 
@@ -882,31 +462,76 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="tttr.html">12.1. TTTR files</a></li>
-
-
-
-
-<li class="toctree-l1"><a class="reference internal" href="correlation.html">Correlators</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fcs.html">Fluorescence correlation spectroscopy</a></li>
-<li class="toctree-l1"><a class="reference internal" href="decay.html">Fluorescence decay and lifetime analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="imaging.html">14.1. Imaging</a></li>
-
-
-
-
-
-
-
-
-
-<li class="toctree-l1"><a class="reference internal" href="imaging_mle.html">14.11. Polarization resolved lifetime MLE</a></li>
-<li class="toctree-l1"><a class="reference internal" href="single-molecule.html">13.1. Burst Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="pda.html">13.3. Photon distribution analysis</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Dynamic FRET: HMM and BVA</a></li>
-<li class="toctree-l1"><a class="reference internal" href="features.html">13.2. Fluorescence intensity analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ics.html">14.12. Image correlation spectroscopy</a></li>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../workflows.html">Which guide do I need?</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Photons, files and tables</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../tttr-core.html">Photon streams: read, select, join, write</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../file-formats.html">TTTR File Formats and Conversion</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../formats/index.html">File formats, one page each</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../formats/picoquant-ptu.html">PicoQuant PTU (<code class="docutils literal notranslate"><span class="pre">.ptu</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/picoquant-ht3.html">PicoQuant HT3 (<code class="docutils literal notranslate"><span class="pre">.ht3</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/becker-hickl-spc.html">Becker &amp; Hickl SPC (<code class="docutils literal notranslate"><span class="pre">.spc</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/photon-hdf5.html">Photon-HDF5 (<code class="docutils literal notranslate"><span class="pre">.h5,</span> <span class="pre">.hdf5</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/zeiss-confocor3.html">Zeiss ConfoCor3 (<code class="docutils literal notranslate"><span class="pre">.raw</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/single-molecule-sm.html">Single-molecule (SM) (<code class="docutils literal notranslate"><span class="pre">.sm</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/photonscore-lincam.html">Photonscore LINCam (<code class="docutils literal notranslate"><span class="pre">.photons</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/brighteyes-ttm.html">BrightEyes-TTM (<code class="docutils literal notranslate"><span class="pre">.ttr</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/flim-labs-stt1.html">FLIM LABS time tagger (<code class="docutils literal notranslate"><span class="pre">.bin</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/pto.html">PTO — the PhoTon cOntainer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../formats/pto-mfdb.html">PTO.MFDB — the MMFDB profile of the photon container</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../saving-tables.html">Tables: DataStore, CSV and HDF5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../detector-setup.html">Detectors and excitation windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../alex-alternation-fold.html">Folding the µs-ALEX alternation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../live-analysis.html">Analysis during the measurement</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Single molecules</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../burst-analysis.html">Burst search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../burst-pipeline.html">Burst tables: the pipeline and the photon-wise fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../accurate-fret.html">Accurate FRET efficiencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pda-guide.html">Photon distribution analysis (PDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hmm-bva.html">Dynamic FRET: HMM and BVA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hmm-state-decoding.html">HMM state decoding: distributions, not winner-takes-all</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Decays and correlations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../fit-guide.html">Fitting fluorescence decays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tac-linearization.html">Linearizing micro times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fcs-correlation.html">Correlation: FCS, FCCS and filtered FCS</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Images</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../clsm-flim-guide.html">Images: intensity, lifetime and phasor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../superres-guide.html">Super-resolution: eSRRF, ISM, SOFISM and s²ISM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../localization-guide.html">Image Localization</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../simulator-guide.html">Photon-simulation guide (smFRET / MFD)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../numerical-kernels.html">General numerical tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pipelines.html">Pipelines: reproducible data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Drop-in plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Theory and notebooks</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Topic notebooks</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="correlation.html">Correlators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="decay.html">Fluorescence decay and lifetime analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clsm_superres.html">Super-resolution for CLSM: eSRRF, ISM, SOFISM and s²ISM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="single-molecule.html">Single molecule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">Fluorescence intensity analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Dynamic FRET: HMM and BVA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../streaming_tutorial.html">Streaming / Real-Time Analysis with tttrlib</a></li>
+</ul>
+</details></li>
 </ul>
 </div>
 </nav></div>
@@ -956,7 +581,10 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Modules</a></li>
+    <li class="breadcrumb-item"><a href="../user_guide.html" class="nav-link">User guide</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Topic notebooks</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Dynamic FRET: HMM and BVA</span></li>
   </ul>
@@ -979,8 +607,8 @@
 <h1>Dynamic FRET: HMM and BVA<a class="headerlink" href="#Dynamic-FRET:-HMM-and-BVA" title="Link to this heading">#</a></h1>
 <p>This notebook demonstrates the two tttrlib tools for <strong>sub-burst FRET dynamics</strong> on <em>simulated</em> data (no data files needed):</p>
 <ul class="simple">
-<li><p>:class:<code class="docutils literal notranslate"><span class="pre">~tttrlib.HMM</span></code> — a photon-by-photon Hidden Markov Model that infers the number of hidden FRET states, their emission (FRET) values and the transition rates between them.</p></li>
-<li><p>:class:<code class="docutils literal notranslate"><span class="pre">~tttrlib.BVA</span></code> — Burst Variance Analysis, a model-free test that separates static from dynamic species by comparing the per-burst spread of the proximity ratio against the shot-noise limit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HMM</span></code> — a photon-by-photon Hidden Markov Model that infers the number of hidden FRET states, their emission (FRET) values and the transition rates between them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BurstVariance</span></code> — burst variance analysis (BVA), a model-free test that separates static from dynamic species by comparing the per-burst spread of the proximity ratio against the shot-noise limit.</p></li>
 </ul>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
@@ -996,7 +624,7 @@ rng = np.random.default_rng(0)
 </div>
 <section id="Simulate-a-two-state-dynamic-FRET-dataset">
 <h2>Simulate a two-state dynamic FRET dataset<a class="headerlink" href="#Simulate-a-two-state-dynamic-FRET-dataset" title="Link to this heading">#</a></h2>
-<p>We build a ground-truth HMM with two hidden states (a low-FRET and a high-FRET conformation) that slowly interconvert, then generate photon streams along random burst time axes with :func:<code class="docutils literal notranslate"><span class="pre">HMM.simulate_bursts</span></code>. Stream <code class="docutils literal notranslate"><span class="pre">0</span></code> is the donor channel, stream <code class="docutils literal notranslate"><span class="pre">1</span></code> the acceptor.</p>
+<p>We build a ground-truth HMM with two hidden states (a low-FRET and a high-FRET conformation) that slowly interconvert, then generate photon streams along random burst time axes with <code class="docutils literal notranslate"><span class="pre">HMM.simulate_bursts</span></code>. Stream <code class="docutils literal notranslate"><span class="pre">0</span></code> is the donor channel, stream <code class="docutils literal notranslate"><span class="pre">1</span></code> the acceptor.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
@@ -1068,7 +696,7 @@ plt.tight_layout()
 </section>
 <section id="Burst-Variance-Analysis">
 <h2>Burst Variance Analysis<a class="headerlink" href="#Burst-Variance-Analysis" title="Link to this heading">#</a></h2>
-<p>BVA needs a :class:<code class="docutils literal notranslate"><span class="pre">~tttrlib.TTTR</span></code> photon stream. We build one in memory with two channels (0 = donor, 1 = acceptor): a set of <strong>static</strong> bursts at a constant proximity ratio and a set of <strong>dynamic</strong> bursts that switch between low and high FRET within the burst. BVA should place the static bursts on the shot-noise line and the dynamic bursts above it.</p>
+<p>The analysis needs a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> photon stream. We build one in memory with two channels (0 = donor, 1 = acceptor): a set of <strong>static</strong> bursts at a constant proximity ratio and a set of <strong>dynamic</strong> bursts that switch between low and high FRET within the burst. BVA should place the static bursts on the shot-noise line and the dynamic bursts above it.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
@@ -1081,11 +709,11 @@ plt.tight_layout()
         for c in ch:
             t += 1; macro.append(t); chan.append(int(c))
         t += 1_000_000  # dark gap between bursts
-        bounds.append((start, len(macro)))
+        bounds.append((start, len(macro) - 1))
     d = tttrlib.TTTR()
     d.append_events(np.asarray(macro, np.uint64), np.zeros(len(macro), np.uint16),
                     np.asarray(chan, np.int8), np.zeros(len(macro), np.int8), False, 0)
-    return d, np.asarray(bounds, np.int64)  # (n, 2) [start, stop]
+    return d, np.asarray(bounds, np.int64)  # (n, 2): first and last photon
 
 n_slice = 5
 static = [(rng.random(400) &lt; 0.5).astype(int) for _ in range(200)]
@@ -1095,9 +723,12 @@ dynamic = [np.concatenate([(rng.random(50) &lt; (0.15 if rng.random() &lt; .5 el
 res = {}
 for name, b in [('static', static), ('dynamic', dynamic)]:
     d, bounds = build_tttr(b)
-    bva = tttrlib.BVA(d); bva.set_donor([0]); bva.set_acceptor([1])
-    bva.compute(bounds, n_slice)   # positional: (n, 2) bursts, photons/slice
-    res[name] = (bva.proximity_ratio_mean, bva.proximity_ratio_std)
+    bva = tttrlib.BurstVariance(d)
+    bva.set_stream_a([1]); bva.set_stream_b([0])    # acceptor, donor
+    bva.compute(bounds, bva.PHOTONS, n_slice)
+    res[name] = (bva.mean, bva.sd)
+    static_share = np.mean(tttrlib.BurstVariance.classify(bva.sd, bva.static_bound()) == 1)
+    print(f'{name}: {static_share:.0%} of the bursts within the 95 % limit of a static molecule')
 <br/></pre></div>
 </div>
 </div>
@@ -1106,10 +737,10 @@ for name, b in [('static', static), ('dynamic', dynamic)]:
 </pre></div>
 </div>
 <div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>p = np.linspace(0.01, 0.99, 200)
-line_p, line_s = tttrlib.BVA.compute_static_bva_line(list(p), n_slice)
+line_s = tttrlib.BurstVariance.shot_noise_sd(p, np.full(len(p), float(n_slice)))
 
 fig, ax = plt.subplots(figsize=(6, 5))
-ax.plot(line_p, line_s, 'k-', lw=2, label='shot-noise (static) line')
+ax.plot(p, line_s, 'k-', lw=2, label='shot-noise (static) line')
 ax.scatter(*res['static'], s=14, alpha=.5, label='static bursts')
 ax.scatter(*res['dynamic'], s=14, alpha=.5, label='dynamic bursts')
 ax.set(xlabel='proximity ratio mean', ylabel='proximity ratio std',
@@ -1119,7 +750,7 @@ plt.tight_layout()
 <br/></pre></div>
 </div>
 </div>
-<p>The dynamic bursts sit clearly above the shot-noise line, while the static population hugs it — the signature BVA uses to flag conformational dynamics. See :ref:<code class="docutils literal notranslate"><span class="pre">hmm_bva_guide</span></code> for the full API and :ref:<code class="docutils literal notranslate"><span class="pre">hmm_performance</span></code> for how the H2MM engine compares to the reference <code class="docutils literal notranslate"><span class="pre">H2MM_C</span></code> library.</p>
+<p>The dynamic bursts sit clearly above the shot-noise line, while the static population hugs it — the signature BVA uses to flag conformational dynamics. See the guide <a class="reference internal" href="../hmm-bva.html"><span class="doc">Dynamic FRET: HMM and BVA</span></a> for the details.</p>
 </section>
 </section>
 
@@ -1134,20 +765,20 @@ plt.tight_layout()
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="decay.html"
+       href="pda.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Fluorescence decay and lifetime analysis</p>
+        <p class="prev-next-title">Photon distribution analysis</p>
       </div>
     </a>
     <a class="right-next"
-       href="../troubleshooting.html"
+       href="../streaming_tutorial.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Troubleshooting</p>
+        <p class="prev-next-title">Streaming / Real-Time Analysis with tttrlib</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

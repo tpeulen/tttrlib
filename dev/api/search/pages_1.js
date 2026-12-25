@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['for_20tttrlib_0',['Documentation for tttrlib',['../md_README.html',1,'']]]
+  ['32_20bit_20on_20purpose_0',['Everything 32-bit, on purpose',['../SimSimd_8h.html#autotoc_md136',1,'']]]
 ];

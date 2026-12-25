@@ -3,148 +3,60 @@
 tttrlib
 #######
 
-Fast, modular, open-source analysis for time-tagged time-resolved (TTTR)
-photon data.
+Fast, open-source analysis of time-tagged time-resolved (TTTR) photon data.
 
-**tttrlib** reads, processes, and writes photon streams from PicoQuant,
-Becker & Hickl, and Photon-HDF5 files through one vendor-independent API. The
-core algorithms are written in C++ and exposed to **Python, R, Java and
-JavaScript** from a single shared interface — plus an **ImageJ/Fiji plugin** for
-point-and-click FLIM reconstruction. The Python binding integrates with NumPy, SciPy, Matplotlib, and
-Jupyter-based workflows. See :doc:`languages` for the same examples in every
-language.
-
-Quick links
------------
-
-.. list-table::
-   :widths: 30 70
-   :header-rows: 0
-
-   * - Start using tttrlib
-     - :doc:`getting-started`
-   * - Run small examples
-     - :doc:`quickstart`
-   * - Use Python, R, Java or JavaScript
-     - :doc:`languages`
-   * - Reconstruct FLIM in ImageJ/Fiji
-     - :doc:`imagej-plugin`
-   * - Read TTTR files from Node.js
-     - :doc:`javascript-package`
-   * - Choose an analysis workflow
-     - :doc:`workflows`
-   * - Browse executable workflows
-     - :doc:`auto_examples/index`
-   * - Read the manual
-     - :doc:`user_guide`
-   * - Report a problem
-     - `GitHub issues <https://github.com/Fluorescence-Tools/tttrlib/issues>`__
-   * - Cite tttrlib
-     - `Bioinformatics paper <https://doi.org/10.1093/bioinformatics/btaf025>`__
-
-Project focus
--------------
-
-tttrlib is designed for time-resolved fluorescence spectroscopy and imaging
-workflows where photon streams need to stay close to their original timing
-information:
-
-* TTTR file I/O and metadata inspection.
-* Photon selection by channel, event type, time window, and micro-time range.
-* Fluorescence decay generation, convolution, phasor analysis, and fitting.
-* FCS/FCCS autocorrelation and cross-correlation analysis.
-* Single-molecule burst search and burst-level statistics.
-* CLSM, FLIM, and image scanning microscopy reconstruction.
-* Photon distribution and PDA-style analysis workflows.
-
-Reproducible workflows
-----------------------
-
-The examples and notebooks are written as executable analysis records: load a
-file, state the channel and timing selections, compute a result, and plot or
-export it. This follows the same reproducibility-first documentation style used
-by projects such as FRETBursts, while keeping tttrlib focused on a broader TTTR
-data model.
-
-Start with :doc:`getting-started` if you are new to the package. Use
-:doc:`auto_examples/index` when you already know the analysis type you need.
-
-Installation
-------------
-
-Install from PyPI:
+tttrlib reads photon streams from PicoQuant, Becker & Hickl, Photon-HDF5 and other
+files (:doc:`file-formats`) through one interface, analyses them, and writes them
+back. The algorithms are C++ and run from **Python, R, Java and JavaScript** and
+in an **ImageJ/Fiji plugin**.
 
 .. code-block:: bash
 
    pip install tttrlib
 
-Install with Conda or Mamba on macOS and Linux:
+.. list-table::
+   :widths: 40 60
+   :header-rows: 0
 
-.. code-block:: bash
+   * - Install it
+     - :doc:`install`
+   * - First file, first decay, first image
+     - :doc:`getting-started`
+   * - Find the guide for your question
+     - :doc:`workflows`
+   * - Complete scripts with figures
+     - :doc:`auto_examples/index`
+   * - Look up a class or function
+     - :doc:`reference/index`
+   * - Come from version 0.26
+     - :doc:`whats_new/v0.27.0`
+   * - Report a problem
+     - `GitHub issues <https://github.com/Fluorescence-Tools/tttrlib/issues>`__
+   * - Cite tttrlib
+     - `Bioinformatics 41, btaf025 (2025) <https://doi.org/10.1093/bioinformatics/btaf025>`__
 
-   mamba install -c conda-forge -c bioconda tttrlib
+What it does
+------------
 
-Install with Conda or Mamba on Windows:
-
-.. code-block:: bash
-
-   mamba install -c tpeulen tttrlib
-
-For build-from-source instructions, see the repository's ``BUILDING.md`` file.
-
-Documentation
--------------
-
-.. toctree::
-   :maxdepth: 2
-
-   getting-started
-   quickstart
-   languages
-   r-package
-   imagej-plugin
-   javascript-package
-   workflows
-   tttr-core
-   file-formats
-   formats/index
-   saving-tables
-   plugins
-   burst-analysis
-   hmm-bva
-   hmm-state-decoding
-   pda-guide
-   fcs-correlation
-   clsm-flim-guide
-   superres-guide
-   simulator-guide
-   localization-guide
-   fit-guide
-   performance_guide
-   validation
-   user_guide
-   modules/index
-   auto_examples/index
-   troubleshooting
-   docs-warning-burndown
-   faq
-   support
-   whats_new
-   glossary
+* Files: read, write and convert TTTR data; stream it to disk while it is measured.
+* Selections by detector, time, micro time, count rate and burst.
+* Decays: histograms, reconvolution fits by maximum likelihood, phasors, pattern fits.
+* FCS and FCCS, filtered FCS, two-dimensional lifetime correlation, PCH and FIDA.
+* Single molecules: burst searches, burst tables, accurate FRET, PDA, burst variance,
+  2CDE, photon-by-photon hidden Markov models.
+* Images: CLSM and FLIM, image scanning microscopy, super-resolution, localization.
+* Live analysis of a running measurement.
+* Simulation of photon streams.
 
 .. toctree::
    :hidden:
+   :maxdepth: 2
 
    install
-   configuration
-   contents
-   roadmap
-   changes
-
-External resources
-------------------
-
-* `Source code <https://github.com/Fluorescence-Tools/tttrlib>`__
-* `PyPI package <https://pypi.org/project/tttrlib/>`__
-* `Conda package <https://anaconda.org/tpeulen/tttrlib>`__
-* `tttrlib paper <https://doi.org/10.1093/bioinformatics/btaf025>`__
+   getting-started
+   user_guide
+   auto_examples/index
+   reference/index
+   languages
+   whats_new
+   about

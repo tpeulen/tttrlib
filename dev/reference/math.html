@@ -1,0 +1,1260 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Numerical kernels" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="reference/math.html" />
+<meta property="og:site_name" content="tttrlib" />
+<meta property="og:description" content="Clustering, embedding, image filters, deconvolution, HMM lattices and statistics. Functions: compress_on_read_enabled(), True when macro times are compressed while a file is read (the default).,. c..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_reference_math_9590f2cb.png" />
+<meta property="og:image:alt" content="Clustering, embedding, image filters, deconvolution, HMM lattices and statistics. Functions: compress_on_read_enabled(), True when macro times are compressed while a file is read (the default).,. c..." />
+<meta name="description" content="Clustering, embedding, image filters, deconvolution, HMM lattices and statistics. Functions: compress_on_read_enabled(), True when macro times are compressed while a file is read (the default).,. c..." />
+<meta name="twitter:card" content="summary_large_image" />
+
+    <title>Numerical kernels &#8212; tttrlib v0.27.0a1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=7e87338b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/math';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="tttrlib in your language" href="../languages.html" />
+    <link rel="prev" title="Simulation" href="simulation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.27.0a1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="core.html">Photon streams, headers, selections, setups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Files and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables.html">Data stores and PTO containers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="burst.html">Burst search and burst statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fret.html">Accurate FRET and corrections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decay.html">Fluorescence decays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fcs.html">Correlation and fluctuations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hmm.html">Hidden Markov models and kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="imaging.html">Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Numerical kernels</a></li>
+</ul>
+</div>
+</nav></div>
+        <div class="sidebar-primary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/math.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Python API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Numerical kernels</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="numerical-kernels">
+<span id="api-reference-math"></span><h1>Numerical kernels<a class="headerlink" href="#numerical-kernels" title="Link to this heading">#</a></h1>
+<p>Clustering, embedding, image filters, deconvolution, HMM lattices and statistics.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="simple" id="api-compress-on-read-enabled">
+<dt><code class="docutils literal notranslate"><span class="pre">compress_on_read_enabled()</span></code></dt><dd><p>True when macro times are compressed while a file is read (the default).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-configure-openmp">
+<dt><code class="docutils literal notranslate"><span class="pre">configure_openmp(verbose=False)</span></code></dt><dd><p>Sets the number of threads from the environment; returns the number in use.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-convex-hull-2d-flat">
+<dt><code class="docutils literal notranslate"><span class="pre">convex_hull_2d_flat(xy)</span></code></dt><dd><p>Binding facade: vertices, then equations, area and perimeter, in malloc’d buffers.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-core-distances">
+<dt><code class="docutils literal notranslate"><span class="pre">core_distances(input,</span> <span class="pre">k)</span></code></dt><dd><p>Distance from every row of <code class="docutils literal notranslate"><span class="pre">input</span></code> to its <code class="docutils literal notranslate"><span class="pre">k</span></code> -th nearest neighbour.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-counts-from-events-2d">
+<dt><code class="docutils literal notranslate"><span class="pre">counts_from_events_2d(input,</span> <span class="pre">n_output1,</span> <span class="pre">n_output2)</span></code></dt><dd><p>Bin <code class="docutils literal notranslate"><span class="pre">(n_events,</span> <span class="pre">2)</span></code> photons onto a grid.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-detect-features">
+<dt><code class="docutils literal notranslate"><span class="pre">detect_features(has_avx,</span> <span class="pre">has_fma)</span></code></dt><dd><p>Which vector instructions the processor has; use <code class="docutils literal notranslate"><span class="pre">get_avx_enabled()</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-edge-less">
+<dt><code class="docutils literal notranslate"><span class="pre">edge_less(w1,</span> <span class="pre">u1,</span> <span class="pre">v1,</span> <span class="pre">w2,</span> <span class="pre">u2,</span> <span class="pre">v2)</span></code></dt><dd><p>Total order on weighted edges: weight first, then the sorted endpoint pair. Read the header comment before changing it – it is a compatibility surface.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-embedding-trustworthiness">
+<dt><code class="docutils literal notranslate"><span class="pre">embedding_trustworthiness(data,</span> <span class="pre">embedding,</span> <span class="pre">n_neighbors)</span></code></dt><dd><p>Trustworthiness (Venna &amp; Kaski 2001), as scikit-learn’s <code class="docutils literal notranslate"><span class="pre">manifold.trustworthiness</span></code>: how far the <code class="docutils literal notranslate"><span class="pre">n_neighbors</span></code> nearest neighbours in the embedding are from being neighbours in the data. 1 is perfect.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-estimate-drift">
+<dt><code class="docutils literal notranslate"><span class="pre">estimate_drift(reference,</span> <span class="pre">image,</span> <span class="pre">max_shift=8)</span></code></dt><dd><p>Frame-to-frame translation: pyramid SAD search with parabolic sub-pixel refinement. Returns <code class="docutils literal notranslate"><span class="pre">(dx,</span> <span class="pre">dy,</span> <span class="pre">score)</span></code>, where <code class="docutils literal notranslate"><span class="pre">reference[r,</span> <span class="pre">c]</span> <span class="pre">~=</span> <span class="pre">image[r</span> <span class="pre">+</span> <span class="pre">dy,</span> <span class="pre">c</span> <span class="pre">+</span> <span class="pre">dx]</span></code> and `score` is the mean absolute difference at the optimum (0 on a flat pair means *no information*, not a perfect match).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-estimate-drift-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">estimate_drift_f64(ref,</span> <span class="pre">img,</span> <span class="pre">max_shift)</span></code></dt><dd><p>Pyramid drift estimation; fills <code class="docutils literal notranslate"><span class="pre">dx</span></code>, <code class="docutils literal notranslate"><span class="pre">dy</span></code>, returns the SAD score.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-events-from-counts-2d">
+<dt><code class="docutils literal notranslate"><span class="pre">events_from_counts_2d(input,</span> <span class="pre">seed)</span></code></dt><dd><p>Photons from a 2-D histogram, as <code class="docutils literal notranslate"><span class="pre">(total_counts,</span> <span class="pre">2)</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fcluster">
+<dt><code class="docutils literal notranslate"><span class="pre">fcluster(Z,</span> <span class="pre">t,</span> <span class="pre">criterion='inconsistent',</span> <span class="pre">depth=2,</span> <span class="pre">R=None,</span> <span class="pre">monocrit=None)</span></code></dt><dd><p>Flat clusters from a linkage matrix (scipy.cluster.hierarchy.fcluster).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-gaussian-blur">
+<dt><code class="docutils literal notranslate"><span class="pre">gaussian_blur(image,</span> <span class="pre">sigma)</span></code></dt><dd><p>Fast 3-box blur (sigma-independent cost, replicated edges). Not scipy-exact: ~5% of a direct gaussian on band-limited input.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-gaussian-blur-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">gaussian_blur_f64(src,</span> <span class="pre">sigma)</span></code></dt><dd><p>3-box fast gaussian, sigma-independent cost, replicated edges.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-get-avx-compiled">
+<dt><code class="docutils literal notranslate"><span class="pre">get_avx_compiled()</span></code></dt><dd><p>True when this build contains code for AVX.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-get-avx-enabled">
+<dt><code class="docutils literal notranslate"><span class="pre">get_avx_enabled()</span></code></dt><dd><p>True when AVX is used on this computer.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-get-fma-enabled">
+<dt><code class="docutils literal notranslate"><span class="pre">get_fma_enabled()</span></code></dt><dd><p>True when FMA is used on this computer.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-get-neon-compiled">
+<dt><code class="docutils literal notranslate"><span class="pre">get_neon_compiled()</span></code></dt><dd><p>True when this build contains code for NEON.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-get-neon-enabled">
+<dt><code class="docutils literal notranslate"><span class="pre">get_neon_enabled()</span></code></dt><dd><p>True when NEON is used on this computer.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-get-openmp-enabled">
+<dt><code class="docutils literal notranslate"><span class="pre">get_openmp_enabled()</span></code></dt><dd><p>True when this build uses several threads.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-get-openmp-num-threads">
+<dt><code class="docutils literal notranslate"><span class="pre">get_openmp_num_threads()</span></code></dt><dd><p>Number of threads.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hdbscan">
+<dt><code class="docutils literal notranslate"><span class="pre">hdbscan(x,</span> <span class="pre">min_cluster_size=5,</span> <span class="pre">min_samples=None,</span> <span class="pre">alpha=1.0,</span> <span class="pre">cluster_selection_method='eom',</span> <span class="pre">allow_single_cluster=False,</span> <span class="pre">cluster_selection_epsilon=0.0,</span> <span class="pre">max_cluster_size=0)</span></code></dt><dd><p>Density-based clustering of an <code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">n_features)</span></code> table.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hdbscan-cluster-stability">
+<dt><code class="docutils literal notranslate"><span class="pre">hdbscan_cluster_stability(parents,</span> <span class="pre">children,</span> <span class="pre">lambdas,</span> <span class="pre">sizes)</span></code></dt><dd><p>Each cluster’s stability: the quantity excess of mass optimises.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hdbscan-condensed-tree">
+<dt><code class="docutils literal notranslate"><span class="pre">hdbscan_condensed_tree(sources,</span> <span class="pre">targets,</span> <span class="pre">weights,</span> <span class="pre">min_cluster_size)</span></code></dt><dd><p>Single-linkage dendrogram from an MST, condensed at min_cluster_size.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hdbscan-label-points">
+<dt><code class="docutils literal notranslate"><span class="pre">hdbscan_label_points(parents,</span> <span class="pre">children,</span> <span class="pre">is_selected,</span> <span class="pre">n_points)</span></code></dt><dd><p>Collapse unselected clusters into their parents; return each point’s root.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hdbscan-membership-strengths">
+<dt><code class="docutils literal notranslate"><span class="pre">hdbscan_membership_strengths(parents,</span> <span class="pre">children,</span> <span class="pre">lambdas,</span> <span class="pre">roots)</span></code></dt><dd><p>How firmly each point belongs to the cluster it landed in.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hdbscan-select-clusters">
+<dt><code class="docutils literal notranslate"><span class="pre">hdbscan_select_clusters(parents,</span> <span class="pre">children,</span> <span class="pre">lambdas,</span> <span class="pre">sizes,</span> <span class="pre">method,</span> <span class="pre">allow_single_cluster,</span> <span class="pre">cluster_selection_epsilon,</span> <span class="pre">max_cluster_size)</span></code></dt><dd><p>Which clusters of a condensed tree to keep: the <code class="docutils literal notranslate"><span class="pre">is_selected</span></code> that <code class="docutils literal notranslate"><span class="pre">hdbscan_label_points</span></code> expects.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hierarchy-fcluster-flat">
+<dt><code class="docutils literal notranslate"><span class="pre">hierarchy_fcluster_flat(Z,</span> <span class="pre">criterion,</span> <span class="pre">t,</span> <span class="pre">depth,</span> <span class="pre">R,</span> <span class="pre">monocrit)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">hierarchy_fcluster</span></code>; <code class="docutils literal notranslate"><span class="pre">R</span></code> / <code class="docutils literal notranslate"><span class="pre">monocrit</span></code> may be empty arrays.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hierarchy-inconsistent-flat">
+<dt><code class="docutils literal notranslate"><span class="pre">hierarchy_inconsistent_flat(Z,</span> <span class="pre">depth)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">hierarchy_inconsistent</span></code>; malloc’d <code class="docutils literal notranslate"><span class="pre">(n-1)*4</span></code> result.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hierarchy-linkage-flat">
+<dt><code class="docutils literal notranslate"><span class="pre">hierarchy_linkage_flat(condensed,</span> <span class="pre">method)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">hierarchy_linkage</span></code> over a condensed matrix; malloc’d <code class="docutils literal notranslate"><span class="pre">(n-1)*4</span></code> result.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hmm-backward-log">
+<dt><code class="docutils literal notranslate"><span class="pre">hmm_backward_log(log_transmat,</span> <span class="pre">log_frameprob,</span> <span class="pre">bwd)</span></code></dt><dd><p>Fill the log backward lattice.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hmm-backward-posteriors-xi">
+<dt><code class="docutils literal notranslate"><span class="pre">hmm_backward_posteriors_xi(log_transmat,</span> <span class="pre">log_frameprob,</span> <span class="pre">fwd,</span> <span class="pre">log_prob,</span> <span class="pre">posteriors,</span> <span class="pre">xi_sum)</span></code></dt><dd><p>One backward sweep: state posteriors, and expected transition counts.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hmm-estep-log">
+<dt><code class="docutils literal notranslate"><span class="pre">hmm_estep_log(log_startprob,</span> <span class="pre">log_transmat,</span> <span class="pre">log_frameprob,</span> <span class="pre">lengths,</span> <span class="pre">fwd,</span> <span class="pre">posteriors,</span> <span class="pre">xi_sum,</span> <span class="pre">log_prob_per_seq)</span></code></dt><dd><p>A whole E-step over concatenated sequences, in one call.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hmm-forward-log">
+<dt><code class="docutils literal notranslate"><span class="pre">hmm_forward_log(log_startprob,</span> <span class="pre">log_transmat,</span> <span class="pre">log_frameprob,</span> <span class="pre">fwd)</span></code></dt><dd><p>Fill the log forward lattice and return the log-likelihood.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hmm-logsumexp">
+<dt><code class="docutils literal notranslate"><span class="pre">hmm_logsumexp(values)</span></code></dt><dd><p>log(sum(exp(v))) computed without overflow; -inf in, -inf out.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-hmm-viterbi-log">
+<dt><code class="docutils literal notranslate"><span class="pre">hmm_viterbi_log(log_startprob,</span> <span class="pre">log_transmat,</span> <span class="pre">log_frameprob,</span> <span class="pre">state_sequence)</span></code></dt><dd><p>Most probable state path, and its log-probability.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-image-features-to-points">
+<dt><code class="docutils literal notranslate"><span class="pre">image_features_to_points(features,</span> <span class="pre">mask=None,</span> <span class="pre">standardize=True)</span></code></dt><dd><p>Per-pixel feature vectors of an image, as rows to embed.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-image-histogram">
+<dt><code class="docutils literal notranslate"><span class="pre">image_histogram(image,</span> <span class="pre">lo,</span> <span class="pre">hi,</span> <span class="pre">mask=None)</span></code></dt><dd><p>Value histogram over the inclusive span <code class="docutils literal notranslate"><span class="pre">[lo,</span> <span class="pre">hi]</span></code>; values outside the span are skipped. `image` is 2-D float64 or uint16; `mask`, when given, is a boolean/uint8 array of the same shape (False pixels are skipped). Returns the 1-D count array.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-image-moments-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">image_moments_f64(src,</span> <span class="pre">mask)</span></code></dt><dd><p>Intensity-weighted moments; <code class="docutils literal notranslate"><span class="pre">*out</span></code> receives 6 doubles (m00, m10, m01, m11, m20, m02). <code class="docutils literal notranslate"><span class="pre">mask</span></code> may be null and must match.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-inconsistent">
+<dt><code class="docutils literal notranslate"><span class="pre">inconsistent(Z,</span> <span class="pre">d=2)</span></code></dt><dd><p>Inconsistency statistics of a linkage matrix, <code class="docutils literal notranslate"><span class="pre">d</span></code> levels deep: <code class="docutils literal notranslate"><span class="pre">(n</span> <span class="pre">-</span> <span class="pre">1,</span> <span class="pre">4)</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-init-auto-compress-on-read">
+<dt><code class="docutils literal notranslate"><span class="pre">init_auto_compress_on_read()</span></code></dt><dd><p>Reads the setting for compressed macro times when the library is loaded.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-integral-image-u16">
+<dt><code class="docutils literal notranslate"><span class="pre">integral_image_u16(src)</span></code></dt><dd><p>Summed-area table of a uint16 image: <code class="docutils literal notranslate"><span class="pre">*sum</span></code> is a new <code class="docutils literal notranslate"><span class="pre">(rows+1)*(cols+1)</span></code> uint64 buffer in the zero-padded layout.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-is-false-value">
+<dt><code class="docutils literal notranslate"><span class="pre">is_false_value(value)</span></code></dt><dd><p>True for texts that switch a setting off, such as <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-is-feature-enabled-by-env">
+<dt><code class="docutils literal notranslate"><span class="pre">is_feature_enabled_by_env(env_var_name,</span> <span class="pre">default_value)</span></code></dt><dd><p>Value of a setting given as an environment variable.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-jitter-coordinates-2d">
+<dt><code class="docutils literal notranslate"><span class="pre">jitter_coordinates_2d(input,</span> <span class="pre">widths,</span> <span class="pre">seed)</span></code></dt><dd><p>Dither <code class="docutils literal notranslate"><span class="pre">(n_events,</span> <span class="pre">rank)</span></code> coordinates, returning a new array.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-kalman-filter">
+<dt><code class="docutils literal notranslate"><span class="pre">kalman_filter(y,</span> <span class="pre">x0,</span> <span class="pre">P0,</span> <span class="pre">Q,</span> <span class="pre">dt,</span> <span class="pre">r_scale)</span></code></dt><dd><p>Run the Kalman filter recursion over an entire count-rate trace.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-kdtree-query">
+<dt><code class="docutils literal notranslate"><span class="pre">kdtree_query(tree,</span> <span class="pre">points,</span> <span class="pre">k)</span></code></dt><dd><p>k nearest neighbours of each query row: <code class="docutils literal notranslate"><span class="pre">n_points</span> <span class="pre">*</span> <span class="pre">k</span></code> indices and Euclidean distances, each row ascending in (distance, index). Rows past the tree’s size are padded with index <code class="docutils literal notranslate"><span class="pre">n_samples</span></code> and distance <code class="docutils literal notranslate"><span class="pre">inf</span></code>, as scipy pads them.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-kdtree-query-ball-point">
+<dt><code class="docutils literal notranslate"><span class="pre">kdtree_query_ball_point(tree,</span> <span class="pre">points,</span> <span class="pre">r,</span> <span class="pre">p)</span></code></dt><dd><p>Neighbours within <code class="docutils literal notranslate"><span class="pre">r</span></code> of each query row in CSR form: <code class="docutils literal notranslate"><span class="pre">offsets</span></code> has <code class="docutils literal notranslate"><span class="pre">n_points</span> <span class="pre">+</span> <span class="pre">1</span></code> entries, the hits of row q are <code class="docutils literal notranslate"><span class="pre">index[offsets[q]:offsets[q+1]]</span></code>, sorted ascending.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-kdtree-query-pairs">
+<dt><code class="docutils literal notranslate"><span class="pre">kdtree_query_pairs(tree,</span> <span class="pre">r,</span> <span class="pre">p)</span></code></dt><dd><p>All pairs <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">&lt;</span> <span class="pre">j</span></code> within <code class="docutils literal notranslate"><span class="pre">r</span></code>, flat <code class="docutils literal notranslate"><span class="pre">[i0,</span> <span class="pre">j0,</span> <span class="pre">i1,</span> <span class="pre">j1,...]</span></code>, sorted.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-kmeans">
+<dt><code class="docutils literal notranslate"><span class="pre">kmeans(data,</span> <span class="pre">n_clusters,</span> <span class="pre">uniforms,</span> <span class="pre">n_init,</span> <span class="pre">max_iter,</span> <span class="pre">tol)</span></code></dt><dd><p>The whole k-means fit: n_init restarts of greedy k-means++ seeding followed by Lloyd sweeps; the lowest-inertia restart wins.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-kmeans-n-uniforms">
+<dt><code class="docutils literal notranslate"><span class="pre">kmeans_n_uniforms(n_clusters,</span> <span class="pre">n_init=1)</span></code></dt><dd><p>Number of uniforms `kmeans` consumes: n_init * n_clusters * (2 + int(ln n_clusters)).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-kmeans-uniforms">
+<dt><code class="docutils literal notranslate"><span class="pre">kmeans_uniforms(n_clusters,</span> <span class="pre">n_init=1,</span> <span class="pre">seed=None)</span></code></dt><dd><p>A stream of the right length from <code class="docutils literal notranslate"><span class="pre">numpy.random.default_rng(seed)</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-laplace">
+<dt><code class="docutils literal notranslate"><span class="pre">laplace(image)</span></code></dt><dd><p>Laplace-8 second derivative (8*center minus 8 neighbours), replicated edges, float64 out.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-laplace8-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">laplace8_f64(src)</span></code></dt><dd><p>Second derivative with eight neighbours, image in double precision.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-linear-sum-assignment">
+<dt><code class="docutils literal notranslate"><span class="pre">linear_sum_assignment(cost_matrix,</span> <span class="pre">maximize=False)</span></code></dt><dd><p>Solve the linear sum assignment problem (scipy.optimize semantics).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-linkage">
+<dt><code class="docutils literal notranslate"><span class="pre">linkage(y,</span> <span class="pre">method='single')</span></code></dt><dd><p>Agglomerative clustering of a condensed distance matrix (scipy.cluster.hierarchy).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-lsap-solve">
+<dt><code class="docutils literal notranslate"><span class="pre">lsap_solve(cost,</span> <span class="pre">maximize)</span></code></dt><dd><p>Binding facade: rows and columns concatenated, <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">min(n_rows,</span> <span class="pre">n_cols)</span></code> entries in a malloc’d buffer.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-marching-squares">
+<dt><code class="docutils literal notranslate"><span class="pre">marching_squares(image,</span> <span class="pre">level,</span> <span class="pre">vertex_connect_high)</span></code></dt><dd><p>Iso-level contour segments through a 2D image, by marching squares.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-max-filter">
+<dt><code class="docutils literal notranslate"><span class="pre">max_filter(image,</span> <span class="pre">shape='square3x3')</span></code></dt><dd><p>Window maximum (morphological dilation), 2-D float64 or uint16.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-max-filter-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">max_filter_f64(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">max_filter</span></code> for images in double precision.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-max-filter-u16">
+<dt><code class="docutils literal notranslate"><span class="pre">max_filter_u16(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">max_filter</span></code> for images in 16-bit integers.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-median-filter">
+<dt><code class="docutils literal notranslate"><span class="pre">median_filter(image,</span> <span class="pre">shape='square3x3')</span></code></dt><dd><p>Median of each pixel’s window, replicated edges. Exact on integer pixels (sliding histogram); `image` is 2-D float64 or uint16.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-median-filter-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">median_filter_f64(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">median_filter</span></code> for images in double precision.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-median-filter-u16">
+<dt><code class="docutils literal notranslate"><span class="pre">median_filter_u16(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">median_filter</span></code> for images in 16-bit integers.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-midpoint-filter">
+<dt><code class="docutils literal notranslate"><span class="pre">midpoint_filter(image,</span> <span class="pre">shape='square3x3')</span></code></dt><dd><p>Window midpoint <code class="docutils literal notranslate"><span class="pre">(min</span> <span class="pre">+</span> <span class="pre">max)</span> <span class="pre">/</span> <span class="pre">2</span></code>, 2-D float64 or uint16.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-midpoint-filter-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">midpoint_filter_f64(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">midpoint_filter</span></code> for images in double precision.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-midpoint-filter-u16">
+<dt><code class="docutils literal notranslate"><span class="pre">midpoint_filter_u16(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">midpoint_filter</span></code> for images in 16-bit integers.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-min-filter">
+<dt><code class="docutils literal notranslate"><span class="pre">min_filter(image,</span> <span class="pre">shape='square3x3')</span></code></dt><dd><p>Window minimum (morphological erosion), 2-D float64 or uint16.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-min-filter-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">min_filter_f64(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">min_filter</span></code> for images in double precision.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-min-filter-u16">
+<dt><code class="docutils literal notranslate"><span class="pre">min_filter_u16(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">min_filter</span></code> for images in 16-bit integers.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-moments">
+<dt><code class="docutils literal notranslate"><span class="pre">moments(image,</span> <span class="pre">mask=None)</span></code></dt><dd><p>Intensity-weighted image moments <code class="docutils literal notranslate"><span class="pre">(m00,</span> <span class="pre">m10,</span> <span class="pre">m01,</span> <span class="pre">m11,</span> <span class="pre">m20,</span> <span class="pre">m02)</span></code> about the pixel-corner origin; the intensity centroid is <code class="docutils literal notranslate"><span class="pre">(m10/m00,</span> <span class="pre">m01/m00)</span></code> in (x, y). Optional boolean mask of the same shape.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-mutual-reachability-mst">
+<dt><code class="docutils literal notranslate"><span class="pre">mutual_reachability_mst(input,</span> <span class="pre">min_samples,</span> <span class="pre">alpha)</span></code></dt><dd><p>Minimum spanning tree of the mutual-reachability graph of <code class="docutils literal notranslate"><span class="pre">input</span></code>. The result is <code class="docutils literal notranslate"><span class="pre">(n_samples</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">x</span> <span class="pre">3</span></code>, each row <code class="docutils literal notranslate"><span class="pre">[source,</span> <span class="pre">target,</span> <span class="pre">weight]</span></code>, in the total order documented at the top of this file.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ndi-binary-erosion">
+<dt><code class="docutils literal notranslate"><span class="pre">ndi_binary_erosion(bsrc,</span> <span class="pre">shape,</span> <span class="pre">footprint,</span> <span class="pre">wshape,</span> <span class="pre">origins,</span> <span class="pre">border_value,</span> <span class="pre">invert,</span> <span class="pre">mask,</span> <span class="pre">iterations)</span></code></dt><dd><p>Binary erosion, or with <code class="docutils literal notranslate"><span class="pre">invert</span></code> the dilation scipy builds from it. An empty <code class="docutils literal notranslate"><span class="pre">mask</span></code> means no mask. <code class="docutils literal notranslate"><span class="pre">changed</span></code> reports the last pass.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ndi-correlate">
+<dt><code class="docutils literal notranslate"><span class="pre">ndi_correlate(src,</span> <span class="pre">shape,</span> <span class="pre">weights,</span> <span class="pre">wshape,</span> <span class="pre">mode,</span> <span class="pre">cval,</span> <span class="pre">origins)</span></code></dt><dd><p>N-D correlate with flat <code class="docutils literal notranslate"><span class="pre">weights</span></code> of shape <code class="docutils literal notranslate"><span class="pre">wshape</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ndi-correlate1d">
+<dt><code class="docutils literal notranslate"><span class="pre">ndi_correlate1d(src,</span> <span class="pre">shape,</span> <span class="pre">axis,</span> <span class="pre">weights,</span> <span class="pre">mode,</span> <span class="pre">cval,</span> <span class="pre">origin)</span></code></dt><dd><p>correlate1d over a flat C-order array of shape <code class="docutils literal notranslate"><span class="pre">shape</span></code> (see <code class="docutils literal notranslate"><span class="pre">NdImage.h</span></code>).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ndi-euclidean-feature-transform">
+<dt><code class="docutils literal notranslate"><span class="pre">ndi_euclidean_feature_transform(bsrc,</span> <span class="pre">shape,</span> <span class="pre">sampling)</span></code></dt><dd><p>Exact Euclidean feature transform; <code class="docutils literal notranslate"><span class="pre">ndim</span> <span class="pre">*</span> <span class="pre">size</span></code> int32 coordinates, component-major. An empty <code class="docutils literal notranslate"><span class="pre">sampling</span></code> means unit spacing.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ndi-find-objects">
+<dt><code class="docutils literal notranslate"><span class="pre">ndi_find_objects(labels,</span> <span class="pre">shape,</span> <span class="pre">max_label)</span></code></dt><dd><p>Bounding boxes of labels 1..max_label, <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">ndim</span></code> entries each, -1 if absent.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ndi-label">
+<dt><code class="docutils literal notranslate"><span class="pre">ndi_label(bsrc,</span> <span class="pre">shape,</span> <span class="pre">footprint)</span></code></dt><dd><p>Connected-component labels (int64, 0 = background) and their count.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ndi-map-coordinates">
+<dt><code class="docutils literal notranslate"><span class="pre">ndi_map_coordinates(src,</span> <span class="pre">shape,</span> <span class="pre">coords,</span> <span class="pre">order,</span> <span class="pre">mode,</span> <span class="pre">cval,</span> <span class="pre">nprepad)</span></code></dt><dd><p>Sample a prefiltered array at <code class="docutils literal notranslate"><span class="pre">n_points</span></code> coordinates (<code class="docutils literal notranslate"><span class="pre">ndim</span> <span class="pre">*</span> <span class="pre">n_points</span></code>, axis-major).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ndi-min-or-max-filter">
+<dt><code class="docutils literal notranslate"><span class="pre">ndi_min_or_max_filter(src,</span> <span class="pre">shape,</span> <span class="pre">footprint,</span> <span class="pre">wshape,</span> <span class="pre">mode,</span> <span class="pre">cval,</span> <span class="pre">origins,</span> <span class="pre">minimum)</span></code></dt><dd><p>Minimum (<code class="docutils literal notranslate"><span class="pre">minimum</span> <span class="pre">!=</span> <span class="pre">0</span></code>) or maximum over a flat boolean footprint.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ndi-min-or-max-filter1d">
+<dt><code class="docutils literal notranslate"><span class="pre">ndi_min_or_max_filter1d(src,</span> <span class="pre">shape,</span> <span class="pre">axis,</span> <span class="pre">size,</span> <span class="pre">mode,</span> <span class="pre">cval,</span> <span class="pre">origin,</span> <span class="pre">minimum)</span></code></dt><dd><p>Sliding minimum (<code class="docutils literal notranslate"><span class="pre">minimum</span> <span class="pre">!=</span> <span class="pre">0</span></code>) or maximum of <code class="docutils literal notranslate"><span class="pre">size</span></code> samples along <code class="docutils literal notranslate"><span class="pre">axis</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ndi-rank-filter">
+<dt><code class="docutils literal notranslate"><span class="pre">ndi_rank_filter(src,</span> <span class="pre">shape,</span> <span class="pre">footprint,</span> <span class="pre">wshape,</span> <span class="pre">rank,</span> <span class="pre">mode,</span> <span class="pre">cval,</span> <span class="pre">origins)</span></code></dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">rank</span></code> -th smallest value over a flat boolean footprint.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ndi-shift">
+<dt><code class="docutils literal notranslate"><span class="pre">ndi_shift(src,</span> <span class="pre">shape,</span> <span class="pre">shifts,</span> <span class="pre">order,</span> <span class="pre">mode,</span> <span class="pre">cval,</span> <span class="pre">nprepad)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">scipy.ndimage.shift</span></code> of a prefiltered (and <code class="docutils literal notranslate"><span class="pre">nprepad</span></code> -padded) array.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ndi-spline-filter1d">
+<dt><code class="docutils literal notranslate"><span class="pre">ndi_spline_filter1d(src,</span> <span class="pre">shape,</span> <span class="pre">axis,</span> <span class="pre">order,</span> <span class="pre">mode)</span></code></dt><dd><p>B-spline prefilter along <code class="docutils literal notranslate"><span class="pre">axis</span></code>, returned as a new array.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ndi-uniform-filter1d">
+<dt><code class="docutils literal notranslate"><span class="pre">ndi_uniform_filter1d(src,</span> <span class="pre">shape,</span> <span class="pre">axis,</span> <span class="pre">size,</span> <span class="pre">mode,</span> <span class="pre">cval,</span> <span class="pre">origin)</span></code></dt><dd><p>uniform_filter1d (running box mean) along <code class="docutils literal notranslate"><span class="pre">axis</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pdist">
+<dt><code class="docutils literal notranslate"><span class="pre">pdist(X)</span></code></dt><dd><p>Condensed Euclidean distances between the rows of <code class="docutils literal notranslate"><span class="pre">X</span></code> (scipy.spatial.distance.pdist order).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-points-to-label-image">
+<dt><code class="docutils literal notranslate"><span class="pre">points_to_label_image(labels,</span> <span class="pre">index,</span> <span class="pre">shape,</span> <span class="pre">fill=-1)</span></code></dt><dd><p>Cluster labels of embedded pixels back into an <code class="docutils literal notranslate"><span class="pre">shape</span></code> label image; pixels that were not embedded get <code class="docutils literal notranslate"><span class="pre">fill</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-rect-sum-u64">
+<dt><code class="docutils literal notranslate"><span class="pre">rect_sum_u64(integral,</span> <span class="pre">cols,</span> <span class="pre">r0,</span> <span class="pre">c0,</span> <span class="pre">r1,</span> <span class="pre">c1)</span></code></dt><dd><p>Sum over the inclusive rectangle [r0, r1] x [c0, c1] of an integral_image_u16 table.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-resize">
+<dt><code class="docutils literal notranslate"><span class="pre">resize(image,</span> <span class="pre">drows,</span> <span class="pre">dcols,</span> <span class="pre">method='area')</span></code></dt><dd><p>Resample `image` (2-D float64 or uint16) to <code class="docutils literal notranslate"><span class="pre">(drows,</span> <span class="pre">dcols)</span></code>. `method` is ‘area’ (box average, the decimation kernel), ‘bilinear’ or ‘bicubic’ (Keys a=-0.5, the display upscale).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-resize-area-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">resize_area_f64(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize by averaging over the area of a pixel, image in double precision.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-resize-area-u16">
+<dt><code class="docutils literal notranslate"><span class="pre">resize_area_u16(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize by averaging over the area of a pixel, image in 16-bit integers.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-resize-bicubic-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">resize_bicubic_f64(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize with cubic interpolation, image in double precision.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-resize-bicubic-u16">
+<dt><code class="docutils literal notranslate"><span class="pre">resize_bicubic_u16(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize with cubic interpolation, image in 16-bit integers.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-resize-bilinear-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">resize_bilinear_f64(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize with linear interpolation, image in double precision.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-resize-bilinear-u16">
+<dt><code class="docutils literal notranslate"><span class="pre">resize_bilinear_u16(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize with linear interpolation, image in 16-bit integers.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-richardson-lucy-2d">
+<dt><code class="docutils literal notranslate"><span class="pre">richardson_lucy_2d(input,</span> <span class="pre">psf,</span> <span class="pre">n_iter,</span> <span class="pre">clip,</span> <span class="pre">filter_epsilon,</span> <span class="pre">acceleration)</span></code></dt><dd><p>2-D Richardson-Lucy. See the n-D overload for what the parameters mean.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-richardson-lucy-3d">
+<dt><code class="docutils literal notranslate"><span class="pre">richardson_lucy_3d(input,</span> <span class="pre">psf,</span> <span class="pre">n_iter,</span> <span class="pre">clip,</span> <span class="pre">filter_epsilon,</span> <span class="pre">acceleration)</span></code></dt><dd><p>3-D Richardson-Lucy, for an axial stack.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-richardson-lucy-events-2d">
+<dt><code class="docutils literal notranslate"><span class="pre">richardson_lucy_events_2d(input,</span> <span class="pre">psf,</span> <span class="pre">n_output1,</span> <span class="pre">n_output2,</span> <span class="pre">n_iter,</span> <span class="pre">psf_oversampling)</span></code></dt><dd><p>2-D Richardson-Lucy from a photon list. <code class="docutils literal notranslate"><span class="pre">coordinates</span></code> is <code class="docutils literal notranslate"><span class="pre">(n_events,</span> <span class="pre">2)</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-safe-getenv">
+<dt><code class="docutils literal notranslate"><span class="pre">safe_getenv(env_var_name,</span> <span class="pre">buffer,</span> <span class="pre">buffer_size)</span></code></dt><dd><p>Reads an environment variable.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-sample-from-cdf">
+<dt><code class="docutils literal notranslate"><span class="pre">sample_from_cdf(sampling_axis,</span> <span class="pre">sampling_cdf,</span> <span class="pre">n,</span> <span class="pre">normalize=True)</span></code></dt><dd><p>Sample an axis by inverting a tabulated cumulative distribution.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-scan-blur-kernel-1d">
+<dt><code class="docutils literal notranslate"><span class="pre">scan_blur_kernel_1d(dwell_seconds,</span> <span class="pre">jitter_seconds,</span> <span class="pre">resolution_seconds,</span> <span class="pre">oversampling,</span> <span class="pre">include_dwell)</span></code></dt><dd><p>The scan blur kernel, as a 1-D array.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-signal-curfit-fixed">
+<dt><code class="docutils literal notranslate"><span class="pre">signal_curfit_fixed(x,</span> <span class="pre">y,</span> <span class="pre">w,</span> <span class="pre">xb,</span> <span class="pre">xe,</span> <span class="pre">k,</span> <span class="pre">interior)</span></code></dt><dd><p>FITPACK curfit with fixed interior knots (scipy’s splrep(t=…)).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-signal-lfilter">
+<dt><code class="docutils literal notranslate"><span class="pre">signal_lfilter(b,</span> <span class="pre">a,</span> <span class="pre">src)</span></code></dt><dd><p>Filter one line with the rational transfer function b(z)/a(z).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-signal-splev">
+<dt><code class="docutils literal notranslate"><span class="pre">signal_splev(t,</span> <span class="pre">c,</span> <span class="pre">k,</span> <span class="pre">x,</span> <span class="pre">ext)</span></code></dt><dd><p>FITPACK splev: evaluate a spline (t, c, k) at x.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-sobel-dx">
+<dt><code class="docutils literal notranslate"><span class="pre">sobel_dx(image)</span></code></dt><dd><p>Horizontal Sobel derivative, replicated edges, float64 out.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-sobel-dx-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">sobel_dx_f64(src)</span></code></dt><dd><p>Derivatives: signed, same extents as the input.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-sobel-dy">
+<dt><code class="docutils literal notranslate"><span class="pre">sobel_dy(image)</span></code></dt><dd><p>Vertical Sobel derivative, replicated edges, float64 out.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-sobel-dy-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">sobel_dy_f64(src)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">sobel_dy</span></code> for images in double precision.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-tsne">
+<dt><code class="docutils literal notranslate"><span class="pre">tsne(data,</span> <span class="pre">n_components=2,</span> <span class="pre">perplexity=30.0,</span> <span class="pre">early_exaggeration=12.0,</span> <span class="pre">learning_rate='auto',</span> <span class="pre">max_iter=1000,</span> <span class="pre">n_iter_without_progress=300,</span> <span class="pre">min_grad_norm=1e-07,</span> <span class="pre">init='pca',</span> <span class="pre">method='barnes_hut',</span> <span class="pre">angle=0.5,</span> <span class="pre">random_state=0,</span> <span class="pre">return_info=False)</span></code></dt><dd><p>t-SNE embedding of the rows of <code class="docutils literal notranslate"><span class="pre">data</span></code> (scikit-learn’s <code class="docutils literal notranslate"><span class="pre">TSNE</span></code>).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-tsne-embed">
+<dt><code class="docutils literal notranslate"><span class="pre">tsne_embed(data,</span> <span class="pre">init,</span> <span class="pre">n_components,</span> <span class="pre">perplexity,</span> <span class="pre">early_exaggeration,</span> <span class="pre">learning_rate,</span> <span class="pre">max_iter,</span> <span class="pre">n_iter_without_progress,</span> <span class="pre">min_grad_norm,</span> <span class="pre">method,</span> <span class="pre">angle)</span></code></dt><dd><p>The t-SNE embedding.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-tsne-joint-probabilities">
+<dt><code class="docutils literal notranslate"><span class="pre">tsne_joint_probabilities(data,</span> <span class="pre">perplexity)</span></code></dt><dd><p>Joint probabilities P over all pairs (exact t-SNE): the conditional affinities at the given perplexity, symmetrised and normalised, floored at machine epsilon. Returns the dense <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">x</span> <span class="pre">n</span></code> matrix (zero diagonal) that scikit-learn’s <code class="docutils literal notranslate"><span class="pre">squareform(_joint_probabilities(...))</span></code> gives.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-tsne-joint-probabilities-nn">
+<dt><code class="docutils literal notranslate"><span class="pre">tsne_joint_probabilities_nn(data,</span> <span class="pre">perplexity)</span></code></dt><dd><p>Joint probabilities over the <code class="docutils literal notranslate"><span class="pre">min(n-1,</span> <span class="pre">floor(3*perplexity+1))</span></code> nearest neighbours (Barnes-Hut t-SNE), as a sparse symmetric matrix in COO form, entries sorted by (row, col), summing to one.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-umap">
+<dt><code class="docutils literal notranslate"><span class="pre">umap(data,</span> <span class="pre">n_components=2,</span> <span class="pre">n_neighbors=15,</span> <span class="pre">min_dist=0.1,</span> <span class="pre">spread=1.0,</span> <span class="pre">n_epochs=None,</span> <span class="pre">learning_rate=1.0,</span> <span class="pre">negative_sample_rate=5,</span> <span class="pre">repulsion_strength=1.0,</span> <span class="pre">local_connectivity=1.0,</span> <span class="pre">set_op_mix_ratio=1.0,</span> <span class="pre">init='spectral',</span> <span class="pre">a=None,</span> <span class="pre">b=None,</span> <span class="pre">random_state=0)</span></code></dt><dd><p>UMAP embedding of the rows of <code class="docutils literal notranslate"><span class="pre">data</span></code> (umap-learn’s <code class="docutils literal notranslate"><span class="pre">UMAP</span></code>).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-umap-embed">
+<dt><code class="docutils literal notranslate"><span class="pre">umap_embed(data,</span> <span class="pre">init,</span> <span class="pre">n_components,</span> <span class="pre">n_neighbors,</span> <span class="pre">min_dist,</span> <span class="pre">spread,</span> <span class="pre">n_epochs,</span> <span class="pre">learning_rate,</span> <span class="pre">negative_sample_rate,</span> <span class="pre">repulsion_strength,</span> <span class="pre">local_connectivity,</span> <span class="pre">set_op_mix_ratio,</span> <span class="pre">a,</span> <span class="pre">b,</span> <span class="pre">seed)</span></code></dt><dd><p>The UMAP embedding.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-umap-find-ab-params">
+<dt><code class="docutils literal notranslate"><span class="pre">umap_find_ab_params(spread,</span> <span class="pre">min_dist)</span></code></dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code> of the low-dimensional membership 1 / (1 + a d^(2b)), fitted by least squares to the target curve umap-learn fits (300 points on [0, 3*spread]: one below <code class="docutils literal notranslate"><span class="pre">min_dist</span></code>, exp(-(d - min_dist)/spread) above).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-umap-fuzzy-graph">
+<dt><code class="docutils literal notranslate"><span class="pre">umap_fuzzy_graph(data,</span> <span class="pre">n_neighbors,</span> <span class="pre">local_connectivity,</span> <span class="pre">set_op_mix_ratio)</span></code></dt><dd><p>The fuzzy simplicial set (the symmetric UMAP graph) over the exact <code class="docutils literal notranslate"><span class="pre">n_neighbors</span></code> nearest neighbours, as COO entries sorted by (row, col). <code class="docutils literal notranslate"><span class="pre">set_op_mix_ratio</span></code> 1 is the fuzzy union, 0 the intersection.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-umap-spectral-layout">
+<dt><code class="docutils literal notranslate"><span class="pre">umap_spectral_layout(row,</span> <span class="pre">col,</span> <span class="pre">value,</span> <span class="pre">n_samples,</span> <span class="pre">n_components,</span> <span class="pre">seed)</span></code></dt><dd><p>UMAP’s spectral initialisation of a graph (COO, both directions): the eigenvectors 2..n_components+1 of its normalised Laplacian, as umap-learn’s <code class="docutils literal notranslate"><span class="pre">spectral_layout</span></code>, by thick-restart Lanczos. Throws when the solve does not converge (a disconnected or degenerate graph); <code class="docutils literal notranslate"><span class="pre">umap_embed</span></code> then falls back to a random start, as umap-learn does.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-value-histogram-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">value_histogram_f64(src,</span> <span class="pre">lo,</span> <span class="pre">hi,</span> <span class="pre">mask)</span></code></dt><dd><p>Value histogram over [lo, hi]; <code class="docutils literal notranslate"><span class="pre">*hist</span></code> receives <code class="docutils literal notranslate"><span class="pre">floor(hi-lo)+1</span></code> counts (<code class="docutils literal notranslate"><span class="pre">*n_bins</span></code> the length). <code class="docutils literal notranslate"><span class="pre">mask</span></code> may be null and must match the image.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-value-histogram-u16">
+<dt><code class="docutils literal notranslate"><span class="pre">value_histogram_u16(src,</span> <span class="pre">lo,</span> <span class="pre">hi,</span> <span class="pre">mask)</span></code></dt><dd><p>Counts of the values between two limits, with an optional mask, image in 16-bit integers.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-warp-affine">
+<dt><code class="docutils literal notranslate"><span class="pre">warp_affine(image,</span> <span class="pre">matrix)</span></code></dt><dd><p>Affine warp, bilinear, replicated border. `matrix` is the 2x3 row-major *forward* map (OpenCV <code class="docutils literal notranslate"><span class="pre">warpAffine</span></code> convention): <code class="docutils literal notranslate"><span class="pre">dst(x,</span> <span class="pre">y)</span> <span class="pre">=</span> <span class="pre">src(m^-1</span> <span class="pre">(x,</span> <span class="pre">y))</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-warp-affine-f64">
+<dt><code class="docutils literal notranslate"><span class="pre">warp_affine_f64(src,</span> <span class="pre">matrix)</span></code></dt><dd><p>Affine warp through the inverse of <code class="docutils literal notranslate"><span class="pre">matrix</span></code> (2x3 row-major forward map, OpenCV convention); <code class="docutils literal notranslate"><span class="pre">matrix</span></code> has 6 entries.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-watershed">
+<dt><code class="docutils literal notranslate"><span class="pre">watershed(image,</span> <span class="pre">markers,</span> <span class="pre">mask=None,</span> <span class="pre">connectivity=1)</span></code></dt><dd><p>Marker-based watershed of `image` (2-D float64), scikit-image-exact.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-weighted-choice">
+<dt><code class="docutils literal notranslate"><span class="pre">weighted_choice(sampling_weights,</span> <span class="pre">n)</span></code></dt><dd><p>Draw indices in proportion to a weight vector.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-wiener-deconvolve-2d">
+<dt><code class="docutils literal notranslate"><span class="pre">wiener_deconvolve_2d(input,</span> <span class="pre">psf,</span> <span class="pre">balance)</span></code></dt><dd><p>2-D Wiener deconvolution.</p>
+</dd>
+</dl>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-convexhull2d"><span class="std std-ref">ConvexHull2D</span></a></p></td>
+<td><p>Convex hull of 2-D points, shaped like <code class="docutils literal notranslate"><span class="pre">scipy.spatial.ConvexHull</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-hdbscanresult"><span class="std std-ref">HdbscanResult</span></a></p></td>
+<td><p>Labels, membership probabilities and persistence of <code class="docutils literal notranslate"><span class="pre">hdbscan</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-kdtree"><span class="std std-ref">KDTree</span></a></p></td>
+<td><p>A static k-d tree over a row-major (n_samples x n_features) table.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="convexhull2d">
+<span id="api-convexhull2d"></span><h3>ConvexHull2D<a class="headerlink" href="#convexhull2d" title="Link to this heading">#</a></h3>
+<p>Convex hull of 2-D points, shaped like <code class="docutils literal notranslate"><span class="pre">scipy.spatial.ConvexHull</span></code>.</p>
+<p><a class="reference external" href="../api/structtttrlib_1_1ConvexHull2D.html">C++ page of ConvexHull2D</a></p>
+</section>
+<section id="hdbscanresult">
+<span id="api-hdbscanresult"></span><h3>HdbscanResult<a class="headerlink" href="#hdbscanresult" title="Link to this heading">#</a></h3>
+<p>Labels, membership probabilities and persistence of <code class="docutils literal notranslate"><span class="pre">hdbscan</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">labels</span></code>()</p></td>
+<td><p>Alias for field number 0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">persistence</span></code>()</p></td>
+<td><p>Alias for field number 2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">probabilities</span></code>()</p></td>
+<td><p>Alias for field number 1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="kdtree">
+<span id="api-kdtree"></span><h3>KDTree<a class="headerlink" href="#kdtree" title="Link to this heading">#</a></h3>
+<p>A static k-d tree over a row-major (n_samples x n_features) table.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">core_distances</span></code>()</p></td>
+<td><p>Distance to the <code class="docutils literal notranslate"><span class="pre">k</span></code> -th nearest neighbour of every point in the tree. <code class="docutils literal notranslate"><span class="pre">k</span></code> counts the point itself, so <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">==</span> <span class="pre">1</span></code> gives zeros.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">default_leaf_size</span></code>()</p></td>
+<td><p>Leaf size to build with when the caller has no opinion.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mst_prim</span></code>()</p></td>
+<td><p>The same tree, in the same order, by Prim’s algorithm: <code class="docutils literal notranslate"><span class="pre">O(n^2</span> <span class="pre">d)</span></code>, no tree, no pruning, nothing clever. It is kept because it is obviously correct, which makes it the thing the Borůvka above is checked against — the two must return the same tree edge for edge, and that is what proves the total edge order is doing its job. It was also the faster of the two above about ten dimensions until the tie comparison moved into distance space; that is no longer true at any dimension measured, so nothing dispatches to it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mutual_reachability_mst</span></code>()</p></td>
+<td><p>Minimum spanning tree of the mutual-reachability graph, as <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">*</span> <span class="pre">(n-1)</span></code> doubles laid out row-major as <code class="docutils literal notranslate"><span class="pre">[source,</span> <span class="pre">target,</span> <span class="pre">weight]</span></code> with <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">&lt;</span> <span class="pre">target</span></code>, sorted in the total edge order (<code class="docutils literal notranslate"><span class="pre">edge_less</span></code>) – which is what the linkage downstream requires and what makes the result reproducible under ties.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_features</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_samples</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">query</span></code>()</p></td>
+<td><p>Distances and indices of the `k` nearest neighbours (scipy cKDTree.query, p=2).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">query_ball_point</span></code>()</p></td>
+<td><p>Indices within `r` of `x` in the Minkowski `p`-norm, boundary included.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">query_pairs</span></code>()</p></td>
+<td><p>All pairs (i, j), i &lt; j, within `r` (scipy cKDTree.query_pairs).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classtttrlib_1_1KDTree.html">C++ page of KDTree</a></p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="simulation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Simulation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../languages.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">tttrlib in your language</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#convexhull2d">ConvexHull2D</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hdbscanresult">HdbscanResult</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kdtree">KDTree</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/math.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

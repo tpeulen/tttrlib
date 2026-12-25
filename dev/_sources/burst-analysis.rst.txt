@@ -1,54 +1,57 @@
 .. _burst_analysis_guide:
 
-Burst Analysis
-==============
+Burst search
+============
 
-Burst analysis groups photons into short time intervals where a molecule passes
-through the observation volume. In tttrlib, burst workflows start from ``TTTR``
-photon streams and return selections, ranges, and burst-level parameters that
-can be used for FRET, PDA, decay histograms, or filtering.
+In a dilute solution molecules cross the laser focus one by one. Each crossing is a burst
+of photons. The burst search finds them.
 
-Core Objects
-------------
+.. snippet-setup
 
-``BurstFilter``
-   Runs burst search and filtering. It supports parameterized burst detection,
-   filtering by burst size, duration, background, and dynamic parameter changes.
-
-``BurstFeatureExtractor``
-   Computes burst-level features that can be used for filtering, summaries, or
-   downstream plots.
-
-``TTTRRange`` and ``TTTRSelection``
-   Store the photon index ranges that define bursts and derived selections.
-
-Simple Path
------------
-
-Use the simple path when you want one burst list from one photon stream:
+   example_data("bh/bh_spc132_sm_dna/m000.spc", "m000.spc")
 
 .. code-block:: python
 
-   tttr = tttrlib.TTTR("single_molecule.spc", "SPC-130")
-   bursts = tttr.get_ranges_by_time_window(
-       minimum_window_length=0.0005,
-       minimum_number_of_photons_in_time_window=30,
-       macro_time_calibration=tttr.header.macro_time_resolution,
-   )
+   import tttrlib
 
-Then compute burst sizes, durations, and channel counts from the returned ranges.
+   data = tttrlib.TTTR("m000.spc")
+   # at least L photons; m consecutive photons within T seconds
+   bursts = data.burst_search(L=30, m=10, T=0.5e-3).reshape(-1, 2)
 
-Burst Search Algorithms
------------------------
+   first, last = bursts[0]                 # photon indices, both inclusive
+   sizes = bursts[:, 1] - bursts[:, 0] + 1
+   durations = (data.macro_times[bursts[:, 1]] - data.macro_times[bursts[:, 0]]) \
+       * data.header.macro_time_resolution  # seconds
 
-``TTTR.burst_search(..., mode=...)`` dispatches between five algorithms, and
-``TTTR.burst_search_algorithms()`` returns the same list programmatically along
-with each algorithm's parameter schema (labels, defaults, ranges and units), so
-a GUI can build its controls without hard-coding anything.
+``m / T`` is the count rate a burst must exceed, here 20 kHz. Set it to a few times the
+background rate and well below the rate of a molecule in the focus. ``L`` sets the smallest
+burst.
+
+What to do next:
+
+* a table with photon counts, rates and lifetimes per detector: :doc:`burst-pipeline`
+* corrected FRET efficiencies: :doc:`accurate-fret`
+* the search while the measurement runs: :doc:`live-analysis`
+
+Search methods
+--------------
+
+``TTTR.burst_search(..., mode=...)`` selects the algorithm, and
+``TTTR.burst_search_algorithms()`` returns the list of them with each
+algorithm's parameter schema (labels, defaults, ranges and units), so a GUI can
+build its controls without hard-coding anything. ``TTTR.burst_search_by_name(name,
+**parameters)`` runs one by its name; plugins add their own to the same list.
 
 They differ mainly in *what they assume a burst looks like*. The threshold
 searches assume one rate scale; the tree and segmentation searches do not, which
 is what lets them find dim and bright bursts in the same trace.
+
+.. code-block:: python
+
+   data.burst_search_algorithms().keys()
+   dim_and_bright = data.burst_search_by_name("maxtree").reshape(-1, 2)
+
+Try several on your data: :doc:`auto_examples/single_molecule/plot_burst_search_comparison`.
 
 .. list-table::
    :header-rows: 1
@@ -72,9 +75,9 @@ is what lets them find dim and bright bursts in the same trace.
      - You want edges placed by a test rather than a threshold, and can supply
        (or auto-estimate) a background rate.
      - CUSUM: Page (1954), *Biometrika* **41**, 100. SPRT: Wald (1945), *Ann.
-       Math. Statist.* **16**, 117. Applied to single-molecule photon streams by
-       Watkins & Yang (2005), *J. Phys. Chem. B* **109**, 617,
-       :doi:`10.1021/jp0467548`.
+       Math. Statist.* **16**, 117. Photon-by-photon detection of bursts of
+       diffusing molecules: Zhang & Yang (2005), *J. Phys. Chem. B* **109**,
+       21930, :doi:`10.1021/jp0546047`.
    * - ``kalman``
      - Tracks the binned count rate with a Kalman filter using Poisson
        measurement noise, and flags bins whose innovation is large relative to
@@ -100,15 +103,28 @@ is what lets them find dim and bright bursts in the same trace.
        no phase — the only detection parameter is ``p0``, a false-alarm
        probability.
      - Burst *extent* matters, or bursts sit near the detection limit where a
-       misaligned window loses the most. Slowest of the five.
+       misaligned window loses the most. One of the slowest.
      - Gamma-ray astronomy, where it was built for time-tagged photon events
        from BATSE and Fermi — the same data model as a TTTR file. Scargle
        (1998), *ApJ* **504**, 405, :doi:`10.1086/306064`; Scargle et al. (2013),
-       *ApJ* **764**, 167, :arxiv:`1304.2818`. Made affordable by PELT pruning:
+       *ApJ* **764**, 167, :doi:`10.1088/0004-637X/764/2/167`. Made affordable by PELT pruning:
        Killick, Fearnhead & Eckley (2012), *JASA* **107**, 1590,
        :doi:`10.1080/01621459.2012.737745`. Two-stage trigger after Fermi GBM:
        Meegan et al. (2009), *ApJ* **702**, 791,
        :doi:`10.1088/0004-637X/702/1/791`.
+
+.. list-table::
+   :widths: 16 84
+
+   * - ``lee``
+     - Smooths the times between photons and applies a threshold to them; ``plus_minus``
+       photons are added on both sides. For results comparable with the older program *Paris*.
+   * - ``bocpd``
+     - Bayesian online changepoint detection: a posterior over the length of the current
+       segment of constant rate. Adams & MacKay (2007), :arxiv:`0710.3742`.
+   * - ``coincident``
+     - Keeps bursts found independently in several groups of detectors. Removes molecules
+       without one of the dyes in PIE and ALEX data.
 
 Choosing a detection statistic
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -198,46 +214,31 @@ completeness. Lowering it below ~2 is counterproductive — the trigger then fir
 on so much background that, once regions are padded and merged, the segmentation
 covers essentially the whole stream and the trigger stops filtering anything.
 
-Advanced Path
--------------
+Filter and merge
+----------------
 
-Use ``BurstFilter`` when burst selection is an iterative part of the analysis:
+``BurstFilter`` keeps the photon stream and its bursts together:
 
-* search with an initial count-rate threshold,
-* merge short gaps,
-* filter on photon count, duration, or background,
-* relax thresholds and reapply filters,
-* export burst parameters to JSON for reproducibility.
+.. code-block:: python
 
-The advanced examples show how to combine burst search with ALEX/PIE channel
-definitions, microtime gates, FRET observables, and serialized parameter sets.
+   burst_filter = tttrlib.BurstFilter(data)
+   burst_filter.set_burst_parameters(30, 10, 0.5e-3)     # L, m, T
+   burst_filter.find_bursts()
+   burst_filter.merge_bursts(5)                          # gaps of up to 5 photons
+   burst_filter.filter_by_size(40, -1)                   # photons; -1: no upper limit
+   burst_filter.filter_by_duration(0.2e-3, 20e-3)        # seconds
+   selected = burst_filter.get_bursts()                  # (bursts, 2)
 
-Outputs and Checks
-------------------
+Check it
+--------
 
-Every burst example should report:
+* The histogram of burst sizes falls smoothly from ``L`` on. A peak at the smallest size
+  means that the threshold is close to the background.
+* The search on a buffer measurement finds almost nothing.
+* A slightly different ``T`` does not change the FRET histogram.
 
-* number of bursts,
-* total photons assigned to bursts,
-* accepted/rejected counts after each filter,
-* burst size and duration distributions,
-* channel definitions and microtime gates,
-* enough parameters to reproduce the selection.
-
-Troubleshooting
----------------
-
-No bursts
-   Check macro-time calibration and lower the photon threshold. A threshold in
-   raw macro-time units is a common mistake.
-
-Too many bursts
-   Increase the minimum photon count, shorten the maximum gap, or apply
-   background filtering.
-
-Unexpected FRET populations
-   Verify donor/acceptor routing channels and PIE/ALEX gates before computing
-   burst observables.
+No bursts at all: ``T`` is in seconds, not in clock ticks. Too many: raise ``L`` or lower
+``T``. More in :doc:`troubleshooting`.
 
 Examples
 --------
@@ -265,6 +266,9 @@ Primary sources for the algorithms above, in the order the table introduces them
   100–115. :doi:`10.1093/biomet/41.1-2.100`
 * Wald, A. (1945). Sequential tests of statistical hypotheses.
   *Ann. Math. Statist.* **16**, 117–186. :doi:`10.1214/aoms/1177731118`
+* Zhang, K. & Yang, H. (2005). Photon-by-photon determination of emission bursts
+  from diffusing single chromophores. *J. Phys. Chem. B* **109**, 21930–21937.
+  :doi:`10.1021/jp0546047`
 * Watkins, L. P. & Yang, H. (2005). Detection of intensity change points in
   time-resolved single-molecule measurements. *J. Phys. Chem. B* **109**,
   617–628. :doi:`10.1021/jp0467548`
@@ -283,7 +287,7 @@ Primary sources for the algorithms above, in the order the table introduces them
   *ApJ* **504**, 405. :doi:`10.1086/306064`
 * Scargle, J. D., Norris, J. P., Jackson, B. & Chiang, J. (2013). Studies in
   astronomical time series analysis. VI. Bayesian block representations.
-  *ApJ* **764**, 167. :arxiv:`1304.2818`
+  *ApJ* **764**, 167. :doi:`10.1088/0004-637X/764/2/167` (:arxiv:`1207.5578`)
 * Killick, R., Fearnhead, P. & Eckley, I. A. (2012). Optimal detection of
   changepoints with a linear computational cost. *J. Am. Stat. Assoc.* **107**,
   1590–1598. :doi:`10.1080/01621459.2012.737745`
@@ -296,7 +300,7 @@ Primary sources for the algorithms above, in the order the table introduces them
   astronomy. *ApJ* **272**, 317. :doi:`10.1086/161295`
 * Ofek, E. O. & Zackay, B. (2018). Optimal matched filter in the low-number
   count Poisson noise regime and implications for X-ray source detection.
-  *A&A* **616**, A170. :arxiv:`1709.01524`
+  *AJ* **155**, 169. :doi:`10.3847/1538-3881/aab265` (:arxiv:`1709.01524`)
 
 **Downstream burst analysis**
 

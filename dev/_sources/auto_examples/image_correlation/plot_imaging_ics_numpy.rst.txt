@@ -25,7 +25,7 @@ Computing ICS data by numpy
 Demonstrate the use of the tttrlib ICS features and compare to
 numpy ICS implementation when using normal images as input.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-101
+.. GENERATED FROM PYTHON SOURCE LINES 10-100
 
 .. code-block:: Python
 
@@ -112,9 +112,8 @@ numpy ICS implementation when using normal images as input.
 
     fig, ax = p.subplots(ncols=3)
     ax[0].set_title('Image')
-    ax[0].set_title('tttrlib.ics')
-    ax[0].set_title('tttrlib.numpy_ics')
-    ax[0].set_title('delta(tttrlib,numpy)')
+    ax[1].set_title('CLSMImage.compute_ics')
+    ax[2].set_title('NumPy')
     ax[0].imshow(img.sum(axis=0), cmap='inferno')
     ax[1].imshow(np.fft.fftshift(ics[0]), cmap='inferno')
     ax[2].imshow(np.fft.fftshift(ics_numpy[0]), cmap='inferno')

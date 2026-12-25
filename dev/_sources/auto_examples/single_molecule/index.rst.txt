@@ -61,6 +61,23 @@ example list automatically from the scripts in this directory.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="A static molecule keeps its FRET efficiency and its stoichiometry while it crosses the focus. Burst variance analyses test that, burst by burst: cut the burst into slices, compute a photon ratio per slice, and compare the scatter of the ratio with the scatter shot noise alone gives.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burst_variance_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_burst_variance`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Burst variance: is a photon ratio constant inside a burst?</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="    1. The minimum window length minimum_window_length     2. The minimum number of photons in a time window minimum_number_of_photons_in_time_window">
 
 .. only:: html
@@ -180,6 +197,23 @@ example list automatically from the scripts in this directory.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="A TAC linearization table is normally measured with uncorrelated light (room light, a lamp): every TAC code then collects photons in proportion to its width. Older data often have no such measurement, but a decay of a reference dye (Rh110, fluorescein) recorded with the same TAC settings. This example obtains the code widths from that decay with tttrlib.ReferenceDecayLinearization.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_reference_decay_linearization_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_reference_decay_linearization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">TAC linearization from a reference-dye decay</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="tttrlib.fit_vb is the mean-field variational Bayes fit of the photon-stream HMM (``spectroscopy/hmm``): Dirichlet factors over the initial distribution, the transition matrix and the emission table, iterated with the same forward-backward engine as the maximum-likelihood fit. Unlike HMM.optimize it returns a posterior -- means with standard deviations -- and the evidence lower bound (ELBO), which is the model-selection score priors ask for where BIC counts parameters instead.">
 
 .. only:: html
@@ -282,6 +316,23 @@ example list automatically from the scripts in this directory.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="FRET_burstML (burstML; I. V. Gopich, J.-Y. Kim, H. S. Chung, J. Chem. Phys. 159(2), 2023) fits the photon sequences of freely diffusing molecules with a joint model of diffusion through the focus, conformational kinetics and photon counting: the radial coordinate is discretised, the combined evolution operator (diffusion + kinetics − observation) is eigendecomposed once per parameter set, and each burst&#x27;s likelihood is a product of diagonal propagations in the eigenbasis. Brightness, diffusion time, exchange rate, populations, FRET efficiencies and background are all fitted at once, without binning the bursts.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burstml_two_state_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_burstml_two_state`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="A burst-averaged FRET efficiency cannot tell a molecule that sat at E = 0.5 from one that switched between 0.2 and 0.8 during the transit. The two-channel kernel density estimator (2CDE, Tomov et al., Biophys. J. 2012, doi:10.1016/j.bpj.2011.11.4025) is a per-burst feature that does: around every photon a kernel density of the donor and of the acceptor stream is evaluated (a Laplace or Gaussian kernel of width \tau, typically 50–100 µs), and">
 
 .. only:: html
@@ -294,23 +345,6 @@ example list automatically from the scripts in this directory.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">2CDE: within-burst dynamics without a kinetic model</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="FRET_burstML (T. Hoffmann et al.) fits the photon sequences of freely diffusing molecules with a joint model of diffusion through the focus, conformational kinetics and photon counting: the radial coordinate is discretised, the combined evolution operator (diffusion + kinetics − observation) is eigendecomposed once per parameter set, and each burst&#x27;s likelihood is a product of diagonal propagations in the eigenbasis. Brightness, diffusion time, exchange rate, populations, FRET efficiencies and background are all fitted at once, without binning the bursts.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burstml_two_state_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_burstml_two_state`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</div>
     </div>
 
 
@@ -683,6 +717,7 @@ example list automatically from the scripts in this directory.
 
    /auto_examples/single_molecule/plot_single_molecule_mcs
    /auto_examples/single_molecule/plot_pda_synthetic
+   /auto_examples/single_molecule/plot_burst_variance
    /auto_examples/single_molecule/plot_single_molecule_burst_selection
    /auto_examples/single_molecule/plot_hmm_lattice_two_state
    /auto_examples/single_molecule/plot_microtime_selection_minimal
@@ -690,14 +725,15 @@ example list automatically from the scripts in this directory.
    /auto_examples/single_molecule/plot_burstfilter_with_selection
    /auto_examples/single_molecule/plot_burst_feature_clustering
    /auto_examples/single_molecule/plot_microtime_selection_example_fixed
+   /auto_examples/single_molecule/plot_reference_decay_linearization
    /auto_examples/single_molecule/plot_hmm_variational_bayes
    /auto_examples/single_molecule/plot_clsm_superres_esrrf
    /auto_examples/single_molecule/plot_kalman_burst_detection
    /auto_examples/single_molecule/plot_single_molecule_pda_1
    /auto_examples/single_molecule/plot_clsm_superres_limitations
    /auto_examples/single_molecule/plot_burst_analysis_json
-   /auto_examples/single_molecule/plot_two_cde
    /auto_examples/single_molecule/plot_burstml_two_state
+   /auto_examples/single_molecule/plot_two_cde
    /auto_examples/single_molecule/plot_clsm_superres_resolution_curve
    /auto_examples/single_molecule/plot_hmm_burst_pipeline
    /auto_examples/single_molecule/plot_fret_burst_analysis

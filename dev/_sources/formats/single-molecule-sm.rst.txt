@@ -39,7 +39,7 @@ extension. With that fixed the check is real.
 Reference data
 --------------
 
-`Sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/main/sm>`_ in the ``tttr-data`` repository.
+`Sample files <https://gitlab.peulen.xyz/skf/tttr-data/-/tree/master/sm>`_ in the ``tttr-data`` repository.
 
 .. seealso::
 

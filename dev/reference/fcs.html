@@ -1,0 +1,1059 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Correlation and fluctuations" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="reference/fcs.html" />
+<meta property="og:site_name" content="tttrlib" />
+<meta property="og:description" content="FCS, 2D fluorescence decay correlation, filtered FCS, PCH and FIDA. Functions: fdc_log(macro_times, micro_times, dT_ticks, ddT_ticks, t_min, t_max, logt_imax, n_chunks, out, lint_bin_factor=1), The..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_reference_fcs_ece46b85.png" />
+<meta property="og:image:alt" content="FCS, 2D fluorescence decay correlation, filtered FCS, PCH and FIDA. Functions: fdc_log(macro_times, micro_times, dT_ticks, ddT_ticks, t_min, t_max, logt_imax, n_chunks, out, lint_bin_factor=1), The..." />
+<meta name="description" content="FCS, 2D fluorescence decay correlation, filtered FCS, PCH and FIDA. Functions: fdc_log(macro_times, micro_times, dT_ticks, ddT_ticks, t_min, t_max, logt_imax, n_chunks, out, lint_bin_factor=1), The..." />
+<meta name="twitter:card" content="summary_large_image" />
+
+    <title>Correlation and fluctuations &#8212; tttrlib v0.27.0a1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=7e87338b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/fcs';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Hidden Markov models and kinetics" href="hmm.html" />
+    <link rel="prev" title="Fluorescence decays" href="decay.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.27.0a1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="core.html">Photon streams, headers, selections, setups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Files and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables.html">Data stores and PTO containers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="burst.html">Burst search and burst statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fret.html">Accurate FRET and corrections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decay.html">Fluorescence decays</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Correlation and fluctuations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hmm.html">Hidden Markov models and kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="imaging.html">Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+</ul>
+</div>
+</nav></div>
+        <div class="sidebar-primary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/fcs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Python API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Correlation and fluctuations</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="correlation-and-fluctuations">
+<span id="api-reference-fcs"></span><h1>Correlation and fluctuations<a class="headerlink" href="#correlation-and-fluctuations" title="Link to this heading">#</a></h1>
+<p>FCS, 2D fluorescence decay correlation, filtered FCS, PCH and FIDA.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="simple" id="api-fdc-log">
+<dt><code class="docutils literal notranslate"><span class="pre">fdc_log(macro_times,</span> <span class="pre">micro_times,</span> <span class="pre">dT_ticks,</span> <span class="pre">ddT_ticks,</span> <span class="pre">t_min,</span> <span class="pre">t_max,</span> <span class="pre">logt_imax,</span> <span class="pre">n_chunks,</span> <span class="pre">out,</span> <span class="pre">lint_bin_factor=1)</span></code></dt><dd><p>The single-lag matrix – <code class="docutils literal notranslate"><span class="pre">fdc_scan_log</span></code> with one lag, spelled out.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fdc-log-bin">
+<dt><code class="docutils literal notranslate"><span class="pre">fdc_log_bin(tau_ticks,</span> <span class="pre">logt_ticks)</span></code></dt><dd><p>The logarithmic bin a micro-time falls in, or -1 if it falls outside.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fdc-log-ticks">
+<dt><code class="docutils literal notranslate"><span class="pre">fdc_log_ticks(t_imax,</span> <span class="pre">out)</span></code></dt><dd><p>The logarithmic micro-time bin edges, in TCSPC ticks.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fdc-scan-axis">
+<dt><code class="docutils literal notranslate"><span class="pre">fdc_scan_axis(macro_times,</span> <span class="pre">micro_times,</span> <span class="pre">lags,</span> <span class="pre">ddT_ticks,</span> <span class="pre">t_min,</span> <span class="pre">t_max,</span> <span class="pre">ticks,</span> <span class="pre">n_chunks,</span> <span class="pre">out,</span> <span class="pre">t_imax=0)</span></code></dt><dd><p>One matrix per lag on a caller-supplied micro-time axis.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fdc-scan-log">
+<dt><code class="docutils literal notranslate"><span class="pre">fdc_scan_log(macro_times,</span> <span class="pre">micro_times,</span> <span class="pre">lags,</span> <span class="pre">ddT_ticks,</span> <span class="pre">t_min,</span> <span class="pre">t_max,</span> <span class="pre">logt_imax,</span> <span class="pre">n_chunks,</span> <span class="pre">out,</span> <span class="pre">lint_bin_factor=1)</span></code></dt><dd><p>One log-binned 2D-FDC matrix per lag, in a single pass over the stream.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fdc-scan-two-axes">
+<dt><code class="docutils literal notranslate"><span class="pre">fdc_scan_two_axes(macro_times,</span> <span class="pre">micro_times,</span> <span class="pre">lags,</span> <span class="pre">ddT_ticks,</span> <span class="pre">t_min,</span> <span class="pre">t_max,</span> <span class="pre">ticks_a,</span> <span class="pre">ticks_b,</span> <span class="pre">n_chunks,</span> <span class="pre">out_a,</span> <span class="pre">out_b,</span> <span class="pre">t_imax=0)</span></code></dt><dd><p>Two axes, one pass over the photons.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fdc-t-imax">
+<dt><code class="docutils literal notranslate"><span class="pre">fdc_t_imax(span_ticks,</span> <span class="pre">lint_bin_factor)</span></code></dt><dd><p>The reference’s micro-time span, in ticks: what the log edges are built from, and the size of the linear axis in whole bins.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-ffcs-correlation">
+<dt><code class="docutils literal notranslate"><span class="pre">ffcs_correlation(tttr_list,</span> <span class="pre">ffcs_filter,</span> <span class="pre">species_pair,</span> <span class="pre">channel_pairs=((1,</span> <span class="pre">5),</span> <span class="pre">(0,</span> <span class="pre">4),</span> <span class="pre">(3,</span> <span class="pre">7),</span> <span class="pre">(2,</span> <span class="pre">6)),</span> <span class="pre">n_bins=8,</span> <span class="pre">n_casc=25,</span> <span class="pre">method='wahl')</span></code></dt><dd><p>Species cross-correlation of filtered photon streams (SoftCorr “MCS”).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fida-dvdx-gaussian">
+<dt><code class="docutils literal notranslate"><span class="pre">fida_dvdx_gaussian(n_bins=256,</span> <span class="pre">x_min=1e-4)</span></code></dt><dd><p>Spatial brightness profile w(x) for a 3-D Gaussian detection volume.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-fida-pch">
+<dt><code class="docutils literal notranslate"><span class="pre">fida_pch(k_max,</span> <span class="pre">species_flat,</span> <span class="pre">n_species,</span> <span class="pre">background=0.0,</span> <span class="pre">profile_flat={},</span> <span class="pre">n_profile_bins=0,</span> <span class="pre">oversample=8)</span></code></dt><dd><p>P(k) via the FIDA generating function (PGF/IFFT).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pch-mixture">
+<dt><code class="docutils literal notranslate"><span class="pre">pch_mixture(k_max,</span> <span class="pre">brightnesses,</span> <span class="pre">avg_numbers)</span></code></dt><dd><p>P(k) for a mixture of species via convolution.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pch-open-system">
+<dt><code class="docutils literal notranslate"><span class="pre">pch_open_system(k_max,</span> <span class="pre">brightness,</span> <span class="pre">avg_n,</span> <span class="pre">max_n=30)</span></code></dt><dd><p>P(k) for an open system with Poisson-distributed particle number.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pch-single-species">
+<dt><code class="docutils literal notranslate"><span class="pre">pch_single_species(k_max,</span> <span class="pre">brightness,</span> <span class="pre">n_grid=1000,</span> <span class="pre">x_max=5.0)</span></code></dt><dd><p>P(k) for a single molecule in a 3-D Gaussian detection volume.</p>
+</dd>
+</dl>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-correlationcurvesettings"><span class="std std-ref">CorrelationCurveSettings</span></a></p></td>
+<td><p>C++ includes: CorrelatorCurve.h</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-correlator"><span class="std std-ref">Correlator</span></a></p></td>
+<td><p>C++ includes: Correlator.h</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-correlatorcurve"><span class="std std-ref">CorrelatorCurve</span></a></p></td>
+<td><p>C++ includes: CorrelatorCurve.h</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-correlatorphotonstream"><span class="std std-ref">CorrelatorPhotonStream</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CorrelatorPhotonStream</span></code> class gathers event times and weights.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-ffcsfilter"><span class="std std-ref">FfcsFilter</span></a></p></td>
+<td><p>Species filters of filtered FCS.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="correlationcurvesettings">
+<span id="api-correlationcurvesettings"></span><h3>CorrelationCurveSettings<a class="headerlink" href="#correlationcurvesettings" title="Link to this heading">#</a></h3>
+<p>C++ includes: CorrelatorCurve.h</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">correlation_method</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_ncorr</span></code>()</p></td>
+<td><p>CorrelationCurveSettings::get_ncorr The number of points in a correlation curve.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">macro_time_duration</span></code></p></td>
+<td><p>Time calibration the duration of a single macro time unit.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bins</span></code></p></td>
+<td><p>The number of bins (correlation channels) per cascade.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_casc</span></code></p></td>
+<td><p>The number of cascades that coarsen the data.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structCorrelationCurveSettings.html">C++ page of CorrelationCurveSettings</a></p>
+</section>
+<section id="correlator">
+<span id="api-correlator"></span><h3>Correlator<a class="headerlink" href="#correlator" title="Link to this heading">#</a></h3>
+<p>C++ includes: Correlator.h</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">correlation</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">correlation_method_names</span></code>()</p></td>
+<td><p>Registered method names, sorted: the built-in table plus every kernel a drop-in plugin contributed (<code class="docutils literal notranslate"><span class="pre">tttrlib_correlation_method_v1</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">correlation_methods</span></code>()</p></td>
+<td><p>The registered methods by name (built-ins installed on first use).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">curve</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code>()</p></td>
+<td><p>Correlator::dt Computes the the time difference in macro time units the first and the last event.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_corr</span></code>()</p></td>
+<td><p>Correlator::get_corr Get the (unnormalized) correlation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_corr_normalized</span></code>()</p></td>
+<td><p>Correlator::get_corr_normalized Get the normalized correlation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_curve</span></code>()</p></td>
+<td><p>Correlator::get_curve get correlation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_macrotimes</span></code>()</p></td>
+<td><p>Correlator::get_macrotimes get event times of first and second correlation channel</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
+<td><p>Correlator::get_tttr</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_weights</span></code>()</p></td>
+<td><p>Correlator::get_weights Returns ——- weights in first and second correlation channel</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_x_axis</span></code>()</p></td>
+<td><p>Correlator::get_x_axis Get correlation bins (axis)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_correlation_method</span></code>()</p></td>
+<td><p>Whether <code class="docutils literal notranslate"><span class="pre">name</span></code> is a built-in or plugin method.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">joined_correlation_method_names</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bins</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_casc</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">p1</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p2</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">register_correlation_method</span></code>()</p></td>
+<td><p>Add or replace a method. Not thread-safe against concurrent <code class="docutils literal notranslate"><span class="pre">run()</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">run</span></code>()</p></td>
+<td><p>Correlator::run compute the correlation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_events</span></code>()</p></td>
+<td><p>Correlator::set_events Parameters ———- * `time` : events of the first correlation channel * `n_t1` : The number of time events in the first channel * `w1` : A vector of weights for the time events of the first channel * `n_weights_ch1` : The number of weights of the first channel * `t2` : A vector of the time events of the second channel * `n_t2` : The number of time events in the second channel * `w2` : A vector of weights for the time events of the second channel * `n_weights_ch2` : The number of weights of the second channel</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_filter</span></code>()</p></td>
+<td><p>Correlator::set_filter Updates the weights. Non-zero weights are assigned a filter value that is defined by a filter map and the micro time of the event.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_macrotimes</span></code>()</p></td>
+<td><p>Correlator::set_macrotimes Parameters ———- * `t1` : time events in the the first correlation channel * `n_t1` : The number of time events in the first channel * `t1` : time events in the the second correlation channel * `n_t2` : The number of time events in the second channel</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_microtimes</span></code>()</p></td>
+<td><p>Correlator::set_microtimes Add microtime information to event stream.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_tttr</span></code>()</p></td>
+<td><p>Correlator::set_tttr Sets the time and the weights using TTTR objects.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_weights</span></code>()</p></td>
+<td><p>Correlator::set_weights Set weights used for correlation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">species_matrix_correlation</span></code>()</p></td>
+<td><p>Correlate a whole species weight matrix in ONE pass over the photon stream (the batched form of filtered FCS).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">times</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tttr</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weights</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x_axis</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classCorrelator.html">C++ page of Correlator</a></p>
+</section>
+<section id="correlatorcurve">
+<span id="api-correlatorcurve"></span><h3>CorrelatorCurve<a class="headerlink" href="#correlatorcurve" title="Link to this heading">#</a></h3>
+<p>C++ includes: CorrelatorCurve.h</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_corr</span></code>()</p></td>
+<td><p>CorrelatorCurve::get_corr</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_corr_normalized</span></code>()</p></td>
+<td><p>CorrelatorCurve::get_corr_normalized</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_x_axis</span></code>()</p></td>
+<td><p>CorrelatorCurve::get_x_axis Get the x-axis of the correlation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bins</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_casc</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_x_axis</span></code>()</p></td>
+<td><p>CorrelatorCurve::set_x_axis Set the x-axis to arbitray bin values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">settings</span></code></p></td>
+<td><p>Stores the settings of the correlation curve, i.e., the number of correlation bins.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
+<td><p>CorrelatorCurve::size</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classCorrelatorCurve.html">C++ page of CorrelatorCurve</a></p>
+</section>
+<section id="correlatorphotonstream">
+<span id="api-correlatorphotonstream"></span><h3>CorrelatorPhotonStream<a class="headerlink" href="#correlatorphotonstream" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">CorrelatorPhotonStream</span></code> class gathers event times and weights.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clear</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::clear</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coarsen</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::coarsen Coarsens the time events</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::dt</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">empty</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::empty</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_time_axis_calibration</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::get_time_axis_calibration Returns ——- The calibration of the time axis in seconds. The time axis calibration is the duration of a sync signal (macro time clock).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::get_tttr</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make_fine</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::make_fine</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make_fine_times</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::make_fine_times Changes the time events by adding the micro time to the macro time</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mean_count_rate</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::mean_count_rate</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resize</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::resize Parameters ———- * `n` : * `x` : initial value of the weights</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_events</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::set_events</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_time_axis_calibration</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::set_time_axis_calibration Set time axis calibration. The time axis calibration if the duration of between two sync signals (macro time clock)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_tttr</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::set_tttr</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_weights</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::set_weights</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::size</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sum_of_weights</span></code>()</p></td>
+<td><p>CorrelatorPhotonStream::sum_of_weights</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">times</span></code></p></td>
+<td><p>The array containing the time points of the first correlation channel.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weights</span></code></p></td>
+<td><p>The array containing the weights of the first correlation channel.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classCorrelatorPhotonStream.html">C++ page of CorrelatorPhotonStream</a></p>
+</section>
+<section id="ffcsfilter">
+<span id="api-ffcsfilter"></span><h3>FfcsFilter<a class="headerlink" href="#ffcsfilter" title="Link to this heading">#</a></h3>
+<p>Species filters of filtered FCS.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FORMAT</span></code>()</p></td>
+<td><p>Create a new string object from the given object. If encoding or errors is specified, then the object must expose a data buffer that will be decoded using the given encoding and error handler. Otherwise, returns the result of object.__str__() (if defined) or repr(object). encoding defaults to sys.getdefaultencoding(). errors defaults to ‘strict’.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VERSION</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">channels</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_dict</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_legacy_jef</span></code>()</p></td>
+<td><p>Read a SoftCorr/FLF <code class="docutils literal notranslate"><span class="pre">.jef</span></code> filter file (big-endian).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">identity_check</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">F</span> <span class="pre">&#64;</span> <span class="pre">P</span></code> over all channels (identity for consistent filters and patterns); None without patterns.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">load</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_species</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">save</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_dict</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weights</span></code>()</p></td>
+<td><p>Per-photon weights, array <code class="docutils literal notranslate"><span class="pre">(n_species,</span> <span class="pre">n_photons)</span></code>. Photons of a channel without filter, or beyond its last bin, get weight 0.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="decay.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Fluorescence decays</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="hmm.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Hidden Markov models and kinetics</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#correlationcurvesettings">CorrelationCurveSettings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#correlator">Correlator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#correlatorcurve">CorrelatorCurve</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#correlatorphotonstream">CorrelatorPhotonStream</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ffcsfilter">FfcsFilter</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/fcs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.000** total execution time for 120 files **from all galleries**:
+**00:00.000** total execution time for 129 files **from all galleries**:
 
 .. container::
 
@@ -48,6 +48,9 @@ Computation times
      - 00:00.000
      - 0.0
    * - :ref:`sphx_glr_auto_examples_beginner_plot_05_microscopy.py` (``../examples/beginner/plot_05_microscopy.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_beginner_plot_06_record_kinds.py` (``../examples/beginner/plot_06_record_kinds.py``)
      - 00:00.000
      - 0.0
    * - :ref:`sphx_glr_auto_examples_clsm_memory_usage_example.py` (``../examples/clsm_memory_usage_example.py``)
@@ -194,6 +197,24 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_image_correlation_plot_imaging_ics_tttrlib.py` (``../examples/image_correlation/plot_imaging_ics_tttrlib.py``)
      - 00:00.000
      - 0.0
+   * - :ref:`sphx_glr_auto_examples_ism_ism_reconstruction.py` (``../examples/ism/ism_reconstruction.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_ism_plot_ism_esrrf_comparison.py` (``../examples/ism/plot_ism_esrrf_comparison.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_ism_plot_line_pattern_ism_simulation.py` (``../examples/ism/plot_line_pattern_ism_simulation.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_ism_plot_s2ism_sectioning.py` (``../examples/ism/plot_s2ism_sectioning.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_ism_plot_sofism_simulation.py` (``../examples/ism/plot_sofism_simulation.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_ism_plot_tubulin_ism_simulation.py` (``../examples/ism/plot_tubulin_ism_simulation.py``)
+     - 00:00.000
+     - 0.0
    * - :ref:`sphx_glr_auto_examples_microscopy_localization_plot_image_localization.py` (``../examples/microscopy_localization/plot_image_localization.py``)
      - 00:00.000
      - 0.0
@@ -249,6 +270,9 @@ Computation times
      - 00:00.000
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_selection_advanced.py` (``../examples/single_molecule/plot_burst_selection_advanced.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_variance.py` (``../examples/single_molecule/plot_burst_variance.py``)
      - 00:00.000
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burstfilter_dynamic_enhanced.py` (``../examples/single_molecule/plot_burstfilter_dynamic_enhanced.py``)
@@ -324,6 +348,9 @@ Computation times
      - 00:00.000
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_pda_synthetic.py` (``../examples/single_molecule/plot_pda_synthetic.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_reference_decay_linearization.py` (``../examples/single_molecule/plot_reference_decay_linearization.py``)
      - 00:00.000
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_single_molecule_burst_selection.py` (``../examples/single_molecule/plot_single_molecule_burst_selection.py``)

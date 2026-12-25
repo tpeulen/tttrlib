@@ -18,9 +18,10 @@
 .. _sphx_glr_auto_examples_single_molecule_plot_burstml_two_state.py:
 
 BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts
-=====================================================================
+=======================================================================
 
-FRET_burstML (T. Hoffmann et al.) fits the *photon sequences* of freely
+FRET_burstML (burstML; I. V. Gopich, J.-Y. Kim, H. S. Chung,
+J. Chem. Phys. 159(2), 2023) fits the *photon sequences* of freely
 diffusing molecules with a joint model of diffusion through the focus,
 conformational kinetics and photon counting: the radial coordinate is
 discretised, the combined evolution operator (diffusion + kinetics −
@@ -29,7 +30,7 @@ likelihood is a product of diagonal propagations in the eigenbasis. Brightness,
 diffusion time, exchange rate, populations, FRET efficiencies and background
 are all fitted at once, without binning the bursts.
 
-`tttrlib.BurstML` is a std-only C++ port of the original MATLAB/MEX code
+``tttrlib.BurstML`` is a std-only C++ port of the original MATLAB/MEX code
 (``mlhDiffNTRbkg_MT.cpp``); its negative log-likelihood is identical to the
 MEX to 1e-12 and 8× faster. This example simulates bursts from a two-state
 model with the forward model the likelihood assumes, evaluates the likelihood
@@ -40,7 +41,7 @@ Parameter layout for ``n`` states and 2 colours (5n values):
 ``k`` (n−1 exchange rates, 1/ms), ``f`` (n−1 relative populations),
 ``E[1..n]`` FRET efficiencies, ``bkg[acceptor, donor]`` (counts/ms).
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-31
+.. GENERATED FROM PYTHON SOURCE LINES 25-32
 
 .. code-block:: Python
 
@@ -52,7 +53,7 @@ Parameter layout for ``n`` states and 2 colours (5n values):
     import tttrlib
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-39
+.. GENERATED FROM PYTHON SOURCE LINES 33-40
 
 Simulating bursts with BurstML's forward model
 ----------------------------------------------
@@ -62,7 +63,7 @@ emits photons whose colour depends on the state's FRET efficiency; a burst
 ends when the inter-photon time exceeds a threshold. Colours: 0 = acceptor,
 1 = donor; times in ms.
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-79
+.. GENERATED FROM PYTHON SOURCE LINES 40-80
 
 .. code-block:: Python
 
@@ -107,12 +108,12 @@ ends when the inter-photon time exceeds a threshold. Colours: 0 = acceptor,
     print(f"{len(offsets) - 1} bursts, {times.size} photons")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-82
+.. GENERATED FROM PYTHON SOURCE LINES 81-83
 
 The likelihood
 --------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-96
+.. GENERATED FROM PYTHON SOURCE LINES 83-97
 
 .. code-block:: Python
 
@@ -131,12 +132,12 @@ The likelihood
     print(f"-log L at the simulation truth: {nll_true:.1f}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-99
+.. GENERATED FROM PYTHON SOURCE LINES 98-100
 
 A 1-D profile in each FRET efficiency, everything else held at the truth: the
 minima sit at the simulated values.
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-114
+.. GENERATED FROM PYTHON SOURCE LINES 100-115
 
 .. code-block:: Python
 
@@ -156,11 +157,11 @@ minima sit at the simulated values.
     fig.tight_layout()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 115-116
+.. GENERATED FROM PYTHON SOURCE LINES 116-117
 
 A 2-D profile in the two brightnesses.
 
-.. GENERATED FROM PYTHON SOURCE LINES 116-133
+.. GENERATED FROM PYTHON SOURCE LINES 117-134
 
 .. code-block:: Python
 
@@ -182,10 +183,10 @@ A 2-D profile in the two brightnesses.
     fig.tight_layout()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 134-142
+.. GENERATED FROM PYTHON SOURCE LINES 135-143
 
 The fit: Nelder-Mead from a deliberately off initial guess, within bounds
-------------------------------------------------------------------------
+-------------------------------------------------------------------------
 The FRET efficiencies come back where they were simulated; brightness and
 diffusion time are only weakly determined here -- the toy simulator above
 moves the molecule by one radial bin per photon rather than diffusing it,
@@ -193,7 +194,7 @@ so its brightness/transit-time correlation is not the model's, and those two
 parameters trade against each other along a likelihood valley. On real data
 (or the simulator's own SimEngine transits) they separate.
 
-.. GENERATED FROM PYTHON SOURCE LINES 142-153
+.. GENERATED FROM PYTHON SOURCE LINES 143-154
 
 .. code-block:: Python
 

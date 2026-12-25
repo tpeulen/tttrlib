@@ -3,24 +3,13 @@
 TTTR-Header
 ===========
 
-Introduction
-============
-TTTR files can contain additional meta-data. In tttrlib the meta data can be
-accessed and edited via the TTTRHeader class. Some TTTR file formats such as the
-PTU format provide the option for arbitrary meta data. Other TTTR formats have
-defined / fixed headers. Some of the information that can be found in a TTTR file
-is listed in `Header tags sheet <https://docs.google.com/spreadsheets/d/1_xt3Yx3ucWLXfb14qbOEgX27CjcKeVyClbu7GdgSF8I/edit?usp=sharingL>`_.
-
-Note, the list of Header tags is by any means not comprehensive. If you have information
-on the used header tags. Please contact the authors of tttrlib to contribute
-to the list.
-
+A file carries more than photons: the clock, the instrument settings, and for some formats
+any number of named tags. :class:`tttrlib.TTTRHeader` reads and edits them. Which formats
+have which entries is on the pages in :doc:`/file-formats`.
 
 Accessing header data
 =====================
-Most TTTR container contain meta-data that can be accessed through ``tttrlib``.
-For that, a ``TTTR`` object provides a header attribute. The header attribute is
-of the type :class:`.Header`.
+A ``TTTR`` object has the attribute ``header``, a :class:`tttrlib.TTTRHeader`.
 """
 
 import os
@@ -116,7 +105,3 @@ header = tttrlib.TTTRHeader()
 # in which each dictionary corresponds to a meta-data field in the header. For instance,
 
 print(header.json) # '{\n "tags": []\n}'
-
-#%%
-# Different meta data fields are listed in
-# `Header tags sheet <https://docs.google.com/spreadsheets/d/1_xt3Yx3ucWLXfb14qbOEgX27CjcKeVyClbu7GdgSF8I/edit?usp=sharingL>`_.

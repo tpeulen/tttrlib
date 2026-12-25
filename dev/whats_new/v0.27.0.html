@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Version 0.27.0" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="whats_new/v0.27.0.html" />
+<meta property="og:site_name" content="tttrlib" />
+<meta property="og:description" content="tttrlib grows from a reader with a few analyses to a toolbox from the raw file to the result: live analysis, accurate FRET, one interface for all decay fits, photon-by-photon kinetics, a simulator,..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_whats_new_v0.27.0_38145a8d.png" />
+<meta property="og:image:alt" content="tttrlib grows from a reader with a few analyses to a toolbox from the raw file to the result: live analysis, accurate FRET, one interface for all decay fits, photon-by-photon kinetics, a simulator,..." />
+<meta name="description" content="tttrlib grows from a reader with a few analyses to a toolbox from the raw file to the result: live analysis, accurate FRET, one interface for all decay fits, photon-by-photon kinetics, a simulator,..." />
+<meta name="twitter:card" content="summary_large_image" />
+
+    <title>Version 0.27.0 &#8212; tttrlib v0.27.0a1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=7e87338b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'whats_new/v0.27.0';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Version 0.27" href="../changes.html" />
+    <link rel="prev" title="Release History" href="../whats_new.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.27.0a1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Python API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Python API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Version 0.27.0 (pre-release)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes.html">Version 0.27</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="v0.26.0.html">Version 0.26.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v0.22.0.html">Version 0.22.0</a></li>
+</ul>
+</div>
+</nav></div>
+        <div class="sidebar-primary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/whats_new/v0.27.0.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../whats_new.html" class="nav-link">Release History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Version 0.27.0</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="version-0-27-0">
+<span id="whats-new-0-27"></span><h1>Version 0.27.0<a class="headerlink" href="#version-0-27-0" title="Link to this heading">#</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Pre-release 0.27.0a1. Names may still change until 0.27.0. The last
+release is 0.26.2.</p>
+</div>
+<p>tttrlib grows from a reader with a few analyses to a toolbox from the raw file to the
+result: live analysis, accurate FRET, one interface for all decay fits, photon-by-photon
+kinetics, a simulator, super-resolution, tables, and bindings for R, Java and JavaScript.
+Many old names are gone. Read the first two sections before you update.</p>
+<section id="results-that-change">
+<h2>Results that change<a class="headerlink" href="#results-that-change" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>PDA histograms are no longer mirrored.</strong> The model histogram had channel 1 and
+channel 2 exchanged. A <code class="docutils literal notranslate"><span class="pre">probability_ch1</span></code> fitted with an older version may be the
+complement, <span class="math notranslate nohighlight">\(1 - p\)</span>, of the right one. The row of every matrix is channel 1.</p></li>
+<li><p><strong>Correlation curves have the right lag times.</strong> From the second cascade on, the lags
+were up to one step off (<code class="docutils literal notranslate"><span class="pre">wahl</span></code>: 10 where it said 11). <code class="docutils literal notranslate"><span class="pre">felekyan</span></code> has a lag axis of
+its own, with half the spacing. The amplitudes are the same.</p></li>
+<li><p><strong>T2 files number their inputs from 1.</strong> Channel 0 is the sync input, as in PicoQuant’s
+own programs. In HydraHarp, MultiHarp and TimeHarp 260 T2 files add 1 to every channel
+number in your scripts.</p></li>
+<li><p><strong>SPC-600/630 files (256 channels) have the right macro times.</strong> The counter overflow is
+<span class="math notranslate nohighlight">\(2^{17}\)</span>; before, the times ran backwards and the measurement was too short. The
+clock is read from the file.</p></li>
+<li><p><strong>PicoHarp T3 files (PT3, Leica SP8)</strong> follow the format of the manufacturer, and their
+decays have as many bins as a record can fill. The bins beyond were always empty.</p></li>
+<li><p><strong>Leica SP5 images</strong> use the frame markers that share a record with the last line, so all
+frames are found (230 instead of 1 in the test file). <code class="docutils literal notranslate"><span class="pre">marker_frame_start</span></code> is
+<code class="docutils literal notranslate"><span class="pre">[4,</span> <span class="pre">6]</span></code>.</p></li>
+<li><p><strong>Images without a tag for the scan direction</strong> are read as unidirectional outside Python
+too; every second line was mirrored there.</p></li>
+<li><p><strong>Pixels hold more than 65535 photons.</strong></p></li>
+<li><p><strong>Burst filter results are arrays with one row per burst</strong>, <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">2)</span></code> with the first and
+last photon. <code class="docutils literal notranslate"><span class="pre">TTTR.burst_search</span></code> still returns a flat array: use <code class="docutils literal notranslate"><span class="pre">.reshape(-1,</span> <span class="pre">2)</span></code>.</p></li>
+<li><p><strong>A file of unknown format raises an error.</strong> Before, it gave an empty stream.
+<code class="docutils literal notranslate"><span class="pre">TTTR(&quot;run.spc&quot;)</span></code> also raises if the file is missing. If you name the type, as in
+<code class="docutils literal notranslate"><span class="pre">TTTR(&quot;run.spc&quot;,</span> <span class="pre">&quot;SPC-130&quot;)</span></code>, a missing file still gives an empty stream and a warning:
+check <code class="docutils literal notranslate"><span class="pre">len(data)</span></code>.</p></li>
+</ul>
+</section>
+<section id="removed-and-renamed">
+<h2>Removed and renamed<a class="headerlink" href="#removed-and-renamed" title="Link to this heading">#</a></h2>
+<p>There are no transition names.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 44.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>0.26</p></th>
+<th class="head"><p>0.27</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Fit23</span></code> to <code class="docutils literal notranslate"><span class="pre">Fit26</span></code>, <code class="docutils literal notranslate"><span class="pre">Fit2x</span></code></p></td>
+<td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">DecayFit2</span></code> with the model name <code class="docutils literal notranslate"><span class="pre">&quot;fit23&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;fit26&quot;</span></code>; same
+results for the old test cases (<a class="reference internal" href="../fit-guide.html"><span class="doc">Fitting fluorescence decays</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DecayFit</span></code>, <code class="docutils literal notranslate"><span class="pre">DecayFit23</span></code> to <code class="docutils literal notranslate"><span class="pre">DecayFit26</span></code></p></td>
+<td><p>the same; <code class="docutils literal notranslate"><span class="pre">DecayFit2.model_curve</span></code> gives the curve of a model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DecayFitSettings</span></code>, <code class="docutils literal notranslate"><span class="pre">DecayFitCorrections</span></code>, <code class="docutils literal notranslate"><span class="pre">MParam</span></code>, <code class="docutils literal notranslate"><span class="pre">CreateMParam</span></code>, <code class="docutils literal notranslate"><span class="pre">MGParam</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tttrlib.setup_vector(&quot;fit23&quot;,</span> <span class="pre">dt=...,</span> <span class="pre">period=...,</span> <span class="pre">g_factor=...)</span></code> for the
+instrument, <code class="xref py py-class docutils literal notranslate"><span class="pre">DecayFitProblem</span></code> for data, response and background</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DecayFitIntegrateSignals</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tttrlib.results_as_dict(&quot;fit23&quot;,</span> <span class="pre">outcome.results)</span></code>: <code class="docutils literal notranslate"><span class="pre">r_scatter</span></code>,
+<code class="docutils literal notranslate"><span class="pre">r_experimental</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LVDoubleArray</span></code>, <code class="docutils literal notranslate"><span class="pre">LVI32Array</span></code>, <code class="docutils literal notranslate"><span class="pre">CreateLVDoubleArray</span></code>, <code class="docutils literal notranslate"><span class="pre">CreateLVI32Array</span></code></p></td>
+<td><p>NumPy arrays or lists</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fconv_avx</span></code>, <code class="docutils literal notranslate"><span class="pre">fconv_per_avx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fconv</span></code>, <code class="docutils literal notranslate"><span class="pre">fconv_per</span></code>: they select the fastest version themselves</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CLSMISM</span></code></p></td>
+<td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">CLSMSuperRes</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TTTRContainerType</span></code>, <code class="docutils literal notranslate"><span class="pre">TTTRRecordType</span></code>, <code class="docutils literal notranslate"><span class="pre">FileTagEnd</span></code> and other header constants</p></td>
+<td><p>names such as <code class="docutils literal notranslate"><span class="pre">&quot;PTU&quot;</span></code>; the list is <code class="docutils literal notranslate"><span class="pre">tttrlib.TTTR.get_supported_container_names()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>the program <code class="docutils literal notranslate"><span class="pre">tttrlib</span></code></p></td>
+<td><p>the program <code class="docutils literal notranslate"><span class="pre">tttr</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quickstart</span></code> and other old pages of this manual</p></td>
+<td><p><a class="reference internal" href="../getting-started.html"><span class="doc">Getting started</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If you used a development version of 0.27:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 44.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>Now</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">H2MM</span></code></p></td>
+<td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">HMM</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BVA</span></code></p></td>
+<td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">BurstVariance</span></code>: stream A is the acceptor, stream B the donor</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;run.pto|bursts&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;run.pto/bursts&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>maximum entropy, <code class="docutils literal notranslate"><span class="pre">NeuralNet</span></code>, the surrogate of the hidden Markov model</p></td>
+<td><p>in the package <a class="reference external" href="https://github.com/Fluorescence-Tools/IMP.bff">IMP.bff</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="new">
+<h2>New<a class="headerlink" href="#new" title="Link to this heading">#</a></h2>
+<section id="reading-and-writing">
+<h3>Reading and writing<a class="headerlink" href="#reading-and-writing" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>New formats</strong>: Becker &amp; Hickl SPC-QC, Photonscore LINCam <code class="docutils literal notranslate"><span class="pre">.photons</span></code>, BrightEyes-TTM
+<code class="docutils literal notranslate"><span class="pre">.ttr</span></code>, FLIM LABS <code class="docutils literal notranslate"><span class="pre">.bin</span></code>, SymPhoTime <code class="docutils literal notranslate"><span class="pre">.pus</span></code>, TIFF stacks (<a class="reference internal" href="../file-formats.html"><span class="doc">TTTR File Formats and Conversion</span></a>).</p></li>
+<li><p><strong>PTO container</strong>: one file for the photons, the tables computed from them and the notes
+(<a class="reference internal" href="../formats/pto.html"><span class="doc">PTO — the PhoTon cOntainer</span></a>).</p></li>
+<li><p><strong>Every container can be written photon by photon</strong> while a measurement runs, and large
+files can be read in pieces.</p></li>
+<li><p><strong>Tables with units and missing values</strong>, in HDF5, CSV or their own format
+(<a class="reference internal" href="../saving-tables.html"><span class="doc">Tables: DataStore, CSV and HDF5</span></a>).</p></li>
+</ul>
+</section>
+<section id="single-molecules">
+<h3>Single molecules<a class="headerlink" href="#single-molecules" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Burst table in one pass</strong>: search, counts, rates, background and lifetimes for every
+detector (<a class="reference internal" href="../burst-pipeline.html"><span class="doc">Burst tables: the pipeline and the photon-wise fit</span></a>).</p></li>
+<li><p><strong>Eight burst searches</strong>, among them the max-tree and Bayesian Blocks, which need no
+global threshold (<a class="reference internal" href="../burst-analysis.html"><span class="doc">Burst search</span></a>).</p></li>
+<li><p><strong>Accurate FRET</strong>: the correction factors from the data and corrected efficiency and
+stoichiometry (<a class="reference internal" href="../accurate-fret.html"><span class="doc">Accurate FRET efficiencies</span></a>).</p></li>
+<li><p><strong>Dynamics within a burst</strong>: burst variance, 2CDE, hidden Markov models with
+uncertainties, Gopich-Szabo likelihood, and the ALEX alternation folded out
+(<a class="reference internal" href="../hmm-bva.html"><span class="doc">Dynamic FRET: HMM and BVA</span></a>, <a class="reference internal" href="../alex-alternation-fold.html"><span class="doc">Folding the µs-ALEX alternation</span></a>).</p></li>
+<li><p><strong>PDA for three and more colours</strong> (<a class="reference internal" href="../pda-guide.html"><span class="doc">Photon distribution analysis (PDA)</span></a>).</p></li>
+<li><p><strong>Detector setups</strong> read from ChiSurf files (<a class="reference internal" href="../detector-setup.html"><span class="doc">Detectors and excitation windows</span></a>).</p></li>
+</ul>
+</section>
+<section id="decays-and-correlation">
+<h3>Decays and correlation<a class="headerlink" href="#decays-and-correlation" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>One interface for all decay fits</strong>, with priors, joint fits and whole images in C++
+(<a class="reference internal" href="../fit-guide.html"><span class="doc">Fitting fluorescence decays</span></a>).</p></li>
+<li><p><strong>Exponential fits of any order</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">FitNExp</span></code>) and photon-by-photon
+lifetimes (<code class="xref py py-class docutils literal notranslate"><span class="pre">PhotonMLE</span></code>).</p></li>
+<li><p><strong>Unequal TAC channels</strong> corrected with a flat measurement or with the decay of a
+reference dye (<a class="reference internal" href="../tac-linearization.html"><span class="doc">Linearizing micro times</span></a>).</p></li>
+<li><p><strong>Filtered FCS</strong> and two-dimensional lifetime correlation (<a class="reference internal" href="../fcs-correlation.html"><span class="doc">Correlation: FCS, FCCS and filtered FCS</span></a>).</p></li>
+</ul>
+</section>
+<section id="images">
+<h3>Images<a class="headerlink" href="#images" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Large images use less memory</strong>: a pixel stores its photons only when you ask for them.</p></li>
+<li><p><strong>Super-resolution</strong>: eSRRF, pixel reassignment, SOFISM and s²ISM
+(<a class="reference internal" href="../superres-guide.html"><span class="doc">Super-resolution: eSRRF, ISM, SOFISM and s²ISM</span></a>).</p></li>
+<li><p><strong>Image correlation, segmentation, tracking and deconvolution</strong>
+(<a class="reference internal" href="../numerical-kernels.html"><span class="doc">General numerical tools</span></a>).</p></li>
+</ul>
+</section>
+<section id="live-simulated-and-in-other-languages">
+<h3>Live, simulated, and in other languages<a class="headerlink" href="#live-simulated-and-in-other-languages" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Live analysis</strong>: correlation, bursts, decays, phasors and images while the photons
+arrive (<a class="reference internal" href="../live-analysis.html"><span class="doc">Analysis during the measurement</span></a>).</p></li>
+<li><p><strong>Photon simulator</strong>: diffusion, FRET, kinetics, PIE, ALEX, anisotropy and scanning
+(<a class="reference internal" href="../simulator-guide.html"><span class="doc">Photon-simulation guide (smFRET / MFD)</span></a>).</p></li>
+<li><p><strong>Command line program</strong> <code class="docutils literal notranslate"><span class="pre">tttr</span></code>: <code class="docutils literal notranslate"><span class="pre">tttr</span> <span class="pre">--help</span></code>, or the
+<a class="reference external" href="https://github.com/Fluorescence-Tools/tttrlib/blob/dev/modules/cli/README.md">list of commands</a>.</p></li>
+<li><p><strong>JavaScript, and more of the library in R and Java</strong> (<a class="reference internal" href="../languages.html"><span class="doc">tttrlib in your language</span></a>), with one set
+of test cases for all languages (<a class="reference internal" href="../conformance.html"><span class="doc">Cross-language conformance</span></a>).</p></li>
+<li><p><strong>Plugins and pipelines</strong>: analyses are entries of a registry, can be extended, and can
+be stored as a document (<a class="reference internal" href="../pipelines.html"><span class="doc">Pipelines: reproducible data processing</span></a>).</p></li>
+</ul>
+</section>
+</section>
+<section id="faster">
+<h2>Faster<a class="headerlink" href="#faster" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Confocal images: 63 % less time and 12 % less memory for a typical image; 81 % and 40 %
+for one with 2.6 million pixels.</p></li>
+<li><p>Correlation: 36 % less time.</p></li>
+<li><p>Every calculation in C++ releases Python’s global lock, so threads run in parallel.</p></li>
+</ul>
+<p>Measured against 0.26.2; more in the
+<a class="reference external" href="https://github.com/Fluorescence-Tools/tttrlib/blob/dev/PERF.md">performance report</a>.</p>
+</section>
+<section id="fixed">
+<h2>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Pda.compute_experimental_histograms</span></code> used a quarter of the time windows.</p></li>
+<li><p>PTU files written by tttrlib open in other programs.</p></li>
+<li><p>The micro-time range of <code class="docutils literal notranslate"><span class="pre">CLSMImage</span></code> and masks includes the first channel.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">frame</span> <span class="pre">in</span> <span class="pre">image</span></code> ends after the last frame; it crashed before.</p></li>
+<li><p>PicoHarp images from a selection, a copy or a container have their frames.</p></li>
+<li><p>Errors in C++ become exceptions; they no longer end the program.</p></li>
+<li><p>Memory of PDA results is freed.</p></li>
+</ul>
+<p>Every change is in the
+<a class="reference external" href="https://github.com/Fluorescence-Tools/tttrlib/blob/dev/CHANGELOG.md">changelog</a>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../whats_new.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Release History</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../changes.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Version 0.27</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results-that-change">Results that change</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#removed-and-renamed">Removed and renamed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new">New</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-and-writing">Reading and writing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#single-molecules">Single molecules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decays-and-correlation">Decays and correlation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#images">Images</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#live-simulated-and-in-other-languages">Live, simulated, and in other languages</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#faster">Faster</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/whats_new/v0.27.0.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

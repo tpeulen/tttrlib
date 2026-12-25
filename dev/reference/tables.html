@@ -1,0 +1,2866 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Data stores and PTO containers" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="reference/tables.html" />
+<meta property="og:site_name" content="tttrlib" />
+<meta property="og:description" content="Columns, stores, paths, links and the container file, from the vendored ptolib. Functions: can_compress(name), Whether this build or a registered codec can encode the named format.,. can_decompress..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_reference_tables_32ba7ec4.png" />
+<meta property="og:image:alt" content="Columns, stores, paths, links and the container file, from the vendored ptolib. Functions: can_compress(name), Whether this build or a registered codec can encode the named format.,. can_decompress..." />
+<meta name="description" content="Columns, stores, paths, links and the container file, from the vendored ptolib. Functions: can_compress(name), Whether this build or a registered codec can encode the named format.,. can_decompress..." />
+<meta name="twitter:card" content="summary_large_image" />
+
+    <title>Data stores and PTO containers &#8212; tttrlib v0.27.0a1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=7e87338b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/tables';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Burst search and burst statistics" href="burst.html" />
+    <link rel="prev" title="Files and tables" href="io.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.27.0a1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-light" alt="tttrlib v0.27.0a1 - Home"/>
+    <img src="../_static/tttrlib-logo-small.png" class="logo__image only-dark pst-js-only" alt="tttrlib v0.27.0a1 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Python API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../languages.html">
+    tttrlib in your language
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    Release History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    Help and project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="core.html">Photon streams, headers, selections, setups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Files and tables</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Data stores and PTO containers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="burst.html">Burst search and burst statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fret.html">Accurate FRET and corrections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decay.html">Fluorescence decays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fcs.html">Correlation and fluctuations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hmm.html">Hidden Markov models and kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pda.html">Photon distribution analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="imaging.html">Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+</ul>
+</div>
+</nav></div>
+        <div class="sidebar-primary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/tables.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Python API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Data stores and PTO containers</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="data-stores-and-pto-containers">
+<span id="api-reference-tables"></span><h1>Data stores and PTO containers<a class="headerlink" href="#data-stores-and-pto-containers" title="Link to this heading">#</a></h1>
+<p>Columns, stores, paths, links and the container file, from the vendored ptolib.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="simple" id="api-can-compress">
+<dt><code class="docutils literal notranslate"><span class="pre">can_compress(name)</span></code></dt><dd><p>Whether this build or a registered codec can encode the named format.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-can-decompress">
+<dt><code class="docutils literal notranslate"><span class="pre">can_decompress(name)</span></code></dt><dd><p>Whether this build or a registered codec can decode the named format.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-classify-by-extension">
+<dt><code class="docutils literal notranslate"><span class="pre">classify_by_extension(path)</span></code></dt><dd><p>What a name alone says a file is.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-codecs">
+<dt><code class="docutils literal notranslate"><span class="pre">codecs()</span></code></dt><dd><p>The registered codec names.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-column-type-name">
+<dt><code class="docutils literal notranslate"><span class="pre">column_type_name(t)</span></code></dt><dd><p>The dtype’s name, as the bindings spell it. For error messages that have to say which two types would not combine.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-column-type-size">
+<dt><code class="docutils literal notranslate"><span class="pre">column_type_size(t)</span></code></dt><dd><p>Bytes per element of a stored column, for reporting memory use.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-concat">
+<dt><code class="docutils literal notranslate"><span class="pre">concat(stores,</span> <span class="pre">axis='rows',</span> <span class="pre">join='outer',</span> <span class="pre">on_duplicate='refuse')</span></code></dt><dd><p>Combine stores, the way <code class="docutils literal notranslate"><span class="pre">pd.concat</span></code> does.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-data-store-report">
+<dt><code class="docutils literal notranslate"><span class="pre">data_store_report()</span></code></dt><dd><p>`data_stores()` as a table, for printing at a prompt.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-data-stores">
+<dt><code class="docutils literal notranslate"><span class="pre">data_stores()</span></code></dt><dd><p>Every DataStore alive in this process, largest first.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-datastore-index-out-of-range">
+<dt><code class="docutils literal notranslate"><span class="pre">datastore_index_out_of_range(index,</span> <span class="pre">size)</span></code></dt><dd><p>A bit per row.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-deinterleave-burst-rows">
+<dt><code class="docutils literal notranslate"><span class="pre">deinterleave_burst_rows(store)</span></code></dt><dd><p>A burst table without the legacy <code class="docutils literal notranslate"><span class="pre">.bur</span></code> interleave and blank columns.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-element-name">
+<dt><code class="docutils literal notranslate"><span class="pre">element_name(id)</span></code></dt><dd><p>The name of a known element id, or “” – for tools that print a tree.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-has-codec">
+<dt><code class="docutils literal notranslate"><span class="pre">has_codec(name)</span></code></dt><dd><p>Whether a codec of this name is registered.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-has-link-resolver">
+<dt><code class="docutils literal notranslate"><span class="pre">has_link_resolver(scheme)</span></code></dt><dd><p>Whether a resolver is registered for <code class="docutils literal notranslate"><span class="pre">scheme</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-histogram">
+<dt><code class="docutils literal notranslate"><span class="pre">histogram(x,</span> <span class="pre">bins=10,</span> <span class="pre">range=None,</span> <span class="pre">weights=None,</span> <span class="pre">threads=0,</span> <span class="pre">flow=False)</span></code></dt><dd><p>Like numpy.histogram, but returns <code class="docutils literal notranslate"><span class="pre">(counts,</span> <span class="pre">edges)</span></code> filled in parallel.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-is-floating">
+<dt><code class="docutils literal notranslate"><span class="pre">is_floating(t)</span></code></dt><dd><p>Whether a column type can hold a NaN or an infinity at all.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-is-link-uri">
+<dt><code class="docutils literal notranslate"><span class="pre">is_link_uri(s)</span></code></dt><dd><p>Whether <code class="docutils literal notranslate"><span class="pre">s</span></code> is a URI link target: <code class="docutils literal notranslate"><span class="pre">scheme://...</span></code> with a scheme of two or more characters (so a Windows drive <code class="docutils literal notranslate"><span class="pre">C:/</span></code> is a path, not a scheme).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-is-pto-file">
+<dt><code class="docutils literal notranslate"><span class="pre">is_pto_file(filename)</span></code></dt><dd><p>True for a file that begins with an EBML header whose DocType is “pto”. Silent on any input, including a missing file.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-is-store-file">
+<dt><code class="docutils literal notranslate"><span class="pre">is_store_file(filename)</span></code></dt><dd><p>Whether this file begins with the store magic. Silent on any input, including a missing file: probing is a normal thing for a caller to do.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-link-resolver-schemes">
+<dt><code class="docutils literal notranslate"><span class="pre">link_resolver_schemes()</span></code></dt><dd><p>The schemes with a registered resolver, sorted.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-link-status-name">
+<dt><code class="docutils literal notranslate"><span class="pre">link_status_name(s)</span></code></dt><dd><p>“ok”, “missing”, “size changed”, “hash changed”.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-link-uri-scheme">
+<dt><code class="docutils literal notranslate"><span class="pre">link_uri_scheme(s)</span></code></dt><dd><p>The scheme of a URI link target, lowercased; empty when <code class="docutils literal notranslate"><span class="pre">s</span></code> is not one.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-live-data-store-bytes">
+<dt><code class="docutils literal notranslate"><span class="pre">live_data_store_bytes()</span></code></dt><dd><p>Total bytes held by every live store.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-live-data-stores">
+<dt><code class="docutils literal notranslate"><span class="pre">live_data_stores()</span></code></dt><dd><p>Every store currently alive, largest first.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-load-store">
+<dt><code class="docutils literal notranslate"><span class="pre">load_store(filename,</span> <span class="pre">columns=None,</span> <span class="pre">group=None,</span> <span class="pre">first_row=0,</span> <span class="pre">n_rows=0)</span></code></dt><dd><p>Read a native <code class="docutils literal notranslate"><span class="pre">.dstore</span></code> file back into a DataStore.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-load-store-region">
+<dt><code class="docutils literal notranslate"><span class="pre">load_store_region(filename,</span> <span class="pre">base,</span> <span class="pre">nbytes,</span> <span class="pre">columns=None,</span> <span class="pre">first_row=0,</span> <span class="pre">n_rows=0)</span></code></dt><dd><p>Read a store that begins <code class="docutils literal notranslate"><span class="pre">base</span></code> bytes into <code class="docutils literal notranslate"><span class="pre">filename</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pack8">
+<dt><code class="docutils literal notranslate"><span class="pre">pack8(x)</span></code></dt><dd><p>Eight bytes to eight bits: bit k set where byte k is not zero. Branch-free, and eight rows per step rather than one.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-popcount64">
+<dt><code class="docutils literal notranslate"><span class="pre">popcount64(w)</span></code></dt><dd><p>Set bits in a word. The compiler’s instruction where the target has one; the parallel bit count otherwise, which is a dozen operations and no call.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-add-blob">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_add_blob(file,</span> <span class="pre">kind,</span> <span class="pre">data_format,</span> <span class="pre">name,</span> <span class="pre">data,</span> <span class="pre">operation_type='',</span> <span class="pre">parameters=None,</span> <span class="pre">**describe)</span></code></dt><dd><p>Write an opaque payload and describe it (checksum and size included).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-add-store">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_add_store(file,</span> <span class="pre">kind,</span> <span class="pre">name,</span> <span class="pre">store,</span> <span class="pre">reserve=0)</span></code></dt><dd><p>Add a <code class="docutils literal notranslate"><span class="pre">DataStore</span></code> as an object, encoded as <code class="docutils literal notranslate"><span class="pre">dstore</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-bundle">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_bundle(file,</span> <span class="pre">paths,</span> <span class="pre">link_sidecars=True)</span></code></dt><dd><p>Bundle files and directories into an open container, one object each.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-bundle-files">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_bundle_files(file,</span> <span class="pre">paths,</span> <span class="pre">link_sidecars=True)</span></code></dt><dd><p>Bundle files and directories into an open container, one object each.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-describe">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_describe(file,</span> <span class="pre">uid,</span> <span class="pre">data_format='',</span> <span class="pre">row_grain='',</span> <span class="pre">checksum='',</span> <span class="pre">size_bytes=0,</span> <span class="pre">mime_type='',</span> <span class="pre">file_path='',</span> <span class="pre">operation_type='',</span> <span class="pre">algorithm='',</span> <span class="pre">parameters=None,</span> <span class="pre">run='',</span> <span class="pre">derived_from=(),</span> <span class="pre">relationship_type='derived_from',</span> <span class="pre">source_row_column='',</span> <span class="pre">target_row_column='',</span> <span class="pre">software='',</span> <span class="pre">dictionary_version='',</span> <span class="pre">dictionary_hash='')</span></code></dt><dd><p>Attach the artifact, operation and edge rows object *uid* stands for.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-events">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_events(spec,</span> <span class="pre">first_event=0,</span> <span class="pre">n_events=0)</span></code></dt><dd><p>Read a range of events out of a photon object in a container.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-mark-sidecar">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_mark_sidecar(file,</span> <span class="pre">uid,</span> <span class="pre">primary)</span></code></dt><dd><p>Record that <code class="docutils literal notranslate"><span class="pre">uid</span></code> accompanies <code class="docutils literal notranslate"><span class="pre">primary</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-parents">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_parents(file,</span> <span class="pre">uid)</span></code></dt><dd><p>UIDs object *uid* was derived from (its <code class="docutils literal notranslate"><span class="pre">_mmfdb_edge.source_node_id</span></code> tags).</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-read-blob">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_read_blob(file,</span> <span class="pre">uid,</span> <span class="pre">verify=True)</span></code></dt><dd><p>An object’s payload as <code class="docutils literal notranslate"><span class="pre">bytes</span></code>, checked against its recorded SHA-256.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-read-store">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_read_store(file,</span> <span class="pre">uid,</span> <span class="pre">out)</span></code></dt><dd><p>Read a <code class="docutils literal notranslate"><span class="pre">dstore</span></code> object back.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-settings-hash">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_settings_hash(settings)</span></code></dt><dd><p>The run identity of an operation: SHA-256 of its settings as sorted JSON.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-store">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_store(file,</span> <span class="pre">uid,</span> <span class="pre">columns=None,</span> <span class="pre">first_row=0,</span> <span class="pre">n_rows=0)</span></code></dt><dd><p>Read an embedded <code class="docutils literal notranslate"><span class="pre">dstore</span></code> object back as a DataStore.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-store-columns">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_store_columns(file,</span> <span class="pre">uid,</span> <span class="pre">group=&quot;&quot;)</span></code></dt><dd><p>An embedded store’s column names, without reading a single column. Empty if the object is not a <code class="docutils literal notranslate"><span class="pre">dstore</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-store-groups">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_store_groups(file,</span> <span class="pre">uid)</span></code></dt><dd><p>An embedded store’s group paths, without reading any data.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-store-region">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_store_region(file,</span> <span class="pre">uid)</span></code></dt><dd><p>Where a <code class="docutils literal notranslate"><span class="pre">dstore</span></code> object’s payload lies, ready to be read.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-tag">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_tag(file,</span> <span class="pre">uid,</span> <span class="pre">name,</span> <span class="pre">default='')</span></code></dt><dd><p>The value of tag *name* on object *uid* (<code class="docutils literal notranslate"><span class="pre">0</span></code>: the file), or *default*.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-pto-update-store">
+<dt><code class="docutils literal notranslate"><span class="pre">pto_update_store(file,</span> <span class="pre">uid,</span> <span class="pre">store)</span></code></dt><dd><p>Replace a <code class="docutils literal notranslate"><span class="pre">dstore</span></code> object’s payload from a store, in place where it fits.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-read-store">
+<dt><code class="docutils literal notranslate"><span class="pre">read_store(filename)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">read_store_into</span></code>. Returns by value, which copies the whole tree at the peak – prefer the in-place form from a binding.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-read-store-into">
+<dt><code class="docutils literal notranslate"><span class="pre">read_store_into(out,</span> <span class="pre">filename)</span></code></dt><dd><p>Read a store file into <code class="docutils literal notranslate"><span class="pre">out</span></code>, replacing whatever it held.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-register-link-resolver">
+<dt><code class="docutils literal notranslate"><span class="pre">register_link_resolver(scheme,</span> <span class="pre">fn)</span></code></dt><dd><p>Register (or replace) the resolver for <code class="docutils literal notranslate"><span class="pre">scheme</span></code> (case-insensitive). Process-wide.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-resolve-member">
+<dt><code class="docutils literal notranslate"><span class="pre">resolve_member(file,</span> <span class="pre">member,</span> <span class="pre">target,</span> <span class="pre">why=None)</span></code></dt><dd><p>Resolve a member path inside an open container.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-save-store">
+<dt><code class="docutils literal notranslate"><span class="pre">save_store(filename,</span> <span class="pre">store)</span></code></dt><dd><p>Write a DataStore to a native <code class="docutils literal notranslate"><span class="pre">.dstore</span></code> file. \see load_store.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-set-simd-tier">
+<dt><code class="docutils literal notranslate"><span class="pre">set_simd_tier(name)</span></code></dt><dd><p>Choose the tier by name.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-sha256-file">
+<dt><code class="docutils literal notranslate"><span class="pre">sha256_file(path)</span></code></dt><dd><p>The SHA-256 of a file, lowercase hex, read in blocks. Empty if it cannot be read.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-sha256-hex">
+<dt><code class="docutils literal notranslate"><span class="pre">sha256_hex(data)</span></code></dt><dd><p>The SHA-256 of a buffer, lowercase hex.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-simd-tier">
+<dt><code class="docutils literal notranslate"><span class="pre">simd_tier()</span></code></dt><dd><p>The SIMD instruction set the expression engine evaluates with.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-split-address">
+<dt><code class="docutils literal notranslate"><span class="pre">split_address(address)</span></code></dt><dd><p>Split <code class="docutils literal notranslate"><span class="pre">address</span></code> into the container file and the member path.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-split-encoding">
+<dt><code class="docutils literal notranslate"><span class="pre">split_encoding(encoding)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">Encoding</span></code></p>
+</dd>
+</dl>
+<dl class="simple" id="api-spread8">
+<dt><code class="docutils literal notranslate"><span class="pre">spread8(bits)</span></code></dt><dd><p>The inverse: eight bits to eight bytes of 0 or 1, byte k from bit k.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-store-bytes-read">
+<dt><code class="docutils literal notranslate"><span class="pre">store_bytes_read()</span></code></dt><dd><p>How many bytes the store reader has moved since the process started.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-store-columns">
+<dt><code class="docutils literal notranslate"><span class="pre">store_columns(filename,</span> <span class="pre">group=&quot;&quot;)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">store_columns</span></code>, for a store in memory.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-store-format-version">
+<dt><code class="docutils literal notranslate"><span class="pre">store_format_version(filename)</span></code></dt><dd><p>The format version word of a store file: 3 for a raw file, 4 for one with compressed blobs. 0 for a file that is not a store.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-store-groups">
+<dt><code class="docutils literal notranslate"><span class="pre">store_groups(filename)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">store_groups</span></code>, for a store in memory.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-store-has">
+<dt><code class="docutils literal notranslate"><span class="pre">store_has(filename,</span> <span class="pre">group=&quot;&quot;)</span></code></dt><dd><p>Whether the file holds this group.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-unregister-link-resolver">
+<dt><code class="docutils literal notranslate"><span class="pre">unregister_link_resolver(scheme)</span></code></dt><dd><p>Remove the resolver for <code class="docutils literal notranslate"><span class="pre">scheme</span></code>; false if there was none.</p>
+</dd>
+</dl>
+<dl class="simple" id="api-write-store">
+<dt><code class="docutils literal notranslate"><span class="pre">write_store(filename,</span> <span class="pre">store)</span></code></dt><dd><p>Write a store, and everything under it, to <code class="docutils literal notranslate"><span class="pre">filename</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-address"><span class="std std-ref">Address</span></a></p></td>
+<td><p>A container file and the member path inside it, split out of an address.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-addresstarget"><span class="std std-ref">AddressTarget</span></a></p></td>
+<td><p>What a member path names inside an open container.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-bitmask"><span class="std std-ref">BitMask</span></a></p></td>
+<td><p>One bit per row: which rows of a column hold a value.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-column"><span class="std std-ref">Column</span></a></p></td>
+<td><p>One column.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-columninfo"><span class="std std-ref">ColumnInfo</span></a></p></td>
+<td><p>What StoreReader::info reports about one column.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-datastore"><span class="std std-ref">DataStore</span></a></p></td>
+<td><p>A table of columns, all the same length.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-datastoreinfo"><span class="std std-ref">DataStoreInfo</span></a></p></td>
+<td><p>What one live store is, for the registry.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-datastoreregistry"><span class="std std-ref">DataStoreRegistry</span></a></p></td>
+<td><p>Every store currently alive in the process.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-element"><span class="std std-ref">Element</span></a></p></td>
+<td><p>One element of the file as <code class="docutils literal notranslate"><span class="pre">File::elements</span></code> reports it.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-encoding"><span class="std std-ref">Encoding</span></a></p></td>
+<td><p>An object encoding split at its codec suffix.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-exprcolumn"><span class="std std-ref">ExprColumn</span></a></p></td>
+<td><p>One input column, as a pointer and a type.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-expressionengine"><span class="std std-ref">ExpressionEngine</span></a></p></td>
+<td><p>An expression compiled to a block-vectorised program.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-linkcandidate"><span class="std std-ref">LinkCandidate</span></a></p></td>
+<td><p>A file that may be a moved link target.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-linkcheck"><span class="std std-ref">LinkCheck</span></a></p></td>
+<td><p>One link, checked.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-linkinfo"><span class="std std-ref">LinkInfo</span></a></p></td>
+<td><p>What a link records.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-narange"><span class="std std-ref">NaRange</span></a></p></td>
+<td><p>A run of rows that were never measured, and why.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-problem"><span class="std std-ref">Problem</span></a></p></td>
+<td><p>One thing <code class="docutils literal notranslate"><span class="pre">File::verify</span></code> found.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-ptoannotation"><span class="std std-ref">PtoAnnotation</span></a></p></td>
+<td><p>A note somebody wrote down. Prose for people, as against <code class="docutils literal notranslate"><span class="pre">PtoTag</span></code>, which is values for programs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-ptocue"><span class="std std-ref">PtoCue</span></a></p></td>
+<td><p>One entry of a cue table: where an event ordinal sits in a payload.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-ptoextent"><span class="std std-ref">PtoExtent</span></a></p></td>
+<td><p>A run of free space inside the file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-ptofilebase"><span class="std std-ref">PtoFileBase</span></a></p></td>
+<td><p>C++ base of <code class="docutils literal notranslate"><span class="pre">PtoFile</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-ptofiletype"><span class="std std-ref">PtoFileType</span></a></p></td>
+<td><p>What a file on disk would become inside a container.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-ptolockederror"><span class="std std-ref">PtoLockedError</span></a></p></td>
+<td><p>Another process holds the container open for writing.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-ptoobject"><span class="std std-ref">PtoObject</span></a></p></td>
+<td><p>What the container knows about one payload without decoding it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-ptostorestream"><span class="std std-ref">PtoStoreStream</span></a></p></td>
+<td><p>A <code class="docutils literal notranslate"><span class="pre">dstore</span></code> object being written at a container’s tail: its header goes down first with wide, zero sizes, the store streams after it, and <code class="docutils literal notranslate"><span class="pre">finish</span></code> patches the sizes. Behind <code class="docutils literal notranslate"><span class="pre">pto_add_store</span></code> and the container form of <code class="docutils literal notranslate"><span class="pre">StoreWriter</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-ptotag"><span class="std std-ref">PtoTag</span></a></p></td>
+<td><p>One piece of typed metadata, and what it is about.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-ptowritelock"><span class="std std-ref">PtoWriteLock</span></a></p></td>
+<td><p>One writer per container, across processes: an advisory <code class="docutils literal notranslate"><span class="pre">flock</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-segmentinfo"><span class="std std-ref">SegmentInfo</span></a></p></td>
+<td><p>One segment of a column’s values, as StoreReader::segment reports it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-storeoptions"><span class="std std-ref">StoreOptions</span></a></p></td>
+<td><p>How a store is written: which codec, if any, and how hard.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-storepath"><span class="std std-ref">StorePath</span></a></p></td>
+<td><p>A path into a `DataStore` tree. Composed with <code class="docutils literal notranslate"><span class="pre">/</span></code>, resolved on use.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#api-storereader"><span class="std std-ref">StoreReader</span></a></p></td>
+<td><p>Reads a store once and then serves columns from a memory map.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#api-storewriter"><span class="std std-ref">StoreWriter</span></a></p></td>
+<td><p>Writes a store column by column, in memory bounded by one segment per open …</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="address">
+<span id="api-address"></span><h3>Address<a class="headerlink" href="#address" title="Link to this heading">#</a></h3>
+<p>A container file and the member path inside it, split out of an address.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">container</span></code></p></td>
+<td><p>the file part, as written; empty when not found</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">found</span></code></p></td>
+<td><p>false when no prefix of the address is an existing file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">member</span></code></p></td>
+<td><p>the member path, <code class="docutils literal notranslate"><span class="pre">/</span></code> -joined; empty is the whole container</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1Address.html">C++ page of Address</a></p>
+</section>
+<section id="addresstarget">
+<span id="api-addresstarget"></span><h3>AddressTarget<a class="headerlink" href="#addresstarget" title="Link to this heading">#</a></h3>
+<p>What a member path names inside an open container.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rest</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uid</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1AddressTarget.html">C++ page of AddressTarget</a></p>
+</section>
+<section id="bitmask">
+<span id="api-bitmask"></span><h3>BitMask<a class="headerlink" href="#bitmask" title="Link to this heading">#</a></h3>
+<p>One bit per row: which rows of a column hold a value.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">and_with</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">andnot_with</span></code>()</p></td>
+<td><p>Clear every bit that is set in <code class="docutils literal notranslate"><span class="pre">o</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">any</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assign</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">assign_words</span></code>()</p></td>
+<td><p>The inverse of <code class="docutils literal notranslate"><span class="pre">words</span></code> – take a mask back from packed words, for a loader that read them out of a file rather than computing them. Keeps the packing an implementation detail on both sides.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">count</span></code>()</p></td>
+<td><p>Number of set bits.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">empty</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_bytes</span></code>()</p></td>
+<td><p>Set from a byte-per-row array, which is what numpy hands over.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">invert</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_words</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nbytes</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">or_with</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_bytes</span></code>()</p></td>
+<td><p>Expand into a caller-provided byte-per-row array. Takes a length because a language binding cannot pass a bare pointer safely.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">words</span></code>()</p></td>
+<td><p>Raw words, for building a mask 64 rows at a time rather than bit by bit.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classpto_1_1BitMask.html">C++ page of BitMask</a></p>
+</section>
+<section id="column">
+<span id="api-column"></span><h3>Column<a class="headerlink" href="#column" title="Link to this heading">#</a></h3>
+<p>One column.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_na_range</span></code>()</p></td>
+<td><p>Record <code class="docutils literal notranslate"><span class="pre">[first,</span> <span class="pre">last)</span></code> as never measured, with a reason.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">append_codes</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append_f32</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">append_f64</span></code>()</p></td>
+<td><p>Append raw values of the column’s own type, without an intermediate copy.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append_from</span></code>()</p></td>
+<td><p>Append <code class="docutils literal notranslate"><span class="pre">src</span></code> ‘s values to this column.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">append_i64</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append_missing</span></code>()</p></td>
+<td><p>Extend by <code class="docutils literal notranslate"><span class="pre">n</span></code> rows that were never measured.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">attribute</span></code>()</p></td>
+<td><p>One attribute, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> when absent, so a caller never has to parse.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">attribute_json</span></code>()</p></td>
+<td><p>One attribute as JSON text, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> when absent.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bits</span></code>()</p></td>
+<td><p>The packed bits of a Bool column, for a writer that moves memory rather than values. Empty for every other type, which have <code class="docutils literal notranslate"><span class="pre">data_ptr</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clear_mask</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">codes</span></code>()</p></td>
+<td><p>A string column’s integer codes, as a zero-copy view.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">codes_data</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">codes_ptr</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">copy_f64</span></code>()</p></td>
+<td><p>Rows <code class="docutils literal notranslate"><span class="pre">[first,</span> <span class="pre">first</span> <span class="pre">+</span> <span class="pre">n)</span></code> widened to double, into <code class="docutils literal notranslate"><span class="pre">out</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data_ptr</span></code>()</p></td>
+<td><p>The buffer itself, untyped.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dictionary</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dtype</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">f32_data</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">f32_ptr</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">f64_data</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">f64_ptr</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_codes_view</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_f32_view</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_f64_view</span></code>()</p></td>
+<td><p>Zero-copy views, valid while the column is alive and unmodified.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_i16_view</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_i32_view</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_i64_view</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_i8_view</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_u16_view</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_u32_view</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_u64_view</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_u8_view</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grow</span></code>()</p></td>
+<td><p>Grow to <code class="docutils literal notranslate"><span class="pre">n</span></code>, KEEPING what is already there.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_mask</span></code>()</p></td>
+<td><p>Whether a bit mask is allocated.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_missing</span></code>()</p></td>
+<td><p>Whether any row is not valid, in whichever form this column stores it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">i16_data</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">i16_ptr</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">i32_ptr</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">i64_data</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">i64_ptr</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">i8_data</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">i8_ptr</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_numeric</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">labels</span></code>()</p></td>
+<td><p>The distinct values of a string column, in code order.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mask</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mask_non_finite</span></code>()</p></td>
+<td><p>Mark every non-finite value invalid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mask_numpy</span></code>()</p></td>
+<td><p>The validity as a bool array, or None when every row is valid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code>()</p></td>
+<td><p>Everything known about the column, as a JSON object.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">na_ranges</span></code>()</p></td>
+<td><p>The runs recorded as not measured, in the order they were recorded.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>()</p></td>
+<td><p>The column’s name, and the key it is looked up by.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nbytes</span></code>()</p></td>
+<td><p>Bytes actually held – CAPACITY, not size.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">numpy</span></code>()</p></td>
+<td><p>The column as a numpy array, without copying where possible.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_string</span></code>()</p></td>
+<td><p>Append one string, dictionary-encoded.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reserve</span></code>()</p></td>
+<td><p>Room for <code class="docutils literal notranslate"><span class="pre">n</span></code> elements of the column’s own type, for an appending loader.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resize</span></code>()</p></td>
+<td><p>Size the column and hand out its buffer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">resize_uninitialized</span></code>()</p></td>
+<td><p>Size the column WITHOUT initialising it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_attribute</span></code>()</p></td>
+<td><p>Set one attribute to a string value, creating the description if there was none.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_attribute_json</span></code>()</p></td>
+<td><p>Set one attribute to a JSON value given as text.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_bits</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bits</span></code>. The inverse, for a loader reading packed words off disk – eight times less to read than a byte per row, and no expansion pass.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_bool</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_codes</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">set_dictionary</span></code>. Codes must index into it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_dictionary</span></code>()</p></td>
+<td><p>Install a dictionary and codes wholesale.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_f32</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_f64</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_i16</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_i32</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_i64</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_i8</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_mask</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_mask_bits</span></code>()</p></td>
+<td><p>mask. The inverse, same reason.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_metadata</span></code>()</p></td>
+<td><p>Replace the description.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_name</span></code>()</p></td>
+<td><p>Set the name, and the <code class="docutils literal notranslate"><span class="pre">name</span></code> attribute of <code class="docutils literal notranslate"><span class="pre">metadata</span></code> with it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_numpy</span></code>()</p></td>
+<td><p>Store a numpy array, keeping its dtype where there is a column for it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_u16</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_u32</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_u64</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_u8</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_units</span></code>()</p></td>
+<td><p>Set the <code class="docutils literal notranslate"><span class="pre">units</span></code> attribute.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shrink_to_fit</span></code>()</p></td>
+<td><p>Release any capacity beyond what is stored.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">string_at</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">take_from</span></code>()</p></td>
+<td><p>Gather rows <code class="docutils literal notranslate"><span class="pre">rows[0..n)</span></code> of <code class="docutils literal notranslate"><span class="pre">src</span></code> into this column, which is emptied first.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">truncate</span></code>()</p></td>
+<td><p>Keep the first <code class="docutils literal notranslate"><span class="pre">n</span></code> elements and drop the rest, without reallocating.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">u16_data</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">u16_ptr</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">u32_data</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">u32_ptr</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">u64_data</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">u64_ptr</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">u8_data</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">u8_ptr</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">units</span></code>()</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">units</span></code> attribute – what this was built for. <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> when unsaid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">valid</span></code>()</p></td>
+<td><p>Whether row <code class="docutils literal notranslate"><span class="pre">i</span></code> holds a measurement.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">validity</span></code>()</p></td>
+<td><p>Validity as a bit mask, whatever the storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">value_at</span></code>()</p></td>
+<td><p>The value of row <code class="docutils literal notranslate"><span class="pre">i</span></code> as a double, whatever the column holds.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classpto_1_1Column.html">C++ page of Column</a></p>
+</section>
+<section id="columninfo">
+<span id="api-columninfo"></span><h3>ColumnInfo<a class="headerlink" href="#columninfo" title="Link to this heading">#</a></h3>
+<p>What StoreReader::info reports about one column.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">extent</span></code></p></td>
+<td><p>a child level’s extent: offsets only</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_rows</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_segments</span></code></p></td>
+<td><p>of the values blob</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_values</span></code></p></td>
+<td><p>values; equals n_rows unless ragged</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ragged</span></code></p></td>
+<td><p>variable-length rows</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">raw_bytes</span></code></p></td>
+<td><p>of the values blob, decoded</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reference</span></code></p></td>
+<td><p>rows stored against this column’s (its parent level)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stored_bytes</span></code></p></td>
+<td><p>of the values blob, as stored</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>of a value</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1ColumnInfo.html">C++ page of ColumnInfo</a></p>
+</section>
+<section id="datastore">
+<span id="api-datastore"></span><h3>DataStore<a class="headerlink" href="#datastore" title="Link to this heading">#</a></h3>
+<p>A table of columns, all the same length.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Combine_And</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Combine_AndNot</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Combine_Or</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Combine_Replace</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Join_Inner</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Join_Outer</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OnDuplicate_KeepFirst</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OnDuplicate_Refuse</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add</span></code>()</p></td>
+<td><p>Add a column from a numpy array (or a sequence of strings).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_column</span></code>()</p></td>
+<td><p>Add an empty column and return its index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_group</span></code>()</p></td>
+<td><p>`columns` is an optional <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">values}</span></code>, so a side table is one call:</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">append_columns</span></code>()</p></td>
+<td><p>Put <code class="docutils literal notranslate"><span class="pre">other</span></code> ‘s columns beside this store’s.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append_rows</span></code>()</p></td>
+<td><p>Append <code class="docutils literal notranslate"><span class="pre">other</span></code> ‘s rows to this store.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">apply_validity</span></code>()</p></td>
+<td><p>Clear the bit of every row a referenced column marks as not measured.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clear_expression_cache</span></code>()</p></td>
+<td><p>Drop compiled expressions; anything that moves a column must call this.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear_groups</span></code>()</p></td>
+<td><p>Drop every group, and everything under them. Invalidates any handle into the tree; the store’s own columns are untouched.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clear_row_mask</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">column</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">column_by_name</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">column_names</span></code>()</p></td>
+<td><p>The columns of this store. A group is not a column and never appears here;</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">columns</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compact</span></code>()</p></td>
+<td><p>A new store holding the rows the selection keeps.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compact_into</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">take_into</span></code>, for the rows the selection currently keeps. What every <code class="docutils literal notranslate"><span class="pre">select_*</span></code> was missing: 29 ways to express a gate and not one that yielded a store you could hand on or write back out.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">copy</span></code>()</p></td>
+<td><p>An independent copy of this store, tree and all.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">copy_into</span></code>()</p></td>
+<td><p>Fill <code class="docutils literal notranslate"><span class="pre">out</span></code> with an independent copy of this store, tree and all.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">count_expression</span></code>()</p></td>
+<td><p>How many rows an expression selects, without changing the selection or materialising a mask.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ensure_group</span></code>()</p></td>
+<td><p>`columns` is an optional <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">values}</span></code>, so a side table is one call:</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">expression_cache_</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">expression_mask</span></code>()</p></td>
+<td><p>The rows an expression selects, without touching the selection.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">find</span></code>()</p></td>
+<td><p>The index of a column of this store, or -1.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">glob</span></code>()</p></td>
+<td><p>This store’s own columns whose name matches `pattern`, as paths.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">group</span></code>()</p></td>
+<td><p>The group at <code class="docutils literal notranslate"><span class="pre">path</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">group_names</span></code>()</p></td>
+<td><p>Direct children, in the order they were added. Not alphabetical: insertion order is what a round trip has to preserve.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">group_paths</span></code>()</p></td>
+<td><p>Every descendant, depth first and parent before child, so every intermediate appears before anything under it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">groups</span></code></p></td>
+<td><p>The direct child groups as <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">DataStore}</span></code>, in insertion order.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_group</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_row_mask</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">histogram</span></code>()</p></td>
+<td><p>Histogram one or more columns of this store.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code>()</p></td>
+<td><p>Registry identity. Stable for the life of this instance.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inconsistent_columns</span></code>()</p></td>
+<td><p>Every column of THIS store that disagrees with n_rows(), by name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval</span></code>()</p></td>
+<td><p>Narrow the selection by a closed (or half-open) interval on one column.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">invert_selection</span></code>()</p></td>
+<td><p>Flip the selection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">label</span></code>()</p></td>
+<td><p>What this store is, for someone reading the registry listing.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">memory_report</span></code>()</p></td>
+<td><p>Bytes held, per column and in total – for sizing a cache.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_columns</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_groups</span></code>()</p></td>
+<td><p>Direct children only.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_rows</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_selected</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">names</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nbytes</span></code>()</p></td>
+<td><p>Total bytes held, by this store and every group under it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">paths</span></code>()</p></td>
+<td><p>Every column in the tree, by path, depth first.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code>()</p></td>
+<td><p>Bin the store by `names` and hold the MEAN of another column per bin.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">region</span></code>()</p></td>
+<td><p>Select the rows inside a region drawn on the (x, y) plane.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">release</span></code>()</p></td>
+<td><p>Drop every column and free the memory, keeping the object.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">remove_column</span></code>()</p></td>
+<td><p>Drop a column and free it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remove_group</span></code>()</p></td>
+<td><p>False when there was no such group. Handles into the removed subtree die with it; handles to anything else survive.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rglob</span></code>()</p></td>
+<td><p>Every column in the tree whose NAME matches `pattern`, as paths.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">row_mask</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">row_selected</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">select</span></code>()</p></td>
+<td><p>Set the row selection from a bool array, or None to clear it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select_all</span></code>()</p></td>
+<td><p>Everything selected.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">select_all_recursive</span></code>()</p></td>
+<td><p>Ungate this store and every group under it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select_ellipse</span></code>()</p></td>
+<td><p>Rows inside an ellipse centred at (cx, cy) with semi-axes (rx, ry), rotated by <code class="docutils literal notranslate"><span class="pre">angle</span></code> radians.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">select_equal</span></code>()</p></td>
+<td><p>Select the rows whose value in <code class="docutils literal notranslate"><span class="pre">col</span></code> equals <code class="docutils literal notranslate"><span class="pre">value</span></code>. For categories and integer columns, where a range is the wrong question.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select_expression</span></code>()</p></td>
+<td><p>Select the rows for which a boolean expression is true.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">select_finite</span></code>()</p></td>
+<td><p>Select the rows where every listed column has a finite, valid value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select_interval</span></code>()</p></td>
+<td><p>Select the rows whose value in <code class="docutils literal notranslate"><span class="pre">col</span></code> lies in an interval whose endpoints may each be open or closed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">select_mask_image</span></code>()</p></td>
+<td><p>Rows whose (x, y) falls on a set pixel of a painted mask.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select_mask_rows</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Combine</span></code> a row-per-byte boolean mask into the selection.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">select_none</span></code>()</p></td>
+<td><p>Nothing selected.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select_none_recursive</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">select_all_recursive</span></code>. Selects nothing, everywhere; keeps the masks.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">select_polygon</span></code>()</p></td>
+<td><p>Rows inside a polygon, by the crossing-number rule.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select_quadratic</span></code>()</p></td>
+<td><p>Rows where a quadratic form about (cx, cy) is at most <code class="docutils literal notranslate"><span class="pre">threshold</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">select_range</span></code>()</p></td>
+<td><p>Select the rows whose value in column <code class="docutils literal notranslate"><span class="pre">col</span></code> lies in [lo, hi).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select_rectangle</span></code>()</p></td>
+<td><p>Rows inside the axis-aligned rectangle [x0, x1) x [y0, y1).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">select_rows</span></code>()</p></td>
+<td><p>Combine a boolean array into the selection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selection</span></code>()</p></td>
+<td><p>The current row selection as a bool array, or None.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_label</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_n_rows</span></code>()</p></td>
+<td><p>Declare the row count.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_row_mask</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_row_mask_bits</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BitMask::assign_words</span></code> – for a loader taking the selection back off disk in the form it is held in.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">take</span></code>()</p></td>
+<td><p>A new store holding rows `rows`, in that order.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">take_into</span></code>()</p></td>
+<td><p>Fill <code class="docutils literal notranslate"><span class="pre">out</span></code> with rows <code class="docutils literal notranslate"><span class="pre">take_rows[0..n)</span></code> of this store.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tree</span></code>()</p></td>
+<td><p>The tree as text, for looking at an unfamiliar file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">walk</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(path,</span> <span class="pre">DataStore)</span></code> for this store and every group under it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">where</span></code>()</p></td>
+<td><p>Narrow the selection by a condition on one column.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">where_finite</span></code>()</p></td>
+<td><p>Drop rows where any of `columns` is missing or non-finite.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classpto_1_1DataStore.html">C++ page of DataStore</a></p>
+</section>
+<section id="datastoreinfo">
+<span id="api-datastoreinfo"></span><h3>DataStoreInfo<a class="headerlink" href="#datastoreinfo" title="Link to this heading">#</a></h3>
+<p>What one live store is, for the registry.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">label</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_columns</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_groups</span></code></p></td>
+<td><p>Direct children, so a root that looks empty is not mistaken for one.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_rows</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_selected</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nbytes</span></code></p></td>
+<td><p>The whole tree: this store’s columns plus every group under it.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1DataStoreInfo.html">C++ page of DataStoreInfo</a></p>
+</section>
+<section id="datastoreregistry">
+<span id="api-datastoreregistry"></span><h3>DataStoreRegistry<a class="headerlink" href="#datastoreregistry" title="Link to this heading">#</a></h3>
+<p>Every store currently alive in the process.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">instance</span></code>()</p></td>
+<td><p>The one registry in the process.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">list</span></code>()</p></td>
+<td><p>Snapshot of what is live. Defined after <code class="docutils literal notranslate"><span class="pre">DataStore</span></code>, which it inspects.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remove</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
+<td><p>Number of live stores.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">total_bytes</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classpto_1_1DataStoreRegistry.html">C++ page of DataStoreRegistry</a></p>
+</section>
+<section id="element">
+<span id="api-element"></span><h3>Element<a class="headerlink" href="#element" title="Link to this heading">#</a></h3>
+<p>One element of the file as <code class="docutils literal notranslate"><span class="pre">File::elements</span></code> reports it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data_offset</span></code></p></td>
+<td><p>where its payload begins</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">depth</span></code></p></td>
+<td><p>0 for a top-level element</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>the element’s name, or “” if unknown here</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">offset</span></code></p></td>
+<td><p>where its header begins</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code></p></td>
+<td><p>payload octets</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">total</span></code></p></td>
+<td><p>header plus payload</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1Element.html">C++ page of Element</a></p>
+</section>
+<section id="encoding">
+<span id="api-encoding"></span><h3>Encoding<a class="headerlink" href="#encoding" title="Link to this heading">#</a></h3>
+<p>An object encoding split at its codec suffix.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">codec</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">zstd</span></code>, <code class="docutils literal notranslate"><span class="pre">brotli</span></code>, <code class="docutils literal notranslate"><span class="pre">lz4</span></code>, <code class="docutils literal notranslate"><span class="pre">deflate</span></code>, or empty</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">extra</span></code></p></td>
+<td><p>the application’s transforms after the codec: <code class="docutils literal notranslate"><span class="pre">delta</span></code>, or empty</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inner</span></code></p></td>
+<td><p>what the bytes are once decoded: <code class="docutils literal notranslate"><span class="pre">dstore</span></code>, <code class="docutils literal notranslate"><span class="pre">row16</span></code>, <code class="docutils literal notranslate"><span class="pre">json</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1Encoding.html">C++ page of Encoding</a></p>
+</section>
+<section id="exprcolumn">
+<span id="api-exprcolumn"></span><h3>ExprColumn<a class="headerlink" href="#exprcolumn" title="Link to this heading">#</a></h3>
+<p>One input column, as a pointer and a type.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data</span></code></p></td>
+<td><p>First element of the column, or of the one value when broadcasting.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_vector</span></code></p></td>
+<td><p>False for a single value broadcast over all rows.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>How to read <code class="docutils literal notranslate"><span class="pre">data</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1ExprColumn.html">C++ page of ExprColumn</a></p>
+</section>
+<section id="expressionengine">
+<span id="api-expressionengine"></span><h3>ExpressionEngine<a class="headerlink" href="#expressionengine" title="Link to this heading">#</a></h3>
+<p>An expression compiled to a block-vectorised program.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cache_slots</span></code>()</p></td>
+<td><p>How many block-sized slots the shared-subexpression cache asked for.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compile</span></code>()</p></td>
+<td><p>Compile an expression, or report that this evaluator cannot.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_mask</span></code>()</p></td>
+<td><p>Evaluate as a gate, writing one bit per row.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_values</span></code>()</p></td>
+<td><p>Evaluate as a curve, writing one double per row.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">expression</span></code>()</p></td>
+<td><p>The expression as it was handed to <code class="docutils literal notranslate"><span class="pre">compile</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">free_variables</span></code>()</p></td>
+<td><p>The free names of an already-normalised expression.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">normalise</span></code>()</p></td>
+<td><p>Rewrite the Python and pandas spellings into the engine’s own.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">program_size</span></code>()</p></td>
+<td><p>How many instructions the compiled program holds. For tests that pin what the folder and the subexpression pass actually did.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ready</span></code>()</p></td>
+<td><p>Whether a program is compiled and can be evaluated.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">variables</span></code>()</p></td>
+<td><p>The free names of the expression, in first-appearance order.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classpto_1_1ExpressionEngine.html">C++ page of ExpressionEngine</a></p>
+</section>
+<section id="linkcandidate">
+<span id="api-linkcandidate"></span><h3>LinkCandidate<a class="headerlink" href="#linkcandidate" title="Link to this heading">#</a></h3>
+<p>A file that may be a moved link target.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">path</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size_matches</span></code></p></td>
+<td><p>the recorded size; a hash only says more on confirmation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1LinkCandidate.html">C++ page of LinkCandidate</a></p>
+</section>
+<section id="linkcheck">
+<span id="api-linkcheck"></span><h3>LinkCheck<a class="headerlink" href="#linkcheck" title="Link to this heading">#</a></h3>
+<p>One link, checked.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">path</span></code></p></td>
+<td><p>as recorded</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resolved</span></code></p></td>
+<td><p>the file found, or empty when missing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uid</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">why</span></code></p></td>
+<td><p>for a missing remote target: the resolver’s reason</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1LinkCheck.html">C++ page of LinkCheck</a></p>
+</section>
+<section id="linkinfo">
+<span id="api-linkinfo"></span><h3>LinkInfo<a class="headerlink" href="#linkinfo" title="Link to this heading">#</a></h3>
+<p>What a link records.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mtime</span></code></p></td>
+<td><p>seconds since 1970; 0 when not recorded</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">path</span></code></p></td>
+<td><p>as recorded: relative to the container’s directory, or absolute</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sha256</span></code></p></td>
+<td><p>lowercase hex</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uid</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uri</span></code></p></td>
+<td><p>where the file came from (fallback when the file is gone); may be empty</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1LinkInfo.html">C++ page of LinkInfo</a></p>
+</section>
+<section id="narange">
+<span id="api-narange"></span><h3>NaRange<a class="headerlink" href="#narange" title="Link to this heading">#</a></h3>
+<p>A run of rows that were never measured, and why.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">first</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">last</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">why</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1NaRange.html">C++ page of NaRange</a></p>
+</section>
+<section id="problem">
+<span id="api-problem"></span><h3>Problem<a class="headerlink" href="#problem" title="Link to this heading">#</a></h3>
+<p>One thing <code class="docutils literal notranslate"><span class="pre">File::verify</span></code> found.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
+<td><p>false for a warning (alignment, unknown ids)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">message</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">offset</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1Problem.html">C++ page of Problem</a></p>
+</section>
+<section id="ptoannotation">
+<span id="api-ptoannotation"></span><h3>PtoAnnotation<a class="headerlink" href="#ptoannotation" title="Link to this heading">#</a></h3>
+<p>A note somebody wrote down. Prose for people, as against <code class="docutils literal notranslate"><span class="pre">PtoTag</span></code>, which is values for programs.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">author</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">first_row</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">last_row</span></code></p></td>
+<td><p>one past the end; both zero means all of it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
+<td><p>0 means the file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">when</span></code></p></td>
+<td><p>nanoseconds since 2001-01-01 UTC, 0 if unset</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1PtoAnnotation.html">C++ page of PtoAnnotation</a></p>
+</section>
+<section id="ptocue">
+<span id="api-ptocue"></span><h3>PtoCue<a class="headerlink" href="#ptocue" title="Link to this heading">#</a></h3>
+<p>One entry of a cue table: where an event ordinal sits in a payload.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">event</span></code></p></td>
+<td><p>event ordinal within the payload</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">offset</span></code></p></td>
+<td><p>byte offset into the payload</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">time</span></code></p></td>
+<td><p>macro time at that event, 0 if unrecorded</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1PtoCue.html">C++ page of PtoCue</a></p>
+</section>
+<section id="ptoextent">
+<span id="api-ptoextent"></span><h3>PtoExtent<a class="headerlink" href="#ptoextent" title="Link to this heading">#</a></h3>
+<p>A run of free space inside the file.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bytes</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">offset</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1PtoExtent.html">C++ page of PtoExtent</a></p>
+</section>
+<section id="ptofilebase">
+<span id="api-ptofilebase"></span><h3>PtoFileBase<a class="headerlink" href="#ptofilebase" title="Link to this heading">#</a></h3>
+<p>C++ base of <code class="docutils literal notranslate"><span class="pre">PtoFile</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Mode_ReadOnly</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Mode_ReadWrite</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Mode_Stream</span></code>()</p></td>
+<td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_annotation</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_coded</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_file</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_link</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_tag</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_uri_link</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">annotations</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">attach</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">banner</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">classify</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clear_annotations</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear_cues</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clear_tags</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">close</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">commit</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compact</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">create</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cues</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">disassemble</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doctype_version</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ebml_offset</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">elements</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">error</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">external_payload_path</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">extract</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">filename</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">find</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">find_all</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">find_link_candidates</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flush</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">free_extents</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">generation</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_link</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_open</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_packed</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_objects</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">object</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">objects</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">open</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">open_address</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pack</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pack_all</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read_stored</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">relink</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">remove</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resolve_link</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_cues</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_tag</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_tags</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_title</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_writing_app</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tags</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tags_for</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">title</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">unpack</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">update</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update_coded</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uuid</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">verify</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verify_links</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">writing_app</span></code>()</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="ptofiletype">
+<span id="api-ptofiletype"></span><h3>PtoFileType<a class="headerlink" href="#ptofiletype" title="Link to this heading">#</a></h3>
+<p>What a file on disk would become inside a container.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">encoding</span></code></p></td>
+<td><p>ptu, spc-130, csv, png, raw,…</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code></p></td>
+<td><p>photons, table, spectrum, image, attachment</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">media_type</span></code></p></td>
+<td><p>RFC 6838 type, empty when none is standard.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1PtoFileType.html">C++ page of PtoFileType</a></p>
+</section>
+<section id="ptolockederror">
+<span id="api-ptolockederror"></span><h3>PtoLockedError<a class="headerlink" href="#ptolockederror" title="Link to this heading">#</a></h3>
+<p>Another process holds the container open for writing.</p>
+</section>
+<section id="ptoobject">
+<span id="api-ptoobject"></span><h3>PtoObject<a class="headerlink" href="#ptoobject" title="Link to this heading">#</a></h3>
+<p>What the container knows about one payload without decoding it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">capacity</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">description</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">encoding</span></code></p></td>
+<td><p>dstore, ptu, hdf5, tiff, raw,…</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code></p></td>
+<td><p>photons, table, spectrum, image, attachment</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">media_type</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">offset</span></code></p></td>
+<td><p>Where the payload is in the file, and how much room it has. <code class="docutils literal notranslate"><span class="pre">capacity</span></code> is what an in-place update has to fit inside; see <code class="docutils literal notranslate"><span class="pre">File::update</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">raw_size</span></code></p></td>
+<td><p>The decoded size, when <code class="docutils literal notranslate"><span class="pre">encoding</span></code> carries a codec suffix and the writer recorded it; 0 otherwise.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rows</span></code></p></td>
+<td><p>advisory; 0 if the writer did not say</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uid</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1PtoObject.html">C++ page of PtoObject</a></p>
+</section>
+<section id="ptostorestream">
+<span id="api-ptostorestream"></span><h3>PtoStoreStream<a class="headerlink" href="#ptostorestream" title="Link to this heading">#</a></h3>
+<p>A <code class="docutils literal notranslate"><span class="pre">dstore</span></code> object being written at a container’s tail: its header goes down first with wide, zero sizes, the store streams after it, and <code class="docutils literal notranslate"><span class="pre">finish</span></code> patches the sizes. Behind <code class="docutils literal notranslate"><span class="pre">pto_add_store</span></code> and the container form of <code class="docutils literal notranslate"><span class="pre">StoreWriter</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">abandon</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">at</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">begin</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">file</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">finish</span></code>()</p></td>
+<td><p>The store took <code class="docutils literal notranslate"><span class="pre">n</span></code> bytes; returns the object’s uid, or 0.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">handle</span></code>()</p></td>
+<td><p>positioned at <code class="docutils literal notranslate"><span class="pre">payload</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">head_bytes</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">payload</span></code>()</p></td>
+<td><p>where the store begins in the file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prefix_bytes</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uid</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1detail_1_1PtoStoreStream.html">C++ page of PtoStoreStream</a></p>
+</section>
+<section id="ptotag">
+<span id="api-ptotag"></span><h3>PtoTag<a class="headerlink" href="#ptotag" title="Link to this heading">#</a></h3>
+<p>One piece of typed metadata, and what it is about.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bytes</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">d</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">floats</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">i</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">index</span></code></p></td>
+<td><p>Position within an array, or -1 for a scalar.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ints</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>opaque to the container; <code class="docutils literal notranslate"><span class="pre">pto.</span></code> is reserved</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">source_type</span></code></p></td>
+<td><p>The type code this tag had in the format it came from, so a PTU header can be written back bit-exact. Zero when it came from nowhere.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
+<td><p>the object described; 0 means the file</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">u</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uids</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1PtoTag.html">C++ page of PtoTag</a></p>
+</section>
+<section id="ptowritelock">
+<span id="api-ptowritelock"></span><h3>PtoWriteLock<a class="headerlink" href="#ptowritelock" title="Link to this heading">#</a></h3>
+<p>One writer per container, across processes: an advisory <code class="docutils literal notranslate"><span class="pre">flock</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SUFFIX</span></code>()</p></td>
+<td><p>Create a new string object from the given object. If encoding or errors is specified, then the object must expose a data buffer that will be decoded using the given encoding and error handler. Otherwise, returns the result of object.__str__() (if defined) or repr(object). encoding defaults to sys.getdefaultencoding(). errors defaults to ‘strict’.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">acquire</span></code>()</p></td>
+<td><p>Take the lock. :raises PtoLockedError: if another process has it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">release</span></code>()</p></td>
+<td><p>Drop the lock and remove the sidecar.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="segmentinfo">
+<span id="api-segmentinfo"></span><h3>SegmentInfo<a class="headerlink" href="#segmentinfo" title="Link to this heading">#</a></h3>
+<p>One segment of a column’s values, as StoreReader::segment reports it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">first_row</span></code></p></td>
+<td><p>ragged: first row that starts in it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">first_value</span></code></p></td>
+<td><p>index of its first value</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_rows</span></code></p></td>
+<td><p>ragged: rows that start in it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_values</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">raw</span></code></p></td>
+<td><p>mapped in place, no decode</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1SegmentInfo.html">C++ page of SegmentInfo</a></p>
+</section>
+<section id="storeoptions">
+<span id="api-storeoptions"></span><h3>StoreOptions<a class="headerlink" href="#storeoptions" title="Link to this heading">#</a></h3>
+<p>How a store is written: which codec, if any, and how hard.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">codec</span></code></p></td>
+<td><p>“” for raw; “zstd”, “brotli”,…</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">level</span></code></p></td>
+<td><p>the codec’s default</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_bytes</span></code></p></td>
+<td><p>smaller blobs stay raw</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transform</span></code></p></td>
+<td><p>delta for integers, shuffle for floats</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/structpto_1_1StoreOptions.html">C++ page of StoreOptions</a></p>
+</section>
+<section id="storepath">
+<span id="api-storepath"></span><h3>StorePath<a class="headerlink" href="#storepath" title="Link to this heading">#</a></h3>
+<p>A path into a `DataStore` tree. Composed with <code class="docutils literal notranslate"><span class="pre">/</span></code>, resolved on use.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">column</span></code></p></td>
+<td><p>The column this path names; `TypeError` when it names a group.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">exists</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">group</span></code></p></td>
+<td><p>The group this path names; `TypeError` when it names a column.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">histogram</span></code>()</p></td>
+<td><p>Histogram this path.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>The last component, or “” for the path to the store itself.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parent</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parts</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code>()</p></td>
+<td><p>`DataStore.profile`, reached through a path. \see histogram.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">resolve</span></code>()</p></td>
+<td><p>The `Column` or `DataStore` this path names. Raises `KeyError`.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="storereader">
+<span id="api-storereader"></span><h3>StoreReader<a class="headerlink" href="#storereader" title="Link to this heading">#</a></h3>
+<p>Reads a store once and then serves columns from a memory map.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">advise_sequential</span></code>()</p></td>
+<td><p>Hint the operating system that a column is about to be read front to back.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">columns</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">extent</span></code>()</p></td>
+<td><p>The rows of <code class="docutils literal notranslate"><span class="pre">level</span></code> that row <code class="docutils literal notranslate"><span class="pre">parent_row</span></code> of its parent owns: [first, end).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">format_version</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_column</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">info</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">levels</span></code>()</p></td>
+<td><p>The child levels by path (“clusters/members”); each is also an extent column.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code>()</p></td>
+<td><p>The column’s description as JSON text; “” when it has none.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_segments</span></code>()</p></td>
+<td><p>Segments of a column’s values, for streaming.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">offsets</span></code>()</p></td>
+<td><p>Ragged: offsets <code class="docutils literal notranslate"><span class="pre">[first,</span> <span class="pre">first</span> <span class="pre">+</span> <span class="pre">n]</span></code> into the values (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">+</span> <span class="pre">1</span></code> of them).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parent</span></code>()</p></td>
+<td><p>The parent row that owns row <code class="docutils literal notranslate"><span class="pre">row</span></code> of <code class="docutils literal notranslate"><span class="pre">level</span></code> (a binary search).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read</span></code>()</p></td>
+<td><p>Values <code class="docutils literal notranslate"><span class="pre">[first,</span> <span class="pre">first</span> <span class="pre">+</span> <span class="pre">n)</span></code> of a column (of a ragged column’s values), decoded into <code class="docutils literal notranslate"><span class="pre">out</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">row</span></code>()</p></td>
+<td><p>Ragged: row <code class="docutils literal notranslate"><span class="pre">row</span></code> ‘s values, decoded into <code class="docutils literal notranslate"><span class="pre">out</span></code> (resized to fit, in bytes).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">row_size</span></code>()</p></td>
+<td><p>Ragged: the number of values in row <code class="docutils literal notranslate"><span class="pre">row</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">row_view</span></code>()</p></td>
+<td><p>Ragged: row <code class="docutils literal notranslate"><span class="pre">row</span></code> in place, or null when it is not raw; <code class="docutils literal notranslate"><span class="pre">n</span></code> gets its length.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">segment</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">segment_data</span></code>()</p></td>
+<td><p>Segment <code class="docutils literal notranslate"><span class="pre">k</span></code> ‘s values: in place when raw, else decoded into <code class="docutils literal notranslate"><span class="pre">scratch</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">segments_where</span></code>()</p></td>
+<td><p>The data segments that may hold a value in [lo, hi]: by the zone map, or every segment without one.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">view</span></code>()</p></td>
+<td><p>The same in place, or null when the range is not inside one raw segment.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zone_map</span></code>()</p></td>
+<td><p>Each data segment’s {min, max}, when the writer recorded a zone map; else empty.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classpto_1_1StoreReader.html">C++ page of StoreReader</a></p>
+</section>
+<section id="storewriter">
+<span id="api-storewriter"></span><h3>StoreWriter<a class="headerlink" href="#storewriter" title="Link to this heading">#</a></h3>
+<p>Writes a store column by column, in memory bounded by one segment per open column.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_column</span></code>()</p></td>
+<td><p>A new column; returns its index.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_level</span></code>()</p></td>
+<td><p>A level of rows under the rows of <code class="docutils literal notranslate"><span class="pre">parent</span></code> (0: the root); returns its id.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append</span></code>()</p></td>
+<td><p>Append <code class="docutils literal notranslate"><span class="pre">n</span></code> values to a fixed-width column.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">append_children</span></code>()</p></td>
+<td><p>The next row of <code class="docutils literal notranslate"><span class="pre">level's</span></code> parent owns the next <code class="docutils literal notranslate"><span class="pre">n</span></code> rows of <code class="docutils literal notranslate"><span class="pre">level</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append_row</span></code>()</p></td>
+<td><p>Append one row of <code class="docutils literal notranslate"><span class="pre">n</span></code> values to a ragged column.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">append_row_against</span></code>()</p></td>
+<td><p>Append a row of a referencing column, given its parent’s reference row and an alignment to it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">close</span></code>()</p></td>
+<td><p>Flush, write the directory, rename into place (or size the container’s object). False on an I/O error.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cut</span></code>()</p></td>
+<td><p>End the current segment of every column here, so segment k of columns written in step covers the same rows (a chunk).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_rows</span></code>()</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_bit_width</span></code>()</p></td>
+<td><p>Store a UInt8 column’s values in <code class="docutils literal notranslate"><span class="pre">bits</span></code> bits each (1..7), packed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_compact_offsets</span></code>()</p></td>
+<td><p>Ragged columns’ offsets compact (the default) or raw.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_dictionary</span></code>()</p></td>
+<td><p>Compress a ragged column’s segments with a shared dictionary (format 6; codecs that train one: zstd).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_huffman</span></code>()</p></td>
+<td><p>Huffman-code a UInt8 column’s values, segment by segment (format 6).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_literal_frequencies</span></code>()</p></td>
+<td><p>Huffman-code the literals of <code class="docutils literal notranslate"><span class="pre">column's</span></code> scripts, by these 256 frequencies (codes of at most 12 bits); set before appending.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_metadata</span></code>()</p></td>
+<td><p>The column’s description (JSON), as <code class="docutils literal notranslate"><span class="pre">Column::set_metadata</span></code> takes it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_reference</span></code>()</p></td>
+<td><p>Store <code class="docutils literal notranslate"><span class="pre">column's</span></code> rows against the rows of <code class="docutils literal notranslate"><span class="pre">reference</span></code> (format 6).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_zone_map</span></code>()</p></td>
+<td><p>Record each data segment’s smallest and largest value (format 6).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uid</span></code>()</p></td>
+<td><p>The container object written, after <code class="docutils literal notranslate"><span class="pre">close</span></code>; 0 for a file.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="../api/classpto_1_1StoreWriter.html">C++ page of StoreWriter</a></p>
+</section>
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ColumnType_Bool</span></code>, <code class="docutils literal notranslate"><span class="pre">ColumnType_Float32</span></code>, <code class="docutils literal notranslate"><span class="pre">ColumnType_Float64</span></code>, <code class="docutils literal notranslate"><span class="pre">ColumnType_Int16</span></code>, <code class="docutils literal notranslate"><span class="pre">ColumnType_Int32</span></code>, <code class="docutils literal notranslate"><span class="pre">ColumnType_Int64</span></code>, <code class="docutils literal notranslate"><span class="pre">ColumnType_Int8</span></code>, <code class="docutils literal notranslate"><span class="pre">ColumnType_String</span></code>, <code class="docutils literal notranslate"><span class="pre">ColumnType_UInt16</span></code>, <code class="docutils literal notranslate"><span class="pre">ColumnType_UInt32</span></code>, <code class="docutils literal notranslate"><span class="pre">ColumnType_UInt64</span></code>, <code class="docutils literal notranslate"><span class="pre">ColumnType_UInt8</span></code>, <code class="docutils literal notranslate"><span class="pre">ExprScalarType_Float32</span></code>, <code class="docutils literal notranslate"><span class="pre">ExprScalarType_Float64</span></code>, <code class="docutils literal notranslate"><span class="pre">ExprScalarType_Int16</span></code>, <code class="docutils literal notranslate"><span class="pre">ExprScalarType_Int32</span></code>, <code class="docutils literal notranslate"><span class="pre">ExprScalarType_Int64</span></code>, <code class="docutils literal notranslate"><span class="pre">ExprScalarType_Int8</span></code>, <code class="docutils literal notranslate"><span class="pre">ExprScalarType_UInt16</span></code>, <code class="docutils literal notranslate"><span class="pre">ExprScalarType_UInt32</span></code>, <code class="docutils literal notranslate"><span class="pre">ExprScalarType_UInt64</span></code>, <code class="docutils literal notranslate"><span class="pre">ExprScalarType_UInt8</span></code>, <code class="docutils literal notranslate"><span class="pre">LinkStatus_HashChanged</span></code>, <code class="docutils literal notranslate"><span class="pre">LinkStatus_Missing</span></code>, <code class="docutils literal notranslate"><span class="pre">LinkStatus_Ok</span></code>, <code class="docutils literal notranslate"><span class="pre">LinkStatus_SizeChanged</span></code>, <code class="docutils literal notranslate"><span class="pre">PTO_MFDB_ARTIFACT_ID</span></code>, <code class="docutils literal notranslate"><span class="pre">PTO_MFDB_CHECKSUM</span></code>, <code class="docutils literal notranslate"><span class="pre">PTO_MFDB_DATA_FORMAT</span></code>, <code class="docutils literal notranslate"><span class="pre">PTO_MFDB_OPERATION_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">PTO_MFDB_RELATIONSHIP_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">PTO_MFDB_ROW_GRAIN</span></code>, <code class="docutils literal notranslate"><span class="pre">PTO_MFDB_SETTINGS_HASH</span></code>, <code class="docutils literal notranslate"><span class="pre">PTO_MFDB_SETTINGS_JSON</span></code>, <code class="docutils literal notranslate"><span class="pre">PTO_MFDB_SOURCE_NODE_ID</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoType_Bytes</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoType_Date</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoType_Empty</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoType_Float</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoType_Floats</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoType_Int</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoType_Ints</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoType_Text</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoType_UID</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoType_UIDs</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoType_UInt</span></code>, <code class="docutils literal notranslate"><span class="pre">kPtoLinkMtime</span></code>, <code class="docutils literal notranslate"><span class="pre">kPtoLinkPath</span></code>, <code class="docutils literal notranslate"><span class="pre">kPtoLinkSha256</span></code>, <code class="docutils literal notranslate"><span class="pre">kPtoLinkSize</span></code>, <code class="docutils literal notranslate"><span class="pre">kPtoLinkUri</span></code>, <code class="docutils literal notranslate"><span class="pre">kPtoPackedMtime</span></code>, <code class="docutils literal notranslate"><span class="pre">kPtoPackedPath</span></code>, <code class="docutils literal notranslate"><span class="pre">kPtoPackedSha256</span></code>, <code class="docutils literal notranslate"><span class="pre">kPtoPackedSize</span></code>, <code class="docutils literal notranslate"><span class="pre">kPtoPackedUri</span></code>, <code class="docutils literal notranslate"><span class="pre">kPtoSidecarTag</span></code>, <code class="docutils literal notranslate"><span class="pre">kStoreExtension</span></code>, <code class="docutils literal notranslate"><span class="pre">kStoreMagic</span></code>.</p>
+</section>
+<section id="containers-of-the-binding">
+<h2>Containers of the binding<a class="headerlink" href="#containers-of-the-binding" title="Link to this heading">#</a></h2>
+<p>Typed C++ vectors, maps and pairs that some calls take or return: <code class="docutils literal notranslate"><span class="pre">DataStoreInfoVector</span></code>, <code class="docutils literal notranslate"><span class="pre">LinkCandidateVector</span></code>, <code class="docutils literal notranslate"><span class="pre">LinkCheckVector</span></code>, <code class="docutils literal notranslate"><span class="pre">NaRangeVector</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoAnnotationVector</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoCueVector</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoElementVector</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoExtentVector</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoObjectVector</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoProblemVector</span></code>, <code class="docutils literal notranslate"><span class="pre">PtoTagVector</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="io.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Files and tables</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="burst.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Burst search and burst statistics</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#address">Address</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#addresstarget">AddressTarget</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bitmask">BitMask</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#column">Column</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#columninfo">ColumnInfo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#datastore">DataStore</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#datastoreinfo">DataStoreInfo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#datastoreregistry">DataStoreRegistry</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#element">Element</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#encoding">Encoding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exprcolumn">ExprColumn</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#expressionengine">ExpressionEngine</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linkcandidate">LinkCandidate</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linkcheck">LinkCheck</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linkinfo">LinkInfo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#narange">NaRange</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem">Problem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ptoannotation">PtoAnnotation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ptocue">PtoCue</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ptoextent">PtoExtent</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ptofilebase">PtoFileBase</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ptofiletype">PtoFileType</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ptolockederror">PtoLockedError</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ptoobject">PtoObject</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ptostorestream">PtoStoreStream</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ptotag">PtoTag</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ptowritelock">PtoWriteLock</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segmentinfo">SegmentInfo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storeoptions">StoreOptions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storepath">StorePath</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storereader">StoreReader</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storewriter">StoreWriter</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#containers-of-the-binding">Containers of the binding</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/tables.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
