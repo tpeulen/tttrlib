@@ -652,7 +652,11 @@ jobs:
           sudo pip3 install "swig~=4.2.1"
       - name: Install build dependencies (macOS)
         if: runner.os == 'macOS'
-        run: brew install swig ninja hdf5
+        run: |
+          # Not from Homebrew: it has no packages for Intel Macs any more and would compile
+          # these and their dependencies. No HDF5: prebuild.mjs builds without it.
+          pipx install "swig~=4.2.1"
+          pipx install ninja
       # actions/cache's `path` is evaluated from the `env` context, which holds
       # only what a workflow, job or step declared -- not the runner image's own
       # environment. VCPKG_INSTALLATION_ROOT is the latter, so
@@ -811,8 +815,9 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-latest,  dir: linux-x86-64 }
-          - { os: macos-15,       dir: darwin-x86-64 }
-          - { os: macos-15,       dir: darwin-aarch64 }
+          # the runner is arm64: the Intel native is cross-compiled
+          - { os: macos-15,       dir: darwin-x86-64,  arch: x86_64 }
+          - { os: macos-15,       dir: darwin-aarch64, arch: arm64 }
           - { os: windows-2022,   dir: win32-x86-64 }
     runs-on: ${{ matrix.os }}
     env:
@@ -854,9 +859,20 @@ jobs:
         run: |
           # STATIC modules: the plugin bundles ONE JNI library per platform, so the
           # native must be self-contained rather than dlopen'ing sibling module .so's.
-          cmake -S . -B build/java -G Ninja -DBUILD_PYTHON_INTERFACE=OFF -DBUILD_JAVA_INTERFACE=ON -DBUILD_LIBRARY=OFF -DBUILD_PHOTON_HDF=OFF -DWITH_AVX=OFF -DTTTRLIB_MODULE_TYPE=STATIC -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B build/java -G Ninja -DBUILD_PYTHON_INTERFACE=OFF -DBUILD_JAVA_INTERFACE=ON -DBUILD_LIBRARY=OFF -DBUILD_PHOTON_HDF=OFF -DWITH_AVX=OFF -DTTTRLIB_MODULE_TYPE=STATIC -DCMAKE_BUILD_TYPE=Release ${{ matrix.arch && format('-DCMAKE_OSX_ARCHITECTURES={0}', matrix.arch) || '' }}
           cmake --build build/java --target tttrlibJava
         shell: bash
+      # An arm64 file under the Intel name went unnoticed until 0.27: it builds, and only fails to
+      # load on a user's machine. Neither may it look for anything of this runner there.
+      - name: The native is for its processor and needs only the system (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          lib=$(find build/java -name 'libtttrlibjni*' | head -1)
+          lipo -archs "$lib"; otool -L "$lib"
+          [ "$(lipo -archs "$lib")" = "${{ matrix.arch }}" ] || { echo "::error::$lib is not for ${{ matrix.arch }}"; exit 1; }
+          if otool -L "$lib" | tail -n +2 | grep -vE '^[[:space:]]+(/usr/lib/|/System/)'; then
+            echo "::error::the native needs a library that a user's Mac does not have"; exit 1
+          fi
       # Self-contained is the whole premise of bundling one native per platform,
       # so it is checked rather than assumed. A MinGW build imports libstdc++ or
       # libwinpthread; an MSVC one imports only the system runtime, which every

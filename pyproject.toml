@@ -163,7 +163,7 @@ test-skip = "*"
 [tool.cibuildwheel.macos]
 archs = ["universal2"]
 before-all = [
-    "brew install hdf5 || brew upgrade hdf5 || true",
+    "sh {project}/tools/hdf5_macos.sh",
 ]
 before-build = "pip install delocate"
 repair-wheel-command = "delocate-wheel --require-archs {delocate_archs} -w {dest_dir} -v {wheel}"

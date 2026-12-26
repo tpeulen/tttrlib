@@ -21,6 +21,15 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+- **Fixed: a result could be lost when several writers use one `.pto` file** (`PtoWriteLock`). A writer
+  that ended unlocked its lock file and then deleted it; in between, the next could lock the file that
+  was about to go while a third locked a new one, and both wrote. The file is now deleted while it is
+  locked, and a lock counts only on the file that is at the path.
+- **Fixed: the ImageJ plugin did not start on Intel Macs.** Its Intel library contained code for Apple
+  silicon. Neither do the libraries ask for `libjvm` and `libjawt` any more, which Java programs that
+  start Java themselves need not have where the system looks.
+- **Fixed: the conda package did not compile on macOS** with the present compiler of conda-forge
+  (clang 23): six files used functions of the standard library without including their header.
 - **Changed: accurate FRET, delta is 2-3 % higher and its uncertainty covers the true value.** The
   acceptor-only bursts are selected by S < cut, and S contains the direct-excitation photons that delta
   averages: the cut removed the bursts with many of them. `auto_calibrate` now corrects for the cut
