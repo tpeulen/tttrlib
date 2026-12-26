@@ -653,9 +653,11 @@ IF(BUILD_JAVA_INTERFACE)
     SET_TARGET_PROPERTIES(${J_MODULE_NAME} PROPERTIES
             OUTPUT_NAME tttrlibjni
             LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/java-pkg/native)
+    # Not JNI_LIBRARIES (libjvm, libjawt): the native calls Java through the JNIEnv it is given.
+    # Linked, they are looked up in the JDK of the build machine, and a program that starts Java
+    # itself (Fiji) need not have them where the loader looks.
     TARGET_LINK_LIBRARIES(
             ${J_MODULE_NAME}
-            ${JNI_LIBRARIES}
             ${HDF5_LIBRARIES}
             ${CMAKE_THREAD_LIBS_INIT}
     )

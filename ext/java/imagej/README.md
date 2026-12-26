@@ -33,7 +33,7 @@ in before packaging** — both are gitignored; never commit them.
 cmake -S . -B build/java -G Ninja \
   -DBUILD_PYTHON_INTERFACE=OFF -DBUILD_JAVA_INTERFACE=ON \
   -DBUILD_LIBRARY=OFF -DBUILD_PHOTON_HDF=OFF -DCMAKE_BUILD_TYPE=Release
-cmake --build build-java --target tttrlibJava
+cmake --build build/java --target tttrlibJava
 
 DST=ext/java/imagej/src/main/java/io/github/fluorescencetools/tttrlib
 cp build/java/java-pkg/src/main/java/io/github/fluorescencetools/tttrlib/*.java $DST/
