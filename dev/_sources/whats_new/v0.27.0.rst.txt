@@ -173,6 +173,9 @@ Measured against 0.26.2; more in the
 Fixed
 -----
 
+* **Several writers of one** ``.pto`` **file no longer lose results.** Two of them could write
+  at the same time when a third had just ended.
+* **The ImageJ plugin runs on Intel Macs.** Its Intel library was one for Apple silicon.
 * ``Pda.compute_experimental_histograms`` used a quarter of the time windows.
 * PTU files written by tttrlib open in other programs.
 * The micro-time range of ``CLSMImage`` and masks includes the first channel.
