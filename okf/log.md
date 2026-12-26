@@ -1,5 +1,32 @@
 # Bundle update log
 
+## 2026-12-26 -- every release package built and tested before the release
+
+- The package jobs (macOS and Linux wheels, conda, npm, bioconda, oldest Ubuntu LTS) run only on
+  `main`, tags and releases, so their defects waited for the release. A manual run does them on any
+  branch without publishing: `gh workflow run ci.yml --ref <branch> -f packages=true`. A second
+  dispatch on the same branch cancels the first; a push cancels a push run; about five macOS
+  runners serve the whole account, and a job that gets none ends "cancelled" (rerun it).
+- Found that way, all older than this release: the oldest-LTS job asked for a wheel under a name
+  nobody uploads; helper programs of the tests did not start under conda on Windows (0xC0000139,
+  two C++ runtimes; now linked `-static`); libc++ 23 no longer brings `<algorithm>`, `<iterator>`,
+  `<cstdlib>` and `<exception>` along, so the conda package did not compile on macOS; the "Intel"
+  native of the ImageJ plugin held arm64 code (CI checks it with lipo and otool now).
+- Homebrew has no HDF5 bottles for Intel Macs any more and compiles its compiler chain first
+  (> 90 min). `tools/hdf5_macos.sh` builds HDF5 alone from the release archive, checksum tested;
+  an Intel wheel takes 17-19 min.
+- `PtoWriteLock`: the lock file was removed after unlocking, so a waiting writer could lock the
+  removed file while a third made a new one, and one result was lost. A lock counts only when the
+  locked file is the one at the path, and the file goes before the lock (`test_pto_mfdb.py`: the
+  moment itself, and four processes). On Windows the class does not lock (documented).
+- bioconda: with a free Python version the solver finds no answer for `bioconda-utils`; the job
+  names Python 3.13 and version 6.1. Version 6 calls the package test `--container-test` (was
+  `--mulled-test`). The published recipe copies `bin/*` and tests `tttrlib --help`, which `tttr`
+  replaced on 2026-08-18: `recipes/bioconda/` is the recipe for 0.27, and the job builds that one.
+  It has to be sent to bioconda-recipes with the release.
+- `bioconda-utils build --docker` ends with `docker container prune -f`: outside CI it deletes
+  every stopped container of the computer.
+
 ## 2026-12-25 -- 0.27.0a1 prepared; the 0.26.2 test suite against today's library
 
 - Owner: "tttrlib all old tests must pass". The tests of tag v0.26.2 were run unchanged against
