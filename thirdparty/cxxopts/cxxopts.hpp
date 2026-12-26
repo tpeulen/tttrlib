@@ -33,6 +33,7 @@ THE SOFTWARE.
 #include <exception>
 #include <limits>
 #include <initializer_list>
+#include <iterator>
 #include <map>
 #include <memory>
 #include <sstream>

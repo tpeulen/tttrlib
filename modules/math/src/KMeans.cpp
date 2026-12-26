@@ -13,6 +13,7 @@
 #include <cstdlib>
 #include "KMeans.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstring>
 #include <limits>

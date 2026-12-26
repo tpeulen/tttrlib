@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <vector>   
 #include <cstdio>
+#include <cstdlib>
 #include <string.h>
 #include <string>
 
