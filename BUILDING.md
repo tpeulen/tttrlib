@@ -203,7 +203,7 @@ The configuration is defined in `pyproject.toml`:
 
 - **Windows:** Uses vcpkg for HDF5, delvewheel for DLL bundling
 - **Linux:** Uses manylinux_2_28, auditwheel for repair
-- **macOS:** Uses delocate, deployment target 13.0
+- **macOS:** Uses delocate, deployment target 26.0; HDF5 comes from `tools/hdf5_macos.sh`
 
 See `[tool.cibuildwheel]` section in `pyproject.toml` for details.
 
@@ -218,6 +218,11 @@ Python, R and docs recipes live under `recipes/`:
 | `tttrlib`      | `recipes/py/recipe.yaml`      | linux/osx/win   |
 | `r-tttrlib`    | `recipes/r/recipe.yaml`       | linux/osx       |
 | `tttrlib-docs` | `recipes/docs/recipe.yaml`    | linux           |
+
+`recipes/bioconda/` is the recipe of the bioconda channel in its own format (`meta.yaml`). It is
+copied to `recipes/tttrlib/` of bioconda-recipes with each release; the CI job "Bioconda Build
+Test" builds it from the present commit. `bioconda-utils build --docker` ends with
+`docker container prune -f`: on your own computer it deletes every stopped container.
 
 ### Install rattler-build
 

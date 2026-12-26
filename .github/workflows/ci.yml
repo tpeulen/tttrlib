@@ -2113,9 +2113,8 @@ jobs:
           MMFDB_REQUIRED: "1"
 
   # ── Bioconda build test (linux only, dev branch) ─────────────────────────
-  # Clones the OFFICIAL bioconda-recipes, then patches only the version, source
-  # url, and sha256 so the current dev commit is built. Everything else
-  # (build.sh, deps, test commands) stays exactly as upstream bioconda has it.
+  # Builds recipes/bioconda, the recipe that goes to bioconda with the release, in a clone of
+  # bioconda-recipes and with bioconda's own tool, from this commit.
   # This catches breakage against the real recipe before a bioconda PR is filed.
 
   # Not on a dev push: this builds a recipe the repository does not own, against
@@ -2133,7 +2132,7 @@ jobs:
       || github.event_name == 'schedule'
       || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: conda-incubator/setup-miniconda@v3
         with:
@@ -2145,42 +2144,31 @@ jobs:
           channels: conda-forge,bioconda
       - name: Install bioconda-utils
         shell: bash -l {0}
-        run: mamba install -y -c conda-forge -c bioconda bioconda-utils
+        # With the versions: left free, the solver looks for an answer for hours (2.10, 2026-12).
+        run: mamba install -y -c conda-forge -c bioconda "python=3.13" "bioconda-utils>=6.1"
       - name: Clone official bioconda-recipes
         shell: bash -l {0}
         run: git clone --depth=1 https://github.com/bioconda/bioconda-recipes.git
-      - name: Patch recipe for current commit
+      # recipes/bioconda is what goes to bioconda with the release, here with this commit.
+      - uses: actions/checkout@v4
+        with:
+          path: tttrlib-src
+          sparse-checkout: recipes/bioconda
+      - name: Put in the recipe of this commit
         shell: bash -l {0}
         run: |
-          COMMIT=${{ github.sha }}
+          URL="https://github.com/${{ github.repository }}/archive/${{ github.sha }}.tar.gz"
+          SHA256=$(curl -fsSL --retry 5 "$URL" | sha256sum | cut -d' ' -f1)
+          cp tttrlib-src/recipes/bioconda/* bioconda-recipes/recipes/tttrlib/
           RECIPE=bioconda-recipes/recipes/tttrlib/meta.yaml
-          TARBALL_URL="https://github.com/Fluorescence-Tools/tttrlib/archive/${COMMIT}.tar.gz"
-          
-          if [ "$ACT" = "true" ]; then
-            echo "Running in act: packaging local workspace"
-            mkdir -p bioconda-recipes/recipes/tttrlib/src_clean
-            tar --exclude='./.git' --exclude='./bioconda-recipes' --exclude='./tttr-data' --exclude='./build' --exclude='./build-dir' --exclude='./cmake-build-debug' --exclude='./cmake-build-release' --exclude='./test/data' --exclude='./doc' --exclude='./test.ptu' --exclude='./.cache' --exclude='./.idea' --exclude='./.kilocode' --exclude='./.ruff_cache' --exclude='./wheelhouse' -cf - . | tar -C bioconda-recipes/recipes/tttrlib/src_clean -xf -
-            SHA256=""
-          else
-            curl -sL "$TARBALL_URL" -o /tmp/tttrlib-src.tar.gz
-            SHA256=$(sha256sum /tmp/tttrlib-src.tar.gz | cut -d' ' -f1)
-            rm /tmp/tttrlib-src.tar.gz
-          fi
-
-          python3 -c "import sys, re; recipe, act, url, sha = sys.argv[1:5]; c = open(recipe).read(); c = re.sub(r'{% set version = .* %}', '{% set version = \"0.0.0\" %}', c); c = re.sub(r'source:\s+url:\s*[^\n]+\s+sha256:\s*[^\n]+', 'source:\n  path: src_clean', c) if act == 'true' else re.sub(r'sha256: .*', f'sha256: {sha}', re.sub(r'url: .*', f'url: {url}', c)); open(recipe, 'w').write(c)" "$RECIPE" "$ACT" "$TARBALL_URL" "$SHA256"
-
-          echo "--- Patched meta.yaml ---"
+          sed -i -e 's|{% set version = .* %}|{% set version = "0.0.0" %}|' \
+                 -e "s|^  url: .*|  url: $URL|" -e "s|^  sha256: .*|  sha256: $SHA256|" "$RECIPE"
           cat "$RECIPE"
       - name: Build and test with bioconda-utils
         shell: bash -l {0}
         run: |
           cd bioconda-recipes
-          # bioconda-utils installed from conda can report its version as
-          # 0.0.0, which makes its default docker base image tag
-          # (quay.io/bioconda/bioconda-utils-build-env-cos7:0.0.0) point at a
-          # nonexistent image. Pin the base image to :latest explicitly.
-          EXTRA_ARGS="--docker-base-image quay.io/bioconda/bioconda-utils-build-env-cos7:latest"
-          bioconda-utils build --docker --mulled-test $EXTRA_ARGS --packages tttrlib
+          bioconda-utils build --docker --container-test --packages tttrlib
 
   # ── Docs: after all tests pass ────────────────────────────────────────────
 

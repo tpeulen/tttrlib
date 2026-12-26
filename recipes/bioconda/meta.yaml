@@ -1,0 +1,73 @@
+# The recipe of bioconda (bioconda-recipes/recipes/tttrlib) for 0.27: to be sent there with the
+# release. CI builds this one. Against 0.26.2: the program is `tttr`, installed by the build, in
+# place of the Python script `tttrlib`; what only the script needed is gone from the requirements.
+{% set name = "tttrlib" %}
+{% set version = "0.27.0" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+  url: https://github.com/Fluorescence-Tools/tttrlib/archive/refs/tags/v{{ version }}.tar.gz
+  sha256: ""  # of the release's archive
+
+build:
+  number: 0
+  run_exports: '{{ pin_subpackage("tttrlib", max_pin="x.x") }}'
+
+requirements:
+  build:
+    - {{ compiler('c') }}
+    - {{ compiler('cxx') }}
+    - pkg-config
+    - cmake
+    - ninja
+    - make
+  host:
+    - swig <4.3.0
+    - doxygen
+    - llvm-openmp   # [osx]
+    - libgomp   # [linux]
+    - hdf5
+    - python
+    - pip
+    - numpy
+  run:
+    - python
+    - llvm-openmp   # [osx]
+    - libgomp   # [linux]
+    - numpy
+    - hdf5
+
+test:
+  imports:
+    - tttrlib
+  commands:
+    - tttr --help
+
+about:
+  home: https://github.com/fluorescence-tools/tttrlib
+  summary: 'A file format agnostic library for time-resolved imaging and spectroscopic data.'
+  description: |
+    tttrlib is a simple, fast library to read, write and process
+    time-resolved imaging and spectroscopic data. For speed, it
+    is written in C++ and wrapped for Python via SWIG.
+  license: BSD-3-Clause
+  license_family: BSD
+  # the Photonscore .photons reader is a port of Apache-2.0 and MIT code
+  license_file:
+    - LICENSE.txt
+    - NOTICE
+    - licenses/Apache-2.0.txt
+    - licenses/photonsfile-MIT.txt
+  doc_url: https://tttrlib.readthedocs.io
+  dev_url: https://github.com/fluorescence-tools/tttrlib
+
+extra:
+  recipe-maintainers:
+    - tpeulen
+    - khemmen
+  additional-platforms:
+    - linux-aarch64
+    - osx-arm64
