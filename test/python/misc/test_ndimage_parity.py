@@ -104,8 +104,10 @@ def test_box_rank_and_extremum_filters(mode):
         same(tn.minimum_filter(IMG2, size, mode=mode), sn.minimum_filter(IMG2, size, mode=mode))
         same(tn.median_filter(IMG2, size, mode=mode), sn.median_filter(IMG2, size, mode=mode))
         same(tn.median_filter(U8, size, mode=mode), sn.median_filter(U8, size, mode=mode))
+    # The line as a column for scipy: its own 1-D path (1.15.0-1.15.2) writes past its buffer with
+    # "mirror", 1.15.0-1.15.1 also with "wrap", and the process aborts somewhere later.
     for size in (2, 3, 5):
-        same(tn.median_filter(IMG1, size, mode=mode), sn.median_filter(IMG1, size, mode=mode))
+        same(tn.median_filter(IMG1, size, mode=mode), sn.median_filter(IMG1[:, None], (size, 1), mode=mode)[:, 0])
     # number_brightness's MATLAB-centred box: an origin per axis
     same(tn.uniform_filter(IMG2, (4, 3), mode=mode, origin=[-1, 0]),
          sn.uniform_filter(IMG2, (4, 3), mode=mode, origin=[-1, 0]))

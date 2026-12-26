@@ -24,6 +24,10 @@
   `--mulled-test`). The published recipe copies `bin/*` and tests `tttrlib --help`, which `tttr`
   replaced on 2026-08-18: `recipes/bioconda/` is the recipe for 0.27, and the job builds that one.
   It has to be sent to bioconda-recipes with the release.
+- scipy.ndimage's 1-D median filter writes past its buffer in 1.15.0-1.15.2 (mode "mirror"; in
+  1.15.0 and 1.15.1 also "wrap"; 1.14.1 and 1.15.3 do not), and conda-forge's last build for
+  Python 3.10 is 1.15.2. The parity test aborted there; it asks scipy with a column now. Found
+  with `DYLD_INSERT_LIBRARIES=/usr/lib/libgmalloc.dylib MALLOC_STRICT_SIZE=1`.
 - `bioconda-utils build --docker` ends with `docker container prune -f`: outside CI it deletes
   every stopped container of the computer.
 
