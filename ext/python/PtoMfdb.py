@@ -200,23 +200,31 @@ class PtoWriteLock:
             import fcntl
         except ImportError:
             return self
-        try:
-            handle = open(self.path, "a+")
-        except OSError:
-            return self
-        try:
-            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError as exc:
-            if exc.errno not in (errno.EAGAIN, errno.EWOULDBLOCK, errno.EACCES):
-                handle.close()
+        for tries_left in range(99, -1, -1):
+            try:
+                handle = open(self.path, "a+")
+            except OSError:
                 return self
-            handle.seek(0)
-            holder = handle.read().strip() or "another process"
+            try:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError as exc:
+                if exc.errno not in (errno.EAGAIN, errno.EWOULDBLOCK, errno.EACCES):
+                    handle.close()
+                    return self
+                handle.seek(0)
+                holder = handle.read().strip() or "another process"
+                handle.close()
+                raise PtoLockedError(
+                    f"{self.path[:-len(self.SUFFIX)]} is open for writing by {holder}. Close it "
+                    "there, or wait for that write to finish: two writers would each "
+                    "overwrite the other's results.") from None
+            # A writer that ended between the open and the lock has removed this
+            # file: the lock is then on a file nobody else will ever see, and the
+            # next writer locks a new one beside it. Only the file at the path counts.
+            # (Not for ever: a network file system can number a file anew at each look.)
+            if self._is_at_path(handle) or not tries_left:
+                break
             handle.close()
-            raise PtoLockedError(
-                f"{self.path[:-len(self.SUFFIX)]} is open for writing by {holder}. Close it "
-                "there, or wait for that write to finish: two writers would each "
-                "overwrite the other's results.") from None
         handle.seek(0)
         handle.truncate()
         handle.write(f"pid {os.getpid()}")
@@ -231,13 +239,23 @@ class PtoWriteLock:
         handle, self._handle = self._handle, None
         if handle is None:
             return
+        # Removed while it is still locked. The other way round, the next writer
+        # could have locked this file, and lose it here to the one after.
+        with contextlib.suppress(OSError):
+            os.remove(self.path)
         with contextlib.suppress(Exception):
             import fcntl
             fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
         with contextlib.suppress(OSError):
             handle.close()
-        with contextlib.suppress(OSError):
-            os.remove(self.path)
+
+    def _is_at_path(self, handle):
+        """Whether the open file is the one that ``self.path`` names now."""
+        import os
+        try:
+            return os.path.samestat(os.fstat(handle.fileno()), os.stat(self.path))
+        except OSError:
+            return False
 
     def __enter__(self):
         return self.acquire()

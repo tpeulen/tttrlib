@@ -1,5 +1,7 @@
 """The PTO.MFDB layer over PtoFile: tags, lineage, verified blobs, lock, interleave."""
 import importlib.util
+import subprocess
+import sys
 
 import numpy as np
 import pytest
@@ -64,6 +66,57 @@ def test_a_second_writer_is_told_who_holds_the_lock(tmp_path):
         with pytest.raises(tttrlib.PtoLockedError, match="open for writing"):
             tttrlib.PtoWriteLock(path).acquire()
     tttrlib.PtoWriteLock(path).acquire().release()
+
+
+@pytest.mark.skipif(importlib.util.find_spec("fcntl") is None,
+                    reason="no fcntl (Windows): PtoWriteLock is best effort and does not lock")
+def test_a_lock_on_the_file_of_a_writer_that_ended_is_not_a_lock(tmp_path, monkeypatch):
+    """The second writer opens the lock file; before it locks, the first ends and a third begins.
+    The second would then hold a deleted file, and write at the same time as the third."""
+    import fcntl
+    path = str(tmp_path / "m.pto")
+    first, second, third = (tttrlib.PtoWriteLock(path) for _ in range(3))
+    first.acquire()
+    flock, pending = fcntl.flock, [True]
+
+    def between_open_and_lock(fd, operation):
+        if pending and operation & fcntl.LOCK_NB:
+            pending.clear()
+            first.release()
+            third.acquire()
+        return flock(fd, operation)
+
+    monkeypatch.setattr(fcntl, "flock", between_open_and_lock)
+    with pytest.raises(tttrlib.PtoLockedError):
+        second.acquire()
+    third.release()
+    second.acquire().release()
+
+
+@pytest.mark.skipif(importlib.util.find_spec("fcntl") is None,
+                    reason="no fcntl (Windows): PtoWriteLock is best effort and does not lock")
+def test_no_write_is_lost_between_processes(tmp_path):
+    """Four processes add to one number under the lock; every addition is there at the end."""
+    path = tmp_path / "count"
+    path.write_text("0")
+    code = """
+import sys, time, tttrlib
+path = sys.argv[1]
+for _ in range(100):
+    while True:
+        try:
+            lock = tttrlib.PtoWriteLock(path).acquire()
+            break
+        except tttrlib.PtoLockedError:
+            time.sleep(0.0002)
+    n = int(open(path).read())
+    with open(path, "w") as f:
+        f.write(str(n + 1))
+    lock.release()
+"""
+    jobs = [subprocess.Popen([sys.executable, "-c", code, str(path)]) for _ in range(4)]
+    assert [job.wait(timeout=120) for job in jobs] == [0] * 4
+    assert path.read_text() == "400"
 
 
 def test_the_bur_interleave_and_blank_column_are_dropped():
