@@ -48,6 +48,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <deque>
+#include <limits>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -1589,55 +1590,33 @@ public:
 
 private:
     /*!
-     * Evaluate `p` over a typed column, writing 64 results at a time.
+     * \brief The rows whose value lies between two bounds, each open or closed.
      *
-     * The obvious loop -- value_at(i) then mask.set(i, ...) -- costs a switch on
-     * the column type and a read-modify-write of a word for EVERY row, and
-     * measured four times slower than the numpy expression it is meant to
-     * replace. Reading the column in its own type and accumulating a word in a
-     * register before storing it once is what makes it cheaper instead: the
-     * scan becomes bound by reading the column, which is the least any
-     * implementation can do.
+     * The one scan behind select_range, select_equal, select_interval,
+     * select_finite and select_rectangle. It is defined in the library, where
+     * it runs in the SIMD tier of the CPU (\ref simd_tier); in this header it
+     * would run in whatever the including file is compiled for.
+     *
+     * `missing_in` says what a row without a value -- a NaN, or one the column
+     * marks as missing -- means. The default -- false -- is the library's rule:
+     * "not measured" cannot satisfy a condition. True is for a front end whose
+     * gates are written as comparisons in a language where every comparison
+     * against a missing value is false, so a missing value passes through the
+     * gate untouched. Both are defensible and they are not interchangeable, so
+     * it is a parameter rather than a policy.
      */
-    template<typename T, typename Pred>
-    static void scan_typed(const T* v, std::size_t n, BitMask& m, Pred p) {
-        std::uint64_t* w = m.words();
-        const std::size_t nw = m.n_words();
-        // Branchless, and that is the whole trick. `if (p(v[i])) bits |= ...`
-        // is a branch on a comparison over unsorted measurement data, so it
-        // mispredicts about half the time -- which on data this size costs more
-        // than the comparison, the load and the store put together. Turning the
-        // predicate into a 0 or 1 and shifting it leaves a loop with no branches
-        // at all, which the compiler can also unroll.
-        const std::size_t full = n / 64;
-        for (std::size_t k = 0; k < full; k++) {
-            const T* q = v + k * 64;
-            unsigned char hits[64];
-            for (int i = 0; i < 64; i++) hits[i] = p(q[i]) ? 1 : 0;
-            std::uint64_t bits = 0;
-            for (int j = 0; j < 8; j++) {
-                std::uint64_t eight;
-                std::memcpy(&eight, hits + 8 * j, 8);
-                bits |= detail::pack8(eight) << (8 * j);
-            }
-            w[k] = bits;
-        }
-        if (full < nw) {                       // the partial last word
-            std::uint64_t bits = 0;
-            for (std::size_t i = full * 64; i < n; i++) {
-                bits |= static_cast<std::uint64_t>(p(v[i]) ? 1 : 0) << (i - full * 64);
-            }
-            w[full] = bits;
-            for (std::size_t k = full + 1; k < nw; k++) w[k] = 0;
-        }
-    }
+    BitMask interval_mask(const Column& c, double lo, double hi, bool lo_closed,
+                          bool hi_closed, bool missing_in = false) const;
 
     /*!
      * Evaluate a predicate on a PAIR of columns, word at a time.
      *
-     * The two-dimensional counterpart of scan_column, and what a region drawn
-     * on a scatter plot needs. Both columns are read in their own type; the
+     * What a region drawn on a scatter plot needs, except for the rectangle,
+     * which is two intervals. Both columns are read in their own type; the
      * predicate sees doubles because that is what a shape is defined in.
+     *
+     * Not a kernel of the SIMD tiers: an ellipse multiplies and adds, and a
+     * tier with fused multiply-add would round differently at its edge.
      */
     template<typename Pred>
     void scan_xy(const Column& cx, const Column& cy, BitMask& m, Pred p) const {
@@ -1676,52 +1655,6 @@ private:
         if (cy.has_missing()) m.and_with(cy.validity());
     }
 
-    /*!
-     * Dispatch `p` over whatever type the column holds. One switch per COLUMN.
-     *
-     * `invalid_selected` says what a row the column marks as missing means. The
-     * default -- false -- is the library's rule: "not measured" cannot satisfy a
-     * condition. True is for a front end whose gates are written as comparisons
-     * in a language where every comparison against a missing value is false, so
-     * a missing value passes through the gate untouched. Both are defensible and
-     * they are not interchangeable, so it is a parameter rather than a policy.
-     */
-    template<typename Pred>
-    void scan_column(const Column& c, BitMask& m, Pred p,
-                     bool invalid_selected = false) const {
-        const std::size_t n = std::min(n_rows_, c.size());
-        switch (c.type()) {
-            case ColumnType::Float64: scan_typed(c.f64_ptr(), n, m, p); break;
-            case ColumnType::Float32: scan_typed(c.f32_ptr(), n, m, p); break;
-            case ColumnType::Int64:   scan_typed(c.i64_ptr(), n, m, p); break;
-            case ColumnType::Int32:   scan_typed(c.i32_ptr(), n, m, p); break;
-            case ColumnType::Int16:   scan_typed(c.i16_ptr(), n, m, p); break;
-            case ColumnType::Int8:    scan_typed(c.i8_ptr(), n, m, p); break;
-            case ColumnType::UInt64:  scan_typed(c.u64_ptr(), n, m, p); break;
-            case ColumnType::UInt32:  scan_typed(c.u32_ptr(), n, m, p); break;
-            case ColumnType::UInt16:  scan_typed(c.u16_ptr(), n, m, p); break;
-            case ColumnType::UInt8:   scan_typed(c.u8_ptr(), n, m, p); break;
-            case ColumnType::String:  scan_typed(c.codes_ptr(), n, m, p); break;
-            case ColumnType::Bool: {
-                for (std::size_t i = 0; i < n; i++) m.set(i, p(c.value_at(i) != 0.0));
-                break;
-            }
-        }
-        if (c.has_missing()) {
-            if (invalid_selected) {
-                // The missing rows pass the gate whatever the predicate made of
-                // whatever was in the buffer for them.
-                BitMask missing = c.validity();
-                missing.invert();
-                m.or_with(missing);
-            } else {
-                // A column that says a value is missing cannot satisfy any
-                // condition.
-                m.and_with(c.validity());
-            }
-        }
-    }
-
 public:
 
     /// How a new condition combines with the selection already there.
@@ -1741,11 +1674,7 @@ public:
      * satisfy a range.
      */
     void select_range(int col, double lo, double hi, Combine how = Combine::Replace) {
-        BitMask m(n_rows_, false);
-        scan_column(column(col), m, [lo, hi](auto v) {
-            const double d = static_cast<double>(v);
-            return d >= lo && d < hi;
-        });
+        BitMask m = interval_mask(column(col), lo, hi, true, false);
         apply(m, how);
     }
 
@@ -1812,9 +1741,7 @@ public:
     /// Select the rows whose value in `col` equals `value`. For categories and
     /// integer columns, where a range is the wrong question.
     void select_equal(int col, double value, Combine how = Combine::Replace) {
-        BitMask m(n_rows_, false);
-        scan_column(column(col), m,
-                    [value](auto v) { return static_cast<double>(v) == value; });
+        BitMask m = interval_mask(column(col), value, value, true, true);
         apply(m, how);
     }
 
@@ -1846,18 +1773,7 @@ public:
                          bool lo_closed = true, bool hi_closed = true,
                          bool invalid_selected = false,
                          Combine how = Combine::Replace) {
-        BitMask m(n_rows_, false);
-        scan_column(column(col), m,
-                    [lo, hi, lo_closed, hi_closed, invalid_selected](auto v) {
-                        const double d = static_cast<double>(v);
-                        // NaN fails every comparison, so the two conventions
-                        // differ on it and only on it.
-                        if (d != d) return invalid_selected;
-                        const bool above = lo_closed ? (d >= lo) : (d > lo);
-                        const bool below = hi_closed ? (d <= hi) : (d < hi);
-                        return above && below;
-                    },
-                    invalid_selected);
+        BitMask m = interval_mask(column(col), lo, hi, lo_closed, hi_closed, invalid_selected);
         apply(m, how);
     }
 
@@ -1874,10 +1790,8 @@ public:
                 if (c.has_missing()) acc.and_with(c.validity());
                 continue;
             }
-            BitMask m(n_rows_, false);
-            scan_column(c, m,
-                        [](auto v) { return std::isfinite(static_cast<double>(v)); });
-            acc.and_with(m);
+            const double inf = std::numeric_limits<double>::infinity();
+            acc.and_with(interval_mask(c, -inf, inf, false, false));
         }
         apply(acc, how);
     }
@@ -1894,10 +1808,8 @@ public:
                           double x1, double y1, Combine how = Combine::Replace) {
         if (x1 < x0) std::swap(x0, x1);
         if (y1 < y0) std::swap(y0, y1);
-        BitMask m(n_rows_, false);
-        scan_xy(column(col_x), column(col_y), m, [=](double x, double y) {
-            return x >= x0 && x < x1 && y >= y0 && y < y1;
-        });
+        BitMask m = interval_mask(column(col_x), x0, x1, true, false);
+        m.and_with(interval_mask(column(col_y), y0, y1, true, false));
         apply(m, how);
     }
 
@@ -2618,14 +2530,18 @@ private:
 };
 
 /*!
- * \brief The SIMD instruction set the expression engine evaluates with.
+ * \brief The SIMD instruction set that expressions and range selectors run in.
  *
- * `"avx2"`, `"sse2"`, `"neon"` or `"scalar"`. Chosen once, at the first
- * evaluation, from what the CPU reports: the header is compiled for the
- * baseline of its architecture and carries the wider tiers beside it, so one
- * binary runs everywhere and still uses AVX2 where it exists. Every tier
- * produces the same bits, so this is a statement about speed and never about
- * which rows a gate selects.
+ * `"avx512"`, `"avx2"`, `"avx"`, `"sse2"`, `"neon"` or `"scalar"`. Chosen
+ * once, at the first evaluation, from what the CPU and the operating system
+ * report: the library is compiled for the baseline of its architecture and
+ * carries the wider tiers beside it, so one binary runs everywhere and still
+ * uses AVX-512 where it exists. Every tier produces the same bits, so this is a
+ * statement about speed and never about which rows a gate selects.
+ *
+ * The wider tiers need GCC or Clang. MSVC cannot compile a function for another
+ * instruction set than its file, so a build with it runs in `"sse2"`, or in
+ * what `/arch` names for the whole library. macOS stops at `"avx2"`.
  */
 const char* simd_tier();
 
@@ -2634,7 +2550,7 @@ const char* simd_tier();
  *
  * For tests, which check every tier against the scalar one, and for
  * benchmarks. Returns false, changing nothing, for a name that is not one of
- * the four or a tier this CPU cannot run. Not for use while another thread is
+ * these or a tier this CPU cannot run. Not for use while another thread is
  * evaluating: the choice is read at the start of each evaluation.
  */
 bool set_simd_tier(const char* name);

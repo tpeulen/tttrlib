@@ -1095,41 +1095,58 @@ std::size_t DataStore::count_expression(const std::string& expr) const {
 #include <unistd.h>
 #endif
 
-// Which SIMD tiers this build carries. SSE2 is the x86-64 baseline and NEON
-// the aarch64 one, so the base tier is one of those wherever the target has
-// them and plain scalar loops elsewhere.
+// Which SIMD tiers this build carries. On x86 they have numbers: 1 SSE2, 2 AVX,
+// 3 AVX2, 4 AVX-512 (F, BW, DQ and VL).
+//
+// PTOLIB_SIMD_BASE is the tier the whole file is compiled for: SSE2, or what
+// flags like `-march=native` and `/arch:AVX2` say, or 0 without any. GCC and
+// Clang compile the kernels once more for each tier above it, up to
+// PTOLIB_SIMD_TOP, with a target attribute on every function, and the CPU
+// decides at run time. MSVC has no such attribute: there the base tier is all.
+//
+// macOS stops at AVX2. It reports the AVX-512 state of a thread as absent until
+// the first such instruction, and up to 12.1 a signal destroyed the mask
+// registers.
 #if defined(__x86_64__) || defined(_M_X64) || defined(__i386__) || defined(_M_IX86)
 #define PTOLIB_SIMD_X86 1
 #else
 #define PTOLIB_SIMD_X86 0
 #endif
-#if PTOLIB_SIMD_X86 && (defined(__SSE2__) || defined(_M_X64) || (defined(_M_IX86_FP) && _M_IX86_FP >= 2))
-#define PTOLIB_SIMD_SSE2 1
-#include <emmintrin.h>
+#if !PTOLIB_SIMD_X86
+#define PTOLIB_SIMD_BASE 0
+#elif defined(__AVX512F__) && defined(__AVX512BW__) && defined(__AVX512DQ__) && defined(__AVX512VL__)
+#define PTOLIB_SIMD_BASE 4
+#elif defined(__AVX2__)
+#define PTOLIB_SIMD_BASE 3
+#elif defined(__AVX__)
+#define PTOLIB_SIMD_BASE 2
+#elif defined(__SSE2__) || defined(_M_X64) || (defined(_M_IX86_FP) && _M_IX86_FP >= 2)
+#define PTOLIB_SIMD_BASE 1
 #else
-#define PTOLIB_SIMD_SSE2 0
+#define PTOLIB_SIMD_BASE 0
 #endif
-// AVX2 is one of two things. Compiled in as the baseline (`-mavx2`,
-// `/arch:AVX2`, `-march=native` on a machine that has it), it is simply what
-// every loop in the header is vectorised to. Otherwise, with GCC or Clang, a
-// second copy of the kernels is compiled with the AVX2 target attribute and
-// picked at run time; MSVC has no per-function target, so an MSVC build gets
-// AVX2 only as a baseline.
-#if PTOLIB_SIMD_SSE2 && defined(__AVX2__)
-#define PTOLIB_SIMD_AVX2_BASELINE 1
-#define PTOLIB_SIMD_AVX2_DISPATCH 0
-#include <immintrin.h>
-#define PTOLIB_TARGET_AVX2
-#elif PTOLIB_SIMD_SSE2 && (defined(__GNUC__) || defined(__clang__))
-#define PTOLIB_SIMD_AVX2_BASELINE 0
-#define PTOLIB_SIMD_AVX2_DISPATCH 1
-#include <immintrin.h>
-#include <cpuid.h>
-#define PTOLIB_TARGET_AVX2 __attribute__((target("avx2")))
+#if PTOLIB_SIMD_BASE == 0 || PTOLIB_SIMD_BASE == 4 || !(defined(__GNUC__) || defined(__clang__))
+#define PTOLIB_SIMD_TOP PTOLIB_SIMD_BASE
+#elif defined(__APPLE__)
+#define PTOLIB_SIMD_TOP 3
 #else
-#define PTOLIB_SIMD_AVX2_BASELINE 0
-#define PTOLIB_SIMD_AVX2_DISPATCH 0
+#define PTOLIB_SIMD_TOP 4
+#endif
+#if PTOLIB_SIMD_BASE > 0
+#include <immintrin.h>
+#endif
+// A compiler that does not know one of these strings may drop the whole
+// attribute with no more than a warning. Each stands on a function with an
+// intrinsic of its tier for that reason: without the attribute that is an error.
+#if PTOLIB_SIMD_TOP > PTOLIB_SIMD_BASE
+#include <cpuid.h>
+#define PTOLIB_TARGET_AVX __attribute__((target("avx")))
+#define PTOLIB_TARGET_AVX2 __attribute__((target("avx2")))
+#define PTOLIB_TARGET_AVX512 __attribute__((target("avx512f,avx512bw,avx512dq,avx512vl")))
+#else
+#define PTOLIB_TARGET_AVX
 #define PTOLIB_TARGET_AVX2
+#define PTOLIB_TARGET_AVX512
 #endif
 #if (defined(__ARM_NEON) || defined(__ARM_NEON__)) && defined(__aarch64__)
 #define PTOLIB_SIMD_NEON 1
@@ -1461,55 +1478,49 @@ inline double apply_scalar_fun(int f, double a) {
 // vectoriser recognises.
 //
 // One set of kernel bodies is stamped out once per tier by PTOLIB_SIMD_KERNELS.
-// The base tier is whatever the whole header is compiled for: SSE2 on x86-64,
+// The base tier is whatever the whole file is compiled for: SSE2 on x86-64,
 // NEON on aarch64, the plain scalar loops elsewhere. On x86 with GCC or Clang
-// an AVX2 tier is compiled beside it with `__attribute__((target("avx2")))`
-// on every kernel, so the same loops come out 256 bits wide, and it is chosen
-// at run time when the CPU reports AVX2 (see \ref simd_tier). The block loop
-// reaches the chosen tier through a table of function pointers: one indirect
-// call per 512-row block operation, which does not register.
+// an AVX, an AVX2 and an AVX-512 tier are compiled beside it with a target
+// attribute on every kernel, so the same loops come out 256 and 512 bits wide,
+// and the widest one the CPU has is chosen at run time (see \ref simd_tier).
+// The block loops reach the chosen tier through a table of function pointers:
+// one indirect call per 512-row block operation, which does not register.
 //
 // The tiers agree bit for bit. Every operation is one IEEE operation per lane
 // (add, sub, mul, div, sqrt, compare, sign bit), no kernel contains a multiply
 // feeding an add -- so there is nothing a compiler could contract into a fused
 // multiply-add -- and no approximate reciprocal is used. A gate therefore
 // selects the same rows whichever tier evaluated it, and test_simd proves it
-// on every tier the machine has.
+// on every tier the machine has. A new kernel must keep to this: AVX-512 has
+// fused multiply-add, and GCC and Clang use it without being asked.
 // ---------------------------------------------------------------------------
 
-//! Whether this CPU and this OS can run AVX2 code: the AVX2 bit, and YMM
-//! state enabled by the OS (without which the first 256-bit instruction traps).
-#if PTOLIB_SIMD_AVX2_DISPATCH
-inline bool cpu_has_avx2() {
-    unsigned eax = 0, ebx = 0, ecx = 0, edx = 0;
-#if defined(_MSC_VER)
-    int r[4] = {0, 0, 0, 0};
-    __cpuid(r, 0);
-    if (r[0] < 7) return false;
-    __cpuid(r, 1);
-    ecx = static_cast<unsigned>(r[2]);
+//! The widest tier that this CPU, its operating system and this build can run.
+/*! The OS counts as much as the CPU: where it does not save the wide registers
+    (XCR0 says which it does), the first instruction that uses them traps. */
+inline int widest_tier() {
+#if PTOLIB_SIMD_TOP > PTOLIB_SIMD_BASE
+    static const int widest = [] {
+        unsigned eax = 0, ebx = 0, ecx = 0, edx = 0;
+        if (!__get_cpuid(1, &eax, &ebx, &ecx, &edx)) return PTOLIB_SIMD_BASE;
+        if (!(ecx & (1u << 27)) || !(ecx & (1u << 28))) return PTOLIB_SIMD_BASE;   // OSXSAVE, AVX
+        unsigned xcr0 = 0, xcr0_hi = 0;
+        __asm__ volatile("xgetbv" : "=a"(xcr0), "=d"(xcr0_hi) : "c"(0));
+        if ((xcr0 & 0x06u) != 0x06u) return PTOLIB_SIMD_BASE;                      // XMM, YMM state
+        int tier = 2;
+        if (__get_cpuid_count(7, 0, &eax, &ebx, &ecx, &edx)) {
+            const unsigned f_dq_bw_vl = (1u << 16) | (1u << 17) | (1u << 30) | (1u << 31);
+            if (ebx & (1u << 5)) tier = 3;                                         // AVX2
+            if (tier == 3 && (ebx & f_dq_bw_vl) == f_dq_bw_vl &&
+                (xcr0 & 0xE0u) == 0xE0u) tier = 4;                                 // mask, ZMM state
+        }
+        return std::max(PTOLIB_SIMD_BASE, std::min(tier, PTOLIB_SIMD_TOP));
+    }();
+    return widest;
 #else
-    if (__get_cpuid_max(0, nullptr) < 7) return false;
-    __cpuid(1, eax, ebx, ecx, edx);
+    return PTOLIB_SIMD_BASE;
 #endif
-    if (!(ecx & (1u << 27)) || !(ecx & (1u << 28))) return false;   // OSXSAVE, AVX
-    unsigned xcr0 = 0;
-#if defined(_MSC_VER)
-    xcr0 = static_cast<unsigned>(_xgetbv(0));
-#else
-    unsigned xcr0_hi = 0;
-    __asm__ volatile("xgetbv" : "=a"(xcr0), "=d"(xcr0_hi) : "c"(0));
-#endif
-    if ((xcr0 & 6u) != 6u) return false;                              // XMM and YMM state
-#if defined(_MSC_VER)
-    __cpuidex(r, 7, 0);
-    ebx = static_cast<unsigned>(r[1]);
-#else
-    __cpuid_count(7, 0, eax, ebx, ecx, edx);
-#endif
-    return (ebx & (1u << 5)) != 0;                                    // AVX2
 }
-#endif
 
 //! Whether 1/v is exact, so a divide may become a multiply.
 /*! The reciprocal trick is worth real time -- division is the slowest
@@ -1587,8 +1598,21 @@ inline void apply_fun2(int f, T* __restrict a, const T* __restrict b, std::size_
     }
 }
 
+// For a loop that compares numbers and writes a byte per row. Left alone, Clang
+// narrows every register of answers to bytes by itself, which on Intel costs
+// AVX2 more than its width gains (llvm-mca, Skylake: 1.0 cycles a row, SSE2 0.5);
+// 64 rows at a time it narrows them together (0.44). It is a hint: a build that
+// does not vectorise (-Os, sanitizers) needs no warning.
+#if defined(__clang__) && PTOLIB_SIMD_X86
+#define PTOLIB_SIMD_64_ROWS _Pragma("clang loop vectorize_width(64)")
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wpass-failed"
+#else
+#define PTOLIB_SIMD_64_ROWS
+#endif
+
 // The kernel bodies. `Lanes<T>::sqrt_block` and `Bytes::pack64` come from the
-// enclosing tier namespace; ATTR is empty except for the AVX2 tier.
+// enclosing tier namespace; ATTR is the target attribute, empty for the base tier.
 #define PTOLIB_SIMD_KERNELS(ATTR)                                                        \
     template <typename T, typename S>                                                     \
     ATTR inline void convert(const S* __restrict src, std::size_t n, T* __restrict dst) { \
@@ -1700,12 +1724,12 @@ inline void apply_fun2(int f, T* __restrict a, const T* __restrict b, std::size_
     ATTR inline void cmp(int op, const T* __restrict a, const T* __restrict b,            \
                          unsigned char* __restrict out, std::size_t n) {                  \
         switch (op) {                                                                     \
-            case B_LT: for (std::size_t i = 0; i < n; ++i) out[i] = a[i] < b[i] ? 1 : 0; break; \
-            case B_LE: for (std::size_t i = 0; i < n; ++i) out[i] = a[i] <= b[i] ? 1 : 0; break; \
-            case B_GT: for (std::size_t i = 0; i < n; ++i) out[i] = a[i] > b[i] ? 1 : 0; break; \
-            case B_GE: for (std::size_t i = 0; i < n; ++i) out[i] = a[i] >= b[i] ? 1 : 0; break; \
-            case B_EQ: for (std::size_t i = 0; i < n; ++i) out[i] = a[i] == b[i] ? 1 : 0; break; \
-            default: for (std::size_t i = 0; i < n; ++i) out[i] = a[i] != b[i] ? 1 : 0;   \
+            case B_LT: PTOLIB_SIMD_64_ROWS for (std::size_t i = 0; i < n; ++i) out[i] = a[i] < b[i] ? 1 : 0; break; \
+            case B_LE: PTOLIB_SIMD_64_ROWS for (std::size_t i = 0; i < n; ++i) out[i] = a[i] <= b[i] ? 1 : 0; break; \
+            case B_GT: PTOLIB_SIMD_64_ROWS for (std::size_t i = 0; i < n; ++i) out[i] = a[i] > b[i] ? 1 : 0; break; \
+            case B_GE: PTOLIB_SIMD_64_ROWS for (std::size_t i = 0; i < n; ++i) out[i] = a[i] >= b[i] ? 1 : 0; break; \
+            case B_EQ: PTOLIB_SIMD_64_ROWS for (std::size_t i = 0; i < n; ++i) out[i] = a[i] == b[i] ? 1 : 0; break; \
+            default: PTOLIB_SIMD_64_ROWS for (std::size_t i = 0; i < n; ++i) out[i] = a[i] != b[i] ? 1 : 0; \
         }                                                                                 \
     }                                                                                     \
     ATTR inline void bcombine(int op, unsigned char* __restrict a,                        \
@@ -1718,6 +1742,34 @@ inline void apply_fun2(int f, T* __restrict a, const T* __restrict b, std::size_
     }                                                                                     \
     ATTR inline void bnot(unsigned char* __restrict a, std::size_t n) {                   \
         for (std::size_t i = 0; i < n; ++i) a[i] = a[i] ? 0 : 1;                          \
+    }                                                                                     \
+    /* Which values lie between two bounds, each open or closed. `nan_in` is   */         \
+    /* the answer for a NaN, which fails every comparison.                     */         \
+    template <typename T>                                                                 \
+    ATTR inline void within(const T* __restrict v, T lo, T hi,                            \
+                            bool lo_closed, bool hi_closed, bool nan_in,                  \
+                            unsigned char* __restrict out, std::size_t n) {               \
+        /* &, not &&: GCC makes a branch of && here. */                                   \
+        if (lo_closed && hi_closed) {                                                     \
+            PTOLIB_SIMD_64_ROWS                                                           \
+            for (std::size_t i = 0; i < n; ++i) out[i] = (v[i] >= lo) & (v[i] <= hi);     \
+        } else if (lo_closed) {                                                           \
+            PTOLIB_SIMD_64_ROWS                                                           \
+            for (std::size_t i = 0; i < n; ++i) out[i] = (v[i] >= lo) & (v[i] < hi);      \
+        } else if (hi_closed) {                                                           \
+            PTOLIB_SIMD_64_ROWS                                                           \
+            for (std::size_t i = 0; i < n; ++i) out[i] = (v[i] > lo) & (v[i] <= hi);      \
+        } else if (lo == -hi) {         /* one comparison; with infinity: is it finite */ \
+            PTOLIB_SIMD_64_ROWS                                                           \
+            for (std::size_t i = 0; i < n; ++i) out[i] = std::fabs(v[i]) < hi ? 1 : 0;    \
+        } else {                                                                          \
+            PTOLIB_SIMD_64_ROWS                                                           \
+            for (std::size_t i = 0; i < n; ++i) out[i] = (v[i] > lo) & (v[i] < hi);       \
+        }                                                                                 \
+        if (nan_in) {                                                                     \
+            PTOLIB_SIMD_64_ROWS                                                           \
+            for (std::size_t i = 0; i < n; ++i) out[i] = v[i] != v[i] ? 1 : out[i];       \
+        }                                                                                 \
     }                                                                                     \
     /* Pack a block of mask bytes into words, bit i of word i/64 from byte i.  */         \
     /* Bits past `len` are cleared.                                            */         \
@@ -1755,7 +1807,7 @@ template <typename T> struct ScalarLanes {
     }
 };
 
-#if PTOLIB_SIMD_SSE2
+#if PTOLIB_SIMD_BASE > 0
 struct Sse2Bytes {
     static std::uint64_t pack64(const unsigned char* b) {
         const __m128i zero = _mm_setzero_si128();
@@ -1785,7 +1837,25 @@ template <> struct Sse2Lanes<float> {
 };
 #endif
 
-#if PTOLIB_SIMD_AVX2_DISPATCH || PTOLIB_SIMD_AVX2_BASELINE
+#if PTOLIB_SIMD_TOP >= 2
+template <typename T> struct AvxLanes;
+template <> struct AvxLanes<double> {
+    PTOLIB_TARGET_AVX static void sqrt_block(double* __restrict a, std::size_t n) {
+        std::size_t i = 0;
+        for (; i + 4 <= n; i += 4) _mm256_storeu_pd(a + i, _mm256_sqrt_pd(_mm256_loadu_pd(a + i)));
+        for (; i < n; ++i) a[i] = std::sqrt(a[i]);
+    }
+};
+template <> struct AvxLanes<float> {
+    PTOLIB_TARGET_AVX static void sqrt_block(float* __restrict a, std::size_t n) {
+        std::size_t i = 0;
+        for (; i + 8 <= n; i += 8) _mm256_storeu_ps(a + i, _mm256_sqrt_ps(_mm256_loadu_ps(a + i)));
+        for (; i < n; ++i) a[i] = std::sqrt(a[i]);
+    }
+};
+#endif
+
+#if PTOLIB_SIMD_TOP >= 3
 struct Avx2Bytes {
     PTOLIB_TARGET_AVX2 static std::uint64_t pack64(const unsigned char* b) {
         const __m256i zero = _mm256_setzero_si256();
@@ -1796,19 +1866,13 @@ struct Avx2Bytes {
         return static_cast<std::uint64_t>(~zl) | (static_cast<std::uint64_t>(~zh) << 32);
     }
 };
-template <typename T> struct Avx2Lanes;
-template <> struct Avx2Lanes<double> {
-    PTOLIB_TARGET_AVX2 static void sqrt_block(double* __restrict a, std::size_t n) {
-        std::size_t i = 0;
-        for (; i + 4 <= n; i += 4) _mm256_storeu_pd(a + i, _mm256_sqrt_pd(_mm256_loadu_pd(a + i)));
-        for (; i < n; ++i) a[i] = std::sqrt(a[i]);
-    }
-};
-template <> struct Avx2Lanes<float> {
-    PTOLIB_TARGET_AVX2 static void sqrt_block(float* __restrict a, std::size_t n) {
-        std::size_t i = 0;
-        for (; i + 8 <= n; i += 8) _mm256_storeu_ps(a + i, _mm256_sqrt_ps(_mm256_loadu_ps(a + i)));
-        for (; i < n; ++i) a[i] = std::sqrt(a[i]);
+#endif
+
+#if PTOLIB_SIMD_TOP >= 4
+struct Avx512Bytes {
+    PTOLIB_TARGET_AVX512 static std::uint64_t pack64(const unsigned char* b) {
+        const __m512i v = _mm512_loadu_si512(b);
+        return _mm512_test_epi8_mask(v, v);
     }
 };
 #endif
@@ -1852,34 +1916,62 @@ template <> struct NeonLanes<float> {
 };
 #endif
 
-// -- the base tier: what the whole header was compiled for --------------------
+// -- the base tier: what the whole file was compiled for ----------------------
 namespace tier_base {
-#if PTOLIB_SIMD_AVX2_BASELINE
-template <typename T> struct Lanes : Avx2Lanes<T> {};
-typedef Avx2Bytes Bytes;
-#elif PTOLIB_SIMD_SSE2
+#if PTOLIB_SIMD_BASE >= 2
+template <typename T> struct Lanes : AvxLanes<T> {};
+#elif PTOLIB_SIMD_BASE == 1
 template <typename T> struct Lanes : Sse2Lanes<T> {};
-typedef Sse2Bytes Bytes;
 #elif PTOLIB_SIMD_NEON
 template <typename T> struct Lanes : NeonLanes<T> {};
-typedef NeonBytes Bytes;
 #else
 template <typename T> struct Lanes : ScalarLanes<T> {};
+#endif
+#if PTOLIB_SIMD_BASE == 4
+typedef Avx512Bytes Bytes;
+#elif PTOLIB_SIMD_BASE == 3
+typedef Avx2Bytes Bytes;
+#elif PTOLIB_SIMD_BASE >= 1
+typedef Sse2Bytes Bytes;
+#elif PTOLIB_SIMD_NEON
+typedef NeonBytes Bytes;
+#else
 typedef ScalarBytes Bytes;
 #endif
 PTOLIB_SIMD_KERNELS()
 }  // namespace tier_base
 
-// -- AVX2, reached at run time on the CPUs that have it ----------------------
-#if PTOLIB_SIMD_AVX2_DISPATCH
+// -- the tiers above it, reached at run time on the CPUs that have them -------
+//
+// A 512-bit square root is no faster per value than two of 256 bits, so
+// AvxLanes serves all three.
+#if PTOLIB_SIMD_BASE < 2 && PTOLIB_SIMD_TOP >= 2
+namespace tier_avx {
+template <typename T> struct Lanes : AvxLanes<T> {};
+typedef Sse2Bytes Bytes;
+PTOLIB_SIMD_KERNELS(PTOLIB_TARGET_AVX)
+}  // namespace tier_avx
+#endif
+#if PTOLIB_SIMD_BASE < 3 && PTOLIB_SIMD_TOP >= 3
 namespace tier_avx2 {
-template <typename T> struct Lanes : Avx2Lanes<T> {};
+template <typename T> struct Lanes : AvxLanes<T> {};
 typedef Avx2Bytes Bytes;
 PTOLIB_SIMD_KERNELS(PTOLIB_TARGET_AVX2)
 }  // namespace tier_avx2
 #endif
+#if PTOLIB_SIMD_BASE < 4 && PTOLIB_SIMD_TOP >= 4
+namespace tier_avx512 {
+template <typename T> struct Lanes : AvxLanes<T> {};
+typedef Avx512Bytes Bytes;
+PTOLIB_SIMD_KERNELS(PTOLIB_TARGET_AVX512)
+}  // namespace tier_avx512
+#endif
 
 #undef PTOLIB_SIMD_KERNELS
+#undef PTOLIB_SIMD_64_ROWS
+#if defined(__clang__) && PTOLIB_SIMD_X86
+#pragma clang diagnostic pop
+#endif
 
 // -- the table the block loop calls through ----------------------------------
 template <typename T>
@@ -1893,6 +1985,7 @@ struct KernelTable {
     void (*cmp)(int, const T*, const T*, unsigned char*, std::size_t);
     void (*bcombine)(int, unsigned char*, const unsigned char*, std::size_t);
     void (*bnot)(unsigned char*, std::size_t);
+    void (*within)(const T*, T, T, bool, bool, bool, unsigned char*, std::size_t);
     void (*pack)(const unsigned char*, std::size_t, std::uint64_t*);
 };
 
@@ -1902,36 +1995,30 @@ struct KernelTable {
         k.load = &NS::load<T>;                                                            \
         k.bin = &NS::bin<T>; k.bin_s = &NS::bin_s<T>; k.bin_sv = &NS::bin_sv<T>;          \
         k.powc = &NS::powc<T>; k.fun = &NS::fun<T>; k.cmp = &NS::cmp<T>;                  \
-        k.bcombine = &NS::bcombine; k.bnot = &NS::bnot; k.pack = &NS::pack;               \
+        k.bcombine = &NS::bcombine; k.bnot = &NS::bnot;                                   \
+        k.within = &NS::within<T>; k.pack = &NS::pack;                                    \
         return k;                                                                         \
     }
 PTOLIB_SIMD_TABLE(tier_base)
-#if PTOLIB_SIMD_AVX2_DISPATCH
+#if PTOLIB_SIMD_BASE < 2 && PTOLIB_SIMD_TOP >= 2
+PTOLIB_SIMD_TABLE(tier_avx)
+#endif
+#if PTOLIB_SIMD_BASE < 3 && PTOLIB_SIMD_TOP >= 3
 PTOLIB_SIMD_TABLE(tier_avx2)
+#endif
+#if PTOLIB_SIMD_BASE < 4 && PTOLIB_SIMD_TOP >= 4
+PTOLIB_SIMD_TABLE(tier_avx512)
 #endif
 #undef PTOLIB_SIMD_TABLE
 
-enum SimdTierId { kTierBase = 0, kTierAvx2 = 1 };
-
-inline const char* base_tier_name() {
-#if PTOLIB_SIMD_AVX2_BASELINE
-    return "avx2";
-#elif PTOLIB_SIMD_SSE2
-    return "sse2";
-#elif PTOLIB_SIMD_NEON
+inline const char* tier_name(int id) {
+#if PTOLIB_SIMD_NEON
+    (void) id;
     return "neon";
 #else
-    return "scalar";
+    static const char* const names[] = {"scalar", "sse2", "avx", "avx2", "avx512"};
+    return names[id];
 #endif
-}
-
-//! Whether this build and this CPU can run a tier.
-inline bool tier_available(int id) {
-    if (id == kTierBase) return true;
-#if PTOLIB_SIMD_AVX2_DISPATCH
-    if (id == kTierAvx2) { static const bool ok = cpu_has_avx2(); return ok; }
-#endif
-    return false;
 }
 
 //! The tier in use: -1 until the first evaluation or the first set_simd_tier.
@@ -1940,7 +2027,7 @@ std::atomic<int> g_simd_tier(-1);
 inline int current_tier() {
     int id = g_simd_tier.load(std::memory_order_relaxed);
     if (id < 0) {
-        id = tier_available(kTierAvx2) ? kTierAvx2 : kTierBase;
+        id = widest_tier();
         g_simd_tier.store(id, std::memory_order_relaxed);
     }
     return id;
@@ -1948,8 +2035,14 @@ inline int current_tier() {
 
 template <typename T>
 inline KernelTable<T> kernels_for(int id) {
-#if PTOLIB_SIMD_AVX2_DISPATCH
-    if (id == kTierAvx2) return table_tier_avx2<T>();
+#if PTOLIB_SIMD_BASE < 2 && PTOLIB_SIMD_TOP >= 2
+    if (id == 2) return table_tier_avx<T>();
+#endif
+#if PTOLIB_SIMD_BASE < 3 && PTOLIB_SIMD_TOP >= 3
+    if (id == 3) return table_tier_avx2<T>();
+#endif
+#if PTOLIB_SIMD_BASE < 4 && PTOLIB_SIMD_TOP >= 4
+    if (id == 4) return table_tier_avx512<T>();
 #endif
     (void) id;
     return table_tier_base<T>();
@@ -1957,21 +2050,79 @@ inline KernelTable<T> kernels_for(int id) {
 
 }  // namespace
 
-const char* simd_tier() {
-    return current_tier() == kTierAvx2 ? "avx2" : base_tier_name();
-}
+const char* simd_tier() { return tier_name(current_tier()); }
 
 bool set_simd_tier(const char* name) {
     if (name == nullptr) return false;
-    if (std::strcmp(name, base_tier_name()) == 0) {
-        g_simd_tier.store(kTierBase, std::memory_order_relaxed);
-        return true;
-    }
-    if (std::strcmp(name, "avx2") == 0 && tier_available(kTierAvx2)) {
-        g_simd_tier.store(kTierAvx2, std::memory_order_relaxed);
+    for (int id = PTOLIB_SIMD_BASE; id <= widest_tier(); ++id) {
+        if (std::strcmp(name, tier_name(id)) != 0) continue;
+        g_simd_tier.store(id, std::memory_order_relaxed);
         return true;
     }
     return false;
+}
+
+namespace {
+
+//! A bound for values of type T that divides them as `b` does: the next T above
+//! or below it, where T cannot hold it.
+template <typename T>
+inline T bound_as(double b, bool above) {
+    T t = static_cast<T>(b);
+    const T inf = std::numeric_limits<T>::infinity();
+    if (above ? t < b : t > b) t = std::nextafter(t, above ? inf : -inf);
+    return t;
+}
+
+//! The interval test over a column, evaluated in type T. T must hold every
+//! value of the column.
+template <typename T>
+void scan_interval(const Column& c, std::size_t n, double lo, double hi, bool lo_closed,
+                   bool hi_closed, bool nan_in, std::uint64_t* words) {
+    const KernelTable<T> k = kernels_for<T>(current_tier());
+    const T low = bound_as<T>(lo, lo_closed), high = bound_as<T>(hi, !hi_closed);
+    ExprColumn ec;
+    ec.data = c.data_ptr();
+    ec.type = expr_type_of(c.type());
+    const bool in_place = c.type() == (sizeof(T) == 8 ? ColumnType::Float64 : ColumnType::Float32);
+    T values[kBlock];
+    unsigned char hits[kBlock];
+    for (std::size_t base = 0; base < n; base += kBlock) {
+        const std::size_t len = std::min(kBlock, n - base);
+        const T* v = values;
+        if (in_place) v = static_cast<const T*>(ec.data) + base;
+        else if (engine_readable(c.type())) k.load(ec, base, len, values);
+        else for (std::size_t i = 0; i < len; ++i) values[i] = static_cast<T>(c.value_at(base + i));
+        k.within(v, low, high, lo_closed, hi_closed, nan_in, hits, len);
+        k.pack(hits, len, words + base / 64);
+    }
+}
+
+}  // namespace
+
+BitMask DataStore::interval_mask(const Column& c, double lo, double hi, bool lo_closed,
+                                 bool hi_closed, bool missing_in) const {
+    BitMask m(n_rows_, false);
+    const std::size_t n = std::min(n_rows_, c.size());
+    switch (c.type()) {
+        case ColumnType::Float32: case ColumnType::Int16: case ColumnType::Int8:
+        case ColumnType::UInt16: case ColumnType::UInt8: case ColumnType::Bool:
+            scan_interval<float>(c, n, lo, hi, lo_closed, hi_closed, missing_in, m.words());
+            break;
+        default:
+            scan_interval<double>(c, n, lo, hi, lo_closed, hi_closed, missing_in, m.words());
+    }
+    if (c.has_missing()) {
+        if (missing_in) {
+            // Whatever the buffer holds for these rows, they pass.
+            BitMask missing = c.validity();
+            missing.invert();
+            m.or_with(missing);
+        } else {
+            m.and_with(c.validity());
+        }
+    }
+    return m;
 }
 
 namespace {
@@ -3576,24 +3727,125 @@ void delta_decode(unsigned char* b, std::size_t n, std::size_t width) {
         default: break;
     }
 }
+bool host_is_little_endian() {
+    const std::uint32_t one = 1;
+    unsigned char first;
+    std::memcpy(&first, &one, 1);
+    return first == 1;
+}
+
 /// Byte shuffle: all first bytes, then all second bytes, ... so a float
 /// column's sign-and-exponent bytes sit together and compress as one run.
+/// The plain loops do the elements from `i0` on.
 template <std::size_t W>
-void shuffle_t(const unsigned char* __restrict in, unsigned char* __restrict out, std::size_t count) {
+void shuffle_t(const unsigned char* __restrict in, unsigned char* __restrict out, std::size_t count,
+               std::size_t i0 = 0) {
     for (std::size_t k = 0; k < W; k++)
-        for (std::size_t i = 0; i < count; i++) out[k * count + i] = in[i * W + k];
+        for (std::size_t i = i0; i < count; i++) out[k * count + i] = in[i * W + k];
 }
 template <std::size_t W>
-void unshuffle_t(const unsigned char* __restrict in, unsigned char* __restrict out, std::size_t count) {
+void unshuffle_t(const unsigned char* __restrict in, unsigned char* __restrict out, std::size_t count,
+                 std::size_t i0 = 0) {
     for (std::size_t k = 0; k < W; k++)
-        for (std::size_t i = 0; i < count; i++) out[i * W + k] = in[k * count + i];
+        for (std::size_t i = i0; i < count; i++) out[i * W + k] = in[k * count + i];
+}
+// The floats go eight elements at a time, as a transpose of the bytes in 64-bit
+// words. No intrinsics, so it is the same code on every CPU and compiler: up to
+// six times the loops above with GCC on x86-64, three to four with clang on
+// arm64 and x86-64. Little-endian only.
+inline std::uint64_t load_word(const unsigned char* p) {
+    std::uint64_t v;
+    std::memcpy(&v, p, 8);
+    return v;
+}
+inline void store_word(unsigned char* p, std::uint64_t v) { std::memcpy(p, &v, 8); }
+/// Exchange the bits of `a` at `mask << shift` with those of `b` at `mask`.
+inline void swap_bits(std::uint64_t& a, std::uint64_t& b, unsigned shift, std::uint64_t mask) {
+    const std::uint64_t t = ((a >> shift) ^ b) & mask;
+    b ^= t;
+    a ^= t << shift;
+}
+/// Transpose the two 4 x 4 byte squares in the low and the high halves of `x`.
+inline void transpose_halves(std::uint64_t (&x)[4]) {
+    swap_bits(x[0], x[1], 8, 0x00FF00FF00FF00FFULL);
+    swap_bits(x[2], x[3], 8, 0x00FF00FF00FF00FFULL);
+    swap_bits(x[0], x[2], 16, 0x0000FFFF0000FFFFULL);
+    swap_bits(x[1], x[3], 16, 0x0000FFFF0000FFFFULL);
+}
+/// Transpose the 8 x 8 byte square of `lo` and `hi`.
+inline void transpose_square(std::uint64_t (&lo)[4], std::uint64_t (&hi)[4]) {
+    transpose_halves(lo);
+    transpose_halves(hi);
+    for (int k = 0; k < 4; k++) swap_bits(lo[k], hi[k], 32, 0x00000000FFFFFFFFULL);
+}
+void shuffle_8(const unsigned char* __restrict in, unsigned char* __restrict out, std::size_t count) {
+    std::size_t i = 0;
+    for (; i + 8 <= count; i += 8) {
+        std::uint64_t lo[4], hi[4];
+        for (std::size_t k = 0; k < 4; k++) {
+            lo[k] = load_word(in + (i + k) * 8);
+            hi[k] = load_word(in + (i + k + 4) * 8);
+        }
+        transpose_square(lo, hi);
+        for (std::size_t k = 0; k < 4; k++) {
+            store_word(out + k * count + i, lo[k]);
+            store_word(out + (k + 4) * count + i, hi[k]);
+        }
+    }
+    shuffle_t<8>(in, out, count, i);
+}
+void unshuffle_8(const unsigned char* __restrict in, unsigned char* __restrict out, std::size_t count) {
+    std::size_t i = 0;
+    for (; i + 8 <= count; i += 8) {
+        std::uint64_t lo[4], hi[4];
+        for (std::size_t k = 0; k < 4; k++) {
+            lo[k] = load_word(in + k * count + i);
+            hi[k] = load_word(in + (k + 4) * count + i);
+        }
+        transpose_square(lo, hi);
+        for (std::size_t k = 0; k < 4; k++) {
+            store_word(out + (i + k) * 8, lo[k]);
+            store_word(out + (i + k + 4) * 8, hi[k]);
+        }
+    }
+    unshuffle_t<8>(in, out, count, i);
+}
+void shuffle_4(const unsigned char* __restrict in, unsigned char* __restrict out, std::size_t count) {
+    std::size_t i = 0;
+    for (; i + 8 <= count; i += 8) {
+        std::uint64_t x[4];
+        for (std::size_t k = 0; k < 4; k++) {
+            std::uint32_t a, b;
+            std::memcpy(&a, in + (i + k) * 4, 4);
+            std::memcpy(&b, in + (i + k + 4) * 4, 4);
+            x[k] = a | (static_cast<std::uint64_t>(b) << 32);
+        }
+        transpose_halves(x);
+        for (std::size_t k = 0; k < 4; k++) store_word(out + k * count + i, x[k]);
+    }
+    shuffle_t<4>(in, out, count, i);
+}
+void unshuffle_4(const unsigned char* __restrict in, unsigned char* __restrict out, std::size_t count) {
+    std::size_t i = 0;
+    for (; i + 8 <= count; i += 8) {
+        std::uint64_t x[4];
+        for (std::size_t k = 0; k < 4; k++) x[k] = load_word(in + k * count + i);
+        transpose_halves(x);
+        for (std::size_t k = 0; k < 4; k++) {
+            const std::uint32_t a = static_cast<std::uint32_t>(x[k]);
+            const std::uint32_t b = static_cast<std::uint32_t>(x[k] >> 32);
+            std::memcpy(out + (i + k) * 4, &a, 4);
+            std::memcpy(out + (i + k + 4) * 4, &b, 4);
+        }
+    }
+    unshuffle_t<4>(in, out, count, i);
 }
 void shuffle(const unsigned char* in, unsigned char* out, std::size_t n, std::size_t width) {
     const std::size_t count = n / width;
     switch (width) {
         case 2: shuffle_t<2>(in, out, count); break;
-        case 4: shuffle_t<4>(in, out, count); break;
-        case 8: shuffle_t<8>(in, out, count); break;
+        case 4: host_is_little_endian() ? shuffle_4(in, out, count) : shuffle_t<4>(in, out, count); break;
+        case 8: host_is_little_endian() ? shuffle_8(in, out, count) : shuffle_t<8>(in, out, count); break;
         default: std::memcpy(out, in, count * width); break;
     }
     std::memcpy(out + count * width, in + count * width, n - count * width);
@@ -3602,21 +3854,14 @@ void unshuffle(const unsigned char* in, unsigned char* out, std::size_t n, std::
     const std::size_t count = n / width;
     switch (width) {
         case 2: unshuffle_t<2>(in, out, count); break;
-        case 4: unshuffle_t<4>(in, out, count); break;
-        case 8: unshuffle_t<8>(in, out, count); break;
+        case 4: host_is_little_endian() ? unshuffle_4(in, out, count) : unshuffle_t<4>(in, out, count); break;
+        case 8: host_is_little_endian() ? unshuffle_8(in, out, count) : unshuffle_t<8>(in, out, count); break;
         default: std::memcpy(out, in, count * width); break;
     }
     std::memcpy(out + count * width, in + count * width, n - count * width);
 }
 const std::size_t kMagicBytes = 8;
 const std::size_t kHeaderBytes = 48;
-
-bool host_is_little_endian() {
-    const std::uint32_t one = 1;
-    unsigned char first;
-    std::memcpy(&first, &one, 1);
-    return first == 1;
-}
 
 /// FNV-1a over the directory. Not a cryptographic claim -- it is there to catch
 /// a file that was cut short or scribbled on, which is what actually happens.

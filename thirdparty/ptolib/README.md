@@ -113,11 +113,18 @@ destination, close it, then atomically replace the destination. The standalone
 
 ## Performance
 
-The expression engine evaluates gates a 512-row block at a time straight into
-packed bits, in the widest SIMD tier the CPU has: **AVX2** on x86-64 (selected
-at run time; the core is compiled for the SSE2 baseline and carries the AVX2
-kernels beside it), **NEON** on aarch64, plain vectorised loops elsewhere.
-`pto::simd_tier()` reports the tier in use; every tier produces the same bits.
+The expression engine and the range selectors evaluate a 512-row block at a time
+straight into packed bits, in the widest SIMD tier the CPU has: **AVX-512**,
+**AVX2** or **AVX** on x86-64 (selected at run time; the core is compiled for the
+SSE2 baseline and carries these kernels beside it), **NEON** on aarch64, plain
+vectorised loops elsewhere. The kernels are plain C++ loops, written once and
+compiled once per tier. `pto::simd_tier()` reports the tier in use,
+`pto::set_simd_tier()` forces one; every tier produces the same bits.
+
+The wider tiers need GCC or Clang. MSVC cannot compile a function for another
+instruction set than its file, so Windows builds with it run SSE2, or what
+`/arch:AVX2` sets for the whole library. macOS stops at AVX2.
+
 `ptobench` is the scoreboard, and `.benchmarks/` keeps the numbers a change is
 judged against:
 
@@ -295,7 +302,7 @@ The tests are plain C++ programs plus a pytest file for the CLI
 | `test_container` | the container: create, add, update in place, relocate, remove, tags, annotations, cues, index generations, capacity refusal, compaction, a reader during commits, a writer killed at any moment, one-index and two-index golden files |
 | `test_datastore` | the table: columns, masks, groups, selections, the expression engine |
 | `test_store_file` | the `.dstore` encoding: round trips, partial reads, version 1-3 golden files |
-| `test_simd` | every SIMD tier the machine has gives the same bits as the base tier |
+| `test_simd` | every SIMD tier the machine has gives the same bits as a scalar loop, for expressions and selectors |
 | `test_codec` | codec capabilities, coded objects, and version 4 stores: round trips, partial reads, disabled/reader-only refusals, and bundled Brotli parity |
 | `test_codec_stream` | valid and truncated Zstandard streams without a known decoded size |
 | `tests/test_amalgamation.py --compile` | deterministic artifact generation, source preservation, and C++14 full, reader-only, disabled, and LZ4-only builds |
@@ -304,11 +311,11 @@ The tests are plain C++ programs plus a pytest file for the CLI
 | `test_conformance` (in `python/tests`) | the two implementations do not diverge: `pto dump` and `ptolib.dump` produce the same document for every file in a corpus written by both, the canonical raw table is byte-identical from both writers, and each reads and edits the other's containers. The corpus uses only the codecs both sides have (`pto codecs`) |
 
 CI (GitHub Actions, `.github/workflows/ci.yml`) builds and tests bundled codecs
-on Linux (GCC and Clang), macOS (arm64), and Windows (MSVC, SSE2 and AVX2
-baselines). Additional Linux builds exercise system, disabled, and decoder-only
+on Linux (GCC and Clang), macOS (arm64 and x86_64), and Windows (MSVC, SSE2 and
+AVX2 baselines). Additional Linux builds exercise system, disabled, and decoder-only
 codec configurations. The suite also covers sanitizers, C++14 declarations and
 core implementation with warnings as errors, generated artifact consumers, the
-installed C++14 package, AVX2 kernel presence, SWIG parsing, and Doxygen. Tagged
+installed C++14 package, AVX2 and AVX-512 kernel presence, SWIG parsing, and Doxygen. Tagged
 releases include the modular source package, optional single-header artifact,
 and tool binaries.
 
