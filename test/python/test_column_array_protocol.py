@@ -164,10 +164,15 @@ def test_indexing_a_text_column_does_not_decode_it():
     s.add("label", np.array(["m%03d" % (i % 5) for i in range(n)], dtype=object))
     c = s["label"]
 
-    start = time.perf_counter()
-    for i in range(500):
-        c[i]
-    protocol = time.perf_counter() - start
+    # The best of ten rounds: one pause of a busy machine (38 ms were seen) is
+    # longer than all 500 accesses together.
+    rounds = []
+    for _ in range(10):
+        start = time.perf_counter()
+        for i in range(500):
+            c[i]
+        rounds.append(time.perf_counter() - start)
+    protocol = min(rounds)
 
     start = time.perf_counter()
     for i in range(20):
