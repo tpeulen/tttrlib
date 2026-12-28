@@ -1,5 +1,6 @@
 """The PTO.MFDB layer over PtoFile: tags, lineage, verified blobs, lock, interleave."""
 import importlib.util
+import os
 import subprocess
 import sys
 
@@ -58,18 +59,17 @@ def test_a_corrupted_blob_is_refused(tmp_path):
     assert tttrlib.pto_read_blob(f, uid, verify=False) == b"abd"
 
 
-@pytest.mark.skipif(importlib.util.find_spec("fcntl") is None,
-                    reason="no fcntl (Windows): PtoWriteLock is best effort and does not lock")
 def test_a_second_writer_is_told_who_holds_the_lock(tmp_path):
     path = str(tmp_path / "m.pto")
     with tttrlib.PtoWriteLock(path):
-        with pytest.raises(tttrlib.PtoLockedError, match="open for writing"):
+        with pytest.raises(tttrlib.PtoLockedError, match=f"open for writing by pid {os.getpid()}"):
             tttrlib.PtoWriteLock(path).acquire()
     tttrlib.PtoWriteLock(path).acquire().release()
+    assert os.listdir(tmp_path) == []
 
 
 @pytest.mark.skipif(importlib.util.find_spec("fcntl") is None,
-                    reason="no fcntl (Windows): PtoWriteLock is best effort and does not lock")
+                    reason="Windows removes no file that is open, so this cannot happen there")
 def test_a_lock_on_the_file_of_a_writer_that_ended_is_not_a_lock(tmp_path, monkeypatch):
     """The second writer opens the lock file; before it locks, the first ends and a third begins.
     The second would then hold a deleted file, and write at the same time as the third."""
@@ -93,8 +93,28 @@ def test_a_lock_on_the_file_of_a_writer_that_ended_is_not_a_lock(tmp_path, monke
     second.acquire().release()
 
 
-@pytest.mark.skipif(importlib.util.find_spec("fcntl") is None,
-                    reason="no fcntl (Windows): PtoWriteLock is best effort and does not lock")
+def test_another_process_is_refused_until_the_first_is_done(tmp_path):
+    path = str(tmp_path / "m.pto")
+    code = """
+import sys, tttrlib
+try:
+    tttrlib.PtoWriteLock(sys.argv[1]).acquire().release()
+    print("locked")
+except tttrlib.PtoLockedError as exc:
+    print(exc)
+"""
+
+    def other_process():
+        run = subprocess.run([sys.executable, "-c", code, path], capture_output=True, text=True,
+                             timeout=120, check=True)
+        return run.stdout.strip()
+
+    with tttrlib.PtoWriteLock(path):
+        assert f"is open for writing by pid {os.getpid()}." in other_process()
+    assert other_process() == "locked"
+    assert os.listdir(tmp_path) == []
+
+
 def test_no_write_is_lost_between_processes(tmp_path):
     """Four processes add to one number under the lock; every addition is there at the end."""
     path = tmp_path / "count"

@@ -21,6 +21,9 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+- **Fixed: on Windows nothing kept two writers apart** (`PtoWriteLock`). Without `fcntl` the lock did
+  nothing, so two programs could write one `.pto` file at the same time and the last one won. A second
+  writer is now refused there too, and told which process has the file.
 - **Fixed: the conda packages called themselves version 0.0.0.** An installation by CMake wrote no
   package information, so `tttrlib.__version__` was "0.0.0" there, also in the `software` entry of the
   analyses it stored, and `pip` took tttrlib for missing. The wheels were not affected.

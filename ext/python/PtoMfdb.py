@@ -176,14 +176,45 @@ class PtoLockedError(RuntimeError):
     """Another process holds the container open for writing."""
 
 
+def _lock_file(handle, lock=True):
+    """Lock an open file for this handle alone, without waiting, or unlock it.
+
+    :returns: False where there is nothing to lock with.
+    :raises OSError: ``EACCES``, ``EAGAIN`` or ``EWOULDBLOCK`` if it is locked.
+    """
+    import os
+    fd = handle.fileno()
+    try:
+        import fcntl
+    except ImportError:
+        pass
+    else:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB if lock else fcntl.LOCK_UN)
+        return True
+    try:
+        import msvcrt
+    except ImportError:
+        return False
+    # Windows keeps others from reading the locked bytes, so one far behind the
+    # text is locked. The position is put back: Python's file does not see it move.
+    before = os.lseek(fd, 0, os.SEEK_CUR)
+    os.lseek(fd, 1 << 30, os.SEEK_SET)
+    try:
+        msvcrt.locking(fd, msvcrt.LK_NBLCK if lock else msvcrt.LK_UNLCK, 1)
+    finally:
+        os.lseek(fd, before, os.SEEK_SET)
+    return True
+
+
 class PtoWriteLock:
-    """One writer per container, across processes: an advisory ``flock``.
+    """One writer per container, across processes: an advisory ``flock``
+    (on Windows a locked byte).
 
     On a ``<container>.lock`` sidecar rather than the container, which the
     writer replaces underneath. Fails at once instead of waiting -- a writer
     that blocks looks like one that hung. Best effort where there is nothing to
-    lock with (no ``fcntl``, an unwritable directory, a filesystem without
-    ``flock`` such as a browser's): the write goes ahead unlocked.
+    lock with (an unwritable directory, a filesystem without ``flock`` such as a
+    browser's): the write goes ahead unlocked.
     """
 
     SUFFIX = ".lock"
@@ -196,17 +227,16 @@ class PtoWriteLock:
         """Take the lock. :raises PtoLockedError: if another process has it."""
         import errno
         import os
-        try:
-            import fcntl
-        except ImportError:
-            return self
         for tries_left in range(99, -1, -1):
             try:
                 handle = open(self.path, "a+", encoding="utf-8")
             except OSError:
                 return self
             try:
-                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                if not _lock_file(handle):
+                    handle.close()
+                    self._remove()
+                    return self
             except OSError as exc:
                 if exc.errno not in (errno.EAGAIN, errno.EWOULDBLOCK, errno.EACCES):
                     handle.close()
@@ -240,18 +270,29 @@ class PtoWriteLock:
         if handle is None:
             return
         # Removed while it is still locked. The other way round, the next writer
-        # could have locked this file, and lose it here to the one after.
-        with contextlib.suppress(OSError):
-            os.remove(self.path)
+        # could have locked this file, and lose it here to the one after. Windows
+        # removes no open file: not this one before it is closed, and not the
+        # next writer's either.
+        if os.name != "nt":
+            self._remove()
         with contextlib.suppress(Exception):
-            import fcntl
-            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+            _lock_file(handle, lock=False)
         with contextlib.suppress(OSError):
             handle.close()
+        if os.name == "nt":
+            self._remove()
+
+    def _remove(self):
+        import contextlib
+        import os
+        with contextlib.suppress(OSError):
+            os.remove(self.path)
 
     def _is_at_path(self, handle):
         """Whether the open file is the one that ``self.path`` names now."""
         import os
+        if os.name == "nt":  # an open file cannot be removed there
+            return True
         try:
             return os.path.samestat(os.fstat(handle.fileno()), os.stat(self.path))
         except OSError:
