@@ -1,5 +1,22 @@
 # Bundle update log
 
+## 2026-12-28 -- fit_start and fit_stop are used
+
+- They stood in the setup of fit23 to fit26 and photonmle and were never read (photonmle read slot 10, which the setup
+  does not have; the field is slot 8). `DecayFitProblem.fit_start/fit_stop` reached only `fit_nexp` (the start) and the
+  score of one-channel fits, which was then normalised with the counts of the whole axis.
+- `include/FitRange.h`: slots by name, the range, an error when no channel is left. `InRange` in
+  `DecayFitModelMle.cpp` hands counts and background of the range to the kernels, which normalise the signal over it.
+- Chosen: shares (gamma, A2, offset) are those of the photons in the range, as in `conditional_window` of `PhotonMLE`;
+  2I* per fitted channel; model 0 outside, as in the tail fit and after the first period.
+- The tail fit of `fit_nexp` through `DecayFit2` reported 2I* = inf when there were photons before the tail: it
+  compared them with a model of 0. Now the range is counted.
+- Open: `PhotonMLE` returns 0.001 ns when the pulse lies late in the fit range or after it. It takes its start from the
+  mean arrival time as if that always fell with the lifetime.
+- Not changed: `BurstPipeline` and `StreamingBurstAnalyzer` empty the channels before `fit_start` of a fit entry and
+  cut at `fit_stop`, but do not tell the model. Put `fit_start` into the `setup` of the entry as well.
+- `test/python/decayfit/test_fit_range.py`.
+
 ## 2026-12-28 -- a response whose only light is in channel 0 is no response
 
 - The kernels stay as they are. The fits call `modules/spectroscopy/decay/include/FitConvolution.h` in their place:

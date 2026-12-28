@@ -118,7 +118,11 @@ public:
     std::vector<double> setup;
 
     /*!
-     * First bin of each channel included in the objective.
+     * First bin of each channel that is compared with the data (FitRange.h).
+     *
+     * The setup of a model has the same two fields; the narrower range holds.
+     * Counts, signal and background are those of the range, the response is still
+     * convolved over all bins, and `model` is zero outside.
      *
      * One concept replacing three that meant almost the same thing: fit23's
      * `convolution_stop` buried in `corrections`, `DecayFitNExp`'s `tail_start`,
@@ -141,7 +145,7 @@ public:
     double background_count = 0.0;
 
     /*!
-     * One past the last bin of each channel included in the objective; negative
+     * One past the last bin of each channel that is compared with the data; negative
      * means "to the end of the channel".
      */
     int fit_stop = -1;

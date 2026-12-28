@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "DecayFit23.h"
 #include "FitConvolution.h"
+#include "DecayFitInRange.h"
 #include "Verbose.h"
 #include "Dual.h"
 #include "GradVec.h"
@@ -369,7 +370,7 @@ T decay23_cost(const T param[4], bool fixedrho,
                double Sp, double Ss, double Bp, double Bs,
                const int* counts, const double* irf, const double* bg,
                int Nchannels, double dt, const double* corrections,
-               bool softbifl, double B, double mu = 0.0) {
+               bool softbifl, double B, double mu, const FitRange &range) {
     const T tau = soft_floor_ad(param[0], kMinTau);
     const T gamma = clamp_value_ad(param[1], kMinGamma, kMaxGamma);
     const T r0 = param[2];
@@ -404,6 +405,7 @@ T decay23_cost(const T param[4], bool fixedrho,
     fit_fconv_per_cs_ad(model.data(), x_vv, irf, 2, Nchannels, period, conv_stop, dt);
     fit_fconv_per_cs_ad(model.data() + Nchannels, x_vh, irf + Nchannels, 2,
                         Nchannels, period, conv_stop, dt);
+    clear_outside(model.data(), Nchannels, range);
 
     T sum_m(0.);
     for (int i = 0; i < 2 * Nchannels; i++) sum_m += model[i];
@@ -459,7 +461,7 @@ double decay23_gradient_n(double* x, double* grad_out, void* pv) {
             xd, fit_settings.fixedrho != 0,
             fit_signals.Sp, fit_signals.Ss, fit_signals.Bp, fit_signals.Bs,
             p->counts, irf, bg, Nchannels, p->dt, corrections,
-            fit_settings.softbifl != 0, fit_signals.B, background_count_of(p));
+            fit_settings.softbifl != 0, fit_signals.B, background_count_of(p), p->fitted());
 
     for (int j = 0; j < 4; ++j) grad_out[j] = j < N ? r.grad[j] : 0.;
     return r.val;
@@ -536,14 +538,22 @@ if (is_verbose()) {
 }
 }
 
-int DecayFit23::modelf(
+int DecayFit23::modelf(double *param, double *irf, double *bg, int Nchannels, double dt,
+                       double *corrections, double *mfunction) {
+    return modelf23_in_range(param, irf, bg, Nchannels, dt, corrections, mfunction,
+                             FitRange{0, Nchannels});
+}
+
+
+int modelf23_in_range(
         double *param,            // here: [tau gamma r0 rho]
         double *irf,
         double *bg,
         int Nchannels,
         double dt,                // time per channel
         double *corrections,      // [period g l1 l2]
-        double *mfunction)        // out: model function in Jordi-girl format
+        double *mfunction,        // out: model function in Jordi-girl format
+        const FitRange &range)    // the signal is normalised over it, and 0 outside
 {
     (void)dt; // parameter kept for API compatibility
     fit_signals.corrections = &fit_corrections;
@@ -574,6 +584,7 @@ int DecayFit23::modelf(
     fit_fconv_per_cs_2ch(
             mfunction, mfunction + Nchannels, x_vv, x_vh, irf, irf + Nchannels,
             2, Nchannels, fit_corrections.period, fit_corrections.convolution_stop, dt);
+    clear_outside(mfunction, Nchannels, range);
 
     /// add background
     //
@@ -637,7 +648,7 @@ double DecayFit23::targetf(double *x, void *pv) {
             fit_signals.compute_signal_and_background(expdata, bg, Nchannels);
     }
 
-    DecayFit23::modelf(xm, irf, bg, Nchannels, p->dt, corrections, M);
+    modelf23_in_range(xm, irf, bg, Nchannels, p->dt, corrections, M, p->fitted());
     fit_signals.normM(M, 1., Nchannels);
     // p->objective carries the registry objective (0 poisson, 1 p2s, 2 neyman,
     // 3 gehrels); the legacy p2s flag in x[5] maps onto 1 for direct callers.
@@ -926,7 +937,8 @@ bool DecayFit23::fit_tau_only_unpolarized_row(
     // O(1). Any case where the generic Wcm threshold could matter falls back
     // to the convolution below.
     int delta_bin = -1;
-    bool delta_irf = g > 0.0 && p->dt > 0.0 &&
+    const FitRange range = p->fitted();
+    bool delta_irf = g > 0.0 && p->dt > 0.0 && range.is_whole(n_channels) &&
                      static_cast<int>(corrections[4]) == n_channels - 1 &&
                      corrections[0] == n_channels * p->dt;
     if (delta_irf) {
@@ -1023,6 +1035,8 @@ bool DecayFit23::fit_tau_only_unpolarized_row(
         double spectrum[2] = {1.0, std::max(tau, kMinTau)};
         fit_fconv_per_cs(model, spectrum, irf, 1, n_channels,
                          corrections[0], static_cast<int>(corrections[4]), p->dt);
+        for (int i = 0; i < n_channels; ++i)
+            if (i < range.first || i >= range.last) model[i] = 0.0;
 
         double sum_q = 0.0;
         for (int i = 0; i < n_channels; ++i) sum_q += model[i];

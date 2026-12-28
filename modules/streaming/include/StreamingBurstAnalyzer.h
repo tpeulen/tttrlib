@@ -270,12 +270,10 @@ public:
         m.n_hist = cfg.value("n", static_cast<int>(cfg.at("irf").size() / 2));
         if (m.n_hist <= 0) throw std::invalid_argument("StreamingBurstAnalyzer: invalid PhotonMLE histogram size");
         m.shift = cfg.value("shift", 0);
-        const int nf = static_cast<int>(cfg.at("irf").size() / 2);
-        const int fit_start = cfg.value("fit_start", 0), fit_stop = cfg.value("fit_stop", nf);
-        const int sb = cfg.value("sb", 0), eb = cfg.value("eb", nf);
-        const int vsb = cfg.value("vh_sb", sb), veb = cfg.value("vh_eb", eb);
-        m.lo[0] = std::max({0, sb, fit_start}); m.hi[0] = std::min({nf, eb, fit_stop});
-        m.lo[1] = std::max({0, vsb, fit_start}); m.hi[1] = std::min({nf, veb, fit_stop});
+        // the windows as the model has read them, from the entry or from its setup vector
+        const nlohmann::json info = nlohmann::json::parse(m.model->info_json());
+        m.lo[0] = info.at("window_vv").at(0).get<int>(); m.hi[0] = info.at("window_vv").at(1).get<int>();
+        m.lo[1] = info.at("window_vh").at(0).get<int>(); m.hi[1] = info.at("window_vh").at(1).get<int>();
         m.mirror = cfg.value("mirror", false);
         if (m.duration && !detectors_[d].ranges.empty())
             throw std::invalid_argument("StreamingBurstAnalyzer: duration likelihood with detector gates is not yet supported online");

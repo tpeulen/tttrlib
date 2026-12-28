@@ -4,6 +4,7 @@
 #include "DampedNewton.h"
 #include "DecayConvolution.h"
 #include "FitConvolution.h"
+#include "FitRange.h"
 #include "DecayStatistics.h"
 #include "DecayFit.h"
 #include "Dual.h"
@@ -392,7 +393,9 @@ struct PhotonMLE::Impl {
 
 void PhotonMLE::Impl::configure(const json &j) {
     polarization_resolved = j.value("polarization_resolved", true);
-    std::vector<double> setup = j.value("setup", std::vector<double>());
+    // `setup` is the mle setup block; a named entry of the configuration goes first
+    const std::vector<double> setup = j.value("setup", std::vector<double>());
+    auto slot = [&](int s, double fallback) { return setup_at(setup, s, fallback); };
     const std::string convolution_mode = j.value("convolution_mode", std::string("continuous"));
     if (convolution_mode != "continuous" && convolution_mode != "fit23")
         throw std::invalid_argument("PhotonMLE: convolution_mode must be continuous or fit23");
@@ -402,14 +405,14 @@ void PhotonMLE::Impl::configure(const json &j) {
         throw std::invalid_argument("PhotonMLE: fit_mode must be photon or fit23");
     fit23_fitting = fit_mode == "fit23";
     if (fit23_fitting) fit23_discrete = true;
-    soft_bifl = j.value("soft_bifl", setup.size() > 6 ? setup[6] != 0 : false);
-    fit_objective = j.value("objective_code", setup.size() > 7 ? static_cast<int>(setup[7]) : 0);
+    soft_bifl = j.value("soft_bifl", slot(mle_setup::kSoftBifl, 0.0) != 0.0);
+    fit_objective = j.value("objective_code", static_cast<int>(slot(mle_setup::kObjective, 0.0)));
     if (fit_objective < 0 || fit_objective > 3) throw std::invalid_argument("PhotonMLE: invalid objective code");
-    dt = j.value("dt", setup.empty() ? 1.0 : setup[0]);
-    period = j.value("period", setup.size() > 1 ? setup[1] : 0.0);
-    g = j.value("g", setup.size() > 2 ? setup[2] : 1.0);
-    l1 = j.value("l1", setup.size() > 3 ? setup[3] : 0.0);
-    l2 = j.value("l2", setup.size() > 4 ? setup[4] : 0.0);
+    dt = j.value("dt", slot(mle_setup::kDt, 1.0));
+    period = j.value("period", slot(mle_setup::kPeriod, 0.0));
+    g = j.value("g", slot(mle_setup::kGFactor, 1.0));
+    l1 = j.value("l1", slot(mle_setup::kL1, 0.0));
+    l2 = j.value("l2", slot(mle_setup::kL2, 0.0));
     binning = std::max(1, j.value("binning", 1));
     std::vector<double> ir = j.value("irf", std::vector<double>());
     std::vector<double> bk = j.value("background", std::vector<double>());
@@ -436,7 +439,7 @@ void PhotonMLE::Impl::configure(const json &j) {
             bg[0][i] = bg[1][i] = 0.5 * (bg[0][i] + bg[1][i]);
         }
     }
-    const int conv_stop = j.value("convolution_stop", setup.size() > 5 ? static_cast<int>(setup[5]) : -1);
+    const int conv_stop = j.value("convolution_stop", static_cast<int>(slot(mle_setup::kConvolutionStop, -1.0)));
     convolution_stop = conv_stop < 0 ? nf - 1 : std::min(conv_stop, nf - 1);
     if (!fit23_discrete && conv_stop >= 0 && conv_stop + 1 < nf)
         for (int p = 0; p < 2; ++p) std::fill(irf[p].begin() + conv_stop + 1, irf[p].end(), 0.0);
@@ -446,7 +449,9 @@ void PhotonMLE::Impl::configure(const json &j) {
     if (nf * dt > period * (1 + 1e-9) + 1e-12)
         throw std::invalid_argument("PhotonMLE: the IRF covers more than one period");
     if (!(g > 0)) throw std::invalid_argument("PhotonMLE: g must be > 0");
-    const int fit_start = j.value("fit_start", 0), fit_stop = j.value("fit_stop", nf);
+    const int setup_stop = static_cast<int>(slot(mle_setup::kFitStop, -1.0));
+    const int fit_start = j.value("fit_start", static_cast<int>(slot(mle_setup::kFitStart, 0.0)));
+    const int fit_stop = j.value("fit_stop", setup_stop < 0 ? nf : setup_stop);
     const int sb = j.value("sb", 0), eb = j.value("eb", nf);
     const int vsb = j.value("vh_sb", sb), veb = j.value("vh_eb", eb);
     w0[0] = std::max({0, sb, fit_start}); w1[0] = std::min({nf, eb, fit_stop});

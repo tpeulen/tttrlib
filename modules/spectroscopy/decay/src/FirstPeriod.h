@@ -58,7 +58,8 @@ inline std::vector<double> with_block_size(const std::vector<double> &v, int fro
 /*!
  * \brief Fits a decay without photons after the first period as the decay cut there.
  *
- * \tparam Model a decay model with `period()` and `channel_width(problem)`.
+ * \tparam Model a decay model with `period()`, `channel_width(problem)` and
+ * `range_of(problem)`, the channels its setup and the problem leave to be fitted.
  * The model curve is zero in the channels that are left out.
  */
 template <class Model>
@@ -66,7 +67,7 @@ class FirstPeriodOnly final : public Model {
     /*! Bins to keep, or `n_bins` when the whole axis is to be used. */
     int bins_to_use(const DecayFitProblem &p) const {
         const int n = first_period_bins(this->period(), this->channel_width(p), p.n_bins);
-        return n < p.n_bins && p.start_bin() < n && empty_after(p.data, p.n_bins, n) ? n : p.n_bins;
+        return n < p.n_bins && this->range_of(p).first < n && empty_after(p.data, p.n_bins, n) ? n : p.n_bins;
     }
     static DecayFitProblem cut(const DecayFitProblem &p, int n) {
         DecayFitProblem q = p;

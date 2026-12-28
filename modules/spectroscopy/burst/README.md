@@ -11,7 +11,10 @@ native-bin emissions match `DecayFit2("fit23").model_curve`; its standalone
 optimizer and the grouped P+2S objective remain distinct fitting procedures.
 For a fit over a restricted micro-time window, set `conditional_window: true`
 to normalize both signal and background over the retained bins. Gamma then
-describes the background fraction within that window. ChiSurf's PhotonMLE
+describes the background fraction within that window. The window is `fit_start` and
+`fit_stop` of the configuration, or of the `mle` setup vector handed over as `setup`;
+`DecayFit2("photonmle")` takes it from its setup and from the problem and always
+normalizes over it. ChiSurf's PhotonMLE
 burst path uses this option; the default full-range emission convention is
 retained for compatibility with existing fit23 and BurstML callers.
 

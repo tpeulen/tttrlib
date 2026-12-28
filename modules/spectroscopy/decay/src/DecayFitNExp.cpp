@@ -126,6 +126,11 @@ std::vector<double> pooled_counts(const std::vector<double>& data,
     return pooled;
 }
 
+/// One past the last channel that is compared with the data.
+int fitted_bins(const DecayFitNExpOptions& options, int n_bins) {
+    return options.fit_stop < 0 ? n_bins : std::min(options.fit_stop, n_bins);
+}
+
 std::vector<double> convolved_component(double tau,
                                         const std::vector<double>& irf,
                                         const DecayFitNExpOptions& options) {
@@ -135,7 +140,7 @@ std::vector<double> convolved_component(double tau,
     if (options.tail_start >= 0) {
         std::vector<double> component(irf.size(), 0.0);
         const int t0 = std::min(options.tail_start, n_bins - 1);
-        for (int i = t0; i < n_bins; ++i)
+        for (int i = t0; i < fitted_bins(options, n_bins); ++i)
             component[i] = std::exp(-static_cast<double>(i - t0) * options.dt / tau);
         normalize_probability(component, "tail exponential");
         return component;
@@ -152,6 +157,7 @@ std::vector<double> convolved_component(double tau,
     double spectrum[2] = {1.0, tau};
     fit_fconv_per_cs(component.data(), spectrum, irf.data(), 1, n_bins,
                      period, convolution_stop, options.dt);
+    std::fill(component.begin() + fitted_bins(options, n_bins), component.end(), 0.0);
     normalize_probability(component, "reconvolved exponential");
     return component;
 }
@@ -281,7 +287,7 @@ void fill_component(double* out, int n_bins, double tau,
     if (options.tail_start >= 0) {
         std::fill(out, out + n_bins, 0.0);
         const int t0 = std::min(options.tail_start, n_bins - 1);
-        for (int i = t0; i < n_bins; ++i)
+        for (int i = t0; i < fitted_bins(options, n_bins); ++i)
             out[i] = std::exp(-static_cast<double>(i - t0) * options.dt / tau);
     } else {
         const double period = options.period > 0.0
@@ -293,6 +299,7 @@ void fill_component(double* out, int n_bins, double tau,
         std::fill(out, out + n_bins, 0.0);
         double spectrum[2] = {1.0, tau};
         fit_fconv_per_cs(out, spectrum, irf, 1, n_bins, period, convolution_stop, options.dt);
+        std::fill(out + fitted_bins(options, n_bins), out + n_bins, 0.0);
     }
     // inline normalization (convolution of positive IRF with positive tau
     // is always finite for validated inputs)
@@ -667,7 +674,7 @@ void fill_component_ad(T* out, int n_bins, const T& tau, const double* irf,
         for (int i = 0; i < n_bins; ++i) out[i] = T(0.0);
         const int t0 = std::min(options.tail_start, n_bins - 1);
         using std::exp;
-        for (int i = t0; i < n_bins; ++i)
+        for (int i = t0; i < fitted_bins(options, n_bins); ++i)
             out[i] = exp(-static_cast<double>(i - t0) * options.dt / tau);
     } else {
         const double period = options.period > 0.0
@@ -678,6 +685,7 @@ void fill_component_ad(T* out, int n_bins, const T& tau, const double* irf,
                                   : std::min(options.convolution_stop, n_bins - 1);
         T spectrum[2] = {T(1.0), tau};
         fit_fconv_per_cs_ad(out, spectrum, irf, 1, n_bins, period, conv_stop, options.dt);
+        for (int i = fitted_bins(options, n_bins); i < n_bins; ++i) out[i] = T(0.0);
     }
     T sum(0.0);
     for (int i = 0; i < n_bins; ++i) {
@@ -811,6 +819,8 @@ void validate_options(const DecayFitNExpOptions& options) {
         !std::isfinite(options.em_tolerance) ||
         options.max_outer_iterations < 1 || options.max_em_iterations < 1)
         throw std::invalid_argument("iteration limits and tolerances are invalid");
+    if (options.fit_stop >= 0 && options.fit_stop <= std::max(0, options.tail_start))
+        throw std::invalid_argument("fit_stop must be greater than 0 and than tail_start");
 }
 
 } // namespace
@@ -891,6 +901,8 @@ DecayFitNExpResult DecayFitNExp::fit(
             const auto end = std::min<std::size_t>(options.tail_start, background_probability.size());
             std::fill(background_probability.begin(), background_probability.begin() + end, 0.0);
         }
+        std::fill(background_probability.begin() + fitted_bins(options, n_bins),
+                  background_probability.end(), 0.0);
         const double area = std::accumulate(background_probability.begin(),
                                             background_probability.end(), 0.0);
         if (area > 0.0) normalize_probability(background_probability, "background");
@@ -920,6 +932,7 @@ DecayFitNExpResult DecayFitNExp::fit(
                                      static_cast<int>(counts.size()));
         for (int i = 0; i < t0; ++i) counts[i] = 0.0;
     }
+    std::fill(counts.begin() + fitted_bins(options, n_bins), counts.end(), 0.0);
     const double photons = std::accumulate(counts.begin(), counts.end(), 0.0);
     if (!(photons > 0.0) || !std::isfinite(photons))
         throw std::invalid_argument(
@@ -1022,7 +1035,7 @@ DecayFitNExpResult DecayFitNExp::fit(
             const auto first = std::min<std::size_t>(
                     std::max(0, options.tail_start), irf.size());
             const double vv_total = std::accumulate(
-                    data.begin() + first, data.begin() + irf.size(), 0.0);
+                    data.begin() + first, data.begin() + fitted_bins(options, n_bins), 0.0);
             const double vh_total = photons - vv_total;
             for (std::size_t i = 0; i < irf.size(); ++i) {
                 result.model[i] = vv_total * profile.probability[i];

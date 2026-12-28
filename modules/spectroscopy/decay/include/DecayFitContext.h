@@ -34,6 +34,7 @@
 #define TTTRLIB_DECAYFITCONTEXT_H
 
 #include "DecayFitProblem.h"
+#include "FitRange.h"
 
 /*! \brief Borrowed pointers the MLE decay-model objective needs; owns nothing. */
 struct DecayFitContext {
@@ -58,6 +59,16 @@ struct DecayFitContext {
 
     /*! Micro-time bin width. */
     double dt = 1.0;
+
+    /*!
+     * \brief Channels of each polarisation that are compared; empty means all.
+     *
+     * Counts and background are already those of the range (InRange in
+     * DecayFitModelMle.cpp); the kernels only have to leave the rest of the
+     * convolved signal out before they normalise it.
+     */
+    FitRange range;
+    FitRange fitted() const { return range.width() > 0 ? range : FitRange{0, n_bins}; }
 
     /*!
      * \brief Optional hard bounds per parameter, borrowed; may be null.

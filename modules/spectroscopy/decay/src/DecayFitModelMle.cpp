@@ -31,41 +31,16 @@
 #include "DecayFit25.h"
 #include "DecayFit26.h"
 #include "DecayFitModel.h"
+#include "DecayFitInRange.h"
 #include "FirstPeriod.h"
+#include "FitRange.h"
 
 namespace {
 
-/*!
- * \brief Slots of the shared `fit2x` setup block.
- *
- * Must match the declaration order of the `fit_setup/fit2x` entry registered
- * at the end of this file (kMleSetupEntry),
- * which is what the flattening rule makes normative. A test compares the two so
- * a reordering of the JSON cannot silently mean something else here.
- */
-enum MleSetup {
-    kDt = 0,
-    kPeriod,
-    kGFactor,
-    kL1,
-    kL2,
-    kConvolutionStop,
-    kSoftBifl,
-    kObjective,
-    kFitStart,
-    kFitStop,
-    kMleSetupSize
-};
+using namespace mle_setup;
 
 /*! Objective indices, in the declared order of the `objective` category. */
 enum Objective { kPoissonMle = 0, kP2sMle, kNeymanLsq, kGehrelsLsq };
-
-/*! Read setup slot \p slot, or \p fallback when the vector is short. */
-double setup_at(const std::vector<double> &setup, int slot, double fallback) {
-    if (slot < 0 || static_cast<std::size_t>(slot) >= setup.size()) return fallback;
-    const double v = setup[static_cast<std::size_t>(slot)];
-    return std::isfinite(v) ? v : fallback;
-}
 
 
 /*!
@@ -139,6 +114,7 @@ public:
         ctx.n_bins = problem.n_bins;
         ctx.dt = setup_at(setup_, kDt, problem.dt);
         problem.dt = ctx.dt;
+        ctx.range = range_of(problem);
     }
 
     /*!
@@ -205,6 +181,70 @@ public:
     /*! What FirstPeriodOnly asks a model for. */
     double period() const { return setup_at(setup_, kPeriod, 0.0); }
     double channel_width(const DecayFitProblem &p) const { return setup_at(setup_, kDt, p.dt); }
+
+    /*! The channels that are compared: what the setup and the problem both allow. */
+    FitRange range_of(const DecayFitProblem &p) const {
+        return fit_range(p, setup_at(setup_, kFitStart, 0.0), setup_at(setup_, kFitStop, -1.0));
+    }
+
+    /*! True when the model is a mixture of the two patterns, not a decay behind a response. */
+    static constexpr bool kResponseIsPattern = false;
+};
+
+
+/*!
+ * \brief Fits the range of a problem: `fit_start` to `fit_stop` in each polarisation.
+ *
+ * The kernels sum counts, signal and background over all channels they are given, so
+ * a range takes more than leaving terms out of a score: photons outside are taken away,
+ * the background pattern is that of the range, and the kernels normalise the signal over
+ * it (`DecayFitContext::range`). The reported score is per fitted channel. With the whole
+ * axis the model is called as it is.
+ */
+template <class Model>
+class InRange : public Model {
+    static DecayFitProblem in_range(const DecayFitProblem &p, const FitRange &range) {
+        DecayFitProblem q = p;
+        for (std::size_t i = 0; i < q.data.size(); ++i) {
+            const int bin = static_cast<int>(i % static_cast<std::size_t>(p.n_bins));
+            if (bin < range.first || bin >= range.last) q.data[i] = 0.0;
+        }
+        q.background_count *= pattern_in_range(q.background, p.n_bins, range);
+        if (Model::kResponseIsPattern) pattern_in_range(q.irf, p.n_bins, range);
+        return q;
+    }
+
+public:
+    using Model::Model;
+
+    double evaluate(const double *x, DecayFitProblem &p) const override {
+        p.require_valid();
+        const FitRange range = this->range_of(p);
+        if (range.is_whole(p.n_bins)) return Model::evaluate(x, p);
+        DecayFitProblem q = in_range(p, range);
+        const double score = Model::evaluate(x, q);
+        p.model = q.model;
+        p.dt = q.dt;
+        return score * range.per_fitted_channel(p.n_bins);
+    }
+
+    double fit(double *x, const DecayFitConstraints &c, DecayFitProblem &p, double *r) const override {
+        p.require_valid();
+        const FitRange range = this->range_of(p);
+        if (range.is_whole(p.n_bins)) return Model::fit(x, c, p, r);
+        DecayFitProblem q = in_range(p, range);
+        const double score = Model::fit(x, c, q, r) * range.per_fitted_channel(p.n_bins);
+        if (r != nullptr) r[0] = score;
+        p.model = q.model;
+        p.dt = q.dt;
+        return score;
+    }
+
+    bool model_curve(const double *x, const DecayFitProblem &p, double *curve) const override {
+        if (p.n_bins <= 0) return Model::model_curve(x, p, curve);
+        const FitRange range = this->range_of(p);
+        return Model::model_curve(x, range.is_whole(p.n_bins) ? p : in_range(p, range), curve);
+    }
 };
 
 
@@ -236,10 +276,10 @@ public:
         // The parameters go to the model as given: `correct_input` re-derives rho
         // from integrated signals, which do not exist without data.
         double param[4] = {x[0], x[1], x[2], x[3]};
-        DecayFit23::modelf(param,
-                           const_cast<double *>(problem.irf.data()),
-                           const_cast<double *>(problem.background.data()),
-                           problem.n_bins, problem.dt, corrections.data(), curve);
+        modelf23_in_range(param,
+                          const_cast<double *>(problem.irf.data()),
+                          const_cast<double *>(problem.background.data()),
+                          problem.n_bins, problem.dt, corrections.data(), curve, range_of(problem));
         return true;
     }
 
@@ -314,10 +354,10 @@ public:
         if (problem.irf.empty() || problem.background.empty()) return false;
         std::vector<double> corrections = corrections_for(problem);
         double param[5] = {x[0], x[1], x[2], x[3], x[4]};
-        DecayFit24::modelf(param,
-                           const_cast<double *>(problem.irf.data()),
-                           const_cast<double *>(problem.background.data()),
-                           problem.n_bins, problem.dt, corrections.data(), curve);
+        modelf24_in_range(param,
+                          const_cast<double *>(problem.irf.data()),
+                          const_cast<double *>(problem.background.data()),
+                          problem.n_bins, problem.dt, corrections.data(), curve, range_of(problem));
         return true;
     }
 
@@ -442,12 +482,11 @@ class ScalarCapable : public Model {
     double project(DecayFitProblem &p, const DecayFitProblem &q) const {
         p.model.resize(p.n_bins);
         double score = 0.0;
-        const int lo = std::max(0, p.fit_start);
-        const int hi = p.fit_stop < 0 ? p.n_bins : std::min(p.n_bins, p.fit_stop);
-        for (int i = 0; i < p.n_bins; ++i) {
+        const FitRange range = this->range_of(p);
+        std::fill(p.model.begin(), p.model.end(), 0.0);
+        for (int i = range.first; i < range.last; ++i) {
             const double expected = std::max(q.model[i] + q.model[p.n_bins + i], 1e-300);
             p.model[i] = expected;
-            if (i < lo || i >= hi) continue;
             const double observed = p.data[i];
             if (this->objective_ == kNeymanLsq)
                 score += (observed - expected) * (observed - expected) / std::max(1.0, observed);
@@ -457,7 +496,7 @@ class ScalarCapable : public Model {
             } else
                 score += 2 * (expected - observed + (observed > 0 ? observed * std::log(observed / expected) : 0));
         }
-        return score / std::max(1, hi - lo);
+        return score / range.width();
     }
 public:
     using Model::Model;
@@ -467,11 +506,12 @@ public:
         std::vector<double> v(x, x + this->n_parameters(p)); scalar_parameters(v);
         Model neutral(scalar_setup(p), q.irf);
         if (std::string(this->name()) == "fit25") {
-            Fit23Model forward(scalar_setup(p), q.irf);
+            const InRange<Fit23Model> forward(scalar_setup(p), q.irf);
             const double args[] = {v[0], v[4], 0.0, 1.0};
             forward.model_curve(args, q, q.model.data());
+            const FitRange range = this->range_of(p);
             double total = 0.0;
-            for (double count : p.data) total += count;
+            for (int i = range.first; i < range.last; ++i) total += p.data[i];
             for (double &value : q.model) value *= total;
         } else {
             neutral.evaluate(v.data(), q);
@@ -500,7 +540,7 @@ public:
         Model neutral(scalar_setup(p), q.irf);
         bool ok = neutral.model_curve(v.data(), q, q.model.data());
         if (!ok && std::string(this->name()) == "fit25") {
-            Fit23Model forward(scalar_setup(p), q.irf);
+            const InRange<Fit23Model> forward(scalar_setup(p), q.irf);
             double args[] = {v[0], v[4], 0.0, 1.0};
             ok = forward.model_curve(args, q, q.model.data());
         }
@@ -514,6 +554,8 @@ public:
 class Fit26Model : public MleDecayModelBase {
 public:
     using MleDecayModelBase::MleDecayModelBase;
+
+    static constexpr bool kResponseIsPattern = true;
 
     const char *name() const override { return "fit26"; }
     int n_parameters(const DecayFitProblem &) const override { return 1; }
@@ -1058,7 +1100,7 @@ const char* const kMleSetupEntry = R"JSON({
         "minimum": 0,
         "maximum": 1000000,
         "advanced": true,
-        "description": "First micro-time channel included in the objective. Non-zero makes this a tail fit."
+        "description": "First micro-time channel that is compared with the data, in every detection channel. The response is still convolved over the whole axis; photon counts, signal and background are those of the range, and the model curve is 0 outside it. A range that cuts the rise or the start of the decay leaves too little of the anisotropy to derive rho from it: hold rho then."
       },
       "fit_stop": {
         "type": "integer",
@@ -1067,7 +1109,7 @@ const char* const kMleSetupEntry = R"JSON({
         "minimum": -1,
         "maximum": 1000000,
         "advanced": true,
-        "description": "One past the last micro-time channel included in the objective; -1 fits to the end."
+        "description": "One past the last micro-time channel that is compared with the data; -1 fits to the end."
       }
     }
   }
@@ -1087,15 +1129,15 @@ void register_fit_descriptors_mle() {
 
 void register_decay_fit_models_mle() {
     register_decay_fit("fit23", [](const std::vector<double> &s, const std::vector<double> &irf) {
-        return std::make_shared<const FirstPeriodOnly<ScalarCapable<Fit23Model>>>(s, irf);
+        return std::make_shared<const FirstPeriodOnly<ScalarCapable<InRange<Fit23Model>>>>(s, irf);
     });
     register_decay_fit("fit24", [](const std::vector<double> &s, const std::vector<double> &irf) {
-        return std::make_shared<const FirstPeriodOnly<ScalarCapable<Fit24Model>>>(s, irf);
+        return std::make_shared<const FirstPeriodOnly<ScalarCapable<InRange<Fit24Model>>>>(s, irf);
     });
     register_decay_fit("fit25", [](const std::vector<double> &s, const std::vector<double> &irf) {
-        return std::make_shared<const FirstPeriodOnly<ScalarCapable<Fit25Model>>>(s, irf);
+        return std::make_shared<const FirstPeriodOnly<ScalarCapable<InRange<Fit25Model>>>>(s, irf);
     });
     register_decay_fit("fit26", [](const std::vector<double> &s, const std::vector<double> &irf) {
-        return std::make_shared<const Fit26Model>(s, irf);
+        return std::make_shared<const InRange<Fit26Model>>(s, irf);
     });
 }

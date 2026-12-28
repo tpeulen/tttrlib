@@ -35,6 +35,12 @@ struct DecayFitNExpOptions {
     /// default) keeps the normal reconvolution fit.
     int tail_start = -1;
 
+    /// One past the last channel that is compared with the data; negative, or beyond the
+    /// last channel, means all. The response is convolved over the whole axis;
+    /// decays and background are normalised over the channels that are left, and the
+    /// model is zero outside them.
+    int fit_stop = -1;
+
     double tau_min = 1.0e-3;
     double tau_max = 100.0;
     double lifetime_tolerance = 1.0e-4;

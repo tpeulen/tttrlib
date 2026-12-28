@@ -205,6 +205,44 @@ The kernel gives half of it in its own channel, which makes lifetimes 1 to 2.5 %
 short at 256 channels. A measured response is several channels wide and has neither
 problem.
 
+## The fit range
+
+`fit_start` and `fit_stop` stand in the setup of every model and in `DecayFitProblem`.
+Until the end of 2026 only the n-exponential fit read a part of them; fit23 to fit26
+and photonmle fitted the whole axis without a word. `include/FitRange.h` has the rule
+now: the narrower of both ranges, the same channels in every polarisation, an error
+when none is left.
+
+A range is more than terms left out of a score. The models are normalised over the
+channels they are given and scaled to the photons, so counts of zero outside read as
+"nothing was seen there" and pull the lifetime. `InRange` in `DecayFitModelMle.cpp`
+therefore
+
+- takes the counts outside away, and with them Sp and Ss, the measured anisotropy and
+  Perrin's rho;
+- keeps the background of the range and scales it to its old sum, so gamma is the
+  background share of the photons in the range. The expected background photons
+  (`background_count`) are scaled down by the same share;
+- tells the kernels the range (`DecayFitContext::range`): they convolve over the whole
+  axis, set the rest to zero and then normalise (`modelf23_in_range`,
+  `modelf24_in_range`). Cutting the arrays instead would lose the light that a late
+  response sends into the next period;
+- divides 2I* by the fitted channels.
+
+It is the same convention as `conditional_window` of `PhotonMLE`. With the whole axis
+none of this runs and the results are the old ones to the last bit. It works together
+with the first-period rule above: the range is cut where the period ends.
+
+The closed form for a response of one channel in `fit_tau_only_unpolarized_row` needs
+the whole axis and is not used with a range. In the n-exponential fit a start above 0
+is a tail fit, as `tail_start` is; the stop is `DecayFitNExpOptions::fit_stop`. The test
+is `test_fit_range.py`.
+
+Setup slots have names (`mle_setup::kFitStart`). photonmle once read slot 10 for the
+first channel where the setup has it in slot 8; that is what a digit does. Two values
+that callers append after the setup, first channel and "polarisation resolved", are still
+read.
+
 ## Whether a convolution clears its output buffer
 
 Every convolution here **overwrites** `fit`; none accumulates. That is worth

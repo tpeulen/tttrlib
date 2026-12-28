@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "DecayFit25.h"
+#include "DecayFitInRange.h"
 #include "Verbose.h"
 
 #include <limits>
@@ -76,7 +77,7 @@ double DecayFit25::targetf(double* x, void* pv)
     // the soft-BIFL term scored every fit with the previous fit's final gamma on
     // that thread, and a thread's first fit with gamma = 0 (term off).
     if (softbifl) fit_signals.Bexpected = fit_corrections.gamma * fit_signals.B;
-    DecayFit23::modelf(xm, irf, bg, Nchannels, p->dt, corrections, M);
+    modelf23_in_range(xm, irf, bg, Nchannels, p->dt, corrections, M, p->fitted());
     fit_signals.normM(M, Nchannels);
 
     w = decay_objective_score(p->objective >= kObjNeymanLsq ? p->objective
@@ -175,7 +176,7 @@ double DecayFit25::fit (double* x, short* fixed, DecayFitContext* p)
 
         // calculate 2I*
         correct_input(xtmp, xm, corrections, 1);
-        DecayFit23::modelf(xm, irf, bg, Nchannels, p->dt, corrections, M);
+        modelf23_in_range(xm, irf, bg, Nchannels, p->dt, corrections, M, p->fitted());
         fit_signals.normM(M, Nchannels);
         tIstar = decay_objective_score(p->objective >= kObjNeymanLsq ? p->objective
                                        : (p2s_twoIstar ? kObjP2sMle : kObjPoissonMle),
@@ -196,7 +197,7 @@ if (is_verbose()) {
 
     // calculate model function for taubest
     correct_input(xtmp, xm, corrections, 1);
-    DecayFit23::modelf(xm, irf, bg, Nchannels, p->dt, corrections, M);
+    modelf23_in_range(xm, irf, bg, Nchannels, p->dt, corrections, M, p->fitted());
     fit_signals.normM(M, Nchannels);
 
     x[7] = xtmp[7]; x[8] = xtmp[8];

@@ -132,6 +132,28 @@ The library describes its models itself, with units, limits and defaults:
 Always build the setup with ``setup_vector``. It fills in the defaults and puts the
 values in the right order.
 
+Only a part of the decay
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Leave out channels with scattered light, a reflection or a second pulse. ``fit_start`` is
+the first channel that is compared, ``fit_stop`` one past the last, both counted in each
+detector:
+
+.. code-block:: python
+
+   setup = tttrlib.setup_vector("fit23", dt=dt, period=period, fit_start=20, fit_stop=220)
+   fit = tttrlib.DecayFit2("fit23", setup, irf_2.tolist())
+
+``problem.fit_start`` and ``problem.fit_stop`` do the same for one decay. Hand over the
+whole decay and the whole response: light from before the range still arrives in it.
+``gamma`` is then the background fraction inside the range, :math:`2I^*` counts the fitted
+channels, and the fitted curve is 0 outside.
+
+The rotational correlation time follows from the difference between the detectors, which
+is largest right after the pulse. Fix ``rho`` if the range starts after the rise.
+In ``fit_nexp`` a ``fit_start`` above 0 is a tail fit: exponentials from this channel on,
+without the response.
+
 Results
 ~~~~~~~
 

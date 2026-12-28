@@ -136,7 +136,8 @@ public:
  *   anisotropy component, no G/leakage correction, every event counted once.
  *   With explicit `n`, scalar `n`-bin IRF/background arrays are also accepted;
  *   paired arrays are summed. Scalar results report NaN for anisotropy and rho.
- * - `g`, `l1`, `l2`, or `setup` (fit23's setup vector `[dt, period, g, l1, l2, ...]`).
+ * - `g`, `l1`, `l2`, or `setup` (fit23's setup vector, `setup_vector("photonmle", ...)`;
+ *   an entry of the configuration with the same name goes first).
  * - Windows in bins: `sb`, `eb` (VV), `vh_sb`, `vh_eb` (VH), `fit_start`, `fit_stop`;
  *   `shift` (VH bins, applied to the photons as the pipeline rolls the VH half);
  *   `mirror`; `channels` (routing channels, even positions VV, odd VH, for `fit_tttr`).

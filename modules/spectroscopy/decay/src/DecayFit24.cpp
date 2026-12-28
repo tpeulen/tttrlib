@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "DecayFit24.h"
 #include "FitConvolution.h"
+#include "DecayFitInRange.h"
 
 #include <limits>
 
@@ -65,14 +66,21 @@ void DecayFit24::correct_input(double *x, double *xm, double *corrections, int r
 // central-difference gradient too, independent of this decision.
 
 
-int DecayFit24::modelf(double *param,            // here: [tau1 gamma tau2 A2 offset]
-                              double *irf,
-                              double *bg,
-                              int Nchannels,
-                              double dt,            // time per channel
-                              double *corrections,        // [period g l1 l2]
-                              double *mfunction)        // out: model function in Jordi-girl format
+int DecayFit24::modelf(double *param, double *irf, double *bg, int Nchannels, double dt,
+                       double *corrections, double *mfunction) {
+    return modelf24_in_range(param, irf, bg, Nchannels, dt, corrections, mfunction,
+                             FitRange{0, Nchannels});
+}
 
+
+int modelf24_in_range(double *param,            // here: [tau1 gamma tau2 A2 offset]
+                      double *irf,
+                      double *bg,
+                      int Nchannels,
+                      double dt,                // time per channel
+                      double *corrections,      // [period g l1 l2]
+                      double *mfunction,        // out: model function in Jordi-girl format
+                      const FitRange &range)    // normalised over it, and 0 outside
 {
     fit_signals.corrections = &fit_corrections;
     double x[4];
@@ -87,7 +95,7 @@ int DecayFit24::modelf(double *param,            // here: [tau1 gamma tau2 A2 of
     gamma = param[1];
     tau2 = param[2];
     A2 = param[3];
-    offset = param[4] / (double) Nchannels;
+    offset = param[4] / (double) range.width();
 
     period = corrections[0];
     conv_stop = (int) corrections[4];
@@ -106,12 +114,14 @@ int DecayFit24::modelf(double *param,            // here: [tau1 gamma tau2 A2 of
 
     /// add scatter and background
 
+    clear_outside(mfunction, Nchannels, range);
     for (i = 0; i < 2 * Nchannels; i++) {
         sum_m += mfunction[i];
         sum_s += bg[i];
     }
     for (i = 0; i < 2 * Nchannels; i++)
         mfunction[i] = mfunction[i] * (1. - gamma) / sum_m + bg[i] * gamma / sum_s + offset;
+    clear_outside(mfunction, Nchannels, range);  // of the offset
 
     return 0;
 
@@ -133,7 +143,7 @@ double DecayFit24::targetf(double *x, void *pv) {
             *corrections = const_cast<double *>(p->corrections), *M = p->model();
 
     correct_input(x, xm, corrections, 0);
-    modelf(xm, irf, bg, Nchannels, p->dt, corrections, M);
+    modelf24_in_range(xm, irf, bg, Nchannels, p->dt, corrections, M, p->fitted());
     fit_signals.normM_p2s(M, Nchannels);
 
     w = decay_objective_score(p->objective, expdata, M, Nchannels, false);
@@ -232,7 +242,7 @@ double DecayFit24::fit(double *x, short *fixed, DecayFitContext *p) {
     info = bfgs_o.minimize(x, p);
 
     correct_input(x, xm, corrections, 1);
-    modelf(xm, irf, bg, Nchannels, p->dt, corrections, M);
+    modelf24_in_range(xm, irf, bg, Nchannels, p->dt, corrections, M, p->fitted());
     fit_signals.normM_p2s(M, Nchannels);
 
     tIstar = decay_objective_score(p->objective, expdata, M, Nchannels, true);

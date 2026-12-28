@@ -37,6 +37,13 @@ a later one changed or removed.
   2.7 %; with 4096 channels it was 0.3 % or less. `fit23`, `fit24`, `fit25`, `photonmle`, `fit_nexp`, `FitNExp` and
   `PhotonMLE` with the discrete response now use the decay itself. A response for VV and none for VH, or the other
   way round, works, too. The kernels (`fconv_per_cs`) and the fits with any other response give the same bits as before.
+- **Fixed: `fit_start` and `fit_stop` in the setup of a decay fit did nothing.** `fit23`, `fit24`, `fit25` and `fit26`
+  ignored them, and the same fields of `DecayFitProblem`, for two polarisations; `photonmle` ignored them, too;
+  `fit_nexp` ignored `fit_stop`. Now only these channels are compared, in every polarisation: photon counts, signal
+  and background are those of the range, `gamma` and the amplitudes are shares of the photons in it, 2I* is per
+  fitted channel, and the model is 0 outside. The response is still convolved over the whole axis. The default range
+  (0, -1) gives the same bits as before. A range without a channel raises an error that names the fields.
+  `PhotonMLE` takes the range from `setup`, too. New: `DecayFitNExpOptions.fit_stop`.
 - **Fixed: `fit_nexp` with two detection channels through `DecayFit2`** read the responses of the two channels as
   one long response, so the second channel counted as a second pulse: 1.05/4.11 ns for 1.0/4.0 ns. `FitNExp`
   was right.

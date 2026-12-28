@@ -28,6 +28,7 @@
 #include "DecayFitNExp.h"
 #include "DecayStatistics.h"
 #include "FirstPeriod.h"
+#include "FitRange.h"
 
 namespace {
 
@@ -53,13 +54,6 @@ enum NExpSetup {
     kFitStop,
     kNExpSetupSize
 };
-
-double setup_at(const std::vector<double> &setup, int slot, double fallback) {
-    if (slot < 0 || static_cast<std::size_t>(slot) >= setup.size()) return fallback;
-    const double v = setup[static_cast<std::size_t>(slot)];
-    return std::isfinite(v) ? v : fallback;
-}
-
 
 /*!
  * \brief One response (or background) for channels that are fitted as one decay.
@@ -160,9 +154,11 @@ private:
         }
 
         DecayFitNExpOptions options = options_;
-        // The problem's fit range is the one place a tail fit is expressed; keep
-        // the model's own tail_start when the problem does not override it.
-        if (problem.fit_start > 0) options.tail_start = problem.fit_start;
+        // A fit range that starts later is a tail fit; keep the model's own
+        // tail_start when neither the setup nor the problem asks for a range.
+        const FitRange range = range_of(problem);
+        if (range.first > 0) options.tail_start = range.first;
+        if (range.last < problem.n_bins) options.fit_stop = range.last;
 
         const DecayFitNExpResult r = DecayFitNExp::fit(
             problem.data, pooled_pattern(problem.irf, problem),
@@ -180,10 +176,15 @@ private:
         double two_istar = std::numeric_limits<double>::infinity();
         if (!problem.model.empty()) {
             std::vector<int> counts(problem.data.size());
-            for (std::size_t i = 0; i < problem.data.size(); ++i)
-                counts[i] = static_cast<int>(problem.data[i]);
+            const FitRange fitted{std::max(range.first, std::min(options.tail_start, problem.n_bins - 1)),
+                                  range.last};
+            for (std::size_t i = 0; i < problem.data.size(); ++i) {
+                const int bin = static_cast<int>(i % static_cast<std::size_t>(problem.n_bins));
+                if (bin >= fitted.first && bin < fitted.last) counts[i] = static_cast<int>(problem.data[i]);
+            }
             const int half = static_cast<int>(problem.data.size() / 2);
             if (half > 0) two_istar = twoIstar(counts.data(), problem.model.data(), half);
+            if (!fitted.is_whole(problem.n_bins)) two_istar *= fitted.per_fitted_channel(problem.n_bins);
         }
 
         if (results != nullptr) {
@@ -204,6 +205,9 @@ public:
     /*! What FirstPeriodOnly asks a model for. */
     double period() const { return options_.period; }
     double channel_width(const DecayFitProblem &) const { return options_.dt; }
+    FitRange range_of(const DecayFitProblem &p) const {
+        return fit_range(p, setup_at(setup_, kFitStart, 0.0), setup_at(setup_, kFitStop, -1.0));
+    }
 };
 
 
@@ -434,7 +438,7 @@ const char* const kNexpEntry = R"JSON({
         "minimum": 0,
         "maximum": 1000000,
         "advanced": true,
-        "description": "First micro-time channel included in the objective."
+        "description": "First micro-time channel that is compared with the data. Non-zero makes this a tail fit, as tail_start does: exponentials from this channel on, without the response."
       },
       "fit_stop": {
         "type": "integer",
@@ -443,7 +447,7 @@ const char* const kNexpEntry = R"JSON({
         "minimum": -1,
         "maximum": 1000000,
         "advanced": true,
-        "description": "One past the last channel included in the objective; -1 fits to the end."
+        "description": "One past the last channel that is compared with the data; -1 fits to the end."
       }
     }
   }

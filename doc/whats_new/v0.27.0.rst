@@ -39,6 +39,12 @@ Results that change
   4096 channels by 0.3 % or less. A response whose only light is in channel 0 now means
   "no response" to every fit, for each polarisation on its own. Fits with a measured
   response give the same numbers as before.
+* **A fit range is used.** ``fit_start`` and ``fit_stop`` in the setup of ``fit23`` to
+  ``fit26`` and ``photonmle`` were accepted and ignored: scattered light or a second pulse
+  that you had excluded was still fitted. Now only these channels are compared, in both
+  polarisations. ``gamma`` is the background fraction inside the range. Fits that set a
+  range give other numbers than before; fits without one give the same. See
+  :doc:`/fit-guide`.
 * **The n-exponential fit of two detection channels** through ``DecayFit2("fit_nexp")`` took
   the responses of the two channels for one long response with two pulses, and gave 1.05 and
   4.11 ns for 1.0 and 4.0 ns. ``FitNExp`` was right.
