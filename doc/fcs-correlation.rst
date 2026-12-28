@@ -53,7 +53,8 @@ More cascades reach longer lag times.
      - A second algorithm; its lag axis has a finer spacing and ends at half the time
    * - ``laurence``
      - Counts photon pairs in every bin; for a lag axis of your own
-       (``correlator.set_x_axis``, in clock ticks)
+       (``correlator.set_x_axis([1, 2, 5, 10])``, in clock ticks). Bin k holds the
+       lags from entry k up to the next entry; the last entry closes the last bin
 
 Lag times below one clock tick
 ------------------------------

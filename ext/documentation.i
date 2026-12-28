@@ -1088,11 +1088,16 @@ Parameters
     x-axis  
 ";
 
-%feature("docstring") CorrelatorCurve::set_x_axis "
-CorrelatorCurve::set_x_axis
-Set the x-axis to arbitray bin values.  
+%feature("docstring") Correlator::set_x_axis "
+Correlator::set_x_axis
+Use lags of your own.  
 
-Attention: Make sure that the correlation method supports arbitray bin spacing  
+Value k of the curve counts the photon pairs with a lag of lags[k] ... lags[k+1] - 1 clock ticks. The last lag only closes the last bin, its own value is 0. Method \"laurence\" and methods of plugins take any lags; \"wahl\" and \"felekyan\" have their own axis. set_n_bins, set_n_casc and set_correlation_method bring back the axis of the method.  
+
+Parameters
+----------
+* `lags` :  
+    at least two lags in clock ticks, each larger than the one before  
 ";
 
 %feature("docstring") CorrelatorCurve::set_n_bins "

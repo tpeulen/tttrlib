@@ -93,6 +93,16 @@ protected:
         std::fill(correlation.begin(), correlation.end(), 0.0);
     }
 
+    /*!
+     * @brief Replace the lag axis and empty the curve.
+     *
+     * Correlator::set_x_axis is the way in: it checks the method and the lags
+     * and has the curve computed again.
+     *
+     * @param[in] input Lags in clock ticks.
+     */
+    void set_x_axis(std::vector<long long unsigned int> input);
+
 public:
 
     /// Stores the settings of the correlation curve, i.e., the number of correlation bins
@@ -126,15 +136,6 @@ public:
      * number of elements in the x-axis.
      */
     void get_x_axis(double **output, int *n_output);
-
-    /*!
-     * @brief Set the x-axis to arbitrary bin values.
-     *
-     * Attention: Make sure that the correlation method supports arbitrary bin spacing.
-     *
-     * @param[in] input A vector of long long unsigned integers representing the desired bin values.
-     */
-    void set_x_axis(std::vector<long long unsigned int> input);
 
     /*!
      * @brief Set the number of equally spaced correlation channels per block.

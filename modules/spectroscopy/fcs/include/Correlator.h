@@ -494,6 +494,20 @@ public:
     void get_x_axis(double **output, int *n_output);
 
     /*!
+     * @brief Use lags of your own.
+     *
+     * Value k of the curve counts the photon pairs with a lag of
+     * lags[k] ... lags[k+1] - 1 clock ticks. The last lag only closes the last
+     * bin, its own value is 0. Method "laurence" and methods of plugins take any
+     * lags; "wahl" and "felekyan" have their own axis. set_n_bins, set_n_casc
+     * and set_correlation_method bring back the axis of the method.
+     *
+     * @param[in] lags At least two lags in clock ticks, each larger than the one before.
+     * @throws std::invalid_argument if the method has its own axis or the lags do not increase.
+     */
+    void set_x_axis(std::vector<unsigned long long> lags);
+
+    /*!
      * @brief Get the normalized correlation.
      *
      * @param[out] output an array that containing normalized  correlation

@@ -1145,6 +1145,19 @@ void Correlator::get_x_axis(double** output, int* n_output){
     curve.get_x_axis(output, n_output);
 }
 
+void Correlator::set_x_axis(std::vector<unsigned long long> lags){
+    if (correlation_method == "wahl" || correlation_method == "felekyan")
+        throw std::invalid_argument("Correlator.set_x_axis: method '" + correlation_method +
+                                    "' has its own lag axis; use method 'laurence'");
+    if (lags.size() < 2)
+        throw std::invalid_argument("Correlator.set_x_axis: at least two lags are needed");
+    for (size_t k = 1; k < lags.size(); k++)
+        if (lags[k] <= lags[k - 1])
+            throw std::invalid_argument("Correlator.set_x_axis: every lag must be larger than the one before");
+    curve.set_x_axis(std::move(lags));
+    is_valid = false;
+}
+
 void Correlator::get_corr(double** output, int* n_output){
     if(!is_valid) run();
     curve.get_corr(output, n_output);

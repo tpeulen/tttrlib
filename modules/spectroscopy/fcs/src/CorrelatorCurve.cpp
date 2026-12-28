@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "CorrelatorCurve.h"
+
+#include <algorithm>
+#include <utility>
+
 #include "Verbose.h"
 
 void CorrelatorCurve::get_x_axis(double **output, int *n_output){
-    (*n_output) = (int) settings.get_ncorr();
+    (*n_output) = (int) x_axis.size();
     auto* t = (double*) malloc((*n_output) * sizeof(double));
     for(int i = 0; i<(*n_output); i++){
         t[i] = this->x_axis[i] * settings.macro_time_duration;
@@ -12,11 +16,14 @@ void CorrelatorCurve::get_x_axis(double **output, int *n_output){
 }
 
 void CorrelatorCurve::set_x_axis(std::vector<long long unsigned int> input){
-    this->x_axis = input;
+    resize(input.size());
+    std::fill(correlation.begin(), correlation.end(), 0.0);
+    std::fill(corr_normalized.begin(), corr_normalized.end(), 0.0);
+    this->x_axis = std::move(input);
 }
 
 void CorrelatorCurve::get_corr(double** output, int* n_output){
-    (*n_output) = settings.get_ncorr();
+    (*n_output) = (int) correlation.size();
     auto* t = (double *) malloc((*n_output) * sizeof(double));
     for(int i = 0; i < (*n_output); i++){
         t[i] = this->correlation[i];
@@ -25,7 +32,7 @@ void CorrelatorCurve::get_corr(double** output, int* n_output){
 }
 
 void CorrelatorCurve::get_corr_normalized(double** output, int* n_output){
-    (*n_output) = (int) settings.get_ncorr();
+    (*n_output) = (int) corr_normalized.size();
     auto* t = (double *) malloc((*n_output) * sizeof(double));
     for(int i = 0; i < (*n_output); i++) t[i] = corr_normalized[i];
     *output = t;

@@ -44,6 +44,10 @@ a later one changed or removed.
   fitted channel, and the model is 0 outside. The response is still convolved over the whole axis. The default range
   (0, -1) gives the same bits as before. A range without a channel raises an error that names the fields.
   `PhotonMLE` takes the range from `setup`, too. New: `DecayFitNExpOptions.fit_stop`.
+- **Fixed: a lag axis of one's own.** `Correlator.set_x_axis(lags)` is new and computes the curve for these lags with
+  method `laurence`; `wahl` and `felekyan` have their own axis and raise an error. Before, the lags could only be set on
+  the curve: they then stood beside the values of the standard axis, and a shorter axis was read past its end.
+  `CorrelatorCurve.set_x_axis` is no longer public.
 - **Fixed: `Correlator`, method `laurence`, fell below 1 at long lags for light without correlation.** The photons and the
   time that overlap were taken at the shortest lag of a bin instead of its mean. With 8 bins per cascade the curve was
   0.4 % low at a tenth of the measurement time and 5 to 13 % low beyond half of it; it is 1 now. A fit read this as
