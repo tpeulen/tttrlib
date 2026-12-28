@@ -141,7 +141,7 @@ def to_csv(self, filename=None):
     
     # If filename provided, write to file
     if filename is not None:
-        with open(filename, 'w', newline='') as f:
+        with open(filename, 'w', newline='', encoding="utf-8") as f:
             f.write(csv_string)
         return None
     

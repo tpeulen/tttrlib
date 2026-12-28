@@ -202,7 +202,7 @@ class PtoWriteLock:
             return self
         for tries_left in range(99, -1, -1):
             try:
-                handle = open(self.path, "a+")
+                handle = open(self.path, "a+", encoding="utf-8")
             except OSError:
                 return self
             try:

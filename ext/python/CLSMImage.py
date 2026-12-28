@@ -268,7 +268,7 @@ def __init__(
             settings_path = pathlib.Path(settings_file)
             if not settings_path.exists():
                 raise FileNotFoundError(f"Settings file not found: {settings_file}")
-            with open(settings_path, 'r') as f:
+            with open(settings_path, 'r', encoding='utf-8') as f:
                 json_settings = json.load(f)
         else:
             json_settings = settings

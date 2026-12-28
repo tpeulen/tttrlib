@@ -101,12 +101,12 @@ class FfcsFilter(object):
                    metadata=d.get("metadata"))
 
     def save(self, path):
-        with open(path, "w") as fh:
+        with open(path, "w", encoding="utf-8") as fh:
             _ffcs_json.dump(self.to_dict(), fh)
 
     @classmethod
     def load(cls, path):
-        with open(path) as fh:
+        with open(path, encoding="utf-8") as fh:
             return cls.from_dict(_ffcs_json.load(fh))
 
     # ----------------------------------------------------------- legacy input

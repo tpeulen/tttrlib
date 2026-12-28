@@ -106,7 +106,7 @@ def apply_channel_luts(self, channel_luts, channel_shifts=None):
         if not settings_path.exists():
             raise FileNotFoundError(f"Settings file not found: {settings_file}")
 
-        with open(settings_path, 'r') as f:
+        with open(settings_path, 'r', encoding="utf-8") as f:
             self.settings = json.load(f)
 
         # Convert LUT lists back to numpy arrays
@@ -226,7 +226,7 @@ def __init__(self, *args, **kwargs):
             settings_path = pathlib.Path(settings_file)
             if not settings_path.exists():
                 raise FileNotFoundError(f"Settings file not found: {settings_file}")
-            with open(settings_path, 'r') as f:
+            with open(settings_path, 'r', encoding="utf-8") as f:
                 settings = json.load(f)
         
         # Extract corrections from settings
