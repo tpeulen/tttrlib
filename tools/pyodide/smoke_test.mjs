@@ -107,13 +107,15 @@ def afret_bursts():
     return [np.concatenate([p[i] for p in parts]).astype(float) for i in range(3)]
 
 def accurate_fret():
-    # the factors and bootstrap sigmas are the native arm64 values
+    # the factors and bootstrap sigmas are the native values since 94b4e8fae, which corrects
+    # delta for the cut in S (before: delta 0.04616; simulated: 0.05). Over 200 such
+    # measurements delta is 0.0501 on average, before it was 0.0483
     dd, da, aa = afret_bursts()
     r = tttrlib.auto_calibrate({"i_dd": dd, "i_da": da, "i_aa": aa}, None,
                                {"n_bootstrap": 20, "seed": 3})
     keys = ("alpha", "delta", "gamma", "beta")
-    native_f = [0.07072758037225042, 0.046164031213457225, 0.7900987503221061, 0.9027118931557756]
-    native_u = [0.001378009122758327, 0.0011193468843084561, 0.010835690353169598, 0.007684365811760359]
+    native_f = [0.07072758037225042, 0.048022414630378374, 0.7901019016440163, 0.9042386369266369]
+    native_u = [0.001378009122758327, 0.0013345669370848437, 0.010835878239498579, 0.007710226325111776]
     np.testing.assert_allclose([r["factors"][k] for k in keys], native_f, rtol=1e-9)
     np.testing.assert_allclose([r["uncertainties"][k] for k in keys], native_u, rtol=1e-9)
     assert r["species"]["model_selection"]["selected"] == "shared"
