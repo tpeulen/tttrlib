@@ -198,16 +198,48 @@ def test_the_expected_background_photons_are_those_of_the_range():
 
 
 @pytest.mark.parametrize("at, stop", [(5.0, 60), (5.0, 90), (8.0, 190), (11.0, 190), (11.0, 215)])
-@pytest.mark.parametrize("case", ["fit23", "fit23, one channel"])
+@pytest.mark.parametrize("case", ["fit23", "fit23, one channel", "photonmle", "photonmle, one channel"])
 def test_the_response_after_the_range_still_counts(case, at, stop):
     """A pulse late in the range or after it: the light in the range is the end of the
-    decay after the pulse before."""
+    decay after the pulse before. PhotonMLE took its start from the mean arrival time as if
+    that fell with the lifetime, started at 0.001 ns and stayed there."""
     irf = response(at=at)
     curves = np.array([decay(spectrum, irf) for spectrum in CASES[case][0]])
     counts = np.round(curves * 1e8 / curves.sum())
     inside = Fitted(case, counts, in_setup=(0, stop), irf=irf)
     assert inside.x[0] == pytest.approx(TAU, rel=CLOSE)
     np.testing.assert_allclose(inside.model[:, :stop], counts[:, :stop], rtol=2e-3)
+
+
+@pytest.mark.parametrize("tau", [0.5, 1.0, 2.0, 4.0])
+@pytest.mark.parametrize("case", ["photonmle", "photonmle, one channel"])
+def test_a_late_pulse_gives_the_lifetime_from_few_photons(case, tau):
+    """10000 photons on the axis, pulse and range anywhere: PhotonMLE finds the optimum of fit23."""
+    rng = np.random.default_rng(11)
+    channels, compared = len(CASES[case][0]), 0
+    for at in (0.5, 1.5, 3.0, 5.0, 8.0, 11.0, 12.2):
+        irf = response(at=at)
+        curve = np.tile(decay([1.0, tau], irf), (channels, 1))
+        counts = rng.poisson(1e4 * curve / curve.sum()).astype(float)
+        for start, stop in ((0, 60), (0, 90), (0, 190), (0, 250), (20, 120), (60, 200), (120, 250)):
+            if counts[:, start:stop].sum() < 200:
+                continue
+            mine, other = (Fitted(name + case[9:], counts, in_setup=(start, stop), irf=irf, start=[2.5, 0.0, 0.0, 1.0])
+                           for name in ("photonmle", "fit23"))
+            assert mine.results[1] == 1.0, (at, start, stop)
+            assert mine.score <= other.score + 1e-6, (at, start, stop, mine.x[0], other.x[0])
+            compared += 1
+    assert compared > 20
+
+
+@pytest.mark.parametrize("case", ["photonmle", "photonmle, one channel"])
+def test_light_that_no_lifetime_explains_gives_no_lifetime(case):
+    """All photons in the first channel of a range that ends before the pulse: the shorter the
+    lifetime the better, down to one that sends nothing into the range. That is no result."""
+    counts = np.zeros((len(CASES[case][0]), N))
+    counts[:, 0] = 500.0
+    fit = Fitted(case, counts, in_setup=(0, 190), irf=response(at=11.0))
+    assert np.isnan(fit.x[0]) and np.isnan(fit.objective) and fit.results[1] == 0.0
 
 
 @pytest.mark.parametrize("case", ["fit23", "fit23, one channel", "fit24", "fit25", "fit_nexp"])

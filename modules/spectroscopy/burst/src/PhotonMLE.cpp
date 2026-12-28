@@ -301,7 +301,23 @@ struct PhotonMLE::Impl {
     double fwhm = 0.0, build_s = 0.0;
     std::vector<int> edges[2];       // table edges per polarisation, in IRF bins
     std::vector<double> tab[2];      // [(e * J + j) * 4 + {C, dC/du, f, df/du}]
-    std::vector<double> zmom[2];     // per node: [Z, first moment] over the window
+    std::vector<double> zmom[2];     // per node: [light, first moment] in the window, light on the axis
+    int n_lit = 0;                   // nodes 0 to n_lit - 1 have light in the window
+    bool mean_falls = true;          // the mean arrival time falls with k over these nodes
+
+    double node_light(int j) const { return beta_p[0] * zmom[0][3 * j] + beta_p[1] * zmom[1][3 * j]; }
+    double node_mean(int j) const {
+        return (beta_p[0] * zmom[0][3 * j + 1] + beta_p[1] * zmom[1][3 * j + 1]) / node_light(j);
+    }
+    /*! False when a pulse outside the window leaves less than 1e-10 of a lifetime's light in it. */
+    bool node_is_lit(int j) const {
+        return node_light(j) > 1e-10 * (beta_p[0] * zmom[0][3 * j + 2] + beta_p[1] * zmom[1][3 * j + 2]);
+    }
+    /*! The same for any lifetime. */
+    bool has_light(double tau) const {
+        const int j = static_cast<int>(std::lround((-std::log(tau) - u_min) / du));
+        return node_is_lit(std::min(std::max(j, 0), J - 1));
+    }
     double zb = 0.0, zs = 0.0, tb_mean = 0.0, bfrac[2] = {0, 0}, bg_sum[2] = {0, 0};
 
     void configure(const json &j);
@@ -576,7 +592,7 @@ void PhotonMLE::Impl::build_table() {
         edges[p].push_back(fit23_discrete ? nf : w1[p]);
         const int E = static_cast<int>(edges[p].size());
         tab[p].assign(static_cast<size_t>(E) * J * 4, 0.0);
-        zmom[p].assign(static_cast<size_t>(J) * 2, 0.0);
+        zmom[p].assign(static_cast<size_t>(J) * 3, 0.0);
     }
 #ifdef _OPENMP
 #pragma omp parallel for schedule(dynamic) if (J > 4 && n_threads != 1) num_threads(n_threads > 0 ? n_threads : omp_get_max_threads())
@@ -588,7 +604,7 @@ void PhotonMLE::Impl::build_table() {
         cs.compute(irf[p], D1(k, k), dt, period, fit23_discrete, convolution_stop);
         const int E = static_cast<int>(edges[p].size());
         D1 C(0.0, 0.0);
-        double mom = 0.0;
+        double light = 0.0, mom = 0.0;
         int e = 0;
         for (int n = fit23_discrete ? 0 : w0[p]; n <= (fit23_discrete ? nf : w1[p]); ++n) {
             if (e < E && edges[p][e] == n) {
@@ -600,11 +616,17 @@ void PhotonMLE::Impl::build_table() {
             if (n == (fit23_discrete ? nf : w1[p])) break;
             const D1 M = cs.bin_mass(n, irf[p][n], dt, period);
             C += M;
+            if (conditional_window && (n < w0[p] || n >= w1[p])) continue;
+            light += M.v;
             mom += M.v * (n + 0.5) * dt;
         }
-        zmom[p][2 * j] = C.v;
-        zmom[p][2 * j + 1] = mom;
+        zmom[p][3 * j] = light;
+        zmom[p][3 * j + 1] = mom;
+        zmom[p][3 * j + 2] = C.v;
     }
+    for (n_lit = 0; n_lit < J && node_is_lit(n_lit);) ++n_lit;
+    mean_falls = n_lit > 0;
+    for (int j = 1; j < n_lit; ++j) mean_falls = mean_falls && node_mean(j) <= node_mean(j - 1) + dt;
     build_s = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
 }
 
@@ -1273,27 +1295,20 @@ void PhotonMLE::Impl::fit_burst(std::vector<Ph> &ph, double duration_ms, PhotonM
         const double sig0 = x0[4];
         const double phi0 = 1 - gam0 - sig0;
         double tf = (tm - gam0 * tb_mean) / std::max(phi0, 1e-3);
-        // window mean of a single exponential, node by node (decreasing in k)
-        auto mean_at = [&](int j) {
-            double z = 0, mo = 0;
-            for (int p = 0; p < 2; ++p) {
-                z += beta_p[p] * zmom[p][2 * j];
-                mo += beta_p[p] * zmom[p][2 * j + 1];
+        // the lifetime whose window mean is that of the photons
+        double u = u_min;
+        if (mean_falls) {
+            int jlo = 0, jhi = n_lit - 1;
+            if (tf >= node_mean(jlo)) u = u_min;
+            else if (tf <= node_mean(jhi)) u = u_min + jhi * du;
+            else {
+                while (jhi - jlo > 1) {
+                    const int mid = (jlo + jhi) / 2;
+                    if (node_mean(mid) > tf) jlo = mid; else jhi = mid;
+                }
+                const double a = node_mean(jlo), c = node_mean(jhi);
+                u = u_min + du * (jlo + (a - tf) / (a - c));
             }
-            return mo / z;
-        };
-        int jlo = 0, jhi = J - 1;
-        const double mlo = mean_at(jlo), mhi = mean_at(jhi);
-        double u;
-        if (tf >= mlo) u = u_min;
-        else if (tf <= mhi) u = u_max;
-        else {
-            while (jhi - jlo > 1) {
-                const int mid = (jlo + jhi) / 2;
-                if (mean_at(mid) > tf) jlo = mid; else jhi = mid;
-            }
-            const double a = mean_at(jlo), c = mean_at(jhi);
-            u = u_min + du * (jlo + (a - tf) / (a - c));
         }
         tau0 = std::exp(-u);
     }
@@ -1351,6 +1366,22 @@ void PhotonMLE::Impl::fit_burst(std::vector<Ph> &ph, double duration_ms, PhotonM
         const double v = eval_exact(ph, z, Sp, Ss, N, g, nullptr, nullptr);
         return v + count_nll(z, g, nullptr) + bifl_nll(z, g, nullptr);
     };
+
+    // With a pulse late in the window or after it, the mean arrival time does not fall with k:
+    // short lifetimes have their light at the end of the window, or none in it. The start is
+    // then the most likely of some lifetimes.
+    if (free_tau && !mean_falls && !(std::isfinite(warm_tau) && warm_tau > 0)) {
+        constexpr int kStarts = 32;
+        double best = std::numeric_limits<double>::infinity(), z[5];
+        std::copy(y, y + 5, z);
+        for (int i = 0; i < kStarts; ++i) {
+            z[0] = lo[0] + (hi[0] - lo[0]) * (i + 0.5) / kStarts;
+            if (!has_light(std::exp(z[0]))) continue;
+            const double v = table_eval(z, nullptr, nullptr, 0);
+            if (v < best) { best = v; y[0] = z[0]; }
+        }
+        res.f64["tau_start"][b] = std::exp(y[0]);
+    }
 
     // ---- bounded LM-damped Newton on the table ----
     double grad[5], H[5][5];
@@ -1443,7 +1474,10 @@ void PhotonMLE::Impl::fit_burst(std::vector<Ph> &ph, double duration_ms, PhotonM
     const double ft = eval(ph, y, Sp, Ss, N, nullptr, nullptr, 0);
     const U2 u = rate2(y, Sp, Ss, N);
 
-    const double tau = std::exp(y[0]);
+    // a lifetime that sends no light into the window is no result
+    const bool lit = has_light(std::exp(y[0]));
+    if (free_tau && !lit) { converged = false; two_istar = kNaN; }
+    const double tau = free_tau && !lit ? kNaN : std::exp(y[0]);
     res.f64["tau"][b] = tau;
     res.f64["rho"][b] = u.rho;
     res.f64["gamma"][b] = y[2];

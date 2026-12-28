@@ -49,7 +49,8 @@ void register_photon_mle_model();
  * Integer columns (`index_column`): `n_vv`, `n_vh` (photons scored per polarisation;
  * unlabelled photons of a one-channel detector count as VV), `n_photons`, `iterations`,
  * `converged` (1/0), `reason` (0 fitted; 1 under the photon floor, not fitted, every float
- * NaN; 2 not converged; 3 not finite; 4 tau at or below half a bin; 5 tau longer than the
+ * NaN; 2 not converged; 3 not finite, or no lifetime: the fit went to one that sends no light
+ * into the window, which has its pulse outside, and tau is NaN; 4 tau at or below half a bin; 5 tau longer than the
  * window; 6 gamma at its bound — the codes of the fused pipeline's fits).
  *
  * The buffers do not move after the call that filled them returns, so a view stays valid

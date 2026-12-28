@@ -45,6 +45,9 @@ Results that change
   polarisations. ``gamma`` is the background fraction inside the range. Fits that set a
   range give other numbers than before; fits without one give the same. See
   :doc:`/fit-guide`.
+* **PhotonMLE with a pulse late in the range or after it** gave 0.001 ns. Now it gives the
+  lifetime, from the light of the pulse before. If no lifetime fits, ``tau`` is NaN and
+  ``reason`` 3.
 * **The n-exponential fit of two detection channels** through ``DecayFit2("fit_nexp")`` took
   the responses of the two channels for one long response with two pulses, and gave 1.05 and
   4.11 ns for 1.0 and 4.0 ns. ``FitNExp`` was right.

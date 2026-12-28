@@ -44,6 +44,10 @@ a later one changed or removed.
   fitted channel, and the model is 0 outside. The response is still convolved over the whole axis. The default range
   (0, -1) gives the same bits as before. A range without a channel raises an error that names the fields.
   `PhotonMLE` takes the range from `setup`, too. New: `DecayFitNExpOptions.fit_stop`.
+- **Fixed: `PhotonMLE` with a pulse late in the fit range or after it** returned 0.001 ns. It took its start from the
+  mean arrival time as if that always fell with the lifetime. Light of the pulse before is in such a range, and the
+  lifetime now comes from it. If the photons fit no lifetime that sends light into the range, tau is NaN, `converged`
+  0 and `reason` 3.
 - **Fixed: `fit_nexp` with two detection channels through `DecayFit2`** read the responses of the two channels as
   one long response, so the second channel counted as a second pulse: 1.05/4.11 ns for 1.0/4.0 ns. `FitNExp`
   was right.

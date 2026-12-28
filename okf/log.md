@@ -11,8 +11,10 @@
   2I* per fitted channel; model 0 outside, as in the tail fit and after the first period.
 - The tail fit of `fit_nexp` through `DecayFit2` reported 2I* = inf when there were photons before the tail: it
   compared them with a model of 0. Now the range is counted.
-- Open: `PhotonMLE` returns 0.001 ns when the pulse lies late in the fit range or after it. It takes its start from the
-  mean arrival time as if that always fell with the lifetime.
+- `PhotonMLE` returned 0.001 ns when the pulse lies late in the range or after it: it bisected for the lifetime with
+  the mean arrival time of the photons, but there short lifetimes have their light at the end of the range, or none in
+  it, and the mean does not fall. The table now knows whether it does (`mean_falls`); if not, the start is the most
+  likely of 32 lifetimes. A lifetime with less than 1e-10 of its light in the range is no result (NaN, `reason` 3).
 - Not changed: `BurstPipeline` and `StreamingBurstAnalyzer` empty the channels before `fit_start` of a fit entry and
   cut at `fit_stop`, but do not tell the model. Put `fit_start` into the `setup` of the entry as well.
 - `test/python/decayfit/test_fit_range.py`.
