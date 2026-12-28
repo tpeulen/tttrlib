@@ -242,13 +242,14 @@ bool TTTRStreamWriter::append(const unsigned long long* macro_times, std::size_t
         // Backpressure. The producer waits; it never drops, and the buffer
         // never grows past the limit. A photon that arrived is a photon that
         // will be written, and the cost of a slow disk is paid in latency
-        // here rather than in data.
-        if (m.queued_events + n_macro > m.limit) {
+        // here rather than in data. A batch that alone is larger than the
+        // limit has to wait only until nothing else is queued.
+        if (m.queued_events != 0 && m.queued_events + n_macro > m.limit) {
             const auto t0 = std::chrono::steady_clock::now();
             m.stalls++;
             m.room.wait(lk, [&] {
-                return m.queued_events + n_macro <= m.limit || !m.running ||
-                       m.writer_failed;
+                return m.queued_events == 0 || m.queued_events + n_macro <= m.limit ||
+                       !m.running || m.writer_failed;
             });
             m.stall_ns += static_cast<std::uint64_t>(
                     std::chrono::duration_cast<std::chrono::nanoseconds>(

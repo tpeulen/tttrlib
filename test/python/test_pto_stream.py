@@ -111,6 +111,30 @@ class TestTheRoundTrip:
         t = tttrlib.TTTR(out)
         np.testing.assert_array_equal(np.asarray(t.macro_times), macro)
 
+    def test_a_batch_larger_than_the_buffer_is_written(self, tmp_path):
+        """It waited for room that could never come. In a process of its own, because the wait
+        has no end."""
+        code = textwrap.dedent("""
+            import sys
+            import numpy as np
+            import tttrlib
+            h = tttrlib.TTTRHeader()
+            h.set_macro_time_resolution(1.6e-8)
+            h.set_micro_time_resolution(3.2e-11)
+            h.set_number_of_micro_time_channels(4096)
+            s = tttrlib.PtoPhotonStream()
+            s.set_buffer_limit(100)
+            assert s.create(sys.argv[1], h, "run"), s.error()
+            for first in (0, 250):
+                t = np.arange(first, first + 250, dtype=np.uint64)
+                z = np.zeros(250, dtype=np.int8)
+                assert s.append(t, z.astype(np.uint16), z, z), s.error()
+            assert s.close(), s.error()
+        """)
+        out = str(tmp_path / "large.pto")
+        subprocess.run([sys.executable, "-c", code, out], check=True, timeout=60)
+        np.testing.assert_array_equal(np.asarray(tttrlib.TTTR(out).macro_times), np.arange(500))
+
     def test_the_header_survives(self, tmp_path):
         out = str(tmp_path / "acq.pto")
         s = tttrlib.PtoPhotonStream()

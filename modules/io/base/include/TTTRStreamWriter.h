@@ -118,7 +118,8 @@ public:
      * This is the memory bound and the loss guarantee in one number: the
      * writer holds at most this many events plus whatever the backend needs
      * for one chunk, whatever the run's length or the disk's mood. Default is
-     * 8 M events, about 96 MB of columns.
+     * 8 M events, about 96 MB of columns. A single batch larger than the
+     * limit is taken when nothing else is waiting.
      */
     void set_buffer_limit(std::uint64_t events);
     std::uint64_t buffer_limit() const;
