@@ -20,12 +20,14 @@
  */
 #include <algorithm>
 #include <cmath>
+#include <numeric>
 #include <vector>
 
 #include "Registry.h"
 #include "DecayFitModel.h"
 #include "DecayFitNExp.h"
 #include "DecayStatistics.h"
+#include "FirstPeriod.h"
 
 namespace {
 
@@ -56,6 +58,31 @@ double setup_at(const std::vector<double> &setup, int slot, double fallback) {
     if (slot < 0 || static_cast<std::size_t>(slot) >= setup.size()) return fallback;
     const double v = setup[static_cast<std::size_t>(slot)];
     return std::isfinite(v) ? v : fallback;
+}
+
+
+/*!
+ * \brief One response (or background) for channels that are fitted as one decay.
+ *
+ * DecayFitNExp pools the detection channels, so it takes one pattern of n_bins. A
+ * problem with several channels has one pattern each, one after the other; handed
+ * over like that, the response of the next channel counted as a later pulse of the
+ * first. The channels' patterns are added with the photons of each channel as
+ * weights: the pooled decay is the pooled response convolved, also when they differ.
+ */
+std::vector<double> pooled_pattern(const std::vector<double> &pattern, const DecayFitProblem &p) {
+    const std::size_t n = static_cast<std::size_t>(p.n_bins);
+    if (p.n_channels < 2 || pattern.size() != p.total_size()) return pattern;
+    std::vector<double> out(n, 0.0);
+    for (std::size_t first = 0; first < pattern.size(); first += n) {
+        const auto counts = p.data.begin() + static_cast<std::ptrdiff_t>(first);
+        const auto shape = pattern.begin() + static_cast<std::ptrdiff_t>(first);
+        const double area = std::accumulate(shape, shape + p.n_bins, 0.0);
+        if (!(area > 0.0)) continue;
+        const double weight = std::accumulate(counts, counts + p.n_bins, 0.0) / area;
+        for (std::size_t i = 0; i < n; ++i) out[i] += weight * pattern[first + i];
+    }
+    return out;
 }
 
 
@@ -138,8 +165,8 @@ private:
         if (problem.fit_start > 0) options.tail_start = problem.fit_start;
 
         const DecayFitNExpResult r = DecayFitNExp::fit(
-            problem.data, problem.irf, problem.background,
-            lifetimes, amplitudes, lifetime_fixed, options);
+            problem.data, pooled_pattern(problem.irf, problem),
+            pooled_pattern(problem.background, problem), lifetimes, amplitudes, lifetime_fixed, options);
 
         for (int i = 0; i < n && i < static_cast<int>(r.lifetimes.size()); ++i) x[i] = r.lifetimes[i];
         for (int i = 0; i < n && i < static_cast<int>(r.amplitudes.size()); ++i) x[n + i] = r.amplitudes[i];
@@ -173,6 +200,10 @@ private:
 
 public:
     bool supports_lnprob() const override { return true; }
+
+    /*! What FirstPeriodOnly asks a model for. */
+    double period() const { return options_.period; }
+    double channel_width(const DecayFitProblem &) const { return options_.dt; }
 };
 
 
@@ -321,7 +352,7 @@ const char* const kNexpEntry = R"JSON({
         "minimum": 0.0,
         "maximum": 10000.0,
         "unit": "ns",
-        "description": "Time between excitation pulses; 0 disables the periodic wrap-around."
+        "description": "Time between excitation pulses; 0 disables the periodic wrap-around. A time axis longer than the period is allowed: when no photon was counted after the first period, the channels there are left out of the fit."
       },
       "convolution_stop": {
         "type": "integer",
@@ -429,6 +460,6 @@ void register_fit_descriptors_nexp() {
 
 void register_decay_fit_models_nexp() {
     register_decay_fit("fit_nexp", [](const std::vector<double> &s, const std::vector<double> &irf) {
-        return std::make_shared<const NExpModel>(s, irf);
+        return std::make_shared<const FirstPeriodOnly<NExpModel>>(s, irf);
     });
 }

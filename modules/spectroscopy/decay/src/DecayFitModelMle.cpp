@@ -31,6 +31,7 @@
 #include "DecayFit25.h"
 #include "DecayFit26.h"
 #include "DecayFitModel.h"
+#include "FirstPeriod.h"
 
 namespace {
 
@@ -127,10 +128,7 @@ public:
         // before they saw it — and an unresolved -1 stops the convolution
         // immediately, yielding an identically zero model rather than an error.
         // Resolving it here is what makes -1 mean the same thing to every caller.
-        corrections = corrections_;
-        if (corrections.size() > 4 && corrections[4] < 0.0) {
-            corrections[4] = static_cast<double>(problem.n_bins - 1);
-        }
+        corrections = corrections_for(problem);
 
         ctx.problem = &problem;
         ctx.counts = counts.data();
@@ -192,16 +190,21 @@ public:
         return fixed;
     }
 
-    /*! `corrections` for \p problem, with the -1 sentinel resolved. */
+    /*! `corrections` for \p problem: -1, and a stop after the last bin, is the last bin. */
     std::vector<double> corrections_for(const DecayFitProblem &problem) const {
         std::vector<double> corrections = corrections_;
-        if (corrections.size() > 4 && corrections[4] < 0.0) {
-            corrections[4] = static_cast<double>(problem.n_bins - 1);
+        const double last = static_cast<double>(problem.n_bins - 1);
+        if (corrections.size() > 4 && (corrections[4] < 0.0 || corrections[4] > last)) {
+            corrections[4] = last;
         }
         return corrections;
     }
 
     bool supports_lnprob() const override { return true; }
+
+    /*! What FirstPeriodOnly asks a model for. */
+    double period() const { return setup_at(setup_, kPeriod, 0.0); }
+    double channel_width(const DecayFitProblem &p) const { return setup_at(setup_, kDt, p.dt); }
 };
 
 
@@ -400,7 +403,7 @@ public:
  * constant. The public curve and goodness are computed after marginalization.
  */
 template<class Model>
-class ScalarCapable final : public Model {
+class ScalarCapable : public Model {
     std::vector<double> scalar_setup(const DecayFitProblem &p) const {
         std::vector<double> s = {p.dt, p.n_bins * p.dt, 1.0, 0.0, 0.0, -1.0, 0.0,
                                  0.0, static_cast<double>(p.fit_start), static_cast<double>(p.fit_stop)};
@@ -990,7 +993,7 @@ const char* const kMleSetupEntry = R"JSON({
         "minimum": 0.001,
         "maximum": 10000.0,
         "unit": "ns",
-        "description": "Time between excitation pulses. The decay is convolved over one period (wrap-around), so a lifetime longer than the period cannot be measured."
+        "description": "Time between excitation pulses. The decay is convolved over one period (wrap-around), so a lifetime longer than the period cannot be measured. A time axis longer than the period is allowed: when no photon was counted after the first period, the channels there are left out of the fit."
       },
       "g_factor": {
         "type": "number",
@@ -1084,13 +1087,13 @@ void register_fit_descriptors_mle() {
 
 void register_decay_fit_models_mle() {
     register_decay_fit("fit23", [](const std::vector<double> &s, const std::vector<double> &irf) {
-        return std::make_shared<const ScalarCapable<Fit23Model>>(s, irf);
+        return std::make_shared<const FirstPeriodOnly<ScalarCapable<Fit23Model>>>(s, irf);
     });
     register_decay_fit("fit24", [](const std::vector<double> &s, const std::vector<double> &irf) {
-        return std::make_shared<const ScalarCapable<Fit24Model>>(s, irf);
+        return std::make_shared<const FirstPeriodOnly<ScalarCapable<Fit24Model>>>(s, irf);
     });
     register_decay_fit("fit25", [](const std::vector<double> &s, const std::vector<double> &irf) {
-        return std::make_shared<const ScalarCapable<Fit25Model>>(s, irf);
+        return std::make_shared<const FirstPeriodOnly<ScalarCapable<Fit25Model>>>(s, irf);
     });
     register_decay_fit("fit26", [](const std::vector<double> &s, const std::vector<double> &irf) {
         return std::make_shared<const Fit26Model>(s, irf);

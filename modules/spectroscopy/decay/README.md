@@ -133,8 +133,8 @@ instantiation compiles to the same code.
 
 ## `stop` bounds the output, not the precomputed response
 
-`fconv_per`'s recursion runs to `stop1 = min(period_n + lamp_start, n_points)`,
-which is bounded by the point count and **not** by the caller's `stop`. The
+`fconv_per`'s recursion runs to `stop1 = min(period_n, n_points)`, which is
+bounded by the point count and **not** by the caller's `stop`. The
 `dt/2 * lamp` array it reads along the way must therefore be sized by
 `n_points`. All three kernels sized it by `stop` until 2026-09-09, so a caller
 passing `stop = n_points - 1` read one element past the end — and a caller
@@ -148,6 +148,40 @@ lay past the end of the buffer. Anything that reads uninitialised or recycled
 memory will look like history dependence before it looks like a bounds bug, and
 the first instinct (the library is caching something) sends you looking in the
 wrong place.
+
+## A time axis longer than the period
+
+The light of the earlier pulses (the wrap-around tail) is what is left of one
+pulse at the end of **one period**. Until 2026-12-28 `fconv_per_cs` and its
+variants took what was left at the end of the *axis*. On an axis up to one period
+that is the same; on a longer one the tail was too weak or missing. With a period
+of 12.5 ns, a time-tagged decay of 4.0 ns came out of `fit23` as 3.95 ns on an axis
+of 12.8 ns, 3.67 on 16.4, 3.64 on 25 and 4.15 on 65.5 ns. `fconv_per` had the right tail, and almost nothing in the
+channels after the period.
+
+Now every kernel stops at `period_n` for the tail, without the half sample of the
+next pulse that already lies there, and then goes on over the rest of the axis with
+what the response holds. That is right for a card with a fixed window (the end of
+the decay, a recorded second pulse, a period that is no whole number of channels).
+A periodic repeat of the model would not be: it invents a second pulse the response
+does not have.
+
+The other instrument with a long axis is a counter that times from pulse to pulse:
+4096 channels of 16 ps with a pulse every 25 ns. Its channels after the period are
+empty because the clock started again, not because there was no light. The kernel
+cannot know that; the fits can. `src/FirstPeriod.h`: when no channel after the
+first period holds a photon, fit23, fit24, fit25 and the n-exponential fit work on
+the data cut there, and the model is zero behind it. This is right for the fixed
+window, too: photons that all fall in the first period are drawn from the decay
+normalised over the first period. One photon after the period brings the whole axis
+back, so clip a histogram with stray counts (`minlength=-2` of the micro time
+histogram does it).
+
+`DecayFitDFA` takes the whole axis as its period, and the photon-by-photon MLE
+refuses a response longer than the period.
+
+The test is `test_axis_longer_than_period.py`: the kernels against the sum over all
+pulses written out, the fits against known lifetimes and against the cut data.
 
 ## Whether a convolution clears its output buffer
 

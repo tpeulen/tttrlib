@@ -21,6 +21,20 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+- **Fixed: lifetimes on a time axis longer than the excitation period came out too short.** `fconv_per_cs`, with
+  its two-channel, SIMD and derivative variants, took the light of the earlier pulses from the end of the axis
+  and not from the end of the period, so it was too weak or missing. `fconv_per` had that light right and gave
+  almost nothing in the channels after the period. All kernels now agree with the sum over all pulses to 1e-14
+  of the maximum, for a response with one or with several pulses, and are bit-identical to before on axes up
+  to one period. Time-tagged files leave the channels after the period empty: when no photon was counted there,
+  `fit23`, `fit24`, `fit25`, `fit_nexp` and `FitNExp` leave these channels out, and the result is that of the
+  data cut after the period. Before, with a period of 12.5 ns, a time-tagged decay of 4.0 ns gave 3.95, 3.67,
+  3.64 and 4.15 ns in `fit23` on axes of 12.8, 16.4, 25 and 65.5 ns; 1.0 and 4.0 ns gave 0.94/3.84, 0.61/3.02,
+  0.43/2.76 and 0.41/2.77 ns in `fit_nexp`, and `fit24` gave no result on the longest. Now they are right to 0.2 %.
+- **Fixed: `fit_nexp` with two detection channels through `DecayFit2`** read the responses of the two channels as
+  one long response, so the second channel counted as a second pulse: 1.05/4.11 ns for 1.0/4.0 ns. `FitNExp`
+  was right.
+
 - **Fixed: `StrictBackground.select()` lost the background between many bursts.** It took the step over a
   burst that was cut out for a gap between background photons. From about one burst per hundred background
   photons on, the start rate was far too low and almost nothing was kept. It now starts from the gaps between

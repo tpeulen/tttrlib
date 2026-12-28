@@ -179,6 +179,7 @@ BUGS.md entry. **NO-REF / not marked** — plumbing, or nothing to compare.
 |---|---|---|---|---|
 | DecayConvolution.h | `fconv` (scalar, SIMD) | NumPy trapezoid convolution | 1e-16 | PASS |
 | DecayConvolution.h | `fconv_per`, `fconv_per_cs`, `fconv_per_cs_time_axis` | brute-force periodic sum (IRF tiled 40 periods, folded) | 1e-16 (bins ≥ 1); `fconv_per_cs` bin 0 carries an extra `dt/2·irf[0]·…` term, invisible when irf[0]=0 | PASS (bounded, pinned) |
+| DecayConvolution.h | `fconv_per`, `fconv_per_cs`, `fconv_per_cs_jacobian` on an axis of 1.02 to 5.2 periods | sum over all pulses written out, with one and with several recorded pulses | 1e-11 rel; **the tail came from the end of the axis until 2026-12-28** (`test_axis_longer_than_period.py`) | PASS (after fix) |
 | DecayConvolution.h | `sconv` | np.convolve, half endpoint weights | 1e-13 | PASS |
 | DecayConvolution.h | `fconv_ref` | corrected-amplitude trapezoid sum | 5e-17; **the Python wrapper dropped `dt`** (C++ default 0.05 always) — fixed 2026-08-17 | PASS (after fix) |
 | DecayConvolution.h | `shift_lamp` | np.interp | 1e-16 | PASS |

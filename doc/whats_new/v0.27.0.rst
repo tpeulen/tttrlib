@@ -22,6 +22,21 @@ Results that change
 * **Correlation curves have the right lag times.** From the second cascade on, the lags
   were up to one step off (``wahl``: 10 where it said 11). ``felekyan`` has a lag axis of
   its own, with half the spacing. The amplitudes are the same.
+* **Lifetimes from a time axis longer than the excitation period are right.** That is the
+  usual case for time-tagged files: 4096 channels of 16 ps are 65.5 ns, a laser with 40 MHz
+  has a period of 25 ns. The light of the earlier pulses was too weak or missing in the
+  model, and the fits compared it with channels that are never filled. With a
+  period of 12.5 ns, a lifetime of 4.0 ns gave 3.95 ns on an axis of 12.8 ns, 3.67 on 16.4,
+  3.64 on 25 and 4.15 on 65.5 ns in ``fit23``; two lifetimes of 1.0 and 4.0 ns gave 0.41 and
+  2.77 ns in the n-exponential fit on 65.5 ns. Now they are right to 0.2 %. Repeat fits
+  whose decay was longer than the period. Decays cut to one period or less give the same
+  numbers as before. When no photon was counted after the first period, ``fit23``,
+  ``fit24``, ``fit25`` and the n-exponential fit now leave these channels out by themselves.
+  A single count there brings the whole axis back: ``get_microtime_histogram(minlength=-2)``
+  cuts the decay to one period.
+* **The n-exponential fit of two detection channels** through ``DecayFit2("fit_nexp")`` took
+  the responses of the two channels for one long response with two pulses, and gave 1.05 and
+  4.11 ns for 1.0 and 4.0 ns. ``FitNExp`` was right.
 * **T2 files number their inputs from 1.** Channel 0 is the sync input, as in PicoQuant's
   own programs. In HydraHarp, MultiHarp and TimeHarp 260 T2 files add 1 to every channel
   number in your scripts.

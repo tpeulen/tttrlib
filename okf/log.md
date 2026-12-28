@@ -1,5 +1,30 @@
 # Bundle update log
 
+## 2026-12-28 -- a time axis longer than the excitation period
+
+- `fconv_per_cs` and its variants (scalar, NEON, two channels, `fconv_per_cs_ad` and the jacobian) took the
+  wrap-around tail from the end of the axis; it is what is left at the end of the **period**. `fconv_per` had
+  the right tail and nearly nothing after the period. Now all stop at `period_n` for the tail (without the half
+  sample of the next pulse there) and go on over the rest of the axis with what the response holds.
+- Checked with a program that compiles the old and the new `DecayConvolution.cpp` side by side: 4000 random cases
+  with an axis up to one period are bit-identical (NEON, AVX, scalar); 400 with an axis up to four periods agree
+  with the written-out sum over all pulses to 1.1e-14 of the maximum (before: up to 0.97).
+- Zeros or a periodic repeat after the period were the other choices. Both fail for a card with a fixed window:
+  zeros lose recorded light, a repeat invents a second pulse the response does not have.
+- A time-tagged axis is empty after the period because the clock starts again. The kernel cannot tell; the fits
+  can (`modules/spectroscopy/decay/src/FirstPeriod.h`): no photon after the first period -> fit the data cut
+  there, the model is 0 behind it. Photons that all fall in the first period follow the decay normalised over the
+  first period, so this is right for a card, too. One photon there brings the whole axis back.
+- `fit_nexp` with two channels through `DecayFit2` took the responses of VV and VH as one long response, so VH
+  counted as a second pulse (1.05/4.11 ns for 1.0/4.0 on an axis of one period). The channels' responses are
+  pooled now, with the photons of each channel. `FitNExp`, which takes one response, was right.
+- Not changed: light in channel 0 of the response counts fully in channel 0 and half after it
+  (`test_ab_decay_reference.py` pins it), so an impulse there does not stand for "no response"; `DecayFitDFA` takes
+  the whole axis as its period; the photon-by-photon MLE refuses a response longer than the period.
+- `test/python/decayfit/test_axis_longer_than_period.py`.
+- For whoever builds from an rsync copy: ninja goes by file times. A source that is newer on the laptop than its
+  last version, but older than the object on the build computer, is not compiled again. `touch` what changed.
+
 ## 2026-12-28 -- the conda package knows its version
 
 - An installation by CMake (conda, bioconda, `cmake --install`) had no `tttrlib-<version>.dist-info`, so

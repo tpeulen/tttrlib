@@ -14,7 +14,10 @@
  * Controls the bounded multi-exponential Poisson reconvolution fit.
  *
  * Lifetimes use the same time unit as dt and period.  A non-positive period
- * selects one histogram span (number of bins * dt).  The exponential
+ * selects one histogram span (number of bins * dt).  A histogram may be longer
+ * than the period: when no photon was counted after the first period, as in files
+ * timed from pulse to pulse, the bins there are left out of the fit and the model
+ * is zero in them.  The exponential
  * amplitudes and the optional background amplitude are constrained to the
  * probability simplex by the EM variable-projection step.
  */

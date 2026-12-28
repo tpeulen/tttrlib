@@ -156,6 +156,8 @@ void fconv_simd(double *fit, double *x, double *lamp, int numexp, int start, int
  * below the SIMD threshold and so always scalar) and on the host CPU. Fixed
  * 2026-09-09. Every convolution in this header overwrites; none accumulates.
  *
+ * An axis longer than the period: see fconv_per_cs().
+ *
  * @param[out] fit model function. The convoluted decay is written to this array
  * @param[in] x lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
  * @param[in] lamp instrument response function
@@ -204,6 +206,18 @@ void fconv_per_simd(
  *
  * `fit` is **overwritten** over `[0, stop]`, as in `fconv()` and `fconv_per()`.
  *
+ * **An axis longer than the period.** The light of the earlier pulses is that of
+ * the first period of `lamp`. The channels after the period go on with what `lamp`
+ * holds there: a second pulse recorded with the response is in the model, without
+ * one the decay continues. A counter that times from pulse to pulse leaves these
+ * channels empty; they are then to be left out of a comparison with data (the fits
+ * of this library do that when no photon was counted after the period).
+ *
+ * **Known limit: light in channel 0 of the response** counts fully in channel 0
+ * of the decay and half in the channels after it. An impulse in channel 0 does
+ * therefore not give the decay without a response: the first channel is twice too
+ * high. A response that is dark in channel 0 is not affected.
+ *
  * @param[out] fit model function. The convoluted decay is written to this array
  * @param[in] x lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
  * @param[in] lamp instrument response function
@@ -212,7 +226,7 @@ void fconv_per_simd(
  * @param n_points number of points in the model function.
  * @param period excitation period in units of the fluorescence lifetimes (typically
  * nanoseconds)
- * @param conv_stop convolution stop micro channel number
+ * @param conv_stop last channel of `lamp` that is read; it counts as dark after it
  * @param[in] dt time difference between two micro time channels
  */
 void fconv_per_cs(double *fit, double *x, double *lamp, int numexp, int stop,
@@ -316,6 +330,7 @@ void fconv_per_cs_ad_serial(T *fit, const T *x, const L *lamp, int numexp,
     const double deltathalf = dt * 0.5;
     for (int i = 0; i <= stop; i++) fit[i] = T(0.0);
     const int stop1 = (period_n > n_points - 1) ? n_points - 1 : period_n;
+    const int conv1 = (conv_stop > stop1) ? stop1 : conv_stop;
 
     for (int ne = 0; ne < numexp; ne++) {
         const T expcurr = exp(-dt / x[2 * ne + 1]);
@@ -323,7 +338,7 @@ void fconv_per_cs_ad_serial(T *fit, const T *x, const L *lamp, int numexp,
         T fitcurr(0.0);
         fit[0] += (deltathalf * lamp[0]) * (expcurr + 1.0) * x[2 * ne];
         int i = 1;
-        for (; i <= conv_stop; i++) {
+        for (; i <= conv1; i++) {
             fitcurr = (fitcurr + deltathalf * lamp[i - 1]) * expcurr + deltathalf * lamp[i];
             fit[i] += fitcurr * x[2 * ne];
         }
@@ -331,12 +346,22 @@ void fconv_per_cs_ad_serial(T *fit, const T *x, const L *lamp, int numexp,
             fitcurr = fitcurr * expcurr;
             fit[i] += fitcurr * x[2 * ne];
         }
-        // wrap-around tail -- see fconv_per_cs's own scalar fallback for why
-        // fitcurr is used as-is at bin 0 before it steps.
-        fitcurr = fitcurr * exp(-(period_n - stop1) * dt / x[2 * ne + 1]);
+        // What is left at the end of the period goes on as the wrap-around tail
+        // -- see fconv_per_cs's own scalar fallback for why it is used as-is at
+        // bin 0 before it steps. The next pulse's own light is not part of it.
+        T tail = fitcurr;
+        if (conv1 == period_n) tail = tail - deltathalf * lamp[period_n];
+        tail = tail * exp(-(period_n - stop1) * dt / x[2 * ne + 1]);
+        for (; i <= stop; i++) {  // after the period
+            if (i <= conv_stop)
+                fitcurr = (fitcurr + deltathalf * lamp[i - 1]) * expcurr + deltathalf * lamp[i];
+            else
+                fitcurr = fitcurr * expcurr;
+            fit[i] += fitcurr * x[2 * ne];
+        }
         for (i = 0; i <= stop; i++) {
-            fit[i] += fitcurr * x[2 * ne] * tail_a;
-            fitcurr = fitcurr * expcurr;
+            fit[i] += tail * x[2 * ne] * tail_a;
+            tail = tail * expcurr;
         }
     }
 }
@@ -355,6 +380,7 @@ void fconv_per_cs_ad(T *fit, const T *x, const L *lamp, int numexp,
     const double deltathalf = dt * 0.5;
     for (int i = 0; i <= stop; i++) fit[i] = T(0.0);
     const int stop1 = (period_n > n_points - 1) ? n_points - 1 : period_n;
+    const int conv1 = (conv_stop > stop1) ? stop1 : conv_stop;
 
     for (int base = 0; base < numexp; base += FCONV_AD_BLOCK) {
         const int nb = (numexp - base < FCONV_AD_BLOCK) ? numexp - base
@@ -386,35 +412,43 @@ void fconv_per_cs_ad(T *fit, const T *x, const L *lamp, int numexp,
             fit[0] += (deltathalf * lamp[0]) * acc;
         }
         int i = 1;
-        for (; i <= conv_stop; i++) {
-            // `L`, not double: these are the response samples, which carry a
-            // derivative when the timeshift is a fit parameter.
-            const L lo = deltathalf * lamp[i - 1];
-            const L hi = deltathalf * lamp[i];
-            T acc(0.0);
-            for (int b = 0; b < FCONV_AD_BLOCK; b++) {
-                fitcurr[b] = (fitcurr[b] + lo) * expcurr[b] + hi;
-                acc += fitcurr[b] * amp[b];
+        T tail[FCONV_AD_BLOCK];
+        for (int part = 0; part < 2; part++) {  // the first period, what comes after it
+            const int lit = part == 0 ? conv1 : conv_stop < stop ? conv_stop : stop;
+            const int last = part == 0 ? stop1 : stop;
+            for (; i <= lit; i++) {
+                // `L`, not double: these are the response samples, which carry a
+                // derivative when the timeshift is a fit parameter.
+                const L lo = deltathalf * lamp[i - 1];
+                const L hi = deltathalf * lamp[i];
+                T acc(0.0);
+                for (int b = 0; b < FCONV_AD_BLOCK; b++) {
+                    fitcurr[b] = (fitcurr[b] + lo) * expcurr[b] + hi;
+                    acc += fitcurr[b] * amp[b];
+                }
+                fit[i] += acc;
             }
-            fit[i] += acc;
-        }
-        for (; i <= stop1; i++) {
-            T acc(0.0);
-            for (int b = 0; b < FCONV_AD_BLOCK; b++) {
-                fitcurr[b] = fitcurr[b] * expcurr[b];
-                acc += fitcurr[b] * amp[b];
+            for (; i <= last; i++) {
+                T acc(0.0);
+                for (int b = 0; b < FCONV_AD_BLOCK; b++) {
+                    fitcurr[b] = fitcurr[b] * expcurr[b];
+                    acc += fitcurr[b] * amp[b];
+                }
+                fit[i] += acc;
             }
-            fit[i] += acc;
+            if (part == 1) break;
+            // wrap-around tail, as in fconv_per_cs_ad_serial
+            for (int b = 0; b < FCONV_AD_BLOCK; b++) {
+                tail[b] = fitcurr[b];
+                if (conv1 == period_n) tail[b] = tail[b] - deltathalf * lamp[period_n];
+                tail[b] = tail[b] * post[b];
+            }
         }
-        // wrap-around tail -- see fconv_per_cs's own scalar fallback for why
-        // fitcurr is used as-is at bin 0 before it steps.
-        for (int b = 0; b < FCONV_AD_BLOCK; b++)
-            fitcurr[b] = fitcurr[b] * post[b];
         for (i = 0; i <= stop; i++) {
             T acc(0.0);
             for (int b = 0; b < FCONV_AD_BLOCK; b++) {
-                acc += fitcurr[b] * amp[b] * tail_a[b];
-                fitcurr[b] = fitcurr[b] * expcurr[b];
+                acc += tail[b] * amp[b] * tail_a[b];
+                tail[b] = tail[b] * expcurr[b];
             }
             fit[i] += acc;
         }

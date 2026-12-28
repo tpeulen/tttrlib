@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "DecayFitNExp.h"
+#include "FirstPeriod.h"
 
 #include "DecayConvolution.h"
 #include "Dual.h"
@@ -859,6 +860,18 @@ DecayFitNExpResult DecayFitNExp::fit(
         const DecayFitNExpOptions& options) {
     validate_options(options);
     if (irf.empty()) throw std::invalid_argument("irf must not be empty");
+    // No photon after the first period: the fit of the decay cut there.
+    const int n_bins = static_cast<int>(irf.size());
+    const int keep = first_period_bins(options.period, options.dt, n_bins);
+    if (keep < n_bins && options.tail_start < keep && data.size() % irf.size() == 0 &&
+        (background.empty() || background.size() == irf.size()) && empty_after(data, n_bins, keep)) {
+        DecayFitNExpResult result = fit(
+                with_block_size(data, n_bins, keep), with_block_size(irf, n_bins, keep),
+                with_block_size(background, n_bins, keep), initial_lifetimes,
+                initial_amplitudes, lifetime_fixed, options);
+        result.model = with_block_size(result.model, keep, n_bins);
+        return result;
+    }
     require_nonnegative_finite(irf, "irf");
     if (initial_lifetimes.empty())
         throw std::invalid_argument("at least one lifetime is required");

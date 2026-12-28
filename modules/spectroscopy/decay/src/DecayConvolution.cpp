@@ -258,11 +258,8 @@ static void fconv_per_scalar(double *fit, double *x, double *lamp, int numexp, i
     stop = (stop < 0) ? n_points: stop;
     int period_n = (int)ceil(period/dt-0.5);
 
-    int lamp_start = 0;
-    while (lamp_start < stop && lamp[lamp_start++] == 0);
-
     int start1 = std::max(1, start);
-    int stop1 = std::min(period_n+lamp_start, n_points);
+    int stop1 = std::min(period_n, n_points);
 
     if (is_verbose()) {
     std::clog << "FCONV_PER" << std::endl;
@@ -306,10 +303,17 @@ static void fconv_per_scalar(double *fit, double *x, double *lamp, int numexp, i
             fitcurr=(fitcurr + l2[i - 1])*expcurr + l2[i];
             fit[i] += fitcurr*x[2*ne];
         }
-        fitcurr *= exp(-(period_n - stop1 + start)*dt/x[2*ne+1]);
+        // What is left at the end of the period. The recursion counts the other
+        // half of a sample one step later.
+        double tail = stop1 < n_points ? fitcurr + l2[stop1 - 1] : fitcurr;
+        tail *= exp(-(period_n - stop1 + start)*dt/x[2*ne+1]);
+        for (int i=std::max(start1, stop1); i<stop; i++){   // after the period
+            fitcurr=(fitcurr + l2[i - 1])*expcurr + l2[i];
+            fit[i] += fitcurr*x[2*ne];
+        }
         for (int i=start; i<stop; i++){
-            fitcurr *= expcurr;
-            fit[i] += fitcurr*x[2*ne]*tail_a;
+            tail *= expcurr;
+            fit[i] += tail*x[2*ne]*tail_a;
         }
     }
     free(l2);
@@ -342,9 +346,7 @@ static void fconv_per_avx_block(double *fit, double *x, double *lamp, int numexp
     const int n_ele = ((numexp + kSpecies - 1) / kSpecies) * kSpecies;
 
     const int period_n = (int)ceil(period / dt - 0.5);
-    int lamp_start = 0;
-    while (lamp_start < stop && lamp[lamp_start++] == 0);
-    const int stop1 = std::min(period_n + lamp_start, n_points);
+    const int stop1 = std::min(period_n, n_points);
 
     // Sized by n_points, not `stop`: the recursion runs to `stop1`, which is
     // bounded by the point count. See the module README.
@@ -383,22 +385,29 @@ static void fconv_per_avx_block(double *fit, double *x, double *lamp, int numexp
             for (int r = 0; r < R; ++r) acc = _mm256_fmadd_pd(l0, a[r], acc);
             fit[0] += fconv_hsum256(acc);
         }
-        for (int i = start1; i < stop1; ++i) {
-            const __m256d lo = _mm256_set1_pd(l2[i - 1]);
-            const __m256d hi = _mm256_set1_pd(l2[i]);
-            __m256d acc = _mm256_setzero_pd();
-            for (int r = 0; r < R; ++r) {
-                fitcurr[r] = _mm256_fmadd_pd(_mm256_add_pd(fitcurr[r], lo), e[r], hi);
-                acc = _mm256_fmadd_pd(fitcurr[r], a[r], acc);
+        __m256d tail[R];
+        int i = start1;
+        for (int part = 0; part < 2; ++part) {  // the first period, what comes after it
+            for (const int end = part == 0 ? stop1 : stop; i < end; ++i) {
+                const __m256d lo = _mm256_set1_pd(l2[i - 1]);
+                const __m256d hi = _mm256_set1_pd(l2[i]);
+                __m256d acc = _mm256_setzero_pd();
+                for (int r = 0; r < R; ++r) {
+                    fitcurr[r] = _mm256_fmadd_pd(_mm256_add_pd(fitcurr[r], lo), e[r], hi);
+                    acc = _mm256_fmadd_pd(fitcurr[r], a[r], acc);
+                }
+                fit[i] += fconv_hsum256(acc);
             }
-            fit[i] += fconv_hsum256(acc);
+            if (part == 1) break;
+            // what is left at the end of the period, see fconv_per_scalar
+            const __m256d half = _mm256_set1_pd(stop1 < n_points ? l2[stop1 - 1] : 0.0);
+            for (int r = 0; r < R; ++r) tail[r] = _mm256_mul_pd(_mm256_add_pd(fitcurr[r], half), s[r]);
         }
-        for (int r = 0; r < R; ++r) fitcurr[r] = _mm256_mul_pd(fitcurr[r], s[r]);
-        for (int i = start; i < stop; ++i) {
+        for (i = start; i < stop; ++i) {
             __m256d acc = _mm256_setzero_pd();
             for (int r = 0; r < R; ++r) {
-                fitcurr[r] = _mm256_mul_pd(fitcurr[r], e[r]);
-                acc = _mm256_fmadd_pd(_mm256_mul_pd(fitcurr[r], a[r]), t[r], acc);
+                tail[r] = _mm256_mul_pd(tail[r], e[r]);
+                acc = _mm256_fmadd_pd(_mm256_mul_pd(tail[r], a[r]), t[r], acc);
             }
             fit[i] += fconv_hsum256(acc);
         }
@@ -460,9 +469,7 @@ static void fconv_per_neon_block(double *fit, double *x, double *lamp, int numex
     const int n_ele = ((numexp + kSpecies - 1) / kSpecies) * kSpecies;
 
     const int period_n = (int)ceil(period / dt - 0.5);
-    int lamp_start = 0;
-    while (lamp_start < stop && lamp[lamp_start++] == 0);
-    const int stop1 = std::min(period_n + lamp_start, n_points);
+    const int stop1 = std::min(period_n, n_points);
 
     // Sized by n_points, not by `stop`: the recursion runs to `stop1`, which is
     // bounded by the point count and not by `stop`. See the module README --
@@ -495,22 +502,29 @@ static void fconv_per_neon_block(double *fit, double *x, double *lamp, int numex
             for (int r = 0; r < R; ++r) acc = vfmaq_f64(acc, l0, a[r]);
             fit[0] += vaddvq_f64(acc);
         }
-        for (int i = start1; i < stop1; ++i) {
-            const float64x2_t lo = vdupq_n_f64(l2[i - 1]);
-            const float64x2_t hi = vdupq_n_f64(l2[i]);
-            float64x2_t acc = vdupq_n_f64(0.0);
-            for (int r = 0; r < R; ++r) {
-                fitcurr[r] = vfmaq_f64(hi, vaddq_f64(fitcurr[r], lo), e[r]);
-                acc = vfmaq_f64(acc, fitcurr[r], a[r]);
+        float64x2_t tail[R];
+        int i = start1;
+        for (int part = 0; part < 2; ++part) {  // the first period, what comes after it
+            for (const int end = part == 0 ? stop1 : stop; i < end; ++i) {
+                const float64x2_t lo = vdupq_n_f64(l2[i - 1]);
+                const float64x2_t hi = vdupq_n_f64(l2[i]);
+                float64x2_t acc = vdupq_n_f64(0.0);
+                for (int r = 0; r < R; ++r) {
+                    fitcurr[r] = vfmaq_f64(hi, vaddq_f64(fitcurr[r], lo), e[r]);
+                    acc = vfmaq_f64(acc, fitcurr[r], a[r]);
+                }
+                fit[i] += vaddvq_f64(acc);
             }
-            fit[i] += vaddvq_f64(acc);
+            if (part == 1) break;
+            // what is left at the end of the period, see fconv_per_scalar
+            const float64x2_t half = vdupq_n_f64(stop1 < n_points ? l2[stop1 - 1] : 0.0);
+            for (int r = 0; r < R; ++r) tail[r] = vmulq_f64(vaddq_f64(fitcurr[r], half), sc[r]);
         }
-        for (int r = 0; r < R; ++r) fitcurr[r] = vmulq_f64(fitcurr[r], sc[r]);
-        for (int i = start; i < stop; ++i) {
+        for (i = start; i < stop; ++i) {
             float64x2_t acc = vdupq_n_f64(0.0);
             for (int r = 0; r < R; ++r) {
-                fitcurr[r] = vmulq_f64(fitcurr[r], e[r]);
-                acc = vfmaq_f64(acc, vmulq_f64(fitcurr[r], a[r]), t[r]);
+                tail[r] = vmulq_f64(tail[r], e[r]);
+                acc = vfmaq_f64(acc, vmulq_f64(tail[r], a[r]), t[r]);
             }
             fit[i] += vaddvq_f64(acc);
         }
@@ -580,6 +594,7 @@ static void fconv_per_cs_neon_block(double *fit, double *x, double *lamp, int nu
     const int n_ele = ((numexp + kSpecies - 1) / kSpecies) * kSpecies;
     const int period_n = (int)ceil(period / dt - 0.5);
     const int stop1 = (period_n > n_points - 1) ? n_points - 1 : period_n;
+    const int conv1 = std::min(conv_stop, stop1);
     const double deltathalf = dt * 0.5;
 
     std::vector<double> ex(n_ele, 0.0), amp(n_ele, 0.0), tail(n_ele, 0.0), post(n_ele, 0.0);
@@ -610,26 +625,34 @@ static void fconv_per_cs_neon_block(double *fit, double *x, double *lamp, int nu
             fit[0] += vaddvq_f64(acc);
         }
         int i = 1;
-        for (; i <= conv_stop; ++i) {
-            const float64x2_t lo = vdupq_n_f64(deltathalf * lamp[i - 1]);
-            const float64x2_t hi = vdupq_n_f64(deltathalf * lamp[i]);
-            float64x2_t acc = vdupq_n_f64(0.0);
-            for (int r = 0; r < R; ++r) {
-                fitcurr[r] = vfmaq_f64(hi, vaddq_f64(fitcurr[r], lo), e[r]);
-                acc = vfmaq_f64(acc, fitcurr[r], a[r]);
+        float64x2_t left[R];
+        for (int part = 0; part < 2; ++part) {  // the first period, what comes after it
+            const int lit = part == 0 ? conv1 : std::min(conv_stop, stop);
+            const int last = part == 0 ? stop1 : stop;
+            for (; i <= lit; ++i) {
+                const float64x2_t lo = vdupq_n_f64(deltathalf * lamp[i - 1]);
+                const float64x2_t hi = vdupq_n_f64(deltathalf * lamp[i]);
+                float64x2_t acc = vdupq_n_f64(0.0);
+                for (int r = 0; r < R; ++r) {
+                    fitcurr[r] = vfmaq_f64(hi, vaddq_f64(fitcurr[r], lo), e[r]);
+                    acc = vfmaq_f64(acc, fitcurr[r], a[r]);
+                }
+                fit[i] += vaddvq_f64(acc);
             }
-            fit[i] += vaddvq_f64(acc);
-        }
-        for (; i <= stop1; ++i) {
-            float64x2_t acc = vdupq_n_f64(0.0);
-            for (int r = 0; r < R; ++r) {
-                fitcurr[r] = vmulq_f64(fitcurr[r], e[r]);
-                acc = vfmaq_f64(acc, fitcurr[r], a[r]);
+            for (; i <= last; ++i) {
+                float64x2_t acc = vdupq_n_f64(0.0);
+                for (int r = 0; r < R; ++r) {
+                    fitcurr[r] = vmulq_f64(fitcurr[r], e[r]);
+                    acc = vfmaq_f64(acc, fitcurr[r], a[r]);
+                }
+                fit[i] += vaddvq_f64(acc);
             }
-            fit[i] += vaddvq_f64(acc);
+            if (part == 1) break;
+            // What is left at the end of the period, without the next pulse's own light.
+            const float64x2_t next = vdupq_n_f64(conv1 == period_n ? deltathalf * lamp[period_n] : 0.0);
+            for (int r = 0; r < R; ++r) left[r] = vmulq_f64(vsubq_f64(fitcurr[r], next), s[r]);
         }
-        for (int r = 0; r < R; ++r) fitcurr[r] = vmulq_f64(fitcurr[r], s[r]);
-        // The wrap-around tail. fitcurr now holds the continuation at bin
+        // The wrap-around tail. `left` holds the continuation at bin
         // period_n, which *is* bin 0 of the next period -- so bin 0 takes it as
         // it stands and the decay step comes after, not before. Stepping first
         // would place the value belonging to bin period_n+1 into bin 0 and shift
@@ -643,8 +666,8 @@ static void fconv_per_cs_neon_block(double *fit, double *x, double *lamp, int nu
         for (i = 0; i <= stop; ++i) {
             float64x2_t acc = vdupq_n_f64(0.0);
             for (int r = 0; r < R; ++r) {
-                acc = vfmaq_f64(acc, vmulq_f64(fitcurr[r], a[r]), t[r]);
-                fitcurr[r] = vmulq_f64(fitcurr[r], e[r]);
+                acc = vfmaq_f64(acc, vmulq_f64(left[r], a[r]), t[r]);
+                left[r] = vmulq_f64(left[r], e[r]);
             }
             fit[i] += vaddvq_f64(acc);
         }
@@ -671,10 +694,11 @@ static void fconv_per_cs_scalar(double *fit, double *x, double *lamp, int numexp
 {
     int ne, i,
             stop1, period_n = (int)ceil(period/dt-0.5);
-    double fitcurr, expcurr, tail_a, deltathalf = dt*0.5;
+    double fitcurr, expcurr, tail_a, tail, deltathalf = dt*0.5;
 
     for (i=0; i<=stop; i++) fit[i]=0;
     stop1 = (period_n > n_points-1) ? n_points-1 : period_n;
+    const int conv1 = std::min(conv_stop, stop1);
 
     /* convolution */
     for (ne=0; ne<numexp; ne++) {
@@ -682,7 +706,7 @@ static void fconv_per_cs_scalar(double *fit, double *x, double *lamp, int numexp
         tail_a = 1./(1.-exp(-period/x[2*ne+1]));
         fitcurr = 0.;
         fit[0] += deltathalf*lamp[0]*(expcurr + 1.)*x[2*ne];
-        for (i=1; i<=conv_stop; i++) {
+        for (i=1; i<=conv1; i++) {
             fitcurr=(fitcurr + deltathalf*lamp[i-1])*expcurr + deltathalf*lamp[i];
             fit[i] += fitcurr*x[2*ne];
         }
@@ -690,8 +714,18 @@ static void fconv_per_cs_scalar(double *fit, double *x, double *lamp, int numexp
             fitcurr=fitcurr*expcurr;
             fit[i] += fitcurr*x[2*ne];
         }
-        fitcurr *= exp(-(period_n - stop1)*dt/x[2*ne+1]);
-        // The wrap-around tail. fitcurr now holds the continuation at bin
+        // What is left at the end of the period, without the next pulse's own light.
+        tail = fitcurr;
+        if (conv1 == period_n) tail = tail - deltathalf*lamp[period_n];
+        tail *= exp(-(period_n - stop1)*dt/x[2*ne+1]);
+        for (; i<=stop; i++) {   // after the period
+            if (i <= conv_stop)
+                fitcurr=(fitcurr + deltathalf*lamp[i-1])*expcurr + deltathalf*lamp[i];
+            else
+                fitcurr=fitcurr*expcurr;
+            fit[i] += fitcurr*x[2*ne];
+        }
+        // The wrap-around tail. `tail` holds the continuation at bin
         // period_n, which *is* bin 0 of the next period — so bin 0 takes it as
         // it stands and the decay step comes after, not before. Stepping first
         // would place the value belonging to bin period_n+1 into bin 0 and shift
@@ -703,8 +737,8 @@ static void fconv_per_cs_scalar(double *fit, double *x, double *lamp, int numexp
         // With this order the recursion matches an exact circular convolution to
         // 1.3e-15; test_dfa_kernel.py pins that against the spectral backend.
         for (i=0; i<=stop; i++) {
-            fit[i] += fitcurr*x[2*ne]*tail_a;
-            fitcurr *= expcurr;
+            fit[i] += tail*x[2*ne]*tail_a;
+            tail *= expcurr;
         }
     }
 }
@@ -805,6 +839,7 @@ static void fconv_per_cs_2ch_neon(
     const double dh = dt * 0.5;
     for (int i = 0; i <= stop; i++) { fit0[i] = 0.0; fit1[i] = 0.0; }
     const int stop1 = (period_n > n_points - 1) ? n_points - 1 : period_n;
+    const int conv1 = std::min(conv_stop, stop1);
     const float64x2_t vdh = vdupq_n_f64(dh);
     const float64x2_t vone = vdupq_n_f64(1.0);
     for (int ne = 0; ne < numexp; ne++) {
@@ -819,25 +854,35 @@ static void fconv_per_cs_2ch_neon(
         vf = vfmaq_f64(vf, vmulq_f64(vmulq_f64(vdh, vl), vaddq_f64(ve, vone)), vamp);
         fit0[0] = vgetq_lane_f64(vf, 0); fit1[0] = vgetq_lane_f64(vf, 1);
         float64x2_t vfc = vdupq_n_f64(0.0);
-        int i;
-        for (i = 1; i <= conv_stop; i++) {
-            const float64x2_t vlm1 = float64x2_t{lamp0[i - 1], lamp1[i - 1]};
-            const float64x2_t vli = float64x2_t{lamp0[i], lamp1[i]};
-            vfc = vaddq_f64(vfc, vmulq_f64(vdh, vlm1));   // fitcurr + dh*lamp[i-1]
-            vfc = vfmaq_f64(vmulq_f64(vdh, vli), vfc, ve); // *expcurr + dh*lamp[i]
-            vf = float64x2_t{fit0[i], fit1[i]};
-            vf = vfmaq_f64(vf, vfc, vamp);
-            fit0[i] = vgetq_lane_f64(vf, 0); fit1[i] = vgetq_lane_f64(vf, 1);
+        float64x2_t vleft = vdupq_n_f64(0.0);
+        int i = 1;
+        for (int part = 0; part < 2; ++part) {  // the first period, what comes after it
+            const int lit = part == 0 ? conv1 : std::min(conv_stop, stop);
+            const int last = part == 0 ? stop1 : stop;
+            for (; i <= lit; i++) {
+                const float64x2_t vlm1 = float64x2_t{lamp0[i - 1], lamp1[i - 1]};
+                const float64x2_t vli = float64x2_t{lamp0[i], lamp1[i]};
+                vfc = vaddq_f64(vfc, vmulq_f64(vdh, vlm1));   // fitcurr + dh*lamp[i-1]
+                vfc = vfmaq_f64(vmulq_f64(vdh, vli), vfc, ve); // *expcurr + dh*lamp[i]
+                vf = float64x2_t{fit0[i], fit1[i]};
+                vf = vfmaq_f64(vf, vfc, vamp);
+                fit0[i] = vgetq_lane_f64(vf, 0); fit1[i] = vgetq_lane_f64(vf, 1);
+            }
+            for (; i <= last; i++) {
+                vfc = vmulq_f64(vfc, ve);
+                vf = float64x2_t{fit0[i], fit1[i]};
+                vf = vfmaq_f64(vf, vfc, vamp);
+                fit0[i] = vgetq_lane_f64(vf, 0); fit1[i] = vgetq_lane_f64(vf, 1);
+            }
+            if (part == 1) break;
+            // What is left at the end of the period, without the next pulse's own light.
+            vleft = vfc;
+            if (conv1 == period_n)
+                vleft = vsubq_f64(vleft, vmulq_f64(vdh, float64x2_t{lamp0[period_n], lamp1[period_n]}));
+            vleft = vmulq_f64(vleft, vdupq_n_f64(exp(-(period_n - stop1) * dt / lifetime)));
         }
-        for (; i <= stop1; i++) {
-            vfc = vmulq_f64(vfc, ve);
-            vf = float64x2_t{fit0[i], fit1[i]};
-            vf = vfmaq_f64(vf, vfc, vamp);
-            fit0[i] = vgetq_lane_f64(vf, 0); fit1[i] = vgetq_lane_f64(vf, 1);
-        }
-        vfc = vmulq_f64(vfc, vdupq_n_f64(exp(-(period_n - stop1) * dt / lifetime)));
         const float64x2_t vtail = vdupq_n_f64(tail_a);
-        // The wrap-around tail. fitcurr now holds the continuation at bin
+        // The wrap-around tail. `vleft` holds the continuation at bin
         // period_n, which *is* bin 0 of the next period — so bin 0 takes it as
         // it stands and the decay step comes after, not before. Stepping first
         // would place the value belonging to bin period_n+1 into bin 0 and shift
@@ -850,9 +895,9 @@ static void fconv_per_cs_2ch_neon(
         // 1.3e-15; test_dfa_kernel.py pins that against the spectral backend.
         for (i = 0; i <= stop; i++) {
             vf = float64x2_t{fit0[i], fit1[i]};
-            vf = vfmaq_f64(vf, vmulq_f64(vfc, vamp), vtail);
+            vf = vfmaq_f64(vf, vmulq_f64(vleft, vamp), vtail);
             fit0[i] = vgetq_lane_f64(vf, 0); fit1[i] = vgetq_lane_f64(vf, 1);
-            vfc = vmulq_f64(vfc, ve);
+            vleft = vmulq_f64(vleft, ve);
         }
     }
 }

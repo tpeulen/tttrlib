@@ -3803,6 +3803,8 @@ lifetimes with corresponding amplitudes) with a instrument response function
 (irf). This function does consider periodic excitation and is suited for
 experiments at high repetition rate.  
 
+An axis longer than the period: see fconv_per_cs.  
+
 Parameters
 ----------
 * `fit[out]` :  
@@ -3864,6 +3866,18 @@ convolution stop.
 
 fast convolution, high repetition rate, with convolution stop for Paris  
 
+An axis longer than the period: the light of the earlier pulses is that of the
+first period of `lamp`. The channels after the period go on with what `lamp`
+holds there: a second pulse recorded with the response is in the model, without
+one the decay continues. A counter that times from pulse to pulse leaves these
+channels empty; leave them out of a comparison with data. The fits of this
+library do that when no photon was counted after the period.  
+
+Known limit: light in channel 0 of the response counts fully in channel 0 of the
+decay and half in the channels after it. An impulse in channel 0 does therefore
+not give the decay without a response: the first channel is twice too high. A
+response that is dark in channel 0 is not affected.  
+
 Parameters
 ----------
 * `fit[out]` :  
@@ -3882,7 +3896,7 @@ Parameters
     excitation period in units of the fluorescence lifetimes (typically
     nanoseconds)  
 * `conv_stop` :  
-    convolution stop micro channel number  
+    last channel of `lamp` that is read; it counts as dark after it  
 * `dt[in]` :  
     time difference between two micro time channels  
 ";
