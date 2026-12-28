@@ -580,7 +580,14 @@ jobs:
           ASAN_OPTIONS: detect_leaks=0:abort_on_error=1:allocator_may_return_null=1
         run: |
           export LD_PRELOAD=$(gcc -print-file-name=libasan.so)
-          node --expose-gc --test test/js/
+          node --expose-gc --test test/js/ && exit
+          # Node resets the signal handlers, so a crash comes without a report, and the
+          # runner drops what the file had printed. Alone, each file shows how far it came.
+          for file in test/js/*.test.mjs; do
+            node --expose-gc "$file" > out.txt 2>&1 && continue
+            echo "::group::$file"; tail -60 out.txt; echo "::endgroup::"
+          done
+          exit 1
       # Hit rate, not wall clock: a job whose build time did not move needs
       # to say whether it missed the cache or is simply not compile-bound.
       - name: Compiler cache statistics
