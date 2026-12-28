@@ -416,12 +416,12 @@ def test_groups_do_not_slow_the_selection_path():
     """The canary for the whole design.
 
     A store that HAS groups must scan at the same speed as one that does not,
-    because nothing on the scan path looks at them. Compare paired stores in
-    alternating order: a single best-before/best-after ratio can otherwise
-    confuse a transient Windows runner slowdown with an added scan-path branch.
-    A real regression affects every pair; the median therefore stays above 2.
+    because nothing on the scan path looks at them. The stores are timed in
+    turns and in alternating order, and the shortest time of each counts: a busy
+    machine only ever adds time, and on some CI runners whichever store came
+    second took three times as long, so that a median of the ratios was that of
+    the order. A real regression is in every time, the shortest included.
     """
-    import statistics
     import time
 
     n = 1_000_000
@@ -449,19 +449,13 @@ def test_groups_do_not_slow_the_selection_path():
     timed(plain)
     timed(grouped)
 
-    ratios = []
-    for i in range(7):
-        # Reverse the order every other pair so cache/thermal drift cannot
-        # consistently make the grouped store look slower.
-        first, second = (plain, grouped) if i % 2 == 0 else (grouped, plain)
-        first_time = timed(first)
-        second_time = timed(second)
-        plain_time, grouped_time = (
-            (first_time, second_time) if first is plain else (second_time, first_time)
-        )
-        ratios.append(grouped_time / plain_time)
+    shortest = {False: float("inf"), True: float("inf")}
+    for i in range(8):
+        for with_groups in ((False, True) if i % 2 == 0 else (True, False)):
+            store = grouped if with_groups else plain
+            shortest[with_groups] = min(shortest[with_groups], timed(store))
 
-    assert statistics.median(ratios) < 2.0, "scanning got slower once groups existed"
+    assert shortest[True] / shortest[False] < 2.0, "scanning got slower once groups existed"
 
 
 def test_dropping_the_root_frees_the_whole_tree():
