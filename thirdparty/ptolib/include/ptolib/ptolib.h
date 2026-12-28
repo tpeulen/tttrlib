@@ -3656,9 +3656,10 @@ static constexpr const char* kDefaultBanner =
  * for any realistic file, so listing objects and reading tags costs one open.
  * Payloads are read on demand and are never held.
  *
- * Existing payloads can change before \ref commit; closing does not roll back
- * edits. Readers must not access the file during editing. The two SeekHeads
- * protect index selection, not payload rollback or power-loss durability.
+ * What the last \ref commit published stays in the file until the next one:
+ * closing without a commit, or dying, leaves that state. The exception is a
+ * payload \ref update replaces in its place. Nothing here waits for the disk,
+ * so a loss of power is not covered.
  */
 class File {
 public:
@@ -3697,8 +3698,14 @@ public:
      * `File` already holds it; \ref error then says it is open for writing
      * elsewhere. Two writers each carry their own slot table, freelist and
      * generation counter, so concurrent writers would corrupt each other's
-     * state. A read-only open takes no lock and provides no snapshot isolation:
-     * callers must coordinate readers with the writer externally.
+     * state.
+     *
+     * \par Reading while another process writes
+     * A read-only open takes no lock and returns one committed state: it reads
+     * again if a commit came in between, and fails after five seconds of
+     * commits without a pause. Payloads are read later, from the positions of
+     * that state, whose space a later commit may use again; open again to see
+     * the newer one.
      *
      * The lock lives on the descriptor: \ref close drops it, so does a failed
      * open, and so does the process ending, however it ends.
@@ -3727,13 +3734,14 @@ public:
      */
     enum class Mode {
         /*!
-         * No lock. Only read a container while its contents are stable;
-         * concurrent edits can invalidate the reader's offsets and payloads.
+         * No lock. One committed state, also while another process writes;
+         * later commits can invalidate the offsets of that state's payloads.
          */
         ReadOnly = 0,
         /*!
-         * Exclusive advisory lock. Some edits modify the file immediately;
-         * \ref commit publishes the directory, without rollback or isolation.
+         * Exclusive advisory lock. \ref commit publishes the changes; without
+         * it the file keeps the state before, apart from payloads \ref update
+         * replaced in their place.
          */
         ReadWrite = 1,
         /*!
@@ -3830,8 +3838,9 @@ public:
      * Rewrites in place when the new payload fits the room the old one had,
      * which is the point of the whole format: nothing else in the file moves,
      * whatever else is in it. When it does not fit, the object is written
-     * elsewhere and the old space becomes free -- the UID survives, the offset
-     * does not.
+     * elsewhere and the old space becomes free at the next \ref commit -- the
+     * UID survives, the offset does not. In place there is no way back: the old
+     * payload is gone at once, and an interrupted write leaves parts of both.
      */
     bool update(std::uint64_t uid, const unsigned char* data, std::size_t n);
 
@@ -4044,8 +4053,9 @@ public:
      * \brief Publish the current directory in the alternate generation index.
      *
      * Writes the index that is not currently live, with a higher generation and
-     * a correct checksum. Payload and metadata edits may already be visible;
-     * failure does not roll them back, and flushing is not a durability barrier.
+     * a correct checksum, and then frees what only the one before named. Until
+     * that index is written the file is in the state before. Flushing is not a
+     * durability barrier: a loss of power is not covered.
      */
     bool commit();
 

@@ -21,6 +21,12 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+- **Fixed: a program that ended while it wrote a `.pto` file could damage what was stored before**
+  (ptolib v0.3.2-35). Names, tags and moved objects were overwritten or freed before the new index was in
+  place; after a crash, or for a program that opened the file at that moment, objects had lost their tags
+  or were gone. The stored state now stays complete until the next one is, and opening a file for reading
+  returns one state while another program writes. What `update()` replaces in place is the exception, and
+  a loss of power is not covered.
 - **Fixed: on Windows nothing kept two writers apart** (`PtoWriteLock`). Without `fcntl` the lock did
   nothing, so two programs could write one `.pto` file at the same time and the last one won. A second
   writer is now refused there too, and told which process has the file.

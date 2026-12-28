@@ -13,10 +13,13 @@
 
 #include <cerrno>
 #include <cctype>
+#include <chrono>
 #include <iostream>
 #include <limits>
 #include <random>
+#include <set>
 #include <sstream>
+#include <thread>
 #include <utility>
 
 #include <system_error>
@@ -6818,11 +6821,23 @@ struct File::Impl {
 
     std::vector<std::pair<std::uint64_t, std::uint64_t> > freelist;
 
+    /// Where the elements lie that the live index names. Their bytes stay as
+    /// they are until the next index is in place: a session that dies before
+    /// falls back to them, and a reader that opens the file now reads them.
+    std::set<std::uint64_t> live_at;
+    /// Space given up since the last commit that the live index still names.
+    std::vector<std::pair<std::uint64_t, std::uint64_t> > retired;
+
     /// Whether a payload is padded onto a \ref kPayloadAlign boundary. Always,
     /// except while \ref File::compact is writing a `tight` copy.
     bool align_payloads = true;
 
     bool fail(const std::string& why) { err = why; return false; }
+
+    /// One reading of the file; \see File::open.
+    bool load(const std::string& filename, bool writable);
+    /// Whether that reading met everything the live index names.
+    bool whole = true;
 
     /// Fail out of \ref File::open or \ref File::create. Closing the file
     /// is the point: it drops the writer lock, so a container rejected halfway
@@ -6850,12 +6865,33 @@ struct File::Impl {
 
     void release(std::uint64_t off, std::uint64_t bytes) {
         if (bytes < kMinVoid) return;
+        if (live_at.count(off) != 0) {
+            retired.push_back(std::make_pair(off, bytes));
+            return;
+        }
         // The Void goes in the file as well as in the list: an element left
         // lying there would be found again by the next open, and if it still
         // carried its uid it would be found TWICE.
         write_void(off, bytes);
         freelist.push_back(std::make_pair(off, bytes));
         coalesce();
+    }
+
+    /// The index just written is the live one: remember what it names, and
+    /// free what only the one before it named.
+    void settle() {
+        note_live();
+        std::vector<std::pair<std::uint64_t, std::uint64_t> > old;
+        old.swap(retired);
+        for (std::size_t i = 0; i < old.size(); i++) release(old[i].first, old[i].second);
+    }
+
+    void note_live() {
+        live_at.clear();
+        const std::uint64_t top[4] = {info_at, tags_at, notes_at, cues_at};
+        for (int i = 0; i < 4; i++)
+            if (top[i] != 0) live_at.insert(top[i]);
+        for (std::size_t i = 0; i < slots.size(); i++) live_at.insert(slots[i].elem_at);
     }
 
     void coalesce() {
@@ -6868,6 +6904,26 @@ struct File::Impl {
                 out.push_back(freelist[i]);
         }
         freelist.swap(out);
+    }
+
+    /*!
+     * \brief Take the first `bytes` of a hole.
+     *
+     * The file can be walked at every moment, by a reader now and by the next
+     * session if this one dies here. So the hole becomes one Void first (it may
+     * be several elements side by side), and whatever is written further inside
+     * is hidden by that header until the caller writes over it, with an element
+     * that starts there.
+     */
+    void carve(std::size_t i, std::uint64_t bytes) {
+        write_void(freelist[i].first, freelist[i].second, false);
+        if (freelist[i].second == bytes) {
+            freelist.erase(freelist.begin() + i);
+            return;
+        }
+        freelist[i].first += bytes;
+        freelist[i].second -= bytes;
+        write_void(freelist[i].first, freelist[i].second);
     }
 
     /*!
@@ -6890,12 +6946,7 @@ struct File::Impl {
             const std::uint64_t have = freelist[i].second;
             if (have != bytes && have < bytes + kMinVoid) continue;
             const std::uint64_t at = freelist[i].first;
-            if (have == bytes) freelist.erase(freelist.begin() + i);
-            else {
-                freelist[i].first += bytes;
-                freelist[i].second -= bytes;
-                write_void(freelist[i].first, freelist[i].second);
-            }
+            carve(i, bytes);
             return at;
         }
         const std::uint64_t at = seg_data + seg_bytes;
@@ -6927,15 +6978,7 @@ struct File::Impl {
             const std::uint64_t need = p + bytes;
             const std::uint64_t have = freelist[i].second;
             if (have != need && have < need + kMinVoid) continue;
-            if (have == need) freelist.erase(freelist.begin() + i);
-            else {
-                // \see allocate -- the remainder needs its own Void header, for
-                // the same reason and with the same failure mode if it does not
-                // get one.
-                freelist[i].first += need;
-                freelist[i].second -= need;
-                write_void(freelist[i].first, freelist[i].second);
-            }
+            carve(i, need);
             *pad = p;
             return at;
         }
@@ -6957,10 +7000,16 @@ struct File::Impl {
         return 0;
     }
 
-    bool write_void(std::uint64_t at, std::uint64_t total) {
+    /// \param zeros_too false writes the header alone, over space that is free anyway.
+    bool write_void(std::uint64_t at, std::uint64_t total, bool zeros_too = true) {
         if (total == 0) return true;
-        if (total < kMinVoid) return fail("a gap of one octet cannot hold a Void");
         Buf v;
+        if (!put_void(v, total, zeros_too)) return false;
+        return f.at(at, v.b.data(), v.b.size());
+    }
+
+    bool put_void(Buf& v, std::uint64_t total, bool zeros_too = true) {
+        if (total < kMinVoid) return fail("a gap of one octet cannot hold a Void");
         v.put_id(kVoid);
         // The size VINT has to be chosen so id + size + payload lands exactly on
         // `total`: a wider VINT means a shorter payload, and for some totals only
@@ -6974,8 +7023,8 @@ struct File::Impl {
         }
         if (octets > 8) return fail("cannot express a Void of that size");
         v.put_size(payload, octets);
-        std::vector<unsigned char> zeros(static_cast<std::size_t>(payload), 0);
-        return f.at(at, v.b.data(), v.b.size()) && f.write(zeros.data(), zeros.size());
+        if (zeros_too) v.b.resize(v.b.size() + static_cast<std::size_t>(payload), 0);
+        return true;
     }
 
     // -- serialising the metadata ------------------------------------------------
@@ -7173,7 +7222,6 @@ struct File::Impl {
         const std::uint64_t at_raw =
                 allocate_aligned(elem_total + reserve, before_payload, align_payloads, &pad);
         const std::uint64_t at = at_raw + pad;
-        if (pad != 0 && !write_void(at_raw, pad)) return 0;
 
         Buf prefix;
         prefix.put_id(kAttachments);
@@ -7198,11 +7246,19 @@ struct File::Impl {
         if (rows != 0) s.rows_at = s.att_size_at + kWideSize + head.b.size() - 8;
         if (raw_size != 0) s.raw_size_at = s.att_size_at + kWideSize + raw_size_back;
 
-        if (!f.at(at, prefix.b.data(), prefix.b.size()) || !emit(f)) {
-            fail(err.empty() ? "write failed" : err);
+        // The Void behind it first, then padding and header in one write, \see
+        // carve. Padding of its own, before or after, would leave a gap: the
+        // hole's header can be longer than the padding.
+        if (reserve != 0 && !write_void(at + elem_total, reserve)) return 0;
+        Buf front;
+        if (pad != 0 && !put_void(front, pad)) return 0;
+        front.raw(prefix.b.data(), prefix.b.size());
+        if (!f.at(at_raw, front.b.data(), front.b.size()) || !emit(f)) {
+            const std::string why = err.empty() ? "write failed" : err;
+            release(at_raw, pad + elem_total + reserve);   // no gap for the next commit
+            fail(why);
             return 0;
         }
-        if (reserve != 0 && !write_void(at + elem_total, reserve)) return 0;
         s.slack_at = reserve ? at + elem_total : 0;
         s.slack_bytes = reserve;
         s.meta.capacity = n + reserve;
@@ -7247,12 +7303,28 @@ struct File::Impl {
         }, media_type);
     }
 
-    /// Rewrite one of the three metadata elements, in place if it still fits.
+    /// Whether the file holds exactly `e` at `at`.
+    bool holds(std::uint64_t at, const Buf& e) {
+        std::vector<unsigned char> have(e.b.size());
+        return f.seek(at) && f.read(have.data(), have.size()) && have == e.b;
+    }
+
+    /*!
+     * \brief Write one of the four metadata elements.
+     *
+     * What the live index names is not touched: a changed element goes
+     * somewhere else, and its old space is free after the next index is
+     * written. Written over, a crash before that index would leave the live one
+     * pointing at half of the new element or at a Void, and the names and tags
+     * of every object would be gone.
+     */
     bool place(const Buf& e, std::uint64_t* at, std::uint64_t* bytes) {
         const std::uint64_t need = e.b.size();
-        if (*at != 0 && (need == *bytes || need + kMinVoid <= *bytes)) {
-            if (!f.at(*at, e.b.data(), need)) return fail("write failed");
+        const bool live_one = *at != 0 && live_at.count(*at) != 0;
+        if (live_one && need == *bytes && holds(*at, e)) return true;
+        if (!live_one && *at != 0 && (need == *bytes || need + kMinVoid <= *bytes)) {
             if (need < *bytes && !write_void(*at + need, *bytes - need)) return false;
+            if (!f.at(*at, e.b.data(), need)) return fail("write failed");
             *bytes = need;
             return true;
         }
@@ -7406,6 +7478,8 @@ bool File::create(const std::string& filename, const std::string& title,
     m.tags.clear();
     m.notes.clear();
     m.freelist.clear();
+    m.live_at.clear();
+    m.retired.clear();
     m.title = title;
     m.muxing_app = "ptolib " PTOLIB_VERSION_STRING;
     m.writing_app.clear();
@@ -7582,10 +7656,66 @@ bool find_ebml_header(FileHandle& f, std::uint64_t* at) {
     return false;
 }
 
+/*!
+ * \brief The first bytes of both indexes, checksum and generation among them.
+ *
+ * They change with every commit, so equal bytes before and after reading the
+ * rest say that no commit came in between. Empty when they cannot be found.
+ */
+std::vector<unsigned char> index_state(const std::string& filename) {
+    std::vector<unsigned char> out;
+    FileHandle f;
+    std::uint64_t at = 0, total = 0, size_at = 0;
+    std::uint32_t id = 0;
+    if (!f.open(filename, "rb") || !find_ebml_header(f, &at)) return out;
+    if (!read_element(f, at, &id, nullptr, &total, nullptr)) return out;
+    at += total;
+    if (!read_element(f, at, &id, nullptr, &total, &size_at) || id != kSegment) return out;
+    const std::uint64_t end = at + total;
+    for (at = size_at + kWideSize; at < end; at += total) {
+        if (!read_element(f, at, &id, nullptr, &total, nullptr) || total == 0) break;
+        if (id == kPtoBanner || id == kVoid) continue;
+        if (id != kSeekHead) break;
+        unsigned char head[64];
+        const std::size_t n = static_cast<std::size_t>(total < sizeof(head) ? total : sizeof(head));
+        if (!f.seek(at) || !f.read(head, n)) break;
+        out.insert(out.end(), head, head + n);
+    }
+    return out;
+}
+
+/// How long a reader starts again because a writer committed meanwhile, and
+/// how often when the file looks damaged but no commit came in between.
+const std::chrono::seconds kReadAgain(5);
+const int kLookAgain = 20;
+
 }  // namespace
 
 bool File::open(const std::string& filename, bool writable) {
-    Impl& m = *p_;
+    if (writable) return p_->load(filename, true);
+    // A reader takes no lock. A commit while it reads frees what the index it
+    // began with names, so it reads again until none came in between. Parts of
+    // two states are never handed out as one.
+    const std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now() + kReadAgain;
+    std::vector<unsigned char> before = index_state(filename);
+    for (int looks = 0;;) {
+        const bool ok = p_->load(filename, false);
+        std::vector<unsigned char> after = index_state(filename);
+        if (after == before) {
+            // Free space is written to before a commit. Walking through it at
+            // that moment can end in the middle of an element.
+            if ((ok && p_->whole) || before.empty() || ++looks == kLookAgain) return ok;
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            continue;
+        }
+        if (std::chrono::steady_clock::now() > end)
+            return p_->fail_open(filename + " is written to without a pause; it could not be read as a whole");
+        before.swap(after);
+    }
+}
+
+bool File::Impl::load(const std::string& filename, bool writable) {
+    Impl& m = *this;
     m.err.clear();
     if (writable) {
         // A writer takes the container; a reader never does. A viewer open
@@ -7611,6 +7741,8 @@ bool File::open(const std::string& filename, bool writable) {
     m.tags.clear();
     m.notes.clear();
     m.freelist.clear();
+    m.live_at.clear();
+    m.retired.clear();
     m.cuepoints.clear();
     m.info_at = m.tags_at = m.notes_at = m.cues_at = 0;
     m.info_bytes = m.tags_bytes = m.notes_bytes = m.cues_bytes = 0;
@@ -7674,12 +7806,27 @@ bool File::open(const std::string& filename, bool writable) {
         children.push_back(c);
         at += ctotal;
     }
+    // Free space at the end and what an abandoned write left behind it are one
+    // hole for a session, and only a commit moves the Segment's end. If that
+    // session died too, the last element reaches past the end: it is the start
+    // of what is reclaimed below, not a hole of its own.
+    std::uint64_t reclaim_at = m.seg_data + m.seg_bytes;
+    if (!children.empty() && children.back().at + children.back().total > reclaim_at &&
+        children.back().id != kSeekHead) {
+        reclaim_at = children.back().at;
+        children.pop_back();
+    }
 
     // The two indexes, and which of them is the truth.
     int found = 0;
     std::uint64_t best_gen = 0;
     int best = -1;
     std::vector<std::uint64_t> live_uids;
+    // Where that index says each object (by uid) and each metadata element (by
+    // element id) lies. Several places for one uid are several objects: early
+    // files hold such.
+    typedef std::map<std::uint64_t, std::vector<std::uint64_t> > Places;
+    Places live_objects, live_top;
     bool have_live = false;
     for (std::size_t i = 0; i < children.size() && found < 2; i++) {
         if (children[i].id != kSeekHead) continue;
@@ -7699,6 +7846,7 @@ bool File::open(const std::string& filename, bool writable) {
             std::size_t after_crc = 0;
             std::uint64_t gen = 0;
             std::vector<std::uint64_t> uids;
+            Places objects_at, top_at;
             while (c.element(&cid, &d, &n)) {
                 if (cid == kCRC32 && n == 4) {
                     stored = static_cast<std::uint32_t>(d[0]) |
@@ -7714,10 +7862,15 @@ bool File::open(const std::string& filename, bool writable) {
                     std::uint32_t sid;
                     const unsigned char* sd;
                     std::uint64_t sn;
-                    std::uint64_t uid = 0;
-                    while (s.element(&sid, &sd, &sn))
+                    std::uint64_t uid = 0, target = 0, position = 0;
+                    bool placed = false;
+                    while (s.element(&sid, &sd, &sn)) {
                         if (sid == kPtoSeekUID) uid = get_uint(sd, sn);
+                        else if (sid == kSeekID) target = get_uint(sd, sn);
+                        else if (sid == kSeekPosition) { position = get_uint(sd, sn); placed = true; }
+                    }
                     if (uid != 0) uids.push_back(uid);
+                    if (placed) (uid != 0 ? objects_at[uid] : top_at[target]).push_back(m.seg_data + position);
                 }
             }
             // Everything after the CRC element, padding included: that is what
@@ -7731,6 +7884,8 @@ bool File::open(const std::string& filename, bool writable) {
                     best = found;
                     best_gen = gen;
                     live_uids = uids;
+                    live_objects.swap(objects_at);
+                    live_top.swap(top_at);
                     have_live = true;
                 }
             }
@@ -7750,12 +7905,34 @@ bool File::open(const std::string& filename, bool writable) {
     m.live = best < 0 ? 0 : best;
     m.generation = best_gen;
 
+    // A session that died between writing and committing, or between committing
+    // and freeing, leaves an element twice. The one at the place the index
+    // gives is the one that counts -- if there is one: an index may be of a
+    // writer that counted differently.
+    std::set<std::uint64_t> starts;
+    for (std::size_t i = 0; i < children.size(); i++) starts.insert(children[i].at);
+    const auto superseded = [&starts](const Places& where, std::uint64_t key, std::uint64_t at) {
+        const Places::const_iterator w = where.find(key);
+        if (w == where.end()) return false;
+        bool there = false;
+        for (std::uint64_t place : w->second) {
+            if (place == at) return false;
+            there = there || starts.count(place) != 0;
+        }
+        return there;
+    };
+
     // Everything the live index does not vouch for is space to reuse: a
     // half-finished write from a session that died leaves valid elements that
     // were never committed.
     for (std::size_t i = 0; i < children.size(); i++) {
         const Child& c = children[i];
         if (c.id == kSeekHead) continue;
+        if ((c.id == kInfo || c.id == kTags || c.id == kPtoAnnotations || c.id == kCues) &&
+            superseded(live_top, c.id, c.at)) {
+            m.freelist.push_back(std::make_pair(c.at, c.total));
+            continue;
+        }
         if (c.id == kVoid) { m.freelist.push_back(std::make_pair(c.at, c.total)); continue; }
 
         std::uint32_t cid;
@@ -7840,6 +8017,7 @@ bool File::open(const std::string& filename, bool writable) {
                         std::find(live_uids.begin(), live_uids.end(), s.meta.uid) !=
                                 live_uids.end();
                 if (s.meta.uid == 0 || !committed) continue;
+                if (superseded(live_objects, s.meta.uid, c.at)) continue;
                 found_here.push_back(s);
             }
             if (damaged) continue;
@@ -7979,15 +8157,18 @@ bool File::open(const std::string& filename, bool writable) {
     // the bytes. They are reclaimed here rather than left to grow the file
     // forever, which needs the space to become a Void that the next walk can
     // step over.
-    const std::uint64_t end = m.seg_data + m.seg_bytes;
     const std::uint64_t on_disk = m.f.length();
-    if (writable && on_disk > end && on_disk - end >= kMinVoid) {
-        const std::uint64_t stray = on_disk - end;
-        if (m.write_void(end, stray)) {
-            m.seg_bytes += stray;
-            m.freelist.push_back(std::make_pair(end, stray));
+    if (writable && on_disk > reclaim_at && on_disk - reclaim_at >= kMinVoid) {
+        const std::uint64_t stray = on_disk - reclaim_at;
+        if (m.write_void(reclaim_at, stray)) {
+            m.seg_bytes = on_disk - m.seg_data;
+            m.freelist.push_back(std::make_pair(reclaim_at, stray));
         }
     }
+
+    m.whole = m.slots.size() >= live_uids.size();
+    for (const auto& top : live_top)
+        for (std::uint64_t place : top.second) m.whole = m.whole && starts.count(place) != 0;
 
     // The walk above goes by position, but an object may lie in space that an
     // earlier one gave up. The index lists the objects in write order.
@@ -8014,6 +8195,7 @@ bool File::open(const std::string& filename, bool writable) {
         s.meta.capacity = s.meta.size + s.slack_bytes;
     }
     m.coalesce();
+    m.note_live();
     m.dirty = false;
     return true;
 }
@@ -8103,31 +8285,32 @@ bool File::update(std::uint64_t uid, const unsigned char* data, std::size_t n) {
     const std::uint64_t room = patchable ? s->meta.size + s->slack_bytes : 0;
     const std::uint64_t left = room >= n ? room - n : 0;
     if (n <= room && (left == 0 || left >= kMinVoid)) {
-        const std::uint64_t grew = n > s->meta.size ? n - s->meta.size : 0;
-        const std::uint64_t shrank = s->meta.size > n ? s->meta.size - n : 0;
-        Buf sz;
-        sz.put_size(n, kWideSize);
-        Buf att;
-        att.put_size(s->meta.size ? 0 : 0, kWideSize);   // placeholder, replaced below
         const std::uint64_t att_payload =
                 (s->meta.offset - (s->att_size_at + kWideSize)) + n;
         const std::uint64_t att_total = id_octets(kAttachedFile) + kWideSize + att_payload;
-        Buf a, b;
-        a.put_size(att_payload, kWideSize);
-        b.put_size(att_total, kWideSize);
-
-        if (!m.f.at(s->data_size_at, sz.b.data(), sz.b.size()) ||
-            !m.f.at(s->att_size_at, a.b.data(), a.b.size()) ||
-            !m.f.at(s->seg_size_at, b.b.data(), b.b.size()) ||
-            !m.f.at(s->meta.offset, data, n))
+        // The three sizes in one write with what lies between them, after the
+        // Void that will follow and before the payload that needs the room: the
+        // file can be walked in between. \see Impl::carve.
+        std::vector<unsigned char> head(static_cast<std::size_t>(s->meta.offset - s->seg_size_at));
+        const auto put = [&head, s](std::uint64_t at, std::uint64_t v) {
+            Buf b;
+            b.put_size(v, kWideSize);
+            std::copy(b.b.begin(), b.b.end(), head.begin() + static_cast<std::ptrdiff_t>(at - s->seg_size_at));
+        };
+        if (!m.f.seek(s->seg_size_at) || !m.f.read(head.data(), head.size()))
+            return m.fail("could not read the object's header");
+        put(s->seg_size_at, att_total);
+        put(s->att_size_at, att_payload);
+        put(s->data_size_at, n);
+        const std::uint64_t end = s->elem_at + id_octets(kAttachments) + kWideSize + att_total;
+        if (left && !m.write_void(end, left)) return false;
+        if (!m.f.at(s->seg_size_at, head.data(), head.size()) || !m.f.at(s->meta.offset, data, n))
             return m.fail("write failed");
 
         s->elem_bytes = id_octets(kAttachments) + kWideSize + att_total;
         s->meta.size = n;
         s->slack_at = left ? s->elem_at + s->elem_bytes : 0;
         s->slack_bytes = left;
-        if (left && !m.write_void(s->slack_at, left)) return false;
-        (void)grew; (void)shrank;
         m.dirty = true;
         return true;
     }
@@ -8831,12 +9014,17 @@ std::vector<Problem> File::verify(bool strict_alignment) const {
 
 std::vector<PtoExtent> File::free_extents() const {
     std::vector<PtoExtent> out;
-    out.reserve(p_->freelist.size());
-    for (std::size_t i = 0; i < p_->freelist.size(); i++) {
-        PtoExtent e;
-        e.offset = p_->freelist[i].first;
-        e.bytes = p_->freelist[i].second;
-        out.push_back(e);
+    // With the space the next commit frees: it is no reason to keep the file.
+    const std::vector<std::pair<std::uint64_t, std::uint64_t> >* lists[2] = {
+            &p_->freelist, &p_->retired};
+    out.reserve(lists[0]->size() + lists[1]->size());
+    for (int k = 0; k < 2; k++) {
+        for (std::size_t i = 0; i < lists[k]->size(); i++) {
+            PtoExtent e;
+            e.offset = (*lists[k])[i].first;
+            e.bytes = (*lists[k])[i].second;
+            out.push_back(e);
+        }
     }
     return out;
 }
@@ -8874,6 +9062,8 @@ bool File::commit() {
 
     m.live = spare;
     m.generation += 1;
+    m.settle();
+    m.f.flush();
     m.dirty = false;
     return true;
 }

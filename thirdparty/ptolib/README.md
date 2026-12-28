@@ -96,17 +96,20 @@ A file written by an append-only writer (one SeekHead, all objects in one
 
 ## Persistence guarantees
 
-`File::commit()` publishes a new index, but `update()` and `remove()` can
-modify existing file contents before commit. Closing a writer does not roll
-back those operations. Readers must not access a file while it is being
-edited. Index checksums detect damaged indexes, not damaged payloads, and
-the writer does not guarantee power-loss durability.
+`File::commit()` moves the file from one state to the next. What the state
+before consists of stays in place until the new index is written, so a session
+that closes without a commit, or is killed, leaves the last committed state.
+`File::open()` for reading takes no lock and may be called while another
+process writes: it returns one committed state, never parts of two.
 
-For replacement workflows, write and validate a separate file beside the
-destination, close it, then atomically replace the destination. Keep the
-original until validation succeeds. The standalone `write_store()` follows
-a temporary-file replacement workflow; the in-place PTO editing API does
-not provide the same isolation.
+Two things are not covered. `update()` writes over the old payload when the new
+one fits into its room; interrupted, it leaves parts of both. And the writer
+does not wait for the disk, so a loss of power can undo the order of its writes.
+Index checksums detect damaged indexes, not damaged payloads.
+
+To replace a whole file safely, write and validate a separate one beside the
+destination, close it, then atomically replace the destination. The standalone
+`write_store()` works that way.
 
 ## Performance
 
@@ -289,7 +292,7 @@ The tests are plain C++ programs plus a pytest file for the CLI
 
 | Test | What it proves |
 |---|---|
-| `test_container` | the container: create, add, update in place, relocate, remove, tags, annotations, cues, index generations, capacity refusal, compaction, one-index and two-index golden files |
+| `test_container` | the container: create, add, update in place, relocate, remove, tags, annotations, cues, index generations, capacity refusal, compaction, a reader during commits, a writer killed at any moment, one-index and two-index golden files |
 | `test_datastore` | the table: columns, masks, groups, selections, the expression engine |
 | `test_store_file` | the `.dstore` encoding: round trips, partial reads, version 1-3 golden files |
 | `test_simd` | every SIMD tier the machine has gives the same bits as the base tier |

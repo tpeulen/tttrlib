@@ -139,6 +139,8 @@ if(PTOLIB_BUILD_TESTS)
             ${_ptolib_codec_defs})
         add_test(NAME ${t} COMMAND ${t})
     endforeach()
+    find_package(Threads REQUIRED)
+    target_link_libraries(test_container PRIVATE Threads::Threads)
     # The conformance corpus writer: the canonical table and container the
     # Python reference builds too, so the two implementations are compared
     # file for file (python/tests/test_conformance.py).
