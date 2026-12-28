@@ -320,6 +320,40 @@ int inferTTTRFileType(const char* fn) {
     return tttrlib::IORegistry::infer_container_type(fn ? fn : "");
 }
 
+std::string tttrContainerMismatch(const std::string& path, int container_type) {
+    ensure_sniffers();
+    tttrlib::PluginHost::ensure_loaded();
+    const auto* asked = tttrlib::IORegistry::by_container_type(container_type);
+    // What a plugin format reads is the plugin's business.
+    if (asked == nullptr || container_type >= 1000) return {};
+    static const std::array<const char*, 6> signed_formats = {
+            "PTU", "PHOTON-HDF5", "PHOTONS", "FLIMLABS-STT1", "FLIMLABS-ITT1", "PTO"};
+    const auto claims = [&path](const tttrlib::FileFormat& f) {
+        if (f.sniff_with_context != nullptr) return f.sniff_with_context(f.sniff_context, path);
+        return f.sniff != nullptr && f.sniff(path);
+    };
+    if (claims(*asked)) return {};
+    bool has_signature = asked->name == "HT3";   // its version field, "1.0" or "2.0"
+    for (const char* name : signed_formats) {
+        if (asked->name == name) {
+            // HDF5 allows a block of the user before its signature: its library decides.
+            has_signature = asked->name != "PHOTON-HDF5";
+            continue;
+        }
+        for (const auto& f : tttrlib::IORegistry::formats()) {
+            if (f.name == name && claims(f)) {
+                return "'" + path + "' is a " + f.name + " file and cannot be read as " +
+                       asked->name + ". Leave the container type out, or pass \"" + f.name + "\".";
+            }
+        }
+    }
+    if (has_signature && (asked->sniff != nullptr || asked->sniff_with_context != nullptr)) {
+        return "'" + path + "' is not a " + asked->name +
+               " file: it does not begin as one. Leave the container type out to have it detected.";
+    }
+    return {};
+}
+
 int inferTTTRContainerTypeFromExtension(const std::string& fn) {
     return tttrlib::IORegistry::container_type_from_extension(fn);
 }

@@ -245,6 +245,10 @@ TTTR::TTTR(const TTTR &p2) : TTTR() {
 // the empty object did not.
 // Out of line and noreturn: the accessors are per-photon, so the cost that
 // matters is what stays in the caller. Nothing here is inlined into the loop.
+/// The file says that it is not of the container type that was asked for. Its own
+/// type, because the constructors rephrase every other failure of a named type.
+struct ContainerMismatch : std::runtime_error { using std::runtime_error::runtime_error; };
+
 [[noreturn]] void tttr_index_out_of_range(size_t index, size_t size) {
     throw std::out_of_range(
             "TTTR: event index " + std::to_string(index) +
@@ -326,6 +330,9 @@ TTTR::TTTR(const char *fn, const char *container_type, bool read_input) : TTTR()
         if (read_input && read_file())
             find_used_routing_channels();
     }
+    catch (const ContainerMismatch&) {
+        throw;
+    }
     catch (const std::exception&) {
         tttr_throw_unidentified(fn, std::string("container type '")
                                         .append(container_type ? container_type : "")
@@ -351,6 +358,9 @@ TTTR::TTTR(const char *fn, const char *container_type) : TTTR() {
         if (read_file())
             find_used_routing_channels();
     }
+    catch (const ContainerMismatch&) {
+        throw;
+    }
     catch (const std::exception&) {
         tttr_throw_unidentified(fn, std::string("container type '")
                                         .append(container_type ? container_type : "")
@@ -374,6 +384,9 @@ TTTR::TTTR(const char *fn, const char *container_type,
         filename.assign(fn);
         if (read_input && read_file())
             find_used_routing_channels();
+    }
+    catch (const ContainerMismatch&) {
+        throw;
     }
     catch (const std::exception&) {
         tttr_throw_unidentified(fn, std::string("container type '")
@@ -1582,6 +1595,9 @@ if (is_verbose()) {
     // store canonical UTF-8 string version
     this->filename = p.u8string();
     fn = this->filename.c_str();
+
+    const std::string mismatch = tttrContainerMismatch(this->filename, container_type);
+    if (!mismatch.empty()) throw ContainerMismatch("TTTR: " + mismatch);
 
     /*
      * A container whose reader lives above core reads itself. PTO holds TTTR

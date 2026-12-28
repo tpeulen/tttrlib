@@ -230,12 +230,12 @@ if (is_verbose()) {
 
     pq_ht3_ChannelHeader_t channel_settings;
     for(int i=0; i<ht3_header_begin.InpChansPresent; i++){
-        if(fread(&channel_settings, 1, sizeof(channel_settings), fpin) == sizeof(channel_settings)){
-            add_tag(data, "InputCFDLevel", channel_settings.InputCFDLevel, tyInt8, i);
-            add_tag(data, "InputCFDZeroCross", channel_settings.InputCFDZeroCross, tyInt8, i);
-            add_tag(data, "InputOffset", channel_settings.InputOffset, tyInt8, i);
-            add_tag(data, "InputRate", channel_settings.InputRate, tyInt8, i);
-        }
+        // The number is the file's: a damaged one ends with the file, not after 2^31 rounds.
+        if(fread(&channel_settings, 1, sizeof(channel_settings), fpin) != sizeof(channel_settings)) break;
+        add_tag(data, "InputCFDLevel", channel_settings.InputCFDLevel, tyInt8, i);
+        add_tag(data, "InputCFDZeroCross", channel_settings.InputCFDZeroCross, tyInt8, i);
+        add_tag(data, "InputOffset", channel_settings.InputOffset, tyInt8, i);
+        add_tag(data, "InputRate", channel_settings.InputRate, tyInt8, i);
     }
 
     // pq_ht3_TTModeHeader_t
@@ -249,17 +249,18 @@ if (is_verbose()) {
 
     // ImgHdr
 //    fseek(fpin, (long) tt_mode_hdr.ImgHdrSize, SEEK_CUR);
-    int ImgHdrSize = tt_mode_hdr.ImgHdrSize;
-    if(ImgHdrSize > 0){
-        auto imgHdr_array = (int32_t*) calloc(ImgHdrSize, sizeof(int32_t));
-        fread(imgHdr_array, sizeof(int32_t), ImgHdrSize, fpin);
-        std::vector<int32_t> v;
-        for (int i=0; i<ImgHdrSize; i++) {
-            v.emplace_back(imgHdr_array[i]);
-        };
-        free(imgHdr_array);
+    // The size is the file's too: a damaged file does not decide how much memory is taken.
+    const int64_t here = ftell64(fpin);
+    fseek64(fpin, 0, SEEK_END);
+    const int64_t left = (ftell64(fpin) - here) / static_cast<int64_t>(sizeof(int32_t));
+    fseek64(fpin, here, SEEK_SET);
+    const int ImgHdrSize = tt_mode_hdr.ImgHdrSize;
+    if(ImgHdrSize > 0 && ImgHdrSize <= left){
+        std::vector<int32_t> v(static_cast<size_t>(ImgHdrSize), 0);
+        fread(v.data(), sizeof(int32_t), v.size(), fpin);
         add_tag(data, "ImgHdr", v, tyBinaryBlob);
         add_tag(data, "ImgHdr", v, tyBinaryBlob);
+        v.resize(std::max<size_t>(v.size(), 8), 0);   // the fields below, of a short header
 
         add_tag(data, "ImgHdr_Frame", v[2] + 1, tyInt8);
         add_tag(data, "ImgHdr_LineStart", v[3], tyInt8);

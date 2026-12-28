@@ -150,6 +150,24 @@ bool isFlimLabsITT1File(const std::string& filename);
  */
 int inferTTTRFileType(const char* fn);
 
+#ifndef SWIG
+/**
+ * @brief Why a file cannot be read as the container type that was asked for.
+ *
+ * A record stream has no signature, so any bytes can be read as one: a PTU file
+ * read as SPC-130 gave thousands of photons that were never measured, without an
+ * error, and read as HT3 it took the memory of the computer. Some formats name
+ * themselves in their first bytes (PTU, HDF5, Photonscore, FLIM LABS, PTO).
+ * Such a file is refused as anything else, and a file without the signature is
+ * refused as one of them. Everything else is up to the caller, as before.
+ *
+ * @param path The path of an existing file, without a member.
+ * @param container_type The container type that was asked for.
+ * @return The reason, or an empty string when nothing speaks against reading.
+ */
+std::string tttrContainerMismatch(const std::string& path, int container_type);
+#endif
+
 
 /**
  * @brief Infers a TTTR container type from a filename extension only.
