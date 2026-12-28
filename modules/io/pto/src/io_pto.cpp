@@ -405,6 +405,22 @@ bool apply_photon_header(const PtoFile& file, std::uint64_t uid, TTTR* out) {
 }
 
 /*!
+ * \brief Say that a table converted from an SM file holds wrong event types.
+ *
+ * SM has no markers, but its reader left the event types unset up to 0.26.2,
+ * and a conversion stored what the memory held. The values are handed out as
+ * they are: only the caller knows whether a marker was added on purpose.
+ */
+void warn_of_sm_event_types(const PtoFile& file, TTTR* out,
+                            const std::vector<signed char>& type) {
+    if (out->get_header()->get_tttr_container_type() != SM_CONTAINER) return;
+    if (std::all_of(type.begin(), type.end(), [](signed char t) { return t == 0; })) return;
+    std::cerr << "-- WARNING: " << file.filename() << " was converted from an SM file and "
+                 "holds markers, which that format does not have. Their event types are "
+                 "wrong: convert the SM file again, or set them to 0." << std::endl;
+}
+
+/*!
  * \brief `n_rows` rows of a native photons table, starting at `first_row`.
  *
  * What makes a range over a native table cheap, and the reason a
@@ -440,6 +456,7 @@ bool read_one_rows(const PtoFile& file, const PtoObject& o, TTTR* out,
                        type.data(), static_cast<int>(n), false, 0);
     apply_source_header_tags(file, o.uid, out);
     apply_photon_header(file, o.uid, out);
+    warn_of_sm_event_types(file, out, type);
     return true;
 }
 
@@ -473,6 +490,7 @@ bool read_one(const PtoFile& file, const std::string& path, const PtoObject& o,
         // discard exactly what those tags configured.
         apply_source_header_tags(file, o.uid, out);
         apply_photon_header(file, o.uid, out);
+        warn_of_sm_event_types(file, out, type);
         return true;
     }
     const int container = container_for(o.encoding);

@@ -768,10 +768,12 @@ public:
      *
      * Reads the macro time, and routing channel number from the specified Photon SM file.
      *
-     * \param fn Filename pointing to the Photon HDF file.
-     * \return Returns an integer indicating the success or failure of the file reading operation.
+     * \param fn Filename pointing to the SM file, or to the container that holds it.
+     * \param base Offset of the SM file in `fn`, 0 for a file of its own.
+     * \param bytes Size of the SM file in `fn`, 0 for "up to the end".
+     * \return 0 if the photons were read, 1 if not.
      */
-    int read_sm_file(const char *fn);
+    int read_sm_file(const char *fn, std::uint64_t base = 0, std::uint64_t bytes = 0);
 
     /*!
      * \brief Reads a Photonscore LINCam ".photons" (D7) file into a flat photon

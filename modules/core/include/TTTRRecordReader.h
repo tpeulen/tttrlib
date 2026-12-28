@@ -644,7 +644,8 @@ struct RecordProcessor<CZ_RECORD_TYPE_CONFOCOR3> {
         
         true_nsync = rec.bits.mt + overflow_counter;
         micro_time = 1;
-        record_type = 0;
+        channel = 0;  // not in the record: TTTR::backfill_cz_routing_channels
+        record_type = RECORD_PHOTON;
         overflow_counter += rec.bits.mt;
         
         return true;
@@ -857,9 +858,9 @@ inline std::string record_type_name(int record_type) {
  * instrument's sample clock. FLIM LABS records are read out of a JSON envelope
  * that says which of the two layouts they are. SM interleaves word widths.
  *
- * \note CZ-CONFOCOR3 *is* decodable here, and its channel comes back as
- *       whatever the caller left in the array, because the record does not
- *       carry one. See TTTR::backfill_cz_routing_channels.
+ * \note CZ-CONFOCOR3 *is* decodable here, and its channel comes back as 0,
+ *       because the record does not carry one. See
+ *       TTTR::backfill_cz_routing_channels.
  */
 inline bool record_type_is_decodable(int record_type) {
     return record_bytes(record_type) > 0 &&

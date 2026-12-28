@@ -671,7 +671,7 @@ bool TTTR::write_hdf_file(std::string fn, TTTRHeader* header){
 }
 
 
-int TTTR::read_sm_file(const char *filename){
+int TTTR::read_sm_file(const char *filename, std::uint64_t base, std::uint64_t bytes){
     // Function to read a 64-bit big-endian value
 
     // Open the file using Unicode-safe open_file
@@ -682,7 +682,7 @@ int TTTR::read_sm_file(const char *filename){
     }
 
     // Decode header
-    header = new TTTRHeader(fp, SM_CONTAINER);
+    header = new TTTRHeader(fp, SM_CONTAINER, false, base);
 
     // Skip the header (165 bytes)
     size_t HEADER_SIZE = header->header_end;
@@ -696,6 +696,9 @@ int TTTR::read_sm_file(const char *filename){
     // Use 64-bit file I/O to support files > 2GB on Windows
     fseek64(fp, 0, SEEK_END);
     int64_t fileSize = ftell64(fp);
+    // Inside a container the file ends where its payload ends.
+    if (bytes != 0 && static_cast<int64_t>(base + bytes) < fileSize)
+        fileSize = static_cast<int64_t>(base + bytes);
     fseek64(fp, static_cast<int64_t>(HEADER_SIZE), SEEK_SET); // Return to start of data after header
 
     if (fileSize < 0 || static_cast<size_t>(fileSize) < HEADER_SIZE + 26) {
@@ -756,10 +759,11 @@ int TTTR::read_sm_file(const char *filename){
 
         uint32_t routing_channel = readBigEndian32(record + 8);
 
-        macro_times[i] = macro_time;
+        set_macro_time_at(i, macro_time);
         routing_channels[i] = routing_channel;
         micro_times[i] = 0;
-
+        // The format has no markers.
+        event_types[i] = RECORD_PHOTON;
     }
 
     return 0;
@@ -1533,7 +1537,11 @@ int TTTR::read_embedded(const char *fn, int container_type,
     filename = fn;
     tttr_container_type = container_type;
     bh_set_text = set_text;
-    const int ok = read_records_file(fn, container_type, base, bytes);
+    // SM has a reader of its own (see read_file): a trailer follows its records,
+    // and its header names no record width.
+    const int ok = container_type == SM_CONTAINER
+            ? (read_sm_file(fn, base, bytes) == 0)
+            : read_records_file(fn, container_type, base, bytes);
     if (ok) {
         find_used_routing_channels();
         shrink_to_fit();
@@ -1748,6 +1756,11 @@ if (is_verbose()) {
     col_macro_time_ = -1; col_micro_time_ = -1;
     col_routing_channel_ = -1; col_event_type_ = -1; col_macro_delta_ = -1;
 
+    // resize(), which clears, not resize_uninitialized(): a reader that forgets
+    // one column, or finds no values for it in the file, then gives zeros
+    // instead of whatever was in the memory, which differs from one read to the
+    // next. In the event type a 1 left there makes a photon a marker, and a
+    // conversion writes it into the new file as one.
     const bool compress = auto_compress_on_read && macro_time_compression_enabled && n_rec > 0;
     if (compress) {
 if (is_verbose()) {
@@ -1755,23 +1768,23 @@ if (is_verbose()) {
 }
         n_keyframes = (n_rec + keyframe_interval - 1) / keyframe_interval;
         col_macro_delta_ = events_.add_column("macro_time_delta", tttrlib::data::ColumnType::UInt32);
-        events_.column(col_macro_delta_).resize_uninitialized(n_rec);
+        events_.column(col_macro_delta_).resize(n_rec);
         // The keyframes are not a per-event column -- there is one per
         // keyframe_interval events -- so they stay a plain allocation.
-        macro_time_keyframes = (unsigned long long*) malloc(n_keyframes * sizeof(unsigned long long));
+        macro_time_keyframes = (unsigned long long*) calloc(n_keyframes, sizeof(unsigned long long));
         macro_time_compression_enabled = true;
     } else {
         col_macro_time_ = events_.add_column("macro_time", tttrlib::data::ColumnType::UInt64);
-        events_.column(col_macro_time_).resize_uninitialized(n_rec);
+        events_.column(col_macro_time_).resize(n_rec);
         macro_time_keyframes = nullptr;
         macro_time_compression_enabled = false;
     }
     col_micro_time_ = events_.add_column("micro_time", tttrlib::data::ColumnType::UInt16);
     col_routing_channel_ = events_.add_column("routing_channel", tttrlib::data::ColumnType::Int8);
     col_event_type_ = events_.add_column("event_type", tttrlib::data::ColumnType::Int8);
-    events_.column(col_micro_time_).resize_uninitialized(n_rec);
-    events_.column(col_routing_channel_).resize_uninitialized(n_rec);
-    events_.column(col_event_type_).resize_uninitialized(n_rec);
+    events_.column(col_micro_time_).resize(n_rec);
+    events_.column(col_routing_channel_).resize(n_rec);
+    events_.column(col_event_type_).resize(n_rec);
 
     sync_event_pointers();
     capacity = n_rec;
@@ -4162,7 +4175,7 @@ void TTTR::compress_macro_times() {
         col_macro_delta_ = events_.add_column("macro_time_delta",
                                               tttrlib::data::ColumnType::UInt32);
     }
-    events_.column(col_macro_delta_).resize_uninitialized(capacity);
+    events_.column(col_macro_delta_).resize(capacity);
     sync_event_pointers();
     
 
@@ -4239,7 +4252,7 @@ void TTTR::decompress_macro_times() {
         col_macro_time_ = events_.add_column("macro_time",
                                              tttrlib::data::ColumnType::UInt64);
     }
-    events_.column(col_macro_time_).resize_uninitialized(capacity);
+    events_.column(col_macro_time_).resize(capacity);
     sync_event_pointers();
 
     // Decompress: reconstruct absolute times from keyframes + deltas
@@ -4581,6 +4594,12 @@ void TTTR::merge(const TTTR& other, unsigned long long offset_macro_time, int ch
                   << " (strategy: " << (strategy == 0 ? "stack" : "interleave") << ")" << std::endl;
     }
     
+    if (strategy != 0 && strategy != 1) {
+        throw std::invalid_argument(
+                "TTTR::merge: strategy " + std::to_string(strategy) +
+                " is neither 0 (one after the other) nor 1 (sorted by time)");
+    }
+
     // For now, disable compression during merge
     bool was_compressed = macro_time_compression_enabled && macro_times_compressed;
     if (was_compressed) {
@@ -4590,28 +4609,11 @@ void TTTR::merge(const TTTR& other, unsigned long long offset_macro_time, int ch
     // Calculate new total size
     size_t new_total_events = n_valid_events + other.n_valid_events;
     
-    // Allocate new arrays
-    unsigned long long* new_macro_times = nullptr;
-    unsigned short* new_micro_times = nullptr;
-    signed char* new_routing_channels = nullptr;
-    signed char* new_event_types = nullptr;
-    
-    // Allocate memory for new arrays using appropriate allocator
-    new_macro_times = (unsigned long long*) malloc(new_total_events * sizeof(unsigned long long));
-    new_micro_times = (unsigned short*) malloc(new_total_events * sizeof(unsigned short));
-    new_routing_channels = (signed char*) malloc(new_total_events * sizeof(signed char));
-    new_event_types = (signed char*) malloc(new_total_events * sizeof(signed char));
-    
-    
-    if (!new_macro_times || !new_micro_times || !new_routing_channels || !new_event_types) {
-        std::cerr << "Error: Failed to allocate memory for merge operation" << std::endl;
-        if (new_macro_times) free(new_macro_times);
-        if (new_micro_times) free(new_micro_times);
-        if (new_routing_channels) free(new_routing_channels);
-        if (new_event_types) free(new_event_types);
-        return;
-    }
-    
+    std::vector<unsigned long long> new_macro_times(new_total_events);
+    std::vector<unsigned short> new_micro_times(new_total_events);
+    std::vector<signed char> new_routing_channels(new_total_events);
+    std::vector<signed char> new_event_types(new_total_events);
+
     if (strategy == 0) {
         // Stack merge: append events from other to this
         size_t idx = 0;
@@ -4627,7 +4629,7 @@ void TTTR::merge(const TTTR& other, unsigned long long offset_macro_time, int ch
         
         // Copy events from other TTTR with offsets
         for (size_t i = 0; i < other.n_valid_events; i++) {
-            new_macro_times[idx] = other.macro_times[i] + offset_macro_time;
+            new_macro_times[idx] = other.get_macro_time_at(i) + offset_macro_time;
             new_micro_times[idx] = other.micro_times[i];
             
             // Apply channel offset with bounds checking
@@ -4651,7 +4653,7 @@ void TTTR::merge(const TTTR& other, unsigned long long offset_macro_time, int ch
         
         // Add indices from other TTTR with offset
         for (size_t i = 0; i < other.n_valid_events; i++) {
-            uint64_t offset_time = other.macro_times[i] + offset_macro_time;
+            uint64_t offset_time = other.get_macro_time_at(i) + offset_macro_time;
             merge_indices.emplace_back(offset_time, std::make_tuple(i, true));
         }
         
@@ -4668,7 +4670,7 @@ void TTTR::merge(const TTTR& other, unsigned long long offset_macro_time, int ch
             
             if (from_other) {
                 // Copy from other TTTR
-                new_macro_times[i] = other.macro_times[original_idx] + offset_macro_time;
+                new_macro_times[i] = other.get_macro_time_at(original_idx) + offset_macro_time;
                 new_micro_times[i] = other.micro_times[original_idx];
                 
                 // Apply channel offset with bounds checking
@@ -4688,20 +4690,19 @@ void TTTR::merge(const TTTR& other, unsigned long long offset_macro_time, int ch
         }
     }
     
-    // Free old arrays using the proper deallocator
+    // Into the event table, like every other reader: the merged stream can be
+    // appended to, and data() shows it.
     deallocate_memory_of_records();
-    
-    // Update pointers
-    macro_times = new_macro_times;
-    micro_times = new_micro_times;
-    routing_channels = new_routing_channels;
-    event_types = new_event_types;
-    
-    // Update counts
+    macro_time_compression_enabled = false;
+    allocate_memory_for_records(new_total_events);
+    std::copy(new_macro_times.begin(), new_macro_times.end(), macro_times);
+    std::copy(new_micro_times.begin(), new_micro_times.end(), micro_times);
+    std::copy(new_routing_channels.begin(), new_routing_channels.end(), routing_channels);
+    std::copy(new_event_types.begin(), new_event_types.end(), event_types);
     n_valid_events = new_total_events;
     n_records_in_file = new_total_events;
-    capacity = new_total_events;
-    
+    find_used_routing_channels();
+
     if (is_verbose()) {
         std::clog << "Merge completed: " << n_valid_events << " total events" << std::endl;
     }
