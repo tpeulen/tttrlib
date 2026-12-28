@@ -11,6 +11,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <functional>
+#include <limits>
 #include <mutex>
 #include <numeric>
 #include <random>
@@ -21,6 +22,9 @@
 namespace tttrlib {
 
 namespace {
+
+/// Log-likelihood of data that the model cannot have produced.
+constexpr double IMPOSSIBLE = -std::numeric_limits<double>::infinity();
 
 /// Number of worker threads to use, capped by the work available.
 int worker_count(int n_items) {
@@ -332,6 +336,11 @@ void mat_pow_norm(const double* A, long long power, int n, double* out) {
 /// (the row sums), and returns the burst's log-likelihood contribution.  Shared
 /// by the E-step and by every decoder, so the scaled recursion exists once
 /// rather than in four subtly diverging copies.
+///
+/// A photon that has probability 0 in every state the burst can be in makes the
+/// whole burst impossible: the result is ``IMPOSSIBLE``, and ``alpha`` and
+/// ``scale`` are 0 from that photon on.  Leaving the photon out of the sum
+/// instead would make a model the better, the more photons it cannot explain.
 template <class R>
 double forward_burst(
     const int32_t* streams, const int32_t* gap_slot,
@@ -339,6 +348,11 @@ double forward_burst(
     const double* prior, const double* obs, const R* pow_cache,
     int n, int p, double* alpha, double* scale
 ) {
+    auto impossible_from = [&](int64_t li) {
+        std::fill(alpha + li * n, alpha + m_len * n, 0.0);
+        std::fill(scale + li, scale + m_len, 0.0);
+        return IMPOSSIBLE;
+    };
     double ll = 0.0;
     {
         const int y0 = streams[s];
@@ -350,11 +364,10 @@ double forward_burst(
         }
         // scaled, not log-space: alpha underflows fast, and the sums get reused
         // -- logs are the loglik, backward pass wants 1/c_t
+        if (!(tot > 0.0)) return impossible_from(0);
         scale[0] = tot;
-        if (tot > 0.0) {
-            for (int i = 0; i < n; ++i) alpha[i] /= tot;
-            ll += std::log(tot);
-        }
+        for (int i = 0; i < n; ++i) alpha[i] /= tot;
+        ll += std::log(tot);
     }
     const int n2 = n * n;
     for (int64_t li = 1; li < m_len; ++li) {
@@ -379,13 +392,47 @@ double forward_burst(
                 acur[i] = v; tot += v;
             }
         }
+        if (!(tot > 0.0)) return impossible_from(li);
         scale[li] = tot;
-        if (tot > 0.0) {
-            for (int i = 0; i < n; ++i) acur[i] /= tot;
-            ll += std::log(tot);
-        }
+        for (int i = 0; i < n; ++i) acur[i] /= tot;
+        ll += std::log(tot);
     }
     return ll;
+}
+
+/// Which bursts a model cannot explain, in words for an error message; empty
+/// when it can explain all of them.
+template <class R>
+std::string impossible_bursts(
+    const std::vector<int32_t>& streams, const std::vector<int32_t>& gap_slot,
+    const std::vector<int64_t>& offsets,
+    const std::vector<double>& prior, const std::vector<double>& obs,
+    const R* pow_cache, int n, int p, int n_micro_bins
+) {
+    const int n_bursts = static_cast<int>(offsets.size()) - 1;
+    int64_t max_len = 1;
+    for (int b = 0; b < n_bursts; ++b)
+        max_len = std::max(max_len, offsets[b + 1] - offsets[b]);
+    std::vector<double> alpha(static_cast<size_t>(max_len) * n), scale(max_len);
+    int count = 0;
+    std::string first;
+    for (int b = 0; b < n_bursts; ++b) {
+        const int64_t s = offsets[b], m_len = offsets[b + 1] - s;
+        const double ll = forward_burst<R>(
+            streams.data(), gap_slot.data(), s, m_len, prior.data(), obs.data(),
+            pow_cache, n, p, alpha.data(), scale.data());
+        if (ll != IMPOSSIBLE || count++ > 0) continue;
+        const int64_t li = std::find(scale.begin(), scale.begin() + m_len, 0.0) - scale.begin();
+        const int bins = std::max(1, n_micro_bins);
+        const int symbol = streams[s + li];
+        first = "burst " + std::to_string(b) + " at its photon " + std::to_string(li) +
+                " (stream " + std::to_string(symbol / bins) +
+                (bins > 1 ? ", micro-time bin " + std::to_string(symbol % bins) : "") + ")";
+    }
+    if (!count) return first;
+    return std::to_string(count) + " of " + std::to_string(n_bursts) +
+           " bursts have probability 0, the first is " + first +
+           ", counted from 0: no state that the model can be in there emits this photon";
 }
 
 /// Counter-based bit mixer (SplitMix64 finaliser).
@@ -463,10 +510,13 @@ double estep_t(
             const int64_t e = offsets[b + 1];
             const int64_t m_len = e - s;
 
-            ll_local += forward_burst<R>(
+            const double ll_burst = forward_burst<R>(
                 streams.data(), gap_slot.data(), s, m_len,
                 prior.data(), obs.data(), pow_cache, n, p,
                 alpha.data(), scale.data());
+            ll_local += ll_burst;
+            // no posterior exists for a burst the model cannot have produced
+            if (ll_burst == IMPOSSIBLE) continue;
 
             // backward with γ and W fused
             {
@@ -1081,6 +1131,27 @@ HmmModel HMM::optimize(
         return EMResult{std::move(new_prior), std::move(new_trans), std::move(new_obs), ll};
     };
 
+    // EM cannot repair a model that gives a burst probability 0: an emission of 0
+    // stays 0, and the burst itself has no expected counts to change that.  The
+    // start can be such a model; a map can lead to one only when it is not free
+    // (constraints, a parameterised emission).  The caches still hold the model
+    // that was just evaluated.
+    auto require_possible = [&](double ll, const std::vector<double>& prior_,
+                                const std::vector<double>& obs_, bool start) {
+        if (ll != IMPOSSIBLE) return;
+        const std::string what = single_precision
+            ? impossible_bursts<float>(streams_, gap_slot_, offsets_, prior_, obs_,
+                                       pow_cache_f.data(), n, p, n_micro_bins_)
+            : impossible_bursts<double>(streams_, gap_slot_, offsets_, prior_, obs_,
+                                        pow_cache_d.data(), n, p, n_micro_bins_);
+        throw std::invalid_argument(
+            (start ? "HMM::optimize: the start model cannot explain the data: "
+                   : "HMM::optimize: the fit cannot explain the data with the fixed "
+                     "probabilities or the emission it was given: ") + what +
+            ". Use a small positive probability instead of 0 (or a background fraction "
+            "in a parameterised emission), or leave these photons out.");
+    };
+
     // Under a prior the EM fixed point belongs to the *penalised* map, so every
     // stopping and accept test below compares logL + log p, not logL.  With no
     // constraints the penalty is identically zero and this is the classic loop.
@@ -1104,6 +1175,9 @@ HmmModel HMM::optimize(
         for (it = 1; it <= max_iter; ++it) {
             const double lp = penalty(prior, trans, obs);   // of the input model
             EMResult r = em_step(prior, trans, obs);
+            // One map only evaluates the start: the answer is -infinity.
+            if (r.ll == IMPOSSIBLE && max_iter == 1) { last_ll = last_obj = r.ll; break; }
+            require_possible(r.ll, prior, obs, it == 1);
             prior = std::move(r.prior);
             trans = std::move(r.trans);
             obs = std::move(r.obs);
@@ -1127,6 +1201,12 @@ HmmModel HMM::optimize(
             obj_out = r.ll + lp;
             return pack(r.prior, r.trans, r.obs);
         };
+        auto require_possible_vec = [&](double ll, const std::vector<double>& vec, bool start) {
+            if (ll != IMPOSSIBLE) return;
+            std::vector<double> pr, tr, ob;
+            unpack(vec, n, p, pr, tr, ob);
+            require_possible(ll, pr, ob, start);
+        };
 
         std::vector<double> theta = pack(prior, trans, obs);
         double prev_obj = -std::numeric_limits<double>::infinity();
@@ -1135,6 +1215,8 @@ HmmModel HMM::optimize(
             double l0, o0;
             std::vector<double> p1 = em_vec(theta, l0, o0);
             ++evals;
+            if (l0 == IMPOSSIBLE && max_iter == 1) { last_ll = last_obj = l0; break; }
+            require_possible_vec(l0, theta, evals == 1);
             if (evals >= max_iter) { theta = std::move(p1); last_ll = l0; last_obj = o0; break; }
 
             std::vector<double> r(theta.size());
@@ -1142,6 +1224,7 @@ HmmModel HMM::optimize(
             double l1, o1;
             std::vector<double> p2 = em_vec(p1, l1, o1);
             ++evals;
+            require_possible_vec(l1, p1, false);
             std::vector<double> v(theta.size());
             for (size_t i = 0; i < theta.size(); ++i) v[i] = (p2[i] - p1[i]) - r[i];
 
@@ -1176,7 +1259,10 @@ HmmModel HMM::optimize(
             ++evals;
             // Accept the extrapolation only if it improves the PENALISED
             // objective: comparing marginal likelihoods here would accept steps
-            // that lower the posterior and reject ones that raise it.
+            // that lower the posterior and reject ones that raise it.  The
+            // projection sets negative probabilities to 0, so the extrapolated
+            // model can be one that no longer explains every burst: its -infinity
+            // is rejected here and the fit goes on from p2.
             double cur_obj;
             if (!std::isfinite(o2) || o2 < o1) { theta = std::move(p2); last_ll = l1; cur_obj = o1; }
             else { theta = std::move(p3); last_ll = l2; cur_obj = o2; }
@@ -1210,7 +1296,6 @@ void HMM::viterbi(
     const int n = model.n_states();
     const int p = get_n_symbols();
     const int n2 = n * n;
-    const int n_slots = std::max<int>(static_cast<int>(unique_dt_.size()), 1);
     const long long N = get_n_photons();
 
     // Only the A^Δt powers: Viterbi never touches the ρ tensor, and building it
@@ -1218,25 +1303,38 @@ void HMM::viterbi(
     std::vector<double> pow_cache;
     fill_pow_cache(model.trans, n, pow_cache);
 
-    // log space here -- max-product has no row sum to scale by. tiny not 0:
-    // -inf + -inf = NaN, which kills every comparison in the argmax below.
+    // log space here -- max-product has no row sum to scale by.
     // logged up front so std::log never runs inside the n^2 inner loop.
+    struct Logs { std::vector<double> prior, obs, pow; };
     const double tiny = std::numeric_limits<double>::min();
-    std::vector<double> log_prior(n), log_obs(static_cast<size_t>(n) * p);
-    for (int i = 0; i < n; ++i) log_prior[i] = std::log(std::max(model.prior[i], tiny));
-    for (int i = 0; i < n * p; ++i) log_obs[i] = std::log(std::max(model.obs[i], tiny));
-    std::vector<double> log_pow(static_cast<size_t>(n_slots) * n2);
-    for (size_t i = 0; i < log_pow.size(); ++i)
-        log_pow[i] = std::log(std::max(pow_cache[i], tiny));
+    bool has_zero = false;
+    auto logs = [&](double log_zero) {
+        auto log_of = [&](const std::vector<double>& v) {
+            std::vector<double> out(v.size());
+            for (size_t i = 0; i < v.size(); ++i) {
+                const bool zero = !(v[i] > 0.0);
+                has_zero = has_zero || zero;
+                out[i] = zero ? log_zero : std::log(std::max(v[i], tiny));
+            }
+            return out;
+        };
+        return Logs{log_of(model.prior), log_of(model.obs), log_of(pow_cache)};
+    };
+    // A path through a probability of 0 is no path.  A burst that has no other
+    // is decoded a second time with a very small number for 0, so that its other
+    // photons still get their states; its likelihood stays -infinity.
+    const Logs exact = logs(IMPOSSIBLE);
+    const Logs floored = has_zero ? logs(std::log(tiny)) : Logs{};
 
     auto* path = static_cast<long long*>(malloc(sizeof(long long) * std::max<long long>(N, 1)));
     const int n_bursts = get_n_bursts();
     const int nthreads = worker_count(n_bursts);
     std::vector<double> ll_p(nthreads, 0.0);
 
-    parallel_chunks(nthreads, n_bursts, [&](int c, int bb0, int bb1) {
-      double ll_local = 0.0;
-      for (int b = bb0; b < bb1; ++b) {
+    auto decode = [&](int b, const Logs& lg) -> double {
+        const std::vector<double>& log_prior = lg.prior;
+        const std::vector<double>& log_obs = lg.obs;
+        const std::vector<double>& log_pow = lg.pow;
         const int64_t s = offsets_[b];
         const int64_t e = offsets_[b + 1];
         const int64_t m_len = e - s;
@@ -1283,9 +1381,16 @@ void HMM::viterbi(
             arg = static_cast<int>(psi[rel * n + arg]);
             path[s + rel - 1] = arg;
         }
-        ll_local += best;
-      }
-      ll_p[c] = ll_local;
+        return best;
+    };
+    parallel_chunks(nthreads, n_bursts, [&](int c, int bb0, int bb1) {
+        double ll_local = 0.0;
+        for (int b = bb0; b < bb1; ++b) {
+            const double best = decode(b, exact);
+            if (best == IMPOSSIBLE) decode(b, floored);
+            ll_local += best;
+        }
+        ll_p[c] = ll_local;
     });
 
     double total_ll = 0.0;
@@ -1501,6 +1606,7 @@ void HMM::sample_paths(
     const int nthreads = worker_count(n_bursts);
     const uint64_t useed = static_cast<uint64_t>(seed);
 
+    std::atomic<bool> impossible{false};
     parallel_chunks(nthreads, n_bursts, [&](int /*c*/, int b0, int b1) {
         std::vector<double> alpha(static_cast<size_t>(std::max<int64_t>(max_len, 1)) * n);
         std::vector<double> scale(std::max<int64_t>(max_len, 1));
@@ -1508,10 +1614,11 @@ void HMM::sample_paths(
         for (int b = b0; b < b1; ++b) {
             const int64_t s = offsets_[b], e = offsets_[b + 1];
             const int64_t m_len = e - s;
-            forward_burst<double>(streams_.data(), gap_slot_.data(), s, m_len,
-                                  model.prior.data(), model.obs.data(),
-                                  pow_cache.data(), n, p,
-                                  alpha.data(), scale.data());
+            const double ll = forward_burst<double>(
+                streams_.data(), gap_slot_.data(), s, m_len,
+                model.prior.data(), model.obs.data(), pow_cache.data(), n, p,
+                alpha.data(), scale.data());
+            if (ll == IMPOSSIBLE) { impossible = true; continue; }
             for (int d = 0; d < draws; ++d) {
                 long long* out = paths + static_cast<size_t>(d) * N;
                 const uint64_t ud = static_cast<uint64_t>(d);
@@ -1539,6 +1646,14 @@ void HMM::sample_paths(
             }
         }
     });
+
+    if (impossible) {
+        free(paths);
+        throw std::invalid_argument(
+            "HMM::sample_paths: there is no path to draw, the model cannot explain the data: " +
+            impossible_bursts<double>(streams_, gap_slot_, offsets_, model.prior, model.obs,
+                                      pow_cache.data(), n, p, n_micro_bins_) + ".");
+    }
 
     *paths_out = paths;
     *path_rows = draws;
@@ -1783,6 +1898,15 @@ HmmPosterior HMM::sample(
                                   col.data(), w.data(), trans_cnt.data(), key, ctr);
                 }
             }
+
+            // A start with zeros is left behind by the first draw.  After it a burst
+            // is impossible only when the emission cannot explain it at any value.
+            if (sweep > 0 && ll == IMPOSSIBLE)
+                throw std::invalid_argument(
+                    "HMM::sample: the emission it was given cannot explain the data: " +
+                    impossible_bursts<double>(streams_, gap_slot_, offsets_, prior, obs,
+                                              pow_cache.data(), n, p, n_micro_bins_) +
+                    ". Use a background fraction in the emission, or leave these photons out.");
 
             uint64_t dkey = static_cast<uint64_t>(seed)
                           ^ (uint64_t(c + 1) * 0xA24BAED4963EE407ULL)

@@ -79,6 +79,17 @@ a later one changed or removed.
   unavailable": the lifetime fits of the burst pipeline, a batch of `DecayFitNExp` fits, `PtoPhotonStream`
   (which then also never returned from its end), and tables, histograms, correlations and simulations that were
   asked for more than one worker. They now work on the calling thread, with the same results.
+- **Fixed: the photon-by-photon hidden Markov model found states that are not there.** A photon that no state of
+  the model emits was left out of the log-likelihood, with the rest of its burst, instead of making it minus
+  infinity. The accelerated fit (the default of `HMM.optimize` and `HMM.fit`) can try such a model, because its
+  steps set negative probabilities to 0, and took it for a better one: with 4000 photons of one species, 12 of
+  180 fits left out 900 to 3100 of them and reported a log-likelihood 990 to 3380 too high, and BIC chose too
+  many states each time. With micro-time bins the fit could lose two true states in the same way. Now such a step
+  is rejected and the fit goes on. **Repeat fits whose number of states was chosen from accelerated fits**; where
+  every photon was possible, the numbers are the same to the last bit. A start model or fixed probabilities that
+  exclude a photon raise an error that names the burst and the photon; with `max_iter=1` the result is minus
+  infinity. The ICL of `viterbi` is infinite for such a model, and `ffbs_paths` raises an error instead of
+  drawing states at random.
 - **Fixed: `StrictBackground.select()` lost the background between many bursts.** It took the step over a
   burst that was cut out for a gap between background photons. From about one burst per hundred background
   photons on, the start rate was far too low and almost nothing was kept. It now starts from the gaps between
