@@ -5023,7 +5023,7 @@ struct StoreWriter::Impl {
             std::vector<unsigned char> coded;
             // kept only when smaller than what would be stored otherwise
             const std::size_t otherwise = bits ? (n * bits + 7) / 8 : n;
-            if (n < (std::size_t(1) << 32) && huffman_encode(bytes, n, coded) && coded.size() < otherwise) {
+            if (std::uint64_t(n) < (std::uint64_t(1) << 32) && huffman_encode(bytes, n, coded) && coded.size() < otherwise) {
                 const BlobRef r = out->blob(coded.data(), coded.size());
                 BlobSegment seg;
                 seg.offset = r.offset; seg.bytes = r.bytes; seg.codec = kCodecNone;
