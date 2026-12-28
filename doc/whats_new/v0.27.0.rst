@@ -91,6 +91,9 @@ Results that change
   given lag can exist. In 0.26 the curve of uncorrelated light fell with the lag: to 0.90 at a tenth of the
   measurement time and to about 0.5 at half of it. A value now stands at the first lag of its bin, before at the first lag
   of the next one. The mean lag of the bin is ``(x[k] + x[k+1] - 1) / 2``; use it when you fit.
+* **A mask selects photons.** ``data[data.micro_times > 100]`` returned as many events as before, all
+  of them the first or the second event of the file. Repeat what was done with such a selection;
+  ``data[np.flatnonzero(mask)]`` and ``TTTR(data, selection)`` were right.
 * **Correlation with a lag axis of your own.** ``correlator.curve.set_x_axis`` only changed the lags;
   the values beside them were those of the standard axis. Repeat such curves with
   ``correlator.set_x_axis(lags)`` and ``method="laurence"``.

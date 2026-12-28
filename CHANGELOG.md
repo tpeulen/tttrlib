@@ -44,6 +44,9 @@ a later one changed or removed.
   fitted channel, and the model is 0 outside. The response is still convolved over the whole axis. The default range
   (0, -1) gives the same bits as before. A range without a channel raises an error that names the fields.
   `PhotonMLE` takes the range from `setup`, too. New: `DecayFitNExpOptions.fit_stop`.
+- **Fixed: `TTTR[mask]` with a mask of True and False.** The mask was read as event numbers: the result had as many events
+  as before, all of them event 0 or event 1. `data[data.event_types == 0]` now holds the photons, and a mask of another
+  length raises `IndexError`. Also wrong in 0.26 and earlier.
 - **Fixed: a lag axis of one's own.** `Correlator.set_x_axis(lags)` is new and computes the curve for these lags with
   method `laurence`; `wahl` and `felekyan` have their own axis and raise an error. Before, the lags could only be set on
   the curve: they then stood beside the values of the standard axis, and a shorter axis was read past its end.

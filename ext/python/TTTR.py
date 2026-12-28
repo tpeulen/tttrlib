@@ -170,11 +170,22 @@ def __len__(self):
     return self.get_n_valid_events()
 
 def __getitem__(self, key):
+    """
+    Events by number, slice, list of numbers, or a mask with True for every event to keep.
+    """
     import numpy as np
     if isinstance(key, (tuple, list)):
         key = np.asarray(key)
     if isinstance(key, slice):
         sel = np.arange(*key.indices(self.get_n_valid_events()), dtype=np.int32)
+    elif isinstance(key, np.ndarray) and key.dtype == bool:
+        # As numbers True and False are events 1 and 0, once for every event.
+        n_events = self.get_n_valid_events()
+        if key.shape != (n_events,):
+            raise IndexError(
+                f"the mask has the shape {key.shape}, the photon stream has {n_events} events"
+            )
+        sel = np.flatnonzero(key).astype(np.int32)
     elif isinstance(key, np.ndarray):
         sel = key.astype(np.int32).ravel()
     else:
