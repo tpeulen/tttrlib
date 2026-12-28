@@ -250,11 +250,13 @@ class TestFreeCategoricalMicroTimeIsNotADecayModel(unittest.TestCase):
     pays nothing for photons it never has to explain, and cannot climb back out.
 
     So the failure is structural, not a resolution threshold.  Measured over
-    four macro-time seeds x four bin counts, three of sixteen runs fell from
-    ~0.78 per-photon accuracy to ~0.51 -- and **not monotonically in bins**
-    (128 fine, 256 collapsed, 512 mixed, 1024 fine), which is precisely why no
-    bin count should be read as a safe one.  More bins only widen an already
-    wrong family.
+    four macro-time seeds x four bin counts, all sixteen fits have such zeros,
+    18 to 57 of them with 128 bins and 1251 to 1728 with 1024.  More bins only
+    widen an already wrong family.  The states are still found: 0.73 to 0.79 of
+    the photons are assigned right, against 0.76 to 0.79 with the true table.
+    (Three of the sixteen used to fall to 0.51: those fits had stepped to a
+    model under which photons were impossible, and the log-likelihood left them
+    out; see `test_impossible_photons.py`.)
 
     The tests below therefore assert the *signature* -- interior zeros in a
     decay -- rather than a threshold.  The fix is to keep the emission inside
@@ -317,18 +319,17 @@ class TestFreeCategoricalMicroTimeIsNotADecayModel(unittest.TestCase):
     def test_free_em_produces_decays_with_holes_in_them(self):
         """The structural failure, named by its signature rather than a threshold.
 
-        This configuration is one of the measured collapses, and what makes it a
-        collapse is not the number it lands on -- it is that the fitted
-        "decay" has zeros in its interior, which no exponential has.  Fixed
-        seeds, so this characterises deterministically; if it ever stops
-        happening the free M-step changed, which is worth knowing either way.
+        The fitted "decay" has zeros in its interior, which no exponential has,
+        although the fit started at the truth and still tells the two states
+        apart (0.734 of the photons assigned right).  Fixed seeds, so this
+        characterises deterministically; if it ever stops happening the free
+        M-step changed, which is worth knowing either way.
         """
         n_bins = 256
-        at_truth, after, model = self._run(n_bins, seed=11)
+        at_truth, _, model = self._run(n_bins, seed=11)
         self.assertGreater(at_truth, 0.72)
-        self.assertLess(after, 0.6)
         self.assertGreater(self._interior_zeros(model, n_bins), 10,
-                           "a collapsed fit should have holes inside its decays")
+                           "a free fit should have holes inside its decays")
 
     def _spec(self, n_bins, dt, taus):
         spec = tttrlib.HmmEmissionSpec.uniform(2, 2, n_bins, dt, TAU_DARK)
@@ -340,22 +341,24 @@ class TestFreeCategoricalMicroTimeIsNotADecayModel(unittest.TestCase):
         return spec
 
     def test_parameterised_m_step_survives_where_the_free_one_collapses(self):
-        """The fix, on the exact configuration that breaks free EM.
+        """The fix, on the configuration of the test above.
 
         Same data, same E-step; only the M-step differs.  And it starts from a
         *deliberately wrong* seed (8.0 / 0.8 ns against a truth of 4.0 / 2.0),
-        so this is not the truth-seeded comparison -- the free path cannot even
-        hold the truth here, while the parameterised one finds it from far away.
+        so this is not the truth-seeded comparison -- the free path does not even
+        keep the shape of the true decays, while the parameterised one finds them
+        from far away.  It also assigns more photons right: 0.776 against 0.734
+        here, and in 13 of the sixteen runs named above.
         """
         n_bins, dt = 256, 16.0 / 256
-        at_truth, after_free, _ = self._run(n_bins, seed=11)
-        self.assertLess(after_free, 0.6, "expected the known free-EM collapse")
+        at_truth, after_free, free = self._run(n_bins, seed=11)
+        self.assertGreater(self._interior_zeros(free, n_bins), 10)
 
         spec = self._spec(n_bins, dt, (8.0, 0.8))
         init = tttrlib.HmmModel([0.5, 0.5], [0.99, 0.01, 0.01, 0.99], spec.build())
         init.n_micro_bins = n_bins
 
-        # Rebuild the same dataset the free path just failed on.
+        # Rebuild the dataset of the free fit.
         true = tttrlib.HmmModel([0.5, 0.5], [0.999, 0.001, 0.001, 0.999],
                                 self._spec(n_bins, dt, (TAU_DARK, TAU_FRET)).build())
         true.n_micro_bins = n_bins
@@ -366,7 +369,9 @@ class TestFreeCategoricalMicroTimeIsNotADecayModel(unittest.TestCase):
 
         fit = eng.optimize(init, 200, 1e-9, 1e-12, True, False, None, None, spec)
 
-        self.assertGreater(_accuracy(eng.viterbi_path(fit)[0], path), at_truth - 0.02)
+        after = _accuracy(eng.viterbi_path(fit)[0], path)
+        self.assertGreater(after, at_truth - 0.02)
+        self.assertGreaterEqual(after, after_free)
         self.assertEqual(self._interior_zeros(fit, n_bins), 0)
         # ...and the spec carries the fitted lifetimes back out.
         got = sorted(spec.spectrum[i * 2 + 0].lifetimes[0] for i in range(2))
