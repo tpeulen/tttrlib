@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "DecayFit24.h"
+#include "FitConvolution.h"
 
 #include <limits>
 
@@ -98,10 +99,10 @@ int DecayFit24::modelf(double *param,            // here: [tau1 gamma tau2 A2 of
     x[1] = tau1;
     x[2] = A2;
     x[3] = tau2;
-    fconv_per_cs(mfunction, x, irf, 2, Nchannels - 1, Nchannels, period, conv_stop, dt);
+    fit_fconv_per_cs(mfunction, x, irf, 2, Nchannels, period, conv_stop, dt);
 
     /// vh
-    fconv_per_cs(mfunction + Nchannels, x, irf + Nchannels, 2, Nchannels - 1, Nchannels, period, conv_stop, dt);
+    fit_fconv_per_cs(mfunction + Nchannels, x, irf + Nchannels, 2, Nchannels, period, conv_stop, dt);
 
     /// add scatter and background
 

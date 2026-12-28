@@ -183,6 +183,28 @@ refuses a response longer than the period.
 The test is `test_axis_longer_than_period.py`: the kernels against the sum over all
 pulses written out, the fits against known lifetimes and against the cut data.
 
+## A response whose only light is in channel 0
+
+The kernels integrate with the trapezoid rule. Channel 0 of the response counts
+fully in channel 0 of the decay and half in the channels after it; the pinned test
+`test_bin_zero_of_fconv_per_cs_differs_from_fconv_per_when_the_irf_starts_nonzero`
+keeps it so. "No response" is written as an impulse in channel 0, and the first
+channel of its decay came out twice too high: with 256 channels and a period of
+12.5 ns, lifetimes of 1, 2 and 4 ns were fitted 4.5, 2.7 and 2.3 % too long, with a
+period of 25 ns 7.7, 4.5 and 2.7 %.
+
+The fits therefore do not call the kernels but `FitConvolution.h`: a response whose
+only light is in channel 0 gives the decay itself, sampled so that its channels have
+the area the kernel would give them. Every other response goes through the kernel and
+gives the same bits. VV and VH are looked at one by one. fit23, fit24, fit25, the
+n-exponential fit and the photon-by-photon fit with the discrete response use it; the
+test is `test_fit_without_response.py`. A new fit should use it, too.
+
+An impulse in a later channel is not "no response" but a sharp pulse at a known time.
+The kernel gives half of it in its own channel, which makes lifetimes 1 to 2.5 % too
+short at 256 channels. A measured response is several channels wide and has neither
+problem.
+
 ## Whether a convolution clears its output buffer
 
 Every convolution here **overwrites** `fit`; none accumulates. That is worth

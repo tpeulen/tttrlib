@@ -1,5 +1,18 @@
 # Bundle update log
 
+## 2026-12-28 -- a response whose only light is in channel 0 is no response
+
+- The kernels stay as they are. The fits call `modules/spectroscopy/decay/include/FitConvolution.h` in their place:
+  for an impulse in channel 0 the decay itself, a dt (1+q)/2 q^i / (1 - q^(T/dt)), for everything else the kernel.
+  Decided per polarisation, so a response for VV and none for VH works.
+- Before, at 256 channels: fit23 and photonmle +4.5, +2.7, +2.3 % for 1, 2, 4 ns (period 12.5 ns), +7.7, +4.5, +2.7 %
+  (25 ns); at 4096 channels +0.3 % or less; fit_nexp about the same.
+- The (1+q)/2 keeps the areas of the trapezoid rule, so two lifetimes keep their ratio when one polarisation has a
+  response and the other has none.
+- An impulse in channel k > 0 has half its light in its own channel (-0.9 to -2.5 % at 256 channels). Not changed:
+  that is a sharp pulse, not the absence of a response, and fit23 has a closed form for it that tests pin.
+- `test/python/decayfit/test_fit_without_response.py`.
+
 ## 2026-12-28 -- a time axis longer than the excitation period
 
 - `fconv_per_cs` and its variants (scalar, NEON, two channels, `fconv_per_cs_ad` and the jacobian) took the
@@ -19,8 +32,8 @@
   counted as a second pulse (1.05/4.11 ns for 1.0/4.0 on an axis of one period). The channels' responses are
   pooled now, with the photons of each channel. `FitNExp`, which takes one response, was right.
 - Not changed: light in channel 0 of the response counts fully in channel 0 and half after it
-  (`test_ab_decay_reference.py` pins it), so an impulse there does not stand for "no response"; `DecayFitDFA` takes
-  the whole axis as its period; the photon-by-photon MLE refuses a response longer than the period.
+  (`test_ab_decay_reference.py` pins it); `DecayFitDFA` takes the whole axis as its period; the photon-by-photon MLE
+  refuses a response longer than the period.
 - `test/python/decayfit/test_axis_longer_than_period.py`.
 - For whoever builds from an rsync copy: ninja goes by file times. A source that is newer on the laptop than its
   last version, but older than the object on the build computer, is not compiled again. `touch` what changed.

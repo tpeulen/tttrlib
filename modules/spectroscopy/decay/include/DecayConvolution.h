@@ -216,7 +216,9 @@ void fconv_per_simd(
  * **Known limit: light in channel 0 of the response** counts fully in channel 0
  * of the decay and half in the channels after it. An impulse in channel 0 does
  * therefore not give the decay without a response: the first channel is twice too
- * high. A response that is dark in channel 0 is not affected.
+ * high. A response that is dark in channel 0 is not affected. The lifetime fits of
+ * this library take an impulse in channel 0 as "no response" and use the decay
+ * itself (FitConvolution.h).
  *
  * @param[out] fit model function. The convoluted decay is written to this array
  * @param[in] x lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)

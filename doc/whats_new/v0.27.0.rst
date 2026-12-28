@@ -34,6 +34,11 @@ Results that change
   ``fit24``, ``fit25`` and the n-exponential fit now leave these channels out by themselves.
   A single count there brings the whole axis back: ``get_microtime_histogram(minlength=-2)``
   cuts the decay to one period.
+* **Fits without an instrument response** gave lifetimes that were too long: with 256
+  channels and a period of 12.5 ns by 4.5 % at 1 ns, 2.7 % at 2 ns and 2.3 % at 4 ns, with
+  4096 channels by 0.3 % or less. A response whose only light is in channel 0 now means
+  "no response" to every fit, for each polarisation on its own. Fits with a measured
+  response give the same numbers as before.
 * **The n-exponential fit of two detection channels** through ``DecayFit2("fit_nexp")`` took
   the responses of the two channels for one long response with two pulses, and gave 1.05 and
   4.11 ns for 1.0 and 4.0 ns. ``FitNExp`` was right.
@@ -191,6 +196,8 @@ Faster
 * Confocal images: 63 % less time and 12 % less memory for a typical image; 81 % and 40 %
   for one with 2.6 million pixels.
 * Correlation: 36 % less time.
+* ``.pto`` files and selections of table rows use the vector instructions of the processor
+  they run on (SSE2 to AVX-512, or NEON). One build serves every processor.
 * Every calculation in C++ releases Python's global lock, so threads run in parallel.
 
 Measured against 0.26.2; more in the

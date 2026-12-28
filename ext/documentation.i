@@ -3876,7 +3876,8 @@ library do that when no photon was counted after the period.
 Known limit: light in channel 0 of the response counts fully in channel 0 of the
 decay and half in the channels after it. An impulse in channel 0 does therefore
 not give the decay without a response: the first channel is twice too high. A
-response that is dark in channel 0 is not affected.  
+response that is dark in channel 0 is not affected. The lifetime fits of this
+library take an impulse in channel 0 as 'no response' and use the decay itself.  
 
 Parameters
 ----------

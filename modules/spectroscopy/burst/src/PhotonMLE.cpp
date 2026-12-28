@@ -3,6 +3,7 @@
 
 #include "DampedNewton.h"
 #include "DecayConvolution.h"
+#include "FitConvolution.h"
 #include "DecayStatistics.h"
 #include "DecayFit.h"
 #include "Dual.h"
@@ -163,6 +164,10 @@ template <class T> struct ExpComponent {
         const T r = exp(-dt * k);
         const T tail = 1.0 / (1.0 - exp(-period * k));
         bins.assign(n, T(0.0));
+        if (is_no_response(irf.data(), n)) {
+            add_geometric(bins.data(), n, (dt * 0.5 * irf[0]) * (r + 1.0) * tail, r);
+            return;
+        }
         T current(0.0);
         bins[0] = (dt * 0.5 * irf[0]) * (r + 1.0);
         int j = 1;
@@ -1064,8 +1069,8 @@ double PhotonMLE::Impl::Fit23Work::score(double *x, bool report) {
     const double taurho = 1.0 / (1.0 / tau + 1.0 / rho);
     double vp[4] = {1.0, tau, x[2] * (2.0 - 3.0 * o.l1), taurho};
     double vs[4] = {1.0 / o.g, tau, (1.0 / o.g) * x[2] * (-1.0 + 3.0 * o.l2), taurho};
-    fconv_per_cs_2ch(model.data(), model.data() + o.nf, vp, vs, ir.data(), ir.data() + o.nf,
-                    2, o.nf - 1, o.nf, o.period, o.convolution_stop, o.dt);
+    fit_fconv_per_cs_2ch(model.data(), model.data() + o.nf, vp, vs, ir.data(), ir.data() + o.nf,
+                         2, o.nf, o.period, o.convolution_stop, o.dt);
     double sum = 0;
     for (double v : model) sum += v;
     const double scale = sum > 0 ? (1 - gamma) / sum : 0;
@@ -1108,8 +1113,8 @@ double PhotonMLE::Impl::Fit23Work::gradient(double *x, double *out, void *v) {
     T vp[4] = {T(1), tau, T(x[2] * (2 - 3 * o.l1)), taurho};
     T vs[4] = {T(1.0 / o.g), tau, T((1.0 / o.g) * x[2] * (-1 + 3 * o.l2)), taurho};
     std::vector<T> model(2 * o.nf);
-    fconv_per_cs_ad(model.data(), vp, w.ir.data(), 2, o.nf - 1, o.nf, o.period, o.convolution_stop, o.dt);
-    fconv_per_cs_ad(model.data() + o.nf, vs, w.ir.data() + o.nf, 2, o.nf - 1, o.nf, o.period, o.convolution_stop, o.dt);
+    fit_fconv_per_cs_ad(model.data(), vp, w.ir.data(), 2, o.nf, o.period, o.convolution_stop, o.dt);
+    fit_fconv_per_cs_ad(model.data() + o.nf, vs, w.ir.data() + o.nf, 2, o.nf, o.period, o.convolution_stop, o.dt);
     T sum(0);
     for (const T &m : model) sum += m;
     if (sum > 0) {

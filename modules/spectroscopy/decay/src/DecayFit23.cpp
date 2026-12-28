@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "DecayFit23.h"
+#include "FitConvolution.h"
 #include "Verbose.h"
 #include "Dual.h"
 #include "GradVec.h"
@@ -400,10 +401,9 @@ T decay23_cost(const T param[4], bool fixedrho,
     x_vh[3] = taurho;
 
     std::vector<T> model(2 * Nchannels);
-    fconv_per_cs_ad(model.data(), x_vv, irf, 2, Nchannels - 1, Nchannels,
-                    period, conv_stop, dt);
-    fconv_per_cs_ad(model.data() + Nchannels, x_vh, irf + Nchannels, 2,
-                    Nchannels - 1, Nchannels, period, conv_stop, dt);
+    fit_fconv_per_cs_ad(model.data(), x_vv, irf, 2, Nchannels, period, conv_stop, dt);
+    fit_fconv_per_cs_ad(model.data() + Nchannels, x_vh, irf + Nchannels, 2,
+                        Nchannels, period, conv_stop, dt);
 
     T sum_m(0.);
     for (int i = 0; i < 2 * Nchannels; i++) sum_m += model[i];
@@ -571,10 +571,9 @@ int DecayFit23::modelf(
     x_vh[1] = tau;
     x_vh[2] = x_vh[0] * r0 * (-1. + 3. * fit_corrections.l2);
     x_vh[3] = taurho;
-    fconv_per_cs_2ch(
+    fit_fconv_per_cs_2ch(
             mfunction, mfunction + Nchannels, x_vv, x_vh, irf, irf + Nchannels,
-            2, Nchannels - 1, Nchannels,
-            fit_corrections.period, fit_corrections.convolution_stop, dt);
+            2, Nchannels, fit_corrections.period, fit_corrections.convolution_stop, dt);
 
     /// add background
     //
@@ -1022,9 +1021,8 @@ bool DecayFit23::fit_tau_only_unpolarized_row(
         }
 
         double spectrum[2] = {1.0, std::max(tau, kMinTau)};
-        fconv_per_cs(model, spectrum, const_cast<double *>(irf),
-                     1, n_channels - 1, n_channels,
-                     corrections[0], static_cast<int>(corrections[4]), p->dt);
+        fit_fconv_per_cs(model, spectrum, irf, 1, n_channels,
+                         corrections[0], static_cast<int>(corrections[4]), p->dt);
 
         double sum_q = 0.0;
         for (int i = 0; i < n_channels; ++i) sum_q += model[i];

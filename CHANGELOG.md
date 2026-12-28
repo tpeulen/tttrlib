@@ -31,9 +31,18 @@ a later one changed or removed.
   data cut after the period. Before, with a period of 12.5 ns, a time-tagged decay of 4.0 ns gave 3.95, 3.67,
   3.64 and 4.15 ns in `fit23` on axes of 12.8, 16.4, 25 and 65.5 ns; 1.0 and 4.0 ns gave 0.94/3.84, 0.61/3.02,
   0.43/2.76 and 0.41/2.77 ns in `fit_nexp`, and `fit24` gave no result on the longest. Now they are right to 0.2 %.
+- **Fixed: fits without an instrument response gave lifetimes that were too long.** A response whose only light is
+  in channel 0 means "no response", but the kernels counted that channel twice as high as the ones after it. With
+  256 channels and a period of 12.5 ns, 1, 2 and 4 ns came out 4.5, 2.7 and 2.3 % too long, with 25 ns 7.7, 4.5 and
+  2.7 %; with 4096 channels it was 0.3 % or less. `fit23`, `fit24`, `fit25`, `photonmle`, `fit_nexp`, `FitNExp` and
+  `PhotonMLE` with the discrete response now use the decay itself. A response for VV and none for VH, or the other
+  way round, works, too. The kernels (`fconv_per_cs`) and the fits with any other response give the same bits as before.
 - **Fixed: `fit_nexp` with two detection channels through `DecayFit2`** read the responses of the two channels as
   one long response, so the second channel counted as a second pulse: 1.05/4.11 ns for 1.0/4.0 ns. `FitNExp`
   was right.
+- **Faster**: byte shuffle of .pto columns and the selections of table rows use SSE2, AVX, AVX2, AVX-512 or NEON,
+  chosen when the program runs; one build serves every processor. Checked on Zen 1, Xeon Silver 4416+, an Intel Mac
+  and Apple silicon. Built with MSVC, x86 stays at SSE2.
 - **Fixed: `append()` of a photon stream never returned for a batch larger than the buffer limit** (8 million
   events unless set otherwise).
 - **Fixed: where no thread can be started (a web page), some functions failed** with "Resource temporarily

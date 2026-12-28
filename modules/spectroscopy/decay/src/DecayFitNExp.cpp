@@ -3,6 +3,7 @@
 #include "FirstPeriod.h"
 
 #include "DecayConvolution.h"
+#include "FitConvolution.h"
 #include "Dual.h"
 #include "GradVec.h"
 #include "Threads.h"
@@ -149,8 +150,8 @@ std::vector<double> convolved_component(double tau,
                                                 n_bins - 1);
     std::vector<double> component(irf.size(), 0.0);
     double spectrum[2] = {1.0, tau};
-    fconv_per_cs(component.data(), spectrum, const_cast<double *>(irf.data()), 1,
-                 n_bins - 1, n_bins, period, convolution_stop, options.dt);
+    fit_fconv_per_cs(component.data(), spectrum, irf.data(), 1, n_bins,
+                     period, convolution_stop, options.dt);
     normalize_probability(component, "reconvolved exponential");
     return component;
 }
@@ -291,8 +292,7 @@ void fill_component(double* out, int n_bins, double tau,
                                          : std::min(options.convolution_stop, n_bins - 1);
         std::fill(out, out + n_bins, 0.0);
         double spectrum[2] = {1.0, tau};
-        fconv_per_cs(out, spectrum, const_cast<double*>(irf), 1,
-                     n_bins - 1, n_bins, period, convolution_stop, options.dt);
+        fit_fconv_per_cs(out, spectrum, irf, 1, n_bins, period, convolution_stop, options.dt);
     }
     // inline normalization (convolution of positive IRF with positive tau
     // is always finite for validated inputs)
@@ -677,8 +677,7 @@ void fill_component_ad(T* out, int n_bins, const T& tau, const double* irf,
                                   ? n_bins - 1
                                   : std::min(options.convolution_stop, n_bins - 1);
         T spectrum[2] = {T(1.0), tau};
-        fconv_per_cs_ad(out, spectrum, irf, 1, n_bins - 1, n_bins, period,
-                        conv_stop, options.dt);
+        fit_fconv_per_cs_ad(out, spectrum, irf, 1, n_bins, period, conv_stop, options.dt);
     }
     T sum(0.0);
     for (int i = 0; i < n_bins; ++i) {
