@@ -62,6 +62,21 @@ class TestFIDA(unittest.TestCase):
         # background spreads P(k), so P(0) decreases
         self.assertLess(p_with_bg[0], p_no_bg[0])
 
+    def test_the_number_of_bins_does_not_change_the_probabilities(self):
+        """P(k) is one distribution, wherever the histogram ends.
+
+        With 16, 32, 64 or 128 bins the transform has a length that is a power of
+        two, and its fast branch took the input in the wrong order: P(0) was 0.81
+        in place of 0.40. All other lengths go through the sum itself."""
+        longest = np.asarray(tttrlib.fida_pch(200, [1.51, 112.0], 1, 0.0))
+        mean = np.arange(201) @ longest
+        for k_max in range(7, 129):
+            with self.subTest(k_max=k_max):
+                p = np.asarray(tttrlib.fida_pch(k_max, [1.51, 112.0], 1, 0.0))
+                inside = longest[:k_max + 1].sum()
+                np.testing.assert_allclose(p * inside, longest[:k_max + 1], atol=5e-4)
+        self.assertGreater(mean, 1.0)
+
     def test_dvdx_gaussian(self):
         prof = list(tttrlib.fida_dvdx_gaussian(256, 1e-4))
         self.assertEqual(len(prof), 512)  # 2 * n_bins

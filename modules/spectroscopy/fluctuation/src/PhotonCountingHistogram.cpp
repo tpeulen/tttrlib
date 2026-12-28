@@ -169,22 +169,14 @@ std::vector<double> fida_dvdx_gaussian(int n_bins, double x_min) {
     return result;
 }
 
-// In-place inverse DFT of size m via naive O(m^2) for small m,
-// or Cooley-Tukey radix-2 if m is a power of 2.
+// Inverse DFT of size m: Cooley-Tukey radix-2 if m is a power of 2, else the sum
+// itself, O(m^2).
 static void inverse_dft(const std::complex<double>* g, std::complex<double>* p, int m) {
     // Check if m is a power of 2
     bool pow2 = (m > 0) && ((m & (m - 1)) == 0);
     if (pow2) {
-        // Cooley-Tukey IFFT
-        // Bit-reversal
-        for (int i = 1, j = 0; i < m; ++i) {
-            int bit = m >> 1;
-            for (; j & bit; bit >>= 1) j ^= bit;
-            j ^= bit;
-            if (i < j) std::swap(const_cast<std::complex<double>&>(g[i]),
-                                  const_cast<std::complex<double>&>(g[j]));
-        }
-        // Wait, we can't swap const input. Copy first.
+        // Cooley-Tukey IFFT on a copy, put into bit-reversed order once: the reversal
+        // is its own inverse, a second one restores the order of the input.
         std::vector<std::complex<double>> work(g, g + m);
         for (int i = 1, j = 0; i < m; ++i) {
             int bit = m >> 1;
