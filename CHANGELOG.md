@@ -26,6 +26,11 @@ a later one changed or removed.
   time: minus infinity or -192 000 instead of -684, so a comparison of models by this bound was worthless. Data
   in which no burst has a gap crashed the process. The bound now agrees with a forward pass in NumPy to 1e-8. The
   posterior, `elbo_normalised` and `loglik` were right, and without such photons nothing changes.
+- **Fixed: two models of the focus.** In `CLSMSuperRes.vectorial_psf` and `psf_volume`, radial polarisation
+  counted the field along the optical axis twice: at 520 nm and NA 1.4 in oil the focus was 181 nm wide, it is
+  241 nm. It is wider than that of circular polarisation (209 nm), as it should be when the whole aperture is
+  filled. The Gaussian of `psf_volume` had a quarter of its Rayleigh range: 115 nm along the axis, now 456 nm
+  (vectorial: 510 nm). All other polarisations, and the lateral width of the Gaussian, are as before.
 - **Fixed: lifetimes on a time axis longer than the excitation period came out too short.** `fconv_per_cs`, with
   its two-channel, SIMD and derivative variants, took the light of the earlier pulses from the end of the axis
   and not from the end of the period, so it was too weak or missing. `fconv_per` had that light right and gave
