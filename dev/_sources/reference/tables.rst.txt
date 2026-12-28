@@ -248,6 +248,11 @@ Functions
 ``register_link_resolver(scheme, fn)``
    Register (or replace) the resolver for ``scheme`` (case-insensitive). Process-wide.
 
+.. _api-resolve:
+
+``resolve(name)``
+   The callable a registry entry names, ready to call.
+
 .. _api-resolve_member:
 
 ``resolve_member(file, member, target, why=None)``
@@ -387,7 +392,7 @@ Classes
    * - :ref:`PtoTag <api-PtoTag>`
      - One piece of typed metadata, and what it is about.
    * - :ref:`PtoWriteLock <api-PtoWriteLock>`
-     - One writer per container, across processes: an advisory ``flock``.
+     - One writer per container, across processes: an advisory ``flock`` (on ...
    * - :ref:`SegmentInfo <api-SegmentInfo>`
      - One segment of a column's values, as StoreReader::segment reports it.
    * - :ref:`StoreOptions <api-StoreOptions>`
@@ -1518,7 +1523,7 @@ One piece of typed metadata, and what it is about.
 PtoWriteLock
 ~~~~~~~~~~~~
 
-One writer per container, across processes: an advisory ``flock``.
+One writer per container, across processes: an advisory ``flock`` (on Windows a locked byte).
 
 .. list-table::
    :widths: 30 70

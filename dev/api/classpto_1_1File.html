@@ -286,7 +286,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A PTO file, open for reading or for writing. </p>
 <p>Everything except payload bytes is held in memory, which is a few kilobytes for any realistic file, so listing objects and reading tags costs one open. Payloads are read on demand and are never held.</p>
-<p>Existing payloads can change before <a class="el" href="#a8e9057b066ff7df813acf7f178576579">commit</a>; closing does not roll back edits. Readers must not access the file during editing. The two SeekHeads protect index selection, not payload rollback or power-loss durability. </p>
+<p>What the last <a class="el" href="#a8e9057b066ff7df813acf7f178576579">commit</a> published stays in the file until the next one: closing without a commit, or dying, leaves that state. The exception is a payload <a class="el" href="#affe941b8d88009c9f7f3fc9f9f9e0bce">update</a> replaces in its place. Nothing here waits for the disk, so a loss of power is not covered. </p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
 <a id="acc45d74551c80d9c0bff0bcc1e2fece9" name="acc45d74551c80d9c0bff0bcc1e2fece9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acc45d74551c80d9c0bff0bcc1e2fece9">&#9670;&#160;</a></span>Mode</h2>
@@ -312,9 +312,9 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#ad73621d95b910614bde580457d74d89e" title="Open an existing one.">open</a></dd></dl>
 <p>The three differ in what they lock and in when what they wrote becomes readable, which is the distinction that matters during an acquisition. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="acc45d74551c80d9c0bff0bcc1e2fece9a131fb182a881796e7606ed6da27f1197" name="acc45d74551c80d9c0bff0bcc1e2fece9a131fb182a881796e7606ed6da27f1197"></a>ReadOnly&#160;</td><td class="fielddoc"><p>No lock. Only read a container while its contents are stable; concurrent edits can invalidate the reader's offsets and payloads. </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="acc45d74551c80d9c0bff0bcc1e2fece9a131fb182a881796e7606ed6da27f1197" name="acc45d74551c80d9c0bff0bcc1e2fece9a131fb182a881796e7606ed6da27f1197"></a>ReadOnly&#160;</td><td class="fielddoc"><p>No lock. One committed state, also while another process writes; later commits can invalidate the offsets of that state's payloads. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="acc45d74551c80d9c0bff0bcc1e2fece9a70a2a84088d405a2e3f1e3accaa16723" name="acc45d74551c80d9c0bff0bcc1e2fece9a70a2a84088d405a2e3f1e3accaa16723"></a>ReadWrite&#160;</td><td class="fielddoc"><p>Exclusive advisory lock. Some edits modify the file immediately; <a class="el" href="#a8e9057b066ff7df813acf7f178576579">commit</a> publishes the directory, without rollback or isolation. </p>
+<tr><td class="fieldname"><a id="acc45d74551c80d9c0bff0bcc1e2fece9a70a2a84088d405a2e3f1e3accaa16723" name="acc45d74551c80d9c0bff0bcc1e2fece9a70a2a84088d405a2e3f1e3accaa16723"></a>ReadWrite&#160;</td><td class="fielddoc"><p>Exclusive advisory lock. <a class="el" href="#a8e9057b066ff7df813acf7f178576579">commit</a> publishes the changes; without it the file keeps the state before, apart from payloads <a class="el" href="#affe941b8d88009c9f7f3fc9f9f9e0bce">update</a> replaced in their place. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="acc45d74551c80d9c0bff0bcc1e2fece9aeae835e83c0494a376229f254f7d3392" name="acc45d74551c80d9c0bff0bcc1e2fece9aeae835e83c0494a376229f254f7d3392"></a>Stream&#160;</td><td class="fielddoc"><p>Exclusive advisory lock, and records are appended and committed as they arrive. Reached through a streaming writer built on this class rather than by opening directly, because a stream owns the object it is filling. </p>
 </td></tr>
@@ -717,7 +717,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
 </div><div class="memdoc">
 
 <p>Publish the current directory in the alternate generation index. </p>
-<p>Writes the index that is not currently live, with a higher generation and a correct checksum. Payload and metadata edits may already be visible; failure does not roll them back, and flushing is not a durability barrier. </p>
+<p>Writes the index that is not currently live, with a higher generation and a correct checksum, and then frees what only the one before named. Until that index is written the file is in the state before. Flushing is not a durability barrier: a loss of power is not covered. </p>
 
 </div>
 </div>
@@ -1148,7 +1148,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
   </table>
   </dd>
 </dl>
-<dl class="section user"><dt>One writer at a time</dt><dd>A writable open takes an exclusive advisory lock on the file and returns false at once &ndash; never blocking &ndash; if another process or another <span class="tt"><a class="el" href="classpto_1_1File.html" title="A PTO file, open for reading or for writing.">File</a></span> already holds it; <a class="el" href="#a370b4e5b9a1f55001d73f6e81b2074b4">error</a> then says it is open for writing elsewhere. Two writers each carry their own slot table, freelist and generation counter, so concurrent writers would corrupt each other's state. A read-only open takes no lock and provides no snapshot isolation: callers must coordinate readers with the writer externally.</dd></dl>
+<dl class="section user"><dt>One writer at a time</dt><dd>A writable open takes an exclusive advisory lock on the file and returns false at once &ndash; never blocking &ndash; if another process or another <span class="tt"><a class="el" href="classpto_1_1File.html" title="A PTO file, open for reading or for writing.">File</a></span> already holds it; <a class="el" href="#a370b4e5b9a1f55001d73f6e81b2074b4">error</a> then says it is open for writing elsewhere. Two writers each carry their own slot table, freelist and generation counter, so concurrent writers would corrupt each other's state.</dd></dl>
+<dl class="section user"><dt>Reading while another process writes</dt><dd>A read-only open takes no lock and returns one committed state: it reads again if a commit came in between, and fails after five seconds of commits without a pause. Payloads are read later, from the positions of that state, whose space a later commit may use again; open again to see the newer one.</dd></dl>
 <p>The lock lives on the descriptor: close drops it, so does a failed open, and so does the process ending, however it ends. </p>
 
 </div>
@@ -1570,7 +1571,7 @@ also true" — the difference between the two is exactly the difference between 
 </div><div class="memdoc">
 
 <p>Replace an object's payload, keeping its UID. </p>
-<p>Rewrites in place when the new payload fits the room the old one had, which is the point of the whole format: nothing else in the file moves, whatever else is in it. When it does not fit, the object is written elsewhere and the old space becomes free &ndash; the UID survives, the offset does not. </p>
+<p>Rewrites in place when the new payload fits the room the old one had, which is the point of the whole format: nothing else in the file moves, whatever else is in it. When it does not fit, the object is written elsewhere and the old space becomes free at the next <a class="el" href="#a8e9057b066ff7df813acf7f178576579">commit</a> &ndash; the UID survives, the offset does not. In place there is no way back: the old payload is gone at once, and an interrupted write leaves parts of both. </p>
 
 </div>
 </div>

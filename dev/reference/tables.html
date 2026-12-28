@@ -738,6 +738,10 @@
 <dt><code class="docutils literal notranslate"><span class="pre">register_link_resolver(scheme,</span> <span class="pre">fn)</span></code></dt><dd><p>Register (or replace) the resolver for <code class="docutils literal notranslate"><span class="pre">scheme</span></code> (case-insensitive). Process-wide.</p>
 </dd>
 </dl>
+<dl class="simple" id="api-resolve">
+<dt><code class="docutils literal notranslate"><span class="pre">resolve(name)</span></code></dt><dd><p>The callable a registry entry names, ready to call.</p>
+</dd>
+</dl>
 <dl class="simple" id="api-resolve-member">
 <dt><code class="docutils literal notranslate"><span class="pre">resolve_member(file,</span> <span class="pre">member,</span> <span class="pre">target,</span> <span class="pre">why=None)</span></code></dt><dd><p>Resolve a member path inside an open container.</p>
 </dd>
@@ -890,7 +894,7 @@
 <td><p>One piece of typed metadata, and what it is about.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-ptowritelock"><span class="std std-ref">PtoWriteLock</span></a></p></td>
-<td><p>One writer per container, across processes: an advisory <code class="docutils literal notranslate"><span class="pre">flock</span></code>.</p></td>
+<td><p>One writer per container, across processes: an advisory <code class="docutils literal notranslate"><span class="pre">flock</span></code> (on …</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#api-segmentinfo"><span class="std std-ref">SegmentInfo</span></a></p></td>
 <td><p>One segment of a column’s values, as StoreReader::segment reports it.</p></td>
@@ -2441,7 +2445,7 @@
 </section>
 <section id="ptowritelock">
 <span id="api-ptowritelock"></span><h3>PtoWriteLock<a class="headerlink" href="#ptowritelock" title="Link to this heading">#</a></h3>
-<p>One writer per container, across processes: an advisory <code class="docutils literal notranslate"><span class="pre">flock</span></code>.</p>
+<p>One writer per container, across processes: an advisory <code class="docutils literal notranslate"><span class="pre">flock</span></code> (on Windows a locked byte).</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
