@@ -21,8 +21,22 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+- **Fixed: `StrictBackground.select()` lost the background between many bursts.** It took the step over a
+  burst that was cut out for a gap between background photons. From about one burst per hundred background
+  photons on, the start rate was far too low and almost nothing was kept. It now starts from the gaps between
+  neighbouring photons. Rates change where the old selection had failed.
+- **Fixed: `fida_pch` was wrong for 16, 32, 64 or 128 bins.** When `oversample * (k_max + 1)` was a power of
+  two, the fast transform put its input into bit-reversed order twice. With a brightness of 1.51 per bin P(0)
+  was 0.81 in place of 0.40, and a fit of such a histogram ended far from the data. Other lengths were right.
+- **Fixed: a file read as the wrong container type gave photons that were never measured.** `TTTR("scan.ptu",
+  "SPC-130")` returned thousands of them without an error, and as `"HT3"` the sizes of a header that was none
+  took the memory of the computer until the system ended the program. A file that names its format in its first
+  bytes (PTU, HDF5, Photonscore, FLIM LABS, PTO) now raises when another type is asked for, and one without the
+  signature when PTU, HT3, Photonscore, FLIM LABS or PTO is asked for. The message names both. Record streams
+  without a signature, such as the SPC variants among each other, are read as asked, as before. The sizes in a
+  damaged HT3 header are held against the size of the file.
 - **Fixed: a program that ended while it wrote a `.pto` file could damage what was stored before**
-  (ptolib v0.3.2-37). Names, tags and moved objects were overwritten or freed before the new index was in
+  (ptolib v0.3.2-38). Names, tags and moved objects were overwritten or freed before the new index was in
   place; after a crash, or for a program that opened the file at that moment, objects had lost their tags
   or were gone. The stored state now stays complete until the next one is, and opening a file for reading
   returns one state while another program writes. What `update()` replaces in place is the exception, and

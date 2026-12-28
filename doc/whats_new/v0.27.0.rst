@@ -42,6 +42,17 @@ Results that change
   ``TTTR("run.spc")`` also raises if the file is missing. If you name the type, as in
   ``TTTR("run.spc", "SPC-130")``, a missing file still gives an empty stream and a warning:
   check ``len(data)``.
+* **The strict background selection works between many bursts.** ``StrictBackground.select()``
+  kept almost nothing from about one burst per hundred background photons on, and its rate was
+  random or 0.
+* **FIDA histograms with 16, 32, 64 or 128 bins were wrong** (``fida_pch`` with ``k_max`` 15,
+  31, 63 or 127), and fits of them ended far from the data. Repeat them; other lengths were
+  right.
+* **A file read as the wrong type raises an error.** ``TTTR("scan.ptu", "SPC-130")`` gave
+  thousands of photons that were never measured, and as ``"HT3"`` it could take all memory.
+  A file that names its format in its first bytes (PTU, HDF5, Photonscore, FLIM LABS, PTO) is
+  now read as that format only. Results that came from such a call are wrong: read the file
+  without a type. The SPC variants have no signature; there the type you pass is still used.
 
 Removed and renamed
 -------------------
