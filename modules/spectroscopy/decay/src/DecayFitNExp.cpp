@@ -5,6 +5,7 @@
 #include "DecayConvolution.h"
 #include "Dual.h"
 #include "GradVec.h"
+#include "Threads.h"
 #include "i_lbfgs.h"
 
 #include <algorithm>
@@ -46,7 +47,7 @@ unsigned int batch_thread_count(std::size_t n_rows) {
     }
     if (requested == 0) requested = 4;
     const unsigned int useful = static_cast<unsigned int>((n_rows + 63) / 64);
-    return std::max(1u, std::min(requested, useful));
+    return tttrlib::usable_threads(std::max(1u, std::min(requested, useful)));
 }
 
 struct ProfileResult {

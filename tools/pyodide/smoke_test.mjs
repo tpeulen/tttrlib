@@ -137,6 +137,29 @@ def accurate_fret_hdbscan():
     return f"gamma={r['factors']['gamma']:.6f} populations={c['fret_populations']} noise={c['noise']}"
 
 check("accurate FRET HDBSCAN populations (equals native)", accurate_fret_hdbscan)
+
+def without_threads():
+    # a page cannot start threads: functions that are asked for several workers use one
+    t = np.arange(64)
+    irf = np.exp(-0.5 * ((t - 8) / 2.0) ** 2); irf /= irf.sum()
+    decay = np.convolve(irf, np.exp(-t * 0.25 / 2.5))[:64]
+    counts = np.random.default_rng(4).poisson(400 * decay + 1.0, (256, 64)).astype(float)
+    options = tttrlib.DecayFitNExpOptions(); options.dt = 0.25
+    fits = np.asarray(tttrlib.DecayFitNExp.fit_batch_flat(
+        counts.ravel().tolist(), 256, 64, irf.tolist(), np.ones(64).tolist(), [2.0], [1.0], [0],
+        options)).reshape(256, -1)
+    tau = float(np.median(fits[:, 4]))
+    np.testing.assert_allclose(tau, 2.33657866775, rtol=1e-6)  # the native value
+    h = tttrlib.TTTRHeader()
+    h.set_macro_time_resolution(1e-8); h.set_micro_time_resolution(1e-11); h.set_number_of_micro_time_channels(4096)
+    s = tttrlib.PtoPhotonStream()
+    assert s.create("/tmp/stream.pto", h, "run"), s.error()
+    t = np.arange(5000, dtype=np.uint64)
+    assert s.append(t, np.zeros(5000, np.uint16), np.zeros(5000, np.int8), np.zeros(5000, np.int8)) and s.close(), s.error()
+    assert np.array_equal(np.asarray(tttrlib.TTTR("/tmp/stream.pto").macro_times), t)
+    return f"256 decays, median lifetime {tau:.3f} ns; 5000 photons streamed"
+
+check("several workers asked for, none to be had", without_threads)
 ok
 `;
 const ok = await pyodide.runPythonAsync(script);

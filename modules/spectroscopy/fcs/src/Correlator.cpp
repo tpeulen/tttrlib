@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "Correlator.h"
 #include "PluginHost.h"
+#include "Threads.h"
 #include "Verbose.h"
 #include "info.h"
 
@@ -38,7 +39,7 @@ static unsigned int correlator_num_threads() {
         const char* v = tttrlib::cpu_features::safe_getenv(name, buf, sizeof(buf));
         if (v != nullptr) {
             int n = std::atoi(v);
-            if (n > 0) return (unsigned int) n;
+            if (n > 0) return tttrlib::usable_threads((unsigned int) n);
         }
     }
     unsigned int hc = std::thread::hardware_concurrency();

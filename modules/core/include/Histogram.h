@@ -21,6 +21,7 @@
 #include <cmath>
 
 #include "HistogramAxis.h"
+#include "Threads.h"
 
 #include <atomic>
 #include <thread>
@@ -96,7 +97,7 @@ inline bool histogram_should_partition(long long n_bins, unsigned n_threads) {
 inline unsigned histogram_fill_threads(long long n_points, long long n_bins,
                                        int n_requested = 0) {
     if (n_requested == 1) return 1;
-    if (n_requested > 1) return static_cast<unsigned>(n_requested);
+    if (n_requested > 1) return tttrlib::usable_threads(static_cast<unsigned>(n_requested));
     if (n_points < TTTRLIB_HIST_PARALLEL_MIN_POINTS) return 1;
     if (n_bins > TTTRLIB_HIST_PARALLEL_MAX_BINS) return 1;
     unsigned hw = std::thread::hardware_concurrency();

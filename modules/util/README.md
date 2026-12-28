@@ -10,6 +10,8 @@ The `util` module provides foundational infrastructure used across `tttrlib`: lo
 - **`info.h`**: CPU feature detection (AVX / FMA / NEON) and runtime dispatch macros.
 - **`BitOps.h`**: Bit manipulation helpers (`ctz64`, `popcount64`) for packed bitsets.
 - **`ByteOrder.h`**: Byte-order conversion (big-endian / little-endian swap).
+- **`Threads.h`**: Whether the process can start threads (a web page cannot), and the number of
+  workers to use.
 - **`ParallelFor.h`**: Parallel for-loop abstraction (OpenMP wrapper).
 - **`bimap.h`**: Bidirectional map container.
 - **`string_encoding.h`**: String encoding helpers (native <-> UTF-8), for

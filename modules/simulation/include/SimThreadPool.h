@@ -19,6 +19,8 @@
 #include <thread>
 #include <vector>
 
+#include "Threads.h"
+
 namespace tttrlib {
 
 class SimThreadPool {
@@ -28,7 +30,7 @@ public:
             unsigned hw = std::thread::hardware_concurrency();
             n_threads = hw > 1 ? hw : 1;
         }
-        n_ = n_threads;
+        n_ = usable_threads(n_threads);
         for (unsigned i = 1; i < n_; ++i)
             workers_.emplace_back([this, i] { worker_loop(i); });
     }

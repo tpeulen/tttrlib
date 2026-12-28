@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "FileIO.h"
+#include "Threads.h"
 #include "io_csv_writer.h"
 
 #include <nlohmann/json.hpp>
@@ -643,7 +644,7 @@ Job prepare(const DataStore& store, const CsvWriteOptions& options) {
 
     const std::size_t n_blocks = (j.n_rows + j.block_rows - 1) / j.block_rows;
     unsigned want = 1;
-    if (options.threads > 0) want = static_cast<unsigned>(options.threads);
+    if (options.threads > 0) want = tttrlib::usable_threads(static_cast<unsigned>(options.threads));
     else if (options.threads == 0) want = std::max(1u, std::thread::hardware_concurrency());
     j.threads = static_cast<unsigned>(std::max<std::size_t>(1, std::min<std::size_t>(want, n_blocks)));
     return j;

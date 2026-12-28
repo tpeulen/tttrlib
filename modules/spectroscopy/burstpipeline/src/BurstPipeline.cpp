@@ -34,6 +34,7 @@
 #include "DecayFitModel.h"
 #include "DecayFitProblem.h"
 #include "PhotonMLE.h"
+#include "Threads.h"
 
 using json = nlohmann::json;
 
@@ -437,12 +438,14 @@ struct FitBatch {
     std::vector<FitOutputs> out;                    // per entry, n rows
 };
 
-/*! A fixed pool of fit workers fed batch by batch. */
+/*! A fixed pool of fit workers fed batch by batch. Where no thread can be started (a web page)
+ *  the batches wait, and finish() fits them on the calling thread. */
 class FitPool {
 public:
     FitPool(const std::vector<FitEntry> &entries, int threads,
             std::atomic<long long> &done, std::atomic<bool> &cancel)
         : entries_(entries), done_(done), cancel_(cancel) {
+        if (!tttrlib::threads_available()) return;
         for (int t = 0; t < threads; ++t) workers_.emplace_back([this] { work(); });
     }
     ~FitPool() { finish(); }
@@ -466,6 +469,7 @@ public:
             closed_ = true;
         }
         cv_.notify_all();
+        if (workers_.empty()) work();
         for (auto &t : workers_) if (t.joinable()) t.join();
     }
 

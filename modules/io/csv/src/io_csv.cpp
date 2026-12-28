@@ -17,6 +17,7 @@
 #include <unordered_map>
 
 #include "FileIO.h"
+#include "Threads.h"
 #include "decimal_exact.h"
 
 #ifndef _WIN32
@@ -750,7 +751,7 @@ void read_csv_into(data::DataStore& store, const std::string& filename,
     }
 
     auto thread_count = [&](std::size_t n_items) {
-        if (options.threads > 0) return static_cast<unsigned>(options.threads);
+        if (options.threads > 0) return tttrlib::usable_threads(static_cast<unsigned>(options.threads));
         if (options.threads < 0) return 1u;
         unsigned n = std::max(1u, std::thread::hardware_concurrency());
         return static_cast<unsigned>(std::min<std::size_t>(n, std::max<std::size_t>(1, n_items)));

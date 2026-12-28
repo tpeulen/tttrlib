@@ -195,7 +195,8 @@ public:
     /// The simulated sample (species, kinetics, background, box).
     const SimSystem& system() const { return sample_; }
 
-    /// Cap worker threads (0 = hardware concurrency). Set before run()/step().
+    /// Cap worker threads (0 = hardware concurrency; one where no thread can be started).
+    /// Set before run()/step().
     void set_num_threads(unsigned n) { num_threads_ = n; }
     /// Parallelise a window only when this many molecules are alive (0 keeps the default).
     void set_parallel_threshold(size_t n) { parallel_threshold_ = n; }

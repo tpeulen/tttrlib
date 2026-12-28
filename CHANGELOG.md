@@ -34,7 +34,10 @@ a later one changed or removed.
 - **Fixed: `fit_nexp` with two detection channels through `DecayFit2`** read the responses of the two channels as
   one long response, so the second channel counted as a second pulse: 1.05/4.11 ns for 1.0/4.0 ns. `FitNExp`
   was right.
-
+- **Fixed: where no thread can be started (a web page), some functions failed** with "Resource temporarily
+  unavailable": the lifetime fits of the burst pipeline, a batch of `DecayFitNExp` fits, `PtoPhotonStream`
+  (which then also never returned from its end), and tables, histograms, correlations and simulations that were
+  asked for more than one worker. They now work on the calling thread, with the same results.
 - **Fixed: `StrictBackground.select()` lost the background between many bursts.** It took the step over a
   burst that was cut out for a gap between background photons. From about one burst per hundred background
   photons on, the start rate was far too low and almost nothing was kept. It now starts from the gaps between

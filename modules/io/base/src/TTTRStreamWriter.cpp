@@ -2,10 +2,12 @@
 #include "TTTRStreamWriter.h"
 
 #include "TTTRFormat.h"
+#include "Threads.h"
 
 #include <chrono>
 #include <condition_variable>
 #include <deque>
+#include <functional>
 #include <mutex>
 #include <string>
 #include <thread>
@@ -48,11 +50,28 @@ struct TTTRStreamWriter::Impl {
     std::uint64_t auto_at = 0;
 
     std::thread writer;
+    /// Writes the batch taken from the queue; called with `mu` released.
+    std::function<void(Batch&)> write;
     bool running = false;
     bool open = false;
     bool writer_failed = false;
     std::string writer_error;
     std::string err;
+
+    /// Without a writer thread (a web page cannot start one) the caller writes what is queued.
+    void write_queued_here() {
+        if (writer.joinable()) return;
+        for (;;) {
+            Batch b;
+            {
+                std::lock_guard<std::mutex> g(mu);
+                if (queue.empty()) return;
+                b = std::move(queue.front());
+                queue.pop_front();
+            }
+            write(b);
+        }
+    }
 
     /// Everything handed over has reached the backend.
     bool idle() const { return queue.empty(); }
@@ -146,6 +165,32 @@ bool TTTRStreamWriter::create(const std::string& filename, TTTRHeader* header,
         m.open = true;
         m.running = true;
     }
+    m.write = [this](Batch& b) {
+        Impl& s = *p_;
+        // Written with the lock released: this is the slow part, and
+        // holding the lock here would put the disk back on the producer's
+        // critical path, which is the whole thing being avoided.
+        bool ok = true;
+        if (b.size() > 0 || b.durable) {
+            ok = write_chunk(b.macro.data(), b.micro.data(), b.chan.data(),
+                             b.type.data(), b.size(), b.durable);
+        }
+        {
+            std::lock_guard<std::mutex> lk(s.mu);
+            if (ok) {
+                s.committed += b.size();
+            } else if (!s.writer_failed) {
+                s.writer_failed = true;
+                s.writer_error = p_->err.empty()
+                        ? std::string("the format failed to write a chunk")
+                        : p_->err;
+            }
+            s.queued_events -= b.size();
+        }
+        s.room.notify_all();
+        s.drained.notify_all();
+    };
+    if (!tttrlib::threads_available()) return true;
     m.writer = std::thread([this] {
         Impl& s = *p_;
         for (;;) {
@@ -160,28 +205,7 @@ bool TTTRStreamWriter::create(const std::string& filename, TTTRHeader* header,
                 b = std::move(s.queue.front());
                 s.queue.pop_front();
             }
-            // Written with the lock released: this is the slow part, and
-            // holding the lock here would put the disk back on the producer's
-            // critical path, which is the whole thing being avoided.
-            bool ok = true;
-            if (b.size() > 0 || b.durable) {
-                ok = write_chunk(b.macro.data(), b.micro.data(), b.chan.data(),
-                                 b.type.data(), b.size(), b.durable);
-            }
-            {
-                std::lock_guard<std::mutex> lk(s.mu);
-                if (ok) {
-                    s.committed += b.size();
-                } else if (!s.writer_failed) {
-                    s.writer_failed = true;
-                    s.writer_error = p_->err.empty()
-                            ? std::string("the format failed to write a chunk")
-                            : p_->err;
-                }
-                s.queued_events -= b.size();
-            }
-            s.room.notify_all();
-            s.drained.notify_all();
+            s.write(b);
         }
     });
     return true;
@@ -242,6 +266,7 @@ bool TTTRStreamWriter::append(const unsigned long long* macro_times, std::size_t
         m.queue.push_back(std::move(b));
     }
     m.work.notify_one();
+    m.write_queued_here();
     return true;
 }
 
@@ -260,6 +285,7 @@ bool TTTRStreamWriter::checkpoint() {
         m.queue.push_back(std::move(marker));
     }
     m.work.notify_one();
+    m.write_queued_here();
 
     std::unique_lock<std::mutex> lk(m.mu);
     m.drained.wait(lk, [&] { return m.idle() || m.writer_failed || !m.running; });
