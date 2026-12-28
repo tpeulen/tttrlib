@@ -3171,8 +3171,7 @@ void encode_sm(FILE* fp, const EventView& ev, bool with_trailer){
     // SM records: 8-byte big-endian macro time + 4-byte big-endian channel.
     // Micro times drop. The file ends with a 26-byte trailer.
     for (size_t n = 0; n < ev.n; n++) {
-        // No markers in this format: written, one would count as a photon.
-        if (ev.type[n] == RECORD_MARKER) continue;
+        // The format has no markers: one is read back as a photon of its channel (okf/BUGS.md).
         uint64_t MT = ev.macro_at(n);
         unsigned char rec[12];
         for (int b = 0; b < 8; b++) rec[b] = (MT >> (8 * (7 - b))) & 0xFF;

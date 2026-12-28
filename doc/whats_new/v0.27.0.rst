@@ -256,6 +256,23 @@ Known issues
   ``get_selection_by_channel`` select events, so the markers of a scan come along when they have the
   number of a detector (1, 2 and 4 for PicoQuant). For photons only, keep those with
   ``event_types == 0`` as well.
+* **Hidden Markov model: states that are not there.** The accelerated fit, the default of
+  ``HMM.optimize`` and ``HMM.fit``, can end in a model under which some bursts are impossible. It
+  leaves their photons out of the log-likelihood, which is then far too high, and BIC takes too
+  many states. In simulations of one species, 12 of 180 fits with two to four states ended like
+  this, in 9 of 20 samples; with two or three species none of 112 did. Ask for it after each fit:
+  ``HMM.gamma(model)[1]`` counts the photons of such bursts and must be 0. If it is not, fit
+  again with ``accelerate=False``: none of 132 such fits had the fault.
+* **Focus of radially polarised light too narrow.** ``CLSMSuperRes.vectorial_psf`` and
+  ``psf_volume`` count the field along the optical axis twice for ``polarization="radial"``. At
+  520 nm and NA 1.4 in oil the focus is 181 nm wide instead of 241 nm. Linear, circular and
+  azimuthal polarisation are right.
+* **Gaussian focus four times too short along the axis.** ``psf_volume`` with
+  ``model="gaussian"`` gives 115 nm instead of 456 nm at NA 1.4 in oil. The lateral width is
+  right. Use ``model="vectorial"`` for the length of the focus (510 nm).
+* **A scan written as** ``.sm`` **has its markers as photons.** The format has no markers, and
+  ``TTTR.write`` stores each one as a photon of the channel with its number (1, 2 or 4 for
+  PicoQuant). Write the photons only: ``data[data.event_types == 0].write("photons.sm", "SM")``.
 
 Every change is in the
 `changelog <https://github.com/Fluorescence-Tools/tttrlib/blob/dev/CHANGELOG.md>`__.

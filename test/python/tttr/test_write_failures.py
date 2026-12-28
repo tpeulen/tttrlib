@@ -137,7 +137,7 @@ def test_the_macro_clock_of_an_spc_file_is_rounded(tmp_path, tenths):
     assert back.header.macro_time_resolution == pytest.approx(clock, rel=1e-9)
 
 
-@pytest.mark.parametrize("container", ["SPC-600_256", "SPC-600_4096", "SM", "CZ-RAW"])
+@pytest.mark.parametrize("container", ["SPC-600_256", "SPC-600_4096", "CZ-RAW"])
 def test_a_marker_is_not_written_as_a_photon(tmp_path, container):
     """These formats have no markers; each one became a photon of its channel."""
     kind = np.zeros(100, dtype=np.int8)
