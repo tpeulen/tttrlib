@@ -14,6 +14,7 @@
 #include "ByteOrder.h"
 #include "FileIO.h"
 #include "TTTRTags.h"
+#include "string_encoding.h"
 #include "Verbose.h"
 
 namespace tttrlib {
@@ -41,7 +42,7 @@ if (is_verbose()) {
     std::string strFromChar;
     tag_head_t TagHead;
     uint64_t file_type = 0;
-    double *b; std::vector<double> vec;
+    std::vector<double> vec;
 
     // read the header
     fread(&Magic, 1, sizeof(Magic), fpin);
@@ -91,13 +92,15 @@ if (is_verbose()) {
                 double time = *(double *) &(TagHead.TagValue); time -= 25569; time *= 86400;
                 add_tag(json_data, key, time, TagHead.Typ, TagHead.Idx);
             } else if (TagHead.Typ == tyFloat8Array) {
-                b = (double *) calloc((size_t) TagHead.TagValue, 1);
-                fread(b, 1, (size_t) TagHead.TagValue, fpin);
-                vec.assign(b, b + TagHead.TagValue);
+                // TagValue counts bytes, eight for each value.
+                vec.assign((size_t) TagHead.TagValue / sizeof(double), 0.0);
+                Result = fread(vec.data(), sizeof(double), vec.size(), fpin);
+                if (Result != vec.size()) throw std::string("Incomplete File.");
                 add_tag(json_data, key, vec, TagHead.Typ, TagHead.Idx);
-                free(b);
             } else if (TagHead.Typ == tyAnsiString) {
-                AnsiBuffer = (char *) calloc((size_t) TagHead.TagValue, 1);
+                // One byte more: earlier versions wrote a text of 32, 64, ...
+                // characters without the zero that ends it.
+                AnsiBuffer = (char *) calloc((size_t) TagHead.TagValue + 1, 1);
                 Result = fread(AnsiBuffer, 1, (size_t) TagHead.TagValue, fpin);
                 if (Result != TagHead.TagValue) {
                     free(AnsiBuffer);
@@ -258,8 +261,12 @@ if (is_verbose()) {
     if(ImgHdrSize > 0 && ImgHdrSize <= left){
         std::vector<int32_t> v(static_cast<size_t>(ImgHdrSize), 0);
         fread(v.data(), sizeof(int32_t), v.size(), fpin);
-        add_tag(data, "ImgHdr", v, tyBinaryBlob);
-        add_tag(data, "ImgHdr", v, tyBinaryBlob);
+        // A blob is one entry per BYTE, for every reader and writer of the tag.
+        // One entry per 4-byte word lost everything above 255 in a PTU or PTO:
+        // an image of 256 x 256 pixels came back as 0 x 0.
+        const auto* raw = reinterpret_cast<const unsigned char*>(v.data());
+        add_tag(data, "ImgHdr", std::vector<int32_t>(raw, raw + v.size() * sizeof(int32_t)),
+                tyBinaryBlob);
         v.resize(std::max<size_t>(v.size(), 8), 0);   // the fields below, of a short header
 
         add_tag(data, "ImgHdr_Frame", v[2] + 1, tyInt8);
@@ -338,8 +345,7 @@ void write_ptu_header(std::string fn, nlohmann::json &data, std::string modes){
     // write header tags
     // variables for writing
     double tmp_d;
-    uint64_t tmp_i;
-    uint64_t tmp_s;
+    std::vector<double> values;
     std::string tmp_str;
     std::wstring tmp_wstr;
     // Flag to check if the header end tag was written
@@ -351,9 +357,9 @@ if (is_verbose()) {
 }
         tag_head_t TagHead;
         tmp_str.clear();
-        tmp_str = tag["name"];
+        tmp_str = string_encoding::utf8_to_iso_8859_1(tag["name"].get<std::string>());
         memset(TagHead.Ident, 0, 32);
-        strcpy(TagHead.Ident, tmp_str.c_str());
+        strncpy(TagHead.Ident, tmp_str.c_str(), 31);
         TagHead.Idx = tag["idx"];
         TagHead.Typ = tag["type"];
         // Header_End is written last, below, whatever its position in the
@@ -375,7 +381,8 @@ if (is_verbose()) {
                 fwrite(&TagHead, sizeof(TagHead), 1, fp);
                 break;
             case tyBool8:
-                TagHead.TagValue = (int) tag["value"];
+                // True is all ones, as PicoQuant writes it.
+                TagHead.TagValue = (int) tag["value"] != 0 ? ~(uint64_t) 0 : 0;
                 fwrite(&TagHead, sizeof(TagHead), 1, fp);
                 break;
             case tyInt8:
@@ -393,19 +400,20 @@ if (is_verbose()) {
             case tyFloat8Array:
                 // write the tag that defines the type and the size of the
                 // following data
-                tmp_s = tag["value"].size();
-                TagHead.TagValue = *(uint64_t *) &(tmp_s);
+                values = tag["value"].get<std::vector<double>>();
+                TagHead.TagValue = values.size() * sizeof(double);
                 fwrite(&TagHead, sizeof(TagHead), 1, fp);
                 // write the data
-                for(auto &it_vec: tag["value"].items()){
-                    tmp_i = *(uint64_t *) &it_vec.value();
-                    fwrite(&tmp_i, 1, sizeof(uint64_t), fp);
-                }
+                fwrite(values.data(), sizeof(double), values.size(), fp);
                 break;
             case tyAnsiString:
                 // write tag that marks the beginning of tyAnsiString
-                tmp_str = tag["value"];
-                tmp_str.resize(tmp_str.length() + tmp_str.length() % 32);
+                // The text of a PTU is one byte per character, in the code page of
+                // the instrument's Windows (0xB5 is the micro sign). The reader maps
+                // each byte to one UTF-8 character; this is the way back.
+                tmp_str = string_encoding::utf8_to_iso_8859_1(tag["value"].get<std::string>());
+                // Filled with zeros to a multiple of eight, at least one zero.
+                tmp_str.resize((tmp_str.length() / 8 + 1) * 8);
                 TagHead.TagValue = tmp_str.length();
                 fwrite(&TagHead, sizeof(TagHead), 1, fp);
                 fwrite(tmp_str.c_str(), 1, TagHead.TagValue, fp);
@@ -481,7 +489,8 @@ if (is_verbose()) {
     auto tag_string = [&json](const std::string &name, const std::string &d) -> std::string {
         if (find_tag(json, name) < 0) return d;
         auto v = get_tag(json, name)["value"];
-        return v.is_string() ? v.get<std::string>() : d;
+        // One byte per character, as in a PTU.
+        return v.is_string() ? string_encoding::utf8_to_iso_8859_1(v.get<std::string>()) : d;
     };
     auto copy_str = [](char* dst, size_t dst_size, const std::string &src) {
         std::memset(dst, 0, dst_size);
@@ -573,6 +582,15 @@ if (is_verbose()) {
     if (find_tag(json, "ImgHdr") >= 0) {
         auto v = get_tag(json, "ImgHdr")["value"];
         if (v.is_array()) img_hdr = v.get<std::vector<int32_t>>();
+        // The file holds 4-byte words. A header that was read has the bytes of them
+        // (ImgHdrSize counts the words); one made by hand has the words.
+        const size_t n_words = img_hdr.size() / sizeof(int32_t);
+        if (n_words > 0 && img_hdr.size() % sizeof(int32_t) == 0 &&
+            tag_int("ImgHdrSize", 0) == (int32_t) n_words) {
+            const std::vector<unsigned char> raw(img_hdr.begin(), img_hdr.end());
+            img_hdr.assign(n_words, 0);
+            std::memcpy(img_hdr.data(), raw.data(), raw.size());
+        }
     }
     tt_mode_hdr.ImgHdrSize = (int32_t) img_hdr.size();
 

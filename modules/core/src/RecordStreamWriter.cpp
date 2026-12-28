@@ -17,8 +17,9 @@
 
 // Defined in TTTR.cpp, which owns the PTU record-type mapping. Declared here
 // rather than copied: a second mapping is a second thing to keep in step.
-int pq_ptu_record_type_identifier(int record_type);
+void pq_ptu_set_record_type(nlohmann::json& json, int record_type);
 void pq_ptu_add_measurement_mode(nlohmann::json& json, int record_type);
+void pq_ptu_number_markers(nlohmann::json& json, int source_container);
 
 namespace tttrlib {
 namespace io {
@@ -161,9 +162,9 @@ bool RecordStreamWriter::open_target(const std::string& filename, TTTRHeader* he
         // json_data() is protected, so this goes through the public JSON.
         nlohmann::json j = nlohmann::json::parse(m.header.get_json(), nullptr, false);
         if (!j.is_discarded()) {
-            TTTRHeader::add_tag(j, TTTRTagTTTRRecType,
-                                ::pq_ptu_record_type_identifier(m.record), tyInt8);
+            ::pq_ptu_set_record_type(j, m.record);
             ::pq_ptu_add_measurement_mode(j, m.record);
+            ::pq_ptu_number_markers(j, header->get_tttr_container_type());
             m.header.set_json(j.dump());
         }
     }

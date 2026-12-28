@@ -3361,6 +3361,25 @@ void pq_ptu_add_measurement_mode(nlohmann::json& json, int record_type){
     if (mode > 0) TTTRHeader::add_tag(json, "Measurement_Mode", mode, tyInt8);
 }
 
+// The ImgHdr_* marker tags of an HT3 are the values the marker records carry
+// (4, 1, 2); a PTU names the same markers by number (3, 1, 2: marker n is bit
+// n - 1), and CLSMImageInfo::from_header reads them by the container. Copied as
+// they are, the frame marker of an HT3 image became 8 in the PTU and no frame
+// was found.
+void pq_ptu_number_markers(nlohmann::json& json, int source_container){
+    if (source_container != PQ_HT3_CONTAINER) return;
+    for (const char* name : {"ImgHdr_Frame", "ImgHdr_LineStart", "ImgHdr_LineStop"}) {
+        if (TTTRHeader::find_tag(json, name) < 0) continue;
+        const auto value = TTTRHeader::get_tag(json, name)["value"];
+        if (!value.is_number_integer()) continue;
+        const int bits = value.get<int>();
+        if (bits <= 0 || (bits & (bits - 1)) != 0) continue;  // not one single marker
+        int number = 1;
+        while ((1 << (number - 1)) < bits) number++;
+        TTTRHeader::add_tag(json, name, number, tyInt8);
+    }
+}
+
 int pq_ptu_record_type_identifier(int record_type){
     switch (record_type) {
         case PQ_RECORD_TYPE_PHT3:       return rtPicoHarpT3;
@@ -3373,6 +3392,21 @@ int pq_ptu_record_type_identifier(int record_type){
         case PQ_RECORD_TYPE_GENERIC_T2: return rtMultiHarpT2;
         default: return -1;
     }
+}
+
+// The record type names the device as well. The TimeHarp 260 writes the records
+// of the HydraHarp V2: a scan of it that is written again keeps its own name.
+void pq_ptu_set_record_type(nlohmann::json& json, int record_type){
+    if (TTTRHeader::find_tag(json, TTTRTagTTTRRecType) >= 0) {
+        const auto value = TTTRHeader::get_tag(json, TTTRTagTTTRRecType)["value"];
+        const int64_t named = value.is_number_integer() ? value.get<int64_t>() : -1;
+        if (record_type == PQ_RECORD_TYPE_HHT3v2 &&
+            (named == rtTimeHarp260NT3 || named == rtTimeHarp260PT3)) return;
+        if (record_type == PQ_RECORD_TYPE_HHT2v2 &&
+            (named == rtTimeHarp260NT2 || named == rtTimeHarp260PT2)) return;
+    }
+    TTTRHeader::add_tag(json, TTTRTagTTTRRecType,
+                        pq_ptu_record_type_identifier(record_type), tyInt8);
 }
 
 bool TTTR::write(std::string filename, const char* container_type, TTTRHeader* header){
@@ -3512,13 +3546,12 @@ bool TTTR::write(std::string filename, TTTRHeader* header, int container_type){
     // metadata that already survived from the source.
     TTTRHeader::ensure_minimal_tags(header, container_type, get_n_valid_events());
     if(container_type == PQ_PTU_CONTAINER){
-        TTTRHeader::add_tag(
-                header->json_data(), TTTRTagTTTRRecType,
-                pq_ptu_record_type_identifier(record_type), tyInt8);
+        pq_ptu_set_record_type(header->json_data(), record_type);
         // Measurement_Mode (2 = T2, 3 = T3) is what conforming readers
         // (ptufile, PicoQuant's own demos) branch on before they look at the
         // record type; a header built from scratch has none.
         pq_ptu_add_measurement_mode(header->json_data(), record_type);
+        pq_ptu_number_markers(header->json_data(), source_type);
     }
 
     write_header(filename, header);
