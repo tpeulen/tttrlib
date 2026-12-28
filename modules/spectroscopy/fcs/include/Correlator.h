@@ -184,14 +184,21 @@ protected:
     );
     
     /*!
-     * @brief Normalize the correlation
-     * 
+     * @brief Normalize the pair counts of ccf_laurence
+     *
+     * Bin k holds the lags x_axis[k] ... x_axis[k+1] - 1. Its count is divided by
+     * the count expected without correlation, from the photons and the time that
+     * overlap at the mean lag of the bin, x_axis[k] + (x_axis[k+1] - x_axis[k] - 1) / 2.
+     * This is also the lag the value belongs to. Uncorrelated light gives 1 up to
+     * the end of the measurement; a bin that the end cuts counts with the lags the
+     * data can have.
+     *
      * @param[in] p1 first event stream
      * @param[in] p2 second event stream
-     * @param[in] x_axis correlation bins
-     * @param[in] corr correlation
+     * @param[in] x_axis edges of the lag bins
+     * @param[in] corr pair counts
      * @param[out] corr_normalized normalized correlation
-     * 
+     *
     */
     static void normalize_ccf_laurence(
             CorrelatorPhotonStream &p1,

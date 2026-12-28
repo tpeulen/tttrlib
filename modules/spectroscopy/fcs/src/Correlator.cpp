@@ -1052,6 +1052,12 @@ void Correlator::normalize_ccf_laurence(
     // Using these per-lag monitor sums (S1, S2) instead of the global sums
     // removes the long-lag upturn that global normalization introduces for
     // non-stationary intensities as tau approaches the measurement duration.
+    //
+    // tau is the mean lag of the bin, not its lower edge. Uncorrelated light of
+    // rates r1 and r2 puts r1 * r2 * sum(span - tau) pairs into a bin, summed over
+    // the whole ticks axis[k] ... axis[k+1] - 1, and that sum is their number
+    // times span minus their mean. Taken at the lower edge the curve of such
+    // light fell to 1 - (width - 1) / 2 / (span - axis[k]) instead of staying 1.
     const size_t L = axis.size();
     if (L < 2 || p1.empty() || p2.empty()) return;
 
@@ -1073,13 +1079,15 @@ void Correlator::normalize_ccf_laurence(
     size_t i2 = 0;    // first p2 index with t2 >= t1_0 + tau  -> S2 = tot2 - P2[i2]
     size_t i1 = n1;   // number of p1 events with t1 <= t2_end - tau -> S1 = P1[i1]
     for (size_t k = 0; k + 1 < L; k++) {
-        const double tau = (double) axis[k];
-        const double dtau = (double) (axis[k + 1] - axis[k]);   // bin width
+        const double lower = (double) axis[k];
+        // Lags in the bin, in ticks; the longest lag the data can have is span.
+        const double dtau = std::min((double) axis[k + 1], span + 1.0) - lower;
+        const double tau = lower + 0.5 * (dtau - 1.0);
         const double overlap = span - tau;
         // The zero-lag bin of an autocorrelation holds the self-correlation
         // (each photon paired with itself) and is not a physical correlation
         // value; zero it, matching the wahl normalization.
-        if (tau <= 0.0 || overlap <= 0.0 || dtau <= 0.0) {
+        if (lower <= 0.0 || overlap <= 0.0 || dtau <= 0.0) {
             corr_normalized[k] = 0.0;
             continue;
         }

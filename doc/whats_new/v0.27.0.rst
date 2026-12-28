@@ -87,6 +87,11 @@ Results that change
   now read as that format only. Results that came from such a call are wrong: read the file
   without a type. The SPC variants have no signature; there the type you pass is still used.
 
+* **Correlation with** ``method="laurence"`` is normalised to the part of the measurement in which a pair of the
+  given lag can exist. In 0.26 the curve of uncorrelated light fell with the lag: to 0.90 at a tenth of the
+  measurement time and to about 0.5 at half of it. A value now stands at the first lag of its bin, before at the first lag
+  of the next one. The mean lag of the bin is ``(x[k] + x[k+1] - 1) / 2``; use it when you fit.
+
 Removed and renamed
 -------------------
 

@@ -44,6 +44,11 @@ a later one changed or removed.
   fitted channel, and the model is 0 outside. The response is still convolved over the whole axis. The default range
   (0, -1) gives the same bits as before. A range without a channel raises an error that names the fields.
   `PhotonMLE` takes the range from `setup`, too. New: `DecayFitNExpOptions.fit_stop`.
+- **Fixed: `Correlator`, method `laurence`, fell below 1 at long lags for light without correlation.** The photons and the
+  time that overlap were taken at the shortest lag of a bin instead of its mean. With 8 bins per cascade the curve was
+  0.4 % low at a tenth of the measurement time and 5 to 13 % low beyond half of it; it is 1 now. A fit read this as
+  slower diffusion, the more so the denser the sample and the shorter the measurement. In no release: 0.26.2 has another
+  formula, 10 % low at a tenth of the measurement time. `wahl` and `felekyan` were right.
 - **Fixed: `PhotonMLE` with a pulse late in the fit range or after it** returned 0.001 ns. It took its start from the
   mean arrival time as if that always fell with the lifetime. Light of the pulse before is in such a range, and the
   lifetime now comes from it. If the photons fit no lifetime that sends light into the range, tau is NaN, `converged`
