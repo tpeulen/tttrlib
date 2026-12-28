@@ -1883,42 +1883,17 @@ StrictBackgroundResult StrictBackground::snapshot(double rate, double threshold,
 }
 
 StrictBackgroundResult StrictBackground::select() {
-    double rate;
-    if (rate_khz_given_ > 0) {
-        rate = rate_khz_given_;
-    } else {
-        // the gaps between consecutive selected photons outside the flanks
-        TTTR &t = *tttr_;
-        const long long N = static_cast<long long>(t.size());
-        std::vector<std::pair<double, double>> iv;
-        for (size_t k = 0; k < flank_lo_.size(); ++k) iv.emplace_back(flank_lo_[k], flank_hi_[k]);
-        merged(iv);
-        std::fill(gap_hist_dense_.begin(), gap_hist_dense_.end(), 0);
-        gap_overflow_.clear();
-        n_gaps_ = 0; gap_sum_ = 0.0;
-        size_t k = 0;
-        bool have = false;
-        unsigned long long pm = 0;
-        double pt = 0.0;
-        for (long long i = 0; i < N; ++i) {
-            if (!channel_sel_[static_cast<unsigned char>(t.get_routing_channel_at(i))]) continue;
-            const unsigned long long mi = t.get_macro_time_at(i);
-            const double ti = static_cast<double>(mi) * res_;
-            while (k < iv.size() && iv[k].second < ti) ++k;
-            if (k < iv.size() && iv[k].first <= ti) continue;
-            if (have) {
-                const unsigned long long d = mi - pm;
-                if (d < kDenseGaps) gap_hist_dense_[d] += 1; else gap_overflow_.push_back(d);
-                gap_sum_ += ti - pt;
-                ++n_gaps_;
-            }
-            have = true; pm = mi; pt = ti;
-        }
-        rate = tail_rate_khz();
-    }
+    // Start: everything outside the widened bursts, and its rate from the gaps between
+    // neighbouring photons. The step over a burst that was cut out is no gap: with one burst
+    // per hundred background photons those steps were the tail of the gaps, the rate came out
+    // far too low, and the background itself was then dropped as too fast.
+    run_keep(std::numeric_limits<double>::infinity(), true);
+    const double counted = seconds_ > 0 ? static_cast<double>(kept_sel_) / seconds_ / 1e3 : 0.0;
+    double rate = rate_khz_given_ > 0 ? rate_khz_given_ : gap_rate(counted);
     double threshold = factor_ * rate;
     int done = 0;
     for (done = 1; done <= iterations_; ++done) {
+        if (!(rate > 0.0)) break;  // not one photon outside the bursts: a background of zero
         threshold = factor_ * rate;
         run_keep(threshold, true);
         const double nr = gap_rate(rate);

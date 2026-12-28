@@ -268,3 +268,62 @@ def test_fit_on_csr_equals_fit_many_on_the_dense_matrix(run):
     for i in range(4):
         np.testing.assert_array_equal(res.column_view(f"fit|G|G|x|{i}")[rows], ref[:, i])
     np.testing.assert_array_equal(res.column_view("fit|G|G|objective")[rows], np.asarray(batch.objective))
+
+
+def _background_with_bursts(bursts_hz, khz=1.5, seconds=30.0, seed=3):
+    """A flat background on channels 0 and 1, and bright bursts of 2 ms on both.
+
+    Returns the photon stream and the first and last photon of every burst."""
+    rng = np.random.default_rng(seed)
+    times = [rng.random(rng.poisson(2 * khz * 1e3 * seconds)) * seconds]
+    inside = [np.zeros(times[0].size, dtype=bool)]
+    for start in rng.random(int(bursts_hz * seconds)) * seconds:
+        t = start + rng.random(rng.poisson(120)) * 2e-3
+        times.append(t)
+        inside.append(np.ones(t.size, dtype=bool))
+    t, inside = np.concatenate(times), np.concatenate(inside)
+    order = np.argsort(t, kind="stable")
+    t, inside = t[order], inside[order]
+    n = t.size
+    tttr = tttrlib.TTTR(
+        np.round(t / MACRO_RES).astype(np.uint64),
+        rng.integers(0, 4096, n).astype(np.uint16),
+        rng.integers(0, 2, n).astype(np.int8),
+        np.zeros(n, dtype=np.int8),
+    )
+    edges = np.flatnonzero(np.diff(np.concatenate([[0], inside.astype(np.int8), [0]])))
+    return tttr, edges[0::2].astype(np.int64), (edges[1::2] - 1).astype(np.int64)
+
+
+@pytest.mark.parametrize("bursts_hz", [0.5, 25.0, 60.0])
+def test_many_bursts_do_not_hide_the_background(bursts_hz):
+    """The step over a burst that was cut out is no gap of the background.
+
+    With 25 bursts per second those steps were the tail of the gaps: the start rate was a
+    fifth of the true one, and the selection then dropped the background as too fast."""
+    tttr, first, last = _background_with_bursts(bursts_hz)
+    config = {"channels": [0, 1], "histogram_channels": [0, 1], "macro_time_resolution": MACRO_RES}
+    result = tttrlib.StrictBackground(tttr, first, last, json.dumps(config)).select()
+    assert result.rate_khz == pytest.approx(3.0, rel=0.05)
+    assert result.seconds > 0.1 * result.total_seconds
+
+
+def test_a_detector_that_counts_nothing_between_the_bursts_has_the_rate_zero():
+    """Nothing counted in a long enough time is a measured background, not a missing one."""
+    bursts = np.arange(50)[:, None] * 0.1 + np.linspace(0.0, 2e-3, 100)[None, :]
+    single = np.arange(50) * 0.1 + 0.05  # one photon of the other detector in every pause
+    t = np.concatenate([bursts.ravel(), single])
+    channel = np.concatenate([np.zeros(bursts.size, np.int8), np.ones(single.size, np.int8)])
+    order = np.argsort(t, kind="stable")
+    n = t.size
+    tttr = tttrlib.TTTR(
+        np.round(t[order] / MACRO_RES).astype(np.uint64),
+        np.zeros(n, dtype=np.uint16),
+        channel[order],
+        np.zeros(n, dtype=np.int8),
+    )
+    first = np.arange(50, dtype=np.int64) * 101
+    config = {"channels": [0], "histogram_channels": [0], "macro_time_resolution": MACRO_RES}
+    result = tttrlib.StrictBackground(tttr, first, first + 99, json.dumps(config)).select()
+    assert result.rate_khz == 0.0
+    assert result.seconds > 0.9 * result.total_seconds
