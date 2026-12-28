@@ -177,7 +177,7 @@ if (is_verbose()) {
     // Channel labels are skipped on reading and hence not retained;
     // write zero channel labels to keep the header self-consistent.
     write_swapped((int32_t) 0);
-    fclose(fp);
+    close_written(fp, fn);
 }
 
 }  // namespace io

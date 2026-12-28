@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <cstring>
 #include <iostream>
+#include <stdexcept>
 #include <string>
 
 // ------------------------- UTF helpers -------------------------
@@ -66,6 +67,15 @@ FILE* open_file(const std::string& filename, const char* mode, bool report) {
     return file;
 }
 #endif
+
+void close_written(FILE* fp, const std::string& filename) {
+    if (fp == nullptr) throw std::runtime_error("cannot open for writing: " + filename);
+    const bool failed = std::ferror(fp) != 0;
+    if (std::fclose(fp) != 0 || failed) {
+        throw std::runtime_error("not everything could be written (is the disk full?): " +
+                                 filename);
+    }
+}
 
 #ifdef _WIN32
 bool replace_file(const std::string& from, const std::string& to) {

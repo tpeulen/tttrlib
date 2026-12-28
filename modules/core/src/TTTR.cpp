@@ -2811,6 +2811,8 @@ void encode_spc600_256(FILE* fp, const EventView& ev, uint64_t* MT_ov_state){
     // 17-bit macro time field; overflows account for 2**17 units each
     const uint64_t MT_WRAP = 131072;
     for (size_t n = 0; n < ev.n; n++) {
+        // No markers in this format: written, one would count as a photon.
+        if (ev.type[n] == RECORD_MARKER) continue;
         uint64_t MT = ev.macro_at(n);
         uint64_t MT_target = MT / MT_WRAP;
         uint64_t MT_ov_needed = MT_target > MT_ov ? MT_target - MT_ov : 0;
@@ -2843,6 +2845,8 @@ void encode_spc600_4096(FILE* fp, const EventView& ev, uint64_t* MT_ov_state){
     const size_t RECORD_SIZE = 6;
     unsigned char buffer[RECORD_SIZE];
     for (size_t n = 0; n < ev.n; n++) {
+        // No markers in this format: written, one would count as a photon.
+        if (ev.type[n] == RECORD_MARKER) continue;
         uint64_t MT = ev.macro_at(n);
         uint64_t MT_target = MT / MT_WRAP;
         uint64_t MT_ov_needed = MT_target > MT_ov ? MT_target - MT_ov : 0;
@@ -3152,6 +3156,8 @@ void encode_cz(FILE* fp, const EventView& ev, uint64_t* carried){
     uint64_t local = 0;
     uint64_t& previous = carried != nullptr ? *carried : local;
     for (size_t n = 0; n < ev.n; n++) {
+        // No markers in this format: written, one would count as a photon.
+        if (ev.type[n] == RECORD_MARKER) continue;
         uint64_t MT = ev.macro_at(n);
         cz_confocor3_raw_record_t rec;
         rec.allbits = (uint32_t) (MT - previous);
@@ -3165,6 +3171,8 @@ void encode_sm(FILE* fp, const EventView& ev, bool with_trailer){
     // SM records: 8-byte big-endian macro time + 4-byte big-endian channel.
     // Micro times drop. The file ends with a 26-byte trailer.
     for (size_t n = 0; n < ev.n; n++) {
+        // No markers in this format: written, one would count as a photon.
+        if (ev.type[n] == RECORD_MARKER) continue;
         uint64_t MT = ev.macro_at(n);
         unsigned char rec[12];
         for (int b = 0; b < 8; b++) rec[b] = (MT >> (8 * (7 - b))) & 0xFF;
@@ -3567,7 +3575,12 @@ bool TTTR::write(std::string filename, TTTRHeader* header, int container_type){
         pq_ptu_number_markers(header->json_data(), source_type);
     }
 
-    write_header(filename, header);
+    try {
+        write_header(filename, header);
+    } catch (const std::exception& e) {
+        std::cerr << "ERROR in TTTR::write: " << e.what() << std::endl;
+        return false;
+    }
     fp = open_file(filename, "ab");
     if (fp == nullptr) {
         std::cerr << "ERROR: Cannot write to file: " << filename << std::endl;
@@ -3629,31 +3642,44 @@ bool TTTR::write(std::string filename, TTTRHeader* header, int container_type){
     }
     fseek64(fp, 0, SEEK_END);
     const int64_t end_bytes = ftell64(fp);
-    fclose(fp);
-    // PTU: TTResult_NumberOfRecords must be the number of 4-byte RECORDS in
-    // the stream -- events plus the overflow records the writers above
-    // insert -- not the event count ensure_minimal_tags seeded it with. A
-    // strict reader (ptufile) truncates at the header's count. The tag is a
-    // fixed-width tyInt8 already present in the header, so rewriting the
-    // header in place ("r+b") keeps every byte offset. Found by the ptufile
-    // round trip, 2026-08-17.
-    if(container_type == PQ_PTU_CONTAINER && end_bytes >= header_bytes){
-        const int64_t n_rec = (end_bytes - header_bytes) / 4;
-        TTTRHeader::add_tag(header->json_data(), TTTRTagNumRecords, (int) n_rec, tyInt8);
-        TTTRHeader::write_ptu_header(filename, header, "r+b");
+    // The writers above do not look at what fwrite returns; close_written does.
+    // "true" with half the records in the file costs a caller the measurement
+    // that then deletes the source.
+    try {
+        close_written(fp, filename);
+    } catch (const std::exception& e) {
+        std::cerr << "ERROR in TTTR::write: " << e.what() << std::endl;
+        return false;
     }
-    // For Becker & Hickl SPC files, write the companion .set sidecar carrying
-    // the CLSM imaging geometry that the .spc record stream cannot hold, so a
-    // PTU -> SPC conversion of imaging data stays reconstructable (the reader
-    // picks up the .set automatically, see read_bh_set_sidecar).
-    if(container_type == BH_SPC130_CONTAINER ||
-       container_type == BH_SPC600_256_CONTAINER ||
-       container_type == BH_SPC600_4096_CONTAINER ||
-       container_type == BH_SPCQC_CONTAINER){
-        auto dot = filename.rfind('.');
-        std::string set_fn =
-            (dot == std::string::npos ? filename : filename.substr(0, dot)) + ".set";
-        TTTRHeader::write_bh_set_file(set_fn, header);
+    try {
+        // PTU: TTResult_NumberOfRecords must be the number of 4-byte RECORDS in
+        // the stream -- events plus the overflow records the writers above
+        // insert -- not the event count ensure_minimal_tags seeded it with. A
+        // strict reader (ptufile) truncates at the header's count. The tag is a
+        // fixed-width tyInt8 already present in the header, so rewriting the
+        // header in place ("r+b") keeps every byte offset. Found by the ptufile
+        // round trip, 2026-08-17.
+        if(container_type == PQ_PTU_CONTAINER && end_bytes >= header_bytes){
+            const int64_t n_rec = (end_bytes - header_bytes) / 4;
+            TTTRHeader::add_tag(header->json_data(), TTTRTagNumRecords, (int) n_rec, tyInt8);
+            TTTRHeader::write_ptu_header(filename, header, "r+b");
+        }
+        // For Becker & Hickl SPC files, write the companion .set sidecar carrying
+        // the CLSM imaging geometry that the .spc record stream cannot hold, so a
+        // PTU -> SPC conversion of imaging data stays reconstructable (the reader
+        // picks up the .set automatically, see read_bh_set_sidecar).
+        if(container_type == BH_SPC130_CONTAINER ||
+           container_type == BH_SPC600_256_CONTAINER ||
+           container_type == BH_SPC600_4096_CONTAINER ||
+           container_type == BH_SPCQC_CONTAINER){
+            auto dot = filename.rfind('.');
+            std::string set_fn =
+                (dot == std::string::npos ? filename : filename.substr(0, dot)) + ".set";
+            TTTRHeader::write_bh_set_file(set_fn, header);
+        }
+    } catch (const std::exception& e) {
+        std::cerr << "ERROR in TTTR::write: " << e.what() << std::endl;
+        return false;
     }
     return true;
 }

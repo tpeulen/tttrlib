@@ -323,6 +323,10 @@ void write_ptu_header(std::string fn, nlohmann::json &data, std::string modes){
 
     // write header information that is not in header tags
     FILE* fp = open_file(fn, modes.c_str());
+    if (fp == nullptr) {
+        std::cerr << "ERROR: Cannot write PTU header to file: " << fn << std::endl;
+        return;
+    }
     // Write identifier for PTU files
     char version[8]; std::string version_str;
     char Magic[8] = "PQTTTR";
@@ -463,7 +467,7 @@ if (is_verbose()) {
         fwrite(&TagHead, sizeof(TagHead), 1, fp);
     }
     (void) header_end_written;
-    fclose(fp);
+    close_written(fp, fn);
 }
 
 void write_ht3_header(std::string fn, nlohmann::json &data, std::string modes){
@@ -540,9 +544,14 @@ if (is_verbose()) {
     // time channels when the Binning tag is absent.
     int n_micro = tag_int(TTTRNMicroTimes, 32768);
     int default_binning = n_micro > 0 ? std::max(1, 32768 / n_micro) : 1;
-    ht3_header.Binning = tag_int("Binning", default_binning);
+    // The common tags first: they are the ones set_micro_time_resolution and
+    // set_number_of_micro_time_channels change. "Binning" and "Resolution" are
+    // what an HT3 file was read with, and a file of joined channels said 1 ps.
+    ht3_header.Binning = find_tag(json, TTTRNMicroTimes) >= 0
+            ? default_binning : tag_int("Binning", default_binning);
     // Resolution is stored in ps; TTTRTagRes is in seconds
-    ht3_header.Resolution = tag_double("Resolution", tag_double(TTTRTagRes, 1e-12) * 1e12);
+    ht3_header.Resolution = find_tag(json, TTTRTagRes) >= 0
+            ? tag_double(TTTRTagRes, 1e-12) * 1e12 : tag_double("Resolution", 1.0);
     ht3_header.Offset = tag_int("Offset", 0);
     ht3_header.AquisitionTime = tag_int("AquisitionTime", 0);
     ht3_header.StopAt = (uint32_t) tag_int("StopAt", 0);
@@ -613,7 +622,7 @@ if (is_verbose()) {
     if (!img_hdr.empty()) {
         fwrite(img_hdr.data(), sizeof(int32_t), img_hdr.size(), fp);
     }
-    fclose(fp);
+    close_written(fp, fn);
 }
 
 }  // namespace io

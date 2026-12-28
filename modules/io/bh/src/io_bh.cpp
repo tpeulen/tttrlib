@@ -4,6 +4,7 @@
 #include <nlohmann/json.hpp>
 
 #include <algorithm>
+#include <cmath>
 #include <cstring>
 #include <fstream>
 #include <iomanip>
@@ -290,6 +291,8 @@ bool write_bh_set_file(const std::string& filename, nlohmann::json &data){
             std::ofstream f(filename, std::ios::binary);
             if(!f.is_open()) return false;
             f.write(raw.data(), (std::streamsize) raw.size());
+            f.close();
+            if(!f) throw std::runtime_error("not everything could be written: " + filename);
             return true;
         }
     }
@@ -298,7 +301,27 @@ bool write_bh_set_file(const std::string& filename, nlohmann::json &data){
     // original was preserved (e.g. imaging tags set programmatically).
     bool has_x = find_tag(json, "ImgHdr_PixX") >= 0;
     bool has_y = find_tag(json, "ImgHdr_PixY") >= 0;
-    if(!has_x && !has_y) return false;
+
+    // The width of a micro time channel. No .spc header holds it: without a
+    // .set the reader takes macro clock / channels, and data converted from
+    // another format got a time axis that was wrong by that difference
+    // (8 ps channels of a 31.25 ns period read as 7.62 ps, 5 % short).
+    const int container = data.value(TTTRContainerType, -1);
+    const int channels = container == BH_SPC600_256_CONTAINER ? 256 : 4096;
+    double width = 0.0;
+    if(find_tag(json, TTTRTagRes) >= 0){
+        const auto &v = get_tag(json, TTTRTagRes)["value"];
+        if(v.is_number()) width = v.get<double>();
+    }
+    double clock = 0.0;
+    if(find_tag(json, TTTRTagGlobRes) >= 0){
+        const auto &v = get_tag(json, TTTRTagGlobRes)["value"];
+        if(v.is_number()) clock = std::floor(v.get<double>() * 10.e9 + 0.5) / 10.e9;
+    }
+    const bool guessed = container != BH_SPCQC_CONTAINER && clock > 0.0 &&
+                         std::fabs(width * channels / clock - 1.0) < 1e-6;
+    const bool has_width = width > 0.0 && !guessed;
+    if(!has_x && !has_y && !has_width) return false;
 
     std::ofstream f(filename);
     if(!f.is_open()) return false;
@@ -318,7 +341,14 @@ bool write_bh_set_file(const std::string& filename, nlohmann::json &data){
         int v = get_tag(json, "BH_UsePixelClock")["value"];
         f << "#SP [SP_PIX_CLK,I," << (v ? 1 : 0) << "]\n";
     }
+    if(has_width){
+        f << std::setprecision(10);
+        f << "#SP [SP_ADC_RE,I," << channels << "]\n";
+        f << "#SP [SP_TAC_TC,F," << width << "]\n";
+    }
     f << "*END\n";
+    f.close();
+    if(!f) throw std::runtime_error("not everything could be written: " + filename);
     return true;
 }
 
@@ -380,7 +410,7 @@ void write_spc600_header(
         b[3] = (unsigned char) ((clk >> 8) & 0xFF);
         fwrite(b, 1, 6, fp);
     }
-    fclose(fp);
+    close_written(fp, fn);
 }
 
 void write_spc132_header(
@@ -392,11 +422,13 @@ void write_spc132_header(
     head.bits.invalid = true;
 
     nlohmann::json tag = get_tag(data, TTTRTagGlobRes);
-    head.bits.macro_time_clock = (unsigned) ((double) tag["value"] * 10.e9);
+    // Rounded: cut off, a clock of 0.1 ns steps lost a step to the last bit.
+    head.bits.macro_time_clock = (unsigned) ((double) tag["value"] * 10.e9 + 0.5);
 
     FILE* fp = open_file(fn, mode.c_str());
+    if (fp == nullptr) return;  // open_file has said why
     fwrite(&head, 4, 1, fp);
-    fclose(fp);
+    close_written(fp, fn);
 }
 
 void write_spcqc_header(
@@ -442,8 +474,9 @@ void write_spcqc_header(
             ((int) data[TTTRRecordType] == BH_RECORD_TYPE_SPCQC_X06) ? 1 : 0;
 
     FILE* fp = open_file(fn, mode.c_str());
+    if (fp == nullptr) return;  // open_file has said why
     fwrite(&head, 4, 1, fp);
-    fclose(fp);
+    close_written(fp, fn);
 }
 
 }  // namespace io

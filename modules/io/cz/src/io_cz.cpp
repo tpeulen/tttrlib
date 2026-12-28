@@ -116,7 +116,7 @@ if (is_verbose()) {
         return;
     }
     fwrite(&settings, sizeof(settings), 1, fp);
-    fclose(fp);
+    close_written(fp, fn);
 }
 
 }  // namespace io

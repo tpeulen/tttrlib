@@ -180,7 +180,11 @@ bool RecordStreamWriter::open_target(const std::string& filename, TTTRHeader* he
     // the file read as zero events. Only m.header carries the target.
     TTTR probe;
     std::string fn = filename;
-    probe.write_header(fn, &m.header);
+    try {
+        probe.write_header(fn, &m.header);
+    } catch (const std::exception& e) {
+        return fail(e.what());
+    }
 
     m.fp = open_file(filename, "ab");
     if (m.fp == nullptr) return fail("cannot open " + filename + " for writing");
@@ -213,6 +217,9 @@ bool RecordStreamWriter::write_chunk(const std::uint64_t* macro_times,
                             reinterpret_cast<const signed char*>(event_types),
                             n, &m.mt_ov))
             return fail("record type " + std::to_string(m.record) + " has no encoder");
+        // The encoders do not look at what fwrite returns.
+        if (std::ferror(m.fp))
+            return fail("cannot write to " + m.filename + " (is the disk full?)");
         const std::int64_t after = ftell64(m.fp);
         if (after < before) return fail("the record encoder did not advance the file");
         // Records, not events: an overflow record is written and is not a photon.
@@ -227,7 +234,8 @@ bool RecordStreamWriter::write_chunk(const std::uint64_t* macro_times,
     }
 
     if (durable) {
-        std::fflush(m.fp);
+        if (std::fflush(m.fp) != 0)
+            return fail("cannot write to " + m.filename + " (is the disk full?)");
         if (!patch_record_count()) return false;
     }
     return true;
@@ -271,7 +279,12 @@ bool RecordStreamWriter::patch_record_count() {
     {
         TTTR probe;
         std::string fn = tmp;
-        probe.write_header(fn, &updated);
+        try {
+            probe.write_header(fn, &updated);
+        } catch (const std::exception& e) {
+            std::remove(tmp.c_str());
+            return fail(e.what());
+        }
     }
     std::vector<unsigned char> bytes;
     if (std::FILE* h = std::fopen(tmp.c_str(), "rb")) {
@@ -296,8 +309,11 @@ bool RecordStreamWriter::patch_record_count() {
     const std::int64_t here = ftell64(m.fp);
     if (std::FILE* patch = std::fopen(m.filename.c_str(), "r+b")) {
         std::fwrite(bytes.data(), 1, bytes.size(), patch);
-        std::fflush(patch);
-        std::fclose(patch);
+        try {
+            close_written(patch, m.filename);
+        } catch (const std::exception& e) {
+            return fail(e.what());
+        }
     }
     fseek64(m.fp, here, SEEK_SET);
     return true;
@@ -309,10 +325,16 @@ bool RecordStreamWriter::close_target() {
         // The one thing a chunk may not write: an .sm ends with 26 zero bytes,
         // and every chunk writing its own put them through the record stream.
         if (m.record == SM_RECORD_TYPE) TTTR::write_sm_trailer(m.fp);
-        std::fflush(m.fp);
-        patch_record_count();
-        std::fclose(m.fp);
+        std::fflush(m.fp);   // close_written looks at the error flag
+        const bool patched = patch_record_count();
+        std::FILE* fp = m.fp;
         m.fp = nullptr;
+        try {
+            close_written(fp, m.filename);
+        } catch (const std::exception& e) {
+            return fail(e.what());
+        }
+        if (!patched) return false;
     }
     return true;
 }

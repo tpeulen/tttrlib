@@ -89,6 +89,17 @@ std::string native_to_utf8(const std::string& native_str);
  */
 FILE* open_file(const std::string& filename, const char* mode, bool report = true);
 
+/*!
+ * \brief fclose for a file that was written; throws if anything is missing in it.
+ *
+ * stdio keeps the failure of any earlier fwrite in the error flag of the
+ * stream, and the last buffer is only written by fclose. A caller that looks at
+ * neither calls a file complete that a full disk has cut off.
+ *
+ * \throws std::runtime_error naming \p filename, after closing it.
+ */
+void close_written(FILE* fp, const std::string& filename);
+
 #ifdef _WIN32
 /*!
  * \brief UTF-8 path -> UTF-16, for the wide CRT and Win32 file calls.

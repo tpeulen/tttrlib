@@ -674,7 +674,7 @@ void write_ttr(const std::string& filename,
         std::fclose(f);
         throw;
     }
-    std::fclose(f);
+    close_written(f, filename);
 }
 
 }  // namespace io

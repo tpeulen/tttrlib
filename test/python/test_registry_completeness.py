@@ -56,7 +56,7 @@ PLUMBING = {
         "dataclass",
     },
     "file formats and I/O (the file_container / table_format catalogs)": {
-        "open_file", "replace_file", "get_supported_filetypes", "inferTTTRFileType",
+        "open_file", "close_written", "replace_file", "get_supported_filetypes", "inferTTTRFileType",
         "inferTTTRContainerTypeFromExtension", "tttrContainerCanonicalExtension",
         "isBH132File", "isBHSPCQCFile", "isCZConfocor3File", "isFlimLabsITT1File",
         "isFlimLabsSTT1File", "isHDF5File", "isHT3File", "isPTUFile", "isPhotonsFile", "isSMFile",

@@ -605,9 +605,8 @@ void write_photons(
 
     FILE* fp = open_file(path, "wb");
     if (!fp) throw std::runtime_error("Cannot write .photons file: " + path);
-    FileCloser closer{fp};
-    if (std::fwrite(physical.data(), 1, physical.size(), fp) != physical.size())
-        throw std::runtime_error("Error writing .photons file: " + path);
+    std::fwrite(physical.data(), 1, physical.size(), fp);
+    close_written(fp, path);   // throws if any of it is missing
 }
 
 } // namespace photonscore

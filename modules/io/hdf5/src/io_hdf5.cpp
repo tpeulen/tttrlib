@@ -273,6 +273,11 @@ void write_title(hid_t loc_or_dataset, const char* description) {
     H5Tclose(str_type);
 }
 
+/// A write to the file failed, as on a full disk. HDF5 says so in what each
+/// call returns, and nothing here looked at it.
+thread_local bool write_failed = false;
+void check(herr_t status) { if (status < 0) write_failed = true; }
+
 /// Create a group and describe it in one step, so a group cannot be added
 /// without its description -- which is the mistake the validator catches.
 hid_t create_group(hid_t loc, const char* name, const char* description) {
@@ -287,9 +292,9 @@ void write_dataset(hid_t loc, const char* name, hid_t file_type,
     const hid_t space = H5Screate_simple(1, &n, nullptr);
     const hid_t ds = H5Dcreate2(loc, name, file_type, space,
                                 H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT);
-    if (n > 0) H5Dwrite(ds, mem_type, H5S_ALL, H5S_ALL, H5P_DEFAULT, data);
+    if (n > 0 && ds >= 0) check(H5Dwrite(ds, mem_type, H5S_ALL, H5S_ALL, H5P_DEFAULT, data));
     write_title(ds, description);
-    H5Dclose(ds);
+    check(H5Dclose(ds));
     H5Sclose(space);
 }
 
@@ -299,9 +304,9 @@ void write_scalar(hid_t loc, const char* name, hid_t file_type,
     const hid_t space = H5Screate(H5S_SCALAR);
     const hid_t ds = H5Dcreate2(loc, name, file_type, space,
                                 H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT);
-    H5Dwrite(ds, mem_type, H5S_ALL, H5S_ALL, H5P_DEFAULT, data);
+    if (ds >= 0) check(H5Dwrite(ds, mem_type, H5S_ALL, H5S_ALL, H5P_DEFAULT, data));
     write_title(ds, description);
-    H5Dclose(ds);
+    if (ds >= 0) check(H5Dclose(ds));
     H5Sclose(space);
 }
 
@@ -318,9 +323,9 @@ void write_string(hid_t loc, const char* name, const std::string& s,
     const hid_t space = H5Screate(H5S_SCALAR);
     const hid_t ds = H5Dcreate2(loc, name, str_type, space,
                                 H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT);
-    H5Dwrite(ds, str_type, H5S_ALL, H5S_ALL, H5P_DEFAULT, s.c_str());
+    if (ds >= 0) check(H5Dwrite(ds, str_type, H5S_ALL, H5S_ALL, H5P_DEFAULT, s.c_str()));
     write_title(ds, description);
-    H5Dclose(ds);
+    if (ds >= 0) check(H5Dclose(ds));
     H5Sclose(space);
     H5Tclose(str_type);
 }
@@ -531,6 +536,7 @@ bool write_photon_hdf5(const std::string& filename,
         std::cerr << "ERROR: Cannot create HDF5 file: " << filename << std::endl;
         return false;
     }
+    write_failed = false;
 
     const std::string format_name = "Photon-HDF5";
     const std::string format_version = "0.5";
@@ -742,8 +748,13 @@ bool write_photon_hdf5(const std::string& filename,
         }
     }
 
-    H5Fclose(file);
-    return true;
+    // The data reach the disk here, not in H5Dwrite.
+    check(H5Fflush(file, H5F_SCOPE_GLOBAL));
+    check(H5Fclose(file));
+    if (write_failed)
+        std::cerr << "ERROR: not everything could be written to " << filename
+                  << " (is the disk full?)" << std::endl;
+    return !write_failed;
 }
 
 #endif  // BUILD_PHOTON_HDF
