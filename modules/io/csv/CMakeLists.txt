@@ -40,5 +40,6 @@ int main() { char b[64]; return std::to_chars(b, b + 64, 1.5).ptr == b; }
 " TTTRLIB_HAVE_FP_TO_CHARS)
 unset(CMAKE_REQUIRED_FLAGS)
 if(TTTRLIB_HAVE_FP_TO_CHARS)
-    target_compile_definitions(tttrlib_io_csv PRIVATE TTTRLIB_HAVE_FP_TO_CHARS)
+    # The sources are compiled by the object library, not by tttrlib_io_csv.
+    target_compile_definitions(tttrlib_io_csv_objects PRIVATE TTTRLIB_HAVE_FP_TO_CHARS)
 endif()

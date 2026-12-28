@@ -161,16 +161,46 @@ inline std::size_t emit_decimal(char* p, unsigned long long m, int k) {
     return static_cast<std::size_t>(q - p);
 }
 
+/// The digits from std::to_chars, laid out by emit_decimal: to_chars alone chooses
+/// between fixed and scientific by length, which is another text for the same number.
+/// 0 where the platform does not have it. \p v is positive.
+inline std::size_t format_by_to_chars(char* p, double v) {
+#ifdef TTTRLIB_HAVE_FP_TO_CHARS
+    char s[32];
+    const char* end = std::to_chars(s, s + 32, v, std::chars_format::scientific).ptr;
+    unsigned long long m = 0;
+    int digits = 0;
+    const char* c = s;
+    for (; c < end && *c != 'e'; c++) {
+        if (*c == '.') continue;
+        m = m * 10ULL + static_cast<unsigned long long>(*c - '0');
+        digits++;
+    }
+    if (c + 2 >= end || m == 0ULL) return 0;
+    int e = 0;
+    std::from_chars(c + 2, end, e);                // from_chars takes no plus sign
+    if (c[1] == '-') e = -e;
+    return emit_decimal(p, m, digits - 1 - e);
+#else
+    (void)p; (void)v;
+    return 0;
+#endif
+}
+
 /// \see the sections above. 0 means "cannot prove it", not "cannot do it".
 inline std::size_t format_shortest(char* p, double v) {
     char* q = p;
     if (std::signbit(v)) { *q++ = '-'; v = -v; }
     if (v == 0.0) { *q++ = '0'; return static_cast<std::size_t>(q - p); }
 
+    const auto by_to_chars = [&]() -> std::size_t {
+        const std::size_t n = format_by_to_chars(q, v);
+        return n ? static_cast<std::size_t>(q - p) + n : 0;
+    };
     const int e10 = static_cast<int>(std::floor(std::log10(v)));
     for (int d = 1; d <= 15; d++) {
         const int k = d - 1 - e10;                 // v == m * 10^-k, m of d digits
-        if (k < -22 || k > 22) return 0;           // outside what can be proven
+        if (k < -22 || k > 22) return by_to_chars();   // outside what can be proven
         const double scaled = k >= 0 ? v * kPow10[k] : v / kPow10[-k];
         if (!(scaled >= 1.0 && scaled < 1e16)) continue;   // log10 was off by one
         const unsigned long long guess =
@@ -198,7 +228,9 @@ inline std::size_t format_shortest(char* p, double v) {
             const decimal::u128 scaled =
                     static_cast<decimal::u128>(M) * decimal::kPow10Int[k] +
                     (static_cast<decimal::u128>(1) << (F - 1));
-            const decimal::u128 rounded = scaled >> F;
+            decimal::u128 rounded = scaled >> F;
+            // Halfway goes to the even digit, as in to_chars, printf and Python.
+            if ((rounded & 1) && (rounded << F) == scaled) rounded--;
             if (rounded >> 57) break;
             const unsigned long long m = static_cast<unsigned long long>(rounded);
             if (decimal::reads_back(m, k, M, F))
@@ -206,7 +238,7 @@ inline std::size_t format_shortest(char* p, double v) {
         }
     }
 #endif
-    return 0;
+    return by_to_chars();
 }
 
 /*!

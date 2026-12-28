@@ -86,6 +86,19 @@ def test_the_shortest_spelling_is_the_one_written(value, text):
     assert tttrlib.write_csv(None, s).split("\n")[1] == text
 
 
+@pytest.mark.parametrize("value", [
+    0.7300452118230371,            # sixteen digits
+    514380.47988452989,            # sixteen, seventeen with printf's %.17g
+    588419525050035.25,            # halfway between two of sixteen: the even one
+    -90154972327352.125,
+    1256432397799743.25,
+])
+def test_a_full_double_is_spelled_as_python_spells_it(value):
+    """On every system: with 128-bit integers, and with to_chars where there are none."""
+    s = store_of({"x": np.array([value])})
+    assert tttrlib.write_csv(None, s).split("\n")[1] == repr(value)
+
+
 def test_float32_is_written_short(tmp_path):
     """0.1f is "0.1", not the seventeen digits of the double it widens to."""
     p = str(tmp_path / "f.csv")
