@@ -293,6 +293,39 @@ IF(BUILD_PYTHON_INTERFACE)
         tttrlib_install_modules(DESTINATION ${TTTRLIB_PY_PACKAGE_DIR} COMPONENT bindings)
     endif()
 
+    if(NOT SKBUILD AND NOT DEFINED ENV{SKBUILD})
+        # What Python knows a package by. A wheel brings it; an installation by
+        # CMake (every conda package) had none: `tttrlib.__version__` was
+        # "0.0.0", also in the analyses it wrote, and pip took tttrlib for
+        # missing. No RECORD: pip then refuses to remove what it did not install.
+        set(_dist_info "${CMAKE_CURRENT_BINARY_DIR}/dist-info")
+        file(WRITE "${_dist_info}/METADATA"
+"Metadata-Version: 2.1
+Name: tttrlib
+Version: ${TTTRLIB_PACKAGE_VERSION}
+Summary: Read, write & process time-tagged time-resolved (TTTR) data.
+License: BSD-3-Clause
+Requires-Python: >=3.9
+Requires-Dist: numpy
+")
+        file(WRITE "${_dist_info}/INSTALLER" "cmake\n")
+        # One version at a time: an earlier one written here goes.
+        install(CODE "
+            file(GLOB _old \"\$ENV{DESTDIR}${MY_INSTALL_PREFIX}/tttrlib-*.dist-info\")
+            foreach(_d IN LISTS _old)
+                set(_by \"\")
+                if(EXISTS \"\${_d}/INSTALLER\")
+                    file(READ \"\${_d}/INSTALLER\" _by)
+                endif()
+                if(_by MATCHES \"^cmake\")
+                    file(REMOVE_RECURSE \"\${_d}\")
+                endif()
+            endforeach()" COMPONENT bindings)
+        install(FILES "${_dist_info}/METADATA" "${_dist_info}/INSTALLER"
+                DESTINATION "${MY_INSTALL_PREFIX}/tttrlib-${TTTRLIB_PACKAGE_VERSION}.dist-info"
+                COMPONENT bindings)
+    endif()
+
     # `tttrlib.pipeline` -- the import path an mmfdb workflow step names
     # (`python: tttrlib.pipeline:run_step`). A real module file, because
     # `importlib.import_module` has to find it; it only re-exports what SWIG

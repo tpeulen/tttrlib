@@ -1,5 +1,15 @@
 # Bundle update log
 
+## 2026-12-28 -- the conda package knows its version
+
+- An installation by CMake (conda, bioconda, `cmake --install`) had no `tttrlib-<version>.dist-info`, so
+  `importlib.metadata` found nothing and `tttrlib.__version__` fell back to "0.0.0"; analyses stored that
+  version (`pipeline_support.py`). `ext/CMakeLists.txt` writes `METADATA` and `INSTALLER` when scikit-build
+  does not, and removes an earlier one it wrote. `test/python/misc/test_package_metadata.py` compares name,
+  version and requirements with `pyproject.toml`; the conda recipe runs `pip check`.
+- GitHub keeps the test data of a run (`tttr-test-data`) for one day: a job repeated later ends with
+  "Artifact not found" before any test. Start a new run then.
+
 ## 2026-12-26 -- every release package built and tested before the release
 
 - The package jobs (macOS and Linux wheels, conda, npm, bioconda, oldest Ubuntu LTS) run only on

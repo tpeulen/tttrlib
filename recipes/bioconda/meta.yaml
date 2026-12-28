@@ -45,6 +45,7 @@ test:
     - tttrlib
   commands:
     - tttr --help
+    - python -c "from importlib.metadata import version; version('tttrlib')"
 
 about:
   home: https://github.com/fluorescence-tools/tttrlib
