@@ -21,6 +21,12 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+- **Fixed: `write_csv` writes the same text on every system.** The standard library's shortest form was found by the
+  build and never switched on. Windows wrote 17 digits where 16 are enough, and so did all systems for numbers beyond
+  about 1e±22; numbers halfway between two texts got the odd digit. The text is now that of Python's `repr`. Builds
+  for macOS before 13.3 keep the 17 digits for very large and very small numbers. The values were right everywhere.
+- **Fixed: the pip package for Linux crashed at the end of a program that could not write a Photon-HDF5 file
+  completely,** as on a full disk. The error itself was reported. It came with HDF5 1.10.5 of 2019, now with 2.3.1.
 - **Fixed: the bound of the variational hidden Markov model with photons at the same time.** `HmmVB.elbo` and
   `HmmVB.loglik_beal` of `fit_vb` read memory in front of a table when two photons of a burst have the same macro
   time: minus infinity or -192 000 instead of -684, so a comparison of models by this bound was worthless. Data
