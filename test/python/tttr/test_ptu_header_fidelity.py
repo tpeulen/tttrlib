@@ -108,6 +108,8 @@ class TestTagsOfAPtu(_Files):
         for key in ("clsm_sp5_filename", "clsm_sp8_filename", "clsm_single_frame_ptu_filename",
                     "microtime_th260_beads_filename", "zeiss980_cell1_idx4_filename"):
             with self.subTest(file=key):
+                if not os.path.exists(settings[key]):
+                    self.skipTest("not in this copy of the test data")
                 target = self.path(key + ".ptu")
                 data = tttrlib.TTTR(settings[key])
                 self.assertTrue(data.write(target))
