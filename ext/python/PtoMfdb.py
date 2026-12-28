@@ -227,10 +227,16 @@ class PtoWriteLock:
         """Take the lock. :raises PtoLockedError: if another process has it."""
         import errno
         import os
+        import time
         for tries_left in range(99, -1, -1):
             try:
                 handle = open(self.path, "a+", encoding="utf-8")
-            except OSError:
+            except OSError as exc:
+                # Windows also denies access to a file that another writer is just
+                # removing. That passes; in a folder that is not writable it stays.
+                if os.name == "nt" and isinstance(exc, PermissionError) and tries_left:
+                    time.sleep(0.001)
+                    continue
                 return self
             try:
                 if not _lock_file(handle):

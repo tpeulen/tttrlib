@@ -115,6 +115,24 @@ except tttrlib.PtoLockedError as exc:
     assert os.listdir(tmp_path) == []
 
 
+@pytest.mark.skipif(os.name != "nt", reason="only Windows denies access to a file that is being removed")
+def test_a_sidecar_that_is_just_being_removed_is_waited_for(tmp_path, monkeypatch):
+    refused = []
+
+    def open_while_it_is_removed(*args, **kwargs):
+        if len(refused) < 3:
+            refused.append(args)
+            raise PermissionError(13, "Permission denied")
+        return open(*args, **kwargs)
+
+    monkeypatch.setattr(sys.modules[tttrlib.PtoWriteLock.__module__], "open",
+                        open_while_it_is_removed, raising=False)
+    path = tmp_path / "m.pto"
+    with tttrlib.PtoWriteLock(path):
+        with pytest.raises(tttrlib.PtoLockedError):
+            tttrlib.PtoWriteLock(path).acquire()
+
+
 def test_no_write_is_lost_between_processes(tmp_path):
     """Four processes add to one number under the lock; every addition is there at the end."""
     path = tmp_path / "count"
