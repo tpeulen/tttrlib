@@ -92,7 +92,7 @@
   `<cstdlib>` and `<exception>` along, so the conda package did not compile on macOS; the "Intel"
   native of the ImageJ plugin held arm64 code (CI checks it with lipo and otool now).
 - Homebrew has no HDF5 bottles for Intel Macs any more and compiles its compiler chain first
-  (> 90 min). `tools/hdf5_macos.sh` builds HDF5 alone from the release archive, checksum tested;
+  (> 90 min). `tools/hdf5_macos.sh` (now `tools/hdf5_for_wheels.sh`) builds HDF5 alone from the release archive, checksum tested;
   an Intel wheel takes 17-19 min.
 - `PtoWriteLock`: the lock file was removed after unlocking, so a waiting writer could lock the
   removed file while a third made a new one, and one result was lost. A lock counts only when the

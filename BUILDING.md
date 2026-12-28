@@ -203,7 +203,7 @@ The configuration is defined in `pyproject.toml`:
 
 - **Windows:** Uses vcpkg for HDF5, delvewheel for DLL bundling
 - **Linux:** Uses manylinux_2_28, auditwheel for repair
-- **macOS:** Uses delocate, deployment target 26.0; HDF5 comes from `tools/hdf5_macos.sh`
+- **macOS:** Uses delocate, deployment target 26.0; HDF5 comes from `tools/hdf5_for_wheels.sh`
 
 See `[tool.cibuildwheel]` section in `pyproject.toml` for details.
 

@@ -163,7 +163,7 @@ test-skip = "*"
 [tool.cibuildwheel.macos]
 archs = ["universal2"]
 before-all = [
-    "sh {project}/tools/hdf5_macos.sh",
+    "sh {project}/tools/hdf5_for_wheels.sh",
 ]
 before-build = "pip install delocate"
 repair-wheel-command = "delocate-wheel --require-archs {delocate_archs} -w {dest_dir} -v {wheel}"
@@ -178,13 +178,14 @@ SKBUILD = "1"
 manylinux-x86_64-image = "manylinux_2_28"
 archs = ["x86_64"]
 before-all = [
-    "dnf install -y epel-release --nogpgcheck && dnf install -y --enablerepo=powertools --nogpgcheck cmake hdf5-devel && rm -f /usr/local/bin/swig*",
+    "dnf install -y epel-release --nogpgcheck && dnf install -y --enablerepo=powertools --nogpgcheck cmake zlib-devel && rm -f /usr/local/bin/swig*",
+    "sh {project}/tools/hdf5_for_wheels.sh && echo /opt/hdf5/lib > /etc/ld.so.conf.d/hdf5.conf && ldconfig",
 ]
 repair-wheel-command = "auditwheel repair --plat manylinux_2_28_x86_64 -w {dest_dir} {wheel}"
 
 [tool.cibuildwheel.linux.environment]
 # See the macOS note: CMAKE_INSTALL_RPATH is set in CMakeLists.txt, not here.
-CMAKE_PREFIX_PATH = "/usr"
+CMAKE_PREFIX_PATH = "/opt/hdf5:/usr"
 SKBUILD = "1"
 
 [tool.cibuildwheel.windows]
