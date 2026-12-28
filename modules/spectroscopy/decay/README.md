@@ -18,6 +18,9 @@ Iterative reconvolution fitting algorithms and maximum likelihood estimation for
   `DecayFit24.h` / `DecayFit24.cpp`, `DecayFit25.h` / `DecayFit25.cpp`,
   `DecayFit26.h` / `DecayFit26.cpp`** — the kernels:
   the objective, the profiled amplitudes and the analytic pieces of each model.
+- **`FitRange.h`, `DecayFitInRange.h`, `FirstPeriod.h`** — which channels are compared: the
+  range of the setup and the problem, the curves normalised over it, and the channels
+  after the first period that are left out when they are empty.
 - **`DecayFitProblem.h` / `DecayFitProblem.cpp`** — a fit as data: parameters, links, bounds,
   results; `DecayFitSetup.cpp` derives the flat parameter layout from the
   registry entry (the flattening rule).
@@ -242,6 +245,24 @@ Setup slots have names (`mle_setup::kFitStart`). photonmle once read slot 10 for
 first channel where the setup has it in slot 8; that is what a digit does. Two values
 that callers append after the setup, first channel and "polarisation resolved", are still
 read.
+
+## What `lnprob` returns
+
+ln of the posterior: the ln of the probability of all counts in the fitted channels plus
+the ln of the priors. It is not per channel. The scores that `fit` and `evaluate` return
+are, and they differ in what they leave out, so every model has `log_likelihood(score,
+problem)`, which turns its own score into the full number:
+
+- Poisson: sum of `c ln m - m - ln c!` over the counts c and the model curve m;
+- P+2S (and `fit25` with the Poisson objective): the probability of the sums P+2S;
+- least squares: `-chi2 / 2`;
+- plugins: `-objective / 2`, because the plugin interface asks for `-2 ln L` or chi2.
+
+The soft-BIFL term is part of it when it is on. In `fit_nexp` the amplitudes and the
+background are at their optimum for the given lifetimes (a profile likelihood). A new
+model that scores per channel has to override `log_likelihood`: with a score per channel
+the posterior of 2 x 250 channels is 22 times too wide. `test_lnprob.py` compares the
+width with the scatter of repeated fits.
 
 ## Whether a convolution clears its output buffer
 

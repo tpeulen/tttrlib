@@ -97,6 +97,7 @@ double DecayFit25::targetf(double* x, void* pv)
  * Score `x` without optimising, with the same preamble `fit` runs.
  *
  * See DecayFit24::evaluate — `targetf` alone is not a complete evaluation.
+ * The score is that of the first lifetime, where `fit` puts the one it has chosen.
  */
 double DecayFit25::evaluate(double *x, short *fixed, DecayFitContext *p) {
     if (p == nullptr || x == nullptr || fixed == nullptr || !p->is_usable()) {
@@ -108,7 +109,9 @@ double DecayFit25::evaluate(double *x, short *fixed, DecayFitContext *p) {
     softbifl = (x[6] < 0.);
     p2s_twoIstar = 1;
     fit_signals.compute_signal_and_background(p->counts, p->background(), p->n_bins);
-    return DecayFit25::targetf(x, p);
+    // targetf takes [tau gamma r0 rho] and works rho out; x is [tau1 tau2 tau3 tau4 gamma r0]
+    double single[9] = {x[0], x[4], x[5], 1.0};
+    return DecayFit25::targetf(single, p);
 }
 
 

@@ -48,6 +48,14 @@ a later one changed or removed.
   mean arrival time as if that always fell with the lifetime. Light of the pulse before is in such a range, and the
   lifetime now comes from it. If the photons fit no lifetime that sends light into the range, tau is NaN, `converged`
   0 and `reason` 3.
+- **Fixed: `DecayFit2.lnprob` was the log likelihood divided by the number of channels**, for two polarisations by
+  twice the bins of one. A sampler got widths that were too large by the square root of that: 22 times for 2 x 250
+  channels. It is now ln of the probability of all counts in the fitted channels (P+2S: of the sums; least squares:
+  -chi2/2) plus ln of the priors, and minus infinity instead of NaN where there is no model. `photonmle` reports
+  `supports_lnprob`.
+- **Fixed: `DecayFit2("fit25").evaluate` and `lnprob` scored another model.** They took the second lifetime for the
+  background fraction and the third for r0, so the curve was nearly all background. They score the first
+  lifetime now, which is where `fit` puts the one it has chosen. The fit itself was right.
 - **Fixed: `fit_nexp` with two detection channels through `DecayFit2`** read the responses of the two channels as
   one long response, so the second channel counted as a second pulse: 1.05/4.11 ns for 1.0/4.0 ns. `FitNExp`
   was right.

@@ -78,6 +78,23 @@ inline FitRange fit_range(const DecayFitProblem &p, double start, double stop) {
     return range;
 }
 
+/*!
+ * \brief ln of the Poisson probability of the counts in \p range, given `problem.model`.
+ * \return minus infinity when a channel with photons has no model.
+ */
+inline double poisson_log_likelihood(const DecayFitProblem &p, const FitRange &range) {
+    double lnp = 0.0;
+    for (int channel = 0; channel < p.n_channels; ++channel) {
+        for (int bin = range.first; bin < range.last; ++bin) {
+            const std::size_t i = static_cast<std::size_t>(channel) * p.n_bins + bin;
+            const double c = p.data[i], m = p.model[i];
+            if (c > 0.0) lnp += c * std::log(std::max(m, 0.0)) - std::lgamma(c + 1.0);
+            lnp -= m;
+        }
+    }
+    return lnp;
+}
+
 /*! \brief Sets both halves (VV, VH) of \p curve to zero outside \p range. */
 template <typename T>
 inline void clear_outside(T *curve, int n_bins, const FitRange &range) {

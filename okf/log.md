@@ -1,5 +1,17 @@
 # Bundle update log
 
+## 2026-12-28 -- lnprob is the whole log likelihood
+
+- `DecayFitModel::lnprob` was -evaluate/2, written for a score that is -2 ln L. The built-in models return a score per
+  channel (fit23 to fit25 -ln L / bins, fit26 -ln L / 2 bins, one channel and fit_nexp 2I* per channel). ln L was too
+  small by 2 x bins for two polarisations and by the bins for one.
+- New `log_likelihood(score, problem)` per model. Default -score/2: right for plugins, whose interface asks for that.
+- With all constants (ln c!), so models and programs can be compared. fit25 scores P+2S also with the Poisson objective.
+- `DecayFit25::evaluate` handed its six parameters to a target that takes [tau gamma r0 rho]. It scores tau1 now, where
+  `fit` puts the lifetime it has chosen, as with one channel.
+- `test/python/decayfit/test_lnprob.py`: against the probability written out, and the width from the curvature against
+  the scatter of repeated fits.
+
 ## 2026-12-28 -- fit_start and fit_stop are used
 
 - They stood in the setup of fit23 to fit26 and photonmle and were never read (photonmle read slot 10, which the setup

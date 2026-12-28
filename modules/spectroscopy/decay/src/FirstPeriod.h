@@ -104,6 +104,11 @@ public:
         give_back(q, p);
         return score;
     }
+
+    double log_likelihood(double score, const DecayFitProblem &p) const override {
+        const int n = bins_to_use(p);
+        return Model::log_likelihood(score, n == p.n_bins ? p : cut(p, n));
+    }
 };
 
 #endif  // TTTRLIB_FIRSTPERIOD_H

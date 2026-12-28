@@ -176,8 +176,7 @@ private:
         double two_istar = std::numeric_limits<double>::infinity();
         if (!problem.model.empty()) {
             std::vector<int> counts(problem.data.size());
-            const FitRange fitted{std::max(range.first, std::min(options.tail_start, problem.n_bins - 1)),
-                                  range.last};
+            const FitRange fitted = compared(problem);
             for (std::size_t i = 0; i < problem.data.size(); ++i) {
                 const int bin = static_cast<int>(i % static_cast<std::size_t>(problem.n_bins));
                 if (bin >= fitted.first && bin < fitted.last) counts[i] = static_cast<int>(problem.data[i]);
@@ -201,6 +200,18 @@ private:
 
 public:
     bool supports_lnprob() const override { return true; }
+
+    /*! The channels that are compared: the range, or from `tail_start` of the setup on. */
+    FitRange compared(const DecayFitProblem &p) const {
+        FitRange range = range_of(p);
+        if (range.first <= 0) range.first = std::max(0, std::min(options_.tail_start, p.n_bins - 1));
+        return range;
+    }
+
+    /*! The amplitudes and the background are at their optimum: a profile likelihood. */
+    double log_likelihood(double, const DecayFitProblem &p) const override {
+        return poisson_log_likelihood(p, compared(p));
+    }
 
     /*! What FirstPeriodOnly asks a model for. */
     double period() const { return options_.period; }

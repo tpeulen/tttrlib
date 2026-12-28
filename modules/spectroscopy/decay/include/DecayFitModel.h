@@ -373,19 +373,42 @@ public:
     virtual bool supports_gradient() const { return false; }
 
     /*!
-     * \brief Log posterior at \p x — log likelihood plus log prior.
+     * \brief ln of the likelihood that belongs to \p score.
      *
-     * Lets a sampler drive the model without leaving native code. The default
-     * derives it from the objective for models whose objective is a Poisson
-     * deviance, which is \f$-2\ln L\f$ up to a constant.
+     * \param score what `evaluate` has just returned for \p problem, whose `model` it filled.
+     *
+     * The default is for a model whose objective is \f$-2\ln L\f$ or \f$\chi^2\f$, as the
+     * plugin interface asks for. The built-in models return a score per channel, and each
+     * undoes that here.
+     */
+    virtual double log_likelihood(double score, const DecayFitProblem &problem) const {
+        (void)problem;
+        return -0.5 * score;
+    }
+
+    /*!
+     * \brief Log posterior at \p x: log likelihood plus log prior, for a sampler.
+     *
+     * The log likelihood is the natural logarithm of the probability of all counts in the
+     * fitted channels, constants included, and not divided by the number of channels:
+     * \f$\sum_i c_i \ln m_i - m_i - \ln c_i!\f$ for the counts \f$c\f$ and the model curve
+     * \f$m\f$. With the P+2S objective it is the probability of the sums P+2S, with a least
+     * squares objective \f$-\chi^2/2\f$. The soft-BIFL term is part of it if it is on. The
+     * curvature at the maximum gives the errors of the parameters.
+     *
+     * \return minus infinity where the prior or the model excludes \p x.
      */
     virtual double lnprob(const double *x,
                           const DecayFitConstraints &constraints,
                           DecayFitProblem &problem) const {
         const DecayFitLinkMap map(constraints, n_parameters(problem));
+        constexpr double excluded = -std::numeric_limits<double>::infinity();
         const double lp = map.lnprior(x);
-        if (!std::isfinite(lp)) return -std::numeric_limits<double>::infinity();
-        return -0.5 * evaluate(x, problem) + lp;
+        if (!std::isfinite(lp)) return excluded;
+        const double score = evaluate(x, problem);
+        if (!std::isfinite(score)) return excluded;
+        const double lnp = log_likelihood(score, problem) + lp;
+        return std::isfinite(lnp) ? lnp : excluded;
     }
 
     /*!
@@ -736,7 +759,12 @@ public:
         return out;
     }
 
-    /*! Log posterior at \p parameters — log likelihood plus log prior. */
+    /*!
+     * \brief Log posterior at \p parameters: log likelihood plus log prior.
+     *
+     * The log likelihood is that of all counts in the fitted channels, not per channel; see
+     * `DecayFitModel::lnprob`. Minus infinity where the prior or the model excludes them.
+     */
     double lnprob(const std::vector<double> &parameters,
                   const DecayFitConstraints &constraints,
                   DecayFitProblem &problem) const {

@@ -48,6 +48,10 @@ Results that change
 * **PhotonMLE with a pulse late in the range or after it** gave 0.001 ns. Now it gives the
   lifetime, from the light of the pulse before. If no lifetime fits, ``tau`` is NaN and
   ``reason`` 3.
+* **``DecayFit2.lnprob`` is the whole log likelihood**, no longer divided by the number of
+  channels. Errors from a sampler were too large by the square root of that number, 22 times
+  for two detectors with 250 channels. See :doc:`/fit-guide`. For ``fit25``, ``evaluate``
+  and ``lnprob`` scored a wrong curve; the fit was right.
 * **The n-exponential fit of two detection channels** through ``DecayFit2("fit_nexp")`` took
   the responses of the two channels for one long response with two pulses, and gave 1.05 and
   4.11 ns for 1.0 and 4.0 ns. ``FitNExp`` was right.

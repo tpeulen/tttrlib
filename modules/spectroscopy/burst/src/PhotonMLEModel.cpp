@@ -52,6 +52,10 @@ public:
         }
         return forward_->evaluate(x, p);
     }
+    bool supports_lnprob() const override { return forward_->supports_lnprob(); }
+    double log_likelihood(double score, const DecayFitProblem &p) const override {
+        return forward_->log_likelihood(score, p);
+    }
     bool model_curve(const double *x, const DecayFitProblem &p, double *curve) const override {
         if (is_scalar(p)) {
             const double scalar_x[4] = {x[0], x[1], 0.0, 1.0};

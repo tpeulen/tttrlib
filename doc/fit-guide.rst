@@ -165,6 +165,20 @@ Results
 ``r_scatter``, ``r_experimental``
    Steady-state anisotropy with and without background correction.
 
+Errors of the parameters
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+``fit.lnprob(parameters, constraints, problem)`` is the natural logarithm of the
+probability of all counts in the fitted channels, plus that of the priors. It is not per
+channel, so a sampler can use it as it is. For one free parameter its curvature at the
+optimum gives the standard error:
+
+.. code-block:: python
+
+   x, h = np.array(out.parameters), np.array([0.02, 0, 0, 0])
+   below, best, above = (fit.lnprob((x + k * h).tolist(), constraints, problem) for k in (-1, 0, 1))
+   error_of_tau = 1 / np.sqrt((2 * best - below - above) / h[0] ** 2)
+
 Free, fixed and linked parameters
 ---------------------------------
 

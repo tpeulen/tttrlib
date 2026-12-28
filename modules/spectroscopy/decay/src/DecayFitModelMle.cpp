@@ -178,6 +178,29 @@ public:
 
     bool supports_lnprob() const override { return true; }
 
+    /*! The objective the kernel scores with. */
+    virtual int statistic() const { return objective_; }
+    /*! Channels a kernel divides its score by, per bin: a pair counts as one, except in fit26. */
+    virtual double channels_per_bin() const { return 1.0; }
+
+    /*!
+     * The kernels return chi2, or -ln P without the terms that no parameter changes, per
+     * channel. The soft-BIFL term is in the score.
+     */
+    double log_likelihood(double score, const DecayFitProblem &p) const override {
+        const FitRange range = range_of(p);
+        const double sum = score * range.width() * channels_per_bin();
+        if (statistic() == kNeymanLsq || statistic() == kGehrelsLsq) return -0.5 * sum;
+        double left_out = 0.0;
+        for (std::size_t first = 0; first < p.data.size(); first += static_cast<std::size_t>(p.n_bins))
+            for (std::size_t i = first + range.first; i < first + range.last; ++i) {
+                left_out += p.model[i];
+                // wcm_p2s has the factorials
+                if (statistic() == kPoissonMle) left_out += std::lgamma(static_cast<int>(p.data[i]) + 1.0);
+            }
+        return -sum - left_out;
+    }
+
     /*! What FirstPeriodOnly asks a model for. */
     double period() const { return setup_at(setup_, kPeriod, 0.0); }
     double channel_width(const DecayFitProblem &p) const { return setup_at(setup_, kDt, p.dt); }
@@ -391,6 +414,8 @@ public:
     using MleDecayModelBase::MleDecayModelBase;
 
     const char *name() const override { return "fit25"; }
+    /*! The kernel takes P+2S for the Poisson objective, too. */
+    int statistic() const override { return objective_ == kPoissonMle ? kP2sMle : objective_; }
     int n_parameters(const DecayFitProblem &) const override { return 6; }
     int n_results(const DecayFitProblem &) const override { return 6; }
 
@@ -518,6 +543,12 @@ public:
         }
         return project(p, q);
     }
+    double log_likelihood(double score, const DecayFitProblem &p) const override {
+        if (p.n_channels != 1) return Model::log_likelihood(score, p);
+        const FitRange range = this->range_of(p);
+        const bool squares = this->objective_ == kNeymanLsq || this->objective_ == kGehrelsLsq;
+        return squares ? -0.5 * score * range.width() : poisson_log_likelihood(p, range);
+    }
     double fit(double *x, const DecayFitConstraints &c, DecayFitProblem &p, double *r) const override {
         if (p.n_channels != 1) return Model::fit(x, c, p, r);
         auto q = expanded(p); auto held = c;
@@ -558,6 +589,7 @@ public:
     static constexpr bool kResponseIsPattern = true;
 
     const char *name() const override { return "fit26"; }
+    double channels_per_bin() const override { return 2.0; }
     int n_parameters(const DecayFitProblem &) const override { return 1; }
     int n_results(const DecayFitProblem &) const override { return 3; }
 
