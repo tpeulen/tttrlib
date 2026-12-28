@@ -21,6 +21,11 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+- **Fixed: the bound of the variational hidden Markov model with photons at the same time.** `HmmVB.elbo` and
+  `HmmVB.loglik_beal` of `fit_vb` read memory in front of a table when two photons of a burst have the same macro
+  time: minus infinity or -192 000 instead of -684, so a comparison of models by this bound was worthless. Data
+  in which no burst has a gap crashed the process. The bound now agrees with a forward pass in NumPy to 1e-8. The
+  posterior, `elbo_normalised` and `loglik` were right, and without such photons nothing changes.
 - **Fixed: lifetimes on a time axis longer than the excitation period came out too short.** `fconv_per_cs`, with
   its two-channel, SIMD and derivative variants, took the light of the earlier pulses from the end of the axis
   and not from the end of the period, so it was too weak or missing. `fconv_per` had that light right and gave

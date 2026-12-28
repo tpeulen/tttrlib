@@ -182,11 +182,15 @@ double log_z_sub_stochastic(
         total += std::log(c);
         for (int i = 0; i < n; ++i) a[i] /= c;
         for (int64_t k = s0 + 1; k < s1; ++k) {
-            const double* P = pow_cache.data() + static_cast<size_t>(slot[k - 1]) * n2;
+            // Slot -1: the photon has the time of the one before, no tick passes.
+            const double* P = slot[k - 1] < 0
+                ? nullptr
+                : pow_cache.data() + static_cast<size_t>(slot[k - 1]) * n2;
             c = 0.0;
             for (int j = 0; j < n; ++j) {
                 double acc = 0.0;
-                for (int i = 0; i < n; ++i) acc += a[i] * P[i * n + j];
+                if (P == nullptr) acc = a[j];
+                else for (int i = 0; i < n; ++i) acc += a[i] * P[i * n + j];
                 b[j] = acc * B_t[j * p + sym[k]];
                 c += b[j];
             }
