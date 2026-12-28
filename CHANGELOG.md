@@ -56,6 +56,8 @@ a later one changed or removed.
 - **Fixed: `DecayFit2("fit25").evaluate` and `lnprob` scored another model.** They took the second lifetime for the
   background fraction and the third for r0, so the curve was nearly all background. They score the first
   lifetime now, which is where `fit` puts the one it has chosen. The fit itself was right.
+- **Fixed: `fit24` without a background pattern gave no result** (NaN, with `converged` 1): the share of the
+  background was divided by the sum of the pattern. Now nothing is added.
 - **Fixed: `fit_nexp` with two detection channels through `DecayFit2`** read the responses of the two channels as
   one long response, so the second channel counted as a second pulse: 1.05/4.11 ns for 1.0/4.0 ns. `FitNExp`
   was right.

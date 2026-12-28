@@ -119,6 +119,7 @@ int modelf24_in_range(double *param,            // here: [tau1 gamma tau2 A2 off
         sum_m += mfunction[i];
         sum_s += bg[i];
     }
+    if (!(sum_s > 0.)) sum_s = 1.;  // no background pattern: nothing is added
     for (i = 0; i < 2 * Nchannels; i++)
         mfunction[i] = mfunction[i] * (1. - gamma) / sum_m + bg[i] * gamma / sum_s + offset;
     clear_outside(mfunction, Nchannels, range);  // of the offset
