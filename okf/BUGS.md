@@ -42,7 +42,6 @@ build of the branch `r26-docs`. The manual describes these faults where a user m
 |---|---|---|
 | `modules/spectroscopy/burst/src/TTTRBurstSearch.cpp:293`, `:121-122` | `cusum_sprt` drops the last candidate of a stream; the output of `lee` is shifted by one photon against the run | compared with a NumPy port |
 | `modules/spectroscopy/burst/src/BurstSearchBOCPD.cpp:257` | no rate test: with the defaults `bocpd` returns background as bursts; `kalman` likewise | m000.spc (2.5 kHz): bocpd 1345 stretches, 69 % of the photons, 2450 Hz; kalman 625 bursts, 33 %, 2495 Hz |
-| `ext/python/TTTR.py:549` | the coincidence search counts marks per burst | 203 photons get two marks from one group, 7 are "coincident" with one group |
 | `modules/imaging/localization/src/ImageLocalization.cpp:414`, `:433` | `fit2DGaussian` returns 1 always, so `GaussianFitResult.success` is always True; `twoIstar_G` is not the Poisson deviance | states 4 and 2 occur (81 and 1 of 2000); 0.835 against 1.180 on one image |
 | `ext/python/Localization.i:92`, `:133` | the model image holds only the first Gaussian for `model=1, 2`; `model=1` without `initial` leaves the second Gaussian at (0, 0) | difference 45.7 counts |
 | `ImageLocalization.cpp:448-482`; `ImageLocalization.h:64`, `:74`, `:119` | registry and header describe least squares, `min_photons`, `max_iter`, `sigma_x` and a reset to the bounds that the code does not have | text only |

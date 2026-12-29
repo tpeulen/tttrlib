@@ -543,10 +543,14 @@ def burst_search_coincident(
         n_used += 1
         selection = _tttrlib.TTTR(self, member.astype(_np.int32))
         bursts = selection.burst_search_by_name(algorithm, **dict(parameters or {}))
+        # One vote per group and photon: bursts of one group can overlap (a search that
+        # widens its bursts by a few photons), and two of them are still one detector group.
+        in_group = _np.zeros(n_photons, dtype=bool)
         for first, last in bursts:
             # Sub-indices map back through `member`; marking the enclosed global
             # range is what makes the coincidence temporal rather than per photon.
-            votes[member[first]:member[last] + 1] += 1
+            in_group[member[first]:member[last] + 1] = True
+        votes += in_group
 
     if n_used == 0:
         raise ValueError(

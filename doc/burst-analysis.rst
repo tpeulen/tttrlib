@@ -501,8 +501,8 @@ one group marks all photons of the whole stream between its first and its last p
 Photons with at least ``min_groups`` marks are coincident (``min_groups=0``: as many
 marks as there are groups with photons). Rows of coincident photons with at least
 :math:`L` photons are returned. With two groups this is the dual-channel burst search
-of Nir et al. (2006). The marks are counted per burst: two bursts of one group that
-overlap give two marks.
+of Nir et al. (2006). A group gives a photon one mark, also where two of its bursts
+overlap.
 
 Filter and merge
 ----------------
