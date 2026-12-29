@@ -122,6 +122,10 @@ public:
         return link[static_cast<std::size_t>(i)];
     }
 
+    /// @brief Tells whether a parameter is held at its start value in a fit.
+    /// @param i number of the parameter in the parameter vector, counted from 0
+    /// @return True if `link[i]` is negative. False for a free (0) or linked
+    ///         (above 0) parameter, for an empty `link` and for an i outside `link`
     bool is_fixed(int i) const { return code(i) < 0; }
 
     /*! Prior on slot \p i, or null. */
@@ -130,8 +134,22 @@ public:
         return priors[static_cast<std::size_t>(i)];
     }
 
+    /// @brief Gives the constraints as a JSON object: the link vector and the priors.
+    ///
+    /// The object has the keys "link" (one integer per parameter) and "priors" (one
+    /// entry per parameter with a prior slot: the state of the prior, or null). In
+    /// Python the result is a handle that only `from_json` takes; `get_json()` gives
+    /// the same content as text.
+    /// @return the JSON object
     json to_json() const;
 
+    /// @brief Makes constraints from a JSON object as `to_json` gives it.
+    ///
+    /// A missing key "link" leaves all parameters free, a missing key "priors" leaves
+    /// them without priors. In Python the argument is the handle that `to_json`
+    /// returns; for JSON text use `set_json(text)`.
+    /// @param j JSON object with the keys "link" and "priors"
+    /// @return the constraints
     static DecayFitConstraints from_json(const json &j);
 };
 
@@ -682,15 +700,31 @@ public:
     /*! Registry key of the wrapped model. */
     std::string name() const { return model_ ? model_->name() : std::string(); }
 
+    /// @brief Gives the length of the parameter vector of the model for a problem.
+    ///
+    /// The length can depend on the problem: on the number of components that its
+    /// setup names, or on the number of entries of a batch. The names and the order
+    /// of the parameters are in the registry entry of the model.
+    /// @param problem the measurement that is fitted
+    /// @return number of parameters that `fit` and `evaluate` take for this problem
     int n_parameters(const DecayFitProblem &problem) const {
         return model_->n_parameters(problem);
     }
 
+    /// @brief Gives the length of the result vector of the model for a problem.
+    ///
+    /// The names and the order of the results are in the registry entry of the model.
+    /// @param problem the measurement that is fitted
+    /// @return number of results that a fit of this problem gives
     int n_results(const DecayFitProblem &problem) const {
         return model_->n_results(problem);
     }
 
+    /// @brief Tells whether the model can give the log probability of its parameters.
+    /// @return True if `lnprob` can be called for this model, else False
     bool supports_lnprob() const { return model_ && model_->supports_lnprob(); }
+    /// @brief Tells whether the model can give the derivatives of its objective.
+    /// @return True if the model has a gradient, else False
     bool supports_gradient() const { return model_ && model_->supports_gradient(); }
 
     /*!

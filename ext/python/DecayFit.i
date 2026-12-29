@@ -83,6 +83,94 @@ using json = nlohmann::json;
 %ignore fit_batch;
 %ignore DecayFitLinkMap;
 
+%feature("docstring") DecayFitProblem::get_json "
+Gives the description of the problem as JSON text, without its arrays.
+
+Returns
+-------
+JSON text with the keys n_channels, n_bins, dt, fit_start, fit_stop, setup (the
+list of setup values) and n_patterns. Data, IRF, background, patterns and model
+are not in it.
+";
+
+%feature("docstring") DecayFitProblem::set_json "
+Sets the description of the problem from JSON text as get_json gives it.
+
+The keys n_channels, n_bins, dt, fit_start, fit_stop and setup are read; a key
+that is missing leaves its value as it is. The arrays data, irf, background and
+model keep their length: set them to fit the new n_channels and n_bins.
+
+Parameters
+----------
+* `payload` :
+    JSON text of one object; text that is not JSON raises an error
+";
+
+%feature("docstring") DecayFitConstraints::get_json "
+Gives the constraints as JSON text: the link vector and the priors.
+
+Returns
+-------
+JSON text with the keys link (one integer per parameter: negative fixed, 0 free,
+above 0 the number of the group it is linked in) and priors (one entry per prior
+slot: the state of the prior, or null). set_json reads the same text.
+";
+
+%feature("docstring") DecayFitConstraints::set_json "
+Replaces the constraints by those of a JSON text as get_json gives it.
+
+Link vector and priors from before are dropped. A missing key link leaves all
+parameters free, a missing key priors leaves them without priors.
+
+Parameters
+----------
+* `payload` :
+    JSON text of one object with the keys link and priors; text that is not JSON,
+    or a prior of an unknown kind, raises an error
+";
+
+%feature("docstring") DecayFitConstraints::set_prior_json "
+Sets the prior of one parameter from the JSON state of a prior.
+
+The list of priors is made longer if it is shorter than slot + 1; the added
+entries are without prior.
+
+Parameters
+----------
+* `slot` :
+    number of the parameter in the parameter vector, counted from 0. A negative
+    number does nothing
+* `payload` :
+    JSON text of the prior: the key kind (one of DecayFitPrior.kinds()) and the
+    numbers of that kind, as DecayFitPrior.get_json() gives it. The text null
+    removes the prior of the slot
+";
+
+%feature("docstring") DecayFitPrior::get_json "
+Gives the state of the prior as JSON text.
+
+Returns
+-------
+JSON text of one object: the key kind and the numbers of the distribution, for
+a normal prior kind, mu and sigma. from_json_string builds the prior again.
+";
+
+%feature("docstring") DecayFitPrior::from_json_string "
+Builds a prior from its JSON state, as get_json gives it.
+
+Parameters
+----------
+* `payload` :
+    JSON text of one object with the key kind (one of DecayFitPrior.kinds()) and
+    the numbers of that kind; a number that is missing takes the default of the
+    kind. An unknown kind, the kind callable, or an object without kind raises
+    an error
+
+Returns
+-------
+the prior; None for the text null
+";
+
 %include "DecayFitProblem.h"
 %include "DecayFitPrior.h"
 %include "DecayFitModel.h"

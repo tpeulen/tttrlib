@@ -101,6 +101,29 @@ struct DecayFitNExpResult {
  */
 class DecayFitNExp {
 public:
+    /// @brief Fits a sum of exponential decays, convolved with the IRF, to a decay histogram by Poisson maximum likelihood.
+    ///
+    /// The amplitudes of the exponentials and of the background are fractions that
+    /// add up to 1. The lifetimes that are not fixed are searched between
+    /// `options.tau_min` and `options.tau_max`. With `options.tail_start` set the fit
+    /// is a tail fit: the decays start at that channel and are not convolved with the IRF.
+    /// @param data counts per channel: one decay with as many channels as `irf`, or
+    ///        the VV decay followed by the VH decay, twice as many (counts)
+    /// @param irf instrument response, one shape for all detectors (counts; any scale).
+    ///        An empty IRF raises an error
+    /// @param background shape of the background, as long as `irf`, or empty for none
+    ///        (counts; any scale)
+    /// @param initial_lifetimes start values of the lifetimes, at least one (in the
+    ///        unit of `options.dt`)
+    /// @param initial_amplitudes start value of the amplitude of every lifetime; the
+    ///        same length as `initial_lifetimes`
+    /// @param lifetime_fixed one entry per lifetime: not 0 holds the lifetime at its
+    ///        start value, which must then lie between `options.tau_min` and
+    ///        `options.tau_max`; 0 fits it
+    /// @param options bin width, period, fit range, limits and tolerances of the fit
+    /// @return DecayFitNExpResult with the lifetimes, the amplitudes, the background
+    ///         amplitude, the negative log likelihood, the photon count, the model in
+    ///         the layout of `data` and whether the fit converged
     static DecayFitNExpResult fit(
             const std::vector<double>& data,
             const std::vector<double>& irf,

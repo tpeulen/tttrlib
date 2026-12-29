@@ -297,6 +297,10 @@ public:
     /*! Restore the scalar fields written by `to_json`. */
     void from_json(const json &j);
 
+    /// @brief Gives one line of text that describes the problem.
+    /// @return for example "DecayFitProblem: 2 x 16 bins, dt = 0.5, fit [0, 16), 0 pattern(s)":
+    ///         channels x bins, bin width, first bin of the fit range and the bin after
+    ///         its last one, number of patterns
     std::string str() const {
         std::stringstream s;
         s << "DecayFitProblem: " << n_channels << " x " << n_bins

@@ -135,8 +135,26 @@ public:
      * natively.
      */
     using Factory = std::function<std::shared_ptr<DecayFitPrior>(const json &state)>;
+    /// @brief Gives the table that maps the name of a kind of prior to the function that builds it.
+    ///
+    /// `from_json` looks a prior up here by its key "kind". In Python the result is a
+    /// handle without functions; use `kinds()` for the names.
+    /// @return the table of the library: uniform, normal, truncated_normal,
+    ///         half_normal, lognormal, exponential, gamma, beta, product, callable, and
+    ///         the kinds added with `register_kind`
     static std::map<std::string, Factory> &kinds_table();
+    /// @brief Adds a kind of prior, or replaces one with the same name.
+    ///
+    /// After the call `from_json` builds priors with this "kind". The function is
+    /// made for C++ code: Python has no object to give as factory.
+    /// @param kind name of the kind; an empty name raises an error
+    /// @param factory function that builds the prior from its JSON state; an empty
+    ///        function raises an error
     static void register_kind(const std::string &kind, Factory factory);
+    /// @brief Gives the names of all kinds of prior that `from_json` can build.
+    /// @return sorted names, in Python a tuple of str: the kinds of the library and
+    ///         the kinds that plugins added. "callable" is in the list, but building
+    ///         it raises an error: it stands for a Python function
     static std::vector<std::string> kinds();
 
     /*! Penalty standing in for an infinite residual outside the support. */
@@ -466,6 +484,9 @@ public:
         return out;
     }
 
+    /// @brief Gives the priors whose product this prior is.
+    /// @return the priors in the order given to the constructor, in Python a tuple of
+    ///         DecayFitPrior; an entry can be None
     const std::vector<std::shared_ptr<DecayFitPrior>> &components() const { return priors_; }
 
     json to_json() const override;
