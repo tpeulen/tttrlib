@@ -71,7 +71,9 @@ def main(argv=None):
     return 0
 
 
-_ENTRY = re.compile(r'^%feature\("docstring"\) (?P<name>[^\n"]+?) "\n(?P<body>.*?)^";\n', re.S | re.M)
+# an entry ends with ";  at the end of a line: on a line of its own, or behind the C++ name
+# when the header has no comment. A quote inside the text is written \" and does not end it.
+_ENTRY = re.compile(r'^%feature\("docstring"\) (?P<name>[^\n"]+?) "\n(?P<body>.*?)(?<!\\)";\n', re.S | re.M)
 #: a class, a member, a template instance: what SWIG can attach a docstring to
 _NAME = re.compile(r"[A-Za-z_~][\w:~<>, *&]*")
 
