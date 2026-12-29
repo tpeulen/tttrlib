@@ -134,8 +134,9 @@ public:
      * \brief Write a chunk automatically once this many events are buffered.
      *
      * The unit of work the writer thread takes, and for a chunked format the
-     * unit that becomes durable. Zero means "only on checkpoint or when the
-     * buffer limit is reached".
+     * unit that becomes durable. Zero means that only checkpoint() and close()
+     * ask for a durable write. The buffer limit bounds the memory; reaching it
+     * makes no batch durable.
      */
     void set_auto_checkpoint(std::uint64_t events);
     /// @brief Number of waiting events from which the writer makes a batch durable by itself

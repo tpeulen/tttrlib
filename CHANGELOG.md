@@ -171,6 +171,8 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: `help(TTTRStreamWriter.set_auto_checkpoint)`**: with 0 only `checkpoint()` and `close()` ask for a
+  durable write. The text said that reaching the buffer limit does, too.
 - **Fixed: the unit of the phasor frequency in the registry, in `help()` and in the log**: cycles per micro time
   channel; the texts said MHz and GHz. `help(CLSMImage.get_phasor)` says what `minimum_number_of_photons`,
   `stack_frames` and `correct_irf_offset` do, and `help(CLSMImage.get_decay_irf_offset)` that the offset is the
