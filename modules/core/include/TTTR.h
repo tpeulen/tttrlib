@@ -2274,23 +2274,27 @@ public:
     }
 
      /*!
-      * @brief Get time windows (tw) based on specified criteria
+      * @brief Cut the photon stream into time windows and give those that pass the limits.
       *
-      * Returns time windows (tw), i.e., the start and stop indices for a minimum tw size,
-      * a minimum number of photons in a tw.
+      * The windows follow one another without a gap. A window starts at a photon and
+      * ends before the first photon that comes `minimum_window_length` or more later.
+      * In Python the method returns one integer array, interleaved (start0, stop0,
+      * start1, stop1, ...): the index of the first photon of every selected window and
+      * the index one behind its last photon, so that `stop - start` is its number of photons.
       *
-      * @param[out] output Array containing the interleaved start and stop indices
-      * of the tws in the TTTR object.
-      * @param[out] n_output Length of the output array
-      * @param[in] minimum_window_length Minimum length of a tw in units of ms (mandatory).
-      * @param[in] minimum_number_of_photons_in_time_window Minimum number of
-      * photons a selected tw contains (optional) in units of seconds
-      * @param[in] maximum_number_of_photons_in_time_window Maximum number of
-      * photons a selected tw contains (optional)
-      * @param[in] maximum_window_length Maximum length of a tw (optional).
-      * @param[in] macro_time_calibration Macro time calibration in units of seconds.
-      * If negative, the macro time resolution from the header is used.
-      * @param[in] invert If set to true, the selection criteria are inverted.
+      * @param[out] output The interleaved start and stop indices of the windows.
+      * @param[out] n_output Length of the output array.
+      * @param[in] minimum_window_length Minimum length of a window (seconds, when the
+      * calibration is the one of the header; in general the unit of `macro_time_calibration`).
+      * @param[in] minimum_number_of_photons_in_time_window Fewest photons a selected
+      * window holds (counts).
+      * @param[in] maximum_number_of_photons_in_time_window Most photons a selected
+      * window holds (counts); -1: no limit.
+      * @param[in] maximum_window_length Maximum length of a window (same unit as the
+      * minimum); -1: no limit.
+      * @param[in] macro_time_calibration Duration of one macro time tick (seconds).
+      * Negative: the macro time resolution of the header.
+      * @param[in] invert If true, the windows that fail the limits are returned.
       */
      void get_time_window_ranges(
              int **output, int *n_output,
