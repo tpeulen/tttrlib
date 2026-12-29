@@ -40,8 +40,7 @@ class BurstFilter;  // forward declaration (BurstFilter.h included in the .cpp)
  *  - per-photon **stream membership** masks and the per-stream **timestamp
  *    subsets** (::build_streams);
  *  - an optional **kernel-density estimate** (KDE) of each stream evaluated at
- *    every photon, Laplace or Gaussian, computed with the bit-exact FRETBursts
- *    two-pointer sliding window (::build_kde) — only features that need it call
+ *    every photon, Laplace or Gaussian, summed over the photons in reach (::build_kde) — only features that need it call
  *    it;
  *  - a parallel ::for_each_burst dispatcher that calls a subclass reducer and
  *    stores its primary result in ::get_result (subclasses may write further

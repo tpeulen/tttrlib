@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT AND Apache-2.0
 /*
  * CLSMSuperRes.h
  *
@@ -16,7 +17,9 @@
  *    rejection. References: Castello et al., Nat. Methods 16, 175 (2019) (pixel reassignment);
  *    Tortarolo et al., Nat. Commun. 13, 7723 (2022) (focus-ISM).
  *
- * License: Same as tttrlib (see LICENSE.txt)
+ * The eSRRF part is a modified C++ version of NanoJ-eSRRF: Copyright the
+ * NanoJ-eSRRF authors, Apache License 2.0 (licenses/Apache-2.0.txt). Changed for
+ * photon data. Everything else is MIT (LICENSE.txt).
  */
 
 #ifndef TTTRLIB_CLSMSUPERRES_H

@@ -3,7 +3,7 @@
 #include "ImageOps.h"
 %}
 
-// The image kernels ported from ermig1979/Simd's concepts, exposed to Python
+// The image kernels after the methods of ermig1979/Simd, exposed to Python
 // through the ImageOps.h concrete facade. Conventions, matching Watershed.i:
 // images arrive as 2-D typed arrays carrying their own dims; new images,
 // histograms and moment vectors leave as ARGOUTVIEWM views (NumPy owns the

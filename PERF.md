@@ -343,8 +343,8 @@ stacked-moment cache that avoids allocating 41 MB of per-frame buffers per
 mean-lifetime map (28.1 ms vs 39.6 ms). The CPU fits now beat FLIMKit's MLX GPU
 by **6.3×** on per-pixel MLE.
 
-Run 2026-08-17 (VicidominiLab rows). The four kernels ported from or validated
-against VicidominiLab code — `blind_irf_estimate` (birfi), `shift_vectors` /
+Run 2026-08-17 (VicidominiLab rows). The four kernels that are compared
+with VicidominiLab programs — `blind_irf_estimate` (birfi), `shift_vectors` /
 `apr_reconstruction` (BrightEyes-ISM `APR_lib`), `focus_reconstruction`
 (`FocusISM_lib`), `s2ism_reconstruction` (s2ISM) — are benchmarked against the
 upstream packages themselves in the `vicidomini` venv (`build_envs.sh`; torch

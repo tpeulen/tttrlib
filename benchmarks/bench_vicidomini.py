@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """tttrlib vs the VicidominiLab reference implementations -- tttrlib side.
 
-Four kernels ported from (or validated against) VicidominiLab code:
+Four of our kernels and the VicidominiLab programs that do the same:
 
   blind_irf   blind_irf_estimate      <- birfi (Gomez-Sanchez et al. 2024)
   apr         apr_reconstruction      <- BrightEyes-ISM APR_lib.APR (mode='fourier')

@@ -1,7 +1,7 @@
 # Shims to build the original FRET_burstML MEX likelihood natively
 
 `junk/FRET_burstML/burstMLProject.zip` holds the MATLAB/MEX (Win32 threads +
-GSL) source `modules/spectroscopy/burst/BurstML` was ported from. These four
+GSL) program that `modules/spectroscopy/burst/BurstML` is compared with. These four
 headers stand in for `Windows.h`, `process.h`, `mex.h` and `matrix.h` -- threads
 run synchronously, priorities are ignored, `mxArray` is a plain double matrix --
 so `mlhDiffNTRbkg_MT.cpp` compiles unchanged on macOS/Linux against GSL, and
