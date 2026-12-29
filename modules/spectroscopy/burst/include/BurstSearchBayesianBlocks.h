@@ -80,7 +80,7 @@
  *    Data*, ApJ **504**, 405. DOI: 10.1086/306064.
  *  - Scargle, J. D., Norris, J. P., Jackson, B. & Chiang, J. (2013), *Studies in
  *    Astronomical Time Series Analysis. VI. Bayesian Block Representations*,
- *    ApJ **764**, 167, arXiv:1304.2818 — the \f$O(N^2)\f$ dynamic program used
+ *    ApJ **764**, 167, arXiv:1207.5578 — the \f$O(N^2)\f$ dynamic program used
  *    here, its event-data fitness function (§2.5), and the `ncp_prior`
  *    calibration against `p0` (eq. 21).
  *  - Killick, R., Fearnhead, P. & Eckley, I. A. (2012), *Optimal detection of

@@ -24,9 +24,9 @@ class CorrelatorPhotonStream{
 
 protected:
 
-    /// Time axis calibration is a factor that converts the time axsis
-    /// of the time events to milliseconds. By default this value is set
-    /// to 1.0 and the returned time axis is in units of the time events.
+    /// Time axis calibration is the factor that converts the time axis of the
+    /// time events to seconds; with a TTTR object it is the macro time resolution
+    /// of the header. The default is 1.0: the time axis is in units of the time events.
     double time_axis_calibration = 1.0;
 
     std::shared_ptr<TTTR> tttr = nullptr;

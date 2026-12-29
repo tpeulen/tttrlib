@@ -758,7 +758,7 @@ const char* kFcsReferences = R"JSON([
   {"type": "journal",
    "authors": "Wahl, M., Gregor, I., Patting, M., Enderlein, J.",
    "title": "Fast calculation of fluorescence correlation data with asynchronous time-correlated single-photon counting",
-   "journal": "Optics Express", "year": 2003, "volume": "11", "pages": "3383"},
+   "journal": "Optics Express", "year": 2003, "volume": "11", "pages": "3583"},
   {"type": "journal",
    "authors": "Felekyan, S., Kuehnemuth, R., Kudryavtsev, V., Sandhagen, C., Becker, W., Seidel, C. A. M.",
    "title": "Full correlation from picoseconds to seconds by time-resolved and time-correlated single photon detection",

@@ -52,7 +52,7 @@
  *    normal distribution*, Appl. Statist. **37**, 477 — the classical reference
  *    for the normal quantile inverted by log_p_to_sigma().
  *  - Ofek, E. O. & Zackay, B. (2018), *Optimal matched filter in the
- *    low-number-count Poisson noise regime*, A&A **616**, A170,
+ *    low-number-count Poisson noise regime*, AJ **155**, 169,
  *    arXiv:1709.01524 — background on why Gaussian filtering underperforms at
  *    low counts.
  */

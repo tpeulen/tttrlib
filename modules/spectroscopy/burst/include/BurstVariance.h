@@ -66,7 +66,7 @@ public:
     /// The slice statistic.
     enum Statistic {
         RATIO = 0,       ///< n_A / (n_A + n_B)
-        ANISOTROPY = 1   ///< (n_A - G n_B) / ((1 - 3 l2) n_A + (2 - 3 l1) G n_B), A parallel, B perpendicular
+        ANISOTROPY = 1   ///< (n_A - G n_B) / ((1 - 3 l2) n_A + (2 - 3 l1) G n_B), A the VV detector, B the VH detector
     };
 
     /// How bursts are cut into slices.
@@ -110,8 +110,8 @@ public:
     void set_time_axis(long long* time_axis, int n_time_axis);
 
     /**
-     * @brief The slice statistic: ::RATIO (default) or ::ANISOTROPY of A = parallel and
-     *        B = perpendicular photons with the G factor and the l1, l2 polarisation mixing.
+     * @brief The slice statistic: ::RATIO (default) or ::ANISOTROPY of the photons of the
+     *        VV detector (A) and of the VH detector (B) with the G factor and the l1, l2 polarisation mixing.
      *
      * Every statistic is a function of the slice fraction n_A / N, so ::static_bound simulates
      * the same binomial slices and transforms them. ::get_ratio stays the pooled fraction.

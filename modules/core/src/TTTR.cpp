@@ -2386,8 +2386,8 @@ void ranges_by_time_window(
 
 if (is_verbose()) {
     std::clog << "-- RANGES BY TIME WINDOW " << std::endl;
-    std::clog << "-- minimum_window_length [ms]: " << minimum_window_length << std::endl;
-    std::clog << "-- maximum_window_length [ms]: " << maximum_window_length << std::endl;
+    std::clog << "-- minimum_window_length [unit of macro_time_calibration]: " << minimum_window_length << std::endl;
+    std::clog << "-- maximum_window_length [unit of macro_time_calibration]: " << maximum_window_length << std::endl;
     std::clog << "-- minimum_number_of_photons_in_time_window: "
               << minimum_number_of_photons_in_time_window << std::endl;
     std::clog << "-- maximum_number_of_photons_in_time_window: "

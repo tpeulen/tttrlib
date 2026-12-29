@@ -452,9 +452,8 @@ if (is_verbose()) {
      * S1S2 matrix.
      * @param[in] minimum_number_of_photons Minimum number of photons in a time window
      * and in the S1S2 matrix.
-     * @param[in] minimum_time_window_length Minimum length of a time window, in the
-     * same physical unit as the macro-time resolution reported by the TTTR header
-     * (milliseconds for the formats that record it in ms).
+     * @param[in] minimum_time_window_length Minimum length of a time window (seconds:
+     * the unit of the macro time resolution of the TTTR header).
      *
      * @note The returned matrix uses the same row-is-channel-1 layout as the
      * model matrix, so it can be handed straight to get_1dhistogram().
