@@ -56,9 +56,58 @@ class TestHMM(unittest.TestCase):
         init = tttrlib.HMM.factory_model(2, 2, 1e-3, 5)
         fast = eng.optimize(init, 500, 1e-10, 1e-12, True)
         slow = eng.optimize(init, 500, 1e-10, 1e-12, False)
-        # Same EM fixed point (identical log-likelihood), SQUAREM in fewer maps.
+        # The same maximum here, SQUAREM in fewer maps.
         self.assertAlmostEqual(fast.loglik, slow.loglik, delta=1e-3)
         self.assertLessEqual(fast.n_iter, slow.n_iter)
+
+    def test_squarem_does_not_end_below_plain_em(self):
+        """An extrapolated probability below 0 was set to 0, and EM never leaves a 0.
+
+        The fits of these six sets then ended 0.02 to 1.85 below plain EM in ln L.
+        """
+        gains = []
+        for seed in (9, 27, 37, 38, 57, 87):
+            rng = np.random.default_rng(seed)
+            k = int(rng.integers(2, 5))
+            trans = np.full((k, k), 0.0)
+            for i in range(k):
+                off = rng.dirichlet(np.ones(k - 1)) * 10 ** rng.uniform(-3.5, -1.5)
+                trans[i] = np.insert(off, i, 1.0 - off.sum())
+            true = tttrlib.HmmModel(rng.dirichlet(np.ones(k)).tolist(), trans.ravel().tolist(),
+                                    rng.dirichlet(np.ones(2), k).ravel().tolist())
+            times = [np.cumsum(rng.geometric(0.05, 120)).tolist() for _ in range(40)]
+            streams = [list(s) for s in tttrlib.HMM.simulate_bursts(true, times, seed)]
+            eng = tttrlib.HMM()
+            eng.set_bursts(times, streams, 2)
+            init = tttrlib.HMM.factory_model(k, 2, 1e-3, seed)
+            fast = eng.optimize(init, 20000, 1e-7, 1e-12, True)
+            slow = eng.optimize(init, 20000, 1e-7, 1e-12, False)
+            self.assertTrue(fast.converged)
+            self.assertGreater(min(min(fast.prior), min(fast.obs)), 0.0)
+            # plain EM finds nothing more to gain: the end is a fixed point of plain EM
+            more = eng.optimize(fast, 20, 1e-7, 1e-12, False)
+            self.assertLess(more.loglik - fast.loglik, 1e-5)
+            gains.append(fast.loglik - slow.loglik)
+        self.assertGreater(min(gains), -1e-3, gains)
+
+    def test_the_accelerated_fit_never_falls(self):
+        times, streams = _simulate(self.true, seed=5, n_bursts=20)
+        eng = tttrlib.HMM()
+        eng.set_bursts(times, streams, 2)
+        init = tttrlib.HMM.factory_model(3, 2, 1e-3, 1)
+        for accelerate in (True, False):
+            lnl = [eng.optimize(init, k, 0.0, 1e-12, accelerate).loglik for k in range(1, 60)]
+            self.assertGreaterEqual(np.diff(lnl).min(), -1e-8, accelerate)
+
+    def test_n_iter_is_the_number_of_maps(self):
+        times, streams = _simulate(self.true, seed=3, n_bursts=10)
+        eng = tttrlib.HMM()
+        eng.set_bursts(times, streams, 2)
+        init = tttrlib.HMM.factory_model(3, 2, 1e-3, 5)
+        for accelerate in (True, False):
+            for limit in (1, 2, 3, 4, 5, 50):
+                fit = eng.optimize(init, limit, 0.0, 1e-12, accelerate)
+                self.assertEqual((fit.n_iter, fit.converged), (limit, False))
 
     def test_viterbi_path(self):
         times, streams = _simulate(self.true, seed=4, n_bursts=20)

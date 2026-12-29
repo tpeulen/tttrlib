@@ -342,9 +342,10 @@ With ``accelerate=False`` the steps are repeated until :math:`\ln L` rises by le
 ``tol`` (default 1e-7) from one step to the next, or until ``max_iter`` steps (default
 500). ``model.converged`` says which of the two ended the fit.
 
-With ``accelerate=True`` (the default) three steps form one cycle of SQUAREM
+With ``accelerate=True`` (the default) the fit uses SQUAREM
 :cite:`varadhan2008simple`. :math:`\theta` stands for all entries of :math:`\pi`,
-:math:`A` and :math:`B`, and :math:`F(\theta)` for one step:
+:math:`A` and :math:`B`, and :math:`F(\theta)` for one step. Every cycle makes two plain
+steps and tries a longer one, with :math:`s > 1`:
 
 .. math::
 
@@ -352,14 +353,16 @@ With ``accelerate=True`` (the default) three steps form one cycle of SQUAREM
    \theta_2 = F(\theta_1), \quad
    r = \theta_1 - \theta_0, \quad
    v = \theta_2 - 2 \theta_1 + \theta_0, \quad
-   a = \min\!\left(-\frac{\lVert r \rVert}{\lVert v \rVert},\, -1\right), \quad
-   \theta' = \theta_0 - 2 a\, r + a^2 v
+   s = \frac{\lVert r \rVert}{\lVert v \rVert}, \quad
+   \theta' = \theta_0 + 2 s\, r + s^2 v
 
-Entries of :math:`\theta'` below 0 are set to 0, the rows are divided by their sums and
-``min_trans`` is applied. If :math:`\ln L(\theta') \ge \ln L(\theta_1)`, the cycle ends
-with :math:`F(\theta')`, otherwise with :math:`\theta_2`. The fit stops when
-:math:`\ln L` rises by less than ``tol`` from one cycle to the next. ``model.n_iter``
-counts steps, two or three per cycle.
+:math:`s = 1` is :math:`\theta_2`. While an entry of :math:`\theta'` is 0 or less (for
+:math:`A_{ij}` with :math:`i \ne j`: ``min_trans`` or less), :math:`s` goes half of the way
+back to 1. An entry must not become 0, because a step never leaves a 0. The next cycle
+starts from :math:`\theta'` if :math:`\ln L(\theta') \ge \ln L(\theta_2)`, otherwise from
+:math:`\theta_2`. So :math:`\ln L` never falls. The fit stops as with
+``accelerate=False``: when a plain step raises :math:`\ln L` by less than ``tol``, or after
+``max_iter`` steps. ``model.n_iter`` counts the steps, three per cycle.
 
 Three things to know about the result:
 
@@ -367,12 +370,12 @@ Three things to know about the result:
   ``model.prior``, ``model.trans`` and ``model.obs`` are the model after it.
   ``HMM.evaluate(model).loglik`` is :math:`\ln L` of the returned model.
 * The stop rule looks at the rise of :math:`\ln L`, not at the distance to the maximum.
-* The accelerated and the plain fit do not always end at the same model. In 60 simulated
-  data sets with two states (2 bursts of 300, 3000 or 30000 photons, 20 sets each), the
-  accelerated fit ended more than 0.001 below the plain fit in :math:`\ln L` in 5 sets,
-  by up to 42, and with impossible photons (see above) in 6 sets. For the bursts of the
-  example above (82 bursts, 12169 photons) both ways gave the same :math:`\ln L` to four
-  decimals for one, two and three states. Compare the two when a result matters.
+* The accelerated and the plain fit can end at different models: at another local maximum,
+  or on a flat stretch where one step gains less than ``tol``. In 380 simulated sets with 2
+  to 4 states :math:`\ln L` of the accelerated fit was lower in 9, by 1.3 at most, and
+  higher in 11, by up to 7.8; it took 131 000 steps where the plain fit took 751 000.
+  Several start models (``n_restarts``) help against the first, a smaller ``tol`` against
+  the second.
 
 ``HMM.fit(n_states, n_restarts)`` runs ``optimize`` from ``n_restarts`` start models and
 returns the fit with the largest ``loglik``. Start model :math:`r` is
@@ -1356,8 +1359,8 @@ algorithmic choices, not from micro-optimising the reference's inner loops:
    Plain Baum-Welch converges linearly. tttrlib wraps the EM map in SQUAREM
    (Varadhan & Roland 2008, scheme S3 :cite:`varadhan2008simple`), a
    squared-extrapolation accelerator with a monotonicity safeguard. On the
-   benchmark above it reaches the *same* EM fixed point in far fewer
-   maps — 54 vs. 172 — which is the difference between
+   benchmark above it reached the *same* maximum in far fewer
+   maps — 47 vs. 176 — which is the difference between
    the 345 ms and 103 ms rows. This does not hold for every data set: see
    `The fit`_. ``H2MM_C`` has no equivalent.
 

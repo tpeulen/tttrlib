@@ -366,10 +366,13 @@ struct HmmStateSidecar {
  *     @f$ O(n_{slots} n^4) @f$ contraction @f$ \xi = \sum W \cdot \rho @f$ is
  *     done once in the serial reduction rather than per photon.
  *
- * Bursts are processed in parallel with OpenMP; each thread keeps thread-local
- * Baum-Welch accumulators (no false sharing) that are reduced serially.  EM is
- * accelerated with SQUAREM (Varadhan & Roland 2008, scheme S3), reaching the
- * identical EM fixed point in far fewer maps.
+ * Bursts are processed in parallel with ``std::thread``, one thread per processor
+ * core and at most one per burst; ``OMP_NUM_THREADS`` and ``TTTRLIB_NUM_THREADS``
+ * have no effect here.  Each thread keeps its own Baum-Welch accumulators (no false
+ * sharing) that are reduced serially.  EM is accelerated with SQUAREM (Varadhan &
+ * Roland 2008, scheme S3), which needs far fewer maps.  The likelihood of a hidden
+ * Markov model can have several maxima, and the accelerated and the plain fit can
+ * end at different ones from the same start: see ``optimize``.
  *
  * \warning **One molecule per burst is assumed, and violating it manufactures
  * exactly the signal this class exists to detect.**
@@ -543,12 +546,20 @@ public:
     /**
      * @brief Baum-Welch (EM) optimisation of an HMM model.
      * @param init Initial model (not modified).
-     * @param max_iter Maximum EM-map evaluations.
-     * @param tol Convergence threshold on the increment of the objective --
+     * @param max_iter Maximum EM-map evaluations; `n_iter` of the result is never larger.
+     * @param tol Convergence threshold (default 1e-7): the fit has converged when one plain
+     *        EM step raises the objective by less than this.  It is a limit on the rise, not
+     *        on the distance to the maximum.  The objective is
      *        the *penalised* one (`loglik + log p`) whenever restraints are
      *        supplied, since that is the quantity EM is climbing there.
      * @param min_trans Floor for off-diagonal transitions (keeps the chain irreducible).
-     * @param accelerate Use SQUAREM extrapolation (identical fixed point, fewer maps).
+     * @param accelerate Use SQUAREM extrapolation: fewer maps.  After every two plain EM
+     *        steps an extrapolated model is tried.  It is taken only when all its
+     *        probabilities are positive and the objective is not below that of the two
+     *        plain steps, so the objective never falls, and the stop rule is that of plain
+     *        EM.  From the same start the fit can still end at another model than plain
+     *        EM, higher or lower: at another local maximum, or on a flat stretch where a
+     *        step gains less than `tol`.  Compare several starts when it matters.
      * @param single_precision Approximate fast mode: run the A^Δt/ρ caches and the
      *        forward-backward hot loop in float32 to roughly halve their memory
      *        bandwidth (model parameters and Baum-Welch reductions stay double).

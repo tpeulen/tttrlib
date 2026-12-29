@@ -974,25 +974,36 @@ void unpack(
     obs.assign(v.begin() + n + n * n, v.end());
 }
 
-// SQUAREM extrapolates in raw R^n -> negative probabilities, rows off 1.
-// clamp, renormalise, re-floor, or the next E-step gets a non-model.
-std::vector<double> project(
-    const std::vector<double>& v, int n, int p, double min_trans
-) {
-    std::vector<double> prior(n), trans(n * n), obs(n * p);
-    for (int i = 0; i < n; ++i) prior[i] = std::max(0.0, v[i]);
-    for (int i = 0; i < n * n; ++i) trans[i] = std::max(0.0, v[n + i]);
-    for (int i = 0; i < n * p; ++i) obs[i] = std::max(0.0, v[n + n * n + i]);
-    row_normalize(prior, 1, n);
-    row_normalize(trans, n, n);
-    row_normalize(obs, n, p);
-    if (min_trans > 0.0) {
-        for (int i = 0; i < n; ++i)
-            for (int j = 0; j < n; ++j)
-                if (i != j && trans[i * n + j] < min_trans) trans[i * n + j] = min_trans;
-        row_normalize(trans, n, n);
+/*!
+ * The SQUAREM extrapolation theta - 2 a r + a^2 v = theta + 2 s r + s^2 v, s = -a.
+ *
+ * s = 1 is p2, the model after two plain EM steps. A larger s can put a probability at or
+ * below 0. Such a step is not cut off at 0: EM multiplies, so a probability of 0 stays 0, and
+ * the fit would end at the maximum of a model that lacks this entry. s goes half of the way
+ * back to 1 instead, until every probability is positive (the off-diagonal ones of the
+ * transition matrix: above min_trans). Entries that are at this limit in p2 keep their value.
+ *
+ * Returns false when no step longer than that of plain EM is left.
+ */
+bool extrapolate(const std::vector<double>& theta, const std::vector<double>& r,
+                 const std::vector<double>& v, const std::vector<double>& p2, double s,
+                 int n, double min_trans, std::vector<double>& out) {
+    out.resize(theta.size());
+    auto limit = [&](size_t i) {
+        const long long k = static_cast<long long>(i) - n;   // position in the transition matrix
+        return k >= 0 && k < 1LL * n * n && k % (n + 1) != 0 ? std::max(min_trans, 0.0) : 0.0;
+    };
+    for (; s > 1.01; s = 0.5 * (s + 1.0)) {
+        bool inside = true;
+        for (size_t i = 0; i < theta.size() && inside; ++i) {
+            const double low = limit(i);
+            if (p2[i] <= std::max(1e-11, 2.0 * low)) { out[i] = p2[i]; continue; }
+            out[i] = theta[i] + 2.0 * s * r[i] + s * s * v[i];
+            inside = out[i] > low;
+        }
+        if (inside) return true;
     }
-    return pack(prior, trans, obs);
+    return false;
 }
 
 }  // namespace
@@ -1094,6 +1105,8 @@ HmmModel HMM::optimize(
             if (!emission)
                 restraints->add_pseudocounts(new_obs, restraints->alpha_obs());
         }
+        const int n_bursts = std::max(1, get_n_bursts());
+        for (int i = 0; i < n; ++i) new_prior[i] /= n_bursts;
         row_normalize(new_prior, 1, n);
         row_normalize(new_trans, n, n);
         if (emission) {
@@ -1105,8 +1118,6 @@ HmmModel HMM::optimize(
             // solution a free M-step can reach and never leave.
             new_obs = emission->fit_counts(gamma_obs_acc);
         } else {
-        const int n_bursts = std::max(1, get_n_bursts());
-        for (int i = 0; i < n; ++i) new_prior[i] /= n_bursts;
             row_normalize(new_obs, n, p);
         }
         if (constraints) {
@@ -1173,7 +1184,8 @@ HmmModel HMM::optimize(
     if (!accelerate) {
         // ---- plain Baum-Welch ----
         double prev_obj = -std::numeric_limits<double>::infinity();
-        for (it = 1; it <= max_iter; ++it) {
+        while (it < max_iter) {
+            ++it;
             const double lp = penalty(prior, trans, obs);   // of the input model
             EMResult r = em_step(prior, trans, obs);
             // One map only evaluates the start: the answer is -infinity.
@@ -1209,68 +1221,73 @@ HmmModel HMM::optimize(
             require_possible(ll, pr, ob, start);
         };
 
+        // Every cycle: two plain EM steps theta -> p1 -> p2, then the extrapolated model.
+        // It is taken only when its objective is at least that of p2, so no cycle ends below
+        // two steps of plain EM. The fit ends when a plain step gains less than tol, the stop
+        // rule of plain EM. A map gives the next model and the objective of its input, so the
+        // map of the model that is taken is the first map of the next cycle.
         std::vector<double> theta = pack(prior, trans, obs);
-        double prev_obj = -std::numeric_limits<double>::infinity();
         int evals = 0;
-        while (evals < max_iter) {
-            double l0, o0;
-            std::vector<double> p1 = em_vec(theta, l0, o0);
+        double l0 = 0.0, o0 = 0.0;
+        std::vector<double> p1 = theta;
+        if (max_iter > 0) {
+            std::vector<double> next = em_vec(theta, l0, o0);
             ++evals;
-            if (l0 == IMPOSSIBLE && max_iter == 1) { last_ll = last_obj = l0; break; }
-            require_possible_vec(l0, theta, evals == 1);
-            if (evals >= max_iter) { theta = std::move(p1); last_ll = l0; last_obj = o0; break; }
-
-            std::vector<double> r(theta.size());
-            for (size_t i = 0; i < theta.size(); ++i) r[i] = p1[i] - theta[i];
+            last_ll = l0; last_obj = o0;
+            // One map only evaluates the start: the answer can be -infinity.
+            if (max_iter > 1) require_possible_vec(l0, theta, true);
+            if (l0 != IMPOSSIBLE) p1 = std::move(next);
+        }
+        std::vector<double> r(theta.size()), v(theta.size()), theta_e;
+        while (evals < max_iter) {
             double l1, o1;
             std::vector<double> p2 = em_vec(p1, l1, o1);
             ++evals;
             require_possible_vec(l1, p1, false);
-            std::vector<double> v(theta.size());
-            for (size_t i = 0; i < theta.size(); ++i) v[i] = (p2[i] - p1[i]) - r[i];
-
+            last_ll = l1; last_obj = o1;
             double rn = 0.0, vn = 0.0;
-            for (size_t i = 0; i < r.size(); ++i) { rn += r[i] * r[i]; vn += v[i] * v[i]; }
-            rn = std::sqrt(rn); vn = std::sqrt(vn);
-            if (vn < 1e-12 || rn < 1e-12) {
-                theta = std::move(p2); last_ll = l1; last_obj = o1;
-                if (o1 - prev_obj < tol) { converged = true; break; }
-                prev_obj = o1;
-                continue;
+            for (size_t i = 0; i < theta.size(); ++i) {
+                r[i] = p1[i] - theta[i];
+                v[i] = (p2[i] - p1[i]) - r[i];
+                rn += r[i] * r[i]; vn += v[i] * v[i];
             }
-            double a = -rn / vn;
-            if (a > -1.0) a = -1.0;
-            std::vector<double> theta_e_in(theta.size());
-            for (size_t i = 0; i < theta.size(); ++i)
-                theta_e_in[i] = theta[i] - 2.0 * a * r[i] + (a * a) * v[i];
-            std::vector<double> theta_e = project(theta_e_in, n, p, min_trans);
-            if (constraints) {
-                // the projection ignores pinned entries; restore them or an
-                // accepted extrapolation would silently break the constraint
-                std::vector<double> epr, etr, eob;
-                unpack(theta_e, n, p, epr, etr, eob);
-                HmmConstraints::impose(epr, 1, n, constraints->fixed_prior());
-                HmmConstraints::impose(etr, n, n, constraints->fixed_trans());
-                HmmConstraints::impose(eob, n, p, constraints->fixed_obs());
-                theta_e = pack(epr, etr, eob);
-            }
-            if (evals >= max_iter) { theta = std::move(p2); last_ll = l1; last_obj = o1; break; }
+            if (o1 - o0 < tol) { p1 = std::move(p2); converged = true; break; }
+            if (evals >= max_iter) { p1 = std::move(p2); break; }
+
             double l2, o2;
-            std::vector<double> p3 = em_vec(theta_e, l2, o2);
+            std::vector<double> p3 = em_vec(p2, l2, o2);
             ++evals;
-            // Accept the extrapolation only if it improves the PENALISED
-            // objective: comparing marginal likelihoods here would accept steps
-            // that lower the posterior and reject ones that raise it.  The
-            // projection sets negative probabilities to 0, so the extrapolated
-            // model can be one that no longer explains every burst: its -infinity
-            // is rejected here and the fit goes on from p2.
-            double cur_obj;
-            if (!std::isfinite(o2) || o2 < o1) { theta = std::move(p2); last_ll = l1; cur_obj = o1; }
-            else { theta = std::move(p3); last_ll = l2; cur_obj = o2; }
-            last_obj = cur_obj;
-            if (cur_obj - prev_obj < tol && evals > 2) { converged = true; break; }
-            prev_obj = cur_obj;
+            require_possible_vec(l2, p2, false);
+            const std::vector<double> start = std::move(theta);
+            theta = std::move(p2); p1 = std::move(p3);
+            o0 = o2;
+            last_ll = l2; last_obj = o2;
+            if (o2 - o1 < tol) { converged = true; break; }
+            if (evals >= max_iter) break;
+
+            const double s = vn > 0.0 ? std::sqrt(rn / vn) : 1.0;
+            if (!extrapolate(start, r, v, theta, s, n, min_trans, theta_e)) continue;
+            std::vector<double> pr, tr, ob;
+            unpack(theta_e, n, p, pr, tr, ob);
+            row_normalize(pr, 1, n);
+            row_normalize(tr, n, n);
+            row_normalize(ob, n, p);
+            if (constraints) {   // pinned entries do not move in EM; keep them exact here too
+                HmmConstraints::impose(pr, 1, n, constraints->fixed_prior());
+                HmmConstraints::impose(tr, n, n, constraints->fixed_trans());
+                HmmConstraints::impose(ob, n, p, constraints->fixed_obs());
+            }
+            theta_e = pack(pr, tr, ob);
+            double le, oe;
+            std::vector<double> pe = em_vec(theta_e, le, oe);
+            ++evals;
+            if (std::isfinite(oe) && oe >= o2) {
+                theta = theta_e; p1 = std::move(pe);
+                o0 = oe;
+                last_ll = le; last_obj = oe;
+            }
         }
+        theta = std::move(p1);
         it = evals;
         unpack(theta, n, p, prior, trans, obs);
     }
@@ -2055,7 +2072,7 @@ bool register_hmm_descriptor() {
       "properties": {
         "n_states": {"type": "integer", "default": 2, "minimum": 1},
         "max_iter": {"type": "integer", "default": 500, "minimum": 1},
-        "tolerance": {"type": "number", "default": 1e-8, "minimum": 0.0},
+        "tolerance": {"type": "number", "default": 1e-7, "minimum": 0.0},
         "decoder": {"type": "string", "enum": ["viterbi", "jitter", "ffbs"], "default": "viterbi"}
       }
     })JSON";
