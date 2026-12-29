@@ -318,6 +318,14 @@ inline void histogram_parallel_fill(double* hist, int n_cells,
 }
 
 
+/// @brief A histogram over one or more axes, counted from a table of values with one row per point.
+///
+/// In Python the class is doubleHistogram: values and counts are float64. Make one with
+/// doubleHistogram(), give every column of the table an axis with
+/// set_axis(column, name, begin, end, n_bins, "lin"), count with update(data), where data has
+/// the shape (points, axes), and read the counts with get_histogram(). Every update() starts
+/// from zero. A point is counted only when it is inside every axis; a value up to one bin width
+/// below the begin of a "lin" axis counts as inside and falls into the first bin.
 template<class T>
 class Histogram {
 
@@ -334,6 +342,16 @@ private:
 
 public:
 
+    /// @brief Count the rows of a table into the histogram, starting from zero.
+    ///
+    /// Each row is one point; the value in a column is binned by the axis set for that column.
+    /// The table must have exactly one column per axis, and the axes must be set for the columns
+    /// 0, 1, 2, ...: the value of a point is read at row * (number of axes) + column. The bin
+    /// edges of all axes are computed again before counting. In Python the call is update(data)
+    /// with a float64 array of shape (points, axes).
+    /// @param data the table of values, row after row (each column in the unit of its axis)
+    /// @param n_rows_data number of points (rows); in Python taken from the array
+    /// @param n_cols_data number of columns; in Python taken from the array; not used
     void update(T *data, int n_rows_data, int n_cols_data){
         int axis_index;
         int global_bin_idx;
@@ -395,15 +413,17 @@ public:
         }
     }
 
-    /**
-     * @brief Gets the histogram as a raw pointer and size.
-     * 
-     * Allocates a copy of the internal data that Python can safely own and free.
-     * The SWIG typemap will call free() on this pointer when the numpy array is garbage collected.
-     *
-     * @param hist Pointer to receive the data pointer (T*)
-     * @param dim Pointer to receive the number of elements
-     */
+    /// @brief The counts of the last update().
+    ///
+    /// In Python the call takes no argument and returns a new float64 array with one count per
+    /// bin: (bins of axis 0) * (bins of axis 1) * ... values. The array is flat and the last
+    /// axis runs fastest, so reshape(bins of axis 0, bins of axis 1, ...) gives the counts by
+    /// axis. Before the first update() there are no counts, and in Python the call raises an
+    /// error.
+    /// @param hist (C++) receives a copy of the counts, made with malloc; the caller frees it.
+    ///        Before the first update() it receives a null pointer
+    /// @param dim (C++) receives the number of bins; 0 before the first update()
+    /// @return in Python: array of counts, one per bin
     void get_histogram(T** hist, int* dim){
         if (histogram == nullptr || n_total_bins <= 0) {
             *hist = nullptr;
@@ -419,10 +439,26 @@ public:
         *dim = n_total_bins;
     }
 
+    /// @brief Set the axis that bins one column of the table, from an axis object.
+    ///
+    /// The axis replaces the one the column had. The counts change with the next update().
+    /// @param data_column index of the column of the table (starts at 0)
+    /// @param new_axis the axis; the histogram keeps a copy
     void set_axis(size_t data_column, HistogramAxis<T> &new_axis){
         axes[data_column] = new_axis;
     }
 
+    /// @brief Set the axis that bins one column of the table, from its range and number of bins.
+    ///
+    /// The axis replaces the one the column had. The counts change with the next update().
+    /// @param data_column index of the column of the table (starts at 0)
+    /// @param name label of the axis
+    /// @param begin lower end of the axis (in the unit of the column); if begin is above end,
+    ///        the two are swapped
+    /// @param end upper end of the axis (in the unit of the column)
+    /// @param n_bins number of bins
+    /// @param axis_type "lin" for bins of equal width, or "log10"; see HistogramAxis for what
+    ///        "log10" computes
     void set_axis(
             size_t data_column,
             std::string name,
@@ -433,21 +469,15 @@ public:
         set_axis(data_column, new_axis);
     }
 
-    /*!
-     * \brief The axis on `axis_index`, or a default-constructed one if there is
-     * none there.
-     *
-     * `const` is the load-bearing part, not the `find`. `axes` is a
-     * `std::map`, and this used to be `return axes[axis_index];` on a
-     * non-const map -- where `operator[]` INSERTS a default-constructed axis
-     * for a key that is absent. Reading an axis that did not exist therefore
-     * created one and left it in the map, and `axes.size()` is the axis count
-     * that `getAxisDimensions()` reports and `update()` iterates, so a phantom
-     * axis changed the shape of the next histogram (BUGS 2026-08-11).
-     *
-     * A const map has no inserting `operator[]`, so the compiler now rejects
-     * that line -- and the next one like it, which is the point.
-     */
+    /// @brief A copy of the axis that bins one column of the table.
+    ///
+    /// Reading an axis does not change the histogram. For a column without an axis the call
+    /// returns an axis that is not set up, and adds none. The method is const on purpose: a
+    /// lookup with `axes[axis_index]` adds an axis for a column that has none, and the next
+    /// update() then counts with one axis more.
+    /// @param axis_index index of the column of the table (starts at 0)
+    /// @return the axis of the column (in Python a doubleAxis); a change of the returned axis
+    ///         does not reach the histogram, give it back with set_axis
     HistogramAxis<T> get_axis(size_t axis_index) const {
         const auto it = axes.find(axis_index);
         return it != axes.end() ? it->second : HistogramAxis<T>();
@@ -465,9 +495,46 @@ public:
 };
 
 
+/// @brief Count how often each whole number occurs in an array.
+///
+/// For every value v of `data` with 0 <= v < n_bins the entry bins[v] is raised by one. Other
+/// values are skipped. The counts are added to what `bins` holds: start with zeros for a plain
+/// count. In Python the call is bincount1D(bincount_data, bincount_out) with two int32 arrays;
+/// the second is changed in place.
+/// @param data the values to count
+/// @param n_data number of values; in Python taken from the array
+/// @param bins the counts, entry v for the value v; added to, not cleared
+/// @param n_bins number of entries of bins; in Python taken from the array
 void bincount1D(int *data, int n_data, int *bins, int n_bins);
 
 
+/// @brief Count values into the bins of one axis, or add a weight per value.
+///
+/// The counts are added to `hist`, which is not cleared first. With the axis_type "lin" or
+/// "log10" only the first and the last entry of bin_edges are used: the axis has n_bins bins of
+/// equal width, bin i starts at first + i * (last - first) / (n_bins - 1), and the last bin
+/// starts at the last entry. For "log10" the same holds for the logarithm of the values, and
+/// values that are not above zero are skipped. With any other axis_type the entries are searched:
+/// they are the edges of n_bins - 1 bins, bin i is [bin_edges[i], bin_edges[i+1]), and the last
+/// bin includes its upper edge. Values outside the axis are skipped.
+/// In Python the functions are histogram1D_double (float64 values and edges) and histogram1D_int
+/// (int32 values and edges), called as histogram1D_double(data, weights, bin_edges, hist,
+/// axis_type, use_weights): the lengths come from the arrays. `hist` must be a C-contiguous
+/// float64 array, it is changed in place; a list or an array of another type is copied first
+/// and the counts are lost.
+/// @param data the values (in the unit of the axis)
+/// @param n_data number of values
+/// @param weights one weight per value. Read only when use_weights is true; it must then have
+///        at least n_data entries
+/// @param n_weights number of weights; not checked
+/// @param bin_edges bin starts or bin edges in ascending order (in the unit of the values)
+/// @param n_bins number of entries of bin_edges, at least 2
+/// @param hist the counts or summed weights, one entry per bin; added to
+/// @param n_hist number of entries of hist; bins beyond it are not filled
+/// @param axis_type "lin", "log10", or any other text for edges that are searched
+/// @param use_weights if true, weights[i] is added for value i; if false, 1 is added
+/// @param n_threads_requested 0: the function decides (more than one thread from 200000 values
+///        on); 1: one thread; a larger number: that many threads
 template<typename T>
 void histogram1D(
         T *data, int n_data,
@@ -519,34 +586,39 @@ void histogram1D(
 }
 
 
-/*!
- * \brief Two-dimensional histogram of paired values.
- *
- * Each axis is binned by the same HistogramBinning that histogram1D uses, so
- * the two cannot drift apart. The axes are independent:
- * the two may use different bin counts and different axis types, so a
- * lifetime-versus-intensity plot can be linear in one and logarithmic in the
- * other without the caller pre-transforming anything.
- *
- * The output is row-major with x as the slow axis, i.e. `hist[i * n_bins_y + j]`
- * is the count for x-bin i and y-bin j. That is what numpy reshapes to
- * `(n_bins_x, n_bins_y)` without a copy.
- *
- * Pairs are dropped when EITHER coordinate falls outside its axis. Clamping
- * them to the edge bins instead would pile everything outside the range onto
- * the border, which reads as structure that is not in the data.
- *
- * @tparam T value type of the two data arrays
- * @param data_x, n_data_x first coordinate of each pair
- * @param data_y, n_data_y second coordinate; must be the same length as data_x
- * @param weights, n_weights per-pair weights, used only when use_weights is true
- * @param bin_edges_x, n_bins_x bin edges of the x axis, in ascending order
- * @param bin_edges_y, n_bins_y bin edges of the y axis, in ascending order
- * @param hist, n_hist output, n_bins_x * n_bins_y entries, added to (not cleared)
- * @param axis_type_x, axis_type_y "lin", "log10", or anything else for a search
- *        over arbitrary edges
- * @param use_weights add weights[i] instead of 1
- */
+/// @brief Count pairs of values into the bins of two axes, or add a weight per pair.
+///
+/// Each axis is binned as in histogram1D; the two axes may have different numbers of bins and
+/// different axis types, so one can be linear and the other logarithmic. The counts are added
+/// to `hist`, which is not cleared first: entry i * n_bins_y + j holds x bin i and y bin j, so
+/// in Python hist.reshape(n_bins_x, n_bins_y) gives the counts by axis. A pair is skipped when
+/// one of its two values is outside its axis; it is not put into a bin at the border. Only as
+/// many pairs are read as the shorter of the two data arrays has. Nothing is counted when
+/// hist has fewer than n_bins_x * n_bins_y entries.
+/// In Python the functions are histogram2D_double (float64 values and edges) and
+/// histogram2D_int (int32 values and edges), called as histogram2D_double(data_x, data_y,
+/// weights, bin_edges_x, bin_edges_y, hist, axis_type_x, axis_type_y, use_weights): the lengths
+/// come from the arrays. `hist` must be a C-contiguous float64 array, it is changed in place; a
+/// list or an array of another type is copied first and the counts are lost.
+/// @tparam T type of the values and of the bin edges
+/// @param data_x first value of each pair (in the unit of the x axis)
+/// @param n_data_x number of x values
+/// @param data_y second value of each pair (in the unit of the y axis)
+/// @param n_data_y number of y values
+/// @param weights one weight per pair; read only when use_weights is true
+/// @param n_weights number of weights. With fewer weights than pairs, a pair without a weight
+///        counts as 1; when a large histogram is filled with threads, all pairs then count as 1
+/// @param bin_edges_x bin starts or bin edges of the x axis in ascending order
+/// @param n_bins_x number of entries of bin_edges_x
+/// @param bin_edges_y bin starts or bin edges of the y axis in ascending order
+/// @param n_bins_y number of entries of bin_edges_y
+/// @param hist the counts or summed weights, n_bins_x * n_bins_y entries; added to
+/// @param n_hist number of entries of hist
+/// @param axis_type_x "lin", "log10", or any other text for edges that are searched
+/// @param axis_type_y the same for the y axis
+/// @param use_weights if true, weights[i] is added for pair i; if false, 1 is added
+/// @param n_threads_requested 0: the function decides (more than one thread from 200000 pairs
+///        on); 1: one thread; a larger number: that many threads
 template<typename T>
 void histogram2D(
         T *data_x, int n_data_x,
@@ -611,19 +683,30 @@ void histogram2D(
 
 
 
-/*!
- * \brief histogram1D over a range, without materialising the bin edges.
- *
- * A caller that has "64 bins from 0 to 100" -- which is what a plotting front
- * end has -- should not have to build and pass a 64-element array to say so.
- * The edges are implied, and for a logarithmic axis they are geometric.
- *
- * The bins match the edge-array form exactly: bin i starts at
- * `lo + i * (hi - lo) / (n_bins - 1)`, so the two can be mixed without a shift.
- *
- * \param lo, hi first and last bin start
- * \param log geometric rather than linear spacing
- */
+/// @brief histogram1D for bins given by a range: n_bins bins of equal width, the first starts
+/// at lo and the last starts at hi.
+///
+/// No array of bin edges is needed. Bin i starts at lo + i * (hi - lo) / (n_bins - 1); with
+/// log = true the same holds for the logarithm of the values. These are the bins histogram1D
+/// makes from the n_bins entries that make_bin_edges writes for the same lo and hi, so the two
+/// forms can be mixed. The counts are added to `hist`, which is not cleared first.
+/// In Python: histogram1D_range_double(data, weights, lo, hi, n_bins, hist, log, use_weights)
+/// with float64 arrays. `hist` must be a C-contiguous float64 array, it is changed in place; a
+/// list or an array of another type is copied first and the counts are lost.
+/// @param data the values
+/// @param n_data number of values
+/// @param weights one weight per value. Read only when use_weights is true; it must then have
+///        at least n_data entries
+/// @param n_weights number of weights; not checked
+/// @param lo start of the first bin (in the unit of the values)
+/// @param hi start of the last bin (in the unit of the values)
+/// @param n_bins number of bins, at least 2
+/// @param hist the counts or summed weights, one entry per bin; added to
+/// @param n_hist number of entries of hist; bins beyond it are not filled
+/// @param log if true, the bins have equal width in the logarithm; lo and hi must be above zero
+/// @param use_weights if true, weights[i] is added for value i; if false, 1 is added
+/// @param n_threads_requested 0: the function decides (more than one thread from 200000 values
+///        on); 1: one thread; a larger number: that many threads
 template<typename T>
 void histogram1D_range(
         T *data, int n_data,
@@ -642,11 +725,38 @@ void histogram1D_range(
 }
 
 
-/*!
- * \brief histogram2D over two ranges, without materialising the bin edges.
- *
- * \see histogram1D_range
- */
+/// @brief histogram2D for bins given by two ranges: on each axis bins of equal width, the first
+/// starts at lo and the last starts at hi.
+///
+/// No arrays of bin edges are needed. On the x axis bin i starts at
+/// lo_x + i * (hi_x - lo_x) / (n_bins_x - 1), with log_x = true the same holds for the logarithm
+/// of the values; the y axis likewise. The counts are added to `hist`, which is not cleared
+/// first: entry i * n_bins_y + j holds x bin i and y bin j. A pair with a value outside its
+/// axis is skipped. Nothing is counted when hist has fewer than n_bins_x * n_bins_y entries.
+/// In Python: histogram2D_range_double(data_x, data_y, weights, lo_x, hi_x, n_bins_x, lo_y,
+/// hi_y, n_bins_y, hist, log_x, log_y, use_weights) with float64 arrays. `hist` must be a
+/// C-contiguous float64 array, it is changed in place; a list or an array of another type is
+/// copied first and the counts are lost.
+/// @param data_x first value of each pair
+/// @param n_data_x number of x values
+/// @param data_y second value of each pair
+/// @param n_data_y number of y values; only as many pairs are read as the shorter array has
+/// @param weights one weight per pair; read only when use_weights is true
+/// @param n_weights number of weights; see histogram2D for fewer weights than pairs
+/// @param lo_x start of the first x bin (in the unit of data_x)
+/// @param hi_x start of the last x bin (in the unit of data_x)
+/// @param n_bins_x number of x bins, at least 2
+/// @param lo_y start of the first y bin (in the unit of data_y)
+/// @param hi_y start of the last y bin (in the unit of data_y)
+/// @param n_bins_y number of y bins, at least 2
+/// @param hist the counts or summed weights, n_bins_x * n_bins_y entries; added to
+/// @param n_hist number of entries of hist
+/// @param log_x if true, the x bins have equal width in the logarithm; lo_x and hi_x must be
+///        above zero
+/// @param log_y the same for the y axis
+/// @param use_weights if true, weights[i] is added for pair i; if false, 1 is added
+/// @param n_threads_requested 0: the function decides (more than one thread from 200000 pairs
+///        on); 1: one thread; a larger number: that many threads
 template<typename T>
 void histogram2D_range(
         T *data_x, int n_data_x,
