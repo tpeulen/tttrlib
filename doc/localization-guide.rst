@@ -114,8 +114,9 @@ count adds :math:`2 M_i / n`. It is near 1 when the model describes the image.
 ``ImageLocalizer(model=1)`` and ``model=2`` fit two and three Gaussians with their own
 centres and amplitudes and one :math:`\sigma`, :math:`\varepsilon` and :math:`b`. Their
 parameters are ``parameters[6:9]`` and ``parameters[9:12]``, each as (x, y, amplitude).
-These fits need all 18 start values in ``initial``. The image from
-``return_model=True`` holds the first Gaussian only.
+Without ``initial`` each further Gaussian starts at the brightest pixel that lies more
+than two widths from the centres before it. The image from ``return_model=True`` holds
+all Gaussians.
 
 Precision
 ~~~~~~~~~

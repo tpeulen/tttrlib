@@ -171,6 +171,10 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: `ImageLocalizer(model=1)` and `model=2`, two and three Gaussians.** Without `initial` the second and the
+  third Gaussian started at (0, 0) with no amplitude and stayed there; each one starts at the brightest pixel more
+  than two widths away from the centres before it now. The image from `return_model=True` held the first Gaussian
+  only (45.7 counts off in one image); it holds all of them.
 - **Fixed: the localisation says whether its fit converged, and `chi2` is the Poisson deviance.** `fit2DGaussian`
   returned 1 after every fit, so `GaussianFitResult.success` was always `True`. It returns 1 when the minimiser
   converged (`parameters[12]` is 1, 2 or 4) and 0 when 1000 iterations were not enough or the score was not finite

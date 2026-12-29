@@ -193,6 +193,22 @@ def _prepare_parameters(
         params[3] = max(float(min(image.shape)) / 6.0, 1.0)
         params[4] = 1.0
         params[5] = float(np.min(image))
+        # Two or three Gaussians (model 1 or 2): each further one starts at the brightest
+        # pixel that lies more than two widths from the centres chosen before it. A
+        # Gaussian that starts with the amplitude 0 would never move.
+        if int(model) > 0:
+            rows_idx, cols_idx = np.indices(image.shape)
+            above = image.astype(np.float64) - params[5]
+            reach = (2.0 * params[3]) ** 2
+            taken = (cols_idx - params[0]) ** 2 + (rows_idx - params[1]) ** 2 <= reach
+            for k in range(min(int(model), 2)):
+                if taken.all():
+                    break
+                y_k, x_k = np.unravel_index(np.argmax(np.where(taken, -np.inf, above)), image.shape)
+                params[6 + 3 * k] = float(x_k)
+                params[7 + 3 * k] = float(y_k)
+                params[8 + 3 * k] = above[y_k, x_k] if above[y_k, x_k] > 0 else 0.5 * params[2]
+                taken |= (cols_idx - x_k) ** 2 + (rows_idx - y_k) ** 2 <= reach
     else:
         if len(base) != 18:
             raise ValueError("Initial parameter sequence must contain 18 elements")
@@ -417,8 +433,19 @@ class ImageLocalizer:
         rows, cols = map(int, shape)
         
         # Use the NumPy-friendly model generation method
-        model_array = self._impl.model2DGaussian_array(params_vec, rows, cols)
-        return np.asarray(model_array, dtype=np.float64)
+        model_array = np.asarray(
+            self._impl.model2DGaussian_array(params_vec, rows, cols), dtype=np.float64)
+        # parameters[16] says how many Gaussians the fit had: 0 one, 1 two, 2 three. The
+        # further ones have their own centre and amplitude in parameters[6:9] and [9:12]
+        # and share the width, the ellipticity and the background of the first.
+        for k in range(min(max(int(parameters[16]), 0), 2)):
+            further = np.asarray(parameters, dtype=np.float64).copy()
+            further[0:3] = further[6 + 3 * k:9 + 3 * k]
+            further[5] = 0.0
+            model_array = model_array + np.asarray(
+                self._impl.model2DGaussian_array(
+                    _vector_double_from_sequence(further), rows, cols), dtype=np.float64)
+        return model_array
     
     def fit_numpy(
         self,
