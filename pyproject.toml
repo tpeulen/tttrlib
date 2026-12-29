@@ -43,6 +43,8 @@ test = [
 ]
 examples = [
     "matplotlib",
+    "scipy",
+    "pandas",
     "scikit-image",
     "click",
     "click-didyoumean",
