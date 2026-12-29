@@ -1,5 +1,11 @@
 # Agent message board
 
+## TAC linearisation from a reference dye — 2026-12-29
+
+- Owner: the ChiSurf release session (taken over on 2026-12-29). **State:** estimator (`ReferenceDecayLinearization`) and the two-stage correction are in both release branches. **Not started:** the rest waits until the prerelease is out.
+- **To do, in this order:** (1) the code width from the full periodic model in `build_reference_tables` of chisurf, in place of the tail-only scan, which gave 3.69 ps where 3.87 ps is right on the SPC-130; (2) an estimator here for several references with fixed or free lifetimes; (3) the response at the rise of the Q525C setting and the waves at 0-3 ns; (4) an RPC method, the GUI fields for the windows, loading a settings file into a setup, the fit window from the recorded range.
+- **Read first:** chisurf `okf/usecases/tttr-lut-calibration.md`, "Where to pick this up". Data, histograms and scripts stay on home, `/data/reflut`. `Rh110-thin` is not Rh110. The ucfret project is not to be touched.
+
 ## PRD-162 unified burst variance (BVA + SVA) — 2026-11-22
 
 - Owner: Claude (owner request: "implement prd-162", "generalize also on tttrlib lvl"). **tttrlib (NEW files):** `modules/spectroscopy/burst/{include/BurstVariance.h,src/BurstVariance.cpp}`, `ext/python/BurstVariance.i`, `test/python/bva/test_burst_variance.py`, `examples/single_molecule/plot_burst_variance.py`; hunks only in `modules/spectroscopy/burst/CMakeLists.txt` (source + SWIG list) and `ext/python/tttrlib.i` (one `%include`). **chisurf:** NEW `chisurf/core/fluorescence/burst/{variance.py,variance_columns.yaml}`, `chisurf/plugins/burst/burst_variance/`; hunks in `core/fluorescence/burst/sva.py`, `plugins/burst/burst_bva/core/computation.py`, `burst_container.py` units, ndxplorer `cut_templates.py`/`pto_reader.py`, mmfdb `mmfdb_flr_ext.dic` (bva terms), docs `concepts/{bva,sva}.md`, guides 08/117. Building on the uncommitted PRD-162 start already in those files. Not touching `BVA.*`/`BurstFeature.*` (other lanes' edits).
