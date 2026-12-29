@@ -10,6 +10,43 @@ namespace tttrlib {};
 // and the element-by-element marshalling the example writers ran into.
 %apply(double* IN_ARRAY2, int DIM1, int DIM2) {(const double* blind_irf_data, int blind_irf_n_bins, int blind_irf_n_channels)}
 %apply(double** ARGOUTVIEWM_ARRAY2, int* DIM1, int* DIM2) {(double** blind_irf_out, int* blind_irf_dim1, int* blind_irf_dim2)}
+%feature("docstring") blind_irf_estimate_array "
+Estimate the instrument response function (IRF) from measured fluorescence decays
+alone, without a scatter measurement.
+
+The tail of every decay is fitted with A * exp(-k t) + C: one decay rate k for all
+channels, an amplitude A and a constant background C for each channel. C is
+subtracted, and the decay is deconvolved (Richardson-Lucy) with the exponential of
+the rate k. What is left is the IRF. The decay is taken as periodic: what leaves the
+end of the time axis comes back at its start. At the end the median of the last
+values of the estimate is subtracted and values below 0 are set to 0.
+
+The IRF stays at its place on the time axis of the data. It is not scaled to the
+sum 1: its sum is about the number of counts of the decay above the background.
+
+Parameters
+----------
+* `blind_irf_data` :
+    the decays, a float64 array of the shape (time bins, detection channels): one
+    column for each decay
+* `dt` :
+    width of a time bin (any unit of time). Default: 1.0
+* `rl_iterations` :
+    number of Richardson-Lucy iterations. Default: 500
+* `regularization` :
+    a median filter smooths the estimate after every iteration when this value is
+    above 1; its window is 2 * (regularization // 2) + 1 bins. 0 or 1: no filter.
+    Default: 3
+* `sg_window` :
+    window of the Savitzky-Golay derivative that finds the start and the end of the
+    decay (bins); an odd number. Default: 11
+* `sg_order` :
+    order of the polynomial of the Savitzky-Golay derivative. Default: 3
+
+Returns
+-------
+float64 array of the same shape as the data: the IRF of every channel in its column.
+";
 %inline %{
 void blind_irf_estimate_array(
         const double* blind_irf_data, int blind_irf_n_bins, int blind_irf_n_channels,
