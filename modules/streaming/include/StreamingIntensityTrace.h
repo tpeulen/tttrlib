@@ -79,8 +79,8 @@ public:
     /// @brief Adds one photon to the bin of its macro time.
     ///
     /// The index of the bin is macro_time / clocks_per_bin(), rounded down. Bins between the last bin
-    /// and this one are filled with 0. A photon older than the oldest bin that is kept raises an
-    /// error. In Python the weight may be left out.
+    /// and this one are filled with 0; with set_max_bins() only those that are kept. A photon older
+    /// than the oldest bin that is kept raises an error. In Python the weight may be left out.
     /// @param macro_time macro time of the photon (clock ticks)
     /// @param weight value that is added to the bin; default 1.0
     void push_photon(uint64_t macro_time, double weight = 1.0) {
@@ -89,8 +89,17 @@ public:
             first_bin_ = bin;
             counts_.push_back(weight);
         } else if (bin >= first_bin_ + static_cast<int64_t>(counts_.size())) {
-            // Zero-fill the bins the stream was silent through, then this one.
-            counts_.resize(static_cast<size_t>(bin - first_bin_), 0.0);
+            const int64_t gap = bin - first_bin_ - static_cast<int64_t>(counts_.size());
+            if (max_bins_ > 0 && gap >= static_cast<int64_t>(max_bins_)) {
+                // The stream was silent for longer than the bins that are kept: none of
+                // the bins before this photon stays. Start with the empty bins before it,
+                // and do not fill every bin of the gap first.
+                counts_.assign(max_bins_ - 1, 0.0);
+                first_bin_ = bin - static_cast<int64_t>(max_bins_ - 1);
+            } else {
+                // Zero-fill the bins the stream was silent through, then this one.
+                counts_.resize(static_cast<size_t>(bin - first_bin_), 0.0);
+            }
             counts_.push_back(weight);
         } else if (bin >= first_bin_) {
             counts_[static_cast<size_t>(bin - first_bin_)] += weight;

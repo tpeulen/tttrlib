@@ -851,6 +851,13 @@ private:
         if (trace_ticks_) {
             const int64_t bin = static_cast<int64_t>(p.macro / trace_ticks_);
             if (trace_.empty()) trace_first_ = bin;
+            // A gap longer than the trace that is kept leaves none of its bins: start with
+            // the empty bins before this photon, and do not fill every bin of the gap first.
+            if (trace_max_ > 0 &&
+                bin - trace_first_ - static_cast<int64_t>(trace_.size()) >= static_cast<int64_t>(trace_max_)) {
+                trace_.clear();
+                trace_first_ = bin - static_cast<int64_t>(trace_max_ - 1);
+            }
             while (trace_first_ + static_cast<int64_t>(trace_.size()) <= bin)
                 trace_.push_back(std::vector<double>(n_streams(), 0.0));
             while (static_cast<int>(trace_.size()) > trace_max_) { trace_.pop_front(); trace_first_++; }

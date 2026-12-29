@@ -171,6 +171,11 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: a pause in the photon stream does not fill the memory of a rolling intensity trace.**
+  `StreamingIntensityTrace` with `set_max_bins(m)` and the trace of `StreamingBurstAnalyzer` (`set_trace(width, m)`)
+  filled every bin of the pause before they cut the trace to m bins: a pause of 5e7 bins took 400 MB (the analyzer:
+  267 MB for 5e6 bins). After a pause of m bins or more the trace starts anew with the m - 1 empty bins before the
+  next photon, which is what it held before. A trace that keeps every bin is not changed.
 - **Fixed: `StreamingBurstDetector.set_window_photons` and `set_window_time` keep the old value when they refuse a
   new one.** The value was stored before it was checked: after a refused `set_window_photons(0)` the next photon
   stopped the program with a division by zero.
