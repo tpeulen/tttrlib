@@ -155,3 +155,18 @@ def test_phasor_of_no_photons_is_not_a_nan():
     g, s, n = np.asarray(ph.get_phasor(), dtype=float)
     assert n == 0
     assert np.isfinite(g) and np.isfinite(s)
+
+
+def test_phasor_leaves_out_photons_outside_the_micro_time_axis():
+    """As the decay histogram does; `n_microtime_bins` had no effect."""
+    inside, outside = np.array([0, 3, 7, 15]), np.array([16, 100, 4095])
+    freq = 1.0 / 16 / 1e6
+    ph = tttrlib.StreamingPhasor(freq, 16, 1.0)
+    ph.push_np(np.concatenate([outside, inside]))
+    ph.push_photon(16)
+    g, s, n = ph.get_phasor()
+    z = np.exp(2j * np.pi * inside / 16).mean()
+    assert (n, ph.count(), ph.n_bins()) == (4, 4, 16)
+    np.testing.assert_allclose([g, s], [z.real, z.imag], atol=1e-14)
+    with pytest.raises(Exception, match="n_microtime_bins"):
+        tttrlib.StreamingPhasor(freq, 0, 1.0)

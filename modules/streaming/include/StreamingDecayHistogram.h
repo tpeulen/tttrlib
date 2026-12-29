@@ -11,6 +11,7 @@
 #include <vector>
 #include <cmath>
 #include <algorithm>
+#include <stdexcept>
 
 namespace tttrlib {
 
@@ -143,6 +144,8 @@ class StreamingPhasor {
 public:
     StreamingPhasor(double frequency_MHz, int n_microtime_bins, double microtime_resolution)
         : n_bins_(n_microtime_bins) {
+        if (n_microtime_bins < 1)
+            throw std::invalid_argument("StreamingPhasor: n_microtime_bins must be > 0");
         // angular frequency × time-resolution = phase per microtime bin
         double omega = 2.0 * 3.14159265358979323846 * frequency_MHz * 1e6;
         double dt = microtime_resolution;
@@ -154,10 +157,12 @@ public:
     /// The phase of a photon is 2 pi x f x t. f is the frequency of the constructor (given in MHz) and
     /// t the micro time x the micro time resolution of the constructor (seconds per micro time
     /// channel). The photon adds weight x cos(phase) to g and weight x sin(phase) to s. In Python the
-    /// weight may be left out.
+    /// weight may be left out. A photon with a micro time of n_bins() or more lies outside the micro
+    /// time axis: it is ignored and not counted, as in StreamingDecayHistogram.
     /// @param microtime micro time of the photon (micro time channels)
     /// @param weight weight of the photon; default 1.0. g and s are divided by the sum of the weights
     void push_photon(uint16_t microtime, double weight = 1.0) {
+        if (microtime >= n_bins_) return;
         double phase = static_cast<double>(microtime) * phase_per_bin_;
         g_sum_ += weight * std::cos(phase);
         s_sum_ += weight * std::sin(phase);
@@ -195,7 +200,12 @@ public:
     /// @brief The s coordinate of the phasor: the sum of weight x sin(phase) over the sum of the weights.
     /// @return s (no unit); 0 before the first photon and when the weights add up to 0
     double s() const { return weight_sum_ != 0.0 ? s_sum_ / weight_sum_ : 0.0; }
+    /// @brief Number of photons in the phasor; photons outside the micro time axis are not counted.
+    /// @return number of photons
     long long count() const { return count_; }
+    /// @brief Number of channels of the micro time axis, as given to the constructor.
+    /// @return number of channels
+    int n_bins() const { return n_bins_; }
 
 private:
     int n_bins_;
