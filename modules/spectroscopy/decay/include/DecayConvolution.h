@@ -382,11 +382,17 @@ void convolve_spectrum_ad(T *fit, const T *x, const L *lamp, int numexp, int end
     for (int i = 0; i < end; i++) fit[i] = T(0.0);
     for (int k = 0; k < numexp; k += FCONV_AD_BLOCK) {
         const int left = numexp - k;
-        if (left == 1)
-            convolve_exponentials<1>(fit, x + 2 * k, light.data(), 1, end, pulses, dt);
-        else
-            convolve_exponentials<FCONV_AD_BLOCK>(fit, x + 2 * k, light.data(), left, end, pulses,
-                                                  dt);
+        // As many lanes as lifetimes for the fits with one to four: a compiler that does not
+        // make vector instructions of the lanes calculates the empty ones, too.
+        const T *some = x + 2 * k;
+        switch (left) {
+            case 1: convolve_exponentials<1>(fit, some, light.data(), 1, end, pulses, dt); break;
+            case 2: convolve_exponentials<2>(fit, some, light.data(), 2, end, pulses, dt); break;
+            case 3:
+            case 4: convolve_exponentials<4>(fit, some, light.data(), left, end, pulses, dt); break;
+            default:
+                convolve_exponentials<FCONV_AD_BLOCK>(fit, some, light.data(), left, end, pulses, dt);
+        }
     }
 }
 
