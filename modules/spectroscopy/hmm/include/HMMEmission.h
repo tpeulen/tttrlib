@@ -140,7 +140,8 @@ struct HmmEmissionSpec {
      * Mixed in at weight `background_fraction`, identically for every state —
      * which is the whole content of "background": photons whose micro-time
      * carries no information about which state emitted them. Leave empty for a
-     * uniform shape.
+     * uniform shape. `fit_counts` and `sample_counts` take the background out of
+     * the counts before they fit or draw a lifetime and a stream split.
      */
     std::vector<double> background;
     double background_fraction = 0.0;
@@ -186,6 +187,14 @@ struct HmmEmissionSpec {
      * lifetime needs a bounded search, one scalar per (state, stream), by
      * golden section.
      *
+     * **With `background_fraction` > 0** a count is a photon of the state or of
+     * the background, and the sum above does not split: the table is
+     * `(1 - f) p_ik f_ik(b) + f g(k,b)`.  The counts are then divided between the
+     * two in the ratio of these terms, the split and the lifetimes are fitted
+     * to the part of the state, and this is repeated until neither changes (an
+     * EM over the origin of the photons; every round raises `Q`). The fraction
+     * and the shape of the background stay as given.
+     *
      * **Mono-exponential components only.** A (state, stream) whose spectrum
      * has exactly one positive lifetime has that lifetime re-fitted; anything
      * else keeps its spectrum and contributes only through the stream split.
@@ -201,6 +210,11 @@ struct HmmEmissionSpec {
         if (gamma_obs.size() != size_t(n_states) * p)
             throw std::invalid_argument(
                 "HmmEmissionSpec::fit_counts: gamma_obs must be n_states * n_symbols");
+        if (background_fraction > 0.0) {
+            // With nothing but background the counts say nothing about the states.
+            if (background_fraction < 1.0) fit_counts_with_background(gamma_obs);
+            return build();
+        }
 
         for (int i = 0; i < n_states; ++i) {
             for (int k = 0; k < n_streams; ++k) {
@@ -230,6 +244,10 @@ struct HmmEmissionSpec {
      * point — a sampler and an optimiser that evaluated the decay differently
      * would disagree in a way no test on either alone would catch.
      *
+     * With `background_fraction` > 0 every counted photon is first drawn as one
+     * of the state or of the background, with the probability of the current
+     * table, and only the photons of the state enter the two updates.
+     *
      * \param gamma_obs Per-(state, symbol) counts from the *sampled* path, not
      *        the expected counts: this is a Gibbs step, so it conditions on a
      *        drawn path rather than averaging over paths.
@@ -252,10 +270,13 @@ struct HmmEmissionSpec {
         // Two-argument form deliberately: `conc(size_t(n_streams))` is a
         // most-vexing-parse and declares a function.
         std::vector<double> conc(n_streams, 0.0), split(n_streams, 0.0);
+        const std::vector<double> own = background_fraction > 0.0
+            ? draw_photons_of_state(gamma_obs, key, counter) : std::vector<double>();
+        const std::vector<double>& g = background_fraction > 0.0 ? own : gamma_obs;
         for (int i = 0; i < n_states; ++i) {
             for (int k = 0; k < n_streams; ++k) {
                 const double* counts =
-                    &gamma_obs[size_t(i) * p + size_t(k) * n_micro_bins];
+                    &g[size_t(i) * p + size_t(k) * n_micro_bins];
                 double w = 0.0;
                 for (int b = 0; b < n_micro_bins; ++b)
                     w += counts[b] > 0.0 ? counts[b] : 0.0;
@@ -472,6 +493,121 @@ private:
         return out;
     }
 
+    /// True when the lifetime of this cell is fitted: one lifetime and no given pattern.
+    bool lifetime_is_free(size_t ik) const {
+        return is_mono(spectrum[ik]) && !(ik < pattern.size() && !pattern[ik].empty());
+    }
+
+    /// The decay of one (state, stream), sum 1: the one `build()` puts into the table.
+    std::vector<double> decay_of(size_t ik) const {
+        const bool has_pat = ik < pattern.size() && !pattern[ik].empty();
+        const SimDecay d = SimDecay::from_pattern(
+            has_pat ? rebin(pattern[ik]) : spectrum_bins(spectrum[ik]), dt, t0);
+        std::vector<double> f(size_t(n_micro_bins), 0.0);
+        for (int b = 0; b < n_micro_bins; ++b) f[b] = d.pdf(b);
+        return f;
+    }
+
+    /// The shape of the background over all symbols, sum 1.
+    std::vector<double> background_shape() const {
+        const int p = n_streams * n_micro_bins;
+        std::vector<double> bg(size_t(p), 1.0 / p);
+        double s = 0.0;
+        for (double v : background) s += v > 0.0 ? v : 0.0;
+        if (s > 0.0)
+            for (int y = 0; y < p; ++y)
+                bg[y] = (background[y] > 0.0 ? background[y] : 0.0) / s;
+        return bg;
+    }
+
+    /// `fit_counts` with a background: EM over the origin of every photon.
+    void fit_counts_with_background(const std::vector<double>& gamma_obs) {
+        const int p = n_streams * n_micro_bins;
+        const std::vector<double> bg = background_shape();
+        const double f = background_fraction;
+        std::vector<double> own(p, 0.0), w(n_streams), split(n_streams);
+        std::vector<std::vector<double>> decay(n_streams);
+        for (int i = 0; i < n_states; ++i) {
+            const double* counts = &gamma_obs[size_t(i) * p];
+            double total = 0.0, before = 0.0;
+            for (int k = 0; k < n_streams; ++k) {
+                w[k] = 0.0;
+                for (int b = 0; b < n_micro_bins; ++b)
+                    w[k] += std::max(counts[k * n_micro_bins + b], 0.0);
+                total += w[k];
+                decay[k] = decay_of(index(i, k));
+                split[k] = std::max(stream_probability[index(i, k)], 0.0);
+                before += split[k];
+            }
+            if (total <= 0.0) {   // no photon of this state, as without background
+                for (int k = 0; k < n_streams; ++k) stream_probability[index(i, k)] = 0.0;
+                continue;
+            }
+            // Start from the present split; a share of 0 would stay 0, so give it some.
+            double sum0 = 0.0;
+            for (int k = 0; k < n_streams; ++k) {
+                split[k] = before > 0.0 ? split[k] / before : 0.0;
+                if (w[k] > 0.0) split[k] = std::max(split[k], 0.01 * w[k] / total);
+                sum0 += split[k];
+            }
+            for (double &x : split) x /= sum0;
+
+            // The counts of the state for the present split and decays, and their sums.
+            auto divide = [&]() {
+                double sum = 0.0;
+                for (int k = 0; k < n_streams; ++k) {
+                    w[k] = 0.0;
+                    for (int b = 0; b < n_micro_bins; ++b) {
+                        const int y = k * n_micro_bins + b;
+                        const double state = (1.0 - f) * split[k] * decay[k][b];
+                        const double all = state + f * bg[y];
+                        own[y] = counts[y] > 0.0 && all > 0.0 ? counts[y] * state / all : 0.0;
+                        w[k] += own[y];
+                    }
+                    sum += w[k];
+                }
+                return sum;
+            };
+            for (int round = 0; round < 500; ++round) {
+                const double sum = divide();
+                if (sum <= 0.0) break;   // the background explains every photon
+                double change = 0.0;
+                for (int k = 0; k < n_streams; ++k) {
+                    const double next = w[k] / sum;
+                    change = std::max(change, std::fabs(next - split[k]));
+                    split[k] = next;
+                    HmmLifetimeSpectrum& sp = spectrum[index(i, k)];
+                    if (w[k] <= 0.0 || !lifetime_is_free(index(i, k))) continue;
+                    const double* c = &own[size_t(k) * n_micro_bins];
+                    const double tau = golden_max(
+                        [&](double t) { return q_of_tau(t, c); }, tau_min, tau_max);
+                    change = std::max(change, std::fabs(tau - sp.lifetimes[0]) / tau);
+                    sp.lifetimes[0] = tau;
+                    decay[k] = decay_of(index(i, k));
+                }
+                if (change < 1e-6) break;
+            }
+            for (int k = 0; k < n_streams; ++k) stream_probability[index(i, k)] = split[k];
+        }
+    }
+
+    /// The counts without the photons that are drawn as background (one draw per photon).
+    std::vector<double> draw_photons_of_state(const std::vector<double>& gamma_obs,
+                                              uint64_t key, uint64_t& counter) const {
+        const int p = n_streams * n_micro_bins;
+        const std::vector<double> table = build(), bg = background_shape();
+        std::vector<double> own(gamma_obs.size(), 0.0);
+        for (int i = 0; i < n_states; ++i)
+            for (int y = 0; y < p; ++y) {
+                const size_t at = size_t(i) * p + y;
+                if (!(table[at] > 0.0)) continue;
+                const double is_background = background_fraction * bg[y] / table[at];
+                for (double c = 0.5; c < gamma_obs[at]; c += 1.0)
+                    if (hmm_rand::unit(key, counter++) >= is_background) own[at] += 1.0;
+            }
+        return own;
+    }
+
     /// A single positive component -- the only case a 1-D search can re-fit.
     static bool is_mono(const HmmLifetimeSpectrum& sp) {
         return sp.lifetimes.size() == 1 && !sp.amplitudes.empty() && sp.lifetimes[0] > 0.0;
@@ -559,14 +695,7 @@ private:
 
     void mix_background(std::vector<double>& obs, int p) const {
         if (background_fraction <= 0.0) return;
-        std::vector<double> bg(size_t(p), 1.0 / p);
-        if (!background.empty()) {
-            double s = 0.0;
-            for (double v : background) s += v > 0.0 ? v : 0.0;
-            if (s > 0.0)
-                for (int y = 0; y < p; ++y)
-                    bg[y] = (background[y] > 0.0 ? background[y] : 0.0) / s;
-        }
+        const std::vector<double> bg = background_shape();
         const double f = background_fraction;
         for (int i = 0; i < n_states; ++i)
             for (int y = 0; y < p; ++y) {

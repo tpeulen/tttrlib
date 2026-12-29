@@ -738,6 +738,60 @@ class TestEmissionSpec(unittest.TestCase):
         np.testing.assert_allclose(muddy.sum(axis=(1, 2)), 1.0)
         self.assertGreater(np.abs(clean[0] - clean[1]).max(), 1e-3)
 
+    @staticmethod
+    def _with_background(taus, splits, fraction, shape=None):
+        spec = tttrlib.HmmEmissionSpec.uniform(2, 2, 256, 16.0 / 256, 2.5)
+        spec.irf_center, spec.irf_fwhm = 1.2, 0.3
+        spec.background_fraction = fraction
+        if shape is not None:
+            spec.background = tttrlib.VectorDouble(shape.tolist())
+        for i in range(2):
+            for k in range(2):
+                spec.set_spectrum(i, k, tttrlib.HmmLifetimeSpectrum(float(taus[i][k])))
+                spec.set_stream_probability(i, k, float(splits[i][k]))
+        return spec
+
+    def test_the_fit_takes_the_background_out(self):
+        """The counts of a table are fitted with the table they come from.
+
+        Counts proportional to the table have their maximum of sum counts x ln(table) at
+        that table (Gibbs' inequality), whatever the fit does inside. The background was
+        ignored: 4, 3, 2 and 1 ns with 30 % came back as 5.4, 5.8, 5.7 and 2.3 ns.
+        """
+        taus, splits = [[4.0, 3.0], [2.0, 1.0]], [[0.7, 0.3], [0.2, 0.8]]
+        rng = np.random.default_rng(0)
+        for fraction, shape in ((0.3, None), (0.05, None), (0.3, rng.random(512))):
+            truth = self._with_background(taus, splits, fraction, shape)
+            counts = np.asarray(truth.build()).reshape(2, -1) * [[1e5], [3e4]]
+            spec = self._with_background([[2.5, 2.5], [2.5, 2.5]], [[0.5, 0.5], [0.5, 0.5]], fraction, shape)
+            table = np.asarray(spec.fit_counts(counts.ravel().tolist()))
+            got = [spec.spectrum[c].lifetimes[0] for c in range(4)]
+            np.testing.assert_allclose(got, np.ravel(taus), rtol=1e-3)
+            np.testing.assert_allclose(np.asarray(spec.stream_probability), np.ravel(splits), atol=1e-4)
+            np.testing.assert_allclose(table, np.asarray(truth.build()), atol=1e-6)
+
+    def test_the_draw_takes_the_background_out(self):
+        """The Gibbs step at the same counts: its mean is the planted value."""
+        taus, splits = [[4.0, 3.0], [2.0, 1.0]], [[0.7, 0.3], [0.2, 0.8]]
+        spec = self._with_background(taus, splits, 0.3)
+        rng = np.random.default_rng(1)
+        table = spec.build_np().reshape(2, -1)
+        n_photons, n_bursts = 100, 60
+        # One state per burst that never changes: the path is known, the rest is this step.
+        times = [np.arange(1, n_photons + 1).tolist() for _ in range(n_bursts)]
+        drawn = [rng.choice(512, n_photons, p=table[b % 2]) for b in range(n_bursts)]
+        eng = tttrlib.HMM()
+        eng.set_bursts_micro(times, [(d // 256).tolist() for d in drawn], [(d % 256).tolist() for d in drawn],
+                             2, 256, 16.0 / 256)
+        model = tttrlib.HmmModel([0.5, 0.5], [1 - 1e-6, 1e-6, 1e-6, 1 - 1e-6], list(spec.build()))
+        model.n_micro_bins = 256
+        chain = self._with_background(taus, splits, 0.3)
+        post = eng.sample(model, 300, 100, 1, 3, None, 1, chain)
+        _, _, obs = post.mean_model()
+        obs = np.asarray(obs).reshape(2, 2, 256).sum(axis=2)
+        want = table.reshape(2, 2, 256).sum(axis=2)
+        np.testing.assert_allclose(obs, want, atol=0.03)      # 3000 photons per state: sd 0.009
+
     def test_rejects_a_mismatched_spec(self):
         spec = tttrlib.HmmEmissionSpec.uniform(2, 2, N_BINS, DT_NS, 4.0)
         spec.background_fraction = 1.5

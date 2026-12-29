@@ -1124,13 +1124,11 @@ needs a bounded golden-section search, one scalar per (state, stream).
 :math:`i`, stream :math:`k` and bin :math:`b`. The search runs between ``tau_min`` and
 ``tau_max`` (0.05 and 20 ns) and ends at an interval of 1e-6 ns.
 
-Both parts use the decay without background. With ``background_fraction`` above 0 the
-step fits the lifetime and the stream split to all expected photons, those of the
-background included, and both come out wrong. For the expected counts of a table with
-lifetimes of 4, 3, 2 and 1 ns, stream splits of 0.7 / 0.3 and 0.2 / 0.8, a Gaussian
-response and 30 % of uniform background, one step from 2.5 ns returned 5.4, 5.8, 5.7 and
-2.3 ns and the splits 0.64 / 0.36 and 0.29 / 0.71. Without background it returned the
-lifetimes and splits of the table.
+With ``background_fraction`` above 0 the sum over :math:`\log(p_{ik} f_{ik}(b))` is no longer
+the whole of it. The step then divides every count :math:`g_{i,k,b}` between the state and
+the background, in the ratio of the two terms of :math:`B_{i,(k,b)}`, fits the splits and the
+lifetimes to the part of the state, and repeats this until neither changes. The fraction and
+the shape of the background stay as you gave them.
 
 On the configuration where free EM falls from 0.775 to 0.509, this reaches
 **0.776 starting from a deliberately wrong seed** (8.0 / 0.8 ns against a truth
