@@ -171,6 +171,10 @@ by what a user notices, not by time.
 
 ---
 
+- **Changed: the registry says what `fit23` and `fit24` do with their parameters**: `r0` and `rho` of `fit23` (`fit`
+  and `fit_many` do not search them; a free `rho` follows from the Perrin equation), `gamma` and `offset` of `fit24`
+  (shares of the model curve), and `g_factor` of the setup (VV divided by VH; `fit23` and `fit25` use it in the
+  model curve).
 - **Changed: `converged` of `fit23` is `False` when the search of the lifetime alone ends at a limit of the
   lifetime**, 0.001 ns or the excitation period. It was `True`: a decay of 20 ns with a period of 12.8 ns came back
   as 12.8 ns, converged. The registry says for `fit23` and `fit24` what `converged` means.

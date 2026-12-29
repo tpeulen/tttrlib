@@ -723,7 +723,7 @@ const char* const kFit23Entry = R"JSON({
         "minimum": -0.2,
         "maximum": 0.4,
         "fixed_default": true,
-        "description": "Anisotropy at time zero, set by the dye's absorption/emission dipole angle (0.4 for parallel dipoles). A known photophysical constant, so fixed by default."
+        "description": "Anisotropy at time zero, set by the dye's absorption/emission dipole angle (0.4 for parallel dipoles). fit and fit_many do not search it: it keeps its start value, also when it is free. fit_linked searches it when it is free."
       },
       "rho": {
         "type": "number",
@@ -733,7 +733,7 @@ const char* const kFit23Entry = R"JSON({
         "maximum": 100.0,
         "unit": "ns",
         "fixed_default": true,
-        "description": "Rotational correlation time of the anisotropy decay. Left free against a short burst decay it rails to zero, so fixed by default; free it with a measured IRF/background to fit anisotropy."
+        "description": "Rotational correlation time of the anisotropy decay. Fixed, it is used as given. Free, fit and fit_many do not search it: it follows from the lifetime, r0 and the steady-state anisotropy r of the photon numbers by the Perrin equation, rho = tau / (r0 / r - 1), and is 0.0001 ns when r is not between 0 and r0. fit_linked searches it when it is free."
       }
     }
   },
@@ -810,7 +810,7 @@ const char* const kFit24Entry = R"JSON({
         "minimum": 0.0,
         "maximum": 1.0,
         "fixed_default": false,
-        "description": "Fraction of the signal explained by the background/scatter pattern."
+        "description": "Share of the background pattern in the model curve, 0 to 0.999. The decay has the share 1 - gamma; the pattern is scaled to the sum 1 first."
       },
       "tau2": {
         "type": "number",
@@ -838,7 +838,7 @@ const char* const kFit24Entry = R"JSON({
         "minimum": 0.0,
         "maximum": 1000000.0,
         "fixed_default": true,
-        "description": "Flat baseline added to every channel (uncorrelated dark counts)."
+        "description": "Constant light as a share (no unit): offset divided by the number of fitted channels is added to every fitted channel of the model curve, which sums to 1 without it. 2 x offset is the constant light divided by the sum of decay and background."
       }
     }
   },
@@ -1095,7 +1095,7 @@ const char* const kMleSetupEntry = R"JSON({
         "default": 1.0,
         "minimum": 0.0,
         "maximum": 100.0,
-        "description": "Detection-efficiency ratio between the parallel and perpendicular channels, used only for the anisotropy."
+        "description": "Detection-efficiency ratio of the two detectors: VV divided by VH. fit23 and fit25 use it in the model curve, so a wrong value changes the fitted lifetime. fit24 scales each detector on its own and uses it only for the reported anisotropy."
       },
       "l1": {
         "type": "number",
