@@ -87,6 +87,41 @@ install.components = ["bindings"]
 # Third-party notices: NOTICE and licenses/ (Apache-2.0 and MIT texts of the code the
 # Photonscore reader was ported from) ship in the wheel's dist-info beside LICENSE.txt.
 wheel.license-files = ["LICEN[CS]E*", "COPYING*", "NOTICE*", "AUTHORS*", "licenses/*"]
+# The source package holds what a build needs, the licences and the release notes:
+# CMakeLists.txt, cmake/, modules/, ext/, the compiled parts of thirdparty/, tools/,
+# examples/plugin (the top CMakeLists.txt adds it) and test/cpp (-DTTTRLIB_BUILD_CPP_TESTS).
+# The Python tests with their reference data (255 MB; PyPI takes 100 MB), the examples,
+# the sources of the documentation, benchmarks and development notes stay in the repository.
+sdist.exclude = [
+    "/.github/",
+    "/.readthedocs.yaml",
+    "/AGENTS.md",
+    "/PERF.md",
+    "/benchmarks/",
+    "/doc/",
+    "/okf/",
+    "/prototype/",
+    "/recipes/",
+    "/examples/*",
+    "!/examples/plugin",
+    "/test/*",
+    "!/test/cpp",
+    "/tools/agy-export",
+    # parts of the vendored libraries that no build of tttrlib reads
+    "/thirdparty/HighFive/deps/",
+    "/thirdparty/HighFive/doc/",
+    "/thirdparty/HighFive/src/",
+    "/thirdparty/HighFive/tests/",
+    "/thirdparty/nlohmann_json/docs/",
+    "/thirdparty/nlohmann_json/tests/",
+    "/thirdparty/nlohmann_json/tools/",
+    "/thirdparty/libtiff/ChangeLog",
+    "/thirdparty/libtiff/aclocal.m4",
+    "/thirdparty/libtiff/autogen.sh",
+    "/thirdparty/libtiff/config/",
+    "/thirdparty/libtiff/configure",
+    "/thirdparty/libtiff/m4/",
+]
 
 # Pyodide (wasm32-emscripten). pyodide-build exports PYODIDE=1 into the build
 # environment; tools/pyodide/build_wheel.sh drives it. Later -D flags win over
