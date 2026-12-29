@@ -609,6 +609,42 @@ def get_frc(
         attribute="intensity",
         apply_hann=True,
 ):
+    """Gives the Fourier ring correlation (FRC) of two images made from the frames.
+
+    Without ``other`` the frames of this image are split in two: the sum of the
+    frames 0, 2, 4, ... is compared with the sum of the frames 1, 3, 5, ...
+    With ``other`` the sum of all frames of this image is compared with the sum
+    of all frames of ``other``. The two sums go to ``compute_frc``.
+
+    Parameters
+    ----------
+    other : CLSMImage, optional
+        Second image with the same number of lines and pixels.
+    bin_width : float
+        Width of a ring (pixels of the Fourier transform), default 2.0.
+    attribute : str
+        Name of the attribute that is compared, default "intensity". It must
+        give an array frames x lines x pixels, as an image that is not split by
+        channel does.
+    apply_hann : bool
+        True (default) multiplies both sums with a Hann window before the
+        Fourier transform.
+
+    Returns
+    -------
+    density : numpy.ndarray
+        FRC value of every ring, from -1 to 1. The first ring is the one
+        around zero frequency.
+    bin_edges : numpy.ndarray
+        Edges of the rings (pixels of the Fourier transform), one more than
+        there are rings.
+
+    Raises
+    ------
+    ValueError
+        If one of the two sums has no counts, for example an image with a
+        single frame without ``other``, or if ``bin_width`` is not positive.
+    """
     img1 = getattr(self, attribute)
     if other is None:
         im1 = img1[::2].sum(axis=0)

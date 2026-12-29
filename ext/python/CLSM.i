@@ -98,6 +98,88 @@ TTTRLIB_NOGIL(CLSMImage::CLSMImage) // filling constructor calls fill() (src/CLS
     }
 }
 
+%feature("docstring") CLSMImage::get_phasor_v "
+Gives the phasor of every pixel as one flat sequence of numbers.
+
+The same numbers as get_phasor without an IRF measurement, in the order frame,
+line, pixel and then g and s: the value of pixel p of line l of frame f is at
+position 2 * ((f * n_lines + l) * n_pixel + p) for g and one further for s.
+A pixel with minimum_number_of_photons photons or fewer has g = s = -1.
+
+Parameters
+----------
+* `tttr_data` :
+    TTTR object with the micro times of the photons of the image
+* `frequency` :
+    modulation frequency (cycles per micro time channel). A negative value
+    (default -1) takes the micro time resolution divided by the macro time
+    resolution of the header: one cycle per macro time clock tick
+* `minimum_number_of_photons` :
+    a pixel needs more photons than this number (photons, default 2)
+* `stack_frames` :
+    True sums the photons of all frames into one frame (default False)
+* `correct_irf_offset` :
+    True turns every phasor back by the phase of the rising edge of the decay of
+    all photons, the first channel that reaches half of the maximum (default False)
+
+Returns
+-------
+in Python a tuple of floats of length frames * n_lines * n_pixel * 2; frames is
+1 with stack_frames
+";
+
+%feature("docstring") CLSMImage::get_fluorescence_decay_v "
+Gives the micro time histogram of every pixel as one flat sequence of counts.
+
+The same numbers as get_fluorescence_decay, in the order frame, line, pixel,
+micro time bin. Every count is kept in 8 bits: a bin with more than 255 photons
+starts again at 0.
+
+Parameters
+----------
+* `tttr_data` :
+    TTTR object with the micro times of the photons of the image
+* `micro_time_coarsening` :
+    number of micro time channels per bin of the histogram (default 1)
+* `stack_frames` :
+    True sums the photons of all frames into one frame (default False)
+* `max_micro_time_channels` :
+    largest number of bins per pixel (bins). The default -1 gives all bins: the
+    number of micro time channels of the header divided by micro_time_coarsening
+
+Returns
+-------
+in Python a tuple of integers of length frames * n_lines * n_pixel * bins; frames
+is 1 with stack_frames
+";
+
+%feature("docstring") CLSMImage::get_decay_of_pixels_v "
+Gives the micro time histogram of the photons in the pixels that a mask selects,
+as one flat sequence of counts.
+
+The same numbers as get_decay_of_pixels without a channel list. All three
+arguments after tttr_data must be given.
+
+Parameters
+----------
+* `tttr_data` :
+    TTTR object with the micro times of the photons of the image
+* `mask` :
+    numpy array (uint8) of the shape n_frames x n_lines x n_pixel of the image; the
+    photons of a pixel are counted where the mask is not 0. With another shape a
+    message goes to the error output and all counts are 0
+* `tac_coarsening` :
+    number of micro time channels per bin of the histogram
+* `stack_frames` :
+    True gives one histogram for all frames, False one histogram per frame
+
+Returns
+-------
+in Python a tuple of integers (counts) of length histograms * bins, one histogram
+after the other; bins is the number of micro time channels of the header divided
+by tac_coarsening
+";
+
 %extend CLSMImage {
 
     // Cross-language phasor accessor. The native get_phasor() has a pointer-typed
