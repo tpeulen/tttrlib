@@ -152,6 +152,11 @@ Windows users can install from the `tpeulen` channel:
 mamba install -c tpeulen tttrlib
 ```
 
+The conda channels hold releases only (the last one is 0.26.2). A pre-release is on
+PyPI: install it with `pip install --pre tttrlib`, also inside a conda environment.
+On Windows it is a conda package as well, under the label `rc`:
+`mamba install -c tpeulen/label/rc -c conda-forge tttrlib`.
+
 We recommend [Miniforge](https://github.com/conda-forge/miniforge) with the
 `mamba` solver for new scientific Python environments.
 
@@ -160,8 +165,11 @@ We recommend [Miniforge](https://github.com/conda-forge/miniforge) with the
 ```bash
 git clone https://github.com/fluorescence-tools/tttrlib.git
 cd tttrlib
-pip install -e .
+pip install .
 ```
+
+You need a C++17 compiler, CMake and the HDF5 development files; see
+[BUILDING.md](BUILDING.md).
 
 ### R
 
@@ -181,10 +189,11 @@ section below and **[doc/imagej-plugin.rst](doc/imagej-plugin.rst)**.
 ### JavaScript / Node.js
 
 ```bash
-npm install tttrlib
+npm install tttrlib          # a release
+npm install tttrlib@next     # a pre-release
 ```
 
-A Node-API addon (Node ≥ 12.17) covering the same surface as Python. Photon
+The package is not on npm yet; until it is, build it from source. A Node-API addon (Node ≥ 12.17) covering the same surface as Python. Photon
 arrays are TypedArrays and 64-bit values are `BigInt`, so macro times stay exact.
 Full instructions, conventions and limitations:
 **[doc/javascript-package.rst](doc/javascript-package.rst)**. A small web viewer
@@ -194,6 +203,16 @@ built on it lives in
 Legacy 32-bit platforms and Python 2.7 are not supported.
 
 ## Minimal examples
+
+The examples read the two files of
+[Getting started](https://fluorescence-tools.github.io/tttrlib/dev/getting-started.html),
+saved as `photon_stream.ptu` and `image.ptu`. Detectors 0 and 2 are those of that
+file: `data.get_used_routing_channels()` gives the numbers of yours.
+
+<!-- snippet-setup
+example_data("pq/ptu/pq_ptu_hh_t3.ptu", "photon_stream.ptu")
+example_data("imaging/leica/sp8/da/G-28_C-28_S1_6_1.ptu", "image.ptu")
+-->
 
 ### Read TTTR data
 
@@ -223,7 +242,7 @@ print(data.header.to_csv())
 import tttrlib
 
 data = tttrlib.TTTR("photon_stream.ptu")
-correlator = tttrlib.Correlator(channels=([1], [2]), tttr=data)
+correlator = tttrlib.Correlator(channels=([0], [2]), tttr=data)
 
 taus = correlator.x_axis
 correlation_amplitude = correlator.correlation
@@ -262,7 +281,7 @@ bursts = ranges.reshape(-1, 2)  # first and last photon of each burst
 # Burst variance analysis on the same boundaries (NumPy array in/out): the proximity ratio
 # n_A / (n_A + n_D) over slices of 5 photons, classified against each burst's static bound
 bva = tttrlib.BurstVariance(tttr)
-bva.set_stream_a([1]); bva.set_stream_b([0])          # acceptor, donor
+bva.set_stream_a([2]); bva.set_stream_b([0])          # acceptor, donor
 bva.compute(bursts, bva.PHOTONS, 5, 0.0, 0.0, 0.0, 1, 2, 0)
 pr_mean, pr_sd = bva.mean, bva.sd                       # NumPy arrays
 classes = tttrlib.BurstVariance.classify(pr_sd, bva.static_bound())  # 1 / 0 / -1
