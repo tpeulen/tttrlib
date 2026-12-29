@@ -171,6 +171,8 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: the program `tttr` and the plugin host state the version 0.27.0a1**, as Python does. They said 0.27.0:
+  in the pipeline document of a container that `tttr sm` wrote, and to every plugin.
 - **Changed: `help()` of the decay fits names the detectors VV and VH** in the lines that said parallel and
   perpendicular.
 - **Fixed: `help(TTTRStreamWriter.set_auto_checkpoint)`**: with 0 only `checkpoint()` and `close()` ask for a

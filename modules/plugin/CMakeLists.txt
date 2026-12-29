@@ -23,6 +23,7 @@ tttrlib_add_module(
 target_link_libraries(tttrlib_plugin PRIVATE ${CMAKE_DL_LIBS})
 
 # The host reports its own version to every plugin, so a plugin can refuse a
-# host it was not built against.
+# host it was not built against. It is the version as Python states it, with
+# the suffix of a pre-release (0.27.0a1).
 target_compile_definitions(tttrlib_plugin
-    PRIVATE TTTRLIB_VERSION_STRING="${PROJECT_VERSION}")
+    PRIVATE TTTRLIB_VERSION_STRING="${TTTRLIB_PACKAGE_VERSION}")

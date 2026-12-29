@@ -42,8 +42,10 @@ tttrlib_add_module(
     # The pipeline document a run writes names the tttrlib that produced it.
 )
 
+# The version as Python states it, with the suffix of a pre-release (0.27.0a1):
+# PROJECT_VERSION has no place for the suffix.
 if(TARGET tttrlib_cli_objects)
-    TARGET_COMPILE_DEFINITIONS(tttrlib_cli_objects PRIVATE TTTRLIB_VERSION_STRING="${PROJECT_VERSION}")
+    TARGET_COMPILE_DEFINITIONS(tttrlib_cli_objects PRIVATE TTTRLIB_VERSION_STRING="${TTTRLIB_PACKAGE_VERSION}")
 endif()
 
 # No cli module, no tttr binary: main.cpp is the module's front door.

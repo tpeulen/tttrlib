@@ -54,7 +54,6 @@ build of the branch `r26-docs`. The manual describes these faults where a user m
 
 | where | what happens |
 |---|---|
-| `modules/cli/CMakeLists.txt:46`, `modules/plugin/CMakeLists.txt:28` | `${PROJECT_VERSION}`: the program `tttr` and the plugin host state 0.27.0 where Python states 0.27.0a1 |
 | `recipes/py/build.sh`, `build.bat` | `-DBUILD_LIBRARY=OFF`: the conda package for Windows has no program `tttr`; the pip wheels have none either |
 | `recipes/py/recipe.yaml` host | `doxygen`, `highfive`, `nlohmann_json`, `eigen` are listed and not used by the build |
 | `recipes/py/recipe.yaml` host, `hdf5` | on linux-64 the solver took the OpenMPI build of HDF5 (`hdf5 2.3.1 mpi_openmpi_*`, rattler-build 0.68, conda-forge of 2026-12-29), so the package requires `hdf5 >=2.3.1,<3.0a0 mpi_openmpi_*` and an installation pulls in OpenMPI. A build string `nompi_*` in host would fix the variant; not tried |
