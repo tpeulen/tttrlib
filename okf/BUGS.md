@@ -6,17 +6,19 @@ to the changelog and leaves here.
 ## Found while the manual and the docstrings were compared with the code (2026-12-29)
 
 For the pre-release 0.27.0a1 the formulas of the manual were written out in NumPy and run against the library,
-and every new docstring was read against the implementation. The pages agree with the code; where the code
-itself looks wrong, it is listed here and not repaired: most entries change results, and that is a decision.
+and every new docstring was read against the implementation. Where the code itself looked wrong, it was listed
+here. The entries that are repaired are in the changelog. Those that are left wait for a decision: a test pins
+what the code does (the row names it), the repair is a choice of method, or the part is under review.
 The scripts of the comparison were not kept. Each line names the place and what was seen; the numbers are from a
 build of the branch `r26-docs`. The manual describes these faults where a user meets them
-(`doc/fit-guide.rst` "Known limits", `doc/pda-guide.rst`, `doc/burst-analysis.rst`): take the text out with the repair.
+(`doc/fit-guide.rst` "Known limits", `doc/burst-analysis.rst`, the known issues of `doc/whats_new/v0.27.0.rst`):
+take the text out with the repair.
 
 **Decay fits** (`modules/spectroscopy/decay/src/`)
 
 | where | what happens | seen |
 |---|---|---|
-| `DecayStatistics.cpp:184` (with `:106-110`) | the reported P+2S 2I* is lowered by 2·Z_i/W for every channel with photons in one detector only | −0.055 at 3000 photons (69 of 256 channels); the lifetime that fit25 chooses is not affected |
+| `DecayStatistics.cpp:184` (with `:106-110`) | the reported P+2S 2I* is lowered by 2·Z_i/W for every channel with photons in one detector only | −0.055 at 3000 photons (69 of 256 channels); the lifetime that fit25 chooses is not affected. Pinned: `test/python/decayfit/test_fit24_parameter_reporting.py` asks for the objective 1.7064816013903084; with the count as the reference of such a channel it is 1.972106601390351 |
 | `DecayFit24.cpp` (`targetf`) | `soft_bifl_scatter_flag` has no effect on `fit24` (the manual says so). The term of `fit25` cannot be taken as it is, because gamma is searched here: tried on the measured decay of `test/data/fit24_parameter_reporting.npz` with all four parameters free | start gamma 0.05: gamma 0.999, 2I* 32.0 for 2.07; start gamma 0: gamma stays 0; pattern scaled to the sum 1: gamma 0 from every start, 2I* 2.18 |
 
 **PDA** (`modules/spectroscopy/pda/`)
@@ -37,9 +39,9 @@ build of the branch `r26-docs`. The manual describes these faults where a user m
 
 | where | what happens | seen |
 |---|---|---|
-| `modules/spectroscopy/burst/src/TTTRBurstSearch.cpp:293`, `:121-122` | `cusum_sprt` drops the last candidate of a stream; the output of `lee` is shifted by one photon against the run | compared with a NumPy port |
+| `modules/spectroscopy/burst/src/TTTRBurstSearch.cpp:293`, `:121-122` | `cusum_sprt` drops the last candidate of a stream; the output of `lee` is shifted by one photon against the run | compared with a NumPy port. Pinned: the transcription of `test/python/burstfilter/test_ab_burst_reference.py` (`TestCusumSprtAgainstZhangYang`) drops the last burst too; when the end of the stream closes it, 4 of the 15 cases get one more row |
 | `modules/spectroscopy/burst/src/BurstSearchBOCPD.cpp:257` | no rate test: with the defaults `bocpd` returns background as bursts; `kalman` likewise | m000.spc (2.5 kHz): bocpd 1345 stretches, 69 % of the photons, 2450 Hz; kalman 625 bursts, 33 %, 2495 Hz |
-| `modules/imaging/clsm/include/CLSMImage.h:590` against `modules/core/include/TTTRMask.h` | micro time ranges of an image include both ends, those of a mask are half-open | by reading |
+| `modules/imaging/clsm/include/CLSMImage.h:379` against `modules/core/include/TTTRMask.h` | micro time ranges of an image include both ends, those of a mask are half-open | by reading |
 
 **Streaming, simulation, files**
 
