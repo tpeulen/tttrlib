@@ -104,6 +104,14 @@ namespace tttrlib {
 namespace cpu_features {
     
     // Detect CPU features at runtime using CPUID
+    /// @brief Ask the processor whether it has the AVX and the FMA instructions.
+    ///
+    /// On a processor that is not x86 both answers are false. Environment variables are not
+    /// read here; get_avx_enabled() and get_fma_enabled() add them. In Python the two
+    /// arguments are C++ references that a Python bool cannot stand for, so the call raises a
+    /// TypeError there: use get_avx_enabled() and get_fma_enabled().
+    /// @param has_avx receives true if the processor has AVX
+    /// @param has_fma receives true if the processor has FMA
     inline void detect_features(bool& has_avx, bool& has_fma) {
         has_avx = false;
         has_fma = false;
@@ -133,6 +141,15 @@ namespace cpu_features {
     }
     
     // Cross-platform helper to safely get environment variable
+    /// @brief Read an environment variable. A helper of the functions of this file.
+    ///
+    /// On Windows the value is copied into `buffer`. On other systems the buffer is not used
+    /// and the text of the system is returned.
+    /// @param env_var_name name of the environment variable
+    /// @param buffer memory for the value (used on Windows only)
+    /// @param buffer_size size of buffer (bytes)
+    /// @return the value, or a null pointer (None in Python) when the variable is not set; on
+    ///         Windows also when the value does not fit into the buffer
     inline const char* safe_getenv(const char* env_var_name, char* buffer, size_t buffer_size) {
 #ifdef _WIN32
         size_t required_size = 0;
@@ -146,6 +163,9 @@ namespace cpu_features {
     }
     
     // Helper to check if string represents a false value
+    /// @brief Tell whether a text means "switched off". A helper of the functions of this file.
+    /// @param value the text; it must not be a null pointer (None in Python)
+    /// @return true for "0", "false", "FALSE", "off" and "OFF"; false for every other text
     inline bool is_false_value(const char* value) {
         return std::strcmp(value, "0") == 0 || 
                std::strcmp(value, "false") == 0 || 
@@ -155,6 +175,12 @@ namespace cpu_features {
     }
     
     // Helper to check environment variable for feature override
+    /// @brief Read an on/off switch from an environment variable. A helper of the functions of
+    /// this file.
+    /// @param env_var_name name of the environment variable
+    /// @param default_value the answer when the variable is not set
+    /// @return default_value when the variable is not set; false when its value is "0",
+    ///         "false", "FALSE", "off" or "OFF"; true for every other value
     inline bool is_feature_enabled_by_env(const char* env_var_name, bool default_value) {
         char env_buffer[256];
         const char* env_val = safe_getenv(env_var_name, env_buffer, sizeof(env_buffer));
@@ -170,6 +196,11 @@ namespace cpu_features {
     // RUN on this CPU is get_avx_enabled(). A function, never an exported
     // macro: the answer must come from the compiler that built the library,
     // not from a wrapper generator's preprocessor (see the SWIG note above).
+    /// @brief Whether the AVX code of the library is in this build.
+    ///
+    /// True on x86 processors, unless the library was built with TTTRLIB_WITH_AVX=0. It does
+    /// not say whether the code runs on this computer: get_avx_enabled() does.
+    /// @return true if the AVX code was compiled in
     inline bool get_avx_compiled() {
 #if defined(TTTRLIB_WITH_AVX) && (TTTRLIB_WITH_AVX == 0)
         return false;
@@ -181,11 +212,23 @@ namespace cpu_features {
     // Whether the NEON kernels were compiled into this binary. On AArch64 they
     // always are (NEON is baseline ISA); the runtime opt-out is
     // get_neon_enabled().
+    /// @brief Whether the NEON code of the library is in this build.
+    ///
+    /// True on 64-bit ARM processors, false on all others. get_neon_enabled() says whether the
+    /// code is used.
+    /// @return true if the NEON code was compiled in
     inline bool get_neon_compiled() {
         return TTTRLIB_COMPILE_NEON != 0;
     }
 
     // Get AVX status (CPU detection + environment override)
+    /// @brief Whether the library uses its AVX code on this computer.
+    ///
+    /// False when the AVX code is not in the build. Otherwise the processor decides, unless the
+    /// environment variable TTTRLIB_USE_AVX is set: "0", "false", "FALSE", "off" or "OFF"
+    /// switch AVX off, every other value switches it on, also on a processor without AVX. The
+    /// variable is read at every call.
+    /// @return true if AVX code is used
     inline bool get_avx_enabled() {
         if (!get_avx_compiled()) {
             return false;
@@ -198,6 +241,12 @@ namespace cpu_features {
     }
     
     // Get FMA status (CPU detection + environment override)
+    /// @brief Whether the library uses its FMA code (fused multiply-add) on this computer.
+    ///
+    /// False when get_avx_enabled() is false. Otherwise the processor decides, unless the
+    /// environment variable TTTRLIB_USE_FMA is set: "0", "false", "FALSE", "off" or "OFF"
+    /// switch FMA off, every other value switches it on, also on a processor without FMA.
+    /// @return true if FMA code is used
     inline bool get_fma_enabled() {
         bool has_avx = false;
         bool has_fma = false;
@@ -211,6 +260,12 @@ namespace cpu_features {
     
     // Get NEON status. NEON is guaranteed present on AArch64, so this is a
     // compile-time capability with an environment opt-out (TTTRLIB_USE_NEON=0).
+    /// @brief Whether the library uses its NEON code on this computer.
+    ///
+    /// False when the NEON code is not in the build (every processor that is not 64-bit ARM).
+    /// Otherwise true, unless the environment variable TTTRLIB_USE_NEON is "0", "false",
+    /// "FALSE", "off" or "OFF". The variable is read at every call.
+    /// @return true if NEON code is used
     inline bool get_neon_enabled() {
         if (!get_neon_compiled()) {
             return false;
@@ -219,6 +274,13 @@ namespace cpu_features {
     }
 
     // Get OpenMP status (compile-time + environment override)
+    /// @brief Whether the library may run loops on several threads with OpenMP.
+    ///
+    /// Without the environment variable TTTRLIB_USE_OPENMP the answer is true for a build with
+    /// OpenMP and false for a build without. With the variable set, "0", "false", "FALSE",
+    /// "off" or "OFF" give false and every other value gives true, also for a build without
+    /// OpenMP. The variable is read at every call.
+    /// @return true if OpenMP is switched on
     inline bool get_openmp_enabled() {
 #ifdef _OPENMP
         // OpenMP available at compile time
@@ -231,6 +293,12 @@ namespace cpu_features {
     }
     
     // Get number of OpenMP threads (respects OMP_NUM_THREADS and TTTRLIB_NUM_THREADS)
+    /// @brief The number of OpenMP threads that the environment variables ask for.
+    ///
+    /// TTTRLIB_NUM_THREADS is read first, then OMP_NUM_THREADS; a value that is not a whole
+    /// number above 0 is skipped.
+    /// @return the number of threads; 0 when no variable gives one (OpenMP then takes its own
+    ///         default); always 1 for a build without OpenMP
     inline int get_openmp_num_threads() {
 #ifdef _OPENMP
         char env_buffer[32];
@@ -258,6 +326,16 @@ namespace cpu_features {
     
     // Configure OpenMP threads and optionally log settings
     // Returns: actual number of threads that will be used
+    /// @brief Set the number of OpenMP threads from the environment variables and tell how many
+    /// threads are used.
+    ///
+    /// If get_openmp_enabled() is true and get_openmp_num_threads() gives a number above 0,
+    /// OpenMP is told to use that many threads. Otherwise nothing is changed.
+    /// @param verbose if true, the setting is written to the log (standard error). Default:
+    ///        false
+    /// @return the number of threads: the number from the environment variables, else the
+    ///         largest number OpenMP would use; 1 when OpenMP is switched off or not in the
+    ///         build
     inline int configure_openmp(bool verbose = false) {
 #ifdef _OPENMP
         bool use_openmp = get_openmp_enabled();
@@ -289,6 +367,15 @@ namespace cpu_features {
 namespace env {
 
     // Returns whether macro-time compression should be enabled when reading
+    /// @brief Whether the environment asks to compress the macro times of a file when it is
+    /// read.
+    ///
+    /// The answer comes from the environment variable TTTR_COMPRESS_ON_READ: "0", "false",
+    /// "FALSE", "off" or "OFF" give false; every other value, and no variable, give true. The
+    /// library reads it once, when it is loaded, as the start value of the setting that
+    /// TTTR.get_auto_compress_on_read() tells and TTTR.set_auto_compress_on_read() changes.
+    /// This function reads the variable again at every call and does not see that setting.
+    /// @return true if compression on reading is asked for
     inline bool compress_on_read_enabled() {
         char env_buffer[256];
         const char* env_val = cpu_features::safe_getenv("TTTR_COMPRESS_ON_READ", env_buffer, sizeof(env_buffer));
@@ -300,6 +387,9 @@ namespace env {
 
     // Initialize auto_compress_on_read with logging
     // This is used as a static initializer in TTTR class
+    /// @brief The same answer as compress_on_read_enabled(). The library calls it once, when it
+    /// is loaded, for the start value of TTTR.get_auto_compress_on_read().
+    /// @return true if compression on reading is asked for by the environment
     inline bool init_auto_compress_on_read() {
         bool enabled = compress_on_read_enabled();
         // Note: Logging would require including Verbose.h, which creates circular dependency
