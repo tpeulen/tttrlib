@@ -99,13 +99,10 @@ protected:
     static inline double W2DG(double *data, double *model, int osize);
 
     /*!
-     * human-readable chisq_mle
-     * -2 * ln ( L ( C | M ) / L ( C | C ) )
-     *
-     * 2Istar value for human interpretation of result
-     * where L denotes the Likelihood, C the data and M the model.
-     * i.e. the found likelihood is devided by the likelihood if a 'perfect' solution is found.
-     * This function differs from twoIstar in the first to therms of the formula
+     * The Poisson deviance per pixel, 2I*:
+     * -2 ln(L(C | M) / L(C | C)) / osize = (2 / osize) sum_i [M_i - C_i + C_i ln(C_i / M_i)],
+     * where L is the likelihood, C the data and M the model. A pixel without a count
+     * adds 2 M_i. The value is near 1 when the model describes the image.
      * source: https://doi.org/10.1038/nmeth0510-338
      * @param C Poisson-statistics governed data. data should contain ints, but is kept double for flexibility
      * @param M model to fit the data
@@ -159,7 +156,7 @@ public:
     *		2: modelThree2DGaussian
     *	17: reserved for 2I* of the optimised solution
     * @param data the image, one vector per line
-    * @return the state in which the optimizer stopped
+    * @return 1 when the optimizer converged (vars[12] is 1, 2 or 4), 0 when it did not, -1 for an image that cannot be read
     */
     static int fit2DGaussian(std::vector<double> &vars, std::vector<std::vector<double>> &data);
 

@@ -35,9 +35,9 @@ Parameters
 
 Returns
 -------
-1 after a fit; -1 for rows of different length. Whether the optimizer
-converged is in vars[12]: 1, 2 or 4 converged, 5 the limit of 1000 iterations,
-0 stopped.
+1 when the optimizer converged, 0 when it did not; -1 for rows of different
+length. How it stopped is in vars[12]: 1, 2 or 4 converged, 5 the limit of 1000
+iterations, 0 not started.
 ";
 
 %feature("docstring") localization::fit2DGaussian_numpy "
@@ -65,9 +65,9 @@ Parameters
 
 Returns
 -------
-1 after a fit; -1 for an image without rows or columns. Whether the optimizer
-converged is in vars[12]: 1, 2 or 4 converged, 5 the limit of 1000 iterations,
-0 stopped.
+1 when the optimizer converged, 0 when it did not; -1 for an image without
+rows or columns. How it stopped is in vars[12]: 1, 2 or 4 converged, 5 the
+limit of 1000 iterations, 0 not started.
 ";
 
 %feature("docstring") localization::model2DGaussian_array "

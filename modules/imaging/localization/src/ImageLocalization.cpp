@@ -410,8 +410,11 @@ int localization::fit2DGaussian(std::vector<double> &vars, std::vector<std::vect
     //get magnitude of tIstar for optimised solution
     vars[17] = twoIstar_G(gdata.data, gdata.model, osize);
 
-    //delete gdata; //GaussDataType gdata is called with this function, therefore it is also deleted with this function right?
-    return 1;
+    // 1 when the minimiser stopped because the change of W, the step or the gradient fell
+    // below its limit (1, 2, 4); 0 when it ran into the iteration limit (5) or W was not
+    // finite at the start (0). The code itself stays in vars[12].
+    const int stopped = static_cast<int>(vars[12]);
+    return (stopped == 1 || stopped == 2 || stopped == 4) ? 1 : 0;
 }
 
 double localization::W2DG(double *data, double *model, int osize) {
@@ -431,13 +434,15 @@ double localization::W2DG(double *data, double *model, int osize) {
 
 
 double localization::twoIstar_G(double *C, double *M, int osize) {
+    // The Poisson deviance per pixel: 2 [M - C + C ln(C / M)], where a pixel without a
+    // count contributes 2 M.
     double W = 0;
-    for (int i = 0; i < osize; i++)
-        if (C[i] > 0)
-            W += M[i] - C[i] + C[i] * log(M[i] / C[i]);
-    //W += C[i] * log(M[i] / C[i]);
+    for (int i = 0; i < osize; i++) {
+        W += M[i] - C[i];
+        if (C[i] > 0) W += C[i] * log(C[i] / M[i]);
+    }
 
-    return -W / (double) osize;
+    return 2.0 * W / (double) osize;
 }
 
 // ---- registry entries (Registry.h, core): declared next to the code, registered

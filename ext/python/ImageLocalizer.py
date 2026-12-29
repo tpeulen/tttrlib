@@ -231,7 +231,11 @@ class GaussianFitResult:
 
     @property
     def success(self) -> bool:
-        """Return ``True`` when the fit converged successfully."""
+        """Return ``True`` when the minimiser converged.
+
+        ``False`` when it reached its limit of 1000 iterations or could not start;
+        ``parameters[12]`` holds the code of the minimiser.
+        """
 
         return self.status > 0
 

@@ -101,22 +101,15 @@ the whole image. ``amplitude``, ``sigma``, ``ellipticity`` and ``background`` ar
 :math:`A`, :math:`\sigma`, :math:`\varepsilon` and :math:`b`. The spot has
 :math:`N = 2\pi A \sigma^2 \varepsilon` photons.
 
-``status`` is 1 and ``success`` is ``True`` after every fit. How the minimiser stopped
-is in ``parameters[12]``: 1, 2 and 4 mean that the change of :math:`W`, the step or the
-gradient fell below its limit; 5 means that 1000 iterations were not enough; 0 means
-that :math:`W` was not finite at the start.
+``status`` is 1 and ``success`` is ``True`` when the minimiser converged, else 0 and
+``False``. How it stopped is in ``parameters[12]``: 1, 2 and 4 mean that the change of
+:math:`W`, the step or the gradient fell below its limit (converged); 5 means that 1000
+iterations were not enough; 0 means that :math:`W` was not finite at the start.
 
-``chi2`` is :math:`\frac{1}{n} \sum_{C_i > 0} [C_i \ln(C_i / M_i) + C_i - M_i]`. It is
-not the Poisson deviance (the :math:`2I^*` of Laurence and Chromy
-:cite:`laurence2010efficient`). Compute that from the model:
-
-.. code-block:: python
-
-   seen = image > 0
-   deviance = 2 * ((result.model - image).sum()
-                   + (image[seen] * np.log(image[seen] / result.model[seen])).sum()) / image.size
-
-It is near 1 per pixel when the model describes the image.
+``chi2`` is the Poisson deviance per pixel (the :math:`2I^*` of Laurence and Chromy
+:cite:`laurence2010efficient`),
+:math:`\frac{2}{n} \sum_i [M_i - C_i + C_i \ln(C_i / M_i)]`, where a pixel without a
+count adds :math:`2 M_i / n`. It is near 1 when the model describes the image.
 
 ``ImageLocalizer(model=1)`` and ``model=2`` fit two and three Gaussians with their own
 centres and amplitudes and one :math:`\sigma`, :math:`\varepsilon` and :math:`b`. Their

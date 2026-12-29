@@ -171,6 +171,11 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: the localisation says whether its fit converged, and `chi2` is the Poisson deviance.** `fit2DGaussian`
+  returned 1 after every fit, so `GaussianFitResult.success` was always `True`. It returns 1 when the minimiser
+  converged (`parameters[12]` is 1, 2 or 4) and 0 when 1000 iterations were not enough or the score was not finite
+  at the start. `chi2` (`parameters[17]`) is 2/n sum [M - C + C ln(C/M)] now, near 1 when the model describes the
+  image: 1.00 on average for simulated spots, where it was 0.745.
 - **Fixed: `TTTR.burst_search_coincident` counts a group of detectors once for a photon.** A photon in two bursts
   of one group that overlap got two marks and counted as seen by two groups, so one group alone could give
   coincident bursts (`lee` widens its bursts, so they overlap): in one measurement 203 photons had two marks from
