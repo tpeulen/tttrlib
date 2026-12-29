@@ -185,9 +185,10 @@ public:
     /// @brief Sets the bytes of the real (or only) part of a numeric or char array.
     ///
     /// The bytes are the values in the storage type given to add_node() as real_type, in the byte
-    /// order of this machine, column by column. Their number is not checked against the
-    /// dimensions. In Python the call takes the node index and one numpy array of uint8, for
-    /// example `values.astype('f8').ravel(order='F').view('u1')` for a node with the real type double.
+    /// order of this machine, column by column. Their number must fit the dimensions of the node:
+    /// elements x bytes per value for numbers, at least that for text in UTF-8 or UTF-16; another
+    /// number raises an error. In Python the call takes the node index and one numpy array of uint8,
+    /// for example `values.astype('f8').ravel(order='F').view('u1')` for a node with the real type double.
     /// @param i index of the node, as add_node() returned it; another index raises an error
     /// @param in_data the bytes
     /// @param n_data number of bytes

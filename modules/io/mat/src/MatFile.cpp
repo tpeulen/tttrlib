@@ -193,8 +193,38 @@ int MatFile::add_node(const std::string& name, int mx_class, std::vector<long lo
     nodes_.push_back(std::move(nd));
     return static_cast<int>(nodes_.size()) - 1;
 }
-void MatFile::set_node_real(int i, const unsigned char* d, int n) { node(i).real.assign(d, d + n); }
-void MatFile::set_node_imag(int i, const unsigned char* d, int n) { node(i).imag.assign(d, d + n); }
+// The bytes of a numeric or char array against its dimensions. A number has a fixed width,
+// so the count is exact. Text in UTF-8 or UTF-16 takes one unit or more per character.
+static void check_node_bytes(const std::string& name, int mx_class, const std::vector<long long>& dims,
+                             int type, int n) {
+    if (n < 0) throw std::invalid_argument("MatFile: node '" + name + "': the number of bytes is negative");
+    const bool is_char = mx_class == MAT_CHAR;
+    const bool is_number =
+        mx_class == MAT_DOUBLE || mx_class == MAT_SINGLE || mx_class == MAT_INT8 || mx_class == MAT_UINT8 ||
+        mx_class == MAT_INT16 || mx_class == MAT_UINT16 || mx_class == MAT_INT32 || mx_class == MAT_UINT32 ||
+        mx_class == MAT_INT64 || mx_class == MAT_UINT64;
+    if (!is_char && !is_number) return;
+    if (is_char && type == 0) type = MI_UTF8;
+    const long long width = mat_data_type_size(type);
+    if (width == 0) return;
+    const long long want = n_elements(dims) * width;
+    const bool at_least = is_char && (type == MI_UTF8 || type == MI_UTF16);
+    if (at_least ? n < want : n != want)
+        throw std::invalid_argument(
+            "MatFile: node '" + name + "' has " + std::to_string(n_elements(dims)) + " elements of " +
+            std::to_string(width) + " byte(s): " + (at_least ? "at least " : "") + std::to_string(want) +
+            " bytes are needed, " + std::to_string(n) + " were given");
+}
+void MatFile::set_node_real(int i, const unsigned char* d, int n) {
+    Node& nd = node(i);
+    check_node_bytes(nd.name, nd.mx_class, nd.dims, nd.real_type, n);
+    nd.real.assign(d, d + n);
+}
+void MatFile::set_node_imag(int i, const unsigned char* d, int n) {
+    Node& nd = node(i);
+    check_node_bytes(nd.name, nd.mx_class, nd.dims, nd.imag_type, n);
+    nd.imag.assign(d, d + n);
+}
 void MatFile::add_node_field_name(int i, const std::string& name) { node(i).field_names.push_back(name); }
 void MatFile::set_node_class_name(int i, const std::string& name) { node(i).class_name = name; }
 void MatFile::add_child(int parent, int child) {

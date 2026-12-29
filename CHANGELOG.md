@@ -171,6 +171,9 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: `MatFile.set_node_real` and `set_node_imag` check the number of bytes against the dimensions of the
+  node.** They took any number of bytes. The error names both numbers. Text in UTF-8 or UTF-16 needs at least one
+  unit per character. `tttrlib.matfile.savemat` always hands over the right number.
 - **Fixed: `SimRandom.init_by_array` with an empty key raises an error** ("the key needs at least one number"). It
   read a number behind the end of the key.
 - **Fixed: a pause in the photon stream does not fill the memory of a rolling intensity trace.**
