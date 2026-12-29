@@ -133,6 +133,25 @@ def test_a_sidecar_that_is_just_being_removed_is_waited_for(tmp_path, monkeypatc
             tttrlib.PtoWriteLock(path).acquire()
 
 
+def test_a_file_system_without_locks_keeps_no_empty_sidecar(tmp_path, monkeypatch):
+    """A browser's file system and some network shares refuse the lock. The write goes ahead
+    unlocked, and the sidecar that the attempt has made does not stay beside the container."""
+    import errno
+
+    def no_locks(handle, lock=True):
+        raise OSError(errno.ENOTSUP, "Operation not supported")
+
+    monkeypatch.setattr(sys.modules[tttrlib.PtoWriteLock.__module__], "_lock_file", no_locks)
+    path = str(tmp_path / "m.pto")
+    with tttrlib.PtoWriteLock(path):
+        assert os.listdir(tmp_path) == []
+    assert os.listdir(tmp_path) == []
+    # a sidecar that names its writer is that writer's: it stays
+    (tmp_path / "m.pto.lock").write_text("pid 1")
+    tttrlib.PtoWriteLock(path).acquire().release()
+    assert os.listdir(tmp_path) == ["m.pto.lock"]
+
+
 def test_no_write_is_lost_between_processes(tmp_path):
     """Four processes add to one number under the lock; every addition is there at the end."""
     path = tmp_path / "count"

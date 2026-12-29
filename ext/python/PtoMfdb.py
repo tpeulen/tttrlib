@@ -245,7 +245,12 @@ class PtoWriteLock:
                     return self
             except OSError as exc:
                 if exc.errno not in (errno.EAGAIN, errno.EWOULDBLOCK, errno.EACCES):
+                    # No lock on this file system. The open above has made the
+                    # sidecar; empty, it is nobody's, and it goes again.
+                    empty = os.fstat(handle.fileno()).st_size == 0
                     handle.close()
+                    if empty:
+                        self._remove()
                     return self
                 handle.seek(0)
                 holder = handle.read().strip() or "another process"
