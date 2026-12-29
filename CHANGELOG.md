@@ -171,6 +171,8 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: `help(tttrlib.SimIntegrator)`: `dt` is in milliseconds**, the unit of the macro time, as the simulator
+  guide says. The text said seconds.
 - **Changed: the registry says what `fit23` and `fit24` do with their parameters**: `r0` and `rho` of `fit23` (`fit`
   and `fit_many` do not search them; a free `rho` follows from the Perrin equation), `gamma` and `offset` of `fit24`
   (shares of the model curve), and `g_factor` of the setup (VV divided by VH; `fit23` and `fit25` use it in the
