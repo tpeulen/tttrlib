@@ -7,7 +7,7 @@ This guide provides comprehensive instructions for building tttrlib from source.
 For most users, these 3 commands are sufficient:
 
 ```bash
-git clone --recursive https://github.com/fluorescence-tools/tttrlib.git
+git clone https://github.com/fluorescence-tools/tttrlib.git
 cd tttrlib
 pip install -e .
 ```
@@ -79,7 +79,7 @@ pip install scikit-build-core numpy "swig>=4.1"
 The fastest way to get started with development:
 
 ```bash
-git clone --recursive https://github.com/fluorescence-tools/tttrlib.git
+git clone https://github.com/fluorescence-tools/tttrlib.git
 cd tttrlib
 pip install -e .
 ```
@@ -465,14 +465,14 @@ The version is defined in `pyproject.toml`:
 
 ```toml
 [project]
-version = "0.26.0"
+version = "0.27.0a1"
 ```
 
 When preparing a release:
 1. Update version in `pyproject.toml`
 2. Update `CHANGELOG.md`
 3. Commit changes
-4. Tag the release: `git tag v0.26.0`
+4. Tag the release: `git tag v0.27.0a1`
 5. Push tags: `git push --tags`
 
 ## 🔄 Release Process
