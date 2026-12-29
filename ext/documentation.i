@@ -3011,9 +3011,11 @@ Parameters
 %feature("docstring") CLSMImage::get_decay_irf_offset "
 Estimate the instrument-response (IRF) offset from the decay rise.
 
-Returns the position of the maximum (the rise) of the aggregate micro-time decay
-histogram, converted to a time via microtime_resolution. Subtracting this offset
-from a mean-arrival-time image yields an IRF-referenced FastLifetime image.
+Returns the position of the rising edge of the micro time histogram of all
+photons: the first channel after channel 0 that holds at least half of the
+counts of the fullest channel, times microtime_resolution. Subtracting this
+offset from a mean-arrival-time image yields an IRF-referenced FastLifetime
+image.
 
 Parameters
 ----------
@@ -3050,15 +3052,17 @@ Parameters
     Pointer to a TTTR object representing the Instrument Response Function (IRF)
     (default is nullptr).
 * `frequency` :
-    Modulation frequency for phasor computation (default is -1, which means it
-    will be obtained from the TTTR object).
+    Frequency of the phasor in cycles per micro time channel (default is -1: the
+    micro time resolution divided by the macro time resolution of the header).
 * `minimum_number_of_photons` :
-    The minimum number of photons in a micro time (only used if frames are not
-    stacked, default is 2).
+    A pixel needs more photons than this number, with and without stacked frames
+    (default is 2).
 * `stack_frames` :
-    If true, the frames are stacked (default is false). If stack frames is set
-    to true, the mean arrival time is computed using the TTTR indices of all
-    pixels (corresponding to the photon-weighted mean arrival time).
+    If true, the photons of all frames are added and one frame is returned
+    (default is false).
+* `correct_irf_offset` :
+    If true and tttr_irf is nullptr, the phasor is turned back by the phase of
+    the rising edge of the decay of all photons (get_decay_irf_offset).
 ";
 
 %feature("docstring") CLSMImage::get_mean_lifetime "
@@ -6202,6 +6206,8 @@ Whether `model_curve` is available for this model.
 %feature("docstring") DecayFit2::fit "
 Optimise from `parameters`.
 
+A uniform prior bounds its parameter. With any other prior on a searched
+parameter the result is the maximum of the posterior (see fit_with_priors).
 `problem.model` is left evaluated at the optimum.
 ";
 
@@ -6233,7 +6239,7 @@ Parameters
 * `param` :
     `[tau, gamma, r0, rho]`, already through `correct_input`.
 * `irf` :
-    Instrument response, `2 * Nchannels` (parallel then perpendicular).
+    Instrument response, `2 * Nchannels` (VV then VH).
 * `bg` :
     Background pattern, same layout.
 * `Nchannels` :
@@ -6376,8 +6382,8 @@ format are treated identical in first and the second channel of the stacked
 arrays.
 
 The anisotropy is computed assuming that the first and the second part of the
-Jordi input arrays are for parallel and perpendicular using the correction array
-of the attribute p of the type DecayFitContext.
+Jordi input arrays are the detectors VV and VH, using the correction array of
+the attribute p of the type DecayFitContext.
 
 Parameters
 ----------
@@ -6628,7 +6634,7 @@ past the end and crash.
 ";
 
 %feature("docstring") DecayFitIntegrateSignals::compute_signal_and_background "
-Integrate the parallel/perpendicular signal and background.
+Integrate the signal and background of the detectors VV and VH.
 
 Takes the arrays rather than a container so it serves every model and does not
 tie the shared statistics to one model family's data layout.
@@ -6636,7 +6642,7 @@ tie the shared statistics to one model family's data layout.
 Parameters
 ----------
 * `counts` :
-    Integer counts, `2 * n_bins`, parallel then perpendicular.
+    Integer counts, `2 * n_bins`, VV then VH.
 * `bg` :
     Background pattern, same layout.
 * `n_bins` :
@@ -6797,6 +6803,14 @@ Parameters
 The default is for a model whose objective is $-2\\ln L$ or $\\chi^2$, as the
 plugin interface asks for. The built-in models return a score per channel, and
 each undoes that here.
+";
+
+%feature("docstring") DecayFitModel::log_likelihood_per_score "
+Change of `log_likelihood` when the score grows by one.
+
+Minus 0.5 for a score that is $-2\\ln L$ or $\\chi^2$. A built-in model returns
+its score per channel, so one unit of it is worth more. `fit_linked` weighs the
+priors against the scores of the rows with it.
 ";
 
 %feature("docstring") DecayFitModel::lnprob "
@@ -7160,7 +7174,7 @@ Parameters
 * `n_microtimes` :
     Number of elements in the microtimes vector.
 * `frequency` :
-    The frequency of the phasor.
+    The frequency of the phasor (cycles per micro time channel).
 * `minimum_number_of_photons` :
     Minimum number of photons.
 * `g_irf` :
@@ -7194,7 +7208,7 @@ Parameters
 * `bincounts` :
     Vector of bincounts.
 * `frequency` :
-    The frequency of the phasor.
+    The frequency of the phasor (cycles per micro time channel).
 * `minimum_number_of_photons` :
     Minimum number of photons.
 * `g_irf` :
@@ -7328,7 +7342,7 @@ Union of all configured routing channels, sorted, unique.
 ";
 
 %feature("docstring") tttrlib::cli::DetectorSetup::parallel_channels "
-A detector's parallel channels — `chs[::2]`, chiSurf's interleave.
+A detector's VV channels — `chs[::2]`, chiSurf's interleave.
 
 Getting this backwards inverts every anisotropy computed from the file without
 changing a single photon count, so it is written down once here rather than re-
@@ -7336,7 +7350,7 @@ derived at each call site.
 ";
 
 %feature("docstring") tttrlib::cli::DetectorSetup::perpendicular_channels "
-A detector's perpendicular channels — `chs[1::2]`.
+A detector's VH channels — `chs[1::2]`.
 ";
 
 %feature("docstring") tttrlib::cli::DetectorSetups "
@@ -10418,7 +10432,8 @@ Parameters
 
 Returns
 -------
-the state in which the optimizer stopped
+1 when the optimizer converged (vars[12] is 1, 2 or 4), 0 when it did not, -1
+for an image that cannot be read
 ";
 
 %feature("docstring") LogNormalPrior "
@@ -10723,10 +10738,12 @@ Append an array; returns its index. `real_type` / `imag_type` are miTYPEs
 Sets the bytes of the real (or only) part of a numeric or char array.
 
 The bytes are the values in the storage type given to add_node() as real_type,
-in the byte order of this machine, column by column. Their number is not checked
-against the dimensions. In Python the call takes the node index and one numpy
-array of uint8, for example values.astype('f8).ravel(order='F').view('u1')` for
-a node with the real type double.
+in the byte order of this machine, column by column. Their number must fit the
+dimensions of the node: elements x bytes per value for numbers, at least that
+for text in UTF-8 or UTF-16; another number raises an error. In Python the call
+takes the node index and one numpy array of uint8, for example
+values.astype('f8).ravel(order='F').view('u1')` for a node with the real type
+double.
 
 Parameters
 ----------
@@ -12195,7 +12212,8 @@ par: No sink is dropped, and no photon is
 ";
 
 %feature("docstring") tttrlib::io::PhotonStreamHub::add_sink "
-Attach a consumer. Not owned; it must outlive the hub.
+Attach a consumer. Not owned; it must outlive the hub. A consumer that is
+already attached is not attached a second time.
 
 Borrowed rather than owned so a caller can keep a typed handle to its correlator
 and read the result out of it — which is the whole point of attaching one.
@@ -12216,8 +12234,8 @@ Number of consumers attached to the hub.
 
 Returns
 -------
-number of sinks; a sink attached twice with add_sink() counts twice and gets
-every batch of events twice
+number of sinks; a sink that is handed to add_sink() a second time is not added
+again
 ";
 
 %feature("docstring") tttrlib::io::PhotonStreamHub::n_events "
@@ -12679,8 +12697,7 @@ Call commit() afterwards: without it the object is not part of the file.
 Parameters
 ----------
 * `channel` :
-    number of the detection channel, 0 or more; a negative number is stored in
-    the tag decay_channel as a very large number
+    number of the detection channel, 0 or more
 * `counts` :
     counts per micro time bin; in Python a list or a numpy array of uint32
 * `microtime_ns` :
@@ -12689,7 +12706,7 @@ Parameters
 Returns
 -------
 true when the object was added; false when the container is not open, is open
-read-only (see error()) or counts is empty
+read-only (see error()), counts is empty or the channel is negative
 ";
 
 %feature("docstring") tttrlib::io::PtoFile::add_inspection_metadata "
@@ -12733,8 +12750,8 @@ Parameters
 
 Returns
 -------
-true when every part that is not empty was added; also true when all parts are
-empty and nothing was added
+true when every part that is not empty was added; false when one of them was
+not, and when all parts are empty
 ";
 
 %feature("docstring") tttrlib::io::PtoFile::add_sidecar_file "
@@ -14040,7 +14057,7 @@ reference code does.
 
 The same key gives the same random numbers. In Python the call takes one
 argument, a numpy array of uint32, in place of key and key_length. The key needs
-at least one value.
+at least one value: an empty key raises an error.
 
 Parameters
 ----------
@@ -14118,10 +14135,9 @@ Seeds all lanes from one number: lane k gets the key base + k x 0x85EBCA6B (see
 seed_lane).
 
 Call it before the first draw(): a generator that was never seeded does not give
-random numbers. The same base gives the same numbers. draw() computes two sets
-of normals and keeps the second for its next call; seed() does not drop a set
-that is kept. So after an odd number of draw() calls, the first draw() after
-seed() still gives numbers of the old seed.
+random numbers. The same base gives the same numbers, whatever was drawn before:
+draw() computes two sets of normals and keeps the second for its next call, and
+seed() drops a set that is kept.
 
 Parameters
 ----------
@@ -14373,8 +14389,7 @@ Binding-friendly overload taking a flat (channel-outermost) int vector.
 The fluorophores with a given start position, as added with add_fluorophore() or
 set_emitter_grid().
 
-Each one has x, y, z (µm), the index of its species and the flag mobile. Python
-cannot read this list.
+Each one has x, y, z (µm), the index of its species and the flag mobile.
 
 Returns
 -------
@@ -15300,8 +15315,9 @@ The recorded bursts, oldest first.
 
 Each burst has start_idx and end_idx (photon indices, the end included),
 start_time and end_time (macro times of its first and last photon, in clock
-ticks) and count (photons). Python cannot read this list; use
-get_burst_indices() or the property bursts there.
+ticks) and count (photons). In Python the bursts are tttrlib.StreamingBurst
+objects with these five values; get_burst_indices() and the property bursts give
+the indices alone.
 
 Returns
 -------
@@ -15357,7 +15373,8 @@ from the next photon.
 Parameters
 ----------
 * `m` :
-    number of photons, at least 1, else an error is raised; default 10
+    number of photons, at least 1, else an error is raised and the detector
+    keeps the number it had; default 10
 ";
 
 %feature("docstring") tttrlib::StreamingBurstDetector::set_window_time "
@@ -15369,7 +15386,8 @@ macro time resolution, rounded down.
 Parameters
 ----------
 * `t` :
-    time (seconds), larger than 0, else an error is raised; default 5e-6
+    time (seconds), larger than 0, else an error is raised and the detector
+    keeps the time it had; default 5e-6
 ";
 
 %feature("docstring") tttrlib::StreamingBurstDetector::set_min_photons "
@@ -15760,8 +15778,9 @@ newest bins.
 Adds one photon to the bin of its macro time.
 
 The index of the bin is macro_time / clocks_per_bin(), rounded down. Bins
-between the last bin and this one are filled with 0. A photon older than the
-oldest bin that is kept raises an error. In Python the weight may be left out.
+between the last bin and this one are filled with 0; with set_max_bins() only
+those that are kept. A photon older than the oldest bin that is kept raises an
+error. In Python the weight may be left out.
 
 Parameters
 ----------
@@ -15867,8 +15886,8 @@ Parameters
 * `microtime` :
     micro time of the photon (micro time channels)
 * `weight` :
-    weight of the photon; default 1.0. g and s are divided by the number of
-    photons, not by the sum of the weights
+    weight of the photon; default 1.0. g and s are divided by the sum of the
+    weights
 ";
 
 %feature("docstring") tttrlib::StreamingPhasor::push_photons "
@@ -15888,31 +15907,31 @@ Parameters
 %feature("docstring") tttrlib::StreamingPhasor::get_phasor "
 The phasor and the number of photons behind it.
 
-g is the mean of cos(phase) and s the mean of sin(phase) over the photons
-pushed, for photons of the weight 1. In Python the property phasor gives the
-same values.
+g is the weighted mean of cos(phase) and s the weighted mean of sin(phase) over
+the photons pushed. In Python the property phasor gives the same values.
 
 Returns
 -------
-three values: g, s and the number of photons; 0, 0, 0 before the first photon
+three values: g, s and the number of photons; g and s are 0 before the first
+photon and when the weights add up to 0
 ";
 
 %feature("docstring") tttrlib::StreamingPhasor::g "
-The g coordinate of the phasor: the sum of weight x cos(phase) over the number
-of photons.
+The g coordinate of the phasor: the sum of weight x cos(phase) over the sum of
+the weights.
 
 Returns
 -------
-g (no unit); 0 before the first photon
+g (no unit); 0 before the first photon and when the weights add up to 0
 ";
 
 %feature("docstring") tttrlib::StreamingPhasor::s "
-The s coordinate of the phasor: the sum of weight x sin(phase) over the number
-of photons.
+The s coordinate of the phasor: the sum of weight x sin(phase) over the sum of
+the weights.
 
 Returns
 -------
-s (no unit); 0 before the first photon
+s (no unit); 0 before the first photon and when the weights add up to 0
 ";
 
 %feature("docstring") tttrlib::StrictBackground "
@@ -20144,8 +20163,8 @@ it is 1
 Write a chunk automatically once this many events are buffered.
 
 The unit of work the writer thread takes, and for a chunked format the unit that
-becomes durable. Zero means \"only on checkpoint or when the
-buffer limit is reached\".
+becomes durable. Zero means that only checkpoint() and close() ask for a durable
+write. The buffer limit bounds the memory; reaching it makes no batch durable.
 ";
 
 %feature("docstring") tttrlib::io::TTTRStreamWriter::auto_checkpoint "
@@ -24509,8 +24528,8 @@ Parameters
 
 Returns
 -------
-flat array: first M*K entries are the points (row-major), next M entries are the
-normalized weights
+flat array of M rows with K + 1 entries: the K coordinates of a point, then its
+normalized weight
 ";
 
 %feature("docstring") tttrlib::bitops::transfer_matrix_3c "
@@ -27743,8 +27762,8 @@ Parameters
 
 %feature("docstring") fconv_per_cs_2ch "
 Two-channel periodic convolution (as fconv_per_cs) for a pair of detection
-channels that share the same set of lifetimes (e.g. the parallel and
-perpendicular channels of a polarisation-resolved decay).
+channels that share the same set of lifetimes (e.g. the detectors VV and VH of a
+polarisation-resolved decay).
 
 Equivalent to calling fconv_per_cs twice, but on AArch64 the two channels are
 evaluated together in NEON float64x2 lanes. The per-channel recurrence is
@@ -28396,6 +28415,29 @@ Those defaults exist because some parameters are not identifiable from a short
 decay, so freeing them by default produces confident nonsense.
 ";
 
+%feature("docstring") fit_with_priors "
+Fit one decay: with a prior on a searched parameter, the maximum of the
+posterior.
+
+A uniform prior is a bound, and `DecayFitModel::fit` keeps the search inside it.
+Any other prior on a parameter that is searched has a density that changes with
+the value, so the best parameters are those where log likelihood plus log prior
+is largest: the search continues from the result of `DecayFitModel::fit` with
+the objective of `fit_linked` for one row. Without such a prior this is
+`model.fit`.
+
+Parameters
+----------
+* `x` :
+    start values in, fitted parameters out, `n_parameters` long.
+* `results` :
+    `n_results` long, or null.
+
+Returns
+-------
+the objective of the model at the parameters returned (without the prior).
+";
+
 %feature("docstring") fit_batch "
 Fit many measurements with one model.
 
@@ -28557,12 +28599,12 @@ log-likelihood w(C|m) for Cp + 2Cs
 %feature("docstring") statistics::wcm_p2s "
 Compute the -log-likelihood for Cp + 2Cs of a single micro time channel.
 
-Compute score of model counts in a parallel and perpendicular detection channel
-and the experimental counts for a micro time channel.
+Compute score of model counts in the detectors VV and VH and the experimental
+counts for a micro time channel.
 
 This function computes a score for the experimental counts (C) in a channel
 where the experimental counts were computed by the sum of the counts in the
-parallel (P) and the perpendicular (S) channel by the equation C = P + 2 S.
+detector VV (P) and the detector VH (S) by the equation C = P + 2 S.
 
 This function considers that the number of counts C = P + 2S is not Poissonian.
 The score relates to a maximum likelihood function.
@@ -28572,9 +28614,9 @@ Parameters
 * `C` :
     number of experimental counts (P + 2 S) in a micro time channel
 * `mp` :
-    number of counts of the model in parallel detection channel
+    number of counts of the model in the detector VV
 * `ms` :
-    number of counts of the model in the perpendicular detection channel
+    number of counts of the model in the detector VH
 
 Returns
 -------
@@ -28590,8 +28632,8 @@ Parameters
 * `M` :
     array model function in Jordi format
 * `Nchannels` :
-    number of micro time channels in parallel and perpendicular (half the number
-    of elements in C and M).
+    number of micro time channels in each of the detectors VV and VH (half the
+    number of elements in C and M).
 
 Returns
 -------
@@ -28602,8 +28644,8 @@ Returns
 Compute overall 2I* for Cp + 2Cs
 
 This function computes the overall 2I* for the model function Cp + 2Cs that is
-computed by parallel signal (Cp) and the perpendicular signal (Cs). For the
-definition of function 2I* see \"An Experimental Comparison of the
+computed by the signal of the detector VV (Cp) and of the detector VH (Cs). For
+the definition of function 2I* see \"An Experimental Comparison of the
 Maximum Likelihood Estimation and Nonlinear Least-Squares Fluorescence Lifetime
 Analysis of Single Molecules, Michael Maus, Mircea Cotlet, Johan Hofkens,
 Thomas Gensch, Frans C. De Schryver, J. Schaffer, and C. A. M. Seidel, Anal.
@@ -28616,8 +28658,8 @@ Parameters
 * `M` :
     array model function in Jordi format
 * `Nchannels` :
-    number of micro time channels in parallel and perpendicular (half the number
-    of elements in C and M).
+    number of micro time channels in each of the detectors VV and VH (half the
+    number of elements in C and M).
 
 Returns
 -------
@@ -28628,8 +28670,8 @@ Returns
 Compute overall 2I* for Cp & Cs
 
 This function computes 2I* for Cp and Cs. Cp and Cs are the model signals in the
-parallel and perpendicular channel. Contrary to twoIstar_p2s the overall 2I* is
-the sum of 2I* for Cp and Cs.
+detectors VV and VH. Contrary to twoIstar_p2s the overall 2I* is the sum of 2I*
+for Cp and Cs.
 
 Parameters
 ----------
@@ -28638,8 +28680,8 @@ Parameters
 * `M` :
     array model function in Jordi format
 * `Nchannels` :
-    number of micro time channels in parallel and perpendicular (half the number
-    of elements in C and M).
+    number of micro time channels in each of the detectors VV and VH (half the
+    number of elements in C and M).
 
 Returns
 -------
@@ -28656,8 +28698,8 @@ Parameters
 * `M` :
     array model function in Jordi format
 * `Nchannels` :
-    number of micro time channels in parallel and perpendicular (half the number
-    of elements in C and M).
+    number of micro time channels in each of the detectors VV and VH (half the
+    number of elements in C and M).
 
 Returns
 -------
