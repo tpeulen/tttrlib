@@ -233,6 +233,43 @@ the prior; None for the text null
     (double* model, int n_model)
 }
 
+%feature("docstring") decay_fit23_model_curve "
+Compute the model decay of fit23 for given parameters, without data.
+
+The model has one fluorescence lifetime tau and one rotational correlation time rho
+and is seen by the detectors VV and VH:
+VV(t) = exp(-t/tau) + r0 (2 - 3 l1) exp(-t/tau - t/rho),
+VH(t) = [exp(-t/tau) - r0 (1 - 3 l2) exp(-t/tau - t/rho)] / g.
+Each decay is convolved with its instrument response, with the light of the earlier
+excitation pulses added. The two decays together are scaled to the sum 1 - gamma, and
+gamma times the background pattern is added. If the convolved decays sum to zero or
+less, the result is gamma times the background pattern.
+
+All arrays must be float64 NumPy arrays; `model` is changed in place.
+
+Parameters
+----------
+* `param` :
+    at least 4 values: tau, the fluorescence lifetime (in the unit of dt); gamma, the
+    fraction of background, limited to 0 ... 0.999; r0, the fundamental anisotropy;
+    rho, the rotational correlation time (in the unit of dt)
+* `irf` :
+    instrument response, 2 n values: n channels of VV, then n channels of VH
+* `bg` :
+    background pattern in the same layout, at least as long as irf. It is used as
+    given: with the sum 1, gamma is the fraction of background counts
+* `dt` :
+    width of a micro time channel (in the unit of tau, for example nanoseconds)
+* `corrections` :
+    at least 5 values: the excitation period (in the unit of dt); the factor g; the
+    mixing factors l1 and l2; convolution_stop, the last channel of the response
+    that is read (channels)
+* `model` :
+    receives the model, at least as long as irf: n values of VV, then n values of VH
+
+Raises ValueError when param has fewer than 4 values, corrections fewer than 5, irf
+fewer than 2, or bg or model fewer than irf.
+";
 %inline %{
 /*!
  * \brief Evaluate the fit23 model into \p model.
@@ -338,6 +375,187 @@ static inline std::vector<double> dfa_mem_in(const double* p, int n) {
                                     : std::vector<double>(p, p + n);
 }
 %}
+
+%feature("docstring") dfa_periodic_decay "
+The decay of a sum of exponentials under periodic excitation, without instrument
+response.
+
+Bin i of the result is the sum over all rates of
+weight * exp(-rate * i) / (1 - exp(-rate * n_bins)):
+the decay after one pulse plus what all earlier pulses left, for a period of n_bins
+bins. A rate of 0 or less adds its weight to every bin.
+
+Parameters
+----------
+* `rates` :
+    decay rates per bin, that is (bin width) / (lifetime); float64 array or list
+* `weights` :
+    amplitude of each rate; same length as rates
+* `n_bins` :
+    number of bins of one excitation period (bins)
+
+Returns
+-------
+float64 array of n_bins values.
+
+Raises ValueError when rates and weights differ in length, when no rate is given or
+when n_bins is 0.
+";
+
+%feature("docstring") dfa_vv_vh_decay "
+The decays that the detectors VV and VH see for a donor with FRET and rotation, under
+periodic excitation and without instrument response.
+
+Every donor rate is combined with every FRET rate and every depolarisation rate:
+f(t) = sum of pd pf exp(-(kd + kf) t) and
+fr(t) = sum of pd pf pa exp(-(kd + kf + ka) t), with t in bins.
+Both include what all earlier pulses left, for a period of n_bins bins (see
+dfa_periodic_decay). Then VV = f + 2 r0 fr and VH = g (f - r0 fr).
+One FRET rate of 0 with the weight 1 gives the decay of the donor alone.
+
+Parameters
+----------
+* `kd` :
+    decay rates of the donor per bin, that is (bin width) / (lifetime); float64 array
+    or list
+* `pd` :
+    weight of each donor rate; same length as kd
+* `kf` :
+    FRET rates per bin
+* `pf` :
+    weight of each FRET rate; same length as kf
+* `ka` :
+    depolarisation rates per bin, that is (bin width) / (rotational correlation time)
+* `pa` :
+    weight of each depolarisation rate; same length as ka
+* `r0` :
+    fundamental anisotropy
+* `g` :
+    factor on the VH decay: the detection efficiency of VH relative to VV
+* `n_bins` :
+    number of bins of one excitation period (bins); the length of each decay
+
+Returns
+-------
+float64 array of 2 * n_bins values: the VV decay, then the VH decay.
+
+Raises ValueError when rates and their weights differ in length, when one of the three
+sets of rates is empty or when n_bins is 0.
+";
+
+%feature("docstring") dfa_convolve "
+A sum of exponentials under periodic excitation, convolved with the instrument
+response.
+
+The first n_bins values of `irf` are used. Values below 0 are set to 0 and the response
+is scaled to the sum 1. With `shift_bins` other than 0 the response is then moved by
+that many bins; a part that leaves the period at one end comes back at the other end.
+The two methods give the same decay up to the error of the binning, which is small
+when a lifetime spans many bins.
+
+Parameters
+----------
+* `rates` :
+    decay rates per bin, that is (bin width) / (lifetime), above 0; float64 array or
+    list
+* `weights` :
+    amplitude of each rate; same length as rates
+* `irf` :
+    instrument response, at least n_bins values
+* `n_bins` :
+    number of bins of one excitation period (bins); the length of the result
+* `shift_bins` :
+    shift of the response (bins). It may be a fraction of a bin. A positive value
+    moves the response to later bins
+* `method` :
+    0: convolution in time with the trapezoid rule. 1: product of the Fourier
+    spectra. Every other value counts as 0
+
+Returns
+-------
+float64 array of n_bins values.
+
+Raises ValueError when rates and weights differ in length, when no rate is given or
+when irf has fewer than n_bins values.
+";
+
+%feature("docstring") dfa_vv_vh_convolved "
+The decays that the detectors VV and VH see for a donor with FRET and rotation,
+convolved with the instrument response.
+
+f and fr of dfa_vv_vh_decay are each convolved with the response as dfa_convolve does
+it. Then VV = f + 2 r0 fr and VH = g (f - r0 fr). VV and VH get the same response.
+
+Parameters
+----------
+* `kd` :
+    decay rates of the donor per bin, that is (bin width) / (lifetime); float64 array
+    or list
+* `pd` :
+    weight of each donor rate; same length as kd
+* `kf` :
+    FRET rates per bin
+* `pf` :
+    weight of each FRET rate; same length as kf
+* `ka` :
+    depolarisation rates per bin, that is (bin width) / (rotational correlation time)
+* `pa` :
+    weight of each depolarisation rate; same length as ka
+* `r0` :
+    fundamental anisotropy
+* `g` :
+    factor on the VH decay: the detection efficiency of VH relative to VV
+* `irf` :
+    instrument response, at least n_bins values; used as dfa_convolve describes
+* `n_bins` :
+    number of bins of one excitation period (bins); the length of each decay
+* `shift_bins` :
+    shift of the response (bins); may be a fraction; a positive value moves the
+    response to later bins
+* `method` :
+    0: convolution in time with the trapezoid rule. 1: product of the Fourier
+    spectra. Every other value counts as 0
+
+Returns
+-------
+float64 array of 2 * n_bins values: the VV decay, then the VH decay.
+
+Raises ValueError when rates and their weights differ in length, when one of the three
+sets of rates is empty or when irf has fewer than n_bins values.
+";
+
+%feature("docstring") dfa_convolved_decay "
+A sum of exponentials under periodic excitation, convolved with the instrument
+response by the plain product of the Fourier spectra.
+
+The first n_bins values of `irf` are used, values below 0 are set to 0, the response is
+scaled to the sum 1 and moved by `shift_bins`. The decay of dfa_periodic_decay is then
+convolved with it around the period:
+result[i] = sum over j of response[j] * decay[(i - j) modulo n_bins].
+dfa_convolve counts the first bin of the decay after a pulse by one half (trapezoid
+rule), so its values differ from these.
+
+Parameters
+----------
+* `rates` :
+    decay rates per bin, that is (bin width) / (lifetime); float64 array or list
+* `weights` :
+    amplitude of each rate; same length as rates
+* `irf` :
+    instrument response, at least n_bins values
+* `n_bins` :
+    number of bins of one excitation period (bins); the length of the result
+* `shift_bins` :
+    shift of the response (bins); may be a fraction; a positive value moves the
+    response to later bins
+
+Returns
+-------
+float64 array of n_bins values.
+
+Raises ValueError when rates and weights differ in length, when no rate is given or
+when irf has fewer than n_bins values.
+";
 
 %inline %{
 /*! VV/VH decay of a donor(x)FRET(x)anisotropy rate spectrum; see DecayFitDFA.h. */
