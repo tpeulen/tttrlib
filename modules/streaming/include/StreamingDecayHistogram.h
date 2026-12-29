@@ -17,7 +17,7 @@ namespace tttrlib {
 // StreamingDecayHistogram — incremental fluorescence decay histogram.
 //
 // Accumulates microtimes into a per-channel histogram one photon at a time.
-// Supports multiple routing channels (e.g., parallel and perpendicular) and
+// Supports multiple routing channels (e.g., the detectors VV and VH) and
 // provides the raw histogram at any point for online model fitting.
 //
 // Usage (live TCSPC):

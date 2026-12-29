@@ -6,7 +6,7 @@
  * A fluorescence decay measured through a polariser carries three independent
  * rate processes at once: the donor's own de-excitation, the FRET transfer that
  * competes with it, and the rotational depolarisation that decides how the
- * photons divide between the parallel and perpendicular channels. This model
+ * photons divide between the detectors VV and VH. This model
  * keeps them separate — a *spectrum* of rates for each — and forms the decay as
  * their outer product, so a FRET-rate distribution is fitted as a distribution
  * rather than collapsed into an apparent lifetime.

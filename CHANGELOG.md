@@ -171,6 +171,8 @@ by what a user notices, not by time.
 
 ---
 
+- **Changed: `help()` of the decay fits names the detectors VV and VH** in the lines that said parallel and
+  perpendicular.
 - **Fixed: `help(TTTRStreamWriter.set_auto_checkpoint)`**: with 0 only `checkpoint()` and `close()` ask for a
   durable write. The text said that reaching the buffer limit does, too.
 - **Fixed: the unit of the phasor frequency in the registry, in `help()` and in the log**: cycles per micro time

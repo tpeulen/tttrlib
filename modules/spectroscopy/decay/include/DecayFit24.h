@@ -83,7 +83,7 @@ public:
      * stacked arrays.
      *
      * The anisotropy is computed assuming that the first and the second part
-     * of the Jordi input arrays are for parallel and perpendicular using the
+     * of the Jordi input arrays are the detectors VV and VH, using the
      * correction array of the attribute p of the type DecayFitContext.
      *
      *

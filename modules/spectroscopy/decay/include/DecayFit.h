@@ -202,16 +202,16 @@ struct DecayFitIntegrateSignals {
 
     DecayFitCorrections *corrections = nullptr;
 
-    /// Total signal parallel
+    /// Total signal of the detector VV
     double Sp = 0.0;
 
-    /// Total signal perpendicular
+    /// Total signal of the detector VH
     double Ss = 0.0;
 
-    /// Total background signal parallel
+    /// Total background signal of the detector VV
     double Bp = 0.0;
 
-    /// Total background signal perpendicular
+    /// Total background signal of the detector VH
     double Bs = 0.0;
 
     /// Total background
@@ -292,12 +292,12 @@ struct DecayFitIntegrateSignals {
     }
 
     /*!
-     * \brief Integrate the parallel/perpendicular signal and background.
+     * \brief Integrate the signal and background of the detectors VV and VH.
      *
      * Takes the arrays rather than a container so it serves every model and does
      * not tie the shared statistics to one model family's data layout.
      *
-     * \param counts Integer counts, `2 * n_bins`, parallel then perpendicular.
+     * \param counts Integer counts, `2 * n_bins`, VV then VH.
      * \param bg Background pattern, same layout.
      * \param n_bins Bins per polarization.
      */

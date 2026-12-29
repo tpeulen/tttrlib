@@ -237,8 +237,8 @@ void fconv_per_cs(double *fit, double *x, double *lamp, int numexp, int stop,
 
 /*!
  * @brief Two-channel periodic convolution (as fconv_per_cs) for a pair of
- * detection channels that share the same set of lifetimes (e.g. the parallel
- * and perpendicular channels of a polarisation-resolved decay).
+ * detection channels that share the same set of lifetimes (e.g. the detectors
+ * VV and VH of a polarisation-resolved decay).
  *
  * Equivalent to calling fconv_per_cs twice, but on AArch64 the two channels are
  * evaluated together in NEON float64x2 lanes. The per-channel recurrence is

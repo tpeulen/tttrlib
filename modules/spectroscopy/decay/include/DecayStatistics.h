@@ -122,19 +122,19 @@ double wcm(int C, double m);
 /*!
  * Compute the -log-likelihood for Cp + 2Cs of a single micro time channel.
  *
- * Compute score of model counts in a parallel and perpendicular detection channel
+ * Compute score of model counts in the detectors VV and VH
  * and the experimental counts for a micro time channel.
  *
  * This function computes a score for the experimental counts (C) in a channel
  * where the experimental counts were computed by the sum of the counts in the
- * parallel (P) and the perpendicular (S) channel by the equation C = P + 2 S.
+ * detector VV (P) and the detector VH (S) by the equation C = P + 2 S.
  *
  * This function considers that the number of counts C = P + 2S is not Poissonian.
  * The score relates to a maximum likelihood function.
  *
  * @param C number of experimental counts (P + 2 S) in a micro time channel
- * @param mp number of counts of the model in parallel detection channel
- * @param ms number of counts of the model in the perpendicular detection channel
+ * @param mp number of counts of the model in the detector VV
+ * @param ms number of counts of the model in the detector VH
  * @return
  */
 double wcm_p2s(int C, double mp, double ms);
@@ -144,7 +144,7 @@ double wcm_p2s(int C, double mp, double ms);
  *
  * @param C array of experimental counts in Jordi format
  * @param M array model function in Jordi format
- * @param Nchannels number of micro time channels in parallel and perpendicular
+ * @param Nchannels number of micro time channels in each of the detectors VV and VH
  * (half the number of elements in C and M).
  * @return -log-likelihood for Cp + 2Cs for all micro time channels
  */
@@ -154,7 +154,7 @@ double Wcm_p2s(const int* C, double* M, int Nchannels);
  * Compute overall 2I* for Cp + 2Cs
  *
  * This function computes the overall 2I* for the model function Cp + 2Cs that
- * is computed by parallel signal (Cp) and the perpendicular signal (Cs). For
+ * is computed by the signal of the detector VV (Cp) and of the detector VH (Cs). For
  * the definition of function 2I* see "An Experimental Comparison of the
  * Maximum Likelihood Estimation and Nonlinear Least-Squares Fluorescence Lifetime
  * Analysis of Single Molecules, Michael Maus, Mircea Cotlet, Johan Hofkens,
@@ -163,7 +163,7 @@ double Wcm_p2s(const int* C, double* M, int Nchannels);
  *
  * @param C array of experimental counts in Jordi format
  * @param M array model function in Jordi format
- * @param Nchannels number of micro time channels in parallel and perpendicular
+ * @param Nchannels number of micro time channels in each of the detectors VV and VH
  * (half the number of elements in C and M).
  * @return 2I* for Cp + 2Cs
  */
@@ -173,12 +173,12 @@ double twoIstar_p2s(const int* C, double* M, int Nchannels);
  * Compute overall 2I* for Cp & Cs
  *
  * This function computes 2I* for Cp and Cs. Cp and Cs are the model signals in
- * the parallel and perpendicular channel. Contrary to twoIstar_p2s the overall
+ * the detectors VV and VH. Contrary to twoIstar_p2s the overall
  * 2I* is the sum of 2I* for Cp and Cs.
  *
  * @param C array of experimental counts in Jordi format
  * @param M array model function in Jordi format
- * @param Nchannels number of micro time channels in parallel and perpendicular
+ * @param Nchannels number of micro time channels in each of the detectors VV and VH
  * (half the number of elements in C and M).
  * @return 2I* for Cp & Cs
  */
@@ -189,7 +189,7 @@ double twoIstar(const int* C, double* M, int Nchannels);
  *
  * @param C array of experimental counts in Jordi format
  * @param M array model function in Jordi format
- * @param Nchannels number of micro time channels in parallel and perpendicular
+ * @param Nchannels number of micro time channels in each of the detectors VV and VH
  * (half the number of elements in C and M).
  * @return -log-likelihood for Cp & Cs
  */

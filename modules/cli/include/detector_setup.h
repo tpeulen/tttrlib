@@ -82,8 +82,8 @@ struct DetectorSetup {
     /// Polarization corrections, as chiSurf keeps them on the setup.
     ///
     /// Instrument constants, so they belong to the file rather than to a flag:
-    /// `g` is the detection-efficiency ratio of the parallel and perpendicular
-    /// arms, `l1`/`l2` the objective's depolarisation factors. Defaults are the
+    /// `g` is the detection-efficiency ratio of the detectors VV and VH,
+    /// `l1`/`l2` the objective's depolarisation factors. Defaults are the
     /// ideal instrument (g = 1, no mixing), which is also what a setup that does
     /// not mention them is claiming.
     double g_factor = 1.0;
@@ -91,7 +91,7 @@ struct DetectorSetup {
     double l2 = 0.0;
     bool polarization_resolved = false;
 
-    /// A detector's parallel channels — `chs[::2]`, chiSurf's interleave.
+    /// A detector's VV channels — `chs[::2]`, chiSurf's interleave.
     ///
     /// Getting this backwards inverts every anisotropy computed from the file
     /// without changing a single photon count, so it is written down once here
@@ -103,7 +103,7 @@ struct DetectorSetup {
         return out;
     }
 
-    /// A detector's perpendicular channels — `chs[1::2]`.
+    /// A detector's VH channels — `chs[1::2]`.
     static std::vector<int> perpendicular_channels(const DetectorDef& d) {
         std::vector<int> out;
         for (std::size_t i = 1; i < d.channels.size(); i += 2)

@@ -4,8 +4,8 @@
  * \brief Single-lifetime Poisson MLE with a time-resolved anisotropy.
  *
  * The single-molecule burst workhorse: one lifetime fitted to a
- * polarisation-resolved decay, modelling the anisotropy so the parallel and
- * perpendicular channels are described jointly rather than independently.
+ * polarisation-resolved decay, modelling the anisotropy so the detectors VV and
+ * VH are described jointly rather than independently.
  *
  * These are the **numerical kernels only**, not the way to run the fit. That is
  * ``make_decay_fit("fit23")``, which returns a ``DecayFitModel``
@@ -50,7 +50,7 @@ public:
      * \brief Build the model decay for \p param into \p mfunction.
      *
      * \param param ``[tau, gamma, r0, rho]``, already through ``correct_input``.
-     * \param irf Instrument response, ``2 * Nchannels`` (parallel then perpendicular).
+     * \param irf Instrument response, ``2 * Nchannels`` (VV then VH).
      * \param bg Background pattern, same layout.
      * \param Nchannels Bins **per polarization**.
      * \param dt Micro-time bin width.
