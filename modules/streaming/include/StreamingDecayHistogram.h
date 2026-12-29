@@ -156,12 +156,12 @@ public:
     /// channel). The photon adds weight x cos(phase) to g and weight x sin(phase) to s. In Python the
     /// weight may be left out.
     /// @param microtime micro time of the photon (micro time channels)
-    /// @param weight weight of the photon; default 1.0. g and s are divided by the number of photons,
-    /// not by the sum of the weights
+    /// @param weight weight of the photon; default 1.0. g and s are divided by the sum of the weights
     void push_photon(uint16_t microtime, double weight = 1.0) {
         double phase = static_cast<double>(microtime) * phase_per_bin_;
         g_sum_ += weight * std::cos(phase);
         s_sum_ += weight * std::sin(phase);
+        weight_sum_ += weight;
         count_++;
     }
 
@@ -176,26 +176,25 @@ public:
             push_photon(microtimes[i]);
     }
 
-    void clear() { g_sum_ = s_sum_ = 0.0; count_ = 0; }
+    void clear() { g_sum_ = s_sum_ = weight_sum_ = 0.0; count_ = 0; }
 
-    // Returns {g, s, n} where g = Σcos/N, s = Σsin/N.
+    // Returns {g, s, n} where g = Σ w cos / Σ w, s = Σ w sin / Σ w.
     /// @brief The phasor and the number of photons behind it.
     ///
-    /// g is the mean of cos(phase) and s the mean of sin(phase) over the photons pushed, for photons
-    /// of the weight 1. In Python the property phasor gives the same values.
-    /// @return three values: g, s and the number of photons; 0, 0, 0 before the first photon
+    /// g is the weighted mean of cos(phase) and s the weighted mean of sin(phase) over the photons
+    /// pushed. In Python the property phasor gives the same values.
+    /// @return three values: g, s and the number of photons; g and s are 0 before the first photon
+    /// and when the weights add up to 0
     std::vector<double> get_phasor() const {
-        if (count_ == 0) return {0.0, 0.0, 0.0};
-        double inv = 1.0 / static_cast<double>(count_);
-        return {g_sum_ * inv, s_sum_ * inv, static_cast<double>(count_)};
+        return {g(), s(), static_cast<double>(count_)};
     }
 
-    /// @brief The g coordinate of the phasor: the sum of weight x cos(phase) over the number of photons.
-    /// @return g (no unit); 0 before the first photon
-    double g() const { return count_ > 0 ? g_sum_ / count_ : 0.0; }
-    /// @brief The s coordinate of the phasor: the sum of weight x sin(phase) over the number of photons.
-    /// @return s (no unit); 0 before the first photon
-    double s() const { return count_ > 0 ? s_sum_ / count_ : 0.0; }
+    /// @brief The g coordinate of the phasor: the sum of weight x cos(phase) over the sum of the weights.
+    /// @return g (no unit); 0 before the first photon and when the weights add up to 0
+    double g() const { return weight_sum_ != 0.0 ? g_sum_ / weight_sum_ : 0.0; }
+    /// @brief The s coordinate of the phasor: the sum of weight x sin(phase) over the sum of the weights.
+    /// @return s (no unit); 0 before the first photon and when the weights add up to 0
+    double s() const { return weight_sum_ != 0.0 ? s_sum_ / weight_sum_ : 0.0; }
     long long count() const { return count_; }
 
 private:
@@ -203,6 +202,7 @@ private:
     double phase_per_bin_;
     double g_sum_ = 0.0;
     double s_sum_ = 0.0;
+    double weight_sum_ = 0.0;
     long long count_ = 0;
 };
 

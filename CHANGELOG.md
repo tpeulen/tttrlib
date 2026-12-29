@@ -171,6 +171,9 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: `StreamingPhasor` with weights.** g and s were the sums of weight x cos and weight x sin divided by the
+  number of photons. They are divided by the sum of the weights now, so a photon of the weight 2 counts like two
+  photons. With weights that add up to 0, g and s are 0. Photons of the weight 1, the default, give what they gave.
 - **Fixed: `ImageLocalizer(model=1)` and `model=2`, two and three Gaussians.** Without `initial` the second and the
   third Gaussian started at (0, 0) with no amplitude and stayed there; each one starts at the brightest pixel more
   than two widths away from the centres before it now. The image from `return_model=True` held the first Gaussian
