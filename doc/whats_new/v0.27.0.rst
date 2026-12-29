@@ -47,8 +47,9 @@ Files and selections
 * **T3 files of the HydraHarp family (HHT3v2) with overflow records of count 0 have the right macro times.**
   Such a record counted as no overflow, and every later macro time was 1024 sync periods early. Read such files
   again.
-* **A micro-time range includes its first channel.** ``(2, 5)`` kept the channels 3 and 4 in masks and in
-  ``CLSMImage``; it keeps 2, 3 and 4. Compute decays and images of a range again where one channel matters.
+* **A micro-time range of a mask includes its first channel.** ``TTTRMask.select_microtime_ranges`` with
+  ``(2, 5)`` kept the channels 3 and 4; it keeps 2, 3 and 4. Select again where one channel matters. The
+  ranges of ``CLSMImage`` are as before: they include both ends.
 * **Flags of a PTU header that are set read as set.** A true tag of the type Bool8 could read as false. Check
   scripts that read flags of inputs, markers or outputs from the header.
 * **T2 files number their inputs from 1.** Channel 0 is the sync input, as in PicoQuant's
@@ -68,8 +69,9 @@ Decay fits
   model, and the fits compared it with channels that are never filled. With a
   period of 12.5 ns, a lifetime of 4.0 ns gave 3.95 ns on an axis of 12.8 ns, 3.67 on 16.4,
   3.64 on 25 and 4.15 on 65.5 ns in ``fit23``. Now it is right to 0.2 %. Repeat fits
-  whose decay was longer than the period. Decays cut to one period or less give the same
-  numbers as before. When no photon was counted after the first period, ``fit23``,
+  whose decay was longer than the period. For decays cut to one period or less the model
+  changes little: by 0.006 % of its peak for a lifetime of a fifth of the period, more for
+  longer lifetimes. When no photon was counted after the first period, ``fit23``,
   ``fit24`` and ``fit25`` now leave these channels out by themselves.
   A single count there brings the whole axis back: ``get_microtime_histogram(minlength=-2)``
   cuts the decay to one period.
@@ -99,9 +101,9 @@ Correlation
   again with the new lags.
 * **Correlation with** ``method="laurence"`` is normalised to the part of the measurement in which a pair of the
   given lag can exist. In 0.26 the curve of uncorrelated light fell with the lag: to 0.90 at a tenth of the
-  measurement time and to about 0.5 at half of it. A value now stands at the first lag of its bin, before at the first lag
-  of the next one. The mean lag of the bin is ``(x[k] + x[k+1] - 1) / 2``; use it when you fit. Correlate and
-  fit again.
+  measurement time and to about 0.5 at half of it. A value now stands at the first lag of its bin, before at
+  the first lag of the next one. The mean lag of the bin is ``(x[k] + x[k+1] - 1) / 2``; use it when you fit.
+  Correlate and fit again.
 * **Correlation with a lag axis of your own.** ``correlator.curve.set_x_axis`` only changed the lags;
   the values beside them were those of the standard axis. Repeat such curves with
   ``correlator.set_x_axis(lags)`` and ``method="laurence"``.
@@ -168,7 +170,8 @@ Parts that are new in 0.27
 Removed and renamed
 -------------------
 
-There are no transition names.
+The names of 0.26 in this table are gone, without an alias: a script that uses one stops with
+``AttributeError``. Change the scripts as the table says.
 
 .. list-table::
    :header-rows: 1
@@ -232,6 +235,8 @@ Reading and writing
   (:doc:`../formats/pto`).
 * **Every container can be written photon by photon** while a measurement runs, and large
   files can be read in pieces.
+* ``TTTR.write(path)`` **takes the format from the extension**, and Carl Zeiss ConfoCor3 files are
+  recognised without a type (:doc:`../file-formats`).
 * **Tables with units and missing values**, in HDF5, CSV or their own format
   (:doc:`../saving-tables`).
 
@@ -268,6 +273,9 @@ Images
 * **Super-resolution**: eSRRF, pixel reassignment, SOFISM and s²ISM
   (:doc:`../superres-guide`).
 * **Image correlation, segmentation, tracking and deconvolution**
+  (:doc:`../numerical-kernels`).
+* **Filters, splines and MATLAB files without SciPy**: ``tttrlib.ndimage``, ``tttrlib.signal``,
+  ``tttrlib.interpolate`` and ``tttrlib.matfile``, with the names and the results of SciPy
   (:doc:`../numerical-kernels`).
 
 Live, simulated, and in other languages
