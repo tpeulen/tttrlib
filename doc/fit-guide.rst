@@ -647,8 +647,9 @@ When a fit goes wrong
    * - The lifetime equals the laser period, or is much longer
      - Too few photons, or a wrong response. Compare the lifetime with the period: the
        fit does not warn you.
-   * - :math:`2I^*` is ``NaN`` and nothing moved
-     - The background is zero everywhere. Give a small constant one.
+   * - :math:`2I^*` is too high, and a free :math:`\gamma` goes to 0
+     - The background is zero everywhere. The model then holds fewer photons than the
+       decay. Give a pattern with the sum 1, for example a constant one.
    * - :math:`\gamma` goes to 1
      - The background looks like the decay. Fix :math:`\gamma`, or use a measured
        background.
