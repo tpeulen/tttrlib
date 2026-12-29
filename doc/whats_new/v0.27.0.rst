@@ -320,6 +320,12 @@ Fixed
 * The Gaussian fit of the localization returns the fitted parameters; it returned the start values.
 * ``for frame in image`` ends after the last frame; it crashed before.
 * A header of a file that does not exist and a correlation of a stream without photons no longer crash.
+* ``TTTR("run.spc")`` names the cause when it cannot read the file: ``the file does not exist``, ``the file is
+  empty`` or ``the file cannot be opened for reading``. It said "unsupported container type" for all of them. A
+  container name that the library does not have, as in ``TTTR("run.spc", "SPC")``, is called unknown, with the list
+  of the names.
+* ``help(TTTR.get_time_window_ranges)`` and ``help(Pda.compute_experimental_histograms)`` give the length of a
+  time window in seconds; they said milliseconds. The stop index of a window is one behind its last photon.
 * PicoHarp images from a selection, a copy or a container have their frames.
 * Errors in C++ become exceptions; they no longer end the program.
 * Memory of PDA results is freed.
@@ -331,6 +337,8 @@ In parts that are new in 0.27:
 * **Several writers of one** ``.pto`` **file no longer lose results.** Two of them could write
   at the same time when a third had just ended.
 * **The ImageJ plugin runs on Intel Macs.** Its Intel library was one for Apple silicon.
+* **No empty** ``.lock`` **file stays beside a** ``.pto`` **file** on a file system without locks (a web page,
+  some network shares).
 
 Known issues
 ------------
