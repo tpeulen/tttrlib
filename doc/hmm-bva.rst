@@ -387,9 +387,8 @@ With an ``HmmRestraints`` object, ``optimize`` compares
 :math:`\ln L + \sum (\kappa - 1) \ln \theta` in its stop rule (``model.logpost``). The
 sum runs over all entries :math:`\theta` of :math:`\pi`, :math:`A` and :math:`B` with
 their concentrations :math:`\kappa`. The step adds :math:`\kappa - 1` to
-:math:`\xi_{ij}` and :math:`G_{iy}` before it divides by the row sums; a sum below 0 is
-set to 0. For :math:`\pi` it adds :math:`\kappa - 1` to :math:`N^{\pi}_i` divided by
-the number of bursts.
+:math:`N^{\pi}_i`, :math:`\xi_{ij}` and :math:`G_{iy}` before it divides by the row sums; a
+sum below 0 is set to 0.
 
 Number of states: BIC and ICL
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

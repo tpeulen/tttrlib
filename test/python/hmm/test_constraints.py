@@ -74,6 +74,22 @@ class TestPriorsAndFixing(unittest.TestCase):
         off = ~np.eye(2, dtype=bool)
         self.assertLess(stuck.trans_np[off].sum(), free.trans_np[off].sum())
 
+    def test_the_start_distribution_gets_counts_plus_alpha_minus_one(self):
+        """pi = (N + alpha - 1) / sum: N_i of the 30 bursts start in state i.
+
+        alpha - 1 was added to N / 30, which made a prior on pi 30 times too strong.
+        """
+        eng = _simulate(n_bursts=30)
+        init = tttrlib.HmmModel([0.6, 0.4], [0.99, 0.01, 0.02, 0.98], [0.8, 0.2, 0.3, 0.7])
+        expected = eng.evaluate(init)              # owns the counts: keep it
+        n = np.array(list(expected.prior_counts))
+        self.assertAlmostEqual(n.sum(), 30.0, places=9)
+        prior = tttrlib.HmmRestraints(2, 2)
+        prior.set_alpha_prior([11.0, 3.0])
+        for accelerate in (True, False):
+            one = eng.optimize(init, 1, 1e-10, 1e-12, accelerate, False, prior)
+            np.testing.assert_allclose(one.prior_np, (n + [10.0, 2.0]) / 42.0, rtol=1e-12)
+
     def test_fixed_emission_stays_exact(self):
         """A donor-only state is a constraint, not a belief: it must hold exactly,
         and the row must still be a distribution."""

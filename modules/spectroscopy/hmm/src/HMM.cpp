@@ -1079,9 +1079,8 @@ HmmModel HMM::optimize(
         }
 
         // M-step
-        std::vector<double> new_prior(n), new_trans = xi_acc, new_obs = gamma_obs_acc;
-        const int n_bursts = std::max(1, get_n_bursts());
-        for (int i = 0; i < n; ++i) new_prior[i] = prior_acc[i] / n_bursts;
+        // prior_acc holds counts: one per burst, shared between the states.
+        std::vector<double> new_prior = prior_acc, new_trans = xi_acc, new_obs = gamma_obs_acc;
         // Order matters: restrain (add pseudo-counts), then normalise, then
         // constrain.  Imposing before normalising would rescale a pinned value.
         if (restraints) {
@@ -1106,6 +1105,8 @@ HmmModel HMM::optimize(
             // solution a free M-step can reach and never leave.
             new_obs = emission->fit_counts(gamma_obs_acc);
         } else {
+        const int n_bursts = std::max(1, get_n_bursts());
+        for (int i = 0; i < n; ++i) new_prior[i] /= n_bursts;
             row_normalize(new_obs, n, p);
         }
         if (constraints) {
