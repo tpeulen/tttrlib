@@ -94,6 +94,11 @@ Decay fits
   :math:`\gamma + A_2` was above 0.999, also when it was held: 0.3 beside :math:`A_2 = 0.8` came back as 0.999.
   It stays between 0 and 0.999 whatever :math:`A_2` is. ``r_scatter`` is the anisotropy without the background; it
   was equal to ``r_experimental``. Repeat fits whose :math:`\gamma` came back as 0.999.
+* **The reported 2I* of** ``p2s_mle`` (``fit25`` always reports this one) was too low when a channel had photons in one of
+  the two detectors only, as it is with few photons: 1.71 where 1.97 is right for a decay of 128 channels, 3.89 for
+  4.83 with 32 channels. The fitted parameters are the same. Compute 2I* again where you select fits by it.
+* ``fit24`` **has no soft-BIFL term.** It ignored ``soft_bifl_scatter_flag``. The flag is off by default for ``fit24``
+  now, and setting it raises an error.
 * ``fit26`` **keeps a fraction that is held.** It was searched also when it was held: 0.9 came back as 0.32.
 * **Pile-up correction: lifetimes were slightly too short.** ``add_pile_up_to_model`` took the photons of a
   channel off the pulses that can give a photon in this same channel. With 256 channels over 50 ns, a lifetime of
@@ -128,13 +133,16 @@ Bursts and PDA
 * **The CUSUM burst search finds the bursts.** ``burst_search_cusum_sprt`` with a signal-to-background ratio,
   which it has by default, took nearly the background rate for the rate inside a burst. It missed bursts, and the
   ratio acted the wrong way round. Search again.
+* **The CUSUM burst search returns the last burst** of a measurement. It waited for the start of a next one.
 * **PDA of bright samples with** ``PDA_OPTIMIZED``. When the first element of ``pF`` was above 0 and below 1e-15
   (a Poisson distribution with a mean above 34.5 photons), the model held twice the photons of ``pF`` or more.
   Repeat such histograms. The default implementation was right.
 * **Hidden Markov model: no states that are not there.** The accelerated fit, the default of ``HMM.optimize`` and
   ``HMM.fit``, could end in a model under which some bursts are impossible. It left their photons out of the
   log-likelihood, which was then too high, and BIC took too many states: in simulations of one species in 9 of 20
-  samples. Such a model has the log-likelihood minus infinity now. Fit again.
+  samples. Such a model has the log-likelihood minus infinity now. The accelerated fit also set probabilities to
+  0 that then stayed 0: in 58 of 380 simulated sets it ended below the plain fit, by up to 57 in the log-likelihood.
+  Now it is 9 of 380, by 1.3 at most. Fit again.
 * **Burst filter results are arrays with one row per burst**, ``(n, 2)`` with the first and
   last photon. ``TTTR.burst_search`` still returns a flat array: use ``.reshape(-1, 2)``.
 
@@ -193,6 +201,18 @@ Parts that are new in 0.27
 * **The strict background selection works between many bursts.** ``StrictBackground.select()``
   kept almost nothing from about one burst per hundred background photons on, and its rate was
   random or 0. Select again.
+* **Hidden Markov model: a prior on the start distribution** (``HmmRestraints.set_alpha_prior``) was too strong by
+  the number of bursts. Repeat fits with such a prior.
+* **Hidden Markov model: lifetimes with a** ``background_fraction``. The fit of the lifetimes ignored the background:
+  with 30 % background, 4, 3, 2 and 1 ns came back as 5.4, 5.8, 5.7 and 2.3 ns. Now they are right. Repeat fits and
+  Gibbs samples in which the lifetimes were free and the fraction above 0.
+* **The burst search** ``lee`` **starts and ends one photon earlier.** Bursts were shifted by one photon.
+* **Live analysis.** ``StreamingCorrelator`` raises an error for a photon older than the one before it.
+  ``StreamingPhasor`` leaves out photons with a micro time beyond ``n_microtime_bins``.
+  ``StreamingBurstAnalyzer.trace_bin_width()`` is the width that the bins have, a whole number of clock ticks. It
+  was the width asked for: divide the counts by the new value for the rate.
+* **Simulator.** ``SimEngine.n_photons()`` no longer counts the markers of the lasers, ``n_records()`` counts both.
+  Background photons have the molecule number -2; they had 0, the number of the first molecule.
 * **FIDA histograms with 16, 32, 64 or 128 bins were wrong** (``fida_pch`` with ``k_max`` 15,
   31, 63 or 127), and fits of them ended far from the data. Repeat them; other lengths were
   right.
@@ -385,8 +405,6 @@ Known issues
   ``get_selection_by_channel`` select events, so the markers of a scan come along when they have the
   number of a detector (1, 2 and 4 for PicoQuant). For photons only, keep those with
   ``event_types == 0`` as well.
-* ``fit24`` **does not use soft BIFL.** With ``soft_bifl_scatter_flag`` it gives the same result as without.
-  ``fit23`` and ``fit25`` use it.
 
 Every change is in the
 `changelog <https://github.com/Fluorescence-Tools/tttrlib/blob/dev/CHANGELOG.md>`__.

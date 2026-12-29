@@ -1606,15 +1606,15 @@ Parameters
 
 %feature("docstring") tttrlib::BurstML "
 Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing
-molecules (FRET_burstML, Gopich, Kim & Chung 2023).
+molecules (Gopich, Kim & Chung 2023).
 
 The likelihood of every burst's photon sequence is evaluated under a joint model
 of (i) diffusion through the 3D-Gaussian focus on a discretised radial
 coordinate q (jmax bins up to qmax, detection profile exp(-2 q^2)), (ii) first-
 order conformational kinetics between n_states FRET states, and (iii) Poisson
 photon counting in n_colours detection channels with per-colour background. The
-combined operator L = D + K - N is eigendecomposed once per parameter set
-(Francis QR, QREigen.h), so a photon's propagation is a diagonal scaling in the
+combined operator L = D + K - N is diagonalised once per parameter set
+(SymmetricEigen.h), so a photon's propagation is a diagonal scaling in the
 eigenbasis; the burst likelihood is the product over photons. No binning of the
 bursts, no fixed transit time.
 
@@ -1627,8 +1627,7 @@ set_qmax/set_t_th/set_n_th` for a manual optimiser or a profile. Parameter
 layout: see the file header. `t_th` (ms) is the inter-photon time that ends a
 burst and `n_th` the minimum photon count, both part of the likelihood.
 
-Bit-identical (1e-12) to the original GSL-based MEX `mlhDiffNTRbkg_MT.cpp`, 8x
-faster on the benchmark set (PERF.md). Example:
+Checked against matrix exponentials (test_burstml_model.py). Example:
 `examples/single_molecule/plot_burstml_two_state.py`.
 ";
 
@@ -4192,7 +4191,7 @@ true on success, false if the container type is unsupported
 ";
 
 %feature("docstring") CLSMSuperRes::shift_vectors "
-Shift vectors of an array-detector cube (BrightEyes-ISM ShiftVectors)
+Shift vectors of an array-detector cube.
 
 Phase cross-correlates every detector element against a reference element and
 returns the shift that registers it onto that reference. The images are Hann-
@@ -4222,8 +4221,8 @@ Parameters
 Adaptive Pixel Reassignment (APR-ISM) reconstruction.
 
 Estimates a shift vector per detector element (see shift_vectors), registers
-every channel image with its vector and sums them. Mirrors BrightEyes-ISM
-APR_lib.APR.
+every channel image with its vector and sums them. Castello et al., Nat. Methods
+16, 175 (2019).
 
 Parameters
 ----------
@@ -4316,8 +4315,8 @@ Focus-ISM: separate in-focus signal from out-of-focus background.
 After an APR pass, every pixel's micro-image (its distribution over the detector
 array) is fitted with two Gaussians sharing the array centre -- a narrow in-
 focus one whose width is calibrated from the fingerprint of a central patch, and
-a wider free one for the background. Mirrors BrightEyes-ISM
-FocusISM_lib.focusISM / pixel_fit_2.
+a wider free one for the background. Tortarolo et al., Nat. Commun. 13, 7723
+(2022).
 
 Parameters
 ----------
@@ -6389,9 +6388,8 @@ Parameters
 ----------
 * `x` :
     array containing the parameters of the model [0] tau1, [1] gamma, [2] tau2,
-    [3] A2, [4] offset, [5] BIFL scatter fit? (flag) - if smaller than 0 uses
-    soft bifl scatter fit (seems to be unused) [6] r Scatter (output only), [7]
-    r Experimental (output only)
+    [3] A2, [4] offset, [5] not used (fit24 has no soft-BIFL term), [6] r
+    Scatter (output only), [7] r Experimental (output only)
 * `fixed` :
     an array at least of length 5 for the parameters [0] tau1, [1] gamma, [2]
     tau2, [3] A2, [4] offset. If a value is not set to fixed the parameter is
@@ -9110,10 +9108,13 @@ outrun the reference C library:
     n^4) $ contraction $ \\xi = \\sum W \\cdot \\rho $ is done once in the
     serial reduction rather than per photon.
 
-Bursts are processed in parallel with OpenMP; each thread keeps thread-local
-Baum-Welch accumulators (no false sharing) that are reduced serially. EM is
-accelerated with SQUAREM (Varadhan & Roland 2008, scheme S3), reaching the
-identical EM fixed point in far fewer maps.
+Bursts are processed in parallel with `std::thread`, one thread per processor
+core and at most one per burst; `OMP_NUM_THREADS` and `TTTRLIB_NUM_THREADS` have
+no effect here. Each thread keeps its own Baum-Welch accumulators (no false
+sharing) that are reduced serially. EM is accelerated with SQUAREM (Varadhan &
+Roland 2008, scheme S3), which needs far fewer maps. The likelihood of a hidden
+Markov model can have several maxima, and the accelerated and the plain fit can
+end at different ones from the same start: see `optimize`.
 
 **Warning**: **One molecule per burst is assumed, and violating it manufactures
     exactly the signal this class exists to detect.**
@@ -9318,15 +9319,23 @@ Parameters
 * `init` :
     Initial model (not modified).
 * `max_iter` :
-    Maximum EM-map evaluations.
+    Maximum EM-map evaluations; `n_iter` of the result is never larger.
 * `tol` :
-    Convergence threshold on the increment of the objective -- the *penalised*
-    one (`loglik + log p`) whenever restraints are supplied, since that is the
+    Convergence threshold (default 1e-7): the fit has converged when one plain
+    EM step raises the objective by less than this. It is a limit on the rise,
+    not on the distance to the maximum. The objective is the *penalised* one
+    (`loglik + log p`) whenever restraints are supplied, since that is the
     quantity EM is climbing there.
 * `min_trans` :
     Floor for off-diagonal transitions (keeps the chain irreducible).
 * `accelerate` :
-    Use SQUAREM extrapolation (identical fixed point, fewer maps).
+    Use SQUAREM extrapolation: fewer maps. After every two plain EM steps an
+    extrapolated model is tried. It is taken only when all its probabilities are
+    positive and the objective is not below that of the two plain steps, so the
+    objective never falls, and the stop rule is that of plain EM. From the same
+    start the fit can still end at another model than plain EM, higher or lower:
+    at another local maximum, or on a flat stretch where a step gains less than
+    `tol`. Compare several starts when it matters.
 * `single_precision` :
     Approximate fast mode: run the A^Δt/ρ caches and the forward-backward hot
     loop in float32 to roughly halve their memory bandwidth (model parameters
@@ -9345,7 +9354,17 @@ Parameters
 Returns
 -------
 The optimised model with loglik / logpost / n_iter / n_phot / converged set.
-`logpost == loglik` unless restraints were given.
+`logpost == loglik` unless restraints were given. With `max_iter = 1` the log-
+likelihood is that of `init`: $-\\infty$ when `init` cannot explain a burst.
+
+Exceptions
+----------
+* `std::invalid_argument` :
+    when `init` gives a burst probability 0 (a photon that no state the model
+    can be in there emits), or when constraints or a parameterised emission lead
+    to such a model. The message names the first burst and photon. EM cannot
+    repair such a model, because a probability of exactly 0 stays 0. Exact zeros
+    are allowed as long as another state explains the photons.
 
 EM to a fixed point. With `restraints`, MAP instead of MLE.
 
@@ -9376,7 +9395,9 @@ Parameters
 * `n_output` :
     Length of output.
 * `icl` :
-    Integrated Complete Likelihood $ -2\\log L_{path} + k\\ln N $.
+    Integrated Complete Likelihood $ -2\\log L_{path} + k\\ln N $; $+\\infty$
+    when the model gives a burst probability 0. Such a burst still gets states:
+    a very small number stands for 0 in it.
 ";
 
 %feature("docstring") tttrlib::HMM::posterior "
@@ -9401,10 +9422,9 @@ Parameters
 * `gamma_cols` :
     `n_states`.
 * `n_underflow` :
-    Photons whose forward scale underflowed to zero; their rows carry no
-    information and are returned uniform (`1/n`). Non-zero means the model
-    assigns (near-)zero probability to part of the data — treat the decode with
-    suspicion.
+    Photons of the bursts to which the model gives probability 0; their rows
+    carry no information and are returned uniform (`1/n`). Non-zero means that
+    the model cannot have produced the data: do not use the decode.
 ";
 
 %feature("docstring") tttrlib::HMM::sample_states "
@@ -9435,7 +9455,8 @@ Parameters
 * `n_output` :
     Length of output.
 * `n_underflow` :
-    Photons whose $\\gamma$ row underflowed (drawn uniformly).
+    Photons of the bursts to which the model gives probability 0 (drawn
+    uniformly).
 ";
 
 %feature("docstring") tttrlib::HMM::sample_paths "
@@ -9466,6 +9487,11 @@ Parameters
     `n_samples`.
 * `path_cols` :
     N, the photon count.
+
+Exceptions
+----------
+* `std::invalid_argument` :
+    when the model gives a burst probability 0: there is no path to draw.
 ";
 
 %feature("docstring") tttrlib::HMM::photon_states "
@@ -9568,6 +9594,9 @@ can drive its own optimiser or sampler over an HMM submodel without re-touching
 photon data. The score comes free from the same pass by Fisher's identity, which
 is the difference between gradient-based inference in a host being practical and
 being a finite-difference sketch.
+
+When the model gives a burst probability 0, `loglik` is $-\\infty$, and the
+statistics are those of the bursts the model can explain.
 ";
 
 %feature("docstring") tttrlib::HMM::sample "
@@ -9804,6 +9833,13 @@ It factorises exactly, so almost all of it stays closed-form:
 The stream split keeps the categorical M-step's closed form; only the lifetime
 needs a bounded search, one scalar per (state, stream), by golden section.
 
+**With `background_fraction` > 0** a count is a photon of the state or of the
+background, and the sum above does not split: the table is `(1 - f) p_ik f_ik(b)
++ f g(k,b)`. The counts are then divided between the two in the ratio of these
+terms, the split and the lifetimes are fitted to the part of the state, and this
+is repeated until neither changes (an EM over the origin of the photons; every
+round raises `Q`). The fraction and the shape of the background stay as given.
+
 **Mono-exponential components only.** A (state, stream) whose spectrum has
 exactly one positive lifetime has that lifetime re-fitted; anything else keeps
 its spectrum and contributes only through the stream split. Fitting a full
@@ -9825,6 +9861,10 @@ exponential lifetime gets one univariate slice update against the very
 `q_of_tau` the M-step maximises. Scoring through one kernel is the point — a
 sampler and an optimiser that evaluated the decay differently would disagree in
 a way no test on either alone would catch.
+
+With `background_fraction` > 0 every counted photon is first drawn as one of the
+state or of the background, with the probability of the current table, and only
+the photons of the state enter the two updates.
 
 Parameters
 ----------
@@ -13700,8 +13740,8 @@ Id of the molecule that emitted, for every record of the stream.
 
 Returns
 -------
-one value per record: the molecule id for a photon of a molecule, 0 for a
-background photon (emitting_species() tells it from molecule 0), -1 for a marker
+one value per record: the molecule id (0 or more) for a photon of a molecule,
+kBackgroundMolecule (-2) for a background photon, -1 for a marker
 ";
 
 %feature("docstring") tttrlib::SimEngine::event_type "
@@ -13713,11 +13753,22 @@ FLIM micro-time channel
 ";
 
 %feature("docstring") tttrlib::SimEngine::n_photons "
+Number of photons in the stream so far, those of the background included,
+without markers.
+
+The limit n_ph_max is on this number. n_records() is the length of the record
+arrays.
+
+Returns
+-------
+number of photons
+";
+
+%feature("docstring") tttrlib::SimEngine::n_records "
 Number of records in the stream so far: photons and markers together.
 
 This is the length of the record arrays (macro_window, arrival_time, channel,
-micro_time, event_type, emitting_species, emitting_molecule). The limit n_ph_max
-counts photons only.
+micro_time, event_type, emitting_species, emitting_molecule).
 
 Returns
 -------
@@ -14923,7 +14974,8 @@ empty), half-open bins. Returns its index.
 
 %feature("docstring") tttrlib::StreamingBurstAnalyzer::set_trace "
 A per-stream count-rate trace: bins of `bin_width` [s], aligned to macro time 0,
-the newest `max_bins` kept.
+the newest `max_bins` kept. A bin is a whole number of clock ticks;
+trace_bin_width() gives the width that is used.
 ";
 
 %feature("docstring") tttrlib::StreamingBurstAnalyzer::set_decays "
@@ -15116,11 +15168,12 @@ Row-major (nx, ny) for a 2-D histogram, length nx for a 1-D one.
 ";
 
 %feature("docstring") tttrlib::StreamingBurstAnalyzer::trace_bin_width "
-Bin width of the count trace, as given to set_trace().
+True bin width of the count trace.
 
-A bin holds a whole number of clock ticks: bin width / macro time resolution,
-rounded down, at least 1. When the width is not a whole number of ticks, the
-bins are shorter than this value.
+A bin holds a whole number of clock ticks: the width given to set_trace() /
+macro time resolution, rounded down, at least 1. When the width asked for is not
+a whole number of ticks, this value differs from it. Counts divided by this
+value are count rates.
 
 Returns
 -------
@@ -15538,20 +15591,23 @@ Correlator.
 ";
 
 %feature("docstring") tttrlib::StreamingCorrelator::push_photon "
-Feed one photon to both channels — the autocorrelation.
+Feed one photon to both channels — the autocorrelation. A photon older than the
+one before raises an error (std::invalid_argument) and is not counted: its bin
+is closed.
 ";
 
 %feature("docstring") tttrlib::StreamingCorrelator::push_photon "
-Feed one photon to a single channel. The lag runs 0 -> 1.
+Feed one photon to a single channel. The lag runs 0 -> 1. A photon older than
+the one before, on either channel, raises an error and is not counted.
 ";
 
 %feature("docstring") tttrlib::StreamingCorrelator::push_photons "
 Feeds a chunk of photons to both channels: the autocorrelation.
 
 This is the C++ entry for a chunk. From Python use push_np (any array-like) or
-push_arrays (numpy arrays); both hand the whole chunk over in one call. A photon
-older than the bin that is being filled is counted in that bin. After flush() a
-push raises an error until clear().
+push_arrays (numpy arrays); both hand the whole chunk over in one call. When a
+macro time is smaller than the one before it, an error is raised and no photon
+of the chunk is added. After flush() a push raises an error until clear().
 
 Parameters
 ----------
@@ -15569,7 +15625,8 @@ correlation.
 
 The lag runs from channel 0 to channel 1. This is the C++ entry for a chunk;
 from Python use push_np or push_arrays with the channels. The macro times must
-not decrease, over both channels.
+not decrease, over both channels: otherwise an error is raised and no photon of
+the chunk is added.
 
 Parameters
 ----------
@@ -15879,7 +15936,8 @@ The phase of a photon is 2 pi x f x t. f is the frequency of the constructor
 (given in MHz) and t the micro time x the micro time resolution of the
 constructor (seconds per micro time channel). The photon adds weight x
 cos(phase) to g and weight x sin(phase) to s. In Python the weight may be left
-out.
+out. A photon with a micro time of n_bins() or more lies outside the micro time
+axis: it is ignored and not counted, as in StreamingDecayHistogram.
 
 Parameters
 ----------
@@ -15932,6 +15990,23 @@ the weights.
 Returns
 -------
 s (no unit); 0 before the first photon and when the weights add up to 0
+";
+
+%feature("docstring") tttrlib::StreamingPhasor::count "
+Number of photons in the phasor; photons outside the micro time axis are not
+counted.
+
+Returns
+-------
+number of photons
+";
+
+%feature("docstring") tttrlib::StreamingPhasor::n_bins "
+Number of channels of the micro time axis, as given to the constructor.
+
+Returns
+-------
+number of channels
 ";
 
 %feature("docstring") tttrlib::StrictBackground "
@@ -16891,7 +16966,8 @@ Seidel-lab \"Paris\" software). Every inter-photon time is replaced by mu + var
 / (var + s0^2) * (dt - mu), mu and var over the 2m+1 inter-photon times around
 it (edge-padded); a burst is a run of filtered times below `threshold`, kept
 when its core holds at least `L` photons, then widened by `plus_minus` photons
-on each side. `threshold` and `s0` in seconds.
+on each side: the photons a .. b become a - plus_minus .. b + plus_minus, as far
+as the stream goes. `threshold` and `s0` in seconds.
 ";
 
 %feature("docstring") TTTR::burst_search_cusum_sprt "
@@ -16902,8 +16978,7 @@ The search compares two count rates on the times between photons: the background
 and the rate in a burst (background times the signal to background ratio). A
 CUSUM finds where a burst starts, the SPRT finds where the rate is back at the
 background, and a CUSUM that runs backwards from the next start places the last
-photon. A burst is stored only when a further start follows it: the last burst
-of a measurement is not in the result.
+photon. For the last burst it runs backwards from the end of the measurement.
 
 Parameters
 ----------
@@ -22725,6 +22800,23 @@ tttrlib::kdtree_query_pairs
 All pairs `i < j` within `r`, flat `[i0, j0, i1, j1, ...]`, sorted.
 ";
 
+%feature("docstring") tttrlib::bitops::symmetric_eigen "
+tttrlib::symmetric_eigen
+Parameters
+----------
+* `a` :
+    n*n symmetric matrix, row-major. On return row k holds the eigenvector of
+    values[k].
+* `n` :
+    matrix dimension
+* `values` :
+    output: the n eigenvalues, in no special order
+
+Returns
+-------
+false if the matrix is not finite or the steps do not converge
+";
+
 %feature("docstring") tttrlib::bitops::watershed "
 tttrlib::watershed
 Flood `image` from `markers`, assigning every pixel a basin label.
@@ -23534,7 +23626,7 @@ Returns
 %feature("docstring") tttrlib::bitops::rcm_from_dye_solutions "
 tttrlib::rcm_from_dye_solutions
 Routing/detection-correction matrix from donor-only and acceptor-only dye-
-solution measurements (a port of Fretica's FRCMCalibrationFromDyeSolutions).
+solution measurements.
 
 From the background-corrected count rate of each channel for a donor-only and an
 acceptor-only solution and their absorbance ratio A_A/A_D, solves for the matrix

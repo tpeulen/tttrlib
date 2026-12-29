@@ -34,6 +34,35 @@ by what a user notices, not by time.
   that no state emits were left out of the sum, so the log-likelihood was too high, and the accelerated fit, the
   default of `HMM.optimize` and `HMM.fit`, could end in such a model. BIC then took too many states: in simulations
   of one species in 9 of 20 samples. Repeat fits for which `HMM.gamma(model)[1]` was not 0.
+- **Fixed: 2I* of the objective `p2s_mle` was too low** in channels with photons in only one of the two detectors.
+  The reference, the model that equals the counts, had a penalty there that is meant for the optimiser: 2 Z / W for
+  each such channel with Z = VV + 2 VH counts and W channels. A `fit24` test reports 1.972 where it gave 1.706, a `fit25`
+  test 4.825 where it gave 3.888. The fitted parameters are the same. Repeat a selection of bursts or pixels by 2I*.
+- **Fixed: `fit24` refuses `soft_bifl_scatter_flag`.** It has no such term and ignored the flag. The default for
+  `fit24` is off now, `true` raises an error.
+- **Fixed: a prior on the start distribution of a hidden Markov model was too strong** by the number of bursts:
+  `alpha - 1` was added to the counts divided by the bursts. It is added to the counts now. Repeat fits with
+  `HmmRestraints.set_alpha_prior`. A flat prior changes nothing.
+- **Fixed: `HmmEmissionSpec.fit_counts` and `sample_counts` take the background out.** With `background_fraction` above
+  0 the lifetimes were fitted as if all light came from the state: 4, 3, 2 and 1 ns came back as 5.4, 5.8, 5.7 and
+  2.3 ns with 30 % background. Now they come back as 4.0, 3.0, 2.0 and 1.0 ns. Repeat `HMM.optimize` and `HMM.sample` with an
+  emission model whose lifetimes were free and whose background was above 0. A fit takes about 25 times as long, 0.1 s
+  for 4 lifetimes and 256 channels; without background nothing changes.
+- **Fixed: the accelerated fit of a hidden Markov model ended below the plain one.** A longer step could set a
+  probability to 0, which EM never leaves. A step now keeps every probability above 0 and is taken only when it does
+  not lower the log-likelihood; the fit ends when a plain step gains less than `tol`. In 380 simulated sets the fit was
+  lower than plain EM in 9, by 1.3 at most (before: 58, by up to 57), with 131 000 steps in place of 751 000. The
+  two can still end at different local maxima, or on a flat stretch. `n_iter` is never above `max_iter`. Fit again.
+- **Fixed: `burst_search_cusum_sprt` returns the last burst.** A burst was kept only when another one started after it.
+  The same in the burst pipeline and the live analysis. At most one more burst per measurement.
+- **Fixed: `burst_search_lee` was one photon late.** The gaps a to b - 1 lie between the photons a to b; the search
+  returned a + 1 to b + 1. Every burst starts and ends one photon earlier.
+- **Fixed: live analysis.** `StreamingCorrelator` raises an error for a photon that is older than the one before it and
+  adds nothing of that chunk; it counted the photon at the wrong time. `StreamingPhasor` leaves out photons with a
+  micro time of `n_microtime_bins` or more, `n_bins()` tells the number. `StreamingBurstAnalyzer.trace_bin_width()` is the
+  width that the bins have, a whole number of clock ticks; it was the width asked for.
+- **Fixed: `SimEngine.n_photons()` counts photons.** It counted laser markers as well; `n_records()` counts both.
+  Background photons have the molecule number -2 (`SimEngine.kBackgroundMolecule`); they had 0, the first molecule.
 - **Fixed: the pile-up correction counts the pulses left before a channel** (Coates 1968, eq. 4). It took off the
   photons of the channel itself as well: lifetimes were up to 0.6 % too short at 0.5 photons per pulse and 256 channels.
 - **Fixed: s2ISM of images with an even number of pixels.** The ratio of data and model went back into the image one
@@ -271,8 +300,7 @@ by what a user notices, not by time.
   was set to 0.999 when gamma + A2 was above 0.999, also when gamma was held: 0.3 beside A2 = 0.8 came back as
   0.999. Its limits are 0 and 0.999 now, whatever A2 is. `r_scatter` is the anisotropy of the photons without the
   share gamma of the background; it was equal to `r_experimental` (0.217 where the photon numbers give -0.006, in a
-  simulation with all background light in the detector VV). `soft_bifl_scatter_flag` has no effect on `fit24`, as
-  before.
+  simulation with all background light in the detector VV).
 - **Fixed: `fit26` keeps a fraction that is held, and the scale of its two patterns does not matter.** `x1` was
   searched also with the code -1: held at 0.9 it came back as 0.32. `fit` divided each pattern by its sum;
   `evaluate`, `lnprob` and `model_curve` took the patterns as given, so for one decay `lnprob` was -24.0, -78.8 or

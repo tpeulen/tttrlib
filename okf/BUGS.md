@@ -10,25 +10,25 @@ and every new docstring was read against the implementation. Where the code itse
 here. The entries that are repaired are in the changelog. Those that are left wait for a decision: a test pins
 what the code does (the row names it), the repair is a choice of method, or the part is under review.
 The scripts of the comparison were not kept. Each line names the place and what was seen; the numbers are from a
-build of the branch `r26-docs`. The manual describes these faults where a user meets them
-(`doc/fit-guide.rst` "Known limits", `doc/burst-analysis.rst`, the known issues of `doc/whats_new/v0.27.0.rst`):
-take the text out with the repair.
+build of the branch `r26-docs`. The rows of decay fits, hidden Markov models, streaming and simulation were
+repaired on 2026-12-29 and are in the changelog.
 
-**Decay fits** (`modules/spectroscopy/decay/src/`)
-
-| where | what happens | seen |
-|---|---|---|
-| `DecayStatistics.cpp:184` (with `:106-110`) | the reported P+2S 2I* is lowered by 2·Z_i/W for every channel with photons in one detector only | −0.055 at 3000 photons (69 of 256 channels); the lifetime that fit25 chooses is not affected. Pinned: `test/python/decayfit/test_fit24_parameter_reporting.py` asks for the objective 1.7064816013903084; with the count as the reference of such a channel it is 1.972106601390351 |
-| `DecayFit24.cpp` (`targetf`) | `soft_bifl_scatter_flag` has no effect on `fit24` (the manual says so). The term of `fit25` cannot be taken as it is, because gamma is searched here: tried on the measured decay of `test/data/fit24_parameter_reporting.npz` with all four parameters free | start gamma 0.05: gamma 0.999, 2I* 32.0 for 2.07; start gamma 0: gamma stays 0; pattern scaled to the sum 1: gamma 0 from every start, 2I* 2.18 |
-
-**PDA** (`modules/spectroscopy/pda/`)
+**Correlation, bursts, images**
 
 | where | what happens | seen |
 |---|---|---|
+| `modules/spectroscopy/burst/src/BurstSearchBOCPD.cpp:257` | no rate test: with the defaults `bocpd` returns background as bursts; `kalman` likewise | m000.spc (2.5 kHz): bocpd 1345 stretches, 69 % of the photons, 2450 Hz; kalman 625 bursts, 33 %, 2495 Hz |
+| `modules/imaging/clsm/include/CLSMImage.h:379` against `modules/core/include/TTTRMask.h` | micro time ranges of an image include both ends, those of a mask are half-open | by reading |
 
-**Hidden Markov models and burst variance** (reported only; repairs wait for the decision on H2MM)
+**Version and packaging**
 
-| where | what happens | seen |
+| where | what happens |
+|---|---|
+| `recipes/py/build.sh`, `build.bat` | `-DBUILD_LIBRARY=OFF`: the conda package for Windows has no program `tttr`; the pip wheels have none either |
+| `recipes/py/recipe.yaml` host | `doxygen`, `highfive`, `nlohmann_json`, `eigen` are listed and not used by the build |
+| `recipes/py/recipe.yaml` host, `hdf5` | on linux-64 the solver took the OpenMPI build of HDF5 (`hdf5 2.3.1 mpi_openmpi_*`, rattler-build 0.68, conda-forge of 2026-12-29), so the package requires `hdf5 >=2.3.1,<3.0a0 mpi_openmpi_*` and an installation pulls in OpenMPI. A build string `nompi_*` in host would fix the variant; not tried |
+| `recipes/py/build.sh` (`ninja install`) | the conda package holds the 34 module libraries twice, in `lib/` and beside the Python module in `site-packages/tttrlib/` (21 MB each, unpacked); the extension looks in `lib/` first (RPATH `$ORIGIN/../../..:$ORIGIN`) |
+
 ## Accurate FRET: a cut on the photons of donor excitation shifts gamma, beta and delta
 
 Measured 2026-12-29 with simulated bursts of known factors. It comes from the selection, not from the code of the
@@ -57,38 +57,6 @@ method of Hellenkamp et al. 2018) and the ratio of sums agree within 0.15.
 
 What helps: select bursts by all photons, DD + DA + AA. Not done: a warning in `auto_calibrate`, which does not see the
 cut, and an estimator that models it.
-
-|---|---|---|
-| `modules/spectroscopy/hmm/src/HMM.cpp:1034-1038` | the restraint on π adds α−1 after the division by the number of bursts (`HMMRestraints.h:17-19` says counts + α − 1) | [0.744, 0.128, 0.128] for [0.615, 0.192, 0.192] |
-| `modules/spectroscopy/hmm/include/HMMEmission.h:198-219`, `:481-497` | the lifetime fit ignores `background_fraction` | 30 % background: 4/3/2/1 ns come back as 5.40/5.78/5.69/2.26 ns |
-| `modules/spectroscopy/hmm/include/HMM.h:372`, `:551` | SQUAREM is said to have the same fixed point as plain EM | 5 of 60 simulated sets ended up to 42 in ln L lower |
-| `HMM.cpp:1104/1195`, `:1933`; `HMM.h:369`, `:591` | `n_iter` is 501 at the limit; tolerance 1e-8 against 1e-7 in the header; "OpenMP" where the code uses `std::thread` (`OMP_NUM_THREADS` has no effect on HMM and BurstVariance) | text and counts |
-
-**Correlation, bursts, images**
-
-| where | what happens | seen |
-|---|---|---|
-| `modules/spectroscopy/burst/src/TTTRBurstSearch.cpp:293`, `:121-122` | `cusum_sprt` drops the last candidate of a stream; the output of `lee` is shifted by one photon against the run | compared with a NumPy port. Pinned: the transcription of `test/python/burstfilter/test_ab_burst_reference.py` (`TestCusumSprtAgainstZhangYang`) drops the last burst too; when the end of the stream closes it, 4 of the 15 cases get one more row |
-| `modules/spectroscopy/burst/src/BurstSearchBOCPD.cpp:257` | no rate test: with the defaults `bocpd` returns background as bursts; `kalman` likewise | m000.spc (2.5 kHz): bocpd 1345 stretches, 69 % of the photons, 2450 Hz; kalman 625 bursts, 33 %, 2495 Hz |
-| `modules/imaging/clsm/include/CLSMImage.h:379` against `modules/core/include/TTTRMask.h` | micro time ranges of an image include both ends, those of a mask are half-open | by reading |
-
-**Streaming, simulation, files**
-
-| where | what happens |
-|---|---|
-| `modules/streaming/include/StreamingDecayHistogram.h:145` | `StreamingPhasor`: `n_microtime_bins` is stored and never used |
-| `modules/streaming/include/StreamingBurstAnalyzer.h:804` against `:508` | trace bins are a whole number of clock ticks, `trace_bin_width()` reports the width that was asked for |
-| `modules/streaming/include/StreamingCorrelator.h:297` | a photon older than the current bin is counted in the current bin without a message |
-| `modules/simulation/include/SimEngine.h:260`; `src/SimEngine.cpp:526`, `:620` | `n_photons()` counts markers; background photons carry molecule id 0 like molecule 0 |
-
-**Version and packaging**
-
-| where | what happens |
-|---|---|
-| `recipes/py/build.sh`, `build.bat` | `-DBUILD_LIBRARY=OFF`: the conda package for Windows has no program `tttr`; the pip wheels have none either |
-| `recipes/py/recipe.yaml` host | `doxygen`, `highfive`, `nlohmann_json`, `eigen` are listed and not used by the build |
-| `recipes/py/recipe.yaml` host, `hdf5` | on linux-64 the solver took the OpenMPI build of HDF5 (`hdf5 2.3.1 mpi_openmpi_*`, rattler-build 0.68, conda-forge of 2026-12-29), so the package requires `hdf5 >=2.3.1,<3.0a0 mpi_openmpi_*` and an installation pulls in OpenMPI. A build string `nompi_*` in host would fix the variant; not tried |
-| `recipes/py/build.sh` (`ninja install`) | the conda package holds the 34 module libraries twice, in `lib/` and beside the Python module in `site-packages/tttrlib/` (21 MB each, unpacked); the extension looks in `lib/` first (RPATH `$ORIGIN/../../..:$ORIGIN`) |
 
 ## The convolution gives the channel of the pulse half of its light at every lifetime
 
