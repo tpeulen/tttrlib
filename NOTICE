@@ -156,8 +156,9 @@ HighFive 3.2.0, thirdparty/HighFive
     Boost Software License 1.0 (licenses/BSL-1.0.txt)
 
 libtiff 4.7.0, thirdparty/libtiff
-  http://www.libtiff.org. Compiled into the pip wheels as a static library
-  with its built-in codecs; the conda packages use the libtiff package.
+  https://gitlab.com/libtiff/libtiff. Compiled into the pip wheels as a
+  static library with its built-in codecs; the conda packages use the
+  libtiff package.
     Copyright (c) 1988-1997 Sam Leffler
     Copyright (c) 1991-1997 Silicon Graphics, Inc.
     libtiff licence, with further notices of single files
@@ -198,7 +199,7 @@ zlib (https://zlib.net), with HDF5 in the Windows wheels
     zlib License (licenses/zlib-Zlib.txt)
 
 libaec (https://gitlab.dkrz.de/k202009/libaec), with the HDF5 of Homebrew in
-the macOS wheels
+the macOS wheels for Apple silicon
     Copyright 2026 Mathis Rosenhauer, Moritz Hanke, Joerg Behrens,
     Luis Kornblueh
     BSD 2-Clause License (licenses/libaec-BSD-2-Clause.txt)
