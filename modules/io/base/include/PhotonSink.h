@@ -115,7 +115,8 @@ public:
     PhotonStreamHub& operator=(const PhotonStreamHub&) = delete;
 
     /*!
-     * \brief Attach a consumer. Not owned; it must outlive the hub.
+     * \brief Attach a consumer. Not owned; it must outlive the hub. A consumer that is
+     * already attached is not attached a second time.
      *
      * Borrowed rather than owned so a caller can keep a typed handle to its
      * correlator and read the result out of it — which is the whole point of
@@ -130,8 +131,7 @@ public:
     void remove_sink(PhotonSink* sink);
 
     /// @brief Number of consumers attached to the hub.
-    /// @return number of sinks; a sink attached twice with add_sink() counts twice and gets every
-    /// batch of events twice
+    /// @return number of sinks; a sink that is handed to add_sink() a second time is not added again
     std::size_t n_sinks() const;
 
     /// Events handed to this hub.

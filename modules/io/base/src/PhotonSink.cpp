@@ -39,6 +39,8 @@ PhotonStreamHub::~PhotonStreamHub() = default;
 void PhotonStreamHub::add_sink(PhotonSink* sink) {
     if (sink == nullptr) return;
     std::lock_guard<std::mutex> g(p_->mu);
+    // A sink that is added twice would get every photon twice.
+    if (std::find(p_->sinks.begin(), p_->sinks.end(), sink) != p_->sinks.end()) return;
     p_->sinks.push_back(sink);
 }
 

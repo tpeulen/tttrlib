@@ -171,6 +171,8 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: `PhotonStreamHub.add_sink` attaches a consumer once.** A sink that was added twice got every photon
+  twice.
 - **Fixed: `MatFile.set_node_real` and `set_node_imag` check the number of bytes against the dimensions of the
   node.** They took any number of bytes. The error names both numbers. Text in UTF-8 or UTF-16 needs at least one
   unit per character. `tttrlib.matfile.savemat` always hands over the right number.
