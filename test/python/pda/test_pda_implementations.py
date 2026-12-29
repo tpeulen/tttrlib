@@ -156,21 +156,15 @@ def test_repr_and_str_do_not_raise():
     assert "Background ch1" in text
 
 
-def test_multimolecule_correction_makes_the_paths_diverge():
-    """Pins the one regime where PDA_OPTIMIZED is not just a faster path.
-
-    pF[0] < 1e-15 turns on the FFT multi-molecule correction, which changes the
-    model. Documented in doc/pda-guide.rst; asserted here so it cannot start or
-    stop happening unnoticed.
-    """
+def test_bright_samples_have_the_same_model_on_both_paths():
+    """pF[0] below 1e-15: the optimised path held the photons of pF twice."""
     nmax, lam = 60, 40.0                      # pF[0] = exp(-40) = 4e-18
     pf = poisson_pf(lam, nmax)
-    assert pf[0] < 1e-15
+    assert 0 < pf[0] < 1e-15
 
     a = build(nmax, 0.5, 0.5, TWO_SPECIES, DEFAULT, lam=lam).s1s2
     b = build(nmax, 0.5, 0.5, TWO_SPECIES, OPTIMIZED, lam=lam).s1s2
-    assert np.isfinite(b).all()
-    assert np.abs(b - a).max() > 1e-6, "correction is expected to fire here"
+    np.testing.assert_allclose(b, a, rtol=1e-9, atol=1e-15)
 
 
 def test_callback_can_be_replaced_repeatedly():

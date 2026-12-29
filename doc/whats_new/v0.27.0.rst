@@ -127,6 +127,10 @@ Bursts and PDA
 * **PDA of bright samples with** ``PDA_OPTIMIZED``. When the first element of ``pF`` was above 0 and below 1e-15
   (a Poisson distribution with a mean above 34.5 photons), the model held twice the photons of ``pF`` or more.
   Repeat such histograms. The default implementation was right.
+* **Hidden Markov model: no states that are not there.** The accelerated fit, the default of ``HMM.optimize`` and
+  ``HMM.fit``, could end in a model under which some bursts are impossible. It left their photons out of the
+  log-likelihood, which was then too high, and BIC took too many states: in simulations of one species in 9 of 20
+  samples. Such a model has the log-likelihood minus infinity now. Fit again.
 * **Burst filter results are arrays with one row per burst**, ``(n, 2)`` with the first and
   last photon. ``TTTR.burst_search`` still returns a flat array: use ``.reshape(-1, 2)``.
 
@@ -142,6 +146,10 @@ Images
   counts in 16 bits: use ``get_intensity_u32()`` for bright pixels.
 * **A phasor without a response.** ``(0, 0)`` as the phasor of the response gave NaN. It raises ``ValueError``
   now: pass ``(1, 0)``, the default, for "no response".
+* **Models of the focus.** The focus of radially polarised light was too narrow (``vectorial_psf``, ``psf_volume``):
+  181 nm instead of 241 nm at 520 nm and NA 1.4 in oil. The Gaussian of ``psf_volume`` was four times too short along
+  the axis: 115 nm instead of 456 nm.
+* **A scan written as** ``.sm`` keeps its photons only. The format has no markers; they became photons.
 * **The localisation says whether its fit converged.** ``GaussianFitResult.success`` was ``True`` after every
   fit; it is ``False`` when the minimiser did not converge. ``chi2`` is the Poisson deviance per pixel, near 1 when
   the model describes the image; it was 0.745 on average there. With two or three Gaussians (``model=1``,
@@ -374,23 +382,6 @@ Known issues
   ``get_selection_by_channel`` select events, so the markers of a scan come along when they have the
   number of a detector (1, 2 and 4 for PicoQuant). For photons only, keep those with
   ``event_types == 0`` as well.
-* **Hidden Markov model: states that are not there.** The accelerated fit, the default of
-  ``HMM.optimize`` and ``HMM.fit``, can end in a model under which some bursts are impossible. It
-  leaves their photons out of the log-likelihood, which is then far too high, and BIC takes too
-  many states. In simulations of one species, 12 of 180 fits with two to four states ended like
-  this, in 9 of 20 samples; with two or three species none of 112 did. Ask for it after each fit:
-  ``HMM.gamma(model)[1]`` counts the photons of such bursts and must be 0. If it is not, fit
-  again with ``accelerate=False``: none of 132 such fits had the fault.
-* **Focus of radially polarised light too narrow.** ``CLSMSuperRes.vectorial_psf`` and
-  ``psf_volume`` count the field along the optical axis twice for ``polarization="radial"``. At
-  520 nm and NA 1.4 in oil the focus is 181 nm wide instead of 241 nm. Linear, circular and
-  azimuthal polarisation are right.
-* **Gaussian focus four times too short along the axis.** ``psf_volume`` with
-  ``model="gaussian"`` gives 115 nm instead of 456 nm at NA 1.4 in oil. The lateral width is
-  right. Use ``model="vectorial"`` for the length of the focus (510 nm).
-* **A scan written as** ``.sm`` **has its markers as photons.** The format has no markers, and
-  ``TTTR.write`` stores each one as a photon of the channel with its number (1, 2 or 4 for
-  PicoQuant). Write the photons only: ``data[data.event_types == 0].write("photons.sm", "SM")``.
 * ``fit24`` **does not use soft BIFL.** With ``soft_bifl_scatter_flag`` it gives the same result as without.
   ``fit23`` and ``fit25`` use it.
 

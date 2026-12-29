@@ -443,7 +443,8 @@ def vectorial_psf(shape, na: float, wavelength_nm: float, pixel_size_nm: float,
         j0 = _trapezoid(common * st * jv(0, krs), theta, axis=1)
         if polarization.lower() == "radial":
             e_r = _trapezoid(common * ct * jv(1, krs), theta, axis=1)
-            e_z = 2j * j0
+            # e_r has sin(t) cos(t), half of the usual sin(2 t), so e_z has no factor 2
+            e_z = 1j * j0
             intensity = np.abs(e_r) ** 2 + np.abs(e_z) ** 2
         else:
             e_phi = _trapezoid(common * jv(1, krs), theta, axis=1)
@@ -532,7 +533,8 @@ def psf_volume(shape, na: float, wavelength_nm: float, pixel_size_nm: float,
         Axial spacing between planes.
     model : str
         ``'vectorial'`` (Richards-Wolf, polarization-aware), ``'airy'`` (scalar,
-        z ignored) or ``'gaussian'``.
+        z ignored) or ``'gaussian'`` (a Gaussian beam as wide as the focus,
+        0.5 wavelength / NA; its axial width is 2 z_R).
 
     Returns
     -------
@@ -560,8 +562,9 @@ def psf_volume(shape, na: float, wavelength_nm: float, pixel_size_nm: float,
         sigma_px = ((0.5 * wavelength_nm / na) / 2.35482) / pixel_size_nm
         yy, xx = np.mgrid[0:ny, 0:nx]
         r2 = (xx - (nx - 1) / 2.0) ** 2 + (yy - (ny - 1) / 2.0) ** 2
-        # a paraxial axial envelope, so the stack is not simply constant in z
-        z_r = np.pi * (sigma_px * pixel_size_nm) ** 2 * n_immersion / wavelength_nm
+        # a Gaussian beam: its waist, where the intensity falls to 1/e^2, is 2 sigma
+        waist = 2.0 * sigma_px * pixel_size_nm
+        z_r = np.pi * waist ** 2 * n_immersion / wavelength_nm
         planes = []
         for zi in z:
             w2 = 1.0 + (zi / z_r) ** 2

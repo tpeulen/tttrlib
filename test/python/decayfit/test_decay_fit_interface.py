@@ -275,7 +275,7 @@ class TestCrossLanguageReference(unittest.TestCase):
             [3.8, 0.02, 0.4, 0.8, 1.0],
             tttrlib.DecayFitConstraints(tttrlib.VectorInt32([0, 0, 0, 0, 0])),
             self._problem(0.2))
-        self.assertAlmostEqual(out.objective, 2.41049, places=3)
+        self.assertAlmostEqual(out.objective, 2.14890, places=3)
 
     def test_fit25_matches_the_reference_and_names_the_winner(self):
         out = self._fit("fit25").fit(

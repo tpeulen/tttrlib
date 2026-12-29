@@ -117,10 +117,12 @@ Notes:
 * ``gamma`` is ``float32``. At 10 M photons and 4 states the array is 160 MB,
   and a probability used for weighting and thresholding does not need more
   precision than that.
-* ``n_underflow`` counts photons where the forward scale underflowed to zero.
-  Those rows carry no information and are returned uniform. A non-zero count
-  means the model assigns (near-)zero probability to part of the data — treat
-  the whole decode with suspicion rather than just those photons.
+* ``n_underflow`` counts the photons of bursts to which the model gives
+  probability 0, because no state it can be in there emits one of the photons.
+  Those rows carry no information and are returned uniform. Such a model cannot
+  have produced the data: its log-likelihood is minus infinity, its BIC and ICL
+  are infinite, and :func:`HMM.ffbs_paths` raises an error that names the burst
+  and the photon. A fitted model never has such bursts.
 * If fractional weights are acceptable, **weighting by gamma is exact and has
   lower variance than any draw**. Reach for the samplers below only when the
   output has to be one integer per photon.

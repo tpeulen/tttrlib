@@ -234,8 +234,13 @@ def test_polarization_states_behave_as_the_physics_requires():
     * linear elongates the spot along its own axis, and x/y are mirror images;
     * circular, left-circular and unpolarized are indistinguishable in
       intensity, and radially symmetric;
-    * radial polarization focuses *tighter* than circular, its longitudinal
-      lobe being the point of using it;
+    * radial polarization focuses *wider* than circular when the whole aperture
+      is filled: the narrow longitudinal lobe on the axis sits in the ring of
+      the transverse field. It is tighter only behind a ring aperture, which
+      cuts that field (Dorn, Quabis, Leuchs, Phys. Rev. Lett. 91, 233901
+      (2003)). This test demanded the opposite while `vectorial_psf` counted
+      the longitudinal field twice; `test_focus_models.py` has the direct sum
+      over the pupil, 241 nm for radial and 209 nm for circular;
     * azimuthal polarization has an exact zero on axis -- it is a doughnut.
     """
     from simulate import vectorial_psf
@@ -263,7 +268,7 @@ def test_polarization_states_behave_as_the_physics_requires():
     assert _fwhm_cut(x, "y", px) < _fwhm_cut(circular, "y", px)
 
     radial = psf("radial")
-    assert _fwhm_cut(radial, "x", px) < _fwhm_cut(circular, "x", px)
+    assert _fwhm_cut(radial, "x", px) > _fwhm_cut(circular, "x", px)
     assert _fwhm_cut(radial, "x", px) == pytest.approx(_fwhm_cut(radial, "y", px))
 
     azimuthal = psf("azimuthal")

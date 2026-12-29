@@ -428,7 +428,9 @@ void dirichlet_variates(const double* dir_alpha, int n_dir_alpha, unsigned long 
 %extend tttrlib::HMM {
     %pythoncode %{
     def viterbi_path(self, model):
-        """Return (path, icl): per-photon Viterbi state path and ICL score."""
+        """Return (path, icl): per-photon Viterbi state path and ICL score.
+
+        The ICL is infinite when the model gives a burst probability 0."""
         import numpy as np
         path, icl = self.viterbi(model)
         return np.asarray(path, dtype=np.int64), float(icl)
@@ -443,7 +445,8 @@ void dirichlet_variates(const double* dir_alpha, int n_dir_alpha, unsigned long 
             answer to "how do the photons distribute over the states", which
             the Viterbi argmax reports winner-takes-all.
         n_underflow : int
-            Photons whose forward scale underflowed; their rows are uniform.
+            Photons of bursts to which the model gives probability 0; their
+            rows are uniform.
         """
         import numpy as np
         g, n_underflow = self.posterior(model)

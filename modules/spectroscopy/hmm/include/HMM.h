@@ -565,6 +565,14 @@ public:
      *        extrapolated table need not be reachable from any parameters.
      * @return The optimised model with loglik / logpost / n_iter / n_phot /
      *         converged set.  `logpost == loglik` unless restraints were given.
+     *         With `max_iter = 1` the log-likelihood is that of `init`:
+     *         @f$-\infty@f$ when `init` cannot explain a burst.
+     * @throws std::invalid_argument when `init` gives a burst probability 0 (a
+     *         photon that no state the model can be in there emits), or when
+     *         constraints or a parameterised emission lead to such a model.  The
+     *         message names the first burst and photon.  EM cannot repair such a
+     *         model, because a probability of exactly 0 stays 0.  Exact zeros
+     *         are allowed as long as another state explains the photons.
      */
     /*!
      * \brief EM to a fixed point.  With `restraints`, MAP instead of MLE.
@@ -602,7 +610,9 @@ public:
      * @param model A (usually optimised) model.
      * @param output Per-photon state index, length N (NumPy-owned).
      * @param n_output Length of output.
-     * @param icl Integrated Complete Likelihood @f$ -2\log L_{path} + k\ln N @f$.
+     * @param icl Integrated Complete Likelihood @f$ -2\log L_{path} + k\ln N @f$;
+     *        @f$+\infty@f$ when the model gives a burst probability 0.  Such a
+     *        burst still gets states: a very small number stands for 0 in it.
      */
     void viterbi(
         const HmmModel& model,
@@ -626,10 +636,10 @@ public:
      * @param gamma_out ``(N, n_states)`` row-major float32 matrix (NumPy-owned).
      * @param gamma_rows N, the photon count.
      * @param gamma_cols ``n_states``.
-     * @param n_underflow Photons whose forward scale underflowed to zero; their
-     *        rows carry no information and are returned uniform (``1/n``).
-     *        Non-zero means the model assigns (near-)zero probability to part of
-     *        the data — treat the decode with suspicion.
+     * @param n_underflow Photons of the bursts to which the model gives
+     *        probability 0; their rows carry no information and are returned
+     *        uniform (``1/n``).  Non-zero means that the model cannot have
+     *        produced the data: do not use the decode.
      */
     void posterior(
         const HmmModel& model,
@@ -659,8 +669,8 @@ public:
      *        reproducible and **independent of the thread count**.
      * @param output Per-photon state index, length N (NumPy-owned).
      * @param n_output Length of output.
-     * @param n_underflow Photons whose @f$\gamma@f$ row underflowed (drawn
-     *        uniformly).
+     * @param n_underflow Photons of the bursts to which the model gives
+     *        probability 0 (drawn uniformly).
      */
     void sample_states(
         const HmmModel& model, long long seed,
@@ -689,6 +699,8 @@ public:
      * @param paths_out ``(n_samples, N)`` row-major int64 matrix (NumPy-owned).
      * @param path_rows ``n_samples``.
      * @param path_cols N, the photon count.
+     * @throws std::invalid_argument when the model gives a burst probability 0:
+     *         there is no path to draw.
      */
     void sample_paths(
         const HmmModel& model, long long seed, int n_samples,
@@ -794,6 +806,9 @@ public:
      * re-touching photon data. The score comes free from the same pass by
      * Fisher's identity, which is the difference between gradient-based
      * inference in a host being practical and being a finite-difference sketch.
+     *
+     * When the model gives a burst probability 0, `loglik` is @f$-\infty@f$, and
+     * the statistics are those of the bursts the model can explain.
      */
     HmmEval evaluate(const HmmModel& model) const;
 

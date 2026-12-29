@@ -30,6 +30,17 @@ a later one changed or removed.
 The first entries, down to the line of dashes, are changes since 0.26.2 that the log had left out. They are sorted
 by what a user notices, not by time.
 
+- **Fixed: a hidden Markov model under which a burst is impossible has the log-likelihood minus infinity.** Photons
+  that no state emits were left out of the sum, so the log-likelihood was too high, and the accelerated fit, the
+  default of `HMM.optimize` and `HMM.fit`, could end in such a model. BIC then took too many states: in simulations
+  of one species in 9 of 20 samples. Repeat fits for which `HMM.gamma(model)[1]` was not 0.
+- **Fixed: markers are not written into `.sm` files.** The format has none, and each marker came back as a photon of
+  the channel with its number.
+- **Fixed: two models of the focus.** In `CLSMSuperRes.vectorial_psf` and `psf_volume`, radial polarisation
+  counted the field along the optical axis twice: at 520 nm and NA 1.4 in oil the focus was 181 nm wide, it is
+  241 nm. It is wider than that of circular polarisation (209 nm), as it should be when the whole aperture is
+  filled. The Gaussian of `psf_volume` had a quarter of its Rayleigh range: 115 nm along the axis, now 456 nm
+  (vectorial: 510 nm). All other polarisations, and the lateral width of the Gaussian, are as before.
 - **Fixed: decays of PTU T3 files recorded with binning had too few channels.** A record holds 32768 channels
   (PicoHarp: 4096). This number was divided by `MeasDesc_BinningFactor`, although the binning is already in the
   width of a channel. `get_microtime_histogram` left out the photons of every later channel: with a binning of 32
@@ -343,6 +354,17 @@ by what a user notices, not by time.
   unavailable": the lifetime fits of the burst pipeline, a batch of `DecayFitNExp` fits, `PtoPhotonStream`
   (which then also never returned from its end), and tables, histograms, correlations and simulations that were
   asked for more than one worker. They now work on the calling thread, with the same results.
+- **Fixed: the photon-by-photon hidden Markov model found states that are not there.** A photon that no state of
+  the model emits was left out of the log-likelihood, with the rest of its burst, instead of making it minus
+  infinity. The accelerated fit (the default of `HMM.optimize` and `HMM.fit`) can try such a model, because its
+  steps set negative probabilities to 0, and took it for a better one: with 4000 photons of one species, 12 of
+  180 fits left out 900 to 3100 of them and reported a log-likelihood 990 to 3380 too high, and BIC chose too
+  many states each time. With micro-time bins the fit could lose two true states in the same way. Now such a step
+  is rejected and the fit goes on. **Repeat fits whose number of states was chosen from accelerated fits**; where
+  every photon was possible, the numbers are the same to the last bit. A start model or fixed probabilities that
+  exclude a photon raise an error that names the burst and the photon; with `max_iter=1` the result is minus
+  infinity. The ICL of `viterbi` is infinite for such a model, and `ffbs_paths` raises an error instead of
+  drawing states at random.
 - **Fixed: `StrictBackground.select()` lost the background between many bursts.** It took the step over a
   burst that was cut out for a gap between background photons. From about one burst per hundred background
   photons on, the start rate was far too low and almost nothing was kept. It now starts from the gaps between
