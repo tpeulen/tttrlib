@@ -134,6 +134,9 @@ public:
     /*! \brief Run the estimate; throws std::invalid_argument on inconsistent input. */
     void compute();
 
+    /// @brief Gives the routing channels that have at least one histogram.
+    /// @return the channel numbers given to `add_decay` and `add_flat`, each once, in
+    ///         rising order; in Python a tuple of int
     std::vector<int> get_channels() const;
     /*! \brief Code widths w (mean one over the usable range). */
     std::vector<double> get_widths(int channel) const;
@@ -173,6 +176,10 @@ public:
      */
     std::vector<double> get_linearization(int channel, int ntac_required, int smooth_window, int lin_window) const;
 
+    /// @brief Gives the fluorescence lifetime of the reference dye that `compute` used.
+    /// @return the lifetime fitted together with the code widths, or the value of
+    ///         `set_fixed_lifetime` when one was set (in the unit of the period); 0
+    ///         before `compute`
     double get_lifetime() const { return _tau; }
     /*! \brief Fisher standard error of the lifetime, from the last joint fit (the widths held fixed: a lower bound). */
     double get_lifetime_error() const { return _tau_error; }
@@ -180,6 +187,11 @@ public:
     std::vector<double> get_amplitudes() const;
     /*! \brief b_k per histogram, counts per unit time. */
     std::vector<double> get_backgrounds() const;
+    /// @brief Gives the number of iterations the last `compute` needed.
+    /// @return number of iterations, summed over the steps of the estimate (one step
+    ///         per order of the slow width polynomial, at least one); 0 before
+    ///         `compute`. The limit of `set_iterations` (default 60) holds for every
+    ///         step
     int get_iterations() const { return _iterations; }
 
 private:

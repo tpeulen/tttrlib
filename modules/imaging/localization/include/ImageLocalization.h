@@ -54,6 +54,16 @@ typedef struct {
     double Ncounts;
 } ResultsCluster;
 
+/// @brief Functions that fit one, two or three 2D Gaussians to a small image of a spot and give its position, width, amplitude and background.
+///
+/// No object is needed: all functions are called on the class. The parameters
+/// travel in one vector of 18 values (see `fit2DGaussian`), in Python a
+/// `tttrlib.VectorDouble`, which the fit overwrites with the result:
+/// `v = tttrlib.VectorDouble(start)`, `tttrlib.localization.fit2DGaussian_numpy(v, image)`,
+/// then `list(v)`. `model2DGaussian_numpy(v, rows, cols)` draws the image of one
+/// Gaussian for given parameters. x counts the columns and y the rows of the
+/// image, both from 0 (pixels). `tttrlib.ImageLocalizer` wraps these calls with
+/// named results.
 class localization {
 
 protected:

@@ -137,8 +137,16 @@ public:
         int** out, int* n_out
     ) const;
 
+    /// @brief Gives the number of states of the kinetic scheme.
+    /// @return the number given to the last `set_scheme`; 0 before the first call
     int n_states() const { return n_states_; }
+    /// @brief Gives the number of colours (detection channels) of the kinetic scheme.
+    /// @return the number given to the last `set_scheme`; 0 before the first call
     int n_colors() const { return n_colors_; }
+    /// @brief Tells whether the object holds a scheme that can score bursts.
+    /// @return True after a `set_scheme` that returned True. False before the first
+    ///         call and after a call that could not diagonalise the rate matrix;
+    ///         `log_likelihood` then gives minus infinity
     bool is_valid() const { return valid_; }
 
     /// Relaxation times: -1/Re(lambda) for non-zero eigenvalues

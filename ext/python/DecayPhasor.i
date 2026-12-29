@@ -20,6 +20,71 @@
 %apply (int* IN_ARRAY2, int DIM1, int DIM2) { (const int* bincounts2d, int n_decays, int n_bins) }
 %apply (int* IN_ARRAY1, int DIM1) { (const int* phasor_idxs, int n_phasor_idxs) }
 
+%feature("docstring") DecayPhasor::phasor_of_bincounts "
+Gives the phasor (g, s) of one decay histogram given as a numpy array.
+
+g and s are the count weighted means of cos(2 pi frequency i) and
+sin(2 pi frequency i) over the bins i = 0, 1, ..., divided by the phasor of the
+instrument response.
+
+Parameters
+----------
+* `bincounts_in` :
+    counts per micro time bin, a 1D numpy array of int32 (counts); bins may be
+    negative, as after a background subtraction
+* `frequency` :
+    frequency of the phasor in cycles per bin: the harmonic divided by the
+    number of bins of one excitation period. The default 1.0 gives g = 1 and
+    s = 0 for every decay, so give a value. Must be above 0
+* `minimum_number_of_photons` :
+    the phasor is computed only if the sum of the counts is larger than this
+    number (default 1) and above 0
+* `g_irf` :
+    g of the phasor of the instrument response (default 1.0)
+* `s_irf` :
+    s of the phasor of the instrument response (default 0.0); g_irf and s_irf
+    must not both be 0
+
+Returns
+-------
+(g, s), in Python a tuple of two float; (-1.0, -1.0) for a histogram with too
+few counts.
+";
+
+%feature("docstring") DecayPhasor::compute_phasor_selection "
+Gives the phasor (g, s) of selected photons from their micro times.
+
+g and s are the means of cos(2 pi frequency t) and sin(2 pi frequency t) over
+the micro times t of the selected photons, divided by the phasor of the
+instrument response.
+
+Parameters
+----------
+* `microtimes` :
+    micro time of every photon, a 1D numpy array of uint16 (micro time channels)
+* `phasor_idxs` :
+    indices into `microtimes` of the photons to use, a 1D numpy array of int32;
+    an index below 0 or beyond the last photon raises a ValueError. An index
+    given twice counts twice
+* `frequency` :
+    frequency of the phasor in cycles per micro time channel: the harmonic
+    divided by the number of channels of one excitation period. The default 1.0
+    gives g = 1 and s = 0 for every decay, so give a value. Must be above 0
+* `minimum_number_of_photons` :
+    the phasor is computed only if more photons than this number are selected
+    (default 1)
+* `g_irf` :
+    g of the phasor of the instrument response (default 1.0)
+* `s_irf` :
+    s of the phasor of the instrument response (default 0.0); g_irf and s_irf
+    must not both be 0
+
+Returns
+-------
+(g, s), in Python a tuple of two float; (-1.0, -1.0) when too few photons are
+selected.
+";
+
 %extend DecayPhasor {
     // Same computation as compute_phasor_bincounts, reached through an array
     // rather than a std::vector proxy. Returns [g, s]; the not-a-value pair
