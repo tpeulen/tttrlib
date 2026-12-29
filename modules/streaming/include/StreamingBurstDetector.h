@@ -60,6 +60,7 @@ public:
         ring_.assign(static_cast<size_t>(m_), 0);
     }
 
+    /// One burst: its first and last photon and their macro times.
     struct Burst {
         int64_t start_idx;    // photon index of burst start
         int64_t end_idx;      // photon index of burst end (inclusive)

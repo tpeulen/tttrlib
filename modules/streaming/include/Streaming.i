@@ -82,6 +82,13 @@
 #ifdef SWIGPYTHON
 %feature("flatnested") tttrlib::StreamingBurstDetector::Burst;
 %rename(StreamingBurst) tttrlib::StreamingBurstDetector::Burst;
+%feature("docstring") tttrlib::StreamingBurstDetector::Burst "
+One burst that StreamingBurstDetector.get_bursts() found.
+
+``start_idx`` and ``end_idx`` count photons from the first one pushed, both
+belong to the burst. ``start_time`` and ``end_time`` are the macro times of
+these two photons in ticks, ``count`` is the number of photons.
+"
 #endif
 %include "StreamingBurstDetector.h"
 #ifdef SWIGPYTHON
