@@ -153,7 +153,7 @@ group and leaves the others alone, so a file can be built step by step:
 
    tttrlib.write_hdf5("steps.h5", store.group("results"), group="/results")
    tttrlib.write_hdf5("steps.h5", store.group("meta"), group="/meta")
-   tttrlib.hdf5_table_groups("steps.h5")          # ['/results', '/meta']
+   tttrlib.hdf5_table_groups("steps.h5")          # ['/meta', '/results']
    tttrlib.hdf5_table_remove("steps.h5", "/meta")
 
 * The group is replaced **completely**: columns that the new table does not have are
