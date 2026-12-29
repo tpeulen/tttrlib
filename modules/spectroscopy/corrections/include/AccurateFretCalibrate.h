@@ -108,8 +108,7 @@ std::vector<double> lightpath_correction_factors(
 
 /*!
  * \brief Routing/detection-correction matrix from donor-only and acceptor-only
- * dye-solution measurements (a port of Fretica's
- * FRCMCalibrationFromDyeSolutions).
+ * dye-solution measurements.
  *
  * From the background-corrected count rate of each channel for a donor-only
  * and an acceptor-only solution and their absorbance ratio A_A/A_D, solves

@@ -2,18 +2,11 @@
 s2ISM: joint super-resolution and optical sectioning.
 
 Reference: Zunino et al., "Structured detection for simultaneous super-resolution
-and optical sectioning in laser scanning microscopy", Nat. Photonics (2025);
-implementation `s2ism/s2ism.py` (amd_update_fft, max_likelihood_reconstruction).
+and optical sectioning in laser scanning microscopy", Nat. Photonics (2025).
 
-The reference runs on torch, which is not a test dependency, so the oracle here
-is a line-by-line numpy transcription of it -- the einsum contraction, the
-rfftn/irfftn/ifftshift convolution, the per-plane PSF normalization, the flat
-initialization and the float32 division threshold are all reproduced as written.
-The C++ port has to agree with it to round-off, which pins down the two details
-that are easy to get wrong: the PSF flip is numpy's (about index (N-1)/2, not a
-circular flip about 0, which lands one sample off per axis), and the object is
-updated multiplicatively without any further normalization because the PSF of
-each plane is already normalized over (channel, y, x).
+The update rule itself is checked in test_ism_known_answers.py against sums written
+out from the paper. Here: sectioning, stopping, input checks and, where it is
+installed, the authors' program.
 """
 
 import os
@@ -25,41 +18,6 @@ import tttrlib
 NX = NY = 24
 N_CH = 4
 NZ = 3
-
-
-def _partial_conv(kernel_fft, volume, subscripts, axis_v, axis_out, padding):
-    """partial_convolution_rfft with fourier=(1, 0)."""
-    vol_fft = np.fft.rfftn(volume, axes=axis_v, s=padding)
-    conv = np.einsum(subscripts, kernel_fft, vol_fft)
-    conv = np.fft.irfftn(conv, axes=axis_out, s=padding)
-    return np.real(np.fft.ifftshift(conv, axes=axis_out))
-
-
-def _reference_s2ism(dset, psf, max_iter, initialization="flat"):
-    """max_likelihood_reconstruction with stop='fixed'; dset (Nx,Ny,Nch), psf (Nz,Nx,Ny,Nch)."""
-    nz = psf.shape[0]
-    nx, ny, n_ch = dset.shape
-    h = psf / psf.sum(axis=tuple(range(1, psf.ndim)), keepdims=True)
-    flip_ax = (1, 2)
-    ht = np.flip(h, axis=flip_ax)
-    padding = [h.shape[d] for d in flip_ax]
-
-    h_fft = np.fft.rfftn(h, axes=flip_ax, s=padding)
-    ht_fft = np.fft.rfftn(ht, axes=flip_ax, s=padding)
-
-    obj = np.ones((nz, nx, ny))
-    if initialization == "flat":
-        obj *= dset.sum() / nz / nx / ny
-    else:
-        obj *= (dset.sum(-1) / nz)[None]
-    eps = np.finfo(np.float32).eps
-
-    for _ in range(max_iter):
-        est = _partial_conv(h_fft, obj, "abcd,abc->abcd", (1, 2), (1, 2), padding).sum(0)
-        frac = np.where(est < eps, 0.0, dset / np.where(est == 0, 1, est))
-        upd = _partial_conv(ht_fft, frac, "abcd,bcd->abcd", (0, 1), (1, 2), padding).sum(-1)
-        obj = obj * upd
-    return obj
 
 
 def _dataset(seed=0):
@@ -88,28 +46,6 @@ def _as_native(dset, psf):
     """The library takes (n_ch, ny, nx) and (nz, n_ch, ny, nx)."""
     return (np.ascontiguousarray(np.moveaxis(dset, -1, 0)),
             np.ascontiguousarray(np.moveaxis(psf, -1, 1)))
-
-
-@pytest.mark.parametrize("n_iter", [1, 5, 20])
-def test_s2ism_matches_the_reference(n_iter):
-    """Every iteration must reproduce the reference to round-off."""
-    dset, psf = _dataset()
-    expected = _reference_s2ism(dset, psf, max_iter=n_iter)
-    got = tttrlib.CLSMSuperRes.s2ism_reconstruction(*_as_native(dset, psf), max_iter=n_iter)
-
-    assert got.shape == expected.shape
-    scale = max(np.abs(expected).max(), 1e-30)
-    assert np.abs(expected - got).max() / scale < 1e-12
-
-
-def test_s2ism_matches_the_reference_with_sum_initialization():
-    dset, psf = _dataset()
-    expected = _reference_s2ism(dset, psf, max_iter=8, initialization="sum")
-    got = tttrlib.CLSMSuperRes.s2ism_reconstruction(
-        *_as_native(dset, psf), max_iter=8, init_from_sum=True
-    )
-    scale = max(np.abs(expected).max(), 1e-30)
-    assert np.abs(expected - got).max() / scale < 1e-12
 
 
 def test_s2ism_sections_the_object_into_the_focal_plane():

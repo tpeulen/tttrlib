@@ -487,33 +487,32 @@ def airy_psf(shape, na: float, wavelength_nm: float, pixel_size_nm: float,
 
 def detector_grid(n_side: int, geometry: str = "rect") -> np.ndarray:
     """
-    Normalized coordinates of the detector element centres.
-
-    Ported from BrightEyes-ISM ``detector.rect_grid`` / ``hex_grid``. A
-    hexagonal packing is what real SPAD arrays use -- the 23-element array of
-    the CW-SOFISM work, for instance -- not the square lattice a Gaussian toy
-    model usually assumes.
+    Positions of the elements of an array detector, in units of their pitch.
 
     Parameters
     ----------
     n_side : int
-        Elements per side of the generating square.
+        Elements along one side, an odd number.
     geometry : str
-        ``'rect'`` or ``'hex'``.
+        ``'rect'``: a square lattice. ``'hex'``: rows closer together by
+        ``sqrt(3) / 2``, every second one displaced by half a pitch; elements
+        that would stick out at the side are left out.
 
     Returns
     -------
     np.ndarray
-        ``(n_elements, 2)`` array of (x, y) centres in element units. A
-        hexagonal grid is trimmed to the inscribed region, so it returns fewer
-        than ``n_side ** 2`` elements.
+        ``(n_elements, 2)``, centred on (0, 0). The first coordinate is the
+        slow one.
     """
-    x = np.arange(-(n_side // 2), n_side // 2 + 1)
+    half = int(n_side) // 2
+    index = np.arange(-half, half + 1)
+    slow, fast = (part.ravel() for part in np.meshgrid(index, index, indexing="ij"))
     if geometry == "rect":
-        return np.array([[i, j] for i in x for j in x], dtype=float)
+        return np.column_stack([slow, fast]).astype(np.float64)
     if geometry == "hex":
-        s = np.array([[0.5 * np.sqrt(3) * i, j - 0.5 * (i % 2)] for i in x for j in x])
-        return s[np.abs(s[:, 1]) <= (n_side // 2)]
+        across = fast - 0.5 * (slow % 2)
+        inside = np.abs(across) <= half
+        return np.column_stack([slow * (np.sqrt(3.0) / 2.0), across])[inside]
     raise ValueError("geometry must be 'rect' or 'hex'")
 
 
@@ -577,147 +576,195 @@ def psf_volume(shape, na: float, wavelength_nm: float, pixel_size_nm: float,
     return volume / peak if peak > 0 else volume
 
 
-def _frc_hann2d(ny, nx):
-    """Separable Hann window, matching BrightEyes-ISM FRC_lib.hann2d."""
-    wy = 0.5 * (1 - np.cos(2 * np.pi * np.arange(ny) / (ny - 1)))
-    wx = 0.5 * (1 - np.cos(2 * np.pi * np.arange(nx) / (nx - 1)))
-    return np.outer(wy, wx)
+# Points of the smoothed Fourier ring correlation per ring
+_FRC_OVERSAMPLING = 100
 
 
-def _frc_radial_profile(data, center):
-    """Angular sum per integer radius, matching FRC_lib.radial_profile."""
-    y, x = np.indices(data.shape)
-    r = np.sqrt((x - center[0]) ** 2 + (y - center[1]) ** 2).astype(int)
-    tbin = np.bincount(r.ravel(), np.real(data).ravel()).astype(np.complex128)
-    tbin += 1j * np.bincount(r.ravel(), np.imag(data).ravel())
-    return tbin, np.bincount(r.ravel())
+def _frc_rings(shape):
+    """Ring number of every pixel of a centred transform of this shape."""
+    axes = [np.arange(n) - (n + n % 2) // 2 for n in shape]
+    return np.hypot(axes[0][:, None], axes[1][None, :]).astype(np.int64)
 
 
 def _frc_curve(image_a, image_b):
     """
-    Fourier ring correlation of two images that differ only in their noise.
+    Fourier ring correlation of two images of the same object.
 
-    Port of BrightEyes-ISM FRC_lib.FRC: both images are Hann-apodized before
-    the transform -- without that the spectral leakage from the frame edges
-    correlates perfectly between the two halves and holds the curve up at every
-    frequency -- and the rings are summed by integer radius about the centre.
+    The correlation of the two transforms on rings of equal spatial frequency
+    (van Heel, Schatz, J. Struct. Biol. 151, 250 (2005)). A Hann window keeps
+    the edges of the images out of the result.
+
+    Parameters
+    ----------
+    image_a, image_b : array_like
+        Two images of one shape with independent noise.
+
+    Returns
+    -------
+    np.ndarray
+        One value per ring of one pixel width, from the centre of the transform
+        to its corner. Rings without signal are 0.
     """
-    i1 = np.asarray(image_a, dtype=np.float64)
-    i2 = np.asarray(image_b, dtype=np.float64)
-    if i1.ndim != 2 or i1.shape != i2.shape:
-        raise ValueError("frc_curve expects two 2-D images of equal shape")
+    a = np.asarray(image_a, dtype=np.float64)
+    b = np.asarray(image_b, dtype=np.float64)
+    if a.ndim != 2 or a.shape != b.shape:
+        raise ValueError("the FRC needs two 2-D images of the same shape")
 
-    m, n = i1.shape
-    centre = [int((n + n % 2) / 2), int((m + m % 2) / 2)]
-    window = _frc_hann2d(m, n)
+    window = np.outer(np.hanning(a.shape[0]), np.hanning(a.shape[1]))
+    fa, fb = (np.fft.fftshift(np.fft.fft2(image * window)) for image in (a, b))
+    rings = _frc_rings(a.shape).ravel()
 
-    ft1 = np.fft.fftshift(np.fft.fft2(i1 * window))
-    ft2 = np.fft.fftshift(np.fft.fft2(i2 * window))
+    def per_ring(values):
+        return np.bincount(rings, weights=values.ravel())
 
-    num = np.real(_frc_radial_profile(ft1 * np.conj(ft2), centre)[0])
-    den = np.real(_frc_radial_profile(np.abs(ft1) ** 2, centre)[0])
-    den = den * np.real(_frc_radial_profile(np.abs(ft2) ** 2, centre)[0])
-    with np.errstate(divide="ignore", invalid="ignore"):
-        return np.nan_to_num(num / np.sqrt(den))
+    common = per_ring((fa * fb.conj()).real)
+    power = np.sqrt(per_ring(np.abs(fa) ** 2) * per_ring(np.abs(fb) ** 2))
+    return np.divide(common, power, out=np.zeros_like(common), where=power > 0)
 
 
-def _frc_smooth(x, y, frac=0.05):
+def _frc_local_line(y, n_near):
     """
-    LOWESS smoothing of the FRC curve on a 100x finer axis (FRC_lib.smooth).
+    Local straight-line smoothing of evenly spaced points (Cleveland 1979).
 
-    Locally weighted linear regression with a tricube kernel; equivalent to
-    statsmodels' lowess with it=0, reimplemented so the FRC does not drag in a
-    statistics package.
+    On an even grid the weighted least squares line at a point is a fixed
+    linear combination of its neighbours, so the inside is one correlation and
+    only the points near the ends need weights of their own.
+
+    Parameters
+    ----------
+    y : np.ndarray
+        Values at evenly spaced positions.
+    n_near : int
+        Number of neighbours of each line.
+
+    Returns
+    -------
+    np.ndarray
+        The value of the line at each point.
     """
-    x_interp = np.linspace(x[0], x[-1], num=100 * len(x))
-    y_interp = np.interp(x_interp, x, y)
+    n = y.size
+    r = min(int(n_near), n)
+    if r < 3:
+        return y.copy()
 
-    n = len(x_interp)
-    r = int(np.ceil(frac * n))
+    def weights(place):   # of the window, for the point at this place in it
+        x = np.arange(r) - float(place)
+        w = (1.0 - (np.abs(x) / np.abs(x).max()) ** 3) ** 3
+        s0, s1, s2 = w.sum(), (w * x).sum(), (w * x * x).sum()
+        return w * (s2 - s1 * x) / (s0 * s2 - s1 * s1)
+
+    before = r // 2
     out = np.empty(n)
-    for i in range(n):
-        # the r *nearest* points, as statsmodels' lowess does -- a symmetric
-        # +-r window would be twice as wide and oversmooth
-        lo = min(max(i - r // 2, 0), max(n - r, 0))
-        hi = min(lo + r, n)
-        xs, ys = x_interp[lo:hi], y_interp[lo:hi]
-        d = np.abs(xs - x_interp[i])
-        dmax = d.max()
-        w = (1 - (d / dmax) ** 3) ** 3 if dmax > 0 else np.ones_like(d)
-        sw = w.sum()
-        mx = (w * xs).sum() / sw
-        my = (w * ys).sum() / sw
-        var = (w * (xs - mx) ** 2).sum()
-        slope = (w * (xs - mx) * (ys - my)).sum() / var if var > 0 else 0.0
-        out[i] = my + slope * (x_interp[i] - mx)
-    return x_interp, out
+    out[before:before + n - r + 1] = np.correlate(y, weights(before), mode="valid")
+    for i in range(before):
+        out[i] = weights(i) @ y[:r]
+    for i in range(before + n - r + 1, n):
+        out[i] = weights(i - (n - r)) @ y[n - r:]
+    return out
 
 
-def _frc_fixed_threshold(frc, y):
-    """First crossing of a constant threshold (FRC_lib.fixed_threshold)."""
-    th = np.ones(len(frc)) * y
-    idx = np.argwhere(np.diff(np.sign(frc - y))).flatten()
-    return th, (int(idx[0]) if idx.size else 0)
+def _frc_refine(k, values):
+    """
+    A curve on a grid 100 times as fine, smoothed by local lines.
+
+    Parameters
+    ----------
+    k, values : np.ndarray
+        Evenly spaced positions and the values there.
+
+    Returns
+    -------
+    tuple of np.ndarray
+        The fine positions and the smooth values.
+    """
+    fine = np.linspace(k[0], k[-1], _FRC_OVERSAMPLING * k.size)
+    dense = np.interp(fine, k, values)
+    return fine, _frc_local_line(dense, int(np.ceil(0.05 * fine.size)))
 
 
-def _frc_nsigma_threshold(k, frc, img, sigma):
-    """n-sigma threshold curve (FRC_lib.nsigma_threshold)."""
-    m, n = np.asarray(img).shape
-    centre = [int((n + n % 2) / 2), int((m + m % 2) / 2)]
-    nr = _frc_radial_profile(np.asarray(img, dtype=np.float64), centre)[1]
-    with np.errstate(divide="ignore"):
-        th = sigma / np.sqrt(nr / 2)
-    _, th_interp = _frc_smooth(k, th)
-    idx = np.argwhere(np.diff(np.sign(frc - th_interp))).flatten()
-    return th_interp, (int(idx[1]) if idx.size > 1 else 0)
+def _frc_sigmoid(k, frc, pixel_size):
+    """
+    Fit ``a / (1 + exp((k - b) / c)) + d`` and scale it to run from 1 to 0.
+
+    Parameters
+    ----------
+    k, frc : np.ndarray
+        Spatial frequencies and the correlation. The fit uses the frequencies
+        below half a cycle per pixel.
+    pixel_size : float
+        Pixel size, in the unit ``1 / k`` has.
+
+    Returns
+    -------
+    tuple of np.ndarray
+        The scaled correlation, the fine frequencies, the scaled fit on them.
+    """
+    from scipy.optimize import curve_fit
+    from scipy.special import expit
+
+    def model(x, a, b, c, d):
+        return a * expit((b - x) / c) + d
+
+    used = k * pixel_size < 0.5
+    (a, b, c, d), _ = curve_fit(model, k[used], frc[used], p0=(1.0, 1.0, 10.0, 0.0),
+                                bounds=(0.0, np.inf))
+    fine = np.linspace(k[0], k[-1], _FRC_OVERSAMPLING * k.size)
+    return (frc - d) / a, fine, (model(fine, a, b, c, d) - d) / a
 
 
 def _frc_resolution(image_a, image_b, pixel_size=1.0, method="fixed",
                     smoothing="lowess"):
     """
-    Resolution from the FRC curve of two independent images.
+    Resolution of an image from the Fourier ring correlation of two of its copies.
 
-    Port of BrightEyes-ISM FRC_lib.FRC_resolution. `method` is 'fixed' (the 1/7
-    criterion), '3sigma' or '5sigma'; `smoothing` is 'lowess' or 'fit' (a
-    sigmoid fit that also removes a high-frequency offset).
+    Parameters
+    ----------
+    image_a, image_b : array_like
+        Two images of one shape with independent noise.
+    pixel_size : float
+        Pixel size; the resolution has its unit.
+    method : str
+        The threshold: ``'fixed'`` is 1/7; ``'3sigma'`` and ``'5sigma'`` are
+        that many standard deviations of the correlation of pure noise.
+    smoothing : str
+        ``'lowess'``: local straight lines. ``'fit'``: a sigmoid.
 
-    Returns (resolution, k, frc, k_interp, frc_smooth, threshold), with the
-    resolution in the units of `pixel_size`.
-
-    Note that FRC needs two *independent* acquisitions of the same object. On a
-    simulation where only the shot noise differs, the two halves agree wherever
-    there is signal and the crossing lands where the object's spectrum dies
-    rather than where the method's resolution is.
+    Returns
+    -------
+    tuple
+        ``(resolution, k, frc, k_fine, frc_smooth, threshold)``: the resolution
+        (infinity if the curve does not cross the threshold), the correlation
+        at the frequencies ``k``, and the smooth curve and the threshold at the
+        frequencies ``k_fine``.
     """
-    frc = _frc_curve(image_a, image_b)
-    n_bins = len(frc)
-    k = np.linspace(0, 1 / np.sqrt(2), n_bins, endpoint=True) / pixel_size
-
-    if smoothing == "lowess":
-        k_interp, frc_smooth = _frc_smooth(k, frc)
-    elif smoothing == "fit":
-        from scipy.optimize import curve_fit
-        kpx = k * pixel_size
-        sigmoid = lambda x, a, b, c, d: a / (1 + np.exp((x - b) / c)) + d
-        popt, _ = curve_fit(sigmoid, k[kpx < 0.5], frc[kpx < 0.5], (1, 1, 10, 0),
-                            bounds=((0, 0, 0, 0), (np.inf,) * 4))
-        amplitude, offset = popt[0], popt[-1]
-        k_interp = np.linspace(0, 1 / np.sqrt(2), n_bins * 100,
-                               endpoint=True) / pixel_size
-        frc_smooth = (sigmoid(k_interp, *popt) - offset) / amplitude
-        frc = (frc - offset) / amplitude
-    else:
+    n_sigma = {"fixed": None, "3sigma": 3.0, "5sigma": 5.0}
+    if method not in n_sigma:
+        raise ValueError("method must be 'fixed', '3sigma' or '5sigma'")
+    if smoothing not in ("lowess", "fit"):
         raise ValueError("smoothing must be 'lowess' or 'fit'")
 
-    if method == "fixed":
-        th, idx = _frc_fixed_threshold(frc_smooth, 1 / 7)
-    elif method in ("3sigma", "5sigma"):
-        th, idx = _frc_nsigma_threshold(k, frc_smooth, image_a, int(method[0]))
+    frc = _frc_curve(image_a, image_b)
+    k = np.linspace(0.0, 1.0 / (np.sqrt(2.0) * pixel_size), frc.size)
+    if smoothing == "fit":
+        frc, k_fine, smooth = _frc_sigmoid(k, frc, pixel_size)
     else:
-        raise ValueError("method must be 'fixed', '3sigma' or '5sigma'")
+        k_fine, smooth = _frc_refine(k, frc)
 
-    resolution = np.inf if idx == 0 else 1.0 / k_interp[idx]
-    return resolution, k, frc, k_interp, frc_smooth, th
+    if n_sigma[method] is None:
+        threshold = np.full(k_fine.size, 1.0 / 7.0)
+        which = 0
+    else:
+        # The centre has so few pixels that the threshold starts above the
+        # curve: the first crossing is the way in, the second one counts.
+        pixels = np.bincount(_frc_rings(np.shape(image_a)).ravel())
+        threshold = _frc_refine(k, n_sigma[method] / np.sqrt(pixels / 2.0))[1]
+        which = 1
+
+    crossings = np.flatnonzero(np.diff(np.sign(smooth - threshold)))
+    resolution = np.inf
+    if crossings.size > which and k_fine[crossings[which]] > 0:
+        resolution = 1.0 / k_fine[crossings[which]]
+    return resolution, k, frc, k_fine, smooth, threshold
 
 
 def _reassign_photons(clsm, tttr, magnification=2, fwhm=1.5, sensitivity=1,

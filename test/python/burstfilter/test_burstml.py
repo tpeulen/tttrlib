@@ -1,4 +1,4 @@
-"""Benchmark and correctness test for BurstML (FRET_burstML port).
+"""Benchmark and correctness test for BurstML.
 
 Simulates 2-state smFRET bursts with known parameters, then verifies that
 BurstML recovers them. The simulation is a simple Poisson photon generator:

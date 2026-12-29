@@ -367,8 +367,6 @@ def rcm_from_dye_solutions(donor_sample_rates, acceptor_sample_rates, absorbance
                            detector_assignment, anisotropy=(0.0, 0.0)):
     """Routing/detection-correction matrix (RCM) from dye-solution measurements.
 
-    Port of Fretica ``FRCMCalibrationFromDyeSolutions``.
-
     Parameters
     ----------
     donor_sample_rates, acceptor_sample_rates : array_like

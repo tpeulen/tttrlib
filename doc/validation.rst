@@ -33,15 +33,9 @@ What is compared against what
    * - Blind IRF (BIRFI)
      - VicidominiLab ``birfi``
      - IRFs correlate >= 0.99 (birfi's Adam fit not converged; tttrlib solves the model)
-   * - ISM pixel reassignment / shift vectors
-     - BrightEyes-ISM ``APR_lib``
-     - bit-identical / 3e-16
-   * - Focus-ISM
-     - BrightEyes-ISM ``FocusISM_lib``
-     - same background-fraction map to within noise
-   * - s2ISM
-     - VicidominiLab ``s2ISM`` (torch)
-     - identical (2e-9)
+   * - ISM pixel reassignment, focus-ISM, s2ISM, FRC
+     - simulated data with known answers (``test_ism_known_answers.py``)
+     - see the test
    * - Watershed, marching squares
      - scikit-image (>= 0.25.1)
      - identical labels / segments in raster order
@@ -67,8 +61,8 @@ What is compared against what
      - PAM ``PDA_histogram.cpp`` (compiled natively)
      - identical (2e-18)
    * - BurstML
-     - original FRET_burstML MEX (compiled natively)
-     - identical (3e-13)
+     - plain matrix exponentials (``scipy.linalg.expm``)
+     - 1e-9 (relative)
    * - 2CDE, burst search, crosstalk correction
      - FRETBursts
      - identical

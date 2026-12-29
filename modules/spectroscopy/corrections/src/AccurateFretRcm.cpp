@@ -1,11 +1,46 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "AccurateFretCalibrate.h"
-#include "Mat.h"
 
-#include <algorithm>
+#include <array>
+#include <cmath>
 #include <stdexcept>
 
 namespace tttrlib {
+
+namespace {
+
+/// One acceptor channel and one donor channel that see the same light.
+struct ChannelPair {
+    size_t acceptor, donor;
+    double side;   ///< +1 parallel, -1 perpendicular, 0 without polarisation
+};
+
+/// Sorts the channels into pairs: parallel first, or in the order given.
+std::vector<ChannelPair> pair_channels(const std::vector<std::string>& species,
+                                       const std::vector<std::string>& polarisation) {
+    std::vector<size_t> acceptors, donors;
+    for (size_t i = 0; i < species.size(); ++i) {
+        if (species[i] == "A") acceptors.push_back(i);
+        if (species[i] == "D") donors.push_back(i);
+    }
+    if (acceptors.size() != donors.size() || acceptors.empty() || acceptors.size() > 2)
+        throw std::invalid_argument(
+            "rcm_from_dye_solutions: one or two acceptor and as many donor channels are needed");
+    if (acceptors.size() == 1) return {{acceptors[0], donors[0], 0.0}};
+
+    if (!polarisation.empty()) {
+        // Swaps a pair of channels into the order P, S; false if it is not one of each.
+        const auto parallel_first = [&](std::vector<size_t>& channels) {
+            if (polarisation[channels[0]] == "S") std::swap(channels[0], channels[1]);
+            return polarisation[channels[0]] == "P" && polarisation[channels[1]] == "S";
+        };
+        std::vector<size_t> a = acceptors, d = donors;
+        if (parallel_first(a) && parallel_first(d)) return {{a[0], d[0], 1.0}, {a[1], d[1], -1.0}};
+    }
+    return {{acceptors[0], donors[0], 0.0}, {acceptors[1], donors[1], 0.0}};
+}
+
+} // namespace
 
 std::vector<double> rcm_from_dye_solutions(const std::vector<double>& donor,
                                            const std::vector<double>& acceptor,
@@ -13,62 +48,44 @@ std::vector<double> rcm_from_dye_solutions(const std::vector<double>& donor,
                                            const std::vector<std::string>& species,
                                            const std::vector<std::string>& polarisation,
                                            double r_donor, double r_acceptor) {
-    const size_t nchtot = species.size();
-    if (donor.size() != nchtot || acceptor.size() != nchtot)
-        throw std::invalid_argument("rate vectors must match the number of detector channels");
-    if (!polarisation.empty() && polarisation.size() != nchtot)
-        throw std::invalid_argument("polarisation must name every detector channel");
-    std::vector<int> a_idx, d_idx;
-    for (size_t i = 0; i < nchtot; ++i) {
-        if (species[i] == "A") a_idx.push_back(static_cast<int>(i));
-        if (species[i] == "D") d_idx.push_back(static_cast<int>(i));
+    const size_t n = species.size();
+    if (donor.size() != n || acceptor.size() != n ||
+        (!polarisation.empty() && polarisation.size() != n))
+        throw std::invalid_argument("rcm_from_dye_solutions: one value per channel is needed");
+
+    // Excess of the parallel light of a dye with anisotropy r0
+    const auto excess = [](double r0) { return 3.0 * r0 / (2.0 + r0); };
+    const double excess_a = excess(r_acceptor), excess_d = excess(r_donor);
+
+    std::vector<double> matrix(n * n, 0.0);
+    for (size_t i = 0; i < n; ++i) matrix[i * n + i] = 1.0;
+
+    double unit = 0.0;   // the first element; everything is given relative to it
+    for (const ChannelPair& pair : pair_channels(species, polarisation)) {
+        // Columns: what the acceptor dye and the donor dye give in this pair
+        const double share_a = 1.0 + pair.side * excess_a, share_d = 1.0 + pair.side * excess_d;
+        const double a_in_a = acceptor[pair.acceptor] / share_a;
+        const double a_in_d = acceptor[pair.donor] / share_a;
+        const double d_in_a = absorbance_ratio * donor[pair.acceptor] / share_d;
+        const double d_in_d = absorbance_ratio * donor[pair.donor] / share_d;
+
+        const double direct = a_in_a * d_in_d, crossed = d_in_a * a_in_d;
+        const double determinant = direct - crossed;
+        if (!std::isfinite(determinant) ||
+            std::abs(determinant) <= 1e-14 * (std::abs(direct) + std::abs(crossed)))
+            throw std::invalid_argument("rcm_from_dye_solutions: the rate matrix is singular");
+
+        if (unit == 0.0) unit = d_in_d / determinant;
+        if (unit == 0.0)
+            throw std::invalid_argument(
+                "rcm_from_dye_solutions: the donor dye gives no signal in its own channel");
+        const double scale = 1.0 / (determinant * unit);
+        matrix[pair.acceptor * n + pair.acceptor] = d_in_d * scale;
+        matrix[pair.acceptor * n + pair.donor] = -d_in_a * scale;
+        matrix[pair.donor * n + pair.acceptor] = -a_in_d * scale;
+        matrix[pair.donor * n + pair.donor] = a_in_a * scale;
     }
-    if (a_idx.size() != d_idx.size() || a_idx.empty() || a_idx.size() > 2)
-        throw std::invalid_argument("need an equal number of A and D channels (1 or 2 each)");
-    const int nch = static_cast<int>(a_idx.size() + d_idx.size());
-    std::vector<int> order;
-    double pa = 0.0, pd = 0.0;
-    if (nch == 2) {
-        order = {a_idx[0], d_idx[0]};
-    } else {
-        auto find = [&](const char* sp, const char* pl) {
-            std::vector<int> hits;
-            for (size_t i = 0; i < nchtot; ++i)
-                if (species[i] == sp && !polarisation.empty() && polarisation[i] == pl)
-                    hits.push_back(static_cast<int>(i));
-            return hits;
-        };
-        const auto ap = find("A", "P"), dp = find("D", "P"), as = find("A", "S"), ds = find("D", "S");
-        if (ap.size() == 1 && dp.size() == 1 && as.size() == 1 && ds.size() == 1) {
-            order = {ap[0], dp[0], as[0], ds[0]};
-            pa = (3.0 * r_acceptor) / (2.0 + r_acceptor);
-            pd = (3.0 * r_donor) / (2.0 + r_donor);
-        } else {  // 50/50 beam splitter, polarisation not resolved
-            order = {a_idx[0], d_idx[0], a_idx[1], d_idx[1]};
-        }
-    }
-    std::vector<double> nd(nch), na(nch);
-    for (int i = 0; i < nch; ++i) { nd[i] = donor[order[i]]; na[i] = acceptor[order[i]]; }
-    const double al = absorbance_ratio;
-    std::vector<double> a(static_cast<size_t>(nch) * nch, 0.0);
-    if (nch == 2) {
-        a = {na[0], al * nd[0], na[1], al * nd[1]};
-    } else {
-        a = {na[0] / (1 + pa), al * nd[0] / (1 + pd), 0.0, 0.0,
-             na[1] / (1 + pa), al * nd[1] / (1 + pd), 0.0, 0.0,
-             0.0, 0.0, na[2] / (1 - pa), al * nd[2] / (1 - pd),
-             0.0, 0.0, na[3] / (1 - pa), al * nd[3] / (1 - pd)};
-    }
-    if (!mat_inverse_inplace(a, nch)) throw std::invalid_argument("the dye-solution rate matrix is singular");
-    const double norm = a[0];
-    for (double& v : a) v /= norm;
-    // scatter the (nch x nch) block back into channel space, identity elsewhere
-    std::vector<double> rcm(nchtot * nchtot, 0.0);
-    for (int i = 0; i < nch; ++i)
-        for (int j = 0; j < nch; ++j) rcm[order[i] * nchtot + order[j]] = a[i * nch + j];
-    for (size_t i = 0; i < nchtot; ++i)
-        if (std::find(order.begin(), order.end(), static_cast<int>(i)) == order.end()) rcm[i * nchtot + i] = 1.0;
-    return rcm;
+    return matrix;
 }
 
 } // namespace tttrlib

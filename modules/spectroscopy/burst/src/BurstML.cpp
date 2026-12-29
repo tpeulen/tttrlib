@@ -3,20 +3,14 @@
 #include "Registry.h"
 
 #include "NelderMead.h"
-#include "QREigen.h"
+#include "SymmetricEigen.h"
 
 #include <algorithm>
 #include <cmath>
 #include <limits>
 #include <stdexcept>
 
-#ifdef _OPENMP
-#include <omp.h>
-#endif
-
 namespace tttrlib {
-
-using cdouble = std::complex<double>;
 
 // ===========================================================================
 // Public API
@@ -119,382 +113,341 @@ BurstML::FitResult BurstML::fit(
 }
 
 // ===========================================================================
-// Core likelihood — port of mlhDiffNTRbkg_MT.cpp analysisThread()
+// Likelihood of the bursts
+//
+// Gopich, Kim, Chung, J. Chem. Phys. 159 (2023). Diffusion and exchange both
+// obey detailed balance with the equilibrium weights u = p_i c_j^2. Hence
+// U^(-1/2) L U^(1/2), with U = diag(u), is symmetric. All work is done with
+// this symmetric form: its eigenvectors are orthonormal, the arithmetic is
+// real, and an unpopulated state (u = 0) needs no special case.
 // ===========================================================================
 
-double BurstML::compute_log_likelihood(const std::vector<double>& params) const {
-    const int numSt = n_states_;
-    const int numC  = n_colours_;
-    const int numS  = jmax_;
-    const int numS2 = numSt * numS;
-    const double t_th = t_th_;
-    const double N_th = n_th_;
-    const double dq = qmax_ / numS;
+namespace {
 
-    const bool marked = microtime_states_ != 0;
-    if (marked && microtime_states_ != numSt)
-        throw std::invalid_argument("BurstML: replace micro-time emissions after changing the state count");
+constexpr double kMinusInfinity = -std::numeric_limits<double>::infinity();
 
-    if (numS2 < 1) return -std::numeric_limits<double>::infinity();
+/// Parameters by name, in the order of the parameter vector.
+struct BurstParameters {
+    const double *brightness, *diffusion_time, *rate, *fraction, *efficiency, *background;
 
-    // ---- parse params (layout: n0, tau, k, f, E, bkg) ----
-    std::vector<double> n0(numSt), tau(numSt), ratesumn(numSt - 1), frn(numSt - 1);
-    std::vector<double> effn(numC > 1 ? (numC - 1) * numSt : 0);
-    std::vector<double> bkgcnt(numC);
+    BurstParameters(const double* first, int states, int colours)
+        : brightness(first),
+          diffusion_time(brightness + states),
+          rate(diffusion_time + states),
+          fraction(rate + states - 1),
+          efficiency(fraction + states - 1),
+          background(efficiency + static_cast<size_t>(states) * (colours - 1)) {}
 
-    for (int i = 0; i < numSt; ++i) {
-        n0[i]  = params[i];
-        tau[i] = params[i + numSt];
+    static size_t count(int states, int colours) {
+        return static_cast<size_t>(4 * states - 2) +
+               static_cast<size_t>(states) * (colours - 1) + colours;
     }
-    for (int i = 0; i < numSt - 1; ++i) {
-        ratesumn[i] = params[i + 2 * numSt];
-        frn[i]      = params[i - 1 + 3 * numSt];
-    }
-    for (int i = 0; i < numSt; ++i) {
-        for (int j = 0; j < numC - 1; ++j)
-            effn[i + numSt * j] = params[i - 2 + (4 + j) * numSt];
-    }
-    for (int i = 0; i < numC; ++i) {
-        bkgcnt[i] = params[i - 2 + (3 + numC) * numSt];
+};
+
+/// One parameter set, ready to score bursts. Sites are (state, cell) pairs,
+/// the state is the slow index. "Modes" are the eigenvectors of L.
+class BurstScorer {
+public:
+    BurstScorer(const BurstParameters& par, int states, int colours, int cells, double qmax)
+        : colours_(colours), size_(states * cells), cells_(cells),
+          background_(par.background, par.background + colours) {
+        valid_ = usable(par, states) && fill_weights(par, states, qmax) &&
+                 decompose(par, states, qmax);
     }
 
-    // guard: tau > 0, n0 > 0
-    for (int i = 0; i < numSt; ++i) {
-        if (tau[i] <= 0.0 || n0[i] <= 0.0)
-            return -std::numeric_limits<double>::infinity();
-    }
+    bool valid() const { return valid_; }
 
-    double bkgcnttot = 0.0;
-    for (int i = 0; i < numC; ++i) bkgcnttot += bkgcnt[i];
+    /// Prepares the common first factor P u, the normalisation of a burst with
+    /// at least `least` photons that ends by a gap `gap`, and the colour matrices.
+    bool set_selection(double gap, double least, bool colour_matrices) {
+        const size_t n = size_;
+        gap_decay_.resize(n);
+        for (size_t k = 0; k < n; ++k) gap_decay_[k] = std::exp(modes_[k] * gap);
+        start_ = to_modes(root_weight_);
+        for (size_t k = 0; k < n; ++k) start_[k] *= gap_decay_[k];
 
-    // ---- population vector peq from fractions ----
-    std::vector<double> peq(numSt);
-    double frnprod = 1.0;
-    for (int i = 0; i < numSt - 1; ++i) {
-        peq[i] = frn[i] * frnprod;
-        frnprod *= (1.0 - frn[i]);
-    }
-    peq[numSt - 1] = frnprod;
+        // x = P A^(M-1) (1-A)^(-1) N v with A = N G. With R = N^(1/2) this is
+        // P R B^(M-1) (1-B)^(-1) R v, and B = R G R is symmetric.
+        std::vector<double> root_rate(n);
+        for (size_t s = 0; s < n; ++s) root_rate[s] = std::sqrt(total_[s]);
+        std::vector<double> integral(n);
+        for (size_t k = 0; k < n; ++k)
+            integral[k] = modes_[k] == 0.0 ? gap : std::expm1(modes_[k] * gap) / modes_[k];
+        std::vector<double> chain = sandwich(integral, root_rate);
+        std::vector<double> gain;
+        if (!symmetric_eigen(chain, size_, gain)) return false;
+        const double top = *std::max_element(gain.begin(), gain.end());
+        if (!(top > 0.0 && top < 1.0)) return false;
 
-    // ---- diffusion operator Lmat0 (numS × numS tridiagonal) ----
-    std::vector<double> qplus(numS), qaxis(numS), qaxis2(numS);
-    for (int i = 0; i < numS; ++i) {
-        qplus[i]  = (i + 1) * dq;
-        qaxis[i]  = qplus[i] - dq / 2.0;
-        qaxis2[i] = qaxis[i] * qaxis[i];
-    }
-
-    // Lmat0: discretised radial Laplacian. FRET_burstML builds it through
-    // gsl_matrix_set(row, col): for an interior column i BOTH off-diagonals
-    // share the qaxis[i]^2 denominator. Getting this the transpose of the
-    // reference swaps the model for its adjoint and inverts the likelihood
-    // ordering, so the indexing here must mirror the MEX source exactly.
-    std::vector<double> Lmat0(numS * numS, 0.0);
-    for (int i = 1; i < numS - 1; ++i) {
-        double up   = qplus[i - 1] * qplus[i - 1] / (qaxis[i] * qaxis[i]);
-        double down = qplus[i] * qplus[i] / (qaxis[i] * qaxis[i]);
-        Lmat0[(i - 1) * numS + i] = up;
-        Lmat0[(i + 1) * numS + i] = down;
-        Lmat0[i * numS + i]       = -(up + down);
-    }
-    // boundary: q=0 (reflecting)
-    {
-        double b = qplus[0] * qplus[0] / (qaxis[0] * qaxis[0]);
-        Lmat0[1 * numS + 0] = b;
-        Lmat0[0 * numS + 0] = -b;
-    }
-    // boundary: q=qmax (reflecting)
-    {
-        double b = qplus[numS - 2] * qplus[numS - 2] / (qaxis[numS - 1] * qaxis[numS - 1]);
-        Lmat0[(numS - 2) * numS + (numS - 1)] = b;
-        Lmat0[(numS - 1) * numS + (numS - 1)] = -b;
-    }
-    // scale by 1/dq^2
-    double inv_dq2 = 1.0 / (dq * dq);
-    for (auto& v : Lmat0) v *= inv_dq2;
-
-    // ---- detection profile Pmat (diagonal): exp(-2*q^2) ----
-    std::vector<double> Pmat(numS * numS, 0.0);
-    for (int j = 0; j < numS; ++j)
-        Pmat[j * numS + j] = std::exp(-2.0 * qaxis2[j]);
-
-    // ---- kinetic rate matrix ratemat0 (numSt × numSt) ----
-    std::vector<double> ratemat0(numSt * numSt, 0.0);
-    for (int i = 0; i < numSt - 1; ++i) {
-        double pi  = peq[i];
-        double pi1 = peq[i + 1];
-        double norm = pi + pi1;
-        if (norm <= 0.0) norm = 1.0;
-        // 2-state sub-rate-matrix scaled by ratesumn[i]
-        double k_fwd = pi1 / norm * ratesumn[i];   // i -> i+1
-        double k_bwd = pi  / norm * ratesumn[i];   // i+1 -> i
-        ratemat0[i * numSt + i]           += -k_fwd;
-        ratemat0[i * numSt + (i + 1)]     += k_bwd;
-        ratemat0[(i + 1) * numSt + i]     += k_fwd;
-        ratemat0[(i + 1) * numSt + (i + 1)] += -k_bwd;
-    }
-
-    // ---- taumat (numSt × numSt diagonal): 1/tau ----
-    std::vector<double> taumat(numSt * numSt, 0.0);
-    for (int i = 0; i < numSt; ++i)
-        taumat[i * numSt + i] = 1.0 / tau[i];
-
-    // ---- NmatR: diagonal photon count matrix (numS2 × numS2) ----
-    std::vector<double> NmatR(numS2 * numS2, 0.0);
-    for (int i = 0; i < numSt; ++i) {
-        for (int j = 0; j < numS; ++j) {
-            int idx = i * numS + j;
-            NmatR[idx * numS2 + idx] = n0[i] * Pmat[j * numS + j] + bkgcnttot;
+        std::vector<double> x = to_sites(start_);
+        for (size_t s = 0; s < n; ++s) x[s] *= root_rate[s];
+        std::vector<double> y(n, 0.0);
+        for (size_t k = 0; k < n; ++k) {
+            if (gain[k] <= 0.0 && least != 1.0) continue;   // rounding of a zero
+            const double* row = &chain[k * n];
+            double overlap = 0.0;
+            for (size_t s = 0; s < n; ++s) overlap += row[s] * x[s];
+            // the largest gain is taken out, so that a large M cannot underflow
+            overlap *= std::pow(gain[k] / top, least - 1.0) / (1.0 - gain[k]);
+            for (size_t s = 0; s < n; ++s) y[s] += overlap * row[s];
         }
+        for (size_t s = 0; s < n; ++s) y[s] *= root_rate[s];
+        const double norm = final_sum(to_modes(y));
+        if (!(norm > 0.0 && std::isfinite(norm))) return false;
+        log_norm_ = std::log(norm) + (least - 1.0) * std::log(top);
+
+        if (colour_matrices) {
+            photon_matrix_.resize(colours_);
+            for (int c = 0; c < colours_; ++c) photon_matrix_[c] = rate_in_modes(c);
+        }
+        return true;
     }
 
-    // ---- NADmat[k]: per-colour diagonal photon count ----
-    // For 2-colour: NADmat[0]=acceptor, NADmat[1]=donor
-    // NADmat[numC-1] = total - sum(acceptors)
-    std::vector<std::vector<double>> NADmat_R(numC, std::vector<double>(numS2 * numS2, 0.0));
-    for (int k = 0; k < numC - 1; ++k) {
-        for (int i = 0; i < numSt; ++i) {
-            for (int j = 0; j < numS; ++j) {
-                int idx = i * numS + j;
-                NADmat_R[k][idx * numS2 + idx] = effn[i + numSt * k] * n0[i] * Pmat[j * numS + j] + bkgcnt[k];
+    /// Log-likelihood of the photons [0, count). `signal` (count x states) and
+    /// `background` are the micro-time emissions, or null.
+    double score(const double* times, const int32_t* colour, int64_t count,
+                 const double* signal, const double* background, int states) const {
+        const size_t n = size_;
+        std::vector<double> z(start_), next(n);
+        double log_scale = 0.0;
+        for (int64_t m = 0; m < count; ++m) {
+            if (m > 0) {
+                const double wait = times[m] - times[m - 1];
+                for (size_t k = 0; k < n; ++k) z[k] *= std::exp((modes_[k] - slowest_) * wait);
+                log_scale += slowest_ * wait;
             }
-        }
-    }
-    // last colour = total - sum of other colours
-    for (int i = 0; i < numS2; ++i)
-        NADmat_R[numC - 1][i * numS2 + i] = NmatR[i * numS2 + i];
-    for (int k = 0; k < numC - 1; ++k)
-        for (int i = 0; i < numS2; ++i)
-            NADmat_R[numC - 1][i * numS2 + i] -= NADmat_R[k][i * numS2 + i];
-
-    // ---- Build combined operator: Lmat = kron(taumat, Lmat0) + kron(ratemat0, I) - NmatR ----
-    std::vector<double> Lmat(numS2 * numS2, 0.0);
-
-    // kron(taumat, Lmat0): block diagonal, block (i,j) = taumat[i,j] * Lmat0
-    for (int bi = 0; bi < numSt; ++bi) {
-        for (int bj = 0; bj < numSt; ++bj) {
-            double scale = taumat[bi * numSt + bj];
-            if (scale == 0.0) continue;
-            for (int r = 0; r < numS; ++r)
-                for (int c = 0; c < numS; ++c)
-                    Lmat[(bi * numS + r) * numS2 + (bj * numS + c)] += scale * Lmat0[r * numS + c];
-        }
-    }
-    // kron(ratemat0, I_numS)
-    for (int bi = 0; bi < numSt; ++bi) {
-        for (int bj = 0; bj < numSt; ++bj) {
-            double scale = ratemat0[bi * numSt + bj];
-            if (scale == 0.0) continue;
-            for (int r = 0; r < numS; ++r)
-                Lmat[(bi * numS + r) * numS2 + (bj * numS + r)] += scale;
-        }
-    }
-    // subtract NmatR
-    for (int i = 0; i < numS2; ++i)
-        Lmat[i * numS2 + i] -= NmatR[i * numS2 + i];
-
-    // ---- Eigendecompose Lmat ----
-    std::vector<cdouble> evals_L, evecs_L, inv_evecs_L;
-    if (!qr_eigendecompose(Lmat.data(), numS2, evals_L, evecs_L, inv_evecs_L))
-        return -std::numeric_limits<double>::infinity();
-
-    // ---- Transform photon matrices to eigenbasis ----
-    // phiADmat[k] = inv_L * NADmat[k] * evecs_L
-    std::vector<std::vector<cdouble>> phiADmat(numC);
-    for (int k = 0; k < numC; ++k) {
-        // convert NADmat_R[k] to complex
-        std::vector<cdouble> NADk(numS2 * numS2);
-        for (int i = 0; i < numS2 * numS2; ++i)
-            NADk[i] = cdouble(NADmat_R[k][i], 0.0);
-        std::vector<cdouble> tmp(numS2 * numS2);
-        zmatmul(NADk.data(), evecs_L.data(), tmp.data(), numS2);    // tmp = NAD * L
-        phiADmat[k].resize(numS2 * numS2);
-        zmatmul(inv_evecs_L.data(), tmp.data(), phiADmat[k].data(), numS2); // phi = inv_L * NAD * L
-    }
-
-    // ---- Compute Mmat: the burst threshold propagator ----
-    // phimattmp[j,j] = (exp(eval_L[j]*t_th) - 1) / eval_L[j]
-    // Mmat = evecs_L * phimattmp * inv_evecs_L  (then multiply by Nmat)
-    {
-        std::vector<cdouble> phimattmp(numS2 * numS2, cdouble(0.0));
-        for (int j = 0; j < numS2; ++j) {
-            double ev = evals_L[j].real();
-            cdouble val;
-            if (std::abs(ev) < 1e-12)
-                val = cdouble(t_th, 0.0);
-            else
-                val = cdouble((std::exp(ev * t_th) - 1.0) / ev, 0.0);
-            phimattmp[j * numS2 + j] = val;
-        }
-        std::vector<cdouble> tmp1(numS2 * numS2), tmp2(numS2 * numS2);
-        zmatmul(phimattmp.data(), inv_evecs_L.data(), tmp1.data(), numS2);  // tmp1 = phi * inv_L
-        zmatmul(evecs_L.data(), tmp1.data(), tmp2.data(), numS2);            // tmp2 = L * phi * inv_L
-
-        // Nmat as complex diagonal
-        std::vector<cdouble> Nmat_c(numS2 * numS2, cdouble(0.0));
-        for (int i = 0; i < numS2; ++i)
-            Nmat_c[i * numS2 + i] = cdouble(NmatR[i * numS2 + i], 0.0);
-
-        std::vector<cdouble> Mmat_c(numS2 * numS2);
-        zmatmul(Nmat_c.data(), tmp2.data(), Mmat_c.data(), numS2);  // Mmat = Nmat * L * phi * inv_L
-
-        // Extract real part and eigendecompose
-        std::vector<double> Mmat_R(numS2 * numS2);
-        for (int i = 0; i < numS2 * numS2; ++i)
-            Mmat_R[i] = Mmat_c[i].real();
-
-        std::vector<cdouble> evals_M, evecs_M, inv_evecs_M;
-        if (!qr_eigendecompose(Mmat_R.data(), numS2, evals_M, evecs_M, inv_evecs_M))
-            return -std::numeric_limits<double>::infinity();
-
-        // store for logZ computation below
-        // We need eigen_valuesM and inv_eigen_Mmat for logZ
-        // and eigen_Mmat for the final transform
-
-        // ---- Compute initial population pin ----
-        // pin = evecs_L * diag(exp(eval_L[j]*t_th)) * inv_evecs_L * peqq
-        std::vector<cdouble> peqq(numS2);
-        for (int i = 0; i < numS; ++i) {
-            for (int j = 0; j < numSt; ++j)
-                peqq[i + j * numS] = cdouble(peq[j] * qaxis2[i], 0.0);
-        }
-
-        std::vector<cdouble> tmpv1(numS2), tmpv2(numS2), pin(numS2);
-        zmatvec(inv_evecs_L.data(), peqq.data(), tmpv1.data(), numS2);  // inv_L * peqq
-        for (int j = 0; j < numS2; ++j)
-            tmpv2[j] = std::exp(evals_L[j] * t_th) * tmpv1[j];
-        zmatvec(evecs_L.data(), tmpv2.data(), pin.data(), numS2);       // L * diag(exp) * inv_L * peqq
-
-        // ---- Compute pfinmat = evecs_L * diag(exp(eval_L*t_th)) * inv_evecs_L ----
-        std::vector<cdouble> pfinmat(numS2 * numS2);
-        for (int j = 0; j < numS2; ++j)
-            phimattmp[j * numS2 + j] = std::exp(evals_L[j] * t_th);
-        zmatmul(phimattmp.data(), inv_evecs_L.data(), tmp1.data(), numS2);
-        zmatmul(evecs_L.data(), tmp1.data(), pfinmat.data(), numS2);
-
-        // ---- Compute logZ (normalisation for burst start/end) ----
-        // logZ = log(sum( Nmat * inv_M * diag(evalM^(N_th-1)/(1-evalM)) * evecs_M * pfinmat * pin ))
-        // Following the MEX code exactly:
-        // probonesub = pin
-        // phimattmp[j,j] = evalM[j]^(N_th-1) / (1 - evalM[j])
-        // then: inv_M * phimattmp * evecs_M applied via zgemv chain
-        std::vector<cdouble> probonesub(numS2), probonesub_t(numS2);
-        for (int i = 0; i < numS2; ++i) probonesub[i] = pin[i];
-
-        for (int j = 0; j < numS2; ++j) {
-            phimattmp[j * numS2 + j] = cdouble(0.0);
-            double em = evals_M[j].real();
-            if (std::abs(1.0 - em) > 1e-15) {
-                double val = std::pow(em, N_th - 1.0) / (1.0 - em);
-                phimattmp[j * numS2 + j] = cdouble(val, 0.0);
-            }
-        }
-
-        // probonesub_t = Nmat * probonesub  (Nmat is diagonal)
-        for (int i = 0; i < numS2; ++i)
-            probonesub_t[i] = Nmat_c[i * numS2 + i] * probonesub[i];
-        // probonesub = inv_M * probonesub_t
-        zmatvec(inv_evecs_M.data(), probonesub_t.data(), probonesub.data(), numS2);
-        // probonesub_t = phimattmp * probonesub
-        zmatvec(phimattmp.data(), probonesub.data(), probonesub_t.data(), numS2);
-        // probonesub = evecs_M * probonesub_t
-        zmatvec(evecs_M.data(), probonesub_t.data(), probonesub.data(), numS2);
-        // probonesub_t = pfinmat * probonesub
-        zmatvec(pfinmat.data(), probonesub.data(), probonesub_t.data(), numS2);
-
-        double Z = 0.0;
-        for (int i = 0; i < numS2; ++i)
-            Z += std::abs(probonesub_t[i]);
-        double logZ = (Z > 0.0) ? std::log(Z) : 0.0;
-
-        // ---- Per-burst log-likelihood (OpenMP parallel) ----
-        const int num_bursts = n_bursts();
-        double total_ll = 0.0;
-
-        #pragma omp parallel for reduction(+:total_ll) schedule(dynamic)
-        for (int b = 0; b < num_bursts; ++b) {
-            int64_t start = offsets_[b];
-            int64_t stop  = offsets_[b + 1];
-            if (stop - start < 2) continue;
-
-            // init probonesub = pin
-            std::vector<cdouble> psub(numS2), psub_t(numS2);
-            std::vector<cdouble> physical(marked ? numS2 : 0);
-            auto observe = [&](int64_t photon, int colour) {
-                if (!marked) {
-                    zmatvec(phiADmat[colour].data(), psub_t.data(), psub.data(), numS2);
-                    return;
-                }
-                zmatvec(evecs_L.data(), psub_t.data(), physical.data(), numS2);
-                for (int i = 0; i < numS2; ++i) {
-                    const int state = i / numS;
-                    const double signal_rate = NADmat_R[colour][i * numS2 + i] - bkgcnt[colour];
-                    const double observation = signal_rate * microtime_signal_[photon * numSt + state]
-                        + bkgcnt[colour] * microtime_background_[photon];
-                    physical[i] *= observation;
-                }
-                zmatvec(inv_evecs_L.data(), physical.data(), psub.data(), numS2);
-            };
-            for (int i = 0; i < numS2; ++i) psub[i] = pin[i];
-
-            // transform to eigenbasis
-            zmatvec(inv_evecs_L.data(), psub.data(), psub_t.data(), numS2);
-
-            double logamp = 0.0;
-
-            for (int64_t ii = start; ii < stop - 1; ++ii) {
-                double dt = times_[ii + 1] - times_[ii];
-                int color = colours_[ii];
-
-                // apply coloured photon observation: phiADmat[color]
-                observe(ii, color);
-
-                // apply time propagation: diag(exp(eval_L * dt))
-                for (int i = 0; i < numS2; ++i)
-                    psub_t[i] = std::exp(evals_L[i] * dt) * psub[i];
-
-                // renormalise every 30 photons to prevent underflow
-                if ((ii - start + 1) % 30 == 0) {
-                    double norm_val = 0.0;
-                    for (int i = 0; i < numS2; ++i)
-                        norm_val += std::norm(psub_t[i]);
-                    norm_val = std::sqrt(norm_val);
-                    if (norm_val > 0.0) {
-                        double inv_norm = 1.0 / norm_val;
-                        for (int i = 0; i < numS2; ++i)
-                            psub_t[i] *= inv_norm;
-                        logamp += std::log(norm_val);
+            if (signal) {
+                next = to_sites(z);
+                const std::vector<double>& rate = signal_[colour[m]];
+                const double dark = background_[colour[m]] * background[m];
+                for (int i = 0; i < states; ++i) {
+                    const double mark = signal[m * states + i];
+                    for (int j = 0; j < cells_; ++j) {
+                        const size_t s = static_cast<size_t>(i) * cells_ + j;
+                        next[s] *= rate[s] * mark + dark;
                     }
                 }
+                z = to_modes(next);
+            } else {
+                const double* matrix = photon_matrix_[colour[m]].data();
+                std::fill(next.begin(), next.end(), 0.0);
+                for (size_t k = 0; k < n; ++k) {
+                    const double factor = z[k];
+                    const double* row = matrix + k * n;
+                    for (size_t l = 0; l < n; ++l) next[l] += factor * row[l];
+                }
+                z.swap(next);
             }
-
-            // last photon: apply coloured observation then evecs_L then pfinmat
-            int last_color = colours_[stop - 1];
-            observe(stop - 1, last_color);
-            zmatvec(evecs_L.data(), psub.data(), psub_t.data(), numS2);
-            zmatvec(pfinmat.data(), psub_t.data(), psub.data(), numS2);
-
-            double ll_burst = 0.0;
-            double sum_p = 0.0;
-            for (int i = 0; i < numS2; ++i)
-                sum_p += std::abs(psub[i]);
-            if (sum_p > 0.0)
-                ll_burst = std::log(sum_p) + logamp;
-            else if (marked)
-                ll_burst = -std::numeric_limits<double>::infinity();
-            else
-                ll_burst = -700.0;  // effectively -inf
-
-            // total_ll is the total log-likelihood of the burst set: each burst
-            // contributes logP(sequence | detected) = logL_burst - logZ. The MEX
-            // reference minimises Σ(logZ - logL); here we keep the honest sign so
-            // compute_log_likelihood returns log-likelihood (higher = better) and
-            // neg_log_likelihood inverts it to the objective the optimiser minimises.
-            total_ll += ll_burst - logZ;
+            double largest = 0.0;
+            for (double value : z) largest = std::max(largest, std::abs(value));
+            if (largest == 0.0) break;
+            for (double& value : z) value /= largest;
+            log_scale += std::log(largest);
         }
-
-        return total_ll;
+        const double sum = final_sum(z);
+        if (sum == 0.0) return signal ? kMinusInfinity : -700.0 - log_norm_;
+        return std::log(sum) + log_scale - log_norm_;
     }
+
+private:
+    /// Brightness and diffusion time must be positive.
+    static bool usable(const BurstParameters& par, int states) {
+        for (int i = 0; i < states; ++i)
+            if (!(par.brightness[i] > 0.0 && par.diffusion_time[i] > 0.0)) return false;
+        return true;
+    }
+
+    /// Photon rates and equilibrium weights of all sites.
+    bool fill_weights(const BurstParameters& par, int states, double qmax) {
+        const double width = qmax / cells_;
+        double dark = 0.0;
+        for (double b : background_) dark += b;
+        signal_.assign(colours_, std::vector<double>(size_));
+        total_.resize(size_);
+        root_weight_.resize(size_);
+        population_.resize(states);
+
+        double rest = 1.0;
+        for (int i = 0; i < states; ++i) {
+            const double taken = i + 1 < states ? par.fraction[i] : 1.0;
+            population_[i] = rest * taken;
+            rest *= 1.0 - taken;
+            if (!(population_[i] >= 0.0)) return false;
+        }
+        for (int i = 0; i < states; ++i) {
+            for (int j = 0; j < cells_; ++j) {
+                const size_t s = static_cast<size_t>(i) * cells_ + j;
+                const double centre = (j + 0.5) * width;
+                const double bright = par.brightness[i] * std::exp(-2.0 * centre * centre);
+                double last = 1.0;
+                for (int c = 0; c + 1 < colours_; ++c) {
+                    const double share = par.efficiency[static_cast<size_t>(c) * states + i];
+                    signal_[c][s] = share * bright;
+                    last -= share;
+                }
+                signal_[colours_ - 1][s] = last * bright;
+                total_[s] = bright + dark;
+                root_weight_[s] = std::sqrt(population_[i]) * centre;
+                if (!(total_[s] >= 0.0)) return false;
+            }
+        }
+        return true;
+    }
+
+    /// Symmetric form of L and its modes.
+    bool decompose(const BurstParameters& par, int states, double qmax) {
+        const size_t n = size_;
+        const double width = qmax / cells_;
+        vectors_.assign(n * n, 0.0);
+        const auto add = [&](size_t a, size_t b, double value) { vectors_[a * n + b] += value; };
+
+        for (size_t s = 0; s < n; ++s) add(s, s, -total_[s]);
+        for (int i = 0; i < states; ++i) {
+            for (int j = 0; j + 1 < cells_; ++j) {   // the wall between cells j and j+1
+                const size_t in = static_cast<size_t>(i) * cells_ + j, out = in + 1;
+                const double flux = (j + 1) * (j + 1) / (par.diffusion_time[i] * width * width);
+                const double inner = j + 0.5, outer = j + 1.5;
+                add(in, in, -flux / (inner * inner));
+                add(out, out, -flux / (outer * outer));
+                add(in, out, flux / (inner * outer));
+                add(out, in, flux / (inner * outer));
+            }
+        }
+        for (int i = 0; i + 1 < states; ++i) {
+            const double here = population_[i], there = population_[i + 1];
+            const double both = here + there;
+            if (both == 0.0) continue;   // nobody in either state
+            const double rate = par.rate[i] / both;
+            for (int j = 0; j < cells_; ++j) {
+                const size_t a = static_cast<size_t>(i) * cells_ + j, b = a + cells_;
+                add(a, a, -rate * there);
+                add(b, b, -rate * here);
+                add(a, b, rate * std::sqrt(here * there));
+                add(b, a, rate * std::sqrt(here * there));
+            }
+        }
+        if (!symmetric_eigen(vectors_, size_, modes_)) return false;
+        slowest_ = *std::max_element(modes_.begin(), modes_.end());
+        return true;
+    }
+
+    std::vector<double> to_modes(const std::vector<double>& site) const {
+        const size_t n = size_;
+        std::vector<double> out(n);
+        for (size_t k = 0; k < n; ++k) {
+            const double* row = &vectors_[k * n];
+            double sum = 0.0;
+            for (size_t s = 0; s < n; ++s) sum += row[s] * site[s];
+            out[k] = sum;
+        }
+        return out;
+    }
+
+    std::vector<double> to_sites(const std::vector<double>& mode) const {
+        const size_t n = size_;
+        std::vector<double> out(n, 0.0);
+        for (size_t k = 0; k < n; ++k) {
+            const double factor = mode[k];
+            const double* row = &vectors_[k * n];
+            for (size_t s = 0; s < n; ++s) out[s] += factor * row[s];
+        }
+        return out;
+    }
+
+    /// Waits for the closing gap and adds up all sites.
+    double final_sum(std::vector<double> mode) const {
+        for (size_t k = 0; k < mode.size(); ++k) mode[k] *= gap_decay_[k];
+        const std::vector<double> site = to_sites(mode);
+        double sum = 0.0;
+        for (size_t s = 0; s < site.size(); ++s) sum += std::abs(site[s] * root_weight_[s]);
+        return sum;
+    }
+
+    /// diag(d) V^T diag(f) V diag(d), site by site.
+    std::vector<double> sandwich(const std::vector<double>& f, const std::vector<double>& d) const {
+        const size_t n = size_;
+        std::vector<double> out(n * n, 0.0);
+#pragma omp parallel for schedule(static) if (size_ >= 64)
+        for (int a = 0; a < size_; ++a) {
+            double* row = &out[a * n];
+            for (size_t k = 0; k < n; ++k) {
+                const double* v = &vectors_[k * n];
+                const double factor = d[a] * v[a] * f[k];
+                for (size_t b = 0; b < n; ++b) row[b] += factor * v[b] * d[b];
+            }
+        }
+        return out;
+    }
+
+    /// V diag(N_c) V^T: the detection of a photon of colour c, mode by mode.
+    std::vector<double> rate_in_modes(int c) const {
+        const size_t n = size_;
+        std::vector<double> out(n * n);
+#pragma omp parallel for schedule(static) if (size_ >= 64)
+        for (int k = 0; k < size_; ++k) {
+            const double* left = &vectors_[k * n];
+            for (size_t l = 0; l < n; ++l) {
+                const double* right = &vectors_[l * n];
+                double sum = 0.0;
+                for (size_t s = 0; s < n; ++s)
+                    sum += left[s] * (signal_[c][s] + background_[c]) * right[s];
+                out[k * n + l] = sum;
+            }
+        }
+        return out;
+    }
+
+    int colours_, size_, cells_;
+    bool valid_ = false;
+    std::vector<double> background_;            // per colour
+    std::vector<std::vector<double>> signal_;   // per colour and site, without background
+    std::vector<double> total_;                 // all photons, per site
+    std::vector<double> population_;            // per state
+    std::vector<double> root_weight_;           // sqrt(u), up to a common factor
+    std::vector<double> modes_, vectors_;       // row k of vectors_ is mode k
+    double slowest_ = 0.0;                      // the largest eigenvalue
+    std::vector<double> gap_decay_, start_;
+    std::vector<std::vector<double>> photon_matrix_;
+    double log_norm_ = 0.0;
+};
+
+} // namespace
+
+double BurstML::compute_log_likelihood(const std::vector<double>& params) const {
+    const bool marks = !microtime_signal_.empty();
+    if (marks && microtime_states_ != n_states_)
+        throw std::invalid_argument("BurstML: micro-time emissions were set for another number of states");
+    if (n_states_ < 1 || n_colours_ < 1 || jmax_ < 1)
+        throw std::invalid_argument("BurstML: at least one state, colour and radial bin are needed");
+    if (params.size() < BurstParameters::count(n_states_, n_colours_))
+        throw std::invalid_argument("BurstML: too few parameters for the number of states and colours");
+    if (colours_.size() != times_.size())
+        throw std::invalid_argument("BurstML: one colour per photon time is needed");
+    for (int32_t c : colours_)
+        if (c < 0 || c >= n_colours_)
+            throw std::invalid_argument("BurstML: a photon colour is outside the number of colours");
+    for (size_t b = 0; b < offsets_.size(); ++b)
+        if (offsets_[b] < 0 || offsets_[b] > static_cast<int64_t>(times_.size()))
+            throw std::invalid_argument("BurstML: a burst boundary is outside the photons");
+
+    BurstScorer scorer(BurstParameters(params.data(), n_states_, n_colours_),
+                       n_states_, n_colours_, jmax_, qmax_);
+    if (!scorer.valid() || !scorer.set_selection(t_th_, n_th_, !marks)) return kMinusInfinity;
+
+    const int bursts = n_bursts();
+    std::vector<double> part(static_cast<size_t>(bursts), 0.0);
+#pragma omp parallel for schedule(dynamic)
+    for (int b = 0; b < bursts; ++b) {
+        const int64_t first = offsets_[b], count = offsets_[b + 1] - first;
+        if (count < 2) continue;
+        part[b] = scorer.score(&times_[first], &colours_[first], count,
+                               marks ? &microtime_signal_[first * n_states_] : nullptr,
+                               marks ? &microtime_background_[first] : nullptr, n_states_);
+    }
+    // added in the order of the bursts: the same result with any number of threads
+    double sum = 0.0;
+    for (double value : part) sum += value;
+    return std::isnan(sum) ? kMinusInfinity : sum;
 }
 
 } // namespace tttrlib
@@ -506,7 +459,7 @@ const char* const kBurstMlEntry = R"JSON({
   "name": "burst_ml",
   "label": "Burst maximum likelihood (FRET states + rates)",
   "summary": "Fits a discrete-state FRET model with interconversion rates to the photon colour sequences of many bursts at once by maximum likelihood.",
-  "description": "The photon-by-photon likelihood of Gopich & Szabo for a set of bursts: each burst's donor/acceptor colour string is scored against a hidden-state model whose states carry FRET efficiencies (per colour) and whose transitions are the interconversion rates. Bursts are combined into one likelihood, so slow exchange between states that no single burst resolves is still identifiable. Use it when the E histogram is broadened by dynamics rather than by heterogeneity; it assumes the states are exchanging on the burst timescale and that photon colours are independent given the state. The kernel reproduces the original FRET_burstML MEX bit for bit (`test/cpp/burstml_mex_shim`).",
+  "description": "The photon-by-photon likelihood of Gopich & Szabo for a set of bursts: each burst's donor/acceptor colour string is scored against a hidden-state model whose states carry FRET efficiencies (per colour) and whose transitions are the interconversion rates. Bursts are combined into one likelihood, so slow exchange between states that no single burst resolves is still identifiable. Use it when the E histogram is broadened by dynamics rather than by heterogeneity; it assumes the states are exchanging on the burst timescale and that photon colours are independent given the state. The method is that of Gopich, Kim and Chung (2023).",
   "operation_type": "model_fitting",
   "params_schema": {
     "type": "object",

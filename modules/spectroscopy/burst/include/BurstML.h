@@ -3,8 +3,8 @@
  * \file BurstML.h
  * \brief Maximum-likelihood analysis of multi-state FRET bursts with diffusion.
  *
- * Ports the FRET_burstML algorithm (burstML, Gopich, Kim & Chung 2023) from MATLAB/MEX (GSL-based)
- * to std-only C++17. The method models burst photon sequences from freely
+ * The method of Gopich, Kim & Chung (2023), written from the equations of the
+ * paper in std-only C++17. It models burst photon sequences from freely
  * diffusing molecules using a combined diffusion-kinetics-photon observation
  * operator, eigendecomposed once per parameter set.
  *
@@ -21,22 +21,16 @@
  * profile enters as exp(-2*q^2). Photon arrival times are in ms.
  *
  * The combined evolution operator L = D + K - N (diffusion + kinetics -
- * observation) is eigendecomposed via Francis double-shift QR; the per-photon
+ * observation) is brought to a symmetric form and diagonalised; the per-photon
  * propagation is then a diagonal scaling in the eigenbasis. The log-likelihood
  * of all bursts is minimised via Nelder-Mead simplex.
  *
  * Reference: I. V. Gopich, J.-Y. Kim, H. S. Chung, "Analysis of photon
- * trajectories from diffusing single molecules", J. Chem. Phys. 159(2) (2023)
- * (burstML); see also Manual_FRET_burstML.pdf.
+ * trajectories from diffusing single molecules", J. Chem. Phys. 159(2) (2023).
  */
 #ifndef TTTRLIB_BURSTML_H
 #define TTTRLIB_BURSTML_H
 
-// Validation: A/B-TESTED 2026-08-17 -- neg_log_likelihood vs the original FRET_burstML MEX (mlhDiffNTRbkg_MT.cpp
-//   from junk/FRET_burstML/burstMLProject.zip, compiled natively with GSL via
-//   test/cpp/burstml_mex_shim): identical to 1e-12 rel for 2 and 3 states, 2 and 3
-//   colours, jmax 12-20. test/python/burstfilter/test_ab_burst_reference.py.
-//   Register: okf/testing/algorithm-validation.md
 
 #include <complex>
 #include <cstdint>
@@ -57,15 +51,15 @@ struct BurstMLFitResult {
 
 /*!
  * \brief Maximum-likelihood analysis of single-molecule FRET bursts from freely
- *        diffusing molecules (FRET_burstML, Gopich, Kim & Chung 2023).
+ *        diffusing molecules (Gopich, Kim & Chung 2023).
  *
  * The likelihood of every burst's photon sequence is evaluated under a joint
  * model of (i) diffusion through the 3D-Gaussian focus on a discretised radial
  * coordinate q (jmax bins up to qmax, detection profile exp(-2 q^2)),
  * (ii) first-order conformational kinetics between n_states FRET states, and
  * (iii) Poisson photon counting in n_colours detection channels with per-colour
- * background. The combined operator L = D + K - N is eigendecomposed once per
- * parameter set (Francis QR, QREigen.h), so a photon's propagation is a diagonal
+ * background. The combined operator L = D + K - N is diagonalised once per
+ * parameter set (SymmetricEigen.h), so a photon's propagation is a diagonal
  * scaling in the eigenbasis; the burst likelihood is the product over photons.
  * No binning of the bursts, no fixed transit time.
  *
@@ -78,8 +72,7 @@ struct BurstMLFitResult {
  * layout: see the file header. `t_th` (ms) is the inter-photon time that ends a
  * burst and `n_th` the minimum photon count, both part of the likelihood.
  *
- * Bit-identical (1e-12) to the original GSL-based MEX `mlhDiffNTRbkg_MT.cpp`,
- * 8x faster on the benchmark set (PERF.md). Example:
+ * Checked against matrix exponentials (test_burstml_model.py). Example:
  * `examples/single_molecule/plot_burstml_two_state.py`.
  */
 class BurstML {

@@ -997,21 +997,18 @@ bool CLSMSuperRes::write(
 }
 
 // ========================================================================
-// Image Scanning Microscopy (ISM) -- BrightEyes-ISM algorithms
+// Image Scanning Microscopy (ISM)
 // ========================================================================
 
-// Runtime AVX/FMA control using CPU feature detection from info.h
+// Runtime AVX control using CPU feature detection from info.h
 // Set TTTRLIB_USE_AVX=0 to disable AVX optimizations at runtime
-// Set TTTRLIB_USE_FMA=0 to disable FMA optimizations at runtime
 static bool g_use_avx = tttrlib::cpu_features::get_avx_enabled();
-static bool g_use_fma = tttrlib::cpu_features::get_fma_enabled();
-static bool g_use_neon = tttrlib::cpu_features::get_neon_enabled();
 
 namespace {
 
 // -----------------------------------------------------------------------------
-// AVX kernels (compiled in on x86; only called when g_use_avx / g_use_fma are
-// true at runtime). The per-function target attribute lets these use AVX/FMA
+// AVX kernels (compiled in on x86; only called when g_use_avx is
+// true at runtime). The per-function target attribute lets these use AVX
 // even when the translation unit is built without -mavx, keeping the scalar
 // code paths portable to non-AVX CPUs.
 // -----------------------------------------------------------------------------
@@ -1058,117 +1055,7 @@ static void add_inplace_avx(double* acc, const double* b, size_t n) {
     tttrlib::simd_add(acc, b, static_cast<int>((n / 4) * 4));
     for (size_t i = (n / 4) * 4; i < n; ++i) acc[i] += b[i];
 }
-
-// Least-squares B estimate accumulators: di = gauss - gaussA, resid = micro - gaussA;
-// num += di*resid, den += di*di. Needs FMA (gate with g_use_avx && g_use_fma).
-TTTRLIB_TARGET_AVX_FMA
-static void fit_num_den_avx(const double* gauss, const double* gaussA, const double* micro,
-                            size_t n, double& num_out, double& den_out) {
-    const size_t n_vec = (n / 4) * 4;
-    __m256d v_num = _mm256_setzero_pd();
-    __m256d v_den = _mm256_setzero_pd();
-    for (size_t i = 0; i < n_vec; i += 4) {
-        __m256d v_gauss  = _mm256_loadu_pd(&gauss[i]);
-        __m256d v_gaussA = _mm256_loadu_pd(&gaussA[i]);
-        __m256d v_micro  = _mm256_loadu_pd(&micro[i]);
-        __m256d v_di    = _mm256_sub_pd(v_gauss, v_gaussA);
-        __m256d v_resid = _mm256_sub_pd(v_micro, v_gaussA);
-        v_num = _mm256_fmadd_pd(v_di, v_resid, v_num);
-        v_den = _mm256_fmadd_pd(v_di, v_di, v_den);
-    }
-    double num_arr[4], den_arr[4];
-    _mm256_storeu_pd(num_arr, v_num);
-    _mm256_storeu_pd(den_arr, v_den);
-    double num = num_arr[0] + num_arr[1] + num_arr[2] + num_arr[3];
-    double den = den_arr[0] + den_arr[1] + den_arr[2] + den_arr[3];
-    for (size_t i = n_vec; i < n; ++i) {
-        double di = gauss[i] - gaussA[i];
-        double resid = micro[i] - gaussA[i];
-        num += di * resid;
-        den += di * di;
-    }
-    num_out = num;
-    den_out = den;
-}
-
-// SSE cost of model = gaussA + B*(gauss - gaussA) vs micro. Needs FMA.
-TTTRLIB_TARGET_AVX_FMA
-static double fit_sse_avx(const double* gauss, const double* gaussA, const double* micro,
-                          size_t n, double B) {
-    const size_t n_vec = (n / 4) * 4;
-    __m256d v_sse = _mm256_setzero_pd();
-    __m256d v_B = _mm256_set1_pd(B);
-    for (size_t i = 0; i < n_vec; i += 4) {
-        __m256d v_gauss  = _mm256_loadu_pd(&gauss[i]);
-        __m256d v_gaussA = _mm256_loadu_pd(&gaussA[i]);
-        __m256d v_micro  = _mm256_loadu_pd(&micro[i]);
-        __m256d v_di    = _mm256_sub_pd(v_gauss, v_gaussA);
-        __m256d v_model = _mm256_fmadd_pd(v_B, v_di, v_gaussA);
-        __m256d v_diff  = _mm256_sub_pd(v_model, v_micro);
-        v_sse = _mm256_fmadd_pd(v_diff, v_diff, v_sse);
-    }
-    double sse_arr[4];
-    _mm256_storeu_pd(sse_arr, v_sse);
-    double sse = sse_arr[0] + sse_arr[1] + sse_arr[2] + sse_arr[3];
-    for (size_t i = n_vec; i < n; ++i) {
-        double di = gauss[i] - gaussA[i];
-        double model = gaussA[i] + B * di;
-        double diff = model - micro[i];
-        sse += diff * diff;
-    }
-    return sse;
-}
 #endif // TTTRLIB_COMPILE_AVX
-
-// -----------------------------------------------------------------------------
-// NEON kernels (AArch64). Wired only for the compute-dense reductions where
-// 2-wide NEON beats the autovectorized scalar loop on Apple Silicon
-// (fit num/den & sse ~1.5x). Memory-bound ops (add/scale) are left to the
-// autovectorizer, which is faster there.
-// -----------------------------------------------------------------------------
-#if TTTRLIB_COMPILE_NEON
-static void fit_num_den_neon(const double* g, const double* gA, const double* m,
-                             size_t n, double& num_out, double& den_out) {
-    float64x2_t vn = vdupq_n_f64(0.0), vd = vdupq_n_f64(0.0);
-    size_t nv = (n / 2) * 2, i = 0;
-    for (; i < nv; i += 2) {
-        float64x2_t vg = vld1q_f64(&g[i]), vgA = vld1q_f64(&gA[i]), vm = vld1q_f64(&m[i]);
-        float64x2_t di = vsubq_f64(vg, vgA), resid = vsubq_f64(vm, vgA);
-        vn = vfmaq_f64(vn, di, resid);
-        vd = vfmaq_f64(vd, di, di);
-    }
-    double num = vgetq_lane_f64(vn, 0) + vgetq_lane_f64(vn, 1);
-    double den = vgetq_lane_f64(vd, 0) + vgetq_lane_f64(vd, 1);
-    for (; i < n; ++i) {
-        double di = g[i] - gA[i], resid = m[i] - gA[i];
-        num += di * resid;
-        den += di * di;
-    }
-    num_out = num;
-    den_out = den;
-}
-
-static double fit_sse_neon(const double* g, const double* gA, const double* m,
-                           size_t n, double B) {
-    float64x2_t v_sse = vdupq_n_f64(0.0), v_B = vdupq_n_f64(B);
-    size_t nv = (n / 2) * 2, i = 0;
-    for (; i < nv; i += 2) {
-        float64x2_t vg = vld1q_f64(&g[i]), vgA = vld1q_f64(&gA[i]), vm = vld1q_f64(&m[i]);
-        float64x2_t di = vsubq_f64(vg, vgA);
-        float64x2_t model = vfmaq_f64(vgA, v_B, di);   // gaussA + B*di
-        float64x2_t diff = vsubq_f64(model, vm);
-        v_sse = vfmaq_f64(v_sse, diff, diff);
-    }
-    double sse = vgetq_lane_f64(v_sse, 0) + vgetq_lane_f64(v_sse, 1);
-    for (; i < n; ++i) {
-        double di = g[i] - gA[i];
-        double model = gA[i] + B * di;
-        double diff = model - m[i];
-        sse += diff * diff;
-    }
-    return sse;
-}
-#endif // TTTRLIB_COMPILE_NEON
 
 // AVX-optimized Gaussian normalization
 static void normalized_gaussian(const std::vector<double>& radial2, double sigma, std::vector<double>& out) {
@@ -1307,8 +1194,7 @@ static void fourier_shift_inplace(CImage& F, double dx, double dy) {
 // whose shifts are known to be small (APR: sub-pixel to a few pixels) passes a
 // margin of a few times the shift instead: nothing wraps as long as the margin
 // exceeds the shift plus the ringing of the padded edge, and a 256x256 frame
-// then costs a 288x288 transform instead of 512x512 (4x the pixels) -- which
-// was what left tttrlib's APR slower than BrightEyes' unpadded reference.
+// then costs a 288x288 transform instead of 512x512 (4x the pixels).
 static Image subpixel_shift(const Image& in, double dx, double dy, size_t pad = 0) {
     const size_t W = in.W, H = in.H;
     const size_t pad_x = pad ? std::min(pad, W / 2) : W / 2;
@@ -1334,9 +1220,9 @@ static Image subpixel_shift(const Image& in, double dx, double dy, size_t pad = 
     return out;
 }
 
-// ---------- Windowing and smoothing (BrightEyes APR_lib pre-processing) ----------
+// ---------- Windowing and smoothing ----------
 
-// Separable 2D Hann window, matching APR_lib.hann2d.
+// Separable 2D Hann window, zero at the edges.
 static Image hann2d(size_t W, size_t H) {
     Image w(W, H, 0.0);
     std::vector<double> wy(H), wx(W);
@@ -1352,7 +1238,7 @@ static Image hann2d(size_t W, size_t H) {
 
 // Separable Gaussian blur with edge clamping, matching
 // scipy.ndimage.gaussian_filter(mode='nearest', truncate=4.0) -- the default
-// behind skimage.filters.gaussian, which APR_lib uses for denoising.
+// behind skimage.filters.gaussian.
 static void gaussian_blur_inplace(Image& im, double sigma) {
     if (!(sigma > 0.0)) return;
     const int radius = static_cast<int>(4.0 * sigma + 0.5);
@@ -1394,8 +1280,7 @@ static void gaussian_blur_inplace(Image& im, double sigma) {
 // ---------- Phase cross-correlation with subpixel upsampling ----------
 //
 // Equivalent to skimage.registration.phase_cross_correlation(reference, moving,
-// upsample_factor=usf, normalization=None), which is what BrightEyes-ISM's
-// ShiftVectors calls. The return value is the shift that has to be *applied to
+// upsample_factor=usf, normalization=None). The return value is the shift that has to be *applied to
 // `moving`* to register it onto `reference`, as (dx, dy) with dx along the width.
 static std::pair<double,double> phase_cross_correlation_spectrum(
         const CImage& Fr, const Image& moving, int usf)
@@ -1472,14 +1357,6 @@ static std::pair<double,double> phase_cross_correlation_spectrum(
     dx += (best_b - dft_shift) / usf;
     dy += (best_a - dft_shift) / usf;
     return {dx, dy};
-}
-
-static std::pair<double,double> phase_cross_correlation(
-        const Image& reference, const Image& moving, int usf)
-{
-    CImage Fr;
-    fft2d::fft2(reference, Fr);
-    return phase_cross_correlation_spectrum(Fr, moving, usf);
 }
 
 // ---------- Simple utilities ----------
@@ -1567,96 +1444,98 @@ static void ensure_geometry(const std::vector<Image>& det_imgs) {
     }
 }
 
-// ---------- Adaptive pixel reassignment ----------
+// ---------- Pixel reassignment ----------
+//
+// Sheppard, Mehta, Heintzmann, Opt. Lett. 38, 2889 (2013): an off-axis detector
+// element sees the sample displaced. Castello et al., Nat. Methods 16, 175
+// (2019): the displacement is read from the images themselves.
 
-// Shift vectors of every detector element against a reference element, matching
-// BrightEyes-ISM APR_lib.ShiftVectors: apodize, optionally denoise, then phase
-// cross-correlate at 1/usf precision. The returned vectors are the shifts to
-// apply to each channel image.
-static std::vector<std::pair<double,double>> apr_shift_vectors(
+using ShiftList = std::vector<std::pair<double, double>>;   // (dx, dy) per element
+
+// The element asked for, or the middle one if there is no such element.
+static size_t reference_element(int ref_idx, size_t n_det) {
+    const bool known = ref_idx >= 0 && static_cast<size_t>(ref_idx) < n_det;
+    return known ? static_cast<size_t>(ref_idx) : n_det / 2;
+}
+
+static bool is_shifted(const std::pair<double, double>& shift) {
+    return std::abs(shift.first) >= 1e-9 || std::abs(shift.second) >= 1e-9;
+}
+
+static ShiftList apr_shift_vectors(
         const std::vector<Image>& det_imgs, int usf, size_t ref_idx,
         bool apodize, double filter_sigma)
 {
-    const size_t D = det_imgs.size();
-    if (D == 0) return {};
-    if (ref_idx >= D) ref_idx = 0;
+    ShiftList shifts(det_imgs.size(), {0.0, 0.0});
+    if (det_imgs.empty()) return shifts;
+    ensure_geometry(det_imgs);
+    if (ref_idx >= det_imgs.size()) ref_idx = 0;
     if (usf < 1) usf = 1;
 
-    std::vector<Image> work;
-    work.reserve(D);
-    const Image window = apodize ? hann2d(det_imgs[0].W, det_imgs[0].H) : Image();
-    for (size_t i = 0; i < D; ++i) {
-        Image im = det_imgs[i];
-        if (apodize)
-            for (size_t k = 0; k < im.data.size(); ++k) im.data[k] *= window.data[k];
-        if (filter_sigma > 0.0) gaussian_blur_inplace(im, filter_sigma);
-        work.emplace_back(std::move(im));
-    }
+    Image window;
+    if (apodize) window = hann2d(det_imgs[0].W, det_imgs[0].H);
+    const auto prepare = [&](Image picture) {
+        for (size_t p = 0; p < window.data.size(); ++p) picture.data[p] *= window.data[p];
+        gaussian_blur_inplace(picture, filter_sigma);
+        return picture;
+    };
 
-    // The reference spectrum once (it was recomputed for every element), and
-    // the elements in parallel: each correlation is independent.
-    CImage Fr;
-    fft2d::fft2(work[ref_idx], Fr);
-    std::vector<std::pair<double,double>> shifts(D, {0.0, 0.0});
-    #pragma omp parallel for schedule(dynamic) if(D > 1)
-    for (long long ii = 0; ii < (long long) D; ++ii) {
-        const size_t i = static_cast<size_t>(ii);
-        if (i == ref_idx) continue;
-        shifts[i] = phase_cross_correlation_spectrum(Fr, work[i], usf);
+    CImage target;
+    fft2d::fft2(prepare(det_imgs[ref_idx]), target);
+    const int n_det = static_cast<int>(det_imgs.size());
+#pragma omp parallel for schedule(dynamic)
+    for (int d = 0; d < n_det; ++d) {
+        if (static_cast<size_t>(d) == ref_idx) continue;
+        shifts[d] = phase_cross_correlation_spectrum(target, prepare(det_imgs[d]), usf);
     }
     return shifts;
 }
 
-// Circular Fourier shift of an image, no padding: the transform's own
-// periodicity, exactly scipy.ndimage.fourier_shift on np.fft.fftn(image) --
-// which is what APR_lib.Reassignment(mode='fourier') does. Content leaving one
-// edge reappears at the other; for the sub-pixel shifts of pixel reassignment
-// that is a one-pixel margin effect, and it is the reference's contract (the
-// zero-padded subpixel_shift above serves the eSRRF/SOFISM paths, where wrapped
-// tails would be read as structure).
+// Periodic shift: what leaves on one side comes back on the other.
 static Image fourier_shift_circular(const Image& in, double dx, double dy) {
-    CImage F;
-    fft2d::fft2(in, F);
-    fourier_shift_inplace(F, dx, dy);
-    Image out(in.W, in.H);
-    fft2d::ifft2_real(F, out);
-    return out;
+    CImage spectrum;
+    fft2d::fft2(in, spectrum);
+    fourier_shift_inplace(spectrum, dx, dy);
+    Image moved;
+    fft2d::ifft2_real(spectrum, moved);
+    return moved;
 }
 
-// Register every channel with its shift vector and sum, matching
-// APR_lib.Reassignment(mode='fourier') followed by the channel sum -- bit for
-// bit the same estimator (circular shift, negatives clamped), so the A/B
-// against the reference holds on any image, edge content included.
-// `circular` selects the reference's periodic shift (APR's contract); false
-// keeps a zero-padded margin so nothing wraps -- what focus-ISM wants, since
-// FocusISM_lib reassigns with the zero-filled spline `interp` mode before its
-// per-pixel fits, and a wrapped border row would move the background split at
-// the frame edge. The margin is a few times the largest shift (at least 8 px):
-// the sub-pixel shifts of pixel reassignment never move content further, and a
-// 256x256 frame then costs a 288x288 transform, not the 512x512 (4x the pixels)
-// of the former half-frame padding.
 static std::vector<Image> apr_register(
         const std::vector<Image>& det_imgs,
-        const std::vector<std::pair<double,double>>& shifts,
+        const ShiftList& shifts,
         bool circular = true)
 {
-    const size_t D = det_imgs.size();
-    double smax = 0.0;
-    for (const auto& s : shifts) smax = std::max({smax, std::abs(s.first), std::abs(s.second)});
-    const size_t pad = static_cast<size_t>(std::max(8.0, std::ceil(4.0 * smax) + 4.0));
-    std::vector<Image> out(D);
-    #pragma omp parallel for schedule(dynamic) if(D > 1)
-    for (long long ii = 0; ii < (long long) D; ++ii) {
-        const size_t i = static_cast<size_t>(ii);
-        const auto [dx, dy] = shifts[i];
-        Image shifted = (std::abs(dx) > 1e-9 || std::abs(dy) > 1e-9)
-                ? (circular ? fourier_shift_circular(det_imgs[i], dx, dy)
-                            : subpixel_shift(det_imgs[i], dx, dy, pad))
-                : det_imgs[i];
-        clamp_non_negative(shifted);
-        out[i] = std::move(shifted);
+    if (shifts.size() != det_imgs.size())
+        throw std::runtime_error("CLSMSuperRes: one shift per detector image is needed");
+    double reach = 0.0;
+    for (const auto& s : shifts)
+        reach = std::max({reach, std::abs(s.first), std::abs(s.second)});
+    const size_t margin = static_cast<size_t>(std::max(8.0, std::ceil(4.0 * reach) + 4.0));
+
+    std::vector<Image> registered(det_imgs.size());
+    const int n_det = static_cast<int>(det_imgs.size());
+#pragma omp parallel for schedule(dynamic)
+    for (int d = 0; d < n_det; ++d) {
+        const double dx = shifts[d].first, dy = shifts[d].second;
+        if (!is_shifted(shifts[d])) registered[d] = det_imgs[d];
+        else if (circular) registered[d] = fourier_shift_circular(det_imgs[d], dx, dy);
+        else registered[d] = subpixel_shift(det_imgs[d], dx, dy, margin);
+        clamp_non_negative(registered[d]);
     }
-    return out;
+    return registered;
+}
+
+// Memory of a (planes, H, W) result; the caller frees it with std::free.
+static double* new_output(size_t planes, size_t H, size_t W,
+                          double** output, int* dim1, int* dim2, int* dim3) {
+    double* buffer = static_cast<double*>(std::malloc(planes * H * W * sizeof(double)));
+    if (!buffer) throw std::bad_alloc();
+    *output = buffer;
+    *dim1 = static_cast<int>(planes);
+    *dim2 = static_cast<int>(H);
+    *dim3 = static_cast<int>(W);
+    return buffer;
 }
 
 static void apr_reconstruction_core(
@@ -1665,91 +1544,175 @@ static void apr_reconstruction_core(
     int usf, int ref_idx, double filter_sigma)
 {
     ensure_geometry(det_imgs);
-
-    const size_t W = det_imgs[0].W;
-    const size_t H = det_imgs[0].H;
-    const size_t D = det_imgs.size();
-
-    // Default reference is the central detector element
-    const size_t ref = (ref_idx >= 0 && static_cast<size_t>(ref_idx) < D)
-            ? static_cast<size_t>(ref_idx) : D / 2;
-
-    const auto shifts = apr_shift_vectors(det_imgs, usf, ref, true, filter_sigma);
-    const Image sum_img = sum_images(apr_register(det_imgs, shifts));
-
-    *dim1 = 1;
-    *dim2 = static_cast<int>(H);
-    *dim3 = static_cast<int>(W);
-    double* buf = static_cast<double*>(std::malloc(H * W * sizeof(double)));
-    if (!buf) throw std::bad_alloc();
-    std::copy(sum_img.data.begin(), sum_img.data.end(), buf);
-    *output = buf;
+    const ShiftList shifts = apr_shift_vectors(
+        det_imgs, usf, reference_element(ref_idx, det_imgs.size()), true, filter_sigma);
+    const Image sum = sum_images(apr_register(det_imgs, shifts));
+    double* buffer = new_output(1, sum.H, sum.W, output, dim1, dim2, dim3);
+    std::copy(sum.data.begin(), sum.data.end(), buffer);
 }
 
 // ---------- Focus-ISM ----------
+//
+// Tortarolo et al., Nat. Commun. 13, 7723 (2022): light from the focus falls on
+// the detector array as a narrow spot, light from other planes as a wide one.
 
-// Detector-element coordinates on the square lattice the fingerprint model is
-// defined on: linspace(-(side/2), side/2, side) along each axis, element c at
-// (row = c / side, col = c % side) -- the layout FocusISM_lib reshapes into.
-static std::vector<std::pair<double,double>> detector_lattice(size_t n_det) {
-    const size_t side = static_cast<size_t>(std::llround(std::sqrt((double)n_det)));
-    if (side * side != n_det) {
+static ShiftList detector_lattice(size_t n_det) {
+    const long side = std::lround(std::sqrt(static_cast<double>(n_det)));
+    if (n_det == 0 || static_cast<size_t>(side * side) != n_det)
         throw std::runtime_error(
-            "CLSMSuperRes: focus-ISM needs a square detector array, or explicit "
-            "detector_coords; got " + std::to_string(n_det) + " channels");
-    }
-    const double half = static_cast<double>(side / 2);
-    std::vector<std::pair<double,double>> coords(n_det);
-    for (size_t c = 0; c < n_det; ++c) {
-        const size_t row = c / side, col = c % side;
-        const double x = (side > 1)
-                ? -half + 2.0 * half * (double)col / (double)(side - 1) : 0.0;
-        const double y = (side > 1)
-                ? -half + 2.0 * half * (double)row / (double)(side - 1) : 0.0;
-        coords[c] = {x, y};
-    }
-    return coords;
+            "CLSMSuperRes: the number of detector elements is not a square; give their coordinates");
+    const double edge = static_cast<double>(side / 2);
+    const double pitch = side > 1 ? 2.0 * edge / static_cast<double>(side - 1) : 0.0;
+    ShiftList position;
+    position.reserve(n_det);
+    for (long row = 0; row < side; ++row)
+        for (long column = 0; column < side; ++column)
+            position.emplace_back(column * pitch - edge, row * pitch - edge);
+    return position;
 }
 
-// Width of the in-focus fingerprint: least squares fit of A*exp(-r^2/(2*sigma^2))
-// to the normalized fingerprint (FocusISM_lib.FitFingerprint). A enters
-// linearly, so only sigma needs searching.
+// Least squares width of A exp(-r^2 / (2 s^2)). For a given s the best A is
+// known, and what is left to maximise is (sum f g)^2 / (sum g^2). At its
+// maximum the mean r^2 weighted with f g equals the one weighted with g^2.
 static double fit_fingerprint_sigma(const std::vector<double>& fingerprint,
                                     const std::vector<double>& radial2) {
-    const size_t n = fingerprint.size();
-    double r2max = 0.0;
-    for (double r2 : radial2) r2max = std::max(r2max, r2);
-    if (!(r2max > 0.0)) return 1.0;
+    double nearest = std::numeric_limits<double>::infinity(), farthest = 0.0;
+    for (double r2 : radial2) {
+        if (r2 > 0.0) nearest = std::min(nearest, r2);
+        farthest = std::max(farthest, r2);
+    }
+    if (!(farthest > 0.0)) return 1.0;
 
-    const double lo = 0.05 * std::sqrt(r2max);
-    const double hi = 20.0 * std::sqrt(r2max);
-    double best_sigma = 1.0, best_cost = std::numeric_limits<double>::infinity();
-
-    auto sweep = [&](double a, double b, int steps) {
-        for (int s = 0; s < steps; ++s) {
-            const double t = (steps == 1) ? 0.5 : (double)s / (steps - 1);
-            const double sigma = a * std::pow(b / a, t);
-            const double denom = 2.0 * sigma * sigma;
-            double fg = 0.0, gg = 0.0;
-            for (size_t i = 0; i < n; ++i) {
-                const double g = std::exp(-radial2[i] / denom);
-                fg += fingerprint[i] * g;
-                gg += g * g;
-            }
-            if (!(gg > 0.0)) continue;
-            const double A = fg / gg;
-            double sse = 0.0;
-            for (size_t i = 0; i < n; ++i) {
-                const double d = A * std::exp(-radial2[i] / denom) - fingerprint[i];
-                sse += d * d;
-            }
-            if (sse < best_cost) { best_cost = sse; best_sigma = sigma; }
+    struct Fit { double explained, slope; };   // slope > 0: a wider spot fits better
+    const auto evaluate = [&](double log_sigma) {
+        const double decay = 0.5 * std::exp(-2.0 * log_sigma);
+        double fg = 0.0, gg = 0.0, fg_r2 = 0.0, gg_r2 = 0.0;
+        for (size_t i = 0; i < radial2.size(); ++i) {
+            const double g = std::exp(-decay * radial2[i]);
+            fg += fingerprint[i] * g;
+            gg += g * g;
+            fg_r2 += fingerprint[i] * g * radial2[i];
+            gg_r2 += g * g * radial2[i];
         }
+        if (!(gg > 0.0)) return Fit{0.0, 0.0};
+        return Fit{fg * fg / gg, fg * (fg_r2 * gg - fg * gg_r2)};
     };
 
-    sweep(lo, hi, 128);
-    sweep(best_sigma * 0.8, best_sigma * 1.25, 32);
-    return best_sigma;
+    // From a spot inside one element to a flat one; the best of a coarse scan,
+    // then bisection for the zero of the slope next to it.
+    const int steps = 240;
+    const double low = std::log(0.1 * std::sqrt(nearest));
+    const double step = (std::log(100.0 * std::sqrt(farthest)) - low) / steps;
+    int best = -1;
+    double most = 0.0;
+    for (int i = 0; i <= steps; ++i) {
+        const double explained = evaluate(low + i * step).explained;
+        if (explained > most) { most = explained; best = i; }
+    }
+    if (best < 0) return 1.0;   // an empty fingerprint
+    double narrow = low + std::max(best - 1, 0) * step;
+    double wide = low + std::min(best + 1, steps) * step;
+    while (wide - narrow > 1e-14 * std::max(1.0, std::abs(wide))) {
+        const double middle = 0.5 * (narrow + wide);
+        if (middle <= narrow || middle >= wide) break;
+        (evaluate(middle).slope > 0.0 ? narrow : wide) = middle;
+    }
+    return std::exp(0.5 * (narrow + wide));
+}
+
+// Splits the shares of one pixel over the elements into a spot of known width
+// and a wider one. Only the wider width is searched; the fraction follows.
+class SpotUnmixer {
+public:
+    SpotUnmixer(const std::vector<double>& radial2, double focus_sigma,
+                double lowest, double highest)
+        : radial2_(radial2), log_low_(std::log(lowest)),
+          log_step_((std::log(highest) - log_low_) / (kWidths - 1))
+    {
+        normalized_gaussian(radial2_, focus_sigma, focus_);
+        std::vector<double> wide;
+        excess_.reserve(kWidths * radial2_.size());
+        for (int i = 0; i < kWidths; ++i) {
+            normalized_gaussian(radial2_, std::exp(log_low_ + i * log_step_), wide);
+            for (size_t c = 0; c < wide.size(); ++c) excess_.push_back(wide[c] - focus_[c]);
+        }
+    }
+
+    // Fraction of the wide spot. `residual` holds the shares and is overwritten.
+    double background_fraction(std::vector<double>& residual, std::vector<double>& work) const {
+        const size_t n = focus_.size();
+        for (size_t c = 0; c < n; ++c) residual[c] -= focus_[c];
+        Split best{0.0, 0.0};
+        int index = -1;
+        for (int i = 0; i < kWidths; ++i) {
+            const Split split = project(residual.data(), &excess_[i * n], n);
+            if (split.gain > best.gain) { best = split; index = i; }
+        }
+        if (index < 0) return 0.0;   // no width does better than the focus alone
+
+        // golden section between the neighbours of the best tabulated width
+        const auto at = [&](double log_sigma) {
+            normalized_gaussian(radial2_, std::exp(log_sigma), work);
+            for (size_t c = 0; c < n; ++c) work[c] -= focus_[c];
+            return project(residual.data(), work.data(), n);
+        };
+        const double ratio = 0.5 * (std::sqrt(5.0) - 1.0);
+        double a = log_low_ + std::max(index - 1, 0) * log_step_;
+        double b = log_low_ + std::min(index + 1, kWidths - 1) * log_step_;
+        double left = b - ratio * (b - a), right = a + ratio * (b - a);
+        Split at_left = at(left), at_right = at(right);
+        while (b - a > 1e-5) {
+            if (at_left.gain >= at_right.gain) {
+                b = right; right = left; at_right = at_left;
+                left = b - ratio * (b - a);
+                at_left = at(left);
+            } else {
+                a = left; left = right; at_left = at_right;
+                right = a + ratio * (b - a);
+                at_right = at(right);
+            }
+        }
+        const Split& refined = at_left.gain >= at_right.gain ? at_left : at_right;
+        return refined.gain > best.gain ? refined.fraction : best.fraction;
+    }
+
+private:
+    static constexpr int kWidths = 64;
+    struct Split { double fraction, gain; };   // gain: fall of the sum of squares
+
+    static Split project(const double* residual, const double* excess, size_t n) {
+        double along = 0.0, length2 = 0.0;
+        for (size_t c = 0; c < n; ++c) {
+            along += residual[c] * excess[c];
+            length2 += excess[c] * excess[c];
+        }
+        if (!(along > 0.0)) return {0.0, 0.0};
+        const double fraction = std::min(along / length2, 1.0);
+        return {fraction, fraction * (2.0 * along - fraction * length2)};
+    }
+
+    std::vector<double> radial2_, focus_;
+    double log_low_, log_step_;
+    std::vector<double> excess_;   // (width, element): wide spot minus focus
+};
+
+// Counts of each element in the central square of the raw images, largest = 1.
+static std::vector<double> central_fingerprint(const std::vector<Image>& det_imgs, int side) {
+    const size_t H = det_imgs[0].H, W = det_imgs[0].W;
+    const size_t want = static_cast<size_t>(std::max(side, 1));
+    const size_t h = std::min(want, H), w = std::min(want, W);
+    const size_t top = (H - h) / 2, left = (W - w) / 2;
+    std::vector<double> counts;
+    counts.reserve(det_imgs.size());
+    for (const Image& im : det_imgs) {
+        double sum = 0.0;
+        for (size_t y = top; y < top + h; ++y)
+            for (size_t x = left; x < left + w; ++x) sum += im(y, x);
+        counts.push_back(sum);
+    }
+    const double largest = *std::max_element(counts.begin(), counts.end());
+    if (largest > 0.0) for (double& v : counts) v /= largest;
+    return counts;
 }
 
 static void focus_ism_core(
@@ -1759,192 +1722,54 @@ static void focus_ism_core(
     double** output, int* dim1, int* dim2, int* dim3,
     const double* detector_coords, int detector_coords_len)
 {
-    ensure_geometry(det_imgs);
-    const size_t W = det_imgs[0].W;
-    const size_t H = det_imgs[0].H;
-
-    // Detectors the caller supplied coordinates for bound the channel count
-    size_t n_det = det_imgs.size();
-    if (detector_coords && detector_coords_len > 1)
-        n_det = std::min(n_det, static_cast<size_t>(detector_coords_len / 2));
-    det_imgs.resize(n_det);
-
-    std::vector<std::pair<double,double>> detector_positions;
-    if (detector_coords && detector_coords_len >= 2 * static_cast<int>(n_det)) {
-        detector_positions.resize(n_det);
-        for (size_t i = 0; i < n_det; ++i)
-            detector_positions[i] = {detector_coords[2*i], detector_coords[2*i + 1]};
+    ShiftList position;
+    if (detector_coords && detector_coords_len >= 2) {
+        const size_t given = static_cast<size_t>(detector_coords_len) / 2;
+        if (given < det_imgs.size()) det_imgs.resize(given);
+        for (size_t c = 0; c < det_imgs.size(); ++c)
+            position.emplace_back(detector_coords[2 * c], detector_coords[2 * c + 1]);
     } else {
-        detector_positions = detector_lattice(n_det);
+        position = detector_lattice(det_imgs.size());
     }
+    ensure_geometry(det_imgs);
 
-    std::vector<double> radial2(n_det, 0.0);
-    for (size_t i = 0; i < n_det; ++i) {
-        const double x = detector_positions[i].first;
-        const double y = detector_positions[i].second;
-        radial2[i] = x*x + y*y;
-    }
+    const size_t n_det = det_imgs.size(), H = det_imgs[0].H, W = det_imgs[0].W;
+    std::vector<double> radial2;
+    for (const auto& p : position) radial2.push_back(p.first * p.first + p.second * p.second);
 
-    // Step 1: adaptive pixel reassignment, as focusISM() does before fitting.
-    const auto shifts = apr_shift_vectors(det_imgs, 10, n_det / 2, true, 1.0);
-    const std::vector<Image> ism_imgs = apr_register(det_imgs, shifts, /*circular=*/false);
-    const Image ism_sum = sum_images(ism_imgs);
+    const double focus_sigma =
+        fit_fingerprint_sigma(central_fingerprint(det_imgs, calibration_size), radial2);
+    const double lowest = (sigma_bound > 0.0 ? sigma_bound : 2.0) * focus_sigma;
+    const double highest = std::max(40.0 * focus_sigma, 1.01 * lowest);
+    const SpotUnmixer unmixer(radial2, focus_sigma, lowest, highest);
 
-    // Step 2: calibrate the in-focus fingerprint width on a central patch of
-    // the raw data (focusISM() asks the user to drag out this region).
-    size_t patch = static_cast<size_t>(std::max(1, calibration_size));
-    patch = std::min({patch, W, H});
-    const size_t y0 = (H > patch) ? (H - patch) / 2 : 0;
-    const size_t x0 = (W > patch) ? (W - patch) / 2 : 0;
+    const std::vector<Image> registered = apr_register(
+        det_imgs, apr_shift_vectors(det_imgs, 10, n_det / 2, true, 1.0), false);
+    const Image sum = sum_images(registered);
 
-    std::vector<double> fingerprint(n_det, 0.0);
-    for (size_t d = 0; d < n_det; ++d) {
-        double acc = 0.0;
-        const Image& det = det_imgs[d];
-        for (size_t y = 0; y < patch; ++y)
-            for (size_t x = 0; x < patch; ++x)
-                acc += det(y0 + y, x0 + x);
-        fingerprint[d] = acc;
-    }
-    const double max_fp = *std::max_element(fingerprint.begin(), fingerprint.end());
-    if (max_fp > 0.0) for (double& v : fingerprint) v /= max_fp;
+    const size_t plane = H * W;
+    double* buffer = new_output(3, H, W, output, dim1, dim2, dim3);
+    double *signal = buffer, *background = buffer + plane;
+    std::copy(sum.data.begin(), sum.data.end(), buffer + 2 * plane);
 
-    double sigma_A = fit_fingerprint_sigma(fingerprint, radial2);
-    if (!std::isfinite(sigma_A) || sigma_A < 1e-3) sigma_A = 1.0;
-
-    // sigma_B is bounded below at sigma_bound * sigma_A (focusISM's
-    // sigma_B_bound, default 2). The upper end is where the Gaussian is flat
-    // across the array to within rounding, so B has stopped changing.
-    if (!(sigma_bound > 0.0)) sigma_bound = 2.0;
-    const double sigma_lower = sigma_bound * sigma_A;
-    const double sigma_upper = std::max(sigma_lower * 1.01, 40.0 * sigma_A);
-
-    std::vector<double> gaussA;
-    normalized_gaussian(radial2, sigma_A, gaussA);
-
-    Image focus_img(W, H, 0.0);
-    Image background_img(W, H, 0.0);
-
-    const double eps_norm = 1e-12;
-    const int coarse_steps = 32;
-    const int fine_steps = 16;
-
-    // Per pixel: fit the micro-image to (1-B)*g(sigma_A) + B*g(sigma_B), i.e.
-    // FocusISM_lib.pixel_fit_2. B enters the model linearly once sigma_B is
-    // fixed, so a search over sigma_B with the exact least-squares B at each
-    // step replaces the two-parameter curve_fit. Both Gaussians are normalized
-    // over the array, so summing the per-channel signal and background images
-    // over channels leaves exactly N*(1-B) and N*B.
-    const int n_rows = static_cast<int>(H);
-    #pragma omp parallel for schedule(static) if(parallelize && H * W >= 4096)
-    for (int yy = 0; yy < n_rows; ++yy) {
-        const size_t y = static_cast<size_t>(yy);
-        std::vector<double> micro(n_det, 0.0), micro_norm(n_det, 0.0), gauss(n_det, 0.0);
-        for (size_t x = 0; x < W; ++x) {
-            double total = 0.0;
-            for (size_t d = 0; d < n_det; ++d) {
-                const double v = ism_imgs[d](y, x);
-                micro[d] = v;
-                total += v;
-            }
-
-            // Below the photon threshold everything counts as background
-            if (!(total > threshold) || total <= eps_norm) {
-                focus_img(y, x) = 0.0;
-                background_img(y, x) = total;
-                continue;
-            }
-
-            const double inv_tot = 1.0 / total;
-            for (size_t i = 0; i < n_det; ++i) micro_norm[i] = micro[i] * inv_tot;
-
-            double best_B = 0.0;
-            double best_sigma = sigma_lower;
-            double best_cost = std::numeric_limits<double>::infinity();
-
-            auto sweep_sigma = [&](double min_sigma, double max_sigma, int steps) {
-                for (int si = 0; si < steps; ++si) {
-                    const double t = (steps == 1) ? 0.5 : (double)si / (steps - 1);
-                    double ratio = max_sigma / std::max(min_sigma, 1e-6);
-                    if (ratio < 1.0) ratio = 1.0;
-                    const double sigmaB = min_sigma * std::pow(ratio, t);
-                    normalized_gaussian(radial2, sigmaB, gauss);
-
-                    double num = 0.0, den = 0.0;
-#if TTTRLIB_COMPILE_AVX
-                    if (g_use_avx && g_use_fma) {
-                        fit_num_den_avx(gauss.data(), gaussA.data(), micro_norm.data(),
-                                        n_det, num, den);
-                    } else
-#elif TTTRLIB_COMPILE_NEON
-                    if (g_use_neon) {
-                        fit_num_den_neon(gauss.data(), gaussA.data(), micro_norm.data(),
-                                         n_det, num, den);
-                    } else
-#endif
-                    {
-                        for (size_t i = 0; i < n_det; ++i) {
-                            const double di = gauss[i] - gaussA[i];
-                            const double resid = micro_norm[i] - gaussA[i];
-                            num += di * resid;
-                            den += di * di;
-                        }
-                    }
-                    double B = (den > eps_norm) ? (num / den) : 0.0;
-                    if (!std::isfinite(B)) B = 0.0;
-                    B = std::clamp(B, 0.0, 1.0);
-
-                    double sse = 0.0;
-#if TTTRLIB_COMPILE_AVX
-                    if (g_use_avx && g_use_fma) {
-                        sse = fit_sse_avx(gauss.data(), gaussA.data(), micro_norm.data(),
-                                          n_det, B);
-                    } else
-#elif TTTRLIB_COMPILE_NEON
-                    if (g_use_neon) {
-                        sse = fit_sse_neon(gauss.data(), gaussA.data(), micro_norm.data(),
-                                           n_det, B);
-                    } else
-#endif
-                    {
-                        for (size_t i = 0; i < n_det; ++i) {
-                            const double di = gauss[i] - gaussA[i];
-                            const double diff = gaussA[i] + B * di - micro_norm[i];
-                            sse += diff * diff;
-                        }
-                    }
-
-                    if (sse < best_cost) {
-                        best_cost = sse;
-                        best_B = B;
-                        best_sigma = sigmaB;
-                    }
+    const int rows = static_cast<int>(H);
+#pragma omp parallel if (parallelize)
+    {
+        std::vector<double> share(n_det), work(n_det);
+#pragma omp for schedule(dynamic)
+        for (int y = 0; y < rows; ++y) {
+            for (size_t p = y * W; p < (y + 1) * W; ++p) {
+                const double counts = sum.data[p];
+                double wide = 1.0;
+                if (counts > threshold && counts > 0.0) {
+                    for (size_t c = 0; c < n_det; ++c) share[c] = registered[c].data[p] / counts;
+                    wide = unmixer.background_fraction(share, work);
                 }
-            };
-
-            sweep_sigma(sigma_lower, sigma_upper, coarse_steps);
-            const double refine_lo = std::max(sigma_lower, best_sigma * 0.8);
-            const double refine_hi = std::min(sigma_upper,
-                    std::max(refine_lo * 1.01, best_sigma * 1.25));
-            sweep_sigma(refine_lo, refine_hi, fine_steps);
-
-            background_img(y, x) = total * best_B;
-            focus_img(y, x) = total * (1.0 - best_B);
+                background[p] = counts * wide;
+                signal[p] = counts - background[p];
+            }
         }
     }
-
-    // Output planes: in-focus signal, out-of-focus background, APR sum --
-    // the three arrays focusISM() returns.
-    *dim1 = 3;
-    *dim2 = static_cast<int>(H);
-    *dim3 = static_cast<int>(W);
-    const size_t plane = H * W;
-    double* buf = static_cast<double*>(std::malloc(3 * plane * sizeof(double)));
-    if (!buf) throw std::bad_alloc();
-    std::copy(focus_img.data.begin(), focus_img.data.end(), buf);
-    std::copy(background_img.data.begin(), background_img.data.end(), buf + plane);
-    std::copy(ism_sum.data.begin(), ism_sum.data.end(), buf + 2 * plane);
-    *output = buf;
 }
 
 // ---------- SOFISM ----------
@@ -2053,27 +1878,109 @@ static void sofism_core(
 
 // ---------- s2ISM ----------
 //
-// Adaptive maximum-likelihood deconvolution of an array-detector dataset over a
-// stack of axial planes: Zunino et al., "Structured detection for simultaneous
-// super-resolution and optical sectioning in laser scanning microscopy",
-// Nat. Photonics (2025). Ported from the reference implementation
-// s2ism/s2ism.py (amd_update_fft, amd_stop, max_likelihood_reconstruction).
-//
-// Unlike APR this is not a reassignment: the detector array is treated as a set
-// of images of one object seen through Nch different PSFs, and a multi-image
-// Richardson-Lucy iteration inverts them jointly. Giving the object several
-// axial planes with their own PSFs is what buys the sectioning -- out-of-focus
-// signal is explained by the out-of-focus planes rather than smeared into the
-// focal one.
-//
-//   est_ch   = sum_z  obj_z (*) psf_z,ch
-//   frac_ch  = data_ch / est_ch          (0 where est_ch < eps)
-//   upd_z    = sum_ch frac_ch (corr) psf_z,ch
-//   obj_z   <- obj_z * upd_z
-//
-// The PSF of each plane is normalized over (channel, y, x) so the update needs
-// no further scaling, and the correlation uses the conjugate spectrum, which on
-// the origin-centred PSF is exactly the reference's flipped array.
+// Zunino et al., Nat. Photonics (2025). One object in several planes, seen by
+// all detector elements at once, each with its own point spread function; the
+// Richardson-Lucy iteration for Poisson counts inverts all images together.
+
+namespace {
+
+// Half spectrum of a real periodic image.
+struct RealFft {
+    size_t H, W, half;
+    RealFft(size_t h, size_t w) : H(h), W(w), half(w / 2 + 1) {}
+    size_t pixels() const { return H * W; }
+    size_t bins() const { return H * half; }
+
+    std::vector<cpx> forward(const std::vector<double>& image) const {
+        std::vector<cpx> spectrum(bins());
+        pocketfft::r2c({H, W}, strides(W, sizeof(double)), strides(half, sizeof(cpx)), {0, 1},
+                       true, image.data(), spectrum.data(), 1.0);
+        return spectrum;
+    }
+
+    std::vector<double> inverse(const std::vector<cpx>& spectrum) const {
+        std::vector<double> image(pixels());
+        pocketfft::c2r({H, W}, strides(half, sizeof(cpx)), strides(W, sizeof(double)), {0, 1},
+                       false, spectrum.data(), image.data(), 1.0 / static_cast<double>(pixels()));
+        return image;
+    }
+
+private:
+    static pocketfft::stride_t strides(size_t row, size_t item) {
+        return {static_cast<std::ptrdiff_t>(row * item), static_cast<std::ptrdiff_t>(item)};
+    }
+};
+
+// The transfer functions of all planes and elements. Convolution with the PSF
+// is a product with them; convolution with the mirrored PSF is a product with
+// the complex conjugate. With an even number of pixels the mirrored PSF has its
+// centre one pixel lower, which is one more phase factor.
+class PlaneOptics {
+public:
+    PlaneOptics(const double* psf, size_t planes, size_t elements, const RealFft& fft)
+        : planes_(planes), elements_(elements), fft_(fft),
+          transfer_(planes * elements), mirror_(fft.bins())
+    {
+        const size_t n = fft.pixels();
+        for (size_t z = 0; z < planes; ++z) {
+            const double* volume = psf + z * elements * n;
+            const double sum = std::accumulate(volume, volume + elements * n, 0.0);
+            const double scale = sum != 0.0 ? 1.0 / sum : 0.0;
+            for (size_t c = 0; c < elements; ++c)
+                transfer_[z * elements + c] = fft.forward(centred(volume + c * n, scale));
+        }
+        for (size_t v = 0; v < fft.H; ++v)
+            for (size_t u = 0; u < fft.half; ++u) {
+                double turns = 0.0;
+                if (fft.H % 2 == 0) turns += static_cast<double>(v) / fft.H;
+                if (fft.W % 2 == 0) turns += static_cast<double>(u) / fft.W;
+                mirror_[v * fft.half + u] = std::polar(1.0, 2.0 * M_PI * turns);
+            }
+    }
+
+    // What element c sees of the object.
+    std::vector<double> image(const std::vector<std::vector<cpx>>& object, size_t c) const {
+        std::vector<cpx> seen(fft_.bins(), cpx(0.0, 0.0));
+        for (size_t z = 0; z < planes_; ++z) {
+            const std::vector<cpx>& h = transfer_[z * elements_ + c];
+            for (size_t k = 0; k < seen.size(); ++k) seen[k] += object[z][k] * h[k];
+        }
+        return fft_.inverse(seen);
+    }
+
+    // The images of all elements, sent back into plane z and added up.
+    std::vector<double> back(const std::vector<std::vector<cpx>>& images, size_t z) const {
+        std::vector<cpx> sum(fft_.bins(), cpx(0.0, 0.0));
+        for (size_t c = 0; c < elements_; ++c) {
+            const std::vector<cpx>& h = transfer_[z * elements_ + c];
+            for (size_t k = 0; k < sum.size(); ++k) sum[k] += images[c][k] * std::conj(h[k]);
+        }
+        for (size_t k = 0; k < sum.size(); ++k) sum[k] *= mirror_[k];
+        return fft_.inverse(sum);
+    }
+
+private:
+    // The centre (H/2, W/2) goes to the origin.
+    std::vector<double> centred(const double* psf, double scale) const {
+        std::vector<double> out(fft_.pixels());
+        for (size_t y = 0; y < fft_.H; ++y) {
+            const size_t to_y = (y + fft_.H - fft_.H / 2) % fft_.H;
+            for (size_t x = 0; x < fft_.W; ++x) {
+                const size_t to_x = (x + fft_.W - fft_.W / 2) % fft_.W;
+                out[to_y * fft_.W + to_x] = scale * psf[y * fft_.W + x];
+            }
+        }
+        return out;
+    }
+
+    size_t planes_, elements_;
+    RealFft fft_;
+    std::vector<std::vector<cpx>> transfer_;   // [plane * elements + element]
+    std::vector<cpx> mirror_;
+};
+
+} // namespace
+
 static void s2ism_core(
     const double* data,          // (n_ch, ny, nx)
     const double* psf,           // (nz, n_ch, ny, nx)
@@ -2081,123 +1988,67 @@ static void s2ism_core(
     int max_iter, double threshold, bool auto_stop, bool init_from_sum,
     double** output, int* out_dim1, int* out_dim2, int* out_dim3)
 {
-    if (nz == 0 || n_ch == 0 || ny == 0 || nx == 0)
-        throw std::runtime_error("CLSMSuperRes: s2ISM given an empty array");
+    if (!data || !psf || nz == 0 || n_ch == 0 || ny == 0 || nx == 0)
+        throw std::runtime_error("s2ism_reconstruction: the data or the PSF is empty");
     if (max_iter < 1)
-        throw std::runtime_error("CLSMSuperRes: s2ISM needs at least one iteration");
+        throw std::runtime_error("s2ism_reconstruction: max_iter must be at least 1");
 
-    const size_t n_pixel = ny * nx;
-    const double eps = std::numeric_limits<float>::epsilon();
+    const RealFft fft(ny, nx);
+    const PlaneOptics optics(psf, nz, n_ch, fft);
+    const size_t n = fft.pixels();
+    const double total = std::accumulate(data, data + n_ch * n, 0.0);
 
-    // Per-plane PSF normalization over (channel, y, x), and its spectrum with
-    // the centre rolled to the origin so a delta PSF is the identity.
-    // Two spectra per (plane, element): the PSF for the forward model, and the
-    // PSF flipped in x and y for the correlation. The flip is taken literally
-    // from the reference (numpy flip, i.e. about index (N-1)/2); conjugating
-    // the spectrum instead would be a circular flip about index 0 and lands one
-    // sample off in each axis.
-    std::vector<CImage> psf_fft(nz * n_ch), psf_m_fft(nz * n_ch);
-    for (size_t z = 0; z < nz; ++z) {
-        double norm = 0.0;
-        for (size_t i = 0; i < n_ch * n_pixel; ++i) norm += psf[(z * n_ch) * n_pixel + i];
-        if (!(norm > 0.0)) norm = 1.0;
-        for (size_t c = 0; c < n_ch; ++c) {
-            Image kernel(nx, ny, 0.0), mirrored(nx, ny, 0.0);
-            const double* src = psf + ((z * n_ch) + c) * n_pixel;
-            for (size_t y = 0; y < ny; ++y) {
-                for (size_t x = 0; x < nx; ++x) {
-                    const size_t yy = (y + ny - ny / 2) % ny;   // ifftshift
-                    const size_t xx = (x + nx - nx / 2) % nx;
-                    kernel.data[yy * nx + xx] = src[y * nx + x] / norm;
-                    mirrored.data[yy * nx + xx] =
-                            src[(ny - 1 - y) * nx + (nx - 1 - x)] / norm;
-                }
-            }
-            fft2d::fft2(kernel, psf_fft[z * n_ch + c]);
-            fft2d::fft2(mirrored, psf_m_fft[z * n_ch + c]);
-        }
-    }
-
-    // Object initialization: a flat object carrying the measured flux, or the
-    // channel sum shared out over the planes.
-    double total = 0.0;
-    for (size_t i = 0; i < n_ch * n_pixel; ++i) total += data[i];
-
-    std::vector<Image> obj(nz, Image(nx, ny, 0.0));
+    std::vector<double> start(n, total / static_cast<double>(nz * n));
     if (init_from_sum) {
-        for (size_t z = 0; z < nz; ++z)
-            for (size_t c = 0; c < n_ch; ++c)
-                for (size_t p = 0; p < n_pixel; ++p)
-                    obj[z].data[p] += data[c * n_pixel + p] / static_cast<double>(nz);
-    } else {
-        const double flat = total / static_cast<double>(nz * n_pixel);
-        for (auto& o : obj) std::fill(o.data.begin(), o.data.end(), flat);
+        std::fill(start.begin(), start.end(), 0.0);
+        for (size_t i = 0; i < n_ch * n; ++i) start[i % n] += data[i];
+        for (double& v : start) v /= static_cast<double>(nz);
     }
+    std::vector<std::vector<double>> object(nz, start);
 
-    std::vector<CImage> obj_fft(nz), frac_fft(n_ch);
-    Image scratch(nx, ny, 0.0);
-    std::vector<Image> fraction(n_ch, Image(nx, ny, 0.0));
+    const auto focal_counts = [&]() {
+        return std::accumulate(object[nz / 2].begin(), object[nz / 2].end(), 0.0);
+    };
+    const double too_dark = std::numeric_limits<float>::epsilon();
+    const int elements = static_cast<int>(n_ch), planes = static_cast<int>(nz);
+    std::vector<std::vector<cpx>> object_spectrum(nz), ratio_spectrum(n_ch);
+    double counts = focal_counts();
+    int quiet_steps = 0;
 
-    bool pre_flag = true, running = true;
-    for (int k = 1; k <= max_iter && running; ++k) {
-        for (size_t z = 0; z < nz; ++z) fft2d::fft2(obj[z], obj_fft[z]);
+    for (int step = 0; step < max_iter; ++step) {
+#pragma omp parallel for schedule(static)
+        for (int z = 0; z < planes; ++z) object_spectrum[z] = fft.forward(object[z]);
 
-        // forward model, then the data/model ratio
-        for (size_t c = 0; c < n_ch; ++c) {
-            CImage acc(nx, ny, cpx(0.0, 0.0));
-            for (size_t z = 0; z < nz; ++z) {
-                const CImage& h = psf_fft[z * n_ch + c];
-                for (size_t i = 0; i < acc.data.size(); ++i)
-                    acc.data[i] += obj_fft[z].data[i] * h.data[i];
-            }
-            fft2d::ifft2_real(acc, scratch);
-            const double* obs = data + c * n_pixel;
-            for (size_t p = 0; p < n_pixel; ++p)
-                fraction[c].data[p] = (scratch.data[p] < eps) ? 0.0 : obs[p] / scratch.data[p];
-            fft2d::fft2(fraction[c], frac_fft[c]);
+#pragma omp parallel for schedule(static)
+        for (int c = 0; c < elements; ++c) {
+            std::vector<double> ratio = optics.image(object_spectrum, c);
+            const double* measured = data + c * n;
+            for (size_t p = 0; p < n; ++p)
+                ratio[p] = ratio[p] < too_dark ? 0.0 : measured[p] / ratio[p];
+            ratio_spectrum[c] = fft.forward(ratio);
         }
 
-        // correlate the ratio back through each plane's PSFs and update
-        const double focal_before = std::accumulate(
-                obj[nz / 2].data.begin(), obj[nz / 2].data.end(), 0.0);
-
-        for (size_t z = 0; z < nz; ++z) {
-            CImage acc(nx, ny, cpx(0.0, 0.0));
-            for (size_t c = 0; c < n_ch; ++c) {
-                const CImage& hm = psf_m_fft[z * n_ch + c];
-                for (size_t i = 0; i < acc.data.size(); ++i)
-                    acc.data[i] += frac_fft[c].data[i] * hm.data[i];
-            }
-            fft2d::ifft2_real(acc, scratch);
-            for (size_t p = 0; p < n_pixel; ++p) {
-                obj[z].data[p] *= scratch.data[p];
-                if (!(obj[z].data[p] >= 0.0)) obj[z].data[p] = 0.0;
+#pragma omp parallel for schedule(static)
+        for (int z = 0; z < planes; ++z) {
+            const std::vector<double> factor = optics.back(ratio_spectrum, z);
+            for (size_t p = 0; p < n; ++p) {
+                const double value = object[z][p] * factor[p];
+                object[z][p] = value > 0.0 ? value : 0.0;   // also for NaN
             }
         }
 
-        // Adaptive halt: stop once the focal-plane photon count stops moving,
-        // for two consecutive iterations (amd_stop's two flags).
-        if (auto_stop && total > 0.0) {
-            double focal_after = std::accumulate(
-                    obj[nz / 2].data.begin(), obj[nz / 2].data.end(), 0.0);
-            const double d_focal = (focal_after - focal_before) / total;
-            if (std::abs(d_focal) < threshold) {
-                if (!pre_flag) running = false;   // second consecutive quiet step
-                else pre_flag = false;
-            } else {
-                pre_flag = true;
-            }
+        if (auto_stop) {
+            const double before = counts;
+            counts = focal_counts();
+            const bool quiet = std::abs(counts - before) < threshold * total;
+            quiet_steps = quiet ? quiet_steps + 1 : 0;
+            if (quiet_steps == 2) break;
         }
     }
 
-    *out_dim1 = static_cast<int>(nz);
-    *out_dim2 = static_cast<int>(ny);
-    *out_dim3 = static_cast<int>(nx);
-    double* buf = static_cast<double*>(std::malloc(nz * n_pixel * sizeof(double)));
-    if (!buf) throw std::bad_alloc();
+    double* buffer = new_output(nz, ny, nx, output, out_dim1, out_dim2, out_dim3);
     for (size_t z = 0; z < nz; ++z)
-        std::copy(obj[z].data.begin(), obj[z].data.end(), buf + z * n_pixel);
-    *output = buf;
+        std::copy(object[z].begin(), object[z].end(), buffer + z * n);
 }
 
 } // anonymous namespace
@@ -2428,7 +2279,7 @@ const char* const kIsmReconstructionEntry = R"JSON({
   "name": "ism_reconstruction",
   "label": "ISM reconstructions (adaptive pixel reassignment, focus-ISM, s2ISM, SOFISM, Fourier reweighting)",
   "summary": "Reconstructs a super-resolved image from a detector-array (ISM) scan: APR, focus-ISM in-focus/background separation, s2ISM, SOFISM and Fourier reweighting.",
-  "description": "The reconstruction methods of the BrightEyes-ISM family for a SPAD-array scan: adaptive pixel reassignment estimates and applies per-element shift vectors, focus-ISM separates in-focus signal from out-of-focus background using the array's axial sensitivity, s2ISM and SOFISM extend it, and Fourier reweighting equalises the transfer function. Validated against BrightEyes-ISM and s2ISM. Assumes an N x N detector array with known pixel pitch and a scan whose photons carry the array element in the routing channel.",
+  "description": "The reconstruction methods for a SPAD-array scan: adaptive pixel reassignment estimates and applies per-element shift vectors, focus-ISM separates in-focus signal from out-of-focus background using the array's axial sensitivity, s2ISM and SOFISM extend it, and Fourier reweighting equalises the transfer function. Validated against BrightEyes-ISM and s2ISM. Assumes an N x N detector array with known pixel pitch and a scan whose photons carry the array element in the routing channel.",
   "operation_type": "image_analysis",
   "method": "focus_reconstruction",
   "params_schema": {

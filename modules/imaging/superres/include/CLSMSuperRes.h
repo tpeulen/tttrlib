@@ -13,8 +13,7 @@
  *
  *  - Array-detector (ISM) reconstructions: shift-vector estimation by phase
  *    cross-correlation, adaptive pixel reassignment, and focus-ISM background
- *    rejection. Reference: BrightEyes-ISM (APR_lib.py, FocusISM_lib.py);
- *    Castello et al., Nat. Methods 16, 175 (2019) (pixel reassignment);
+ *    rejection. References: Castello et al., Nat. Methods 16, 175 (2019) (pixel reassignment);
  *    Tortarolo et al., Nat. Commun. 13, 7723 (2022) (focus-ISM).
  *
  * License: Same as tttrlib (see LICENSE)
@@ -23,20 +22,13 @@
 #ifndef TTTRLIB_CLSMSUPERRES_H
 #define TTTRLIB_CLSMSUPERRES_H
 
-// Validation: A/B-TESTED 2026-08-17 -- against the VicidominiLab code itself, live from the junk
-//   checkouts (test_clsm_superres_ism_arrays.py, test_clsm_superres_s2ism.py): shift_vectors ==
-//   BrightEyes-ISM APR_lib.ShiftVectors (bit-identical); apr_reconstruction == APR_lib.APR(mode=
-//   'fourier') (identical, 3e-16 -- the same circular Fourier shift; BrightEyes' default 'interp'
-//   spline registration is not offered); focus_reconstruction vs FocusISM_lib.focusISM (corr > 0.98, background fractions
-//   within 0.02, both within 0.05 of the truth); s2ism_reconstruction == s2ISM
-//   max_likelihood_reconstruction (torch, subprocess) to 1e-6 with its max_iter+1 update
-//   count pinned; FRC vs FRC_lib. Benchmarked vs the same packages (benchmarks/bench_vicidomini.py,
-//   check_vicidomini.py, PERF.md): APR 3.8x with identical output, focus-ISM 291x, s2ISM 3.6x
-//   identical. Also: rgc_map/temporal_combine vs the NanoJ-eSRRF transcription
+// Validation: shift vectors, pixel reassignment, focus-ISM, s2ISM, detector_grid and FRC are
+//   written from the cited papers and tested on data with known answers
+//   (test/python/clsm/test_ism_known_answers.py).
+//   A/B-TESTED 2026-08-17 -- rgc_map/temporal_combine vs the NanoJ-eSRRF transcription
 //   (test_clsm_superres_nanoj_ab.py); airy_psf vs scipy.special.j1 (1e-9); temporal_combine vs
 //   numpy (1e-12); SOFISM vs its reference transcription (test_clsm_superres_sofism.py);
-//   detector_grid vs BrightEyes lattices and the vectorial PSF's scalar limit
-//   (test_ism_psf_model.py); vectorial_psf vs BrightEyes-ISM / PyFocus VectorialCartesianPropagator
+//   the vectorial PSF's scalar limit (test_ism_psf_model.py); vectorial_psf vs BrightEyes-ISM / PyFocus VectorialCartesianPropagator
 //   (recorded, NA 1.4, x/y/circular, focus + 400 nm defocus): 5e-5 of peak in focus, 5e-4 defocused,
 //   residual is PyFocus's pupil sampling. test/python/clsm/test_ab_localization_superres_reference.py.
 //   Register: okf/testing/algorithm-validation.md
@@ -296,11 +288,11 @@ public:
     );
 
     // ========================================================================
-    // Image Scanning Microscopy (ISM) - BrightEyes-ISM Algorithms
+    // Image Scanning Microscopy (ISM)
     // ========================================================================
 
     /**
-     * @brief Shift vectors of an array-detector cube (BrightEyes-ISM ShiftVectors)
+     * @brief Shift vectors of an array-detector cube
      *
      * Phase cross-correlates every detector element against a reference element
      * and returns the shift that registers it onto that reference. The images
@@ -329,8 +321,8 @@ public:
      * @brief Adaptive Pixel Reassignment (APR-ISM) reconstruction
      *
      * Estimates a shift vector per detector element (see shift_vectors),
-     * registers every channel image with its vector and sums them. Mirrors
-     * BrightEyes-ISM APR_lib.APR.
+     * registers every channel image with its vector and sums them.
+     * Castello et al., Nat. Methods 16, 175 (2019).
      *
      * @param output (1, ny, nx) reassigned sum; caller owns the memory.
      */
@@ -428,8 +420,8 @@ public:
      * After an APR pass, every pixel's micro-image (its distribution over the
      * detector array) is fitted with two Gaussians sharing the array centre --
      * a narrow in-focus one whose width is calibrated from the fingerprint of a
-     * central patch, and a wider free one for the background. Mirrors
-     * BrightEyes-ISM FocusISM_lib.focusISM / pixel_fit_2.
+     * central patch, and a wider free one for the background.
+     * Tortarolo et al., Nat. Commun. 13, 7723 (2022).
      *
      * @param sigma_bound Lower bound of the background width, in units of the
      *                    in-focus width
