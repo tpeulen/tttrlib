@@ -38,6 +38,378 @@
     }
 }
 
+// The rank filters and the resamplers are made by macros in ImageOps.h, so their
+// docstrings stand here. One text for each family; the two pixel types differ only
+// where the type changes the result.
+%feature("docstring") tttrlib::image_ops::median_filter_f64 "
+Median filter of an image of float64 pixels.
+
+Every pixel becomes the median of the pixels in a window around it. At the border of
+the image the window is filled with the nearest pixels of the image.
+median_filter(image, shape) calls this function: it takes the window by its name and
+gives the result back in the shape of the image.
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D float64 array (rows, columns). With a NaN in the image the
+    result around it is not defined
+* `shape` :
+    the window. 0: the pixel and its 4 direct neighbours ('rhomb3x3'); 1: a square of
+    3 x 3 pixels ('square3x3'); 2: a square of 5 x 5 pixels ('square5x5')
+
+Returns
+-------
+float64 array of rows * columns values, row after row; reshape(src.shape) gives the
+image.
+
+Raises ValueError for an image without pixels and for another value of shape.
+";
+
+%feature("docstring") tttrlib::image_ops::median_filter_u16 "
+Median filter of an image of uint16 pixels.
+
+Every pixel becomes the median of the pixels in a window around it. At the border of
+the image the window is filled with the nearest pixels of the image.
+median_filter(image, shape) calls this function: it takes the window by its name and
+gives the result back in the shape of the image.
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D uint16 array (rows, columns)
+* `shape` :
+    the window. 0: the pixel and its 4 direct neighbours ('rhomb3x3'); 1: a square of
+    3 x 3 pixels ('square3x3'); 2: a square of 5 x 5 pixels ('square5x5')
+
+Returns
+-------
+uint16 array of rows * columns values, row after row; reshape(src.shape) gives the
+image.
+
+Raises ValueError for an image without pixels and for another value of shape.
+";
+
+%feature("docstring") tttrlib::image_ops::min_filter_f64 "
+Minimum filter (erosion) of an image of float64 pixels.
+
+Every pixel becomes the smallest value of the pixels in a window around it. At the
+border of the image the window is filled with the nearest pixels of the image.
+min_filter(image, shape) calls this function: it takes the window by its name and
+gives the result back in the shape of the image.
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D float64 array (rows, columns). With a NaN in the image the
+    result around it is not defined
+* `shape` :
+    the window. 0: the pixel and its 4 direct neighbours ('rhomb3x3'); 1: a square of
+    3 x 3 pixels ('square3x3'); 2: a square of 5 x 5 pixels ('square5x5')
+
+Returns
+-------
+float64 array of rows * columns values, row after row; reshape(src.shape) gives the
+image.
+
+Raises ValueError for an image without pixels and for another value of shape.
+";
+
+%feature("docstring") tttrlib::image_ops::min_filter_u16 "
+Minimum filter (erosion) of an image of uint16 pixels.
+
+Every pixel becomes the smallest value of the pixels in a window around it. At the
+border of the image the window is filled with the nearest pixels of the image.
+min_filter(image, shape) calls this function: it takes the window by its name and
+gives the result back in the shape of the image.
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D uint16 array (rows, columns)
+* `shape` :
+    the window. 0: the pixel and its 4 direct neighbours ('rhomb3x3'); 1: a square of
+    3 x 3 pixels ('square3x3'); 2: a square of 5 x 5 pixels ('square5x5')
+
+Returns
+-------
+uint16 array of rows * columns values, row after row; reshape(src.shape) gives the
+image.
+
+Raises ValueError for an image without pixels and for another value of shape.
+";
+
+%feature("docstring") tttrlib::image_ops::max_filter_f64 "
+Maximum filter (dilation) of an image of float64 pixels.
+
+Every pixel becomes the largest value of the pixels in a window around it. At the
+border of the image the window is filled with the nearest pixels of the image.
+max_filter(image, shape) calls this function: it takes the window by its name and
+gives the result back in the shape of the image.
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D float64 array (rows, columns). With a NaN in the image the
+    result around it is not defined
+* `shape` :
+    the window. 0: the pixel and its 4 direct neighbours ('rhomb3x3'); 1: a square of
+    3 x 3 pixels ('square3x3'); 2: a square of 5 x 5 pixels ('square5x5')
+
+Returns
+-------
+float64 array of rows * columns values, row after row; reshape(src.shape) gives the
+image.
+
+Raises ValueError for an image without pixels and for another value of shape.
+";
+
+%feature("docstring") tttrlib::image_ops::max_filter_u16 "
+Maximum filter (dilation) of an image of uint16 pixels.
+
+Every pixel becomes the largest value of the pixels in a window around it. At the
+border of the image the window is filled with the nearest pixels of the image.
+max_filter(image, shape) calls this function: it takes the window by its name and
+gives the result back in the shape of the image.
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D uint16 array (rows, columns)
+* `shape` :
+    the window. 0: the pixel and its 4 direct neighbours ('rhomb3x3'); 1: a square of
+    3 x 3 pixels ('square3x3'); 2: a square of 5 x 5 pixels ('square5x5')
+
+Returns
+-------
+uint16 array of rows * columns values, row after row; reshape(src.shape) gives the
+image.
+
+Raises ValueError for an image without pixels and for another value of shape.
+";
+
+%feature("docstring") tttrlib::image_ops::midpoint_filter_f64 "
+Midpoint filter of an image of float64 pixels.
+
+Every pixel becomes (smallest + largest) / 2 of the pixels in a window around it. At
+the border of the image the window is filled with the nearest pixels of the image.
+midpoint_filter(image, shape) calls this function: it takes the window by its name
+and gives the result back in the shape of the image.
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D float64 array (rows, columns). With a NaN in the image the
+    result around it is not defined
+* `shape` :
+    the window. 0: the pixel and its 4 direct neighbours ('rhomb3x3'); 1: a square of
+    3 x 3 pixels ('square3x3'); 2: a square of 5 x 5 pixels ('square5x5')
+
+Returns
+-------
+float64 array of rows * columns values, row after row; reshape(src.shape) gives the
+image.
+
+Raises ValueError for an image without pixels and for another value of shape.
+";
+
+%feature("docstring") tttrlib::image_ops::midpoint_filter_u16 "
+Midpoint filter of an image of uint16 pixels.
+
+Every pixel becomes (smallest + largest) / 2 of the pixels in a window around it, cut
+to a whole number. At the border of the image the window is filled with the nearest
+pixels of the image.
+midpoint_filter(image, shape) calls this function: it takes the window by its name
+and gives the result back in the shape of the image.
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D uint16 array (rows, columns)
+* `shape` :
+    the window. 0: the pixel and its 4 direct neighbours ('rhomb3x3'); 1: a square of
+    3 x 3 pixels ('square3x3'); 2: a square of 5 x 5 pixels ('square5x5')
+
+Returns
+-------
+uint16 array of rows * columns values, row after row; reshape(src.shape) gives the
+image.
+
+Raises ValueError for an image without pixels and for another value of shape.
+";
+
+%feature("docstring") tttrlib::image_ops::resize_area_f64 "
+Resize an image of float64 pixels by averaging over areas.
+
+Every pixel of the result is the average of the source pixels that it covers; a
+source pixel that is covered in part counts with that part. Row r of the result
+covers the source rows from r * rows / drows to (r + 1) * rows / drows, and a column
+covers the source columns in the same way. Use it to make an image smaller.
+resize(image, drows, dcols, method='area') calls this function and gives the result
+back in the shape (drows, dcols).
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D float64 array (rows, columns)
+* `drows` :
+    number of rows of the result (pixels), above 0
+* `dcols` :
+    number of columns of the result (pixels), above 0
+
+Returns
+-------
+float64 array of drows * dcols values, row after row; reshape(drows, dcols) gives the
+image.
+
+Raises ValueError for an image without pixels and when drows or dcols is 0 or less.
+";
+
+%feature("docstring") tttrlib::image_ops::resize_area_u16 "
+Resize an image of uint16 pixels by averaging over areas.
+
+Every pixel of the result is the average of the source pixels that it covers; a
+source pixel that is covered in part counts with that part. Row r of the result
+covers the source rows from r * rows / drows to (r + 1) * rows / drows, and a column
+covers the source columns in the same way. Use it to make an image smaller.
+The values are cut to whole numbers. The sum over the source rows is cut after every
+row, so a pixel can be lower than its average by up to one count for every source
+row that it covers.
+resize(image, drows, dcols, method='area') calls this function and gives the result
+back in the shape (drows, dcols).
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D uint16 array (rows, columns)
+* `drows` :
+    number of rows of the result (pixels), above 0
+* `dcols` :
+    number of columns of the result (pixels), above 0
+
+Returns
+-------
+uint16 array of drows * dcols values, row after row; reshape(drows, dcols) gives the
+image.
+
+Raises ValueError for an image without pixels and when drows or dcols is 0 or less.
+";
+
+%feature("docstring") tttrlib::image_ops::resize_bilinear_f64 "
+Resize an image of float64 pixels by linear interpolation.
+
+Every pixel of the result is interpolated between the 2 x 2 source pixels around its
+centre. Along an axis with n source pixels and m pixels of the result, the centre of
+pixel i of the result lies at (i + 0.5) * n / m - 0.5 in source pixels. A centre
+outside the first or the last source pixel takes that pixel.
+resize(image, drows, dcols, method='bilinear') calls this function and gives the
+result back in the shape (drows, dcols).
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D float64 array (rows, columns)
+* `drows` :
+    number of rows of the result (pixels), above 0
+* `dcols` :
+    number of columns of the result (pixels), above 0
+
+Returns
+-------
+float64 array of drows * dcols values, row after row; reshape(drows, dcols) gives the
+image.
+
+Raises ValueError for an image without pixels and when drows or dcols is 0 or less.
+";
+
+%feature("docstring") tttrlib::image_ops::resize_bilinear_u16 "
+Resize an image of uint16 pixels by linear interpolation.
+
+Every pixel of the result is interpolated between the 2 x 2 source pixels around its
+centre. Along an axis with n source pixels and m pixels of the result, the centre of
+pixel i of the result lies at (i + 0.5) * n / m - 0.5 in source pixels. A centre
+outside the first or the last source pixel takes that pixel.
+The values are cut to whole numbers.
+resize(image, drows, dcols, method='bilinear') calls this function and gives the
+result back in the shape (drows, dcols).
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D uint16 array (rows, columns)
+* `drows` :
+    number of rows of the result (pixels), above 0
+* `dcols` :
+    number of columns of the result (pixels), above 0
+
+Returns
+-------
+uint16 array of drows * dcols values, row after row; reshape(drows, dcols) gives the
+image.
+
+Raises ValueError for an image without pixels and when drows or dcols is 0 or less.
+";
+
+%feature("docstring") tttrlib::image_ops::resize_bicubic_f64 "
+Resize an image of float64 pixels by cubic interpolation.
+
+Every pixel of the result is a weighted sum of the 4 x 4 source pixels around its
+centre (Keys kernel, a = -0.5). Along an axis with n source pixels and m pixels of
+the result, the centre of pixel i of the result lies at (i + 0.5) * n / m - 0.5 in
+source pixels. A centre before the second source pixel takes the first pixel, a
+centre after the last source pixel takes the last. Near a sharp edge the result can
+be below the smallest and above the largest value of the source.
+resize(image, drows, dcols, method='bicubic') calls this function and gives the
+result back in the shape (drows, dcols).
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D float64 array (rows, columns)
+* `drows` :
+    number of rows of the result (pixels), above 0
+* `dcols` :
+    number of columns of the result (pixels), above 0
+
+Returns
+-------
+float64 array of drows * dcols values, row after row; reshape(drows, dcols) gives the
+image.
+
+Raises ValueError for an image without pixels and when drows or dcols is 0 or less.
+";
+
+%feature("docstring") tttrlib::image_ops::resize_bicubic_u16 "
+Resize an image of uint16 pixels by cubic interpolation.
+
+Every pixel of the result is a weighted sum of the 4 x 4 source pixels around its
+centre (Keys kernel, a = -0.5). Along an axis with n source pixels and m pixels of
+the result, the centre of pixel i of the result lies at (i + 0.5) * n / m - 0.5 in
+source pixels. A centre before the second source pixel takes the first pixel, a
+centre after the last source pixel takes the last. Near a sharp edge the result can
+be below the smallest and above the largest value of the source.
+The values are cut to whole numbers. A result below 0 or above 65535 does not fit
+into uint16: it is not limited to that range and comes out as a wrong value.
+resize(image, drows, dcols, method='bicubic') calls this function and gives the
+result back in the shape (drows, dcols).
+
+Parameters
+----------
+* `src` :
+    the image, a 2-D uint16 array (rows, columns)
+* `drows` :
+    number of rows of the result (pixels), above 0
+* `dcols` :
+    number of columns of the result (pixels), above 0
+
+Returns
+-------
+uint16 array of drows * dcols values, row after row; reshape(drows, dcols) gives the
+image.
+
+Raises ValueError for an image without pixels and when drows or dcols is 0 or less.
+";
+
 // argument checks, not operations: kept out of the Python surface
 %ignore tttrlib::image_ops::detail::check_dims;
 %ignore tttrlib::image_ops::detail::shape_from_int;
