@@ -41,6 +41,16 @@
 // big-endian format reader needs it. Included below, so this is not an API change.
 
 
+/// @brief The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measurement.
+///
+/// Every TTTR object has one: `header = tttrlib.TTTR("measurement.ptu").header`.
+/// `tttrlib.TTTRHeader(filename, container_type)` reads the header of a file alone (the
+/// container type is a number, 0 for PTU) and `tttrlib.TTTRHeader()` makes an empty header.
+///
+/// First calls: `header.macro_time_resolution` and `header.micro_time_resolution` (seconds,
+/// for every file format), `header.number_of_micro_time_channels`, `header.tag(name)` for
+/// one tag, `header.tags` for all tags and `header.json` for the whole header as a JSON
+/// string. `set_float_tag`, `set_int_tag`, `set_string_tag` and `set_tag` change a tag.
 class TTTRHeader {
 
     friend class TTTR;
@@ -165,10 +175,11 @@ public:
     /// Resolution for the macro time in seconds (e.g. 2.5e-8 for a 40 MHz sync)
     double get_macro_time_resolution();
 
-    /// Resolution for the micro time in nanoseconds
+    /// Resolution for the micro time in seconds (the value of the tag
+    /// MeasDesc_Resolution); -1 if the header has no such tag
     double get_micro_time_resolution();
 
-    /// Set the microtime resolution in nanoseconds
+    /// Set the micro time resolution in seconds (the value of the tag MeasDesc_Resolution)
     void set_micro_time_resolution(double resolution);
 
     /// Set the macro (global) time resolution in seconds
@@ -277,6 +288,19 @@ public:
             bool rewind = true
     );
 
+    /// @brief Reads the description of the measurement of a Photon-HDF5 file into the tags of this header.
+    ///
+    /// Every number and text of the file, but not the photon arrays, becomes a tag with
+    /// the name "group.name": group is the group that holds the value, and a value at
+    /// the root of the file has its name alone. Every element of a short array is a tag
+    /// of its own with its position as index. Three values
+    /// also set what the library works with: `timestamps_specs.timestamps_unit` the
+    /// macro time resolution (seconds), `nanotimes_specs.tcspc_unit` the micro time
+    /// resolution (seconds) and `nanotimes_specs.tcspc_num_bins` the number of micro
+    /// time channels. The container type of the header becomes Photon-HDF5. A file
+    /// that cannot be opened adds no tags; a message goes to the error output.
+    /// @param fn path of the Photon-HDF5 file
+    /// @return 0 when done, -1 when the library was built without Photon-HDF5 support
     int read_photon_hdf5_setup(const char *fn);
 
     /*!

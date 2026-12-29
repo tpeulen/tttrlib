@@ -40,11 +40,38 @@ def data(self):
     return d
 
 def tag(self, name, idx=-1):
+    """Gives one tag of the header as a dict.
+
+    Parameters
+    ----------
+    name : str
+        Name of the tag, for example "MeasDesc_GlobalResolution".
+    idx : int
+        Index of the tag. A tag is found only if its stored index is equal to
+        ``idx``; tags without an index are stored with -1 (the default).
+
+    Returns
+    -------
+    dict
+        The tag with the keys "name", "idx", "value" and "type". An empty dict
+        if the header has no tag with this name and index.
+    """
     import json
     js = self.get_json(name, idx, 0)
     return json.loads(js)
 
 def add_tags(self, header2):
+    """Copies the tags of another header that this header does not have.
+
+    A tag of ``header2`` is added if this header has no tag with the same name
+    and the same index. Tags that this header already has keep their value.
+
+    Parameters
+    ----------
+    header2 : TTTRHeader, str or dict
+        The other header: a TTTRHeader, its JSON string (``header.json``) or
+        the dict made from that string. It needs the key "tags".
+    """
     import json
     if isinstance(header2, str):
         header2_dict = json.loads(header2)
