@@ -460,7 +460,7 @@ target explicitly — by container name or by numeric id:
 .. code-block:: python
 
    data.write("measurement.dat", "PTU")     # by container name
-   data.write("measurement.dat", None, 0)   # by container id (PQ_PTU_CONTAINER)
+   data.write("measurement.dat", None, 0)   # by container id: 0 is PTU
 
 An explicit argument always wins over the extension. The older style of
 setting ``header.tttr_container_type`` (and ``header.tttr_record_type`` to
@@ -470,8 +470,8 @@ works and is the way to select the *record* type:
 .. code-block:: python
 
    header = data.header
-   header.tttr_container_type = 0   # PQ_PTU_CONTAINER
-   header.tttr_record_type = 4      # PQ_RECORD_TYPE_HHT3v2
+   header.tttr_container_type = 0   # PTU
+   header.tttr_record_type = 4      # HydraHarp T3, version 2
    data.write("measurement.ptu")
 
 If the header's record type does not fit the target container, tttrlib

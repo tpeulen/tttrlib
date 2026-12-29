@@ -12,15 +12,22 @@ Installation
      - conda / mamba
    * - Linux
      - x86-64, glibc 2.28 or newer (``manylinux_2_28``)
-     - x86-64 and ARM64 from ``bioconda``
+     - x86-64 and ARM64 from ``bioconda`` (Python 3.10 to 3.13)
    * - macOS
      - Intel and Apple Silicon, macOS 26 or newer
-     - Intel and Apple Silicon from ``bioconda``
+     - Intel and Apple Silicon from ``bioconda`` (Python 3.10 to 3.13)
    * - Windows
      - x86-64
-     - x86-64 from ``tpeulen``
+     - x86-64 from ``tpeulen`` (Python 3.9 to 3.13)
+   * - Browser
+     - Pyodide (Python 3.13, WebAssembly)
+     - none
 
-32-bit systems are not supported. Older macOS versions: use conda.
+32-bit systems are not supported. Older macOS versions and Linux on ARM64: use conda, or
+build from source.
+
+The conda channels hold releases only; the last one is 0.26.2. The pre-release
+``0.27.0a1`` is on PyPI. Inside a conda environment, install it with pip.
 
 pip
 ---
@@ -54,6 +61,33 @@ environment of its own.
 
    mamba activate tttr
 
+On Windows the pre-release is also a conda package, under the label ``rc`` of the channel:
+
+.. code-block:: bash
+
+   mamba create -n tttr -c tpeulen/label/rc -c conda-forge python=3.12 tttrlib
+
+In the browser
+--------------
+
+A WebAssembly build for `Pyodide <https://pyodide.org>`__ (Python 3.13) is on PyPI, with
+the platform tag ``pyemscripten_2025_0_wasm32``:
+
+.. snippet-skip: runs in a browser
+
+.. code-block:: python
+
+   import micropip
+   await micropip.install("tttrlib", pre=True)   # pre=True for a pre-release
+
+Pyodide 0.28 does not know this tag. Give its ``micropip.install`` the address of the
+wheel with the tag ``pyodide_2025_0_wasm32`` instead; the one of the development branch is
+in the release `pyodide-dev
+<https://github.com/Fluorescence-Tools/tttrlib/releases/tag/pyodide-dev>`__ on GitHub.
+
+This build has no HDF5 and no threads: Photon-HDF5 files and tables in HDF5 raise an
+error, and everything runs on one core.
+
 Check the installation
 ----------------------
 
@@ -63,6 +97,13 @@ Check the installation
 
    print(tttrlib.__version__)
    print(tttrlib.TTTR.get_supported_container_names())
+
+The program ``tttr``
+--------------------
+
+The command line program ``tttr`` comes with the bioconda package of a release, from
+0.27.0 on. The pip wheels and the conda package for Windows hold the Python library
+only; there, build the program from source with ``-DBUILD_LIBRARY=ON``.
 
 R, Java, ImageJ and JavaScript
 ------------------------------
@@ -85,14 +126,13 @@ HDF5 development files.
    # macOS
    brew install cmake hdf5
 
-   pip install "swig>=4.1"
-
-SWIG from the Linux distribution is often too old; the one from PyPI is current.
-Then:
+pip installs SWIG and the other build tools by itself. On Windows you need Visual Studio
+2022 with the C++ workload and HDF5, for example from vcpkg
+(``vcpkg install hdf5:x64-windows``). Then:
 
 .. code-block:: bash
 
-   git clone --recursive https://github.com/fluorescence-tools/tttrlib.git
+   git clone https://github.com/fluorescence-tools/tttrlib.git
    cd tttrlib
    pip install .
 
@@ -117,9 +157,9 @@ If something fails
    An older build is still in the environment: ``pip uninstall tttrlib`` until pip
    finds none, then install again.
 
-``Unknown engine`` or SWIG errors during the build
-   ``swig -version`` reports less than 4.1. Install the PyPI package and make sure
-   that ``which swig`` finds that one.
+``Unknown engine`` or SWIG errors during a build with CMake
+   ``swig -version`` reports less than 4.1. SWIG from the Linux distribution is often
+   too old: ``pip install "swig>=4.1"`` and make sure that ``which swig`` finds that one.
 
 HDF5 not found during the build
    Set ``HDF5_ROOT`` to the folder that contains ``include`` and ``lib``.

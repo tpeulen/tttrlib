@@ -275,133 +275,35 @@ Platform build scripts (invoked by the recipes):
 
 ## 📚 Documentation Building
 
-tttrlib uses Sphinx with Doxygen integration for API documentation.
-
-### Install Documentation Dependencies
+The manual is built with Sphinx; Doxygen provides the descriptions of the C++ classes.
+`doc/README.md` describes the layout, the build and the checks. In short, as the CI
+does it:
 
 ```bash
+pip install .                         # tttrlib must be importable
 pip install sphinx sphinx-copybutton sphinx-design sphinxext-opengraph \
     numpydoc nbsphinx matplotlib ipython \
     sphinxcontrib-bibtex sphinx-gallery pydata-sphinx-theme
+cd doc
+mkdir -p _build/api && doxygen
+BUILD_TIER=4 sphinx-build -b html -T -d _build/doctrees . _build/html/stable
+python ../tools/check_docs_pages.py _build/html/stable
+python ../tools/check_docs_coverage.py api-coverage.yml . _build/html/stable
 ```
 
-### Build Documentation
+The build ends without a warning. The scripts of the example gallery are shown, not
+run; `TTTRLIB_DOCS_EXECUTE_EXAMPLES=1` with `TTTRLIB_DATA=/path/to/tttr-data` runs
+them, which takes long. `test/download_test_data.py --output-dir ./tttr-data` fetches
+the data.
 
-**Recommended: Build on Linux (native or Docker)**
+The docstrings of the Python module come from the comments of the C++ headers. After a
+comment changed:
 
 ```bash
-# On Linux (native)
-cd doc
-export BUILD_TIER=2
-export TTTRLIB_DATA=./tttr-data
-python -m sphinx -T -d _build/doctrees -b html . _build/html/stable
-
-# On Windows (use Docker)
-docker run -v "$(pwd):/work" -w /work/doc ubuntu:latest bash -c "
-apt-get update && apt-get install -y python3 python3-pip &&
-pip install sphinx sphinx-copybutton sphinx-design numpydoc &&
-export BUILD_TIER=2 &&
-python3 -m sphinx -T -d _build/doctrees -b html . _build/html/stable
-"
+python tools/update_docstrings.py     # writes ext/documentation.i; needs doxygen
+pip install .
+python tools/check_api_docstrings.py  # every public name has a description, or is on the list
 ```
-
-### Build Tiers
-
-The documentation uses a tiered system for reliability:
-
-| Tier | Description | Status |
-|------|-------------|--------|
-| 0 | Core only (autodoc, autosummary) | ✅ Working |
-| 1 | + Style/UX extensions | ✅ Working |
-| 2 | + numpydoc | ✅ Working |
-| 3 | + Notebooks/plots | ⚠️ Partial (missing gallery setup) |
-| 4 | + Gallery/Citations | ❌ Issues (missing files, citations) |
-
-**Recommended:** Use `BUILD_TIER=2` for reliable builds on Linux
-
-### Documentation Structure
-
-- **Source:** `.rst` files in `doc/`
-- **API Docs:** Generated from C++ headers via Doxygen + doxy2swig
-- **Examples:** Auto-generated from `examples/` directory (when gallery works)
-- **Output:** Built to `doc/_build/html/stable/`
-
-### Documentation Structure
-
-- **Source:** `.rst` files in `doc/`
-- **API Docs:** Generated from C++ headers via Doxygen + doxy2swig
-- **Examples:** Auto-generated from `examples/` directory (when gallery works)
-- **Output:** Built to `doc/_build/html/stable/`
-
-### Known Documentation Issues
-
-1. **Missing include files:** `includes/big_toc_css.rst` and `tune_toc.rst`
-2. **Missing gallery setup:** `image-sg` directive not recognized (sphinx-gallery not properly configured)
-3. **Missing citation references:** BibTeX roles not configured
-4. **Missing tutorial files:** Some referenced documents don't exist
-
-### Test Data for Documentation
-
-**Important:** Test data is NOT shipped with the repository. Download it first:
-
-```bash
-# Download test data from official source
-wget https://peulen.xyz/downloads/tttr-data/tttr-data.zip
-unzip tttr-data.zip
-
-# Then set environment variable
-# Windows
-set TTTRLIB_DATA=./tttr-data
-cd doc
-python -m sphinx -T -d _build/doctrees -b html . _build/html/stable
-
-# Linux/macOS
-export TTTRLIB_DATA=./tttr-data
-cd doc
-python -m sphinx -T -d _build/doctrees -b html . _build/html/stable
-```
-
-**Note:** Test data is large (500MB+) and contains various TTTR file formats for comprehensive testing.
-
-### Troubleshooting Documentation Builds
-
-**Issue: `image-sg` directive not recognized**
-- **Cause:** sphinx-gallery extension is installed but the `image-sg` directive isn't being recognized
-- **Solution 1:** Use `BUILD_TIER=2` or lower to avoid gallery extensions
-- **Solution 2:** Create a custom directive (advanced users)
-- **Solution 3:** Run gallery generation separately then build docs
-
-**Issue: Missing include files**
-- **Cause:** Expected include files don't exist
-- **Solution:** Create empty placeholder files:
-  ```bash
-  mkdir -p doc/includes
-  touch doc/includes/big_toc_css.rst
-  touch doc/includes/tune_toc.rst
-  ```
-
-**Issue: Unknown citation roles**
-- **Cause:** BibTeX extension missing references file
-- **Solution:** Create empty `references.bib` or use `BUILD_TIER=2`
-
-**Issue: Make command not found (Windows)**
-- **Solution:** Use `python -m sphinx` directly as shown above
-
-**Issue: Documentation build fails completely**
-- **Solution:** Start with minimal build and incrementally add complexity:
-  ```bash
-  # Start with core only
-  set BUILD_TIER=0
-  python -m sphinx -T -d _build/doctrees -b html . _build/html/stable
-  
-  # Then try adding style extensions
-  set BUILD_TIER=1
-  python -m sphinx -T -d _build/doctrees -b html . _build/html/stable
-  
-  # Finally add numpydoc
-  set BUILD_TIER=2
-  python -m sphinx -T -d _build/doctrees -b html . _build/html/stable
-  ```
 
 ## 🧪 Testing
 
