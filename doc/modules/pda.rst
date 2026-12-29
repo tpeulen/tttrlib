@@ -310,18 +310,6 @@ Differences from the publications
   `Dynamic PDA`_ shows how to calculate dynamic PDA with a list of species.
 * Time windows start at an event (`Measured matrix`_). A trace that is cut into time
   bins of equal length on a fixed grid gives other windows.
-* ``implementation=tttrlib.PDA_OPTIMIZED`` gives the same matrix as the default, with one
-  exception. For :math:`0 < P(0) < 10^{-15}` it replaces :math:`P_F` by
-  :math:`P_F^{(n)}`, the convolution of :math:`n` copies of :math:`P_F` in both photon
-  numbers, with :math:`n = \lceil \ln P(0) / \ln 10^{-15} \rceil`. Then it sets the
-  element :math:`(0, 0)` to :math:`P(0)` and multiplies all other elements by
-  :math:`(1 - P(0)) / (1 - P_F^{(n)}(0, 0))`. :math:`P_F^{(n)}` is the distribution of
-  the photons of :math:`n` molecules that are in the focus at the same time, each with
-  the distribution :math:`P(F)`. The number of fluorescence photons of the model then
-  follows the convolution of :math:`n` copies of :math:`P(F)`, not :math:`P(F)`: for
-  :math:`n = 2` the model has twice the mean number of photons. A Poisson distribution
-  with a mean above 34.5 photons has :math:`P(0) < 10^{-15}`.
-  ``get_1dhistogram_per_species`` always calculates as the default does.
 
 Species mixtures
 ----------------

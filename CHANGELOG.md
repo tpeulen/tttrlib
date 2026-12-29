@@ -171,6 +171,10 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: `Pda` with `PDA_OPTIMIZED` for bright samples.** When `pF[0]` was above 0 and below 1e-15 (a Poisson
+  distribution of the photon number with a mean above 34.5), the model was that of two or more molecules at a time:
+  its mean was 80.0 photons for a `pF` with the mean 40.0, and the histogram of a species was off by up to 0.08 per
+  bin. `PDA_OPTIMIZED` gives the matrix of `PDA_DEFAULT` for every `pF` now.
 - **Fixed: a background pattern on a time axis longer than the excitation period** (`fit23`, `fit24`, `fit25`). When
   no photon lies after the first period, these fits leave the later channels out. The background pattern was cut
   there and kept only the sum of its first part, so gamma was not the share of the background any more: with a flat

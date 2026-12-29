@@ -25,7 +25,6 @@ build of the branch `r26-docs`. The manual describes these faults where a user m
 
 | where | what happens | seen |
 |---|---|---|
-| `src/Pda.cpp:554-573`, `:262` | with `PDA_OPTIMIZED` and 0 < pF[0] < 1e-15 the model holds twice the photons | mean 79.9995 for 40.0; per-species histogram off by up to 0.081 per bin |
 | `src/Pda.cpp:701-702`, `:741`; `include/Pda3cCore.h:36-37`; `README.md:11` | comments: background "in kHz" (it is counts per window), the output layout, the default callback | text only |
 
 **Hidden Markov models and burst variance** (reported only; repairs wait for the decision on H2MM)

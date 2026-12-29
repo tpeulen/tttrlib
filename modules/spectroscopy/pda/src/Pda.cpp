@@ -431,73 +431,6 @@ static void poisson_0toN_multi(std::vector<double>& return_p,
     }
 }
 
-static void fftdc1D(std::vector<double>& pf1, const std::vector<double>& pf_exp, 
-                    int Nmax, int order) {
-    int fft_size = good_fft_size(Nmax);
-    std::vector<std::complex<double>> dft_a(fft_size, std::complex<double>(0.0, 0.0));
-    
-    for (int i = 0; i <= Nmax; i++) {
-        dft_a[i] = std::complex<double>(pf_exp[i], 0.0);
-    }
-    
-    pocketfft::shape_t shape{(size_t)fft_size};
-    pocketfft::stride_t stride{sizeof(std::complex<double>)};
-    pocketfft::shape_t axes{0};
-    pocketfft::c2c(shape, stride, stride, axes, false, dft_a.data(), dft_a.data(), 1.0);
-    
-    double pw = 1.0 / order;
-    for (int i = 0; i < fft_size; i++) {
-        double r = std::pow(std::abs(dft_a[i]), pw);
-        double phi = pw * std::arg(dft_a[i]);
-        dft_a[i] = std::polar(r, phi);
-    }
-    
-    pocketfft::c2c(shape, stride, stride, axes, true, dft_a.data(), dft_a.data(), 1.0 / fft_size);
-    
-    pf1.resize(Nmax + 1);
-    for (int i = 0; i <= Nmax; i++) {
-        pf1[i] = dft_a[i].real();
-    }
-}
-
-static void fftc2D_AA(std::vector<double>& AxA, const std::vector<double>& A, 
-                      int Nmax, int order) {
-    int fft_size = good_fft_size(Nmax);
-    std::vector<std::complex<double>> dft_A(fft_size * fft_size, std::complex<double>(0.0, 0.0));
-    
-    for (int i = 0; i <= Nmax; i++) {
-        for (int j = 0; j <= Nmax; j++) {
-            dft_A[fft_size * i + j] = std::complex<double>(A[(Nmax + 1) * i + j], 0.0);
-        }
-    }
-    
-    pocketfft::shape_t shape{(size_t)fft_size, (size_t)fft_size};
-    pocketfft::stride_t stride{(ptrdiff_t)(fft_size * sizeof(std::complex<double>)), 
-                               (ptrdiff_t)sizeof(std::complex<double>)};
-    pocketfft::shape_t axes{0, 1};
-    pocketfft::c2c(shape, stride, stride, axes, false, dft_A.data(), dft_A.data(), 1.0);
-    
-    for (int i = 0; i < fft_size * fft_size; i++) {
-        dft_A[i] = std::pow(dft_A[i], (double)order);
-    }
-    
-    pocketfft::c2c(shape, stride, stride, axes, true, dft_A.data(), dft_A.data(), 1.0 / (fft_size * fft_size));
-    
-    AxA.resize((Nmax + 1) * (Nmax + 1));
-    for (int i = 0; i <= Nmax; i++) {
-        for (int j = 0; j <= Nmax; j++) {
-            AxA[(Nmax + 1) * i + j] = dft_A[fft_size * i + j].real();
-        }
-    }
-}
-
-static int pF_conv_order(double p0, double p0_wanted) {
-    if (!(p0 > 0.0) || !(p0 < 1.0)) return 1;
-    const double order = std::ceil(std::log(p0) / std::log(p0_wanted));
-    if (!std::isfinite(order) || order < 1.0) return 1;
-    return (int) std::min(order, 1024.0);
-}
-
 void Pda::S1S2_pF_optimized(
         std::vector<double> &S1S2,
         std::vector<double> &pF,
@@ -550,27 +483,6 @@ void Pda::S1S2_pF_optimized(
         }
     }
 #endif
-
-    double p0 = pF[0];
-    double p0_wanted = 1e-15;
-    int conv_order = pF_conv_order(p0, p0_wanted);
-    
-    if (conv_order > 1) {
-        if (is_verbose()) {
-            std::clog << "-- Applying multi-molecule correction with order: " << conv_order << std::endl;
-        }
-        
-        std::vector<double> FgFr_corrected;
-        fftc2D_AA(FgFr_corrected, FgFr, Nmax, conv_order);
-        
-        double s = (1.0 - pF[0]) / (1.0 - FgFr_corrected[0]);
-        FgFr_corrected[0] = pF[0];
-        for (size_t j = 1; j < matrix_elements; j++) {
-            FgFr_corrected[j] *= s;
-        }
-        
-        FgFr = FgFr_corrected;
-    }
 
     conv_pF(S1S2, FgFr, Nmax, background_ch1, background_ch2);
 }
