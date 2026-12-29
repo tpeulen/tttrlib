@@ -70,20 +70,16 @@ On Windows the pre-release is also a conda package, under the label ``rc`` of th
 In the browser
 --------------
 
-A WebAssembly build for `Pyodide <https://pyodide.org>`__ (Python 3.13) is on PyPI, with
-the platform tag ``pyemscripten_2025_0_wasm32``:
+There is a WebAssembly build for `Pyodide <https://pyodide.org>`__ with Python 3.13. It is
+one wheel under two names:
 
-.. snippet-skip: runs in a browser
-
-.. code-block:: python
-
-   import micropip
-   await micropip.install("tttrlib", pre=True)   # pre=True for a pre-release
-
-Pyodide 0.28 does not know this tag. Give its ``micropip.install`` the address of the
-wheel with the tag ``pyodide_2025_0_wasm32`` instead; the one of the development branch is
-in the release `pyodide-dev
-<https://github.com/Fluorescence-Tools/tttrlib/releases/tag/pyodide-dev>`__ on GitHub.
+* on PyPI with the platform tag ``pyemscripten_2025_0_wasm32``, beside the other wheels of
+  a release;
+* in the release `pyodide-dev
+  <https://github.com/Fluorescence-Tools/tttrlib/releases/tag/pyodide-dev>`__ on GitHub
+  with the tag ``pyodide_2025_0_wasm32``, built from the development branch. This is the
+  name that ``micropip`` of Pyodide 0.28 installs: pass the address of the wheel to
+  ``micropip.install``.
 
 This build has no HDF5 and no threads: Photon-HDF5 files and tables in HDF5 raise an
 error, and everything runs on one core.
