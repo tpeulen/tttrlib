@@ -19,7 +19,7 @@ take the text out with the repair.
 | where | what happens | seen |
 |---|---|---|
 | `DecayStatistics.cpp:184` (with `:106-110`) | the reported P+2S 2I* is lowered by 2·Z_i/W for every channel with photons in one detector only | −0.055 at 3000 photons (69 of 256 channels); the lifetime that fit25 chooses is not affected. Pinned: `test/python/decayfit/test_fit24_parameter_reporting.py` asks for the objective 1.7064816013903084; with the count as the reference of such a channel it is 1.972106601390351 |
-| `modules/spectroscopy/decay/src/DecayFit24.cpp` | γ + A2 > 0.999 sets γ = 0.999, also when held; γ never reaches `fit_corrections`, so r_scatter equals r_experimental and `soft_bifl_scatter_flag` has no effect (no term with an optimum in γ is known: that of `fit25` has none) | 0.3 beside A2 = 0.8 comes back as 0.999; `test_fit24_matches_the_reference` and `decayfit.fit24_two_lifetimes` pin it (2I* 2.41049; 2.14890 with the repair): the repair waits on the branch `old-references` |
+| `DecayFit24.cpp` (`targetf`) | `soft_bifl_scatter_flag` has no effect on `fit24` (the manual says so). The term of `fit25` cannot be taken as it is, because gamma is searched here: tried on the measured decay of `test/data/fit24_parameter_reporting.npz` with all four parameters free | start gamma 0.05: gamma 0.999, 2I* 32.0 for 2.07; start gamma 0: gamma stays 0; pattern scaled to the sum 1: gamma 0 from every start, 2I* 2.18 |
 
 **PDA** (`modules/spectroscopy/pda/`)
 

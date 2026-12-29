@@ -90,6 +90,10 @@ Decay fits
   changed with the number of threads. Repeat fits with these options. The default options were not affected.
 * ``fit24`` **reports the fraction it used.** A second amplitude outside 0 to 0.999 was held at the limit in the
   curve, but came back as it was: -0.018 where the curve used 0. Where an old result is negative, read it as 0.
+* ``fit24``: **the background fraction has its own limits.** :math:`\gamma` was set to 0.999 when
+  :math:`\gamma + A_2` was above 0.999, also when it was held: 0.3 beside :math:`A_2 = 0.8` came back as 0.999.
+  It stays between 0 and 0.999 whatever :math:`A_2` is. ``r_scatter`` is the anisotropy without the background; it
+  was equal to ``r_experimental``. Repeat fits whose :math:`\gamma` came back as 0.999.
 * ``fit26`` **keeps a fraction that is held.** It was searched also when it was held: 0.9 came back as 0.32.
 * **Pile-up correction with empty channels.** ``add_pile_up_to_model`` set the model to 0 where the data had no
   count, and ignored its ``stop`` argument. Repeat fits with pile-up correction of decays that have empty channels.
@@ -120,6 +124,9 @@ Bursts and PDA
 * **The CUSUM burst search finds the bursts.** ``burst_search_cusum_sprt`` with a signal-to-background ratio,
   which it has by default, took nearly the background rate for the rate inside a burst. It missed bursts, and the
   ratio acted the wrong way round. Search again.
+* **PDA of bright samples with** ``PDA_OPTIMIZED``. When the first element of ``pF`` was above 0 and below 1e-15
+  (a Poisson distribution with a mean above 34.5 photons), the model held twice the photons of ``pF`` or more.
+  Repeat such histograms. The default implementation was right.
 * **Burst filter results are arrays with one row per burst**, ``(n, 2)`` with the first and
   last photon. ``TTTR.burst_search`` still returns a flat array: use ``.reshape(-1, 2)``.
 
