@@ -10,8 +10,8 @@
 #   EMSDK_DIR      emsdk, with the emscripten Pyodide needs  (~/opt/emsdk)
 #   PYODIDE_XBUILDENV  the Pyodide cross-build environment    (~/opt/pyodide-xbuildenv)
 #
-# The Pyodide version is pinned to what the web hosts load (chimol's index.html
-# pulls v0.28.0 from the CDN); the emscripten version is not a free choice, it
+# The Pyodide version is pinned to what the web pages load (v0.28.0 from the
+# CDN); the emscripten version is not a free choice, it
 # is whatever that Pyodide release was built with, and is read back from the
 # cross-build environment rather than repeated here.
 #
