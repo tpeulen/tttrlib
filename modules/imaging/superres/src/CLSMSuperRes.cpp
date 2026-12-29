@@ -1912,14 +1912,14 @@ private:
 };
 
 // The transfer functions of all planes and elements. Convolution with the PSF
-// is a product with them; convolution with the mirrored PSF is a product with
-// the complex conjugate. With an even number of pixels the mirrored PSF has its
-// centre one pixel lower, which is one more phase factor.
+// is a product with them. The way back, correlation with the PSF, is a product
+// with the complex conjugate: the exact transpose for even and odd sizes alike,
+// which is what keeps the counts in every step.
 class PlaneOptics {
 public:
     PlaneOptics(const double* psf, size_t planes, size_t elements, const RealFft& fft)
         : planes_(planes), elements_(elements), fft_(fft),
-          transfer_(planes * elements), mirror_(fft.bins())
+          transfer_(planes * elements)
     {
         const size_t n = fft.pixels();
         for (size_t z = 0; z < planes; ++z) {
@@ -1929,13 +1929,6 @@ public:
             for (size_t c = 0; c < elements; ++c)
                 transfer_[z * elements + c] = fft.forward(centred(volume + c * n, scale));
         }
-        for (size_t v = 0; v < fft.H; ++v)
-            for (size_t u = 0; u < fft.half; ++u) {
-                double turns = 0.0;
-                if (fft.H % 2 == 0) turns += static_cast<double>(v) / fft.H;
-                if (fft.W % 2 == 0) turns += static_cast<double>(u) / fft.W;
-                mirror_[v * fft.half + u] = std::polar(1.0, 2.0 * M_PI * turns);
-            }
     }
 
     // What element c sees of the object.
@@ -1955,7 +1948,6 @@ public:
             const std::vector<cpx>& h = transfer_[z * elements_ + c];
             for (size_t k = 0; k < sum.size(); ++k) sum[k] += images[c][k] * std::conj(h[k]);
         }
-        for (size_t k = 0; k < sum.size(); ++k) sum[k] *= mirror_[k];
         return fft_.inverse(sum);
     }
 
@@ -1976,7 +1968,6 @@ private:
     size_t planes_, elements_;
     RealFft fft_;
     std::vector<std::vector<cpx>> transfer_;   // [plane * elements + element]
-    std::vector<cpx> mirror_;
 };
 
 } // namespace

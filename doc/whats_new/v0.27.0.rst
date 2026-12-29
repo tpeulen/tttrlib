@@ -149,6 +149,10 @@ Images
 * **Models of the focus.** The focus of radially polarised light was too narrow (``vectorial_psf``, ``psf_volume``):
   181 nm instead of 241 nm at 520 nm and NA 1.4 in oil. The Gaussian of ``psf_volume`` was four times too short along
   the axis: 115 nm instead of 456 nm.
+* **s2ISM of images with an even width or height.** One step of the iteration was one pixel off along each even
+  axis. The counts were not kept (4 % too many in a 32 x 32 test) and the result fitted the data worse.
+  Reconstruct such images again. Odd sizes do not change.
+* **Focus-ISM finds the best fit in each pixel.** The background fraction was off by up to 0.012.
 * **A scan written as** ``.sm`` keeps its photons only. The format has no markers; they became photons.
 * **The localisation says whether its fit converged.** ``GaussianFitResult.success`` was ``True`` after every
   fit; it is ``False`` when the minimiser did not converge. ``chi2`` is the Poisson deviance per pixel, near 1 when

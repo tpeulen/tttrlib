@@ -34,6 +34,11 @@ by what a user notices, not by time.
   that no state emits were left out of the sum, so the log-likelihood was too high, and the accelerated fit, the
   default of `HMM.optimize` and `HMM.fit`, could end in such a model. BIC then took too many states: in simulations
   of one species in 9 of 20 samples. Repeat fits for which `HMM.gamma(model)[1]` was not 0.
+- **Fixed: s2ISM of images with an even number of pixels.** The ratio of data and model went back into the image one
+  pixel off along each even axis. The total counts were not kept (4 % too many in a 32 x 32 test) and the
+  result fitted the data worse. Images with odd sizes do not change. Reconstruct images with an even width or height again.
+- **Changed: focus-ISM finds the best fit in each pixel.** The coarse search before was off by up to 0.012 in the
+  background fraction.
 - **Fixed: markers are not written into `.sm` files.** The format has none, and each marker came back as a photon of
   the channel with its number.
 - **Fixed: two models of the focus.** In `CLSMSuperRes.vectorial_psf` and `psf_volume`, radial polarisation

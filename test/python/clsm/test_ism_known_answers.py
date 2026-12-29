@@ -102,11 +102,10 @@ def _step_by_sums(data, psf, start, steps):
     ly = (yy[:, None] - yy[None] + ny // 2) % ny      # [to, from]
     lx = (xx[:, None] - xx[None] + nx // 2) % nx
     spread = psf[:, :, ly[:, None, :, None], lx[None, :, None, :]]
-    collect = psf[:, :, ::-1, ::-1][:, :, ly[:, None, :, None], lx[None, :, None, :]]
     obj = start.copy()
     for _ in range(steps):
         model = np.einsum("zcyxab,zab->cyx", spread, obj)
-        obj = obj * np.einsum("zcyxab,cab->zyx", collect, data / model)
+        obj = obj * np.einsum("zcyxab,cyx->zab", spread, data / model)   # the transpose
     return obj
 
 
@@ -123,13 +122,14 @@ def test_s2ism_equals_written_out_sums(shape, from_sum):
     np.testing.assert_allclose(got, _step_by_sums(data, psf, start, 4), rtol=1e-10)
 
 
-def test_s2ism_delta_psf_returns_the_data():
+@pytest.mark.parametrize("ny, nx", [(21, 17), (22, 16), (21, 16)])
+def test_s2ism_delta_psf_returns_the_data(ny, nx):
     # every element sees the object displaced, and one step undoes it
-    truth = 1.0 + _blobs(21, 17)
+    truth = 1.0 + _blobs(ny, nx)
     moves = [(0, 0), (1, -2), (-3, 1)]
-    psf = np.zeros((1, 3, 21, 17))
+    psf = np.zeros((1, 3, ny, nx))
     for c, (dy, dx) in enumerate(moves):
-        psf[0, c, 10 + dy, 8 + dx] = 1.0
+        psf[0, c, ny // 2 + dy, nx // 2 + dx] = 1.0
     data = np.stack([np.roll(truth, m, axis=(0, 1)) for m in moves]) / 3
     for steps in (1, 5):
         got = SR.s2ism_reconstruction(data, psf, max_iter=steps)
@@ -153,9 +153,10 @@ def _seen(obj, psf):
     return np.clip(np.fft.ifft2((np.fft.fft2(obj)[:, None] * transfer).sum(axis=0)).real, 0, None)
 
 
-def test_s2ism_keeps_the_counts_and_separates_two_planes():
-    psf = _two_plane_psf(33)
-    obj = np.full((2, 33, 33), 0.05)
+@pytest.mark.parametrize("n", [32, 33])
+def test_s2ism_keeps_the_counts_and_separates_two_planes(n):
+    psf = _two_plane_psf(n)
+    obj = np.full((2, n, n), 0.05)
     obj[1, 8, 9] = 4000.0     # in focus, on the left
     obj[0, 24, 23] = 4000.0   # out of focus, on the right
     data = _seen(obj, psf)
