@@ -165,18 +165,60 @@ public:
     int n_photons() const;
 
     // ---- configuration ----
+    /// @brief Sets the number of conformational states of the model for `neg_log_likelihood`.
+    ///
+    /// `fit` takes the number as an argument and overwrites this setting.
+    /// @param n number of states (default 2); the parameter vector has 5 n entries
+    ///        for two colours
     void set_n_states(int n) { n_states_ = n; }
+    /// @brief Sets the number of detection colours of the model for `neg_log_likelihood`.
+    ///
+    /// `fit` takes the number as an argument and overwrites this setting.
+    /// @param n number of colours, 2 or 3 (default 2)
     void set_n_colours(int n) { n_colours_ = n; }
+    /// @brief Sets the number of bins of the radial coordinate q for `neg_log_likelihood`.
+    ///
+    /// More bins follow the focus more finely and cost more time. `fit` takes the
+    /// number as an argument and overwrites this setting.
+    /// @param j number of bins of q between 0 and qmax (default 50)
     void set_jmax(int j) { jmax_ = j; }
+    /// @brief Sets the largest radial coordinate q of the model for `neg_log_likelihood`.
+    ///
+    /// q is the distance from the optical axis divided by the beam waist. `fit`
+    /// takes the value as an argument and overwrites this setting.
+    /// @param q upper end of the q axis (beam waists, default 4.0)
     void set_qmax(double q) { qmax_ = q; }
+    /// @brief Sets the time between two photons that ends a burst, for `neg_log_likelihood`.
+    ///
+    /// It must be the threshold the bursts were cut with: it is part of the
+    /// likelihood. `fit` takes the value as an argument and overwrites this setting.
+    /// @param t threshold of the time between photons (milliseconds, default 0.3)
     void set_t_th(double t) { t_th_ = t; }
+    /// @brief Sets the smallest number of photons of a burst, for `neg_log_likelihood`.
+    ///
+    /// It must be the threshold the bursts were selected with: it is part of the
+    /// likelihood. `fit` takes the value as an argument and overwrites this setting.
+    /// @param n smallest photon count of a burst (photons, default 30)
     void set_n_th(double n) { n_th_ = n; }
 
+    /// @brief Gives the number of conformational states of the model.
+    /// @return number of states (default 2); after `fit` the number given to it
     int get_n_states() const { return n_states_; }
+    /// @brief Gives the number of detection colours of the model.
+    /// @return number of colours (default 2); after `fit` the number given to it
     int get_n_colours() const { return n_colours_; }
+    /// @brief Gives the number of bins of the radial coordinate q.
+    /// @return number of bins (default 50); after `fit` the number given to it
     int get_jmax() const { return jmax_; }
+    /// @brief Gives the largest radial coordinate q of the model.
+    /// @return upper end of the q axis (beam waists, default 4.0); after `fit` the
+    ///         value given to it
     double get_qmax() const { return qmax_; }
+    /// @brief Gives the time between two photons that ends a burst.
+    /// @return threshold (milliseconds, default 0.3); after `fit` the value given to it
     double get_t_th() const { return t_th_; }
+    /// @brief Gives the smallest number of photons of a burst.
+    /// @return photon count (photons, default 30); after `fit` the value given to it
     double get_n_th() const { return n_th_; }
 
 private:

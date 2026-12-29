@@ -17,6 +17,34 @@ using json = nlohmann::json;
 }
 #endif
 
+%feature("docstring") tttrlib::BurstFilter::to_json_string "
+Gives the search and background settings of the filter as JSON text (in Python
+also the property json; to_dict() gives a dict).
+
+The bursts and the named channels are not in the text.
+
+Returns
+-------
+JSON text of one object with two keys: burst_parameters with
+min_photons_per_burst (photons), window_size (photons) and window_time
+(seconds), and background_parameters with background_time_window (seconds) and
+background_threshold.
+";
+
+%feature("docstring") tttrlib::BurstFilter::from_json_string "
+Sets the search and background settings of the filter from JSON text as
+to_json_string gives it.
+
+A key that is missing leaves its setting as it is. The bursts that are already
+found do not change: search again to use the settings.
+
+Parameters
+----------
+* `payload` :
+    JSON text of one object with the keys burst_parameters and
+    background_parameters; text that is not JSON raises an error
+";
+
 %extend tttrlib::BurstFilter {
     std::string to_json_string() const {
         return $self->to_json().dump();

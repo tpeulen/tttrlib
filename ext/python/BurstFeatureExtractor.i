@@ -31,6 +31,19 @@ using json = nlohmann::json;
 %ignore tttrlib::BurstFeatureExtractor::channel_indices_;
 #endif
 
+%feature("docstring") tttrlib::BurstFeatureExtractor::to_json_string "
+Gives the whole burst table as JSON text (in Python also the property json;
+to_dict() gives it as a dict).
+
+Returns
+-------
+JSON text of one object with four keys: burst_properties (one row per burst:
+first photon index, last photon index, number of events, duration in seconds,
+count rate in photons per second), channel_photons (for every channel name the
+photons per burst), channel_indices (for every channel name the photon indices
+per burst) and fret_efficiencies (one value per burst).
+";
+
 %include "BurstFeatureExtractor.h"
 
 %extend tttrlib::BurstFeatureExtractor {

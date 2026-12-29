@@ -8,6 +8,30 @@ using json = nlohmann::json;
 // Use shared_ptr for Channel
 %shared_ptr(tttrlib::Channel)
 
+%feature("docstring") tttrlib::Channel::to_json_string "
+Gives the channel as JSON text: its name and its parts.
+
+Returns
+-------
+JSON text of one object with the keys name and components; every component has
+routing_channel (the routing channel number) and microtime_range, the pair
+[first, last] of micro time channels, both of which belong to the range.
+";
+
+%feature("docstring") tttrlib::Channel::from_json_string "
+Sets name and parts of the channel from JSON text as to_json_string gives it.
+
+The parts from before are dropped. A component without microtime_range takes
+microtime_min (default 0) and microtime_max (default 65535).
+
+Parameters
+----------
+* `payload` :
+    JSON text of one object with the key name and, if the channel has parts, the
+    key components; text that is not JSON, or an object without name, raises an
+    error
+";
+
 %extend tttrlib::Channel {
     std::string to_json_string() const {
         return $self->to_json().dump();
