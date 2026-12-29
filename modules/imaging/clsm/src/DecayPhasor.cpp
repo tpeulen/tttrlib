@@ -210,12 +210,15 @@ const char* const kPhasorEntry = R"JSON({
     "properties": {
       "frequency": {
         "type": "number",
-        "title": "Frequency (MHz)"
+        "title": "Frequency (cycles per micro time channel)",
+        "default": -1,
+        "description": "-1 takes the micro time resolution divided by the macro time resolution of the header."
       },
       "minimum_number_of_photons": {
         "type": "integer",
         "title": "Min photons",
-        "default": 30
+        "default": 2,
+        "description": "A pixel needs more photons than this."
       },
       "stack_frames": {
         "type": "boolean",

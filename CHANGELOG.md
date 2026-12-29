@@ -171,6 +171,10 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: the unit of the phasor frequency in the registry, in `help()` and in the log**: cycles per micro time
+  channel; the texts said MHz and GHz. `help(CLSMImage.get_phasor)` says what `minimum_number_of_photons`,
+  `stack_frames` and `correct_irf_offset` do, and `help(CLSMImage.get_decay_irf_offset)` that the offset is the
+  first channel with half of the counts of the fullest one.
 - **Fixed: the registry entry `gaussian_localization`** names the parameters of the fit (`model`, `fit_background`,
   `allow_elliptical`) and its results (`sigma`, `ellipticity`). It described least squares, `min_photons`,
   `max_iter` and two widths, which the fit does not have. `fit_image`, a decay fit, is listed with the decay fits.

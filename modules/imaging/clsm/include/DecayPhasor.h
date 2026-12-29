@@ -51,7 +51,7 @@ public:
      *
      * @param[in] microtimes Vector of microtimes.
      * @param[in] n_microtimes Number of elements in the microtimes vector.
-     * @param[in] frequency The frequency of the phasor.
+     * @param[in] frequency The frequency of the phasor (cycles per micro time channel).
      * @param[in] minimum_number_of_photons Minimum number of photons.
      * @param[in] g_irf G-value of instrument response phasor.
      * @param[in] s_irf S-value of instrument response phasor.
@@ -80,7 +80,7 @@ public:
      * This function computes the phasor (g, s) for bincounted microtimes.
      *
      * @param[in] bincounts Vector of bincounts.
-     * @param[in] frequency The frequency of the phasor.
+     * @param[in] frequency The frequency of the phasor (cycles per micro time channel).
      * @param[in] minimum_number_of_photons Minimum number of photons.
      * @param[in] g_irf G-value of instrument response phasor.
      * @param[in] s_irf S-value of instrument response phasor. Together with

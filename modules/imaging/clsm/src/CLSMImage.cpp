@@ -4027,7 +4027,7 @@ void CLSMImage::get_phasor(
     }
     if (is_verbose()) {
         std::clog << "GET_PHASOR_IMAGE..." << std::endl;
-        std::clog << "-- frequency [GHz]: " << frequency << std::endl;
+        std::clog << "-- frequency [cycles per micro time channel]: " << frequency << std::endl;
         std::clog << "-- stack_frames: " << stack_frames << std::endl;
         std::clog << "-- minimum_number_of_photons: " << minimum_number_of_photons << std::endl;
     }

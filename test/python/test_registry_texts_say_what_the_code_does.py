@@ -71,6 +71,20 @@ class TestLocalization:
         assert any("fit_image" in entry.get("api", []) for entry in entries(operation_type="tcspc_fitting"))
 
 
+class TestPhasor:
+    """The phasor frequency is in cycles per micro time channel."""
+
+    def test_the_unit_of_the_frequency(self):
+        for entry in entries(name="phasor"):
+            frequency = properties(entry)["frequency"]
+            assert "cycles per micro time channel" in frequency["title"]
+            assert "MHz" not in frequency["title"]
+
+    def test_the_default_of_the_photon_limit_is_that_of_get_phasor(self):
+        for entry in entries(name="phasor"):
+            assert properties(entry)["minimum_number_of_photons"]["default"] == 2
+
+
 class TestDecayFits:
     """What `fit23` and `fit24` do with their parameters."""
 

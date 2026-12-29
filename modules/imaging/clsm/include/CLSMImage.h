@@ -1091,8 +1091,9 @@ public:
     /*!
      * \brief Estimate the instrument-response (IRF) offset from the decay rise.
      *
-     * Returns the position of the maximum (the rise) of the aggregate micro-time
-     * decay histogram, converted to a time via microtime_resolution. Subtracting
+     * Returns the position of the rising edge of the micro time histogram of all
+     * photons: the first channel after channel 0 that holds at least half of the
+     * counts of the fullest channel, times microtime_resolution. Subtracting
      * this offset from a mean-arrival-time image yields an IRF-referenced
      * FastLifetime image.
      *
@@ -1122,15 +1123,16 @@ public:
      * @param tttr_data               Pointer to a TTTR object.
      * @param tttr_irf                Pointer to a TTTR object representing the Instrument
      *                                Response Function (IRF) (default is nullptr).
-     * @param frequency               Modulation frequency for phasor computation
-     *                                (default is -1, which means it will be obtained from
-     *                                the TTTR object).
-     * @param minimum_number_of_photons The minimum number of photons in a micro time
-     *                                (only used if frames are not stacked, default is 2).
-     * @param stack_frames            If true, the frames are stacked (default is false).
-     *                                If stack frames is set to true, the mean arrival time
-     *                                is computed using the TTTR indices of all pixels
-     *                                (corresponding to the photon-weighted mean arrival time).
+     * @param frequency               Frequency of the phasor in cycles per micro time
+     *                                channel (default is -1: the micro time resolution
+     *                                divided by the macro time resolution of the header).
+     * @param minimum_number_of_photons A pixel needs more photons than this number,
+     *                                with and without stacked frames (default is 2).
+     * @param stack_frames            If true, the photons of all frames are added and one
+     *                                frame is returned (default is false).
+     * @param correct_irf_offset      If true and tttr_irf is nullptr, the phasor is turned
+     *                                back by the phase of the rising edge of the decay of
+     *                                all photons (get_decay_irf_offset).
      */
     void get_phasor(
         float **output, int *dim1, int *dim2, int *dim3, int *dim4,
