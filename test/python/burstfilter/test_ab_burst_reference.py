@@ -277,13 +277,14 @@ def cusum_sprt_reference(dt_ms, IB, sb_ratio, alpha, beta, min_photons):
     out = []
     kl = cusum(1, N)
     while kl < N:
+        # A burst ends before the start of the next one; without a next one, at the end of
+        # the stream.
         krp = sprt(kl, N)
-        if krp >= N:
-            break
-        kl1 = cusum(krp, N)
+        kl1 = cusum(krp, N) if krp < N else N
         if kl1 >= N:
-            break
-        kr = cusum(kl1 - nd, kl) if kl1 > nd else cusum(0, kl)
+            kr = cusum(N - 1, kl)
+        else:
+            kr = cusum(kl1 - nd, kl) if kl1 > nd else cusum(0, kl)
         if kr >= kl and kr - kl + 1 >= min_photons:
             out.append((kl, kr))
         kl = kl1
@@ -304,6 +305,24 @@ class TestCusumSprtAgainstZhangYang(unittest.TestCase):
                     ref = cusum_sprt_reference(dt_ms, IB_cps / 1e3, sb, alpha, beta, L)
                     np.testing.assert_array_equal(got, ref)
                     self.assertGreater(len(got), 0)
+
+    def test_the_last_burst_of_a_stream_is_found(self):
+        """Three bursts of 100 photons at 100 kHz in a background of 1 kHz, the last one
+        closed by background or by the end of the stream itself."""
+        for tail in (0, 5, 200):
+            for seed in range(5):
+                rng = np.random.default_rng(seed)
+                gaps, truth = [], []
+                for k in range(3):
+                    gaps += [rng.exponential(1e-3, 200), rng.exponential(1e-5, 100)]
+                    first = 300 * k + 200
+                    truth.append((first, first + 99))
+                gaps.append(rng.exponential(1e-3, tail))
+                tttr = make_tttr(np.cumsum(np.round(np.concatenate(gaps) / RES)).astype(np.int64))
+                got = pairs(tttr.burst_search_cusum_sprt(20, 1000.0, 30.0, 0.01, 0.01))
+                with self.subTest(tail=tail, seed=seed):
+                    self.assertEqual(len(got), 3)
+                    self.assertLessEqual(np.abs(got - np.asarray(truth)).max(), 6)
 
     def test_behaviourally_against_pam(self):
         """PAM (Schrimpf et al. 2018; gitlab.com/PAM-PIE/PAM at 7319d15d,

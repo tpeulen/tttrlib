@@ -287,12 +287,12 @@ std::vector<long long> TTTR::burst_search_cusum_sprt(
     
     while (kl < N) {
         size_t krp = sprt(kl, N);
-        if (krp >= N) break;
+        // No start of a further burst (kl1 == N): the end of the stream closes the burst,
+        // and the search for its last photon runs back from the last photon of the stream.
+        size_t kl1 = (krp < N) ? cusum(krp, N) : N;
         
-        size_t kl1 = cusum(krp, N);
-        if (kl1 >= N) break;
-        
-        size_t kr = (kl1 > nd) ? cusum(kl1 - nd, kl) : cusum(0, kl);
+        size_t kr = (kl1 >= N) ? cusum(N - 1, kl)
+                  : (kl1 > nd) ? cusum(kl1 - nd, kl) : cusum(0, kl);
         
         if (kr >= kl) {
             int64_t burst_size = static_cast<int64_t>(kr - kl + 1);

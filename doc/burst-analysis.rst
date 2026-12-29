@@ -379,10 +379,8 @@ cumulative sum that runs backwards from :math:`\mathrm{round}(\ln(1/\alpha) / D)
 before that start reaches :math:`h`. The burst is kept when it has at least
 ``min_photons`` photons.
 
-A burst is returned when the start of the next one is found. In the example file
-with the defaults that start lies 8 to 750 photons after the burst, 36 in the median.
-A burst at the very end of a stream is not returned. The method follows Zhang & Yang
-(2005).
+The last burst has no next one: there the sum runs backwards from the last photon of the
+stream. The method follows Zhang & Yang (2005).
 
 ``kalman``
 ~~~~~~~~~~

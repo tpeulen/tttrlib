@@ -911,6 +911,8 @@ struct Run {
         }
         return j >= sub_base;
     }
+    /// Photons of the subset read so far: all of them once sub_has() was false.
+    inline long long sub_size() const { return sub_base + static_cast<long long>(sub_macro.size()); }
     inline unsigned long long sub_t(long long j) const { return sub_macro[static_cast<size_t>(j - sub_base)]; }
     inline long long sub_index(long long j) const { return sub_full[static_cast<size_t>(j - sub_base)]; }
     void sub_keep_from(long long j) {
@@ -1215,10 +1217,10 @@ struct Run {
             select_to(sub_index(kl));
             sub_keep_from(kl - nd - 2);
             const long long krp = sprt(kl);
-            if (krp == kEnd) break;
-            const long long kl1 = cusum(krp, kEnd);
-            if (kl1 == kEnd) break;
-            const long long kr = (kl1 > nd) ? cusum(kl1 - nd, kl) : cusum(0, kl);
+            // no start of a further burst: the end of the subset closes this one
+            const long long kl1 = krp == kEnd ? kEnd : cusum(krp, kEnd);
+            const long long kr = kl1 == kEnd ? cusum(sub_size() - 1, kl)
+                               : (kl1 > nd) ? cusum(kl1 - nd, kl) : cusum(0, kl);
             if (kr >= kl) {
                 const long long burst_size = kr - kl + 1;
                 if (burst_size >= cfg.cusum_min_photons) queue_search_burst(sub_index(kl), sub_index(kr));
@@ -1252,7 +1254,7 @@ struct Run {
             if (cancel.load()) break;
         }
         while (advance()) {}
-        const long long n_sub = sub_base + static_cast<long long>(sub_macro.size());
+        const long long n_sub = sub_size();
         if (n_sub < m) return;   // the original returns nothing for a subset shorter than m
         if (in_burst) {
             const long long i_stop = n_sub - 1;

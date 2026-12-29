@@ -8,6 +8,8 @@
 * in 0.5 s blocks a live max-tree finds what a search of the whole recording finds,
   in any chunking, the bursts disjoint and counted once.
 """
+import json
+
 import numpy as np
 import pytest
 
@@ -75,6 +77,30 @@ def test_one_block_is_the_registered_search(search, parameters):
     got = pairs(run(make(search, parameters, block=(1e3, 0.0)), photons))
     assert len(ref) > 10
     ref = ref[ref[:, 1] - ref[:, 0] + 1 >= 30]
+    np.testing.assert_array_equal(got, ref)
+
+
+def test_cusum_gives_the_last_burst_in_the_file_the_live_and_the_pipeline_search():
+    """200 photons of background at 1 kHz, 100 at 100 kHz, twice: the stream ends in a burst."""
+    rng = np.random.default_rng(2)
+    gaps = np.concatenate([rng.exponential(1e-3, 200), rng.exponential(1e-5, 100)] * 2)
+    macro = np.cumsum(np.round(gaps / DT)).astype(np.uint64)
+    n = len(macro)
+    photons = macro, np.full(n, 100, np.uint16), np.zeros(n, np.int32)
+    parameters = {"background_cps": 1e3, "signal_to_background_ratio": 30.0, "alpha": 0.01, "beta": 0.01}
+    ref = whole(photons, "cusum_sprt", min_photons=30, **parameters)
+    assert np.abs(ref - [[200, 299], [500, 599]]).max() <= 6
+    live = pairs(run(make("cusum_sprt", parameters, block=(1e3, 0.0)), photons))
+    np.testing.assert_array_equal(live, ref)
+
+    d = tttrlib.TTTR(macro, photons[1], photons[2].astype(np.int8), np.zeros(n, np.int8))
+    d.header.set_macro_time_resolution(DT)
+    result = tttrlib.BurstPipeline(json.dumps({
+        "detectors": [{"name": "green", "chs": [0], "gates": [[0, 500]]}],
+        "search": {"algorithm": "cusum_sprt", "scope": "detectors",
+                   "parameters": {"min_photons": 30, **parameters}},
+        "macro_time_resolution": DT, "micro_time_resolution_ns": MICRO_DT * 1e9})).run(d)
+    got = np.column_stack([result.column_view("first_photon"), result.column_view("last_photon")])
     np.testing.assert_array_equal(got, ref)
 
 

@@ -1315,8 +1315,7 @@ public:
     /// and the rate in a burst (background times the signal to background ratio). A CUSUM
     /// finds where a burst starts, the SPRT finds where the rate is back at the
     /// background, and a CUSUM that runs backwards from the next start places the last
-    /// photon. A burst is stored only when a further start follows it: the last burst of
-    /// a measurement is not in the result.
+    /// photon. For the last burst it runs backwards from the end of the measurement.
     /// @param min_photons smallest number of photons of a burst; smaller bursts are dropped (default 20)
     /// @param background_cps count rate of the background (counts per second). 0 or less
     ///        (default 0.0): the median count rate of blocks of 100 photons is used
