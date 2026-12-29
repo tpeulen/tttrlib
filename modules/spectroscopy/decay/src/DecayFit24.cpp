@@ -31,24 +31,18 @@ void DecayFit24::correct_input(double *x, double *xm, double *corrections, int r
     else if (x[3] > 0.999) xm[3] = 0.999;
     else xm[3] = x[3];
 
-    // gamma is the fraction of the background pattern and has its own limits: it does not
-    // depend on A2, the fraction of the second lifetime.
     if (x[1] < 0.) xm[1] = 0.;        // 0 < gamma < 0.999
-    else if (x[1] > 0.999) xm[1] = 0.999;
+    else if (x[1] > 0.999 - xm[3]) xm[1] = 0.999;
     else xm[1] = x[1];
 
     xm[4] = x[4];
     if (xm[4] < 0.) xm[4] = 0.;        // background > 0
 
-    // The corrections hold gamma: the anisotropy without the background (r) is computed
-    // from it.
-    fit_corrections.set_gamma(xm[1]);
-    fit_corrections.g = corrections[1];
-    fit_corrections.l1 = corrections[2];
-    fit_corrections.l2 = corrections[3];
-
     // anisotropy
     if (return_r) {
+        fit_corrections.g = corrections[1];
+        fit_corrections.l1 = corrections[2];
+        fit_corrections.l2 = corrections[3];
         x[7] = fit_signals.rs();
         x[6] = fit_signals.r();
     }
@@ -141,7 +135,7 @@ double DecayFit24::targetf(double *x, void *pv) {
     if (((DecayFitContext *) pv) != nullptr) ((DecayFitContext *) pv)->iterations++;
     fit_signals.corrections = &fit_corrections;
 
-    double w, xm[5];
+    double w, xm[5], Bgamma;
     DecayFitContext *p = (DecayFitContext *) pv;
 
     const int *expdata = p->counts;
@@ -155,8 +149,10 @@ double DecayFit24::targetf(double *x, void *pv) {
 
     w = decay_objective_score(p->objective, expdata, M, Nchannels, false);
 
-    // No soft-BIFL term: gamma is searched here, and the term of fit25 has no optimum in
-    // gamma. The flag of the setup has no effect on fit24.
+    if (fit_settings.softbifl & (fit_signals.Bexpected > 0.)) {
+        Bgamma = xm[1] * (fit_signals.Sp + fit_signals.Ss);
+        w -= Bgamma * log(fit_signals.Bexpected) - loggammaf(Bgamma + 1.);
+    }
     return w / Nchannels;
 
 }
@@ -175,6 +171,7 @@ double DecayFit24::evaluate(double *x, short *fixed, DecayFitContext *p) {
     fit_signals.corrections = &fit_corrections;
     if (fit_settings.firstcall) init_fact();
     fit_settings.firstcall = 0;
+    fit_settings.softbifl = (x[5] < 0.);
     fit_signals.compute_signal_and_background(p->counts, p->background(), p->n_bins);
     return DecayFit24::targetf(x, p);
 }
@@ -207,6 +204,7 @@ double DecayFit24::fit(double *x, short *fixed, DecayFitContext *p) {
 
     if (fit_settings.firstcall) init_fact();
     fit_settings.firstcall = 0;
+    fit_settings.softbifl = (x[5] < 0.);
 
     const int *expdata = p->counts;
     int Nchannels = p->n_bins;

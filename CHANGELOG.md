@@ -245,12 +245,6 @@ by what a user notices, not by time.
   pattern over 256 channels, a period of 128 channels, 6000 photons and 5 % background, the lifetime came out as
   2.23 ns for 2.00 ns. The part that is kept gets the sum of the whole pattern now, and the result is that of a
   pattern which is 0 after the first period. `fit_nexp` fits an amplitude of the pattern as given and is not changed.
-- **Fixed: `fit24`: the limits of the background fraction gamma, and the anisotropy without the background.** gamma
-  was set to 0.999 when gamma + A2 was above 0.999, also when gamma was held: 0.3 beside A2 = 0.8 came back as
-  0.999. Its limits are 0 and 0.999 now, whatever A2 is. `r_scatter` is the anisotropy of the photons without the
-  share gamma of the background; it was equal to `r_experimental` (0.217 where the photon numbers give -0.006, in a
-  simulation with all background light in the detector VV). `soft_bifl_scatter_flag` has no effect on `fit24`, as
-  before.
 - **Fixed: `fit26` keeps a fraction that is held, and the scale of its two patterns does not matter.** `x1` was
   searched also with the code -1: held at 0.9 it came back as 0.32. `fit` divided each pattern by its sum;
   `evaluate`, `lnprob` and `model_curve` took the patterns as given, so for one decay `lnprob` was -24.0, -78.8 or
