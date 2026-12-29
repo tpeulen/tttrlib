@@ -94,13 +94,36 @@ struct AxisOptions {
     // accept AxisOptions{...} in a default argument, and having two spellings
     // of the same thing in one header invites the next person to use the wrong
     // one.
+    /// @brief Gives options without underflow and overflow bin.
+    ///
+    /// A histogram does not count a value that is below or above such an axis.
+    /// @return AxisOptions with underflow, overflow, circular, growth and closed_upper all False
     static AxisOptions none() {
         AxisOptions o; o.underflow = false; o.overflow = false; return o;
     }
+    /// @brief Gives the default options: an underflow and an overflow bin.
+    ///
+    /// Values below the axis are counted in the underflow bin, values above it in the
+    /// overflow bin. The same as `AxisOptions()`.
+    /// @return AxisOptions with underflow and overflow True, the rest False
     static AxisOptions flow() { return AxisOptions(); }
+    /// @brief Gives the options of a circular axis, as for an angle or a phase.
+    ///
+    /// On a regular, log, sqrt or pow axis a value outside the axis is wrapped around
+    /// onto it: one bin above the last bin is the first bin. On an integer or a
+    /// variable axis every value outside goes to the first bin. There is no underflow
+    /// and no overflow bin.
+    /// @return AxisOptions with circular True, the rest False
     static AxisOptions circular_() {
         AxisOptions o; o.underflow = false; o.overflow = false; o.circular = true; return o;
     }
+    /// @brief Gives the options of an axis that grows with the data.
+    ///
+    /// When a fill brings finite values outside the axis, the histogram replaces the
+    /// axis by a longer one with the same bin width (hi - lo) / n_bins and keeps the
+    /// counts. The longer axis is always a regular axis. There is no underflow and no
+    /// overflow bin.
+    /// @return AxisOptions with growth True, the rest False
     static AxisOptions growing() {
         AxisOptions o; o.underflow = false; o.overflow = false; o.growth = true; return o;
     }
@@ -135,6 +158,17 @@ class Axis {
 public:
     // --- construction -----------------------------------------------------
 
+    /// @brief Makes an axis with bins of equal width.
+    ///
+    /// Bin i holds the values from lo + i * width up to, but not including,
+    /// lo + (i + 1) * width, with width = (hi - lo) / n_bins. The value hi itself is
+    /// above the axis unless `opt.closed_upper` is set.
+    /// @param n_bins number of bins; less than 1 raises a ValueError
+    /// @param lo lower end of the axis (in the unit of the values)
+    /// @param hi upper end of the axis (in the unit of the values)
+    /// @param opt options of the axis; the default has an underflow and an overflow bin
+    /// @param label text that names the axis (default empty)
+    /// @return the axis
     static Axis regular(int n_bins, double lo, double hi,
                         AxisOptions opt = AxisOptions(),
                         std::string label = "") {
@@ -142,6 +176,18 @@ public:
         a.opt_ = opt; a.label_ = std::move(label); a.finish(); return a;
     }
 
+    /// @brief Makes an axis with bins of equal width in log(x).
+    ///
+    /// Every bin spans the same factor (hi / lo) to the power 1 / n_bins: from 1 to
+    /// 1000 with 3 bins the edges are 1, 10, 100, 1000.
+    /// @param n_bins number of bins; less than 1 raises a ValueError
+    /// @param lo lower end of the axis (in the unit of the values); must be above 0,
+    ///        else a ValueError is raised
+    /// @param hi upper end of the axis (in the unit of the values); must be above 0,
+    ///        else a ValueError is raised
+    /// @param opt options of the axis; the default has an underflow and an overflow bin
+    /// @param label text that names the axis (default empty)
+    /// @return the axis
     static Axis log(int n_bins, double lo, double hi,
                     AxisOptions opt = AxisOptions(), std::string label = "") {
         if (!(lo > 0.0) || !(hi > 0.0))
@@ -150,6 +196,16 @@ public:
         a.opt_ = opt; a.label_ = std::move(label); a.finish(); return a;
     }
 
+    /// @brief Makes an axis with bins of equal width in the square root of x.
+    ///
+    /// The bins get wider towards hi. A negative value is below the axis.
+    /// @param n_bins number of bins; less than 1 raises a ValueError
+    /// @param lo lower end of the axis (in the unit of the values); a negative lo
+    ///        raises a ValueError
+    /// @param hi upper end of the axis (in the unit of the values)
+    /// @param opt options of the axis; the default has an underflow and an overflow bin
+    /// @param label text that names the axis (default empty)
+    /// @return the axis
     static Axis sqrt_axis(int n_bins, double lo, double hi,
                           AxisOptions opt = AxisOptions(), std::string label = "") {
         if (lo < 0.0) throw std::invalid_argument("sqrt axis needs non-negative bounds");
@@ -157,6 +213,17 @@ public:
         a.opt_ = opt; a.label_ = std::move(label); a.finish(); return a;
     }
 
+    /// @brief Makes an axis with bins of equal width in x to the power `power`.
+    ///
+    /// The edges are evenly spaced between lo^power and hi^power. lo, hi and power
+    /// are not checked: they must give finite numbers for lo^power and hi^power.
+    /// @param n_bins number of bins; less than 1 raises a ValueError
+    /// @param lo lower end of the axis (in the unit of the values)
+    /// @param hi upper end of the axis (in the unit of the values)
+    /// @param power the exponent; 0.5 gives the bins of `sqrt_axis`, 1 those of `regular`
+    /// @param opt options of the axis; the default has an underflow and an overflow bin
+    /// @param label text that names the axis (default empty)
+    /// @return the axis
     static Axis pow_axis(int n_bins, double lo, double hi, double power,
                          AxisOptions opt = AxisOptions(), std::string label = "") {
         Axis a; a.kind_ = AxisKind::Pow; a.n_ = n_bins; a.lo_ = lo; a.hi_ = hi;
@@ -201,6 +268,12 @@ public:
         a.label_ = std::move(label); a.finish(); return a;
     }
 
+    /// @brief Makes an axis with two bins: bin 0 for False and bin 1 for True.
+    ///
+    /// The value 0 goes to bin 0, every other value to bin 1. The axis has no
+    /// underflow and no overflow bin.
+    /// @param label text that names the axis (default empty)
+    /// @return the axis
     static Axis boolean(std::string label = "") {
         Axis a; a.kind_ = AxisKind::Boolean; a.n_ = 2;
         a.opt_ = AxisOptions::none(); a.label_ = std::move(label);
@@ -209,15 +282,34 @@ public:
 
     // --- description ------------------------------------------------------
 
+    /// @brief Tells how the axis places its bins.
+    /// @return the AxisKind; in Python a number: 0 Regular, 1 Log, 2 Sqrt, 3 Pow,
+    ///         4 Variable, 5 Integer, 6 Category, 7 Boolean (`tttrlib.AxisKind_Regular` ...)
     AxisKind kind() const { return kind_; }
     /// Number of value bins, not counting flow.
     int size() const { return n_; }
     /// Number of stored bins, including flow.
     int extent() const { return n_ + (opt_.underflow ? 1 : 0) + (opt_.overflow ? 1 : 0); }
+    /// @brief Gives the options the axis works with.
+    ///
+    /// They can differ from the options given when the axis was made: a circular axis
+    /// has no underflow and no overflow bin, a category axis no underflow bin and a
+    /// boolean axis neither.
+    /// @return AxisOptions with underflow, overflow, circular, growth and closed_upper
     const AxisOptions& options() const { return opt_; }
+    /// @brief Gives the text that names the axis.
+    /// @return the label (default: empty text)
     const std::string& label() const { return label_; }
+    /// @brief Sets the text that names the axis; bins and counts do not change.
+    /// @param s the label (default of an axis: empty text)
     void set_label(std::string s) { label_ = std::move(s); }
+    /// @brief Gives the lower end of the axis.
+    /// @return lower edge of the first bin (in the unit of the values); 0 for a
+    ///         category axis and a boolean axis
     double lo() const { return lo_; }
+    /// @brief Gives the upper end of the axis.
+    /// @return upper edge of the last bin (in the unit of the values); 0 for a
+    ///         category axis and a boolean axis
     double hi() const { return hi_; }
 
     /// Lower edge of bin i. For Category and Boolean this is the bin number.
@@ -230,6 +322,14 @@ public:
             default: return inverse(t_lo_ + i * t_width_);
         }
     }
+    /// @brief Gives the upper edge of bin i; the edge itself belongs to the next bin.
+    ///
+    /// Only the last bin holds its upper edge, and only with the option `closed_upper`.
+    /// For a category axis this is the value of the category and for a boolean axis
+    /// the bin number, the same as `bin_lower`. i is not checked against the number
+    /// of bins.
+    /// @param i number of the bin, 0 to size() - 1 (flow bins are not counted)
+    /// @return upper edge of the bin (in the unit of the values)
     double bin_upper(int i) const {
         switch (kind_) {
             case AxisKind::Variable: return edges_[i + 1];
@@ -239,6 +339,13 @@ public:
             default: return inverse(t_lo_ + (i + 1) * t_width_);
         }
     }
+    /// @brief Gives the middle of bin i: half the sum of its lower and its upper edge.
+    ///
+    /// This holds for every kind of axis with a width, also for a log axis. For a
+    /// category axis it is the value of the category and for a boolean axis the bin
+    /// number. i is not checked against the number of bins.
+    /// @param i number of the bin, 0 to size() - 1 (flow bins are not counted)
+    /// @return middle of the bin (in the unit of the values)
     double bin_center(int i) const {
         if (kind_ == AxisKind::Category || kind_ == AxisKind::Boolean) return bin_lower(i);
         return 0.5 * (bin_lower(i) + bin_upper(i));
@@ -334,12 +441,28 @@ public:
         for (int i = 0; i < n_; i++) (*out)[i] = bin_lower(i);
         (*out)[n_] = bin_upper(n_ - 1);
     }
+    /// @brief Gives the middle of every bin (in Python also `axis.centers`).
+    ///
+    /// Python gets the two output arguments as the returned numpy array.
+    /// @param out in Python not given: the returned array
+    /// @param n in Python not given: the length of the returned array
+    /// @return in Python a numpy array with size() entries, `bin_center(i)` for every
+    ///         bin (in the unit of the values); flow bins are not in it
     void get_centers(double** out, int* n) const {
         *n = n_;
         *out = static_cast<double*>(std::malloc(std::max(1, n_) * sizeof(double)));
         if (*out == nullptr) return;
         for (int i = 0; i < n_; i++) (*out)[i] = bin_center(i);
     }
+    /// @brief Gives the width of every bin (in Python also `axis.widths`).
+    ///
+    /// Python gets the two output arguments as the returned numpy array. Divide counts
+    /// by these widths to get a density on an axis with bins of unequal width.
+    /// @param out in Python not given: the returned array
+    /// @param n in Python not given: the length of the returned array
+    /// @return in Python a numpy array with size() entries, upper edge minus lower edge
+    ///         of every bin (in the unit of the values); 0 for the bins of a category
+    ///         axis and a boolean axis
     void get_widths(double** out, int* n) const {
         *n = n_;
         *out = static_cast<double*>(std::malloc(std::max(1, n_) * sizeof(double)));
@@ -475,15 +598,32 @@ public:
         reset_storage();
     }
 
+    /// @brief Tells what a bin of the histogram adds up.
+    /// @return the HistStorage; in Python a number: 0 Counts (number of points),
+    ///         1 Weight (sum of the weights and of their squares), 2 Mean (mean of a
+    ///         sample), 3 WeightedMean (weighted mean of a sample)
+    ///         (`tttrlib.HistStorage_Counts` ...)
     HistStorage storage() const { return storage_; }
+    /// @brief Tells whether a bin holds the mean of a sample and not a count.
+    ///
+    /// A profile is filled with the `fill_..._sample` functions, in Python `fill_profile`.
+    /// @return True for the storage Mean or WeightedMean, else False
     bool is_profile() const {
         return storage_ == HistStorage::Mean || storage_ == HistStorage::WeightedMean;
     }
 
     // --- description ------------------------------------------------------
 
+    /// @brief Gives the number of axes of the histogram (in Python also `ndim`).
+    /// @return number of axes; 0 only for a histogram made without axes
     int rank() const { return static_cast<int>(axes_.size()); }
+    /// @brief Gives one axis of the histogram (in Python `axes` gives all of them as a list).
+    /// @param i number of the axis, 0 to rank() - 1; another number raises an error
+    /// @return the Axis; it belongs to the histogram
     const Axis& axis(int i) const { return axes_.at(i); }
+    /// @brief Gives one axis of the histogram (in Python `axes` gives all of them as a list).
+    /// @param i number of the axis, 0 to rank() - 1; another number raises an error
+    /// @return the Axis; it belongs to the histogram
     Axis& axis(int i) { return axes_.at(i); }
     /// Stored size of each axis, flow bins included.
     std::vector<int> shape() const {
@@ -493,6 +633,11 @@ public:
         return s;
     }
     std::size_t size() const { return values_.size(); }
+    /// @brief Tells whether the histogram keeps the sum of the squared weights of every bin.
+    ///
+    /// With it a weighted bin has an error: the square root of that sum. A histogram
+    /// of plain counts does not keep it; there the variance of a bin is its count.
+    /// @return False for the storage Counts (the default), True for Weight, Mean and WeightedMean
     bool tracks_variance() const { return track_variance_; }
 
     const std::vector<double>& values() const { return values_; }
@@ -1110,6 +1255,17 @@ public:
         const int c = flat_of(indices);
         return c < 0 ? 0.0 : values_[c];
     }
+    /// @brief Writes the value of one bin.
+    ///
+    /// Only the value is written; the sum of squared weights of the bin stays as it
+    /// is. A bin that the histogram does not store, as the underflow of an axis
+    /// without underflow bin, is not written and gives no error. In Python a list or
+    /// a numpy array is not taken for `indices` (TypeError): write into the array of
+    /// `view(flow=True)` there, which shares its memory with the histogram unless an
+    /// axis grows.
+    /// @param indices one bin number per axis, 0 to size() - 1 of that axis; -1 means
+    ///        its underflow bin and size() its overflow bin
+    /// @param v the value of the bin
     void set_at(const int* indices, double v) {
         const int c = flat_of(indices);
         if (c >= 0) values_[c] = v;
