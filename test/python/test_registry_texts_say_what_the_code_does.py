@@ -32,6 +32,21 @@ def properties(entry):
     return schema["properties"]
 
 
+class TestPda:
+    """The background of PDA is a mean number of photons in a time window, not a count rate."""
+
+    def test_the_background_of_the_histogram(self):
+        for entry in entries(operation_type="pda_histogram_computation"):
+            for key in ("background_ch1", "background_ch2"):
+                assert properties(entry)[key]["unit"] == "photons"
+                assert "time window" in properties(entry)[key]["description"]
+
+    def test_the_background_of_the_burst_likelihood(self):
+        for entry in entries(operation_type="pda_burst_likelihood"):
+            text = properties(entry)["background"]["description"]
+            assert "kHz" not in text and "number of background photons" in text
+
+
 class TestDecayFits:
     """What `fit23` and `fit24` do with their parameters."""
 

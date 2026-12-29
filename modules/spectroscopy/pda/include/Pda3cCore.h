@@ -33,8 +33,8 @@ namespace tttrlib {
  *        (typically from numpy.polynomial.hermite.hermgauss)
  * \param K number of dimensions (typically 3 for 3-colour)
  * \param truncate drop nodes with weight below this (0 to keep all)
- * \return flat array: first M*K entries are the points (row-major),
- *         next M entries are the normalized weights
+ * \return flat array of M rows with K + 1 entries: the K coordinates of a
+ *         point, then its normalized weight
  */
 std::vector<double> gauss_hermite_grid(
     const std::vector<double>& means,

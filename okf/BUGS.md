@@ -23,7 +23,6 @@ build of the branch `r26-docs`. The manual describes these faults where a user m
 
 | where | what happens | seen |
 |---|---|---|
-| `src/Pda.cpp:701-702`, `:741`; `include/Pda3cCore.h:36-37`; `README.md:11` | comments: background "in kHz" (it is counts per window), the output layout, the default callback | text only |
 
 **Hidden Markov models and burst variance** (reported only; repairs wait for the decision on H2MM)
 

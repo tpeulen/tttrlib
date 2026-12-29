@@ -171,6 +171,9 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: the unit of the background of PDA in the registry**: the mean number of background photons in a time
+  window or burst, not a rate in kHz. `help(tttrlib.gauss_hermite_grid)` gives the layout of the result (rows of K
+  coordinates and one weight).
 - **Fixed: the comments on the lag axis of `Correlator`** describe the axis that is computed (for 3 cascades of 10
   bins: 0, 1, ..., 10, 12, ..., 30, 32, 36, ..., 68).
 - **Fixed: `help(tttrlib.SimIntegrator)`: `dt` is in milliseconds**, the unit of the macro time, as the simulator

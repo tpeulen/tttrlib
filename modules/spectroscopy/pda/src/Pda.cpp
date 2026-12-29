@@ -610,8 +610,10 @@ bool register_pda_descriptors() {
             "n_min": {"type": "integer", "default": 20, "minimum": 1,
                       "description": "Smallest burst size entering the histogram."},
             "skip_zero_photon": {"type": "boolean", "default": true},
-            "background_ch1": {"type": "number", "default": 0.0, "unit": "kHz"},
-            "background_ch2": {"type": "number", "default": 0.0, "unit": "kHz"}
+            "background_ch1": {"type": "number", "default": 0.0, "unit": "photons",
+                               "description": "Mean number of background photons of channel 1 in a time window."},
+            "background_ch2": {"type": "number", "default": 0.0, "unit": "photons",
+                               "description": "Mean number of background photons of channel 2 in a time window."}
           }
         })JSON";
         d.inputs_json = R"JSON({
@@ -650,7 +652,7 @@ bool register_pda_descriptors() {
           "properties": {
             "n_channels": {"type": "integer", "default": 3, "minimum": 2},
             "background": {"type": "array", "items": {"type": "number"},
-                           "description": "Per-channel background rate, kHz."}
+                           "description": "Mean number of background photons per channel in a burst."}
           }
         })JSON";
         d.inputs_json = R"JSON({
