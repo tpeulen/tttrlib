@@ -171,6 +171,9 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: `SimRandomV.seed` gives the numbers of the seed, whatever was drawn before.** `draw()` computes two sets
+  of normals and keeps the second. After an odd number of calls the first `draw()` after `seed()` returned the set
+  of the old seed.
 - **Fixed: `StreamingPhasor` with weights.** g and s were the sums of weight x cos and weight x sin divided by the
   number of photons. They are divided by the sum of the weights now, so a photon of the weight 2 counts like two
   photons. With weights that add up to 0, g and s are 0. Photons of the weight 1, the default, give what they gave.

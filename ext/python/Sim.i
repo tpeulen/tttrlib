@@ -107,10 +107,9 @@
 Seeds all lanes from one number: lane k gets the key base + k x 0x85EBCA6B (see seed_lane).
 
 Call it before the first draw(): a generator that was never seeded does not give
-random numbers. The same base gives the same numbers. draw() computes two sets of
-normals and keeps the second for its next call; seed() does not drop a set that is
-kept. So after an odd number of draw() calls, the first draw() after seed() still
-gives numbers of the old seed.
+random numbers. The same base gives the same numbers, whatever was drawn before:
+draw() computes two sets of normals and keeps the second for its next call, and
+seed() drops a set that is kept.
 
 Parameters
 ----------
