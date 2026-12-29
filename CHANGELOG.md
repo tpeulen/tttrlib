@@ -108,11 +108,12 @@ a later one changed or removed.
   without a signature, such as the SPC variants among each other, are read as asked, as before. The sizes in a
   damaged HT3 header are held against the size of the file.
 - **Fixed: a program that ended while it wrote a `.pto` file could damage what was stored before**
-  (ptolib v0.3.2-38). Names, tags and moved objects were overwritten or freed before the new index was in
+  (ptolib v0.3.2-52). Names, tags and moved objects were overwritten or freed before the new index was in
   place; after a crash, or for a program that opened the file at that moment, objects had lost their tags
   or were gone. The stored state now stays complete until the next one is, and opening a file for reading
-  returns one state while another program writes. What `update()` replaces in place is the exception, and
-  a loss of power is not covered.
+  returns one state while another program writes. A write that the system cut at a block of 4096 bytes when
+  the program was killed could also leave a file that did not open. What `update()` replaces in place is the
+  exception, and a loss of power is not covered.
 - **Fixed: on Windows nothing kept two writers apart** (`PtoWriteLock`). Without `fcntl` the lock did
   nothing, so two programs could write one `.pto` file at the same time and the last one won. A second
   writer is now refused there too, and told which process has the file.

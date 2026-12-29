@@ -1778,7 +1778,7 @@ inline void apply_fun2(int f, T* __restrict a, const T* __restrict b, std::size_
         std::size_t k = 0;                                                                \
         for (; k + 64 <= len; k += 64) w[k >> 6] = Bytes::pack64(src + k);                \
         if (k < len) {                                                                    \
-            unsigned char tail[64];                                                       \
+            alignas(64) unsigned char tail[64];                                           \
             std::memset(tail, 0, sizeof(tail));                                           \
             std::memcpy(tail, src + k, len - k);                                          \
             w[k >> 6] = Bytes::pack64(tail);                                              \
@@ -6559,6 +6559,26 @@ const std::uint64_t kMinVoid = 2;
  */
 const std::uint64_t kPayloadAlign = 8;
 
+/*!
+ * \brief A write that stays inside one block of this size is made as a whole,
+ *        also when the program is killed.
+ *
+ * One that goes on in the next block may end at the boundary: glibc's stdio
+ * hands it to the system in two parts, and Linux may stop a single write()
+ * between two pages (it does on tmpfs). So the few octets that decide how the
+ * file is read -- an element's header, a Data Size -- never cross one.
+ */
+const std::uint64_t kWriteBlock = 4096;
+
+/// The longest header of a Void: its ID and a Data Size of eight octets.
+const std::uint64_t kVoidHeader = 9;
+
+/// Octets from `at` to the end of its block.
+std::uint64_t left_in_block(std::uint64_t at) { return kWriteBlock - at % kWriteBlock; }
+
+/// Longer object headers may cross a block: keeping them in one costs too much.
+const std::uint64_t kHeaderInBlock = 1024;
+
 /// Bytes of padding that put `at` on a \ref kPayloadAlign boundary, never
 /// leaving a gap of one octet -- which is the one size a Void cannot be.
 std::uint64_t align_pad(std::uint64_t at) {
@@ -6799,6 +6819,7 @@ public:
 
     bool open(const std::string& path, const char* mode) {
         close();
+        reading_ = std::strcmp(mode, "rb") == 0;
         // open_file, not fopen: a container may live under a path the active
         // Windows code page cannot name, and reading one must not depend on
         // what the machine is set to.
@@ -6819,6 +6840,7 @@ public:
      */
     bool open_exclusive(const std::string& path, bool create, LockResult* why) {
         close();
+        reading_ = false;
         *why = kLockTaken;
 #ifdef _WIN32
         const int flags = _O_RDWR | _O_BINARY | (create ? (_O_CREAT) : 0);
@@ -6906,6 +6928,17 @@ public:
     }
     std::uint64_t tell() { return static_cast<std::uint64_t>(ftell64(f_)); }
     std::uint64_t length() {
+        // Asked once per element. Seeking to the end drops the buffer, and a
+        // reader has to be faster than the commits of a busy writer.
+        if (reading_) {
+#ifdef _WIN32
+            const std::int64_t n = ::_filelengthi64(::_fileno(f_));
+            if (n >= 0) return static_cast<std::uint64_t>(n);
+#else
+            struct stat st;
+            if (::fstat(::fileno(f_), &st) == 0) return static_cast<std::uint64_t>(st.st_size);
+#endif
+        }
         const std::uint64_t here = tell();
         std::fseek(f_, 0, SEEK_END);
         const std::uint64_t n = tell();
@@ -6941,6 +6974,7 @@ private:
 
     std::FILE* f_ = nullptr;
     bool locked_ = false;
+    bool reading_ = false;   ///< opened "rb": nothing of ours waits in the buffer
 };
 }  // namespace detail
 
@@ -7018,6 +7052,8 @@ struct File::Impl {
     std::uint64_t seg_data = 0;        ///< first byte of Segment's data
     std::uint64_t seg_size_at = 0;     ///< where Segment's size VINT lives
     std::uint64_t seg_bytes = 0;       ///< Segment's data length
+    /// Where the Segment ends for a reader, until the next \ref patch_segment_size.
+    std::uint64_t seen_end = 0;
     std::uint64_t head_at[2] = {0, 0}; ///< the two SeekHead element offsets
     std::uint64_t head_total = 0;      ///< bytes each SeekHead element occupies
     /// The payload each index slot was reserved with. This writer reserves
@@ -7070,7 +7106,8 @@ struct File::Impl {
     /// they are until the next index is in place: a session that dies before
     /// falls back to them, and a reader that opens the file now reads them.
     std::set<std::uint64_t> live_at;
-    /// Space given up since the last commit that the live index still names.
+    /// Space the next commit frees: given up since the last one, but the live
+    /// index still names it, or left behind by a session that died.
     std::vector<std::pair<std::uint64_t, std::uint64_t> > retired;
 
     /// Whether a payload is padded onto a \ref kPayloadAlign boundary. Always,
@@ -7117,7 +7154,7 @@ struct File::Impl {
         // The Void goes in the file as well as in the list: an element left
         // lying there would be found again by the next open, and if it still
         // carried its uid it would be found TWICE.
-        write_void(off, bytes);
+        hole_start(off, off + bytes, true, true);
         freelist.push_back(std::make_pair(off, bytes));
         coalesce();
     }
@@ -7139,11 +7176,14 @@ struct File::Impl {
         for (std::size_t i = 0; i < slots.size(); i++) live_at.insert(slots[i].elem_at);
     }
 
+    /// Holes side by side are one, but none reaches over the Segment's end: a
+    /// reader refuses an element that does.
     void coalesce() {
         std::sort(freelist.begin(), freelist.end());
         std::vector<std::pair<std::uint64_t, std::uint64_t> > out;
         for (std::size_t i = 0; i < freelist.size(); i++) {
-            if (!out.empty() && out.back().first + out.back().second == freelist[i].first)
+            if (!out.empty() && out.back().first + out.back().second == freelist[i].first &&
+                freelist[i].first != seen_end)
                 out.back().second += freelist[i].second;
             else
                 out.push_back(freelist[i]);
@@ -7152,85 +7192,155 @@ struct File::Impl {
     }
 
     /*!
-     * \brief Take the first `bytes` of a hole.
+     * \brief Where the usable part of a hole begins; with `write`, make that part one Void.
      *
      * The file can be walked at every moment, by a reader now and by the next
-     * session if this one dies here. So the hole becomes one Void first (it may
-     * be several elements side by side), and whatever is written further inside
-     * is hidden by that header until the caller writes over it, with an element
-     * that starts there.
-     */
-    void carve(std::size_t i, std::uint64_t bytes) {
-        write_void(freelist[i].first, freelist[i].second, false);
-        if (freelist[i].second == bytes) {
-            freelist.erase(freelist.begin() + i);
-            return;
-        }
-        freelist[i].first += bytes;
-        freelist[i].second -= bytes;
-        write_void(freelist[i].first, freelist[i].second);
-    }
-
-    /*!
-     * \brief A run of `bytes` for a whole element.
+     * session if this one dies here. A hole may be several elements side by
+     * side; one header written over the first makes them one Void, and what is
+     * then written further inside is hidden until that header changes.
      *
-     * Reuses a hole where one fits -- exactly, or with room left for a Void --
-     * and grows the Segment otherwise.
+     * That write must not cross a block, \see kWriteBlock. Where the first header
+     * lies too close to the end of one, the element there becomes a short Void
+     * that stays, and the usable part begins behind it. It takes writes of one
+     * octet: the second octet of its ID becomes the size of the short Void, so
+     * nobody knows the element and readers step over it; the Void behind is
+     * written inside it; then the first octet of the ID becomes a Void's.
+     * \ref padding keeps new elements away from such places; older files have
+     * them.
      *
-     * Carving the front of a hole leaves a remainder that MUST be given its own
-     * Void header before this returns. The hole is one Void covering the whole
-     * span, and the caller is about to write its element over that header; the
-     * remainder would then be the tail of the old element's bytes with nothing
-     * saying so, and the next reader walking the Segment parses whatever
-     * happens to be there. It reads as "an element could not be read" at an
-     * offset in the middle of a healthy file, which is the *reader* reporting
-     * damage that the writer did.
+     * \param zeros_too overwrite what is in it, \see write_void.
+     * \return `end` if nothing of the hole can be used.
      */
-    std::uint64_t allocate(std::uint64_t bytes) {
-        for (std::size_t i = 0; i < freelist.size(); i++) {
-            const std::uint64_t have = freelist[i].second;
-            if (have != bytes && have < bytes + kMinVoid) continue;
-            const std::uint64_t at = freelist[i].first;
-            carve(i, bytes);
-            return at;
+    std::uint64_t hole_start(std::uint64_t at, std::uint64_t end, bool write, bool zeros_too = false) {
+        while (at < end && left_in_block(at) < kVoidHeader) {
+            bool is_void = false;
+            const std::uint64_t total = free_element(at, end, &is_void);
+            if (total == 0) return end;
+            // Not shorter than the header it replaces, and past the boundary.
+            const std::uint64_t skip = total < 32 ? total : 16;
+            const unsigned char id = static_cast<unsigned char>(kVoid);
+            const unsigned char size = static_cast<unsigned char>(0x80 | (skip - kMinVoid));
+            if (write && ((!is_void && !f.at(at + 1, &size, 1)) ||
+                          !write_void(at + skip, total - skip, false) ||
+                          !(is_void ? f.at(at + 1, &size, 1) : f.at(at, &id, 1))))
+                return end;
+            at += skip;
         }
-        const std::uint64_t at = seg_data + seg_bytes;
-        seg_bytes += bytes;
+        if (write && at < end && !write_void(at, end - at, zeros_too)) return end;
         return at;
     }
 
+    /// Octets of the element at `at`, or 0 if none begins there that ends by
+    /// `end`, or one that no free run holds: a Void, or an ID of four octets.
+    std::uint64_t free_element(std::uint64_t at, std::uint64_t end, bool* is_void);
+
+    /// Room for one element: in a hole, or at the end of the Segment.
+    struct Room {
+        std::uint64_t at = 0;     ///< where it begins, padding included
+        std::uint64_t pad = 0;    ///< octets of Void in front of the element
+        std::uint64_t rest = 0;   ///< octets of the hole that stay free behind it
+        bool hole = false;        ///< a reader sees it; \see lay
+    };
+
     /*!
-     * \brief \see allocate, for an element whose payload must land on a boundary.
+     * \brief Octets of Void to put at `at`, in front of an element.
+     *
+     * They bring the payload of an object onto its boundary, and they keep the
+     * header inside one block (\see kWriteBlock): of an object all of it, because an
+     * update in place rewrites its sizes together; of other elements what a
+     * Void needs when they are freed.
+     *
+     * \param before_payload octets of an object's header; 0 for other elements.
+     */
+    std::uint64_t padding(std::uint64_t at, std::uint64_t before_payload) const {
+        if (!align_payloads) return 0;
+        const std::uint64_t together =
+                before_payload == 0 || before_payload > kHeaderInBlock ? kVoidHeader : before_payload;
+        std::uint64_t pad = before_payload == 0 ? 0 : align_pad(at + before_payload);
+        if (left_in_block(at + pad) >= together) return pad;
+        pad = left_in_block(at);
+        if (before_payload == 0) return pad < kMinVoid ? kMinVoid : pad;
+        pad += align_pad(at + pad + before_payload);
+        return pad < kMinVoid ? pad + kPayloadAlign : pad;
+    }
+
+    /*!
+     * \brief Room for `bytes`: a hole that fits, exactly or with room left for a
+     *        Void, or the end of the Segment, which grows.
      *
      * The padding cannot be decided before the address is, and the address
      * cannot be chosen without knowing the padding -- a hole big enough for the
      * element may not be big enough once its own alignment is paid for. So the
-     * two are worked out together, per candidate, and exactly `*pad + bytes` is
-     * claimed. Over-allocating a boundary's worth and giving the remainder back
-     * as slack was the first attempt; it left every object trailing up to
-     * sixteen bytes of Void that nothing ever wanted.
-     *
-     * \param align false packs it tight and leaves the payload wherever the
-     *        header ends. \see File::compact.
+     * two are worked out together, per candidate, and exactly `pad + bytes` is
+     * claimed.
      */
-    std::uint64_t allocate_aligned(std::uint64_t bytes, std::uint64_t before_payload,
-                                   bool align, std::uint64_t* pad) {
-        *pad = 0;
-        if (!align) return allocate(bytes);
+    Room allocate(std::uint64_t bytes, std::uint64_t before_payload = 0) {
+        Room r;
         for (std::size_t i = 0; i < freelist.size(); i++) {
-            const std::uint64_t at = freelist[i].first;
-            const std::uint64_t p = align_pad(at + before_payload);
-            const std::uint64_t need = p + bytes;
-            const std::uint64_t have = freelist[i].second;
+            const std::uint64_t from = freelist[i].first, end = from + freelist[i].second;
+            const std::uint64_t at = hole_start(from, end, false);
+            const std::uint64_t pad = padding(at, before_payload), need = pad + bytes;
+            const std::uint64_t have = end - at;
             if (have != need && have < need + kMinVoid) continue;
-            carve(i, need);
-            *pad = p;
-            return at;
+            if (hole_start(from, end, true) != at) continue;
+            r.at = at;
+            r.pad = pad;
+            r.rest = have - need;
+            r.hole = true;
+            freelist.erase(freelist.begin() + i);
+            if (r.rest != 0) freelist.insert(freelist.begin() + i, std::make_pair(at + need, r.rest));
+            if (at != from) freelist.insert(freelist.begin() + i, std::make_pair(from, at - from));
+            return r;
         }
-        const std::uint64_t at = seg_data + seg_bytes;
-        *pad = align_pad(at + before_payload);
-        seg_bytes += *pad + bytes;
-        return at;
+        r.at = seg_data + seg_bytes;
+        r.pad = padding(r.at, before_payload);
+        seg_bytes += r.pad + bytes;
+        return r;
+    }
+
+    /*!
+     * \brief Write an element into its room, so that it is there or not there.
+     *
+     * In a hole a reader sees one Void until the element is complete: what lies
+     * behind the header of that Void is written first, and the octets the
+     * header took last, in one write. What stays free behind the element gets a
+     * header of its own before that; without one the next walk would read old
+     * bytes there and report damage in a healthy file.
+     *
+     * At the end of the Segment nobody looks before the Segment's size says so.
+     *
+     * \param e the element, or what comes before its payload.
+     * \param payload octets `emit` writes behind `e`.
+     * \param reserve octets behind them to keep as a Void, part of the room.
+     */
+    bool lay(const Room& r, const Buf& e, std::uint64_t payload = 0, std::uint64_t reserve = 0,
+             const std::function<bool(FileHandle&)>& emit = nullptr) {
+        Buf b;
+        if (r.pad != 0 && !put_void(b, r.pad)) return false;
+        b.raw(e.b.data(), e.b.size());
+        const std::uint64_t end = r.at + b.b.size() + payload;
+        if (r.hole) {
+            const std::uint64_t rest_at = end + reserve;
+            // Behind an element shorter than the old header: in the same write.
+            const bool together = rest_at < r.at + kVoidHeader;
+            if (r.rest != 0 && !(together ? put_void(b, r.rest, false) : write_void(rest_at, r.rest, false)))
+                return false;
+            if (reserve != 0 && !write_void(end, reserve)) return false;
+        }
+        const std::size_t last =
+                r.hole ? static_cast<std::size_t>(std::min<std::uint64_t>(kVoidHeader, b.b.size())) : 0;
+        if (!f.at(r.at + last, b.b.data() + last, b.b.size() - last)) return false;
+        if (emit && !emit(f)) return false;
+        if (!r.hole) return reserve == 0 || write_void(end, reserve);
+        return f.at(r.at, b.b.data(), last);
+    }
+
+    /// Room that was not filled after all. In a hole nothing of the attempt
+    /// shows; at the end the next commit must not find a gap.
+    void give_back(const Room& r, std::uint64_t bytes) {
+        if (!r.hole) write_void(r.at, r.pad + bytes);
+        freelist.push_back(std::make_pair(r.at, r.pad + bytes));
+        coalesce();
     }
 
     /// Payload octets of a Void that must occupy exactly `total` bytes. A wider
@@ -7249,8 +7359,19 @@ struct File::Impl {
     bool write_void(std::uint64_t at, std::uint64_t total, bool zeros_too = true) {
         if (total == 0) return true;
         Buf v;
-        if (!put_void(v, total, zeros_too)) return false;
-        return f.at(at, v.b.data(), v.b.size());
+        if (!put_void(v, total, false)) return false;
+        return f.at(at, v.b.data(), v.b.size()) &&
+               (!zeros_too || write_zeros(total - v.b.size()));
+    }
+
+    /// `n` zeros where the file stands, in blocks: a freed object can be gigabytes.
+    bool write_zeros(std::uint64_t n) {
+        static const unsigned char zeros[1u << 16] = {0};
+        for (std::uint64_t part = 0; n != 0; n -= part) {
+            part = std::min<std::uint64_t>(n, sizeof(zeros));
+            if (!f.write(zeros, static_cast<std::size_t>(part))) return false;
+        }
+        return true;
     }
 
     bool put_void(Buf& v, std::uint64_t total, bool zeros_too = true) {
@@ -7463,11 +7584,6 @@ struct File::Impl {
         if (reserve != 0 && reserve < kMinVoid) reserve = kMinVoid;
 
         const std::uint64_t before_payload = header_before_payload(head.b.size());
-        std::uint64_t pad = 0;
-        const std::uint64_t at_raw =
-                allocate_aligned(elem_total + reserve, before_payload, align_payloads, &pad);
-        const std::uint64_t at = at_raw + pad;
-
         Buf prefix;
         prefix.put_id(kAttachments);
         prefix.put_size(att_total, kWideSize);
@@ -7482,6 +7598,8 @@ struct File::Impl {
             fail("internal: the object header is not the size it was computed to be");
             return 0;
         }
+        const Room room = allocate(elem_total + reserve, before_payload);
+        const std::uint64_t at = room.at + room.pad;
         s.elem_at = at;
         s.elem_bytes = elem_total;
         s.seg_size_at = at + id_octets(kAttachments);
@@ -7491,16 +7609,9 @@ struct File::Impl {
         if (rows != 0) s.rows_at = s.att_size_at + kWideSize + head.b.size() - 8;
         if (raw_size != 0) s.raw_size_at = s.att_size_at + kWideSize + raw_size_back;
 
-        // The Void behind it first, then padding and header in one write, \see
-        // carve. Padding of its own, before or after, would leave a gap: the
-        // hole's header can be longer than the padding.
-        if (reserve != 0 && !write_void(at + elem_total, reserve)) return 0;
-        Buf front;
-        if (pad != 0 && !put_void(front, pad)) return 0;
-        front.raw(prefix.b.data(), prefix.b.size());
-        if (!f.at(at_raw, front.b.data(), front.b.size()) || !emit(f)) {
+        if (!lay(room, prefix, n, reserve, emit)) {
             const std::string why = err.empty() ? "write failed" : err;
-            release(at_raw, pad + elem_total + reserve);   // no gap for the next commit
+            give_back(room, elem_total + reserve);
             fail(why);
             return 0;
         }
@@ -7565,18 +7676,15 @@ struct File::Impl {
      */
     bool place(const Buf& e, std::uint64_t* at, std::uint64_t* bytes) {
         const std::uint64_t need = e.b.size();
-        const bool live_one = *at != 0 && live_at.count(*at) != 0;
-        if (live_one && need == *bytes && holds(*at, e)) return true;
-        if (!live_one && *at != 0 && (need == *bytes || need + kMinVoid <= *bytes)) {
-            if (need < *bytes && !write_void(*at + need, *bytes - need)) return false;
-            if (!f.at(*at, e.b.data(), need)) return fail("write failed");
-            *bytes = need;
-            return true;
-        }
+        if (*at != 0 && need == *bytes && holds(*at, e)) return true;
         if (*at != 0) release(*at, *bytes);
-        const std::uint64_t to = allocate(need);
-        if (!f.at(to, e.b.data(), need)) return fail("write failed");
-        *at = to;
+        *at = *bytes = 0;
+        const Room room = allocate(need);
+        if (!lay(room, e)) {
+            give_back(room, need);
+            return fail("write failed");
+        }
+        *at = room.at + room.pad;
         *bytes = need;
         return true;
     }
@@ -7658,10 +7766,42 @@ struct File::Impl {
         return f.at(head_at[which], e.b.data(), e.b.size()) ? true : fail("write failed");
     }
 
+    /*!
+     * \brief Move the end of the Segment to where the file ends now.
+     *
+     * One write, unless a stub in front of the container puts a block boundary
+     * inside the eight octets (\see kWriteBlock). Then it is two, and between them
+     * the size must be one that can be read: not below the old one and not past
+     * the end of the file. That holds if the octets behind the boundary do not
+     * become smaller; where they would, free space at the end makes up for it.
+     */
     bool patch_segment_size() {
+        const std::uint64_t first = std::min<std::uint64_t>(left_in_block(seg_size_at), kWideSize);
+        if (first < kWideSize) {
+            unsigned char was[kWideSize];
+            if (!f.seek(seg_size_at) || !f.read(was, sizeof(was))) return false;
+            const std::uint64_t unit = 1ULL << (8 * (kWideSize - first));
+            std::uint64_t low = 0;
+            for (std::uint64_t i = first; i < kWideSize; i++) low = (low << 8) | was[i];
+            if (seg_bytes % unit < low) {
+                std::uint64_t more = low - seg_bytes % unit;
+                if (more < kMinVoid) more += unit;
+                const std::uint64_t end = seg_data + seg_bytes;
+                const unsigned char zero = 0;
+                if (!write_void(end, more, false) || !f.at(end + more - 1, &zero, 1)) return false;
+                freelist.push_back(std::make_pair(end, more));
+                coalesce();
+                seg_bytes += more;
+            }
+        }
         Buf s;
         s.put_size(seg_bytes, kWideSize);
-        return f.at(seg_size_at, s.b.data(), s.b.size());
+        if (!f.at(seg_size_at, s.b.data(), static_cast<std::size_t>(first)) ||
+            (first != kWideSize && !f.at(seg_size_at + first, s.b.data() + first,
+                                         static_cast<std::size_t>(kWideSize - first))))
+            return false;
+        seen_end = seg_data + seg_bytes;
+        return true;
     }
 };
 
@@ -7867,6 +8007,18 @@ bool read_element_head(FileHandle& f, std::uint64_t at, std::uint32_t* id,
 }
 
 
+}  // namespace
+
+std::uint64_t File::Impl::free_element(std::uint64_t at, std::uint64_t end, bool* is_void) {
+    std::uint32_t id = 0;
+    std::uint64_t total = 0, size_at = 0;
+    if (!read_element(f, at, &id, nullptr, &total, &size_at) || total > end - at) return 0;
+    *is_void = id == kVoid;
+    return *is_void || size_at - at == 4 ? total : 0;
+}
+
+namespace {
+
 /*!
  * \brief Where the EBML header begins: 0, or the offset of an executable stub's
  *        end in a bundle. Returns false when no EBML header is in the first
@@ -7929,8 +8081,18 @@ std::vector<unsigned char> index_state(const std::string& filename) {
     return out;
 }
 
+/// An element that a session was about to free when it died, \see
+/// File::Impl::hole_start.
+bool half_freed(std::uint32_t id) {
+    const std::uint32_t second = (id >> 16) & 0xFF;
+    if (second < 0x80 || second >= 0xA0) return false;
+    for (std::uint32_t whole : {kInfo, kAttachments, kTags, kPtoAnnotations, kCues})
+        if (((id ^ whole) & 0xFF00FFFFu) == 0) return true;
+    return false;
+}
+
 /// How long a reader starts again because a writer committed meanwhile, and
-/// how often when the file looks damaged but no commit came in between.
+/// how often in a row when the file looks damaged but no commit came in between.
 const std::chrono::seconds kReadAgain(5);
 const int kLookAgain = 20;
 
@@ -7956,6 +8118,7 @@ bool File::open(const std::string& filename, bool writable) {
         if (std::chrono::steady_clock::now() > end)
             return p_->fail_open(filename + " is written to without a pause; it could not be read as a whole");
         before.swap(after);
+        looks = 0;
     }
 }
 
@@ -8051,16 +8214,12 @@ bool File::Impl::load(const std::string& filename, bool writable) {
         children.push_back(c);
         at += ctotal;
     }
-    // Free space at the end and what an abandoned write left behind it are one
-    // hole for a session, and only a commit moves the Segment's end. If that
-    // session died too, the last element reaches past the end: it is the start
-    // of what is reclaimed below, not a hole of its own.
-    std::uint64_t reclaim_at = m.seg_data + m.seg_bytes;
-    if (!children.empty() && children.back().at + children.back().total > reclaim_at &&
-        children.back().id != kSeekHead) {
-        reclaim_at = children.back().at;
-        children.pop_back();
-    }
+    // Versions up to 0.4.0 could leave a last element that reaches past the
+    // Segment's end.
+    m.seen_end = m.seg_data + m.seg_bytes;
+    std::uint64_t tail_at = m.seen_end;
+    if (!children.empty())
+        tail_at = std::max(tail_at, children.back().at + children.back().total);
 
     // The two indexes, and which of them is the truth.
     int found = 0;
@@ -8156,6 +8315,11 @@ bool File::Impl::load(const std::string& filename, bool writable) {
     // writer that counted differently.
     std::set<std::uint64_t> starts;
     for (std::size_t i = 0; i < children.size(); i++) starts.insert(children[i].at);
+    std::set<std::uint64_t> named;   // the places the live index gives
+    for (const auto& o : live_objects) named.insert(o.second.begin(), o.second.end());
+    // Info, Tags, notes or cues that the index does not name were never
+    // committed. An index that names objects and none of these is not ours.
+    const bool names_top = have_live && (!live_top.empty() || live_uids.empty());
     const auto superseded = [&starts](const Places& where, std::uint64_t key, std::uint64_t at) {
         const Places::const_iterator w = where.find(key);
         if (w == where.end()) return false;
@@ -8169,15 +8333,16 @@ bool File::Impl::load(const std::string& filename, bool writable) {
 
     // Everything the live index does not vouch for is space to reuse: a
     // half-finished write from a session that died leaves valid elements that
-    // were never committed.
+    // were never committed. The next commit makes them Voids.
     for (std::size_t i = 0; i < children.size(); i++) {
         const Child& c = children[i];
         if (c.id == kSeekHead) continue;
         if ((c.id == kInfo || c.id == kTags || c.id == kPtoAnnotations || c.id == kCues) &&
-            superseded(live_top, c.id, c.at)) {
-            m.freelist.push_back(std::make_pair(c.at, c.total));
+            (superseded(live_top, c.id, c.at) || (names_top && live_top.count(c.id) == 0))) {
+            m.retired.push_back(std::make_pair(c.at, c.total));
             continue;
         }
+        if (half_freed(c.id)) { m.retired.push_back(std::make_pair(c.at, c.total)); continue; }
         if (c.id == kVoid) { m.freelist.push_back(std::make_pair(c.at, c.total)); continue; }
 
         std::uint32_t cid;
@@ -8265,11 +8430,17 @@ bool File::Impl::load(const std::string& filename, bool writable) {
                 if (superseded(live_objects, s.meta.uid, c.at)) continue;
                 found_here.push_back(s);
             }
-            if (damaged) continue;
+            if (damaged) {
+                // Cut off by a session that died, if the index does not name
+                // it: earlier versions wrote the header before the rest.
+                if (have_live && named.count(c.at) == 0)
+                    m.retired.push_back(std::make_pair(c.at, c.total));
+                continue;
+            }
             if (found_here.empty()) {
                 // Nothing live in it: a half-finished write from a session that
                 // died, or an object that was removed. Space to reuse.
-                m.freelist.push_back(std::make_pair(c.at, c.total));
+                m.retired.push_back(std::make_pair(c.at, c.total));
                 continue;
             }
             if (found_here.size() > 1)
@@ -8402,12 +8573,14 @@ bool File::Impl::load(const std::string& filename, bool writable) {
     // the bytes. They are reclaimed here rather than left to grow the file
     // forever, which needs the space to become a Void that the next walk can
     // step over.
-    const std::uint64_t on_disk = m.f.length();
-    if (writable && on_disk > reclaim_at && on_disk - reclaim_at >= kMinVoid) {
-        const std::uint64_t stray = on_disk - reclaim_at;
-        if (m.write_void(reclaim_at, stray)) {
-            m.seg_bytes = on_disk - m.seg_data;
-            m.freelist.push_back(std::make_pair(reclaim_at, stray));
+    if (writable) {
+        // A Void takes two octets: one alone gets a second.
+        std::uint64_t stray = std::max(m.f.length(), tail_at) - tail_at;
+        if (stray != 0 && stray < kMinVoid) stray = kMinVoid;
+        if (tail_at + stray != m.seen_end && m.write_void(tail_at, stray)) {
+            m.seg_bytes = tail_at + stray - m.seg_data;
+            if (stray != 0) m.freelist.push_back(std::make_pair(tail_at, stray));
+            if (!m.patch_segment_size()) return m.fail_open("write failed");
         }
     }
 
@@ -8525,34 +8698,50 @@ bool File::update(std::uint64_t uid, const unsigned char* data, std::size_t n) {
     // Patching a size where it lies only works if it was written wide enough to
     // hold a bigger number. A file from a writer that packed its sizes tightly
     // takes the relocating path rather than a corrupted one.
+    // The same for a header that crosses a block, \see kWriteBlock: this writer lays
+    // down none.
+    const std::uint64_t head_bytes = s->meta.offset - s->seg_size_at;
+    const std::uint64_t was_end = s->meta.offset + s->meta.size;
     const bool patchable =
-            (s->meta.offset - s->data_size_at) == static_cast<std::uint64_t>(kWideSize);
+            (s->meta.offset - s->data_size_at) == static_cast<std::uint64_t>(kWideSize) &&
+            was_end == s->elem_at + s->elem_bytes && left_in_block(s->seg_size_at) >= head_bytes;
     const std::uint64_t room = patchable ? s->meta.size + s->slack_bytes : 0;
     const std::uint64_t left = room >= n ? room - n : 0;
     if (n <= room && (left == 0 || left >= kMinVoid)) {
-        const std::uint64_t att_payload =
-                (s->meta.offset - (s->att_size_at + kWideSize)) + n;
-        const std::uint64_t att_total = id_octets(kAttachedFile) + kWideSize + att_payload;
-        // The three sizes in one write with what lies between them, after the
-        // Void that will follow and before the payload that needs the room: the
-        // file can be walked in between. \see Impl::carve.
-        std::vector<unsigned char> head(static_cast<std::size_t>(s->meta.offset - s->seg_size_at));
-        const auto put = [&head, s](std::uint64_t at, std::uint64_t v) {
-            Buf b;
-            b.put_size(v, kWideSize);
-            std::copy(b.b.begin(), b.b.end(), head.begin() + static_cast<std::ptrdiff_t>(at - s->seg_size_at));
-        };
+        std::vector<unsigned char> head(static_cast<std::size_t>(head_bytes));
         if (!m.f.seek(s->seg_size_at) || !m.f.read(head.data(), head.size()))
             return m.fail("could not read the object's header");
-        put(s->seg_size_at, att_total);
-        put(s->att_size_at, att_payload);
-        put(s->data_size_at, n);
-        const std::uint64_t end = s->elem_at + id_octets(kAttachments) + kWideSize + att_total;
-        if (left && !m.write_void(end, left)) return false;
-        if (!m.f.at(s->seg_size_at, head.data(), head.size()) || !m.f.at(s->meta.offset, data, n))
-            return m.fail("write failed");
+        // The three sizes for a payload of `size` octets, in one write with
+        // what lies between them.
+        const auto resize = [&](std::uint64_t size) {
+            const auto put = [&head, s](std::uint64_t at, std::uint64_t v) {
+                Buf b;
+                b.put_size(v, kWideSize);
+                std::copy(b.b.begin(), b.b.end(), head.begin() + static_cast<std::ptrdiff_t>(at - s->seg_size_at));
+            };
+            const std::uint64_t att_payload = (s->meta.offset - (s->att_size_at + kWideSize)) + size;
+            put(s->seg_size_at, id_octets(kAttachedFile) + kWideSize + att_payload);
+            put(s->att_size_at, att_payload);
+            put(s->data_size_at, size);
+            return m.f.at(s->seg_size_at, head.data(), head.size());
+        };
+        // The file can be walked in between, \see Impl::hole_start: the header
+        // of the Void that will follow is written first, inside the old payload
+        // or the old Void. Where it would hit the header of the old Void, the
+        // payload takes all the room for that moment.
+        const std::uint64_t end = s->meta.offset + n;
+        if (n != s->meta.size) {
+            Buf gap;
+            if (left != 0 && !m.put_void(gap, left, false)) return false;
+            const bool touches = s->slack_bytes != 0 && end < was_end + kVoidHeader &&
+                                 was_end < end + gap.b.size();
+            if ((touches && !resize(room)) || !m.f.at(end, gap.b.data(), gap.b.size()) || !resize(n) ||
+                (left != 0 && !(m.f.seek(end + gap.b.size()) && m.write_zeros(left - gap.b.size()))))
+                return m.fail("write failed");
+        }
+        if (!m.f.at(s->meta.offset, data, n)) return m.fail("write failed");
 
-        s->elem_bytes = id_octets(kAttachments) + kWideSize + att_total;
+        s->elem_bytes = end - s->elem_at;
         s->meta.size = n;
         s->slack_at = left ? s->elem_at + s->elem_bytes : 0;
         s->slack_bytes = left;
@@ -9414,14 +9603,13 @@ bool PtoStoreStream::begin(File& file, const std::string& kind, const std::strin
     // are written wide and patched afterwards, which is what RFC 8794 permits
     // an over-wide Data Size for.
     //
-    // The payload is aligned the same way \ref File::emit_object aligns one,
+    // The payload is aligned the same way \ref File::Impl::padding aligns one,
     // and it matters more here than anywhere: a .dstore's own blob offsets are
     // 8-aligned RELATIVE TO THE STORE, so they are only 8-aligned in the file
     // if the store itself begins on a boundary.
     const std::uint64_t before_payload = header_before_payload(head.b.size());
     const std::uint64_t at_raw = m.seg_data + m.seg_bytes;
-    const std::uint64_t pad =
-            m.align_payloads ? align_pad(at_raw + before_payload) : 0;
+    const std::uint64_t pad = m.padding(at_raw, before_payload);
     if (pad != 0) {
         if (!m.write_void(at_raw, pad)) return false;
         m.seg_bytes += pad;

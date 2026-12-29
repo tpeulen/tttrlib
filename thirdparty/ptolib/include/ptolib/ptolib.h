@@ -3757,6 +3757,8 @@ public:
      * elsewhere and the old space becomes free at the next \ref commit -- the
      * UID survives, the offset does not. In place there is no way back: the old
      * payload is gone at once, and an interrupted write leaves parts of both.
+     * An object whose header crosses a block of 4096 octets is written elsewhere
+     * too; only tight files and files of versions up to 0.4.0 have such objects.
      */
     bool update(std::uint64_t uid, const unsigned char* data, std::size_t n);
 

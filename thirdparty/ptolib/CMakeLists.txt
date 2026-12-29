@@ -129,7 +129,13 @@ if(PTOLIB_BUILD_TESTS)
             "-DPTOLIB_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}"
             "-DPTOLIB_JSON_INCLUDE_DIR=${_ptolib_json_inc}"
             -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/cmake/installed_consumer.cmake")
-    foreach(t test_container test_datastore test_store_file test_stream_store test_simd test_codec test_codec_stream test_codec_capabilities test_address test_links)
+    set(_ptolib_tests test_container test_datastore test_store_file test_stream_store test_simd test_codec test_codec_stream test_codec_capabilities test_address test_links)
+    # It compiles src/ptolib.cpp into itself and takes the codecs from the
+    # library, which a shared one does not show.
+    if(NOT PTOLIB_SHARED)
+        list(APPEND _ptolib_tests test_torn_write)
+    endif()
+    foreach(t IN LISTS _ptolib_tests)
         add_executable(${t} tests/${t}.cpp)
         target_link_libraries(${t} PRIVATE ptolib_impl)
         # test_address reads the shared address table with the vendored JSON parser.
@@ -141,6 +147,9 @@ if(PTOLIB_BUILD_TESTS)
     endforeach()
     find_package(Threads REQUIRED)
     target_link_libraries(test_container PRIVATE Threads::Threads)
+    if(TARGET test_torn_write)
+        target_link_libraries(test_torn_write PRIVATE Threads::Threads)
+    endif()
     # The conformance corpus writer: the canonical table and container the
     # Python reference builds too, so the two implementations are compared
     # file for file (python/tests/test_conformance.py).

@@ -300,6 +300,7 @@ The tests are plain C++ programs plus a pytest file for the CLI
 | Test | What it proves |
 |---|---|
 | `test_container` | the container: create, add, update in place, relocate, remove, tags, annotations, cues, index generations, capacity refusal, compaction, a reader during commits, a writer killed at any moment, one-index and two-index golden files |
+| `test_torn_write` | a writer killed before, between and inside each of its writes, one after the other: the file opens and holds one committed state |
 | `test_datastore` | the table: columns, masks, groups, selections, the expression engine |
 | `test_store_file` | the `.dstore` encoding: round trips, partial reads, version 1-3 golden files |
 | `test_simd` | every SIMD tier the machine has gives the same bits as a scalar loop, for expressions and selectors |
