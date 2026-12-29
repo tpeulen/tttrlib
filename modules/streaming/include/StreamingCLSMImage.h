@@ -97,6 +97,15 @@ public:
 
     // --- feeding ----------------------------------------------------------
 
+    /// @brief Feeds one event of the stream: a photon or a marker.
+    ///
+    /// A frame marker closes the open frame, adds it to the sum and opens the next frame. Events
+    /// before the first frame marker are dropped. The events of the open frame are kept until the
+    /// frame closes.
+    /// @param macro_time macro time of the event (clock ticks)
+    /// @param micro_time micro time of the event (micro time channels)
+    /// @param routing_channel routing channel of the event
+    /// @param event_type event type of the event, as a TTTR object holds it (photon or marker)
     void push_event(uint64_t macro_time, uint16_t micro_time,
                     int8_t routing_channel, int8_t event_type) {
         if (is_frame_marker(micro_time, routing_channel, event_type)) {
@@ -110,6 +119,15 @@ public:
         buf_et_.push_back(event_type);
     }
 
+    /// @brief Feeds a chunk of events; the four arrays hold one value per event.
+    ///
+    /// This is the C++ entry for a chunk. From Python use push_tttr with a TTTR object that holds
+    /// the chunk.
+    /// @param macro_times macro times of the events (clock ticks)
+    /// @param micro_times micro times of the events (micro time channels)
+    /// @param routing_channels routing channels of the events
+    /// @param event_types event types of the events, as a TTTR object holds them
+    /// @param n number of events
     void push_events(const uint64_t* macro_times, const uint16_t* micro_times,
                      const int8_t* routing_channels, const int8_t* event_types,
                      int n) {
@@ -136,7 +154,15 @@ public:
 
     // --- mode -------------------------------------------------------------
 
+    /// @brief The mode that decides which image get_intensity() gives.
+    /// @return 0 (LIVE): the frame being scanned; 1 (INTEGRATING): the sum over the completed frames.
+    /// Default 0
     int get_mode() const { return mode_; }
+    /// @brief Chooses which image get_intensity() gives; allowed at any time, also between chunks.
+    ///
+    /// The switch drops nothing: the sum over the completed frames grows in both modes.
+    /// @param mode 1 (INTEGRATING) for the sum over the completed frames; every other value means
+    /// 0 (LIVE), the frame being scanned
     void set_mode(int mode) { mode_ = (mode == INTEGRATING) ? INTEGRATING : LIVE; }
 
     /// Drop the accumulated sum, the current frame, and the frame count.
@@ -156,8 +182,18 @@ public:
 
     // --- results ----------------------------------------------------------
 
+    /// @brief Number of frames that were completed and added to the sum since the start or the last clear().
+    ///
+    /// A frame is complete when the next frame marker arrives or when flush() is called. A frame
+    /// with another number of lines or pixels than the first completed frame is dropped: it is not
+    /// counted and not added.
+    /// @return number of frames
     int frames_completed() const { return frames_completed_; }
+    /// @brief Number of lines of the image, taken from the first completed frame.
+    /// @return number of lines; 0 before the first frame is complete
     int n_lines() const { return n_lines_; }
+    /// @brief Number of pixels in a line of the image, taken from the first completed frame.
+    /// @return number of pixels per line; 0 before the first frame is complete
     int n_pixel() const { return n_pixel_; }
     /// Events buffered for the frame currently being scanned.
     int events_in_current_frame() const { return static_cast<int>(buf_mt_.size()); }

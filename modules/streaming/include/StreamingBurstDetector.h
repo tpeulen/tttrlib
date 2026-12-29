@@ -96,6 +96,12 @@ public:
         return closed;
     }
 
+    /// @brief Feeds a chunk of photons, one macro time per photon.
+    ///
+    /// This is the C++ entry for a chunk. From Python use push_np (any array-like) or push_arrays
+    /// (numpy array, uint64); both hand the whole chunk over in one call.
+    /// @param macro_times macro times (clock ticks); they must not decrease
+    /// @param n number of photons
     void push_photons(const uint64_t* macro_times, int n) {
         for (int i = 0; i < n; ++i) push_photon(macro_times[i]);
     }
@@ -118,8 +124,20 @@ public:
         last_time_ = 0;
     }
 
+    /// @brief The recorded bursts, oldest first.
+    ///
+    /// Each burst has start_idx and end_idx (photon indices, the end included), start_time and
+    /// end_time (macro times of its first and last photon, in clock ticks) and count (photons).
+    /// Python cannot read this list; use get_burst_indices() or the property bursts there.
+    /// @return the bursts
     const std::vector<Burst>& get_bursts() const { return bursts_; }
 
+    /// @brief First and last photon index of every recorded burst, in one flat list.
+    ///
+    /// Photon indices count the photons pushed, from 0; the last photon belongs to the burst. A burst
+    /// that is still open is not in the list; flush() closes it. In Python the property bursts gives
+    /// the same list.
+    /// @return start0, end0, start1, end1, ... (photon indices), two values per burst
     std::vector<int64_t> get_burst_indices() const {
         std::vector<int64_t> idx;
         idx.reserve(bursts_.size() * 2);
@@ -131,16 +149,38 @@ public:
     }
 
     size_t burst_count() const { return bursts_.size(); }
+    /// @brief Number of photons pushed since the start, the last clear() or the last set_window_photons().
+    /// @return number of photons
     size_t photon_count() const { return static_cast<size_t>(total_photons_); }
 
+    /// @brief Number of photons in the sliding window.
+    ///
+    /// This many photons in a row that span no more than window_time() are in a burst.
+    /// @return number of photons; default 10
     int window_photons() const { return m_; }
+    /// @brief Longest time the photons of the sliding window may span.
+    /// @return time (seconds); default 5e-6
     double window_time() const { return T_; }
+    /// @brief Sets the number of photons in the sliding window and starts the search anew.
+    ///
+    /// The photon counter goes back to 0 and an open burst is dropped. Bursts that are already
+    /// recorded stay, with their old indices; the indices of later bursts count from the next photon.
+    /// @param m number of photons, at least 1, else an error is raised; default 10
     void set_window_photons(int m) {
         m_ = m; validate();
         ring_.assign(static_cast<size_t>(m_), 0);
         total_photons_ = 0; in_burst_ = false;
     }
+    /// @brief Sets the longest time the photons of the sliding window may span.
+    ///
+    /// It holds from the next photon on. The search compares in whole clock ticks: t / macro time
+    /// resolution, rounded down.
+    /// @param t time (seconds), larger than 0, else an error is raised; default 5e-6
     void set_window_time(double t) { T_ = t; validate(); }
+    /// @brief Sets the smallest number of photons a burst needs to be recorded.
+    ///
+    /// A burst with fewer photons is dropped when it closes.
+    /// @param n number of photons; default 1
     void set_min_photons(int n) { min_photons_ = n; }
 
 private:

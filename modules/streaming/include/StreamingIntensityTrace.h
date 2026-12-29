@@ -76,6 +76,13 @@ public:
         if (clocks_per_bin_ < 1) clocks_per_bin_ = 1;
     }
 
+    /// @brief Adds one photon to the bin of its macro time.
+    ///
+    /// The index of the bin is macro_time / clocks_per_bin(), rounded down. Bins between the last bin
+    /// and this one are filled with 0. A photon older than the oldest bin that is kept raises an
+    /// error. In Python the weight may be left out.
+    /// @param macro_time macro time of the photon (clock ticks)
+    /// @param weight value that is added to the bin; default 1.0
     void push_photon(uint64_t macro_time, double weight = 1.0) {
         int64_t bin = static_cast<int64_t>(macro_time / static_cast<uint64_t>(clocks_per_bin_));
         if (counts_.empty()) {
@@ -96,10 +103,23 @@ public:
         trim();
     }
 
+    /// @brief Adds a chunk of photons, each with the weight 1.
+    ///
+    /// This is the C++ entry for a chunk. From Python use push_np (any array-like) or push_arrays
+    /// (numpy arrays); both hand the whole chunk over in one call.
+    /// @param macro_times macro times of the photons (clock ticks)
+    /// @param n number of photons
     void push_photons(const uint64_t* macro_times, int n) {
         for (int i = 0; i < n; ++i) push_photon(macro_times[i]);
     }
 
+    /// @brief Adds a chunk of photons, each with its own weight.
+    ///
+    /// This is the C++ entry for a chunk. From Python use push_np (any array-like) or push_arrays
+    /// (numpy arrays); both hand the whole chunk over in one call.
+    /// @param macro_times macro times of the photons (clock ticks)
+    /// @param weights value that each photon adds to its bin; a null pointer means 1 for every photon
+    /// @param n number of photons
     void push_photons(const uint64_t* macro_times, const double* weights, int n) {
         for (int i = 0; i < n; ++i)
             push_photon(macro_times[i], weights ? weights[i] : 1.0);
@@ -113,6 +133,8 @@ public:
 
     /// Keep at most `m` bins, dropping the oldest. 0 = unbounded.
     void set_max_bins(size_t m) { max_bins_ = m; trim(); }
+    /// @brief Largest number of bins that are kept, as set with set_max_bins().
+    /// @return number of bins; default 0, which keeps every bin
     size_t max_bins() const { return max_bins_; }
 
     /// The counts of the retained bins, oldest first.
@@ -140,6 +162,10 @@ public:
     }
     /// Bin width in macro-time clocks.
     long long clocks_per_bin() const { return static_cast<long long>(clocks_per_bin_); }
+    /// @brief Number of photons pushed since the start or the last clear().
+    ///
+    /// Every photon counts 1, whatever its weight, also when its bin is no longer kept.
+    /// @return number of photons
     long long photon_count() const { return n_photons_; }
 
 private:

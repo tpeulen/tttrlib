@@ -96,11 +96,28 @@ public:
         else              { cur2_ += weight; note(macro_time, 0.0, weight); }
     }
 
+    /// @brief Feeds a chunk of photons to both channels: the autocorrelation.
+    ///
+    /// This is the C++ entry for a chunk. From Python use push_np (any array-like) or push_arrays
+    /// (numpy arrays); both hand the whole chunk over in one call. A photon older than the bin that
+    /// is being filled is counted in that bin. After flush() a push raises an error until clear().
+    /// @param macro_times macro times of the photons (clock ticks); they must not decrease
+    /// @param weights weight of every photon; a null pointer means 1 for every photon
+    /// @param n number of photons
     void push_photons(const uint64_t* macro_times, const double* weights, int n) {
         for (int i = 0; i < n; ++i)
             push_photon(macro_times[i], weights ? weights[i] : 1.0);
     }
 
+    /// @brief Feeds a chunk of photons, each to one of the two channels: the cross-correlation.
+    ///
+    /// The lag runs from channel 0 to channel 1. This is the C++ entry for a chunk; from Python use
+    /// push_np or push_arrays with the channels. The macro times must not decrease, over both channels.
+    /// @param macro_times macro times of the photons (clock ticks)
+    /// @param weights weight of every photon; a null pointer means 1 for every photon
+    /// @param channels channel of every photon: 0 is the first channel, every other value the second;
+    /// a null pointer puts every photon in channel 0
+    /// @param n number of photons
     void push_photons(const uint64_t* macro_times, const double* weights,
                       const int* channels, int n) {
         for (int i = 0; i < n; ++i)
@@ -119,13 +136,31 @@ public:
         finished_ = true;
     }
 
+    /// @brief Number of photons pushed since the start or the last clear().
+    ///
+    /// A photon counts once, whether it went to one channel or to both.
+    /// @return number of photons
     size_t photon_count() const { return photon_count_; }
+    /// @brief Number of lag times in each cascade, as given to the constructor.
+    /// @return number of lag times; default 16
     int n_bins() const { return n_bins_; }
+    /// @brief Number of cascades, as given to the constructor.
+    ///
+    /// The lag times of a cascade are twice as far apart as those of the cascade before.
+    /// @return number of cascades; default 25
     int n_casc() const { return n_casc_; }
     /// Number of correlation channels: n_casc * n_bins + 1, as in the batch
     /// correlator (index 0 is lag zero and is never filled).
     int n_corr() const { return n_bins_ * n_casc_ + 1; }
 
+    /// @brief Lag times of the correlation curve, the axis of the batch Correlator.
+    ///
+    /// In the first cascade the lags are 1, 2, ... n_bins() clock ticks; from cascade to cascade the
+    /// step doubles. Element 0 is the lag 0, where the correlation is always 0. In Python the
+    /// property x_axis gives the same values as a numpy array.
+    /// @return n_casc() x n_bins() + 1 lag times: the lag in clock ticks x the macro time resolution
+    /// of the constructor (seconds when the resolution was given in seconds per tick; clock ticks
+    /// for the default 1.0)
     std::vector<double> get_x_axis() const {
         std::vector<double> axis(taus_.size());
         for (size_t j = 0; j < taus_.size(); ++j)

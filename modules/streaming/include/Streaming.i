@@ -84,6 +84,27 @@
 %ignore tttrlib::StreamingBurstAnalyzer::BlockSearch;
 %include "StreamingBurstAnalyzer.h"
 
+%feature("docstring") tttrlib::StreamingCorrelator::push_arrays "
+Feeds a chunk of photons in one call.
+
+The arrays hold one value per photon. Without channels every photon goes to both
+channels: the autocorrelation. With channels the two channels are correlated and
+the lag runs from channel 0 to channel 1. The macro times must not decrease, also
+not from one chunk to the next. An array of another length than the macro times
+raises an error. push_np does the same and converts any array-like first.
+
+Parameters
+----------
+* `st_macro_times` :
+    macro times (clock ticks); numpy array of uint64
+* `st_weights` :
+    weight of every photon; numpy array of float64. An empty array means 1 for
+    every photon
+* `st_channels` :
+    channel of every photon: 0 is the first channel, every other value the
+    second; numpy array of int32. An empty array means the autocorrelation
+";
+
 %extend tttrlib::StreamingCorrelator {
     // One chunk, one call. `st_n_weights == 0` means unit weights and
     // `st_n_channels == 0` means the autocorrelation (both channels fed).
@@ -149,6 +170,18 @@
 #endif
 }
 
+%feature("docstring") tttrlib::StreamingBurstDetector::push_arrays "
+Feeds a chunk of photons in one call.
+
+The macro times must not decrease, also not from one chunk to the next. push_np
+does the same and converts any array-like first.
+
+Parameters
+----------
+* `st_macro_times` :
+    macro times of the photons (clock ticks); numpy array of uint64
+";
+
 %extend tttrlib::StreamingBurstDetector {
     void push_arrays(unsigned long long* st_macro_times, int st_n_macro_times) {
         $self->push_photons(
@@ -171,11 +204,34 @@
         return len(self.get_burst_indices()) // 2
 
     def push_np(self, macro_times):
+        """Feeds a chunk of photons in one call.
+
+        `macro_times` are the macro times of the photons (clock ticks), as any
+        array-like; they are converted to uint64. They must not decrease, also
+        not from one chunk to the next.
+        """
         import numpy as np
         self.push_arrays(np.ascontiguousarray(macro_times, dtype=np.uint64))
     %}
 #endif
 }
+
+%feature("docstring") tttrlib::StreamingDecayHistogram::push_arrays "
+Adds a chunk of photons in one call, each with the weight 1.
+
+The arrays hold one value per photon. A photon with a channel outside 0 to
+n_channels() - 1, or with a micro time of n_bins() or more, is ignored. A channel
+array of another length than the micro times raises an error. push_np does the
+same and converts any array-like first.
+
+Parameters
+----------
+* `st_microtimes` :
+    micro times of the photons (micro time channels); numpy array of uint16
+* `st_channels` :
+    channel of every photon, 0 to n_channels() - 1; numpy array of int32. An empty
+    array puts every photon in channel 0
+";
 
 %extend tttrlib::StreamingDecayHistogram {
     // `st_n_channels == 0` puts every photon in channel 0.
@@ -206,6 +262,14 @@
         return np.asarray(self.get_histogram(), dtype=float).reshape(nc, nb)
 
     def push_np(self, microtimes, channels=None):
+        """Adds a chunk of photons in one call, each with the weight 1.
+
+        `microtimes` are the micro times of the photons (micro time channels)
+        and `channels` the channel of every photon (0 to n_channels() - 1), as
+        any array-like; they are converted to uint16 and int32. Without
+        `channels` every photon goes to channel 0. A photon with a channel or a
+        micro time outside the histogram is ignored.
+        """
         import numpy as np
         mt = np.ascontiguousarray(microtimes, dtype=np.uint16)
         ch = (np.empty(0, dtype=np.int32) if channels is None
@@ -214,6 +278,17 @@
     %}
 #endif
 }
+
+%feature("docstring") tttrlib::StreamingPhasor::push_arrays "
+Adds a chunk of photons to the phasor in one call, each with the weight 1.
+
+push_np does the same and converts any array-like first.
+
+Parameters
+----------
+* `st_microtimes` :
+    micro times of the photons (micro time channels); numpy array of uint16
+";
 
 %extend tttrlib::StreamingPhasor {
     void push_arrays(unsigned short* st_microtimes, int st_n_microtimes) {
@@ -233,11 +308,32 @@
         return self.get_phasor()
 
     def push_np(self, microtimes):
+        """Adds a chunk of photons to the phasor in one call, each with the weight 1.
+
+        `microtimes` are the micro times of the photons (micro time channels),
+        as any array-like; they are converted to uint16.
+        """
         import numpy as np
         self.push_arrays(np.ascontiguousarray(microtimes, dtype=np.uint16))
     %}
 #endif
 }
+
+%feature("docstring") tttrlib::StreamingIntensityTrace::push_arrays "
+Adds a chunk of photons to the trace in one call.
+
+The arrays hold one value per photon. A photon older than the oldest bin that is
+kept raises an error, and so does a weight array of another length than the macro
+times. push_np does the same and converts any array-like first.
+
+Parameters
+----------
+* `st_macro_times` :
+    macro times of the photons (clock ticks); numpy array of uint64
+* `st_weights` :
+    value that each photon adds to its bin; numpy array of float64. An empty array
+    means 1 for every photon: the bins hold photon counts
+";
 
 %extend tttrlib::StreamingIntensityTrace {
     // `st_n_weights == 0` counts photons, which is what the batch
@@ -273,6 +369,14 @@
         return np.asarray(self.get_time_axis(), dtype=float)
 
     def push_np(self, macro_times, weights=None):
+        """Adds a chunk of photons to the trace in one call.
+
+        `macro_times` are the macro times of the photons (clock ticks) and
+        `weights` the value each photon adds to its bin, as any array-like; they
+        are converted to uint64 and float64. Without `weights` every photon adds
+        1 and the bins hold photon counts. A photon older than the oldest bin
+        that is kept raises an error.
+        """
         import numpy as np
         mt = np.ascontiguousarray(macro_times, dtype=np.uint64)
         w = (np.empty(0, dtype=float) if weights is None
@@ -285,6 +389,48 @@
     %}
 #endif
 }
+
+%feature("docstring") tttrlib::StreamingBurstAnalyzer::push_arrays "
+Feeds a chunk of photons in one call.
+
+The three arrays hold one value per photon. The macro times must not decrease, also
+not from one chunk to the next. An array of another length than the macro times
+raises an error. push_np does the same and converts any array-like first.
+
+Parameters
+----------
+* `st_macro_times` :
+    macro times (clock ticks); numpy array of uint64
+* `st_microtimes` :
+    micro times (micro time channels); numpy array of uint16. An empty array means
+    micro time 0 for every photon
+* `st_channels` :
+    routing channels; numpy array of int32. An empty array means routing channel 0
+    for every photon
+";
+
+%feature("docstring") tttrlib::StreamingBurstAnalyzer::set_block_search_named "
+Searches the stream in blocks with a registered burst search, in place of the sliding window.
+
+The Python method set_block_search calls this with a dictionary of parameters. The
+photons are searched block by block, each block together with the photons of the
+context before and after it. A burst still needs the minimum number of photons of
+set_search; the window rule of set_search is not used. Call it before the first
+photon. An unknown search or parameter raises an error.
+
+Parameters
+----------
+* `algorithm` :
+    name of the search: 'sliding_window', 'maxtree', 'bayesian_blocks' or 'cusum_sprt'
+* `names` :
+    names of the parameters of the search (list of strings)
+* `values` :
+    values of the parameters, in the order of names and of the same length
+* `block` :
+    length of a block (seconds), larger than 0
+* `context` :
+    length of the context on both sides of a block (seconds), 0 or larger
+";
 
 %extend tttrlib::StreamingBurstAnalyzer {
     // One chunk, one call. `st_n_microtimes == 0` means micro time 0 and

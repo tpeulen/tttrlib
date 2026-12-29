@@ -110,6 +110,16 @@ public:
 
     // ---- setup: detectors, windows, search (before the first photon) ----------
 
+    /// @brief Declares a detector: a name, its routing channels and, if wanted, the micro times it accepts.
+    ///
+    /// A photon belongs to the detector when its routing channel is listed and its micro time lies in
+    /// one of the ranges; without ranges every micro time counts. Each detector makes the stream
+    /// "<name>" and, with every window, the stream "<window> <name>". Call it before the first photon;
+    /// after that it raises an error until clear(). At most 32 detectors.
+    /// @param name name of the detector; it appears in the stream names and in the table columns
+    /// @param channels routing channels of the detector (0 to 255)
+    /// @param micro_time_ranges pairs lo, hi in one flat list (micro time channels); a micro time t is
+    /// accepted when lo <= t < hi. Empty: every micro time is accepted
     void add_detector(const std::string& name, const std::vector<int>& channels,
                       const std::vector<int>& micro_time_ranges) {
         require_setup_phase("add_detector");
@@ -180,6 +190,8 @@ public:
         block_ticks_ = std::max<uint64_t>(1, static_cast<uint64_t>(block / dt_));
         context_ticks_ = static_cast<uint64_t>(context / dt_);
     }
+    /// @brief Says whether a block search is used in place of the sliding window.
+    /// @return true after a block search was set (Python: set_block_search), false for the sliding window
     bool has_block_search() const { return static_cast<bool>(block_search_); }
 
     /// The routing channels the search runs on. Default (empty): every detector
@@ -280,6 +292,8 @@ public:
         photon_mle_.push_back(std::move(m));
     }
 
+    /// @brief Number of detectors with a photon-by-photon lifetime fit (add_photon_mle).
+    /// @return number of detectors; each one adds four "PhotonMLE ..." columns to the burst table
     int photon_mle_count() const { return static_cast<int>(photon_mle_.size()); }
 #else
     void add_photon_mle(const std::string&, const std::string&) {
@@ -405,12 +419,28 @@ public:
 
     // ---- live queries -------------------------------------------------------------
 
+    /// @brief Number of bursts recorded so far (the rows of the burst table).
+    /// @return number of bursts
     size_t burst_count() const { return rows_.size(); }
+    /// @brief Number of photons taken in so far.
+    ///
+    /// A photon is taken in when its routing channel belongs to a detector or to the search channels;
+    /// all other photons are ignored. The photon indices of the burst table count these photons, from 0.
+    /// @return number of photons
     size_t photon_count() const { return static_cast<size_t>(n_accepted_); }
+    /// @brief Counter that goes up whenever the results change.
+    ///
+    /// It goes up at the first photon, with every recorded burst, with add_histogram() and with clear().
+    /// A viewer keeps the last value and draws again only when the value differs.
+    /// @return the counter
     uint64_t revision() const { return revision_; }
+    /// @brief Time from the first to the last photon taken in.
+    /// @return time (seconds); 0 before the first photon
     double elapsed_seconds() const {
         return n_accepted_ ? static_cast<double>(last_macro_ - first_macro_) * dt_ : 0.0;
     }
+    /// @brief Recorded bursts per second of the stream: burst_count() / elapsed_seconds().
+    /// @return rate (Hz); 0 while the elapsed time is 0
     double burst_rate_hz() const {
         const double t = elapsed_seconds();
         return t > 0.0 ? static_cast<double>(rows_.size()) / t : 0.0;
@@ -433,21 +463,58 @@ public:
         return started_ ? static_cast<double>(total_[static_cast<size_t>(s)]) : 0.0;
     }
 
+    /// @brief Number of histograms added with add_histogram().
+    /// @return number of histograms; their indices run from 0 to this number minus 1
     int histogram_count() const { return static_cast<int>(histograms_.size()); }
+    /// @brief Name of the table column on the x axis of a histogram.
+    /// @param i index of the histogram, as add_histogram() returned it; an unknown index raises an error
+    /// @return column name
     std::string histogram_x(int i) const { return hist(i).x; }
+    /// @brief Name of the table column on the y axis of a histogram.
+    /// @param i index of the histogram, as add_histogram() returned it; an unknown index raises an error
+    /// @return column name; empty for a 1-D histogram
     std::string histogram_y(int i) const { return hist(i).y; }
+    /// @brief Number of bins along x of a histogram.
+    /// @param i index of the histogram, as add_histogram() returned it; an unknown index raises an error
+    /// @return number of bins
     int histogram_nx(int i) const { return hist(i).nx; }
+    /// @brief Number of bins along y of a histogram.
+    /// @param i index of the histogram, as add_histogram() returned it; an unknown index raises an error
+    /// @return number of bins; 0 for a 1-D histogram
     int histogram_ny(int i) const { return hist(i).y.empty() ? 0 : hist(i).ny; }
+    /// @brief Bin edges along x of a histogram.
+    ///
+    /// A bin holds the values from its lower edge up to, not including, its upper edge.
+    /// @param i index of the histogram, as add_histogram() returned it; an unknown index raises an error
+    /// @return the nx + 1 edges, evenly spaced from x_min to x_max (in the unit of the column)
     std::vector<double> histogram_x_edges(int i) const { return edges(hist(i).nx, hist(i).x0, hist(i).x1); }
+    /// @brief Bin edges along y of a histogram.
+    ///
+    /// A bin holds the values from its lower edge up to, not including, its upper edge.
+    /// @param i index of the histogram, as add_histogram() returned it; an unknown index raises an error
+    /// @return the ny + 1 edges, evenly spaced from y_min to y_max (in the unit of the column);
+    /// empty for a 1-D histogram
     std::vector<double> histogram_y_edges(int i) const {
         return hist(i).y.empty() ? std::vector<double>() : edges(hist(i).ny, hist(i).y0, hist(i).y1);
     }
     /// Row-major (nx, ny) for a 2-D histogram, length nx for a 1-D one.
     const std::vector<double>& histogram(int i) const { return hist(i).counts; }
 
+    /// @brief Bin width of the count trace, as given to set_trace().
+    ///
+    /// A bin holds a whole number of clock ticks: bin width / macro time resolution, rounded down, at
+    /// least 1. When the width is not a whole number of ticks, the bins are shorter than this value.
+    /// @return bin width (seconds); 0 when no trace is set
     double trace_bin_width() const { return trace_width_; }
     /// Absolute index (macro time 0 = bin 0) of the first retained trace bin.
     int64_t trace_first_bin() const { return trace_first_; }
+    /// @brief Count trace of a stream: the photons per bin in the bins that are kept, oldest first.
+    ///
+    /// The values are counts, not rates. Every photon of the stream counts, inside and outside bursts.
+    /// Element 0 is the bin with the index trace_first_bin(); bin k starts k bin widths after macro time 0.
+    /// @param stream stream name, "<window> <detector>" or "<detector>"; an unknown name raises an error
+    /// @return counts per bin, at most max_bins values (set_trace); empty when no trace is set or
+    /// before the first photon
     std::vector<double> trace(const std::string& stream) const {
         const int s = stream_id(stream);
         std::vector<double> out;
@@ -456,7 +523,14 @@ public:
         for (const auto& bin : trace_) out.push_back(bin[static_cast<size_t>(s)]);
         return out;
     }
+    /// @brief Number of bins of the decays, as given to set_decays().
+    /// @return number of bins; 0 when no decays are set
     int decay_bins() const { return decay_bins_; }
+    /// @brief Micro time range that the decays cover, as given to set_decays().
+    ///
+    /// The decays cover the micro times 0 to decay_range() - 1 in decay_bins() bins of equal width.
+    /// A photon with a larger micro time is left out of the decays.
+    /// @return range (micro time channels); 0 when no decays are set
     int decay_range() const { return decay_range_; }
     /// Micro-time decay of a stream: every photon, or burst photons only.
     std::vector<double> decay(const std::string& stream, bool bursts_only) const {
@@ -480,6 +554,16 @@ public:
 
     // ---- the burst table ------------------------------------------------------------
 
+    /// @brief Names of the columns of the burst table, in the order of the table.
+    ///
+    /// First the whole burst: "First Photon", "Last Photon", "Duration (ms)", "Mean Macro Time (ms)",
+    /// "Number of Photons", "Count Rate (KHz)". Then the same six values for every detector, with the
+    /// name of the detector in the column name. Then for every window and detector three columns,
+    /// "S <window> <detector> (kHz) | lo:hi", "... (photons) | lo:hi" and "... (ms) | lo:hi", where
+    /// lo:hi is the range of the window. Then "Mean Microtime (<detector>) (ns)" for every detector,
+    /// the quantities in the order they were added, and four "PhotonMLE ..." columns for every
+    /// detector with a lifetime fit.
+    /// @return the column names
     std::vector<std::string> table_names() const {
         std::vector<std::string> n = {"First Photon", "Last Photon", "Duration (ms)",
                                       "Mean Macro Time (ms)", "Number of Photons",
@@ -515,6 +599,15 @@ public:
         return n;
     }
 
+    /// @brief One column of the burst table: one value for every recorded burst, oldest burst first.
+    ///
+    /// The units are in the column names (ms, kHz, ns). Photon indices count the photons taken in,
+    /// from 0, and the last photon belongs to the burst. "Mean Macro Time" is the middle between the
+    /// first and the last photon, not the average over the photons. Where a detector or a stream has
+    /// no photon in a burst, its indices, duration, mean times and rate are -1 and its count is 0.
+    /// A rate is NaN when the duration is 0. In Python, table() gives all columns as numpy arrays.
+    /// @param name column name, one of table_names(); an unknown name raises an error
+    /// @return the values of the column
     std::vector<double> table_column(const std::string& name) const {
         const int c = column_index(name);
         if (c < 0) throw std::invalid_argument("StreamingBurstAnalyzer: no column '" + name + "'");
@@ -523,16 +616,36 @@ public:
         return out;
     }
 
+    /// @brief Value of one table column for the burst that was recorded last.
+    /// @param name column name, one of table_names(); an unknown name raises an error
+    /// @return the value (in the unit of the column); NaN while no burst is recorded
     double last_table_value(const std::string& name) const {
         const int c = column_index(name);
         if (c < 0) throw std::invalid_argument("StreamingBurstAnalyzer: no column '" + name + "'");
         return rows_.empty() ? std::numeric_limits<double>::quiet_NaN() : rows_.back()[static_cast<size_t>(c)];
     }
 
+    /// @brief Smallest number of search photons a burst needs to be recorded, as given to set_search().
+    /// @return number of photons; default 20
     int min_photons() const { return L_; }
+    /// @brief Number of photons in the sliding window, as given to set_search().
+    ///
+    /// This many photons in a row that span no more than window_time() are in a burst.
+    /// @return number of photons; default 10
     int window_photons() const { return m_; }
+    /// @brief Longest time the photons of the sliding window may span, as given to set_search().
+    ///
+    /// The search compares in whole clock ticks: window time / macro time resolution, rounded down.
+    /// @return time (seconds); default 5e-4
     double window_time() const { return T_; }
+    /// @brief Length of one clock tick of the macro time, as given to the constructor.
+    /// @return length (seconds); default 1.0
     double macro_time_resolution() const { return dt_; }
+    /// @brief Width of one micro time channel, as given to the constructor.
+    ///
+    /// It turns the mean micro times of the burst table into nanoseconds. With the default 0 these
+    /// columns hold -1.
+    /// @return width (seconds); default 0.0
     double micro_time_resolution() const { return micro_dt_; }
 
 private:
