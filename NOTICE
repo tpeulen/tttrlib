@@ -32,3 +32,211 @@ Photonscore LINCam ".photons" (D7) reader
   the integer delta-encoded datasets are decoded, and it was adapted to
   tttrlib's file I/O and TTTR container. tttrlib's modifications are
   licensed under the BSD 3-Clause License.
+
+
+Code ported into tttrlib's own sources
+======================================
+
+These parts are compiled into every package. The changes of the tttrlib
+developers to them are licensed under the BSD 3-Clause License.
+
+SciPy
+  modules/math/include/{Hierarchy,Lsap,NdImage,Signal}.h,
+  modules/math/src/{Hierarchy,Lsap,NdImage,Signal}.cpp and
+  ext/python/{ndimage,signal,interpolate}_module.py are modified ports of
+  parts of SciPy 1.18 (https://github.com/scipy/scipy):
+  scipy/cluster/hierarchy/_hierarchy.pyx,
+  scipy/optimize/rectangular_lsap/rectangular_lsap.cpp (author PM Larsen),
+  scipy/ndimage/src/ni_*.c and _ni_label.pyx, scipy/signal/_lfilter.cc, the
+  Savitzky-Golay functions of scipy.signal, and FITPACK (P. Dierckx) as SciPy
+  carries it.
+    Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.
+    Copyright (C) 2003-2005 Peter J. Verveer (the ndimage sources)
+    BSD 3-Clause License (licenses/scipy-BSD-3-Clause.txt)
+
+scikit-image
+  modules/math/include/Watershed.h, modules/math/src/Watershed.cpp are a
+  modified C++ port of the watershed flood (skimage.segmentation.watershed)
+  and of the marching-squares contour search
+  (skimage.measure._get_contour_segments) of scikit-image 0.25
+  (https://github.com/scikit-image/scikit-image).
+    Copyright: 2009-2022 the scikit-image team
+    Watershed: Copyright 2003-2009 Massachusetts Institute of Technology,
+    2009-2011 Broad Institute, 2003 Lee Kamentsky, 2003-2005 Peter J. Verveer
+    BSD 3-Clause License (licenses/scikit-image-BSD-3-Clause.txt)
+
+Mersenne Twister MT19937
+  modules/simulation/include/SimRandom.h, modules/simulation/src/SimRandom.cpp
+  are a modified C++ port of mt19937ar-cok.c (https://www.math.sci.
+  hiroshima-u.ac.jp/m-mat/MT/MT2002/CODES/MTARCOK/mt19937ar-cok.c).
+    Copyright (C) 1997 - 2002, Makoto Matsumoto and Takuji Nishimura,
+    All rights reserved.
+    BSD 3-Clause License (licenses/mt19937ar-BSD-3-Clause.txt)
+
+NanoJ-eSRRF
+  The radial gradient convergence and the temporal analysis in
+  modules/imaging/superres/include/CLSMSuperRes.h and
+  modules/imaging/superres/src/CLSMSuperRes.cpp are a modified C++ port of
+  NanoJ-eSRRF (https://github.com/HenriquesLab/NanoJ-eSRRF: liveSRRF.cl,
+  RadialGradientConvergence.cl, LiveSRRF_CL.java). The upstream files carry
+  no copyright line and the project has no NOTICE file.
+    Copyright the NanoJ-eSRRF authors
+    Licensed under the Apache License, Version 2.0 (licenses/Apache-2.0.txt)
+
+Simd
+  modules/math/include/{FastGaussian,ImageStat,WarpAffine}.h and the image
+  kernels of modules/math (ImageOps) follow the methods of the Simd library
+  (https://github.com/ermig1979/Simd), written again with the C++ standard
+  library only.
+    Copyright (c) 2011-2017 Ihar Yermalayeu
+    MIT License (licenses/Simd-MIT.txt)
+
+numpy.i
+  ext/python/numpy.i is the SWIG interface file of NumPy
+  (https://github.com/numpy/numpy, tools/swig/numpy.i).
+    Copyright (c) 2005-2015, NumPy Developers.
+    BSD 3-Clause License (licenses/numpy-BSD-3-Clause.txt)
+
+
+Libraries in thirdparty/
+========================
+
+The sources are in the repository and in the source distribution. They are
+compiled into the packages as said for each.
+
+ptolib 0.4.0 (v0.3.2-52-gc2e85c5), thirdparty/ptolib
+  The PTO container and the DataStore. Compiled into every package.
+    Copyright (c) 2026 Thomas-Otavio Peulen
+    MIT License (licenses/ptolib-MIT.txt)
+  ptolib compiles these codecs from thirdparty/ptolib/thirdparty into itself:
+
+  - Zstandard 1.5.7, zstd/ (https://github.com/facebook/zstd)
+      Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+      BSD 3-Clause License (licenses/zstd-BSD-3-Clause.txt); upstream offers
+      this licence or the GPLv2, tttrlib uses the BSD licence.
+    The file zstd.c holds libdivsufsort-lite:
+      Copyright (c) 2003-2008 Yuta Mori All Rights Reserved.
+      MIT License (licenses/libdivsufsort-lite-MIT.txt)
+  - Brotli 1.2.0, brotli/ (https://github.com/google/brotli, commit
+    8e10eeb3378f6c459dbaf033ca6727e9816afccb; changes: VENDORING.md there)
+      Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
+      MIT License (licenses/brotli-MIT.txt)
+  - LZ4 1.10.0, lz4/ (https://github.com/lz4/lz4, the files of lib/)
+      Copyright (C) 2011-2023, Yann Collet.
+      BSD 2-Clause License (licenses/lz4-BSD-2-Clause.txt)
+  - xxHash 0.6.5, lz4/xxhash.c, lz4/xxhash.h
+    (https://github.com/Cyan4973/xxHash)
+      Copyright (C) 2012-2016, Yann Collet
+      BSD 2-Clause License (licenses/xxHash-BSD-2-Clause.txt)
+  - miniz 3.0.2, miniz/ (https://github.com/richgel999/miniz)
+      Copyright 2013-2014 RAD Game Tools and Valve Software
+      Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC
+      MIT License (licenses/miniz-MIT.txt)
+  - JSON for Modern C++ 3.12.0, nlohmann_json/ (see below)
+
+JSON for Modern C++ 3.12.0, thirdparty/nlohmann_json and
+thirdparty/ptolib/thirdparty/nlohmann_json
+  https://github.com/nlohmann/json. Header-only; compiled into every package.
+    Copyright (c) 2013-2025 Niels Lohmann
+    MIT License (licenses/nlohmann_json-MIT.txt)
+  Its headers hold code of others, as their comments say: the Grisu2
+  algorithm (Copyright (c) 2009 Florian Loitsch, MIT), a UTF-8 decoder
+  (Copyright (c) 2008-2009 Bjoern Hoehrmann, MIT), a part of Abseil (Copyright
+  2018 The Abseil Authors, Apache License 2.0, licenses/Apache-2.0.txt) and
+  Hedley (Evan Nemerson, CC0, no conditions).
+
+HighFive 3.2.0, thirdparty/HighFive
+  https://github.com/highfive-devs/highfive. Header-only; compiled into the
+  packages that read Photon-HDF5 (not the Pyodide wheel).
+    Copyright (c), 2017, Adrien Devresse
+    Copyright (c), 2017, Ali Can Demiralp
+    Copyright (c), 2017, Blue Brain Project - EPFL (CH)
+    Copyright (c), 2020, EPFL - Blue Brain Project
+    Copyright (c), 2024, BlueBrain Project, EPFL
+    Boost Software License 1.0 (licenses/BSL-1.0.txt)
+
+libtiff 4.7.0, thirdparty/libtiff
+  http://www.libtiff.org. Compiled into the pip wheels as a static library
+  with its built-in codecs; the conda packages use the libtiff package.
+    Copyright (c) 1988-1997 Sam Leffler
+    Copyright (c) 1991-1997 Silicon Graphics, Inc.
+    libtiff licence, with further notices of single files
+    (licenses/libtiff-libtiff.txt)
+
+pocketfft (C++ header), thirdparty/pocketfft
+  https://github.com/mreineck/pocketfft. Header-only; compiled into every
+  package.
+    Copyright (C) 2010-2022 Max-Planck-Society
+    Copyright (C) 2019-2020 Peter Bell
+    For the odd-sized DCT-IV transforms:
+    Copyright (C) 2003, 2007-14 Matteo Frigo
+    Copyright (C) 2003, 2007-14 Massachusetts Institute of Technology
+    BSD 3-Clause License (licenses/pocketfft-BSD-3-Clause.txt)
+
+cxxopts 3.2.0, thirdparty/cxxopts
+  https://github.com/jarro2783/cxxopts. Header-only; compiled into the
+  command-line module (modules/cli).
+    Copyright (c) 2014-2022 Jarryd Beck
+    MIT License (licenses/cxxopts-MIT.txt)
+
+
+Shared libraries inside the binary wheels
+=========================================
+
+The wheels on PyPI are repaired with auditwheel (Linux), delocate (macOS) and
+delvewheel (Windows). These tools copy the shared libraries that tttrlib
+needs into the wheel, unchanged. The source distribution and the conda
+packages do not hold them.
+
+HDF5 2.3.1 (https://github.com/HDFGroup/hdf5)
+    Copyright 2006 by The HDF Group.
+    Copyright 1998-2006 by The Board of Trustees of the University of Illinois.
+    BSD 3-Clause License (licenses/HDF5-BSD-3-Clause.txt)
+
+zlib (https://zlib.net), with HDF5 in the Windows wheels
+    (C) 1995-2026 Jean-loup Gailly and Mark Adler
+    zlib License (licenses/zlib-Zlib.txt)
+
+libaec (https://gitlab.dkrz.de/k202009/libaec), with the HDF5 of Homebrew in
+the macOS wheels
+    Copyright 2026 Mathis Rosenhauer, Moritz Hanke, Joerg Behrens,
+    Luis Kornblueh
+    BSD 2-Clause License (licenses/libaec-BSD-2-Clause.txt)
+
+GNU OpenMP runtime, libgomp, in the Linux wheels
+    Copyright (C) Free Software Foundation, Inc.
+    GNU General Public License, version 3 or later, with the GCC Runtime
+    Library Exception 3.1 (licenses/libgomp-GPL-3.0-or-later.txt,
+    licenses/libgomp-GCC-exception-3.1.txt). The exception permits to convey
+    a program that uses the library under terms of one's own choice.
+
+LLVM OpenMP runtime, libomp, in macOS wheels built with OpenMP
+    Copyright (c) 1997-2019 Intel Corporation, and the contributors of the
+    LLVM Project
+    Apache License 2.0 with LLVM Exceptions
+    (licenses/llvm-openmp-Apache-2.0-WITH-LLVM-exception.txt)
+
+The Windows wheels hold runtime libraries of Microsoft Visual C++
+(such as msvcp140.dll and vcomp140.dll), which Microsoft permits to
+redistribute with programs built with Visual Studio.
+
+
+In the source tree only
+=======================
+
+Not compiled into any package:
+
+- Catch2 3.7.1, thirdparty/HighFive/deps/catch2: the tests of HighFive.
+  Boost Software License 1.0 (licenses/BSL-1.0.txt).
+- The tests, documentation and build tools inside thirdparty/nlohmann_json,
+  thirdparty/HighFive and thirdparty/libtiff keep the licence files and
+  notices of their projects in place (thirdparty/nlohmann_json/LICENSES/).
+- tools/doxy2swig.py (https://github.com/m7thon/doxy2swig), used to build the
+  documentation.
+    Original work Copyright (c) Prabhu Ramachandran
+    Modified work Copyright (c) 2015, Michael Thon
+    BSD 2-Clause License (licenses/doxy2swig-BSD-2-Clause.txt)
+- cmake/simd.cmake comes from PaddlePaddle
+  (https://github.com/PaddlePaddle/Paddle, cmake/simd.cmake).
+    Copyright (c) 2016 PaddlePaddle Authors. All Rights Reserved
+    Licensed under the Apache License, Version 2.0 (licenses/Apache-2.0.txt)
