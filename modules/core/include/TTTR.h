@@ -1648,7 +1648,7 @@ public:
     ///        object, not sorted by time. 1: all events are sorted by macro time; at
     ///        equal times the events of this object come first. Other values raise an error
     void merge(
-        const TTTR& other,
+        const TTTR& other, 
         unsigned long long offset_macro_time, 
         int channel_offset, 
         int strategy = 0
