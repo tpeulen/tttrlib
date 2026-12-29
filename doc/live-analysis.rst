@@ -114,6 +114,11 @@ Correlation, trace and decay
 ``StreamingPhasor`` does the same for the phasor and ``StreamingCLSMImage`` for images:
 the frame being scanned, or the sum of the finished ones.
 
+``StreamingCorrelator`` needs the photons in the order of their macro times. A chunk with a
+photon older than the one before it raises an error, and nothing of this chunk is added.
+``StreamingPhasor`` and ``StreamingDecayHistogram`` ignore photons with a micro time beyond
+their axis; ``count()`` and ``total_count()`` say how many they hold.
+
 .. note::
 
    Always push arrays. One call per photon costs about a microsecond in Python, which is

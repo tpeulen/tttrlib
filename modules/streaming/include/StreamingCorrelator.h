@@ -13,6 +13,7 @@
 #include <cmath>
 #include <algorithm>
 #include <stdexcept>
+#include <string>
 
 namespace tttrlib {
 
@@ -81,16 +82,20 @@ public:
         finished_ = false;
     }
 
-    /// Feed one photon to both channels — the autocorrelation.
+    /// Feed one photon to both channels — the autocorrelation. A photon older than the one
+    /// before raises an error (std::invalid_argument) and is not counted: its bin is closed.
     void push_photon(uint64_t macro_time, double weight = 1.0) {
+        require_order(&macro_time, 1);
         advance_to(macro_time);
         cur1_ += weight;
         cur2_ += weight;
         note(macro_time, weight, weight);
     }
 
-    /// Feed one photon to a single channel. The lag runs 0 -> 1.
+    /// Feed one photon to a single channel. The lag runs 0 -> 1. A photon older than the one
+    /// before, on either channel, raises an error and is not counted.
     void push_photon(uint64_t macro_time, double weight, int channel) {
+        require_order(&macro_time, 1);
         advance_to(macro_time);
         if (channel == 0) { cur1_ += weight; note(macro_time, weight, 0.0); }
         else              { cur2_ += weight; note(macro_time, 0.0, weight); }
@@ -99,12 +104,14 @@ public:
     /// @brief Feeds a chunk of photons to both channels: the autocorrelation.
     ///
     /// This is the C++ entry for a chunk. From Python use push_np (any array-like) or push_arrays
-    /// (numpy arrays); both hand the whole chunk over in one call. A photon older than the bin that
-    /// is being filled is counted in that bin. After flush() a push raises an error until clear().
+    /// (numpy arrays); both hand the whole chunk over in one call. When a macro time is smaller than
+    /// the one before it, an error is raised and no photon of the chunk is added. After flush() a push
+    /// raises an error until clear().
     /// @param macro_times macro times of the photons (clock ticks); they must not decrease
     /// @param weights weight of every photon; a null pointer means 1 for every photon
     /// @param n number of photons
     void push_photons(const uint64_t* macro_times, const double* weights, int n) {
+        require_order(macro_times, n);
         for (int i = 0; i < n; ++i)
             push_photon(macro_times[i], weights ? weights[i] : 1.0);
     }
@@ -112,7 +119,8 @@ public:
     /// @brief Feeds a chunk of photons, each to one of the two channels: the cross-correlation.
     ///
     /// The lag runs from channel 0 to channel 1. This is the C++ entry for a chunk; from Python use
-    /// push_np or push_arrays with the channels. The macro times must not decrease, over both channels.
+    /// push_np or push_arrays with the channels. The macro times must not decrease, over both channels:
+    /// otherwise an error is raised and no photon of the chunk is added.
     /// @param macro_times macro times of the photons (clock ticks)
     /// @param weights weight of every photon; a null pointer means 1 for every photon
     /// @param channels channel of every photon: 0 is the first channel, every other value the second;
@@ -120,6 +128,7 @@ public:
     /// @param n number of photons
     void push_photons(const uint64_t* macro_times, const double* weights,
                       const int* channels, int n) {
+        require_order(macro_times, n);
         for (int i = 0; i < n; ++i)
             push_photon(macro_times[i], weights ? weights[i] : 1.0,
                         channels ? channels[i] : 0);
@@ -282,6 +291,19 @@ private:
         total2_ += w2;
         if (!have_first_) { min_mt_ = macro_time; have_first_ = true; }
         if (macro_time > max_mt_) max_mt_ = macro_time;
+    }
+
+    /// Photons must arrive in time order: a bin that is closed has gone into the sums.
+    void require_order(const uint64_t* macro_times, int n) const {
+        uint64_t last = max_mt_;
+        for (int i = 0; i < n; ++i) {
+            if (macro_times[i] < last)
+                throw std::invalid_argument(
+                    "StreamingCorrelator: the macro times must not decrease: photon " +
+                    std::to_string(i) + " of this call has " + std::to_string(macro_times[i]) +
+                    " after " + std::to_string(last) + "; no photon of this call was added");
+            last = macro_times[i];
+        }
     }
 
     /// Close every bin strictly before the one holding `macro_time`.

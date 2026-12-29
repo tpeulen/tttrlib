@@ -170,3 +170,25 @@ def test_incremental_matches_all_at_once():
     sc.flush()
     g_chunked = np.asarray(sc.get_correlation_normalized())
     np.testing.assert_array_equal(g_chunked, g_all)
+
+
+def test_a_photon_older_than_the_last_raises_and_changes_nothing():
+    """The bin of the older photon is closed; it was counted in the current bin without a message."""
+    t = [3, 10, 10, 25]
+    sc, clean = (tttrlib.StreamingCorrelator(N_BINS, N_CASC, 1.0) for _ in range(2))
+    for c in (sc, clean):
+        c.push_np(np.array(t))
+    with pytest.raises(Exception, match="must not decrease"):
+        sc.push_photon(24)
+    with pytest.raises(Exception, match="photon 2 of this call has 29"):
+        sc.push_np(np.array([26, 30, 29, 40]))              # none of the four is added
+    with pytest.raises(Exception, match="must not decrease"):
+        sc.push_np(np.array([26, 20]), channels=np.array([0, 1]))
+    assert sc.photon_count() == 4
+    for c in (sc, clean):
+        c.push_photon(25)                                   # the same tick is no step back
+        c.push_np(np.array([26, 40]))
+        c.flush()
+    np.testing.assert_array_equal(np.asarray(sc.get_correlation()), np.asarray(clean.get_correlation()))
+    sc.clear()
+    sc.push_photon(1)                                       # a new measurement starts at any time
