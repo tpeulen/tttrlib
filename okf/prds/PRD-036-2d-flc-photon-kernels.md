@@ -17,7 +17,7 @@ candidate and write it up against the original MATLAB.
 one of 13 files still importing numba
 (`okf/subsystems/numba-retirement.md`, chisurf).
 **Reference implementation:** the original MATLAB by Toru Kondo (Schlau-Cohen
-lab, MIT), https://github.com/PremashisManna/2D-FLC-code at `082b59c`, with
+lab, M.I.T.), https://github.com/PremashisManna/2D-FLC-code at `082b59c`, with
 P. Manna, *2D-Fluorescence Lifetime Correlation Code: Mathematical Basis,
 Tutorial and Technical Notes* (PDF in that repository, 2020). It lived at
 chisurf `junk/2D-FLC-code` until the harvest finished on 2026-09-17 and was then
@@ -471,7 +471,7 @@ JPCB 117(39) 11414–11422 and 11423–11432, 2013 (doi:10.1021/jp406861u,
 doi:10.1021/jp406864e — the method papers); Kondo, Gordon, Pinnola,
 Dall'osto, Bassi & Schlau-Cohen, PNAS 116(23) 11247–11252, 2019
 (doi:10.1073/pnas.1821207116 — the single-molecule application this code was
-written for); original implementation T. Kondo (Schlau-Cohen lab, MIT),
+written for); original implementation T. Kondo (Schlau-Cohen lab, M.I.T.),
 `TK_Create2DFDC_04.m`. In `Fdc2D.h`, the fcs README, and chisurf's
 `flc_2d/{__init__,api,core}.py`.
 

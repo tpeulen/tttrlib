@@ -119,7 +119,7 @@ class TestAgainstTheOriginalMatlab(unittest.TestCase):
     """The strongest check available: the original author's own output.
 
     The fixture was produced by running Toru Kondo's `TK_Create2DFDC_04.m`
-    (the reference implementation, Schlau-Cohen lab, MIT) in Octave on a fixed
+    (the reference implementation, Schlau-Cohen lab, M.I.T.) in Octave on a fixed
     3000-photon stream, with `tStep = 1` so MATLAB ticks and library ticks are
     the same integers. It records the log matrix at `lint_bin_factor` 1 and 8
     and three lags, and the linear matrix at factor 8 -- the cases where the

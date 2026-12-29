@@ -3,7 +3,7 @@
 ## TAC linearisation from a reference dye — 2026-12-29
 
 - Owner: the ChiSurf release session (taken over on 2026-12-29). **State:** estimator (`ReferenceDecayLinearization`) and the two-stage correction are in both release branches. **Not started:** the rest waits until the prerelease is out.
-- **To do, in this order:** (1) the code width from the full periodic model in `build_reference_tables` of chisurf, in place of the tail-only scan, which gave 3.69 ps where 3.87 ps is right on the SPC-130; (2) an estimator here for several references with fixed or free lifetimes; (3) the response at the rise of the Q525C setting and the waves at 0-3 ns; (4) an RPC method, the GUI fields for the windows, loading a settings file into a setup, the fit window from the recorded range.
+- **To do, in this order:** (1) estimate the code width from the full periodic model in chisurf. Its tool took the width from the header (macro clock / 4096 = 3.32 ps where 3.87 ps is right on the SPC-130) and now asks for it; the 3.69 ps of a scan of the tail came from an analysis script, not from the program; (2) an estimator here for several references with fixed or free lifetimes; (3) the response at the rise of the Q525C setting and the waves at 0-3 ns; (4) an RPC method, the GUI fields for the windows, loading a settings file into a setup, the fit window from the recorded range.
 - **Read first:** chisurf `okf/usecases/tttr-lut-calibration.md`, "Where to pick this up". Data, histograms and scripts stay on home, `/data/reflut`. `Rh110-thin` is not Rh110. The ucfret project is not to be touched.
 
 ## PRD-162 unified burst variance (BVA + SVA) — 2026-11-22

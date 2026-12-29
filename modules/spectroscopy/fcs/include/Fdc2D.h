@@ -31,7 +31,7 @@
 // with a binary search inside -- the shape array languages express badly, and
 // the reason the implementation this replaces needed a JIT.
 //
-// Reference: Toru Kondo (Schlau-Cohen lab, MIT), `TK_Create2DFDC_04.m`, the
+// Reference: Toru Kondo (Schlau-Cohen lab, M.I.T.), `TK_Create2DFDC_04.m`, the
 // original author's implementation. The method is two-dimensional
 // fluorescence lifetime correlation (2D-FLC) spectroscopy, introduced by
 // Ishii & Tahara:
