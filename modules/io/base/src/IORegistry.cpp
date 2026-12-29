@@ -6,6 +6,7 @@
 #include "TTTRHeaderTypes.h"   // the container and record-type constants
 
 #include <algorithm>
+#include <atomic>
 #include <cctype>
 #include <mutex>
 
@@ -271,9 +272,9 @@ std::mutex& table_mutex() {
     return m;
 }
 
-/// See IORegistry::generation. Bumped under table_mutex().
-unsigned long& generation_counter() {
-    static unsigned long g = 0;
+/// See IORegistry::generation. Bumped under table_mutex(), read without it.
+std::atomic<unsigned long>& generation_counter() {
+    static std::atomic<unsigned long> g{0};
     return g;
 }
 

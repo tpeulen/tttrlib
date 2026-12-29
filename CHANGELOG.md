@@ -21,6 +21,8 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+- **Fixed: a crash when two threads read their first file at the same moment.** Both filled the table of file
+  formats, which has had no lock. It is now filled once and then only read.
 - **Fixed: `write_csv` writes the same text on every system.** The standard library's shortest form was found by the
   build and never switched on. Windows wrote 17 digits where 16 are enough, and so did all systems for numbers beyond
   about 1e±22; numbers halfway between two texts got the odd digit. The text is now that of Python's `repr`. Builds

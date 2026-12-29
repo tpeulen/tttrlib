@@ -24,7 +24,11 @@
 #include <ctime>
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <map>
+#include <memory>
+#include <mutex>
+#include <vector>
 
 // Static member definition outside the class
 tttrlib::bimap<std::string, int> TTTR::initialize_container_names() {
@@ -47,23 +51,33 @@ tttrlib::bimap<std::string, int> TTTR::initialize_container_names() {
  *
  * Loading is triggered here, too, rather than at import: this is the narrowest
  * point every path that could need a plugin passes through.
+ *
+ * Threads may call this at the same moment, the first two files of a program
+ * included. So a map is never changed once another thread can see it: a new one
+ * is filled under the lock and then handed out, and the ones before it stay
+ * alive (one per change of the format table) for a thread still reading them.
  */
 tttrlib::bimap<std::string, int>& TTTR::container_names() {
-    static tttrlib::bimap<std::string, int> names;
-    static unsigned long built_at = static_cast<unsigned long>(-1);
+    using Names = tttrlib::bimap<std::string, int>;
+    static std::mutex filling;
+    static std::vector<std::unique_ptr<Names>> all;
+    static std::atomic<Names*> names{nullptr};
+    static std::atomic<unsigned long> built_at{static_cast<unsigned long>(-1)};
     tttrlib::PluginHost::ensure_loaded();
     const unsigned long now = tttrlib::IORegistry::generation();
-    if (built_at != now) {
-        // Refilled in place rather than replaced: bimap's view proxies hold a
-        // reference to their owner, so it is not assignable, and a reference
-        // already handed out has to keep pointing at the live map anyway.
-        names.clear();
-        for (const auto& f : tttrlib::IORegistry::formats()) {
-            names.insert({f.name, f.container_type});
+    if (built_at.load(std::memory_order_acquire) != now) {
+        std::lock_guard<std::mutex> guard(filling);
+        if (built_at.load(std::memory_order_relaxed) != now) {
+            auto fresh = std::make_unique<Names>();
+            for (const auto& f : tttrlib::IORegistry::formats()) {
+                fresh->insert({f.name, f.container_type});
+            }
+            all.push_back(std::move(fresh));
+            names.store(all.back().get(), std::memory_order_release);
+            built_at.store(now, std::memory_order_release);
         }
-        built_at = now;
     }
-    return names;
+    return *names.load(std::memory_order_acquire);
 }
 bool TTTR::auto_compress_on_read = []() {
     bool enabled = tttrlib::env::init_auto_compress_on_read();

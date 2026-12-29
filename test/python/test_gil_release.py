@@ -7,6 +7,8 @@ alive, and the heartbeat must not stall for the duration of the call --
 which is exactly what happens when the GIL is held.
 """
 
+import subprocess
+import sys
 import threading
 import time
 
@@ -68,3 +70,25 @@ def test_a_long_call_does_not_stall_the_heartbeat():
         f"heartbeat stalled for {max_gap:.3f}s during a {duration:.3f}s call "
         "-- the GIL is not released"
     )
+
+
+_FIRST_USE = """
+import sys, threading
+import tttrlib
+threads, gate, seen = 16, threading.Barrier(16), []
+def first_use():
+    gate.wait()
+    seen.append(len(tttrlib.TTTR.get_supported_container_names()))
+workers = [threading.Thread(target=first_use) for _ in range(threads)]
+[w.start() for w in workers]
+[w.join() for w in workers]
+sys.exit(0 if len(seen) == threads and len(set(seen)) == 1 and seen[0] > 10 else 3)
+"""
+
+
+def test_threads_may_use_the_library_for_the_first_time_at_once():
+    """The table of formats is filled on its first use. Two threads that opened their first file
+    at the same moment both filled it, which crashed the process or left names out."""
+    for _ in range(12):
+        done = subprocess.run([sys.executable, "-c", _FIRST_USE], capture_output=True, text=True)
+        assert done.returncode == 0, done.stderr[-2000:]
