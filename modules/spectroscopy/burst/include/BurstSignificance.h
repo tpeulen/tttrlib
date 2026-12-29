@@ -46,8 +46,6 @@
  *  - Li, T.-P. & Ma, Y.-Q. (1983), *Analysis methods for results in gamma-ray
  *    astronomy*, ApJ **272**, 317. DOI: 10.1086/161295. Equation (17) is the
  *    on/off significance implemented by li_ma_significance().
- *  - Press, W. H. et al., *Numerical Recipes*, 3rd ed., §6.2 — the `gser` /
- *    `gcf` series and continued-fraction split used by log_gamma_p().
  *  - Wichura, M. J. (1988), *Algorithm AS 241: The percentage points of the
  *    normal distribution*, Appl. Statist. **37**, 477 — the classical reference
  *    for the normal quantile inverted by log_p_to_sigma().
@@ -84,11 +82,11 @@ constexpr double kErfcUnderflowLogP = -700.0;
 /*!
  * \brief Natural log of the regularized lower incomplete gamma \f$P(a, x)\f$.
  *
- * Numerical Recipes §6.2: the ascending series converges quickly for
- * \f$x < a+1\f$, the Lentz continued fraction for \f$Q = 1 - P\f$ elsewhere.
- * Both are evaluated so that the huge prefactor
- * \f$e^{-x + a\ln x - \ln\Gamma(a)}\f$ stays in the exponent and never
- * materializes as a number — which is the whole point of returning a log.
+ * For \f$x < a+1\f$ the power series
+ * \f$P = e^{-x}x^a/\Gamma(a)\,\sum_n x^n/(a(a+1)\cdots(a+n))\f$ (DLMF 8.7.1), above
+ * it Legendre's continued fraction of \f$Q = 1-P\f$ (DLMF 8.9.2) summed by
+ * Steed's method. The factor in front is kept as a logarithm, so that nothing
+ * underflows far out in the tail.
  *
  * \param a shape, must be > 0.
  * \param x argument, must be >= 0.
@@ -98,41 +96,28 @@ inline double log_gamma_p(double a, double x) {
     if (!(a > 0.0) || x < 0.0) return std::numeric_limits<double>::quiet_NaN();
     if (x == 0.0) return -std::numeric_limits<double>::infinity();
 
-    // log of the common prefactor exp(-x + a*log(x) - lgamma(a)).
-    const double log_prefactor = -x + a * std::log(x) - std::lgamma(a);
+    const double log_prefactor = a * std::log(x) - x - std::lgamma(a);
 
     if (x < a + 1.0) {
-        // Ascending series: P(a,x) = prefactor * sum, sum = 1/a + x/(a(a+1)) + ...
-        // `sum` is O(1/a) and strictly positive, so log() of it is safe.
-        double ap = a;
-        double del = 1.0 / a;
-        double sum = del;
-        for (int n = 0; n < 1000; ++n) {
-            ap += 1.0;
-            del *= x / ap;
-            sum += del;
-            if (std::fabs(del) < std::fabs(sum) * 1e-16) break;
+        double term = 1.0 / a, series = 0.0;
+        for (int n = 1; series + term != series && n < 100000; ++n) {
+            series += term;
+            term *= x / (a + n);
         }
-        return log_prefactor + std::log(sum);
+        return log_prefactor + std::log(series);
     }
 
-    // Modified Lentz continued fraction for Q(a,x), then P = 1 - Q.
-    const double kTiny = 1e-300;
-    double b = x + 1.0 - a;
-    double c = 1.0 / kTiny;
-    double d = 1.0 / b;
-    double h = d;
-    for (int i = 1; i < 1000; ++i) {
-        const double an = -double(i) * (double(i) - a);
-        b += 2.0;
-        d = an * d + b;
-        if (std::fabs(d) < kTiny) d = kTiny;
-        c = b + an / c;
-        if (std::fabs(c) < kTiny) c = kTiny;
-        d = 1.0 / d;
-        const double del = d * c;
-        h *= del;
-        if (std::fabs(del - 1.0) < 1e-16) break;
+    // Steed: the convergents as a sum, each change from the one before.
+    double denominator = x + 1.0 - a;
+    double ratio = 1.0 / denominator;
+    double change = ratio;
+    double h = ratio;
+    for (int k = 1; k < 100000; ++k) {
+        denominator += 2.0;
+        ratio = 1.0 / (denominator - k * (k - a) * ratio);
+        change *= denominator * ratio - 1.0;
+        if (h + change == h) break;
+        h += change;
     }
     const double log_q = log_prefactor + std::log(h);
     if (log_q >= 0.0) return -std::numeric_limits<double>::infinity();  // Q ~ 1, P ~ 0
