@@ -527,9 +527,6 @@ Known limits
   ``fit25``, so the choice is not affected.
 * ``fit24``: when :math:`\gamma + A_2` is above 0.999, :math:`\gamma` is set to 0.999, also
   when it is held.
-* ``fit26``: :math:`x_1` is searched also when its code is ``-1``. ``fit`` scales both
-  patterns to the sum 1; ``evaluate``, ``lnprob`` and ``model_curve`` take them as given.
-  Hand over patterns with the sum 1.
 * If the time axis is longer than the period and no photon lies after the first period,
   the channels after it are left out. The background pattern is cut there and not scaled.
   Hand over a pattern that is 0 after the first period and sums to 1 within it. With a

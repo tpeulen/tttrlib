@@ -171,6 +171,11 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: `fit26` keeps a fraction that is held, and the scale of its two patterns does not matter.** `x1` was
+  searched also with the code -1: held at 0.9 it came back as 0.32. `fit` divided each pattern by its sum;
+  `evaluate`, `lnprob` and `model_curve` took the patterns as given, so for one decay `lnprob` was -24.0, -78.8 or
+  -36.9 with three scales of the patterns, where patterns with the sum 1 give -24.9. All four use x1 times the
+  first pattern plus (1 - x1) times the second now, each pattern divided by its sum.
 - **Fixed: `DecayFit2.fit` and `fit_many` use the shape of a prior.** A prior was a pair of limits for them and
   nothing else. With a prior other than `uniform` on a free parameter the result is the maximum of `lnprob` now, as
   in `fit_linked`: 1.622 ns in the example of the entry below, where they returned 1.968 ns. The reported 2I* is

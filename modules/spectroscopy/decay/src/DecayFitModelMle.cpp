@@ -618,11 +618,18 @@ public:
                      double *curve) const override {
         if (problem.irf.empty() || problem.background.empty()) return false;
         // This model *is* a mixture of the two reference patterns, which the
-        // problem already carries as irf and background.
+        // problem already carries as irf and background. Each pattern is divided by
+        // its sum, as in the fit, so the curve sums to 1.
         const double f = x[0];
         const std::size_t n = problem.total_size();
+        double s1 = 0.0, s2 = 0.0;
         for (std::size_t i = 0; i < n; ++i) {
-            curve[i] = f * problem.irf[i] + (1.0 - f) * problem.background[i];
+            s1 += problem.irf[i];
+            s2 += problem.background[i];
+        }
+        s1 = 1.0 / s1; s2 = 1.0 / s2;
+        for (std::size_t i = 0; i < n; ++i) {
+            curve[i] = f * (problem.irf[i] * s1) + (1.0 - f) * (problem.background[i] * s2);
         }
         return true;
     }

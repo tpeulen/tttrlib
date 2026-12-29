@@ -6,6 +6,26 @@
 #include <vector>
 
 
+namespace {
+
+// The model of fit26: the two patterns, each divided by its sum, mixed with the fraction f
+// and scaled to `scale` counts. fit, evaluate (and with it lnprob) all come through here, so
+// they score the same curve whether the patterns were given normalised or not.
+void mixture(double f, const double* pattern1, const double* pattern2, int n, double scale, double* M)
+{
+    double s1 = 0., s2 = 0.;
+    for (int i = 0; i < n; i++) {
+        s1 += pattern1[i];
+        s2 += pattern2[i];
+    }
+    s1 = 1./s1; s2 = 1./s2;
+    for (int i = 0; i < n; i++) M[i] = f*(pattern1[i]*s1) + (1.-f)*(pattern2[i]*s2);
+    for (int i = 0; i < n; i++) M[i] *= scale;
+}
+
+}  // namespace
+
+
 void DecayFit26::correct_input(double* x, double* xm)
 {
 if (is_verbose()) {
@@ -47,12 +67,8 @@ double DecayFit26::targetf(double* x, void* pv)
     correct_input(x, xm);
     f = xm[0];
     // irf is pattern 1, bg is pattern 2
-    for(i=0; i<Nchannels; i++)
-    {
-        M[i] = f*irf[i] + (1.-f)*bg[i];
-        s += expdata[i];
-    }
-    for(i=0; i<Nchannels; i++) M[i] *= s;
+    for(i=0; i<Nchannels; i++) s += expdata[i];
+    mixture(f, irf, bg, Nchannels, s, M);
 
     // divide here Nchannels / 2, because Wcm multiplies Nchannels by two
     w = decay_objective_score(p->objective, expdata, M, Nchannels / 2, false);
@@ -82,7 +98,7 @@ double DecayFit26::fit(double* x, short* fixed, DecayFitContext* p)
 {
     // x is:
     // [0] fraction of pattern 1
-    double tIstar, xm[1], f, s = 0., s1 = 0., s2 = 0.;
+    double tIstar, xm[1], f, s = 0.;
     int i, info;
 
     // Fail safely on inconsistently sized arrays instead of reading past the end
@@ -97,49 +113,32 @@ double DecayFit26::fit(double* x, short* fixed, DecayFitContext* p)
 
     const int *expdata = p->counts;
     int Nchannels = 2 * p->n_bins;
-    // The two patterns are normalised for the fit *in the problem* (targetf reads
-    // them from there), and put back when the fit returns. They used to stay
-    // normalised: the next row of a batch normalised the already-normalised
-    // copy again, an ulp off each time, so a row's result depended on how many
-    // rows its worker had fitted before it -- on the thread count.
-    struct Restore {
-        DecayFitProblem *problem;
-        std::vector<double> irf, bg;
-        ~Restore() { if (problem) { problem->irf = irf; problem->background = bg; } }
-    } restore{p->problem, p->problem->irf, p->problem->background};
-    double *irf = p->problem->irf.data(), *bg = p->problem->background.data(), *M = p->model();
-    for(i=0; i<Nchannels; i++)
-    {
-        s1 += irf[i];
-        s2 += bg[i];
-    }
-    s1 = 1./s1; s2 = 1./s2;
-    for(i=0; i<Nchannels; i++)
-    {
-        irf[i]*=s1;
-        bg[i]*=s2;
-    }
-    bfgs bfgs_o(targetf, 1);
-    // The fraction is in [0, 1]. A soft bound, not the clamp in correct_input:
-    // a clamped objective is flat outside the box, so nothing points back in.
-    bfgs_o.set_bounds(0, 0.0, 1.0);
+    // The patterns are normalised where the model is computed (mixture), not in the problem:
+    // the problem stays as it was given, and a row of a batch does not depend on the rows
+    // its worker fitted before.
+    double *irf = const_cast<double *>(p->irf()), *bg = const_cast<double *>(p->background()), *M = p->model();
+    if (fixed[0]) {
+        // held: nothing is searched, the model and its score are those of x[0]
+        info = 0;
+    } else {
+        bfgs bfgs_o(targetf, 1);
+        // The fraction is in [0, 1]. A soft bound, not the clamp in correct_input:
+        // a clamped objective is flat outside the box, so nothing points back in.
+        bfgs_o.set_bounds(0, 0.0, 1.0);
         // Bounds are priors in this interface, so anything the caller attached
         // to a slot has to reach the optimiser that actually moves it. Without
         // this the bound was accepted, stored, serialised — and ignored.
         // Applied after the default above so a caller-supplied prior wins.
         apply_context_bounds(bfgs_o, p, 1);
-    info = bfgs_o.minimize(x,p);
+        info = bfgs_o.minimize(x,p);
+    }
 
     correct_input(x, xm);
     f = xm[0];
 
     // irf is pattern 1, bg is pattern 2
-    for(i=0; i<Nchannels; i++)
-    {
-        M[i] = f*irf[i] + (1.-f)*bg[i];
-        s += expdata[i];
-    }
-    for(i=0; i<Nchannels; i++) M[i] *= s;
+    for(i=0; i<Nchannels; i++) s += expdata[i];
+    mixture(f, irf, bg, Nchannels, s, M);
 
     // divide here Nchannels / 2, because twoIstar multiplies Nchannels by two
     tIstar = decay_objective_score(p->objective, expdata, M, Nchannels / 2, true);
