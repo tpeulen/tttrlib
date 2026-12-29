@@ -172,6 +172,10 @@ namespace tttrlib {
 #endif  // SWIGPYTHON
 
 %include "SimSystem.h"
+// The list that SimSystem::emitters() returns.
+#ifdef SWIGPYTHON
+%template(VectorSimEmitter) std::vector<tttrlib::SimEmitter>;
+#endif
 %include "SimScanner.h"
 %include "SimIntegrator.h"
 %include "SimMicrotimeEncoder.h"

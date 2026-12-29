@@ -76,7 +76,17 @@
 
 %include "StreamingCLSMImage.h"
 %include "StreamingCorrelator.h"
+// The bursts of StreamingBurstDetector::get_bursts(): the struct is declared inside the
+// class, and Python has no classes inside classes here. It is wrapped beside the detector
+// as StreamingBurst, and a list of them as VectorStreamingBurst.
+#ifdef SWIGPYTHON
+%feature("flatnested") tttrlib::StreamingBurstDetector::Burst;
+%rename(StreamingBurst) tttrlib::StreamingBurstDetector::Burst;
+#endif
 %include "StreamingBurstDetector.h"
+#ifdef SWIGPYTHON
+%template(VectorStreamingBurst) std::vector<tttrlib::StreamingBurstDetector::Burst>;
+#endif
 %include "StreamingDecayHistogram.h"
 %include "StreamingIntensityTrace.h"
 // The search function is C++; Python names it (set_block_search_named below).

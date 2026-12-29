@@ -57,7 +57,6 @@ build of the branch `r26-docs`. The manual describes these faults where a user m
 | `modules/simulation/include/SimIntegrator.h:32` against `src/SimMicrotimeEncoder.cpp:53`, `include/SimSpecies.h:21-23`, `doc/simulator-guide.rst:86-90` | `dt` is called seconds in one place and used as milliseconds in the others |
 | `modules/simulation/include/SimEngine.h:260`; `src/SimEngine.cpp:526`, `:620` | `n_photons()` counts markers; background photons carry molecule id 0 like molecule 0 |
 | `modules/io/base/src/TTTRStreamWriter.cpp:266`; `modules/io/pto/src/io_pto.cpp:836` | a batch is durable only from `auto_checkpoint` or `checkpoint()`, not "when the buffer limit is reached" as the header says; the PTO stream ignores the flag |
-| `StreamingBurstDetector::get_bursts`, `SimSystem::emitters` | cannot be read from Python: no vector template for `Burst` and `SimEmitter` |
 
 **Version and packaging**
 

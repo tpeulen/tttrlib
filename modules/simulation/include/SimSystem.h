@@ -149,8 +149,7 @@ public:
     /// @brief The fluorophores with a given start position, as added with add_fluorophore() or
     /// set_emitter_grid().
     ///
-    /// Each one has x, y, z (µm), the index of its species and the flag mobile. Python cannot read
-    /// this list.
+    /// Each one has x, y, z (µm), the index of its species and the flag mobile.
     /// @return list of SimEmitter, in the order they were added
     const std::vector<SimEmitter>& emitters() const { return emitters_; }
 

@@ -128,7 +128,8 @@ public:
     ///
     /// Each burst has start_idx and end_idx (photon indices, the end included), start_time and
     /// end_time (macro times of its first and last photon, in clock ticks) and count (photons).
-    /// Python cannot read this list; use get_burst_indices() or the property bursts there.
+    /// In Python the bursts are tttrlib.StreamingBurst objects with these five values;
+    /// get_burst_indices() and the property bursts give the indices alone.
     /// @return the bursts
     const std::vector<Burst>& get_bursts() const { return bursts_; }
 

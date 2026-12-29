@@ -171,6 +171,10 @@ by what a user notices, not by time.
 
 ---
 
+- **Added: Python reads the lists of `StreamingBurstDetector.get_bursts()` and `SimSystem.emitters()`.** Both
+  returned an object that could not be used (`'SwigPyObject' object is not iterable`). A burst is a
+  `tttrlib.StreamingBurst` with `start_idx`, `end_idx`, `start_time`, `end_time` and `count`; an emitter is a
+  `tttrlib.SimEmitter`.
 - **Fixed: `PhotonStreamHub.add_sink` attaches a consumer once.** A sink that was added twice got every photon
   twice.
 - **Fixed: `MatFile.set_node_real` and `set_node_imag` check the number of bytes against the dimensions of the
