@@ -95,6 +95,77 @@ the half circle, mixtures inside it.
 ``frequency=-1`` (the default) takes the repetition rate of the laser from the header.
 :doc:`auto_examples/flim/plot_phasor` shows the plot.
 
+What is computed
+~~~~~~~~~~~~~~~~
+
+A pixel has :math:`N` photons with the micro-time channels :math:`c_k`, whole numbers
+from 0. Its phasor is
+
+.. math::
+
+   g_\mathrm{exp} = \frac{1}{N} \sum_{k=1}^{N} \cos(2\pi f c_k), \qquad
+   s_\mathrm{exp} = \frac{1}{N} \sum_{k=1}^{N} \sin(2\pi f c_k) .
+
+This is the first Fourier component of the decay of the pixel: the phasor of Digman et
+al. :cite:`DIGMAN2008L14` and the polar plot of Redford and Clegg
+:cite:`redford2005polar`, as a sum over the photons instead of an integral over the
+decay.
+
+``frequency`` is :math:`f` in cycles per micro-time channel, not in Hz. The default is
+the micro-time resolution divided by the macro-time resolution. In a file whose macro
+time counts laser pulses this is one cycle per laser period. In the example
+:math:`f = 2.0 \cdot 10^{-4}`: one period of 50 ns has 5000 channels of 10 ps. There is
+no argument for the harmonic; pass ``frequency=2 * f`` for the second harmonic.
+
+A decay :math:`e^{-t/\tau}` with the lifetime :math:`\tau` (s), recorded over a whole
+period, lies on the half circle :math:`(g - \tfrac{1}{2})^2 + s^2 = \tfrac{1}{4}`:
+
+.. math::
+
+   g = \frac{1}{1 + \omega^2 \tau^2}, \qquad
+   s = \frac{\omega \tau}{1 + \omega^2 \tau^2}, \qquad
+   \omega = \frac{2\pi f}{\text{micro-time resolution}} .
+
+The response function turns and shortens all phasors by the same complex factor,
+because the phasor of a convolution is the product of the phasors. With ``tttr_irf``
+the phasor :math:`(g_\mathrm{irf}, s_\mathrm{irf})` of all photons of that measurement is
+computed with the same sums and divided out:
+
+.. math::
+
+   g + i s = \frac{g_\mathrm{exp} + i s_\mathrm{exp}}{g_\mathrm{irf} + i s_\mathrm{irf}} ,
+   \qquad
+   g = \frac{g_\mathrm{exp}\, g_\mathrm{irf} + s_\mathrm{exp}\, s_\mathrm{irf}}
+            {g_\mathrm{irf}^2 + s_\mathrm{irf}^2}, \quad
+   s = \frac{s_\mathrm{exp}\, g_\mathrm{irf} - g_\mathrm{exp}\, s_\mathrm{irf}}
+            {g_\mathrm{irf}^2 + s_\mathrm{irf}^2} .
+
+An IRF measurement with fewer than two photons raises ``ValueError``. Without
+``tttr_irf`` the result is :math:`(g_\mathrm{exp}, s_\mathrm{exp})`. With
+``correct_irf_offset=True`` and no ``tttr_irf`` only the position of the pulse is
+divided out: :math:`g_\mathrm{irf} + i s_\mathrm{irf} = e^{2\pi i f c_r}`, where
+:math:`c_r` is the first channel in which the decay of all photons reaches half of its
+maximum.
+
+.. code-block:: python
+
+   f = data.header.micro_time_resolution / data.header.macro_time_resolution
+   line, pixel = np.argwhere(image.intensity.sum(axis=0) > 30)[0]
+   photons = []                                # of this pixel in all frames
+   for frame in range(image.n_frames):
+       photons.extend(image[frame][int(line)][int(pixel)].get_tttr_indices())
+   c = data.micro_times[photons].astype(float)
+   z = np.exp(2j * np.pi * f * c).mean() / np.exp(2j * np.pi * f * irf.micro_times).mean()
+   bool(np.allclose([z.real, z.imag], phasor[0, line, pixel], atol=1e-6))      # True
+
+A pixel gets a phasor when it has more than ``minimum_number_of_photons`` photons: with
+30, it needs 31. Every other pixel is :math:`(-1, -1)`, a point that no decay has. The
+array is ``float32`` with the shape (frames, lines, pixels, 2). ``stack_frames=True``
+gives one frame from the photons of all frames.
+
+``tttrlib.DecayPhasor.compute_phasor(micro_times, frequency=f)`` computes the same
+sums for any array of micro times and returns :math:`(g, s)`.
+
 Decays
 ------
 
