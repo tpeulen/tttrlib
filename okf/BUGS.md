@@ -61,43 +61,6 @@ take the text out with the repair.
 | `recipes/py/recipe.yaml` host, `hdf5` | on linux-64 the solver took the OpenMPI build of HDF5 (`hdf5 2.3.1 mpi_openmpi_*`, rattler-build 0.68, conda-forge of 2026-12-29), so the package requires `hdf5 >=2.3.1,<3.0a0 mpi_openmpi_*` and an installation pulls in OpenMPI. A build string `nompi_*` in host would fix the variant; not tried |
 | `recipes/py/build.sh` (`ninja install`) | the conda package holds the 34 module libraries twice, in `lib/` and beside the Python module in `site-packages/tttrlib/` (21 MB each, unpacked); the extension looks in `lib/` first (RPATH `$ORIGIN/../../..:$ORIGIN`) |
 
-## `add_pile_up_to_model` counts a channel's own photons as earlier ones
-
-Found 2026-12-28 from ChiSurf. `add_pile_up_to_model_ad` (`modules/spectroscopy/decay/include/DecayConvolution.h`)
-divides the counts of channel i by the pulses that are left after channels 0 ... i. Coates (1968, eq. 4) takes the
-pulses left before channel i, after 0 ... i-1. With `cum_sum[i] - data[i]` in place of `cum_sum[i]` the factor is exact.
-
-The factor of a channel is wrong by about the share of pulses that have their photon in it, so the error grows with
-the count rate and with the width of the channels. IMP.bff and ChiSurf use the same function for their pile-up option.
-
-Noise-free counts of a detector that sees the first photon of each pulse, 50 ns, response of 0.1 ns width. "Model"
-is the largest error of the scaled model in any channel; the lifetime is fitted, the truth is 4 ns. With the sum up to
-i-1 every fit gives 4.0000 ns.
-
-| photons per pulse | model, 256 channels | lifetime | model, 4096 channels | lifetime |
-|---|---|---|---|---|
-| 0.05 | 0.12 % | 3.9977 ns | 0.008 % | 3.9999 ns |
-| 0.1 | 0.24 % | 3.9954 ns | 0.015 % | 3.9997 ns |
-| 0.2 | 0.49 % | 3.9906 ns | 0.031 % | 3.9994 ns |
-| 0.5 | 1.3 % | 3.9755 ns | 0.080 % | 3.9985 ns |
-| 0.8 | 2.2 % | 3.9594 ns | 0.13 % | 3.9975 ns |
-
-**Reproduction** (prints 0.0134; with the sum up to i-1 it is 0 to rounding):
-
-    import numpy as np, tttrlib
-    n, photons, pulses = 256, 0.5, 1e9
-    light = np.exp(-np.arange(n) * 50.0 / n / 4.0); light *= photons / light.sum()
-    before = np.cumsum(light) - light
-    counts = pulses * np.exp(-before) * -np.expm1(-light)      # the first photon of each pulse
-    model = light.copy()
-    tttrlib.add_pile_up_to_model(model, counts, 20.0, 0.0, pulses / 20e6)
-    model *= counts.sum() / model.sum()
-    print(abs(model / counts - 1).max())
-
-**Why it is not repaired yet**: `test/python/decayfit/test_ab_decay_reference.py`,
-`TestPileUpAgainstCoates.test_matches_the_inclusive_transcription_exactly` and
-`test_an_empty_channel_takes_the_analytic_limit_not_zero`, fix the present sum to 1e-12.
-
 ## The convolution gives the channel of the pulse half of its light at every lifetime
 
 Found 2026-12-28 from ChiSurf. `fconv`, `fconv_per`, `fconv_per_cs`, their SIMD and derivative variants use the

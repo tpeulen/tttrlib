@@ -314,16 +314,11 @@ class TestRescaleAgainstFormulas(unittest.TestCase):
 
 
 class TestPileUpAgainstCoates(unittest.TestCase):
-    """Coates (1968) eq. 2/4 transcribed independently.
-
-    The kernel reproduces the transcription exactly when the pulses already
-    'used up' by channel i include channel i itself (inclusive cumulative sum).
-    Coates' own denominator is N - sum_{j<i} n_j (exclusive); the difference is
-    one channel's counts in the denominator, 1.4e-4 relative here at 5e6
-    photons. Both are pinned so the convention is on record.
+    """Coates (1968) eq. 2/4 written out independently: channel i can only take a
+    photon from the pulses that gave none in the channels before it, N - sum_{j<i} n_j.
     """
 
-    def _coates(self, model, data, rep_MHz, dead_ns, meas_s, inclusive):
+    def _coates(self, model, data, rep_MHz, dead_ns, meas_s):
         # chisurf's edge-case semantics (2026-09-02, one kernel for both
         # trees): unscaled below the pulse deficit, p capped below one,
         # and the analytic p->0 limit in empty channels.
@@ -334,26 +329,33 @@ class TestPileUpAgainstCoates(unittest.TestCase):
         n_pulses = live * rep
         if n_pulses <= n_det:
             return model.copy()
-        used = cs if inclusive else np.concatenate([[0.0], cs[:-1]])
-        remaining = n_pulses - used
+        remaining = n_pulses - np.concatenate([[0.0], cs[:-1]])
         p = np.minimum(data / remaining, 1.0 - 1e-12)
         r = -np.log(1.0 - p)
         empty = r <= 0.0
         sf = np.where(empty, remaining, data / np.where(empty, 1.0, r))
         return model * (sf / sf.sum() * len(data))
 
-    def test_matches_the_inclusive_transcription_exactly(self):
+    def test_matches_coates_exactly(self):
         rng = np.random.default_rng(5)
         n = 256
         model = np.exp(-np.arange(n) * 0.05 / 2.0)
         data = rng.poisson(model / model.sum() * 5e6).astype(float)
         got = model.copy()
         tttrlib.add_pile_up_to_model(got, data, 80.0, 100.0, 10.0, "coates", 0, -1)
-        np.testing.assert_allclose(got, self._coates(model, data, 80.0, 100.0, 10.0, True), rtol=1e-12)
-        excl = self._coates(model, data, 80.0, 100.0, 10.0, False)
-        rel = np.abs(got - excl).max() / np.abs(got).max()
-        self.assertGreater(rel, 1e-6)   # the two conventions are distinguishable ...
-        self.assertLess(rel, 1e-3)      # ... and differ by one channel's counts
+        np.testing.assert_allclose(got, self._coates(model, data, 80.0, 100.0, 10.0), rtol=1e-12)
+
+    def test_the_light_of_a_first_photon_detector_gives_its_counts(self):
+        """Known answer: a detector that takes the first photon of each pulse, 0.5
+        photons per pulse. The model of the light must become its counts."""
+        n, pulses = 256, 1e9
+        light = np.exp(-np.arange(n) * 50.0 / n / 4.0)
+        light *= 0.5 / light.sum()
+        before = np.cumsum(light) - light
+        counts = pulses * np.exp(-before) * -np.expm1(-light)
+        got = light.copy()
+        tttrlib.add_pile_up_to_model(got, counts, 20.0, 0.0, pulses / 20e6, "coates", 0, -1)
+        np.testing.assert_allclose(got * counts.sum() / got.sum(), counts, rtol=1e-9)
 
     def test_a_too_short_measurement_time_leaves_the_model_unscaled(self):
         """Coates diverges when the pulses cannot account for the photons;
@@ -377,7 +379,7 @@ class TestPileUpAgainstCoates(unittest.TestCase):
         assert (data == 0).any(), "the fixture needs empty channels"
         got = model.copy()
         tttrlib.add_pile_up_to_model(got, data, 80.0, 100.0, 10.0, "coates", 0, -1)
-        want = self._coates(model, data, 80.0, 100.0, 10.0, True)
+        want = self._coates(model, data, 80.0, 100.0, 10.0)
         np.testing.assert_allclose(got, want, rtol=1e-12)
         self.assertTrue(np.all(got[data == 0] > 0.0))
 

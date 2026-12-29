@@ -34,6 +34,8 @@ by what a user notices, not by time.
   that no state emits were left out of the sum, so the log-likelihood was too high, and the accelerated fit, the
   default of `HMM.optimize` and `HMM.fit`, could end in such a model. BIC then took too many states: in simulations
   of one species in 9 of 20 samples. Repeat fits for which `HMM.gamma(model)[1]` was not 0.
+- **Fixed: the pile-up correction counts the pulses left before a channel** (Coates 1968, eq. 4). It took off the
+  photons of the channel itself as well: lifetimes were up to 0.6 % too short at 0.5 photons per pulse and 256 channels.
 - **Fixed: s2ISM of images with an even number of pixels.** The ratio of data and model went back into the image one
   pixel off along each even axis. The total counts were not kept (4 % too many in a 32 x 32 test) and the
   result fitted the data worse. Images with odd sizes do not change. Reconstruct images with an even width or height again.

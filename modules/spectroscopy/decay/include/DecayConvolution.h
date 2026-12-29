@@ -6,8 +6,8 @@
 //   fconv_ref, the *_time_axis wrapper vs NumPy transcriptions of the trapezoid convolution
 //   integral (np.convolve, no recursion) and a brute-force periodic sum (IRF tiled over 40
 //   periods, folded back): 1e-13 abs; shift_lamp vs np.interp; rescale* vs the closed
-//   formulas; add_pile_up_to_model vs a Coates (1968) transcription (inclusive cumulative
-//   sum). Two things on record there: fconv_per_cs bin 0 carries a (1+exp(-dt/tau)) factor
+//   formulas; add_pile_up_to_model vs a Coates (1968) transcription (the pulses left before
+//   each channel). Two things on record there: fconv_per_cs bin 0 carries a (1+exp(-dt/tau)) factor
 //   fconv_per does not, and the Python `fconv_ref` binding drops `dt`. test/python/decayfit/test_ab_decay_reference.py.
 //   A/B-TESTED 2026-09-09 -- fconv_per_cs_jacobian: the value column against fconv_per_cs
 //   (7e-16 relative to the peak) and every derivative column, the timeshift's included,
@@ -815,7 +815,9 @@ void add_pile_up_to_model_ad(
     std::vector<double> sf(n_data, 0.0);
     double s = 0.0;
     for (int i = start; i < stop; i++) {
-        const double remaining = n_excitation_pulses - cum_sum[i];
+        // Coates (1968, eq. 4): the pulses that are left before channel i, those without a
+        // photon in the channels 0 ... i-1. The photons of channel i itself are not taken off.
+        const double remaining = n_excitation_pulses - (cum_sum[i] - data[i]);
         const double p = std::min(data[i] / remaining, p_max);
         const double rescaled = -std::log(1.0 - p);
         // 0/0 in an empty channel; the analytic p->0 limit is `remaining`.

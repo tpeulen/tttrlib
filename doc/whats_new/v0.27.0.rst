@@ -95,6 +95,10 @@ Decay fits
   It stays between 0 and 0.999 whatever :math:`A_2` is. ``r_scatter`` is the anisotropy without the background; it
   was equal to ``r_experimental``. Repeat fits whose :math:`\gamma` came back as 0.999.
 * ``fit26`` **keeps a fraction that is held.** It was searched also when it was held: 0.9 came back as 0.32.
+* **Pile-up correction: lifetimes were slightly too short.** ``add_pile_up_to_model`` took the photons of a
+  channel off the pulses that can give a photon in this same channel. With 256 channels over 50 ns, a lifetime of
+  4 ns was fitted 0.06 % too short at 0.05 photons per laser pulse, 0.1 % at 0.1 and 0.6 % at 0.5. Repeat fits with
+  strong pile-up and wide channels.
 * **Pile-up correction with empty channels.** ``add_pile_up_to_model`` set the model to 0 where the data had no
   count, and ignored its ``stop`` argument. Repeat fits with pile-up correction of decays that have empty channels.
 
@@ -371,11 +375,6 @@ In parts that are new in 0.27:
 Known issues
 ------------
 
-* **Pile-up correction: lifetimes slightly too short.** ``add_pile_up_to_model`` counts the
-  photons of a channel as if they came before that channel. With 256 channels over 50 ns, a
-  lifetime of 4 ns is fitted 0.06 % too short at 0.05 detected photons per laser pulse, 0.1 % at
-  0.1 and 0.6 % at 0.5. With 4096 channels it is below 0.04 % up to 0.5. Use narrow channels if
-  you correct for pile-up.
 * **Short lifetimes on wide channels come out too long.** The convolution (``fconv`` and its
   variants) gives half of a channel's light to the channel of the pulse itself. This is right
   only if the lifetime is much longer than the channel. A lifetime of 0.3 ns is fitted 0.03 %
