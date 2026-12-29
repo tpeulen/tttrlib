@@ -71,10 +71,125 @@ donor excitation as stream A and those after acceptor excitation as stream B, th
 class tests the stoichiometry: that finds bleaching, blinking and two molecules in one
 burst. ``set_statistic(bva.ANISOTROPY, ...)`` tests the anisotropy.
 
+What is computed
+~~~~~~~~~~~~~~~~
+
+Only photons of stream A or stream B count. A burst is cut into slices
+:math:`j = 1 \ldots k`. Slice :math:`j` has :math:`N_j` photons, :math:`n_{A,j}` of them
+in stream A.
+
+``bva.PHOTONS``
+   Slices of ``photons_per_slice`` photons, one after the other, so :math:`N_j` is the
+   same in every slice. The photons after the last full slice are left out.
+``bva.TIME``
+   Windows of ``window_ticks`` (macro-time ticks), one after the other. The first window
+   starts at the first photon of the burst. The time after the last full window is left
+   out. With ``align_ticks`` the windows start at the first multiple of ``align_ticks``
+   after the first photon and end at the last multiple before the last photon. With the
+   alternation period of µs-ALEX as ``align_ticks``, every window holds whole periods.
+
+A slice counts if it has at least ``min_photons`` photons (default 1). A burst is tested
+if at least ``min_slices`` slices count (default 2). For a tested burst:
+
+.. math::
+
+   r_j = \frac{n_{A,j}}{N_j}, \qquad
+   \bar r = \frac{1}{k} \sum_{j=1}^{k} r_j, \qquad
+   s = \sqrt{\frac{1}{k - d} \sum_{j=1}^{k} \left(r_j - \bar r\right)^2}
+
+.. math::
+
+   p = \frac{\sum_j n_{A,j}}{\sum_j N_j}, \qquad
+   \chi^2 = \sum_{j=1}^{k} \frac{\left(n_{A,j} - N_j\, p\right)^2}{N_j\, p\, (1 - p)}
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Attribute
+     - Value (all without unit)
+   * - ``bva.mean``
+     - :math:`\bar r`, the mean of the slice ratios
+   * - ``bva.sd``
+     - :math:`s`, the standard deviation of the slice ratios. :math:`d` is ``ddof`` of
+       ``compute`` (default 1).
+   * - ``bva.ratio``
+     - :math:`p`, the ratio of all counted photons of the burst
+   * - ``bva.chi2``
+     - :math:`\chi^2` with :math:`k - 1` degrees of freedom; ``NaN`` if :math:`p` is 0 or 1
+   * - ``bva.n_slices``, ``bva.mean_slice_photons``
+     - :math:`k` and the mean of :math:`N_j`
+
+**Shot noise.** If each of :math:`n` photons is in stream A with the same probability
+:math:`p`, the ratio :math:`n_A / n` has the standard deviation
+
+.. math::
+
+   \sigma(p, n) = \sqrt{\frac{\phi\, p\, (1 - p)}{n}}
+
+``BurstVariance.shot_noise_sd(ratio, photons, dispersion=1.0)`` returns it.
+:math:`\phi` is ``dispersion``; 1 is the binomial distribution.
+
+**The limit of a burst.** ``static_bound(quantile=0.95, n_mc=300, seed=11,
+dispersion=1.0, ddof=1)`` simulates every tested burst ``n_mc`` times as a molecule that
+does not change. One simulation draws for every slice a number :math:`a_j` from the
+binomial distribution with :math:`N_j` photons and the probability :math:`p` of the
+burst, and takes the standard deviation :math:`s^*` of :math:`a_j / N_j` by the formula
+above. The limit is the ``quantile`` of the ``n_mc`` values of :math:`s^*`, times
+:math:`\sqrt{\phi}`. Between two sorted values it is interpolated linearly, as
+``numpy.quantile`` does. Give ``static_bound`` the ``ddof`` of ``compute``. The same
+``seed`` gives the same limits with any number of threads.
+
+``BurstVariance.classify(sd, bound)`` is 1 where :math:`s` is at most the limit, 0 where
+it is above, and -1 where one of the two is ``NaN``. In simulated static bursts with
+slices of 5 photons, 5.3 to 5.4 % of the bursts were above the 0.95 limit for ratios
+between 0.4 and 0.6, and 3.9 to 4.1 % for ratios between 0.05 and 0.95 (6, 20 and 100
+slices per burst, five sets of 4000 bursts each).
+
+With ``background_a`` and ``background_b`` (background photons of A and B per tick),
+slice :math:`j` of duration :math:`T_j` (ticks) is simulated with its own probability
+:math:`p_j`:
+
+.. math::
+
+   f_j = \frac{(b_A + b_B)\, T_j}{N_j}, \qquad
+   q = \frac{b_A}{b_A + b_B}, \qquad
+   p_s = \frac{p \sum_j N_j - q \sum_j f_j N_j}{\sum_j N_j - \sum_j f_j N_j}, \qquad
+   p_j = f_j\, q + (1 - f_j)\, p_s
+
+:math:`f_j` is the background fraction of the slice and :math:`p_s` the ratio of the
+molecule alone; both are limited to the range 0 to 1. :math:`T_j` is ``window_ticks``
+for a window. For a slice of :math:`N_j` photons it is the time from the first to the
+last photon, times :math:`N_j / (N_j - 1)`.
+
+**Anisotropy.** ``set_statistic(bva.ANISOTROPY, g_factor, l1, l2)`` replaces
+:math:`r_j` by the anisotropy of the slice. Stream A is the detector VV, stream B the
+detector VH:
+
+.. math::
+
+   r_j = \frac{n_{A,j} - G\, n_{B,j}}{(1 - 3 l_2)\, n_{A,j} + (2 - 3 l_1)\, G\, n_{B,j}}
+
+:math:`G` is the sensitivity of VV divided by that of VH. :math:`l_1` and :math:`l_2`
+describe how the objective mixes the polarisations
+:cite:`koshioka_time-dependent_1995`. ``bva.ratio`` stays :math:`p`; ``bva.pooled`` is
+the anisotropy of all counted photons of the burst. ``static_bound`` simulates the same
+binomial slices and converts them.
+
+**Differences from the published method.** Torella et al.
+:cite:`torella2011identifying` cut the bursts into slices of a fixed number of photons
+and compare the standard deviation with :math:`\sqrt{p(1-p)/n}`, as here. They also sort
+the bursts into bins of the proximity ratio, pool the slices of a bin and test each bin
+against a confidence limit from simulations. Here every burst is tested on its own,
+against the limit of its own slices, at the ``quantile`` you give. Nothing corrects for
+the number of bursts: with 0.95, about one static burst in twenty is called dynamic.
+The default ``ddof=1`` divides by :math:`k - 1`. ``ddof=0`` divides by :math:`k`, as the
+published method and FRETBursts :cite:`ingargiola2016fretbursts` do.
+
 Photon-by-photon HMM (H2MM)
 ---------------------------
 
-H2MM (Pirchi *et al.*, J. Phys. Chem. B 2016) models the photon stream as a
+H2MM (Pirchi *et al.*, J. Phys. Chem. B 2016 :cite:`pirchi2016photon`) models the photon stream as a
 hidden Markov chain observed one photon at a time. The model
 :math:`\lambda = \{\pi, A, B\}` has an initial-state vector :math:`\pi`, a
 one-tick transition matrix :math:`A`, and an emission matrix :math:`B`
@@ -101,6 +216,218 @@ arrive at irregular macro-times, propagating the chain across a gap of
 The engine also provides :func:`HMM.factory_model` and
 :func:`HMM.simulate_bursts` for generating test data, and
 :func:`HMM.set_bursts` to load pre-extracted per-burst photon streams directly.
+
+The model and its likelihood
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A burst has the photons :math:`m = 1 \ldots M`. Photon :math:`m` has the arrival time
+:math:`t_m` (ticks) and the symbol :math:`y_m`. A tick is the macro-time clock period
+times ``time_scale`` (s): ``set_bursts_from_filter`` and ``set_bursts_from_tttr`` divide
+the macro time by ``time_scale`` and drop the remainder. The symbol is the number of the
+stream (0, 1, ...), or with micro-time bins
+``stream * n_micro_bins + micro_bin`` (:ref:`hmm_micro_alphabet`). The gap before photon
+:math:`m` is :math:`\Delta_m = t_m - t_{m-1}` (ticks).
+
+A model with :math:`n` states and :math:`p` symbols has
+
+* :math:`\pi_i`: the probability that a burst starts in state :math:`i`
+  (``model.prior_np``),
+* :math:`A_{ij}`: the probability to go from state :math:`i` to state :math:`j` within
+  one tick (``model.trans_np``),
+* :math:`B_{iy}`: the probability that a photon from state :math:`i` has the symbol
+  :math:`y` (``model.obs_np``).
+
+The likelihood of a burst is the sum over all sequences of states
+:math:`s_1 \ldots s_M` at its photons, and the log-likelihood of the data the sum over
+the bursts :math:`b`:
+
+.. math::
+
+   L_b = \sum_{s_1 \ldots s_M} \pi_{s_1} B_{s_1 y_1}
+         \prod_{m=2}^{M} \left(A^{\Delta_m}\right)_{s_{m-1} s_m} B_{s_m y_m},
+   \qquad
+   \ln L = \sum_b \ln L_b
+
+The arrival times enter only through the gaps :math:`\Delta_m` in the power of
+:math:`A`. Neither the photon rate nor the number of photons of a burst has a term
+(:ref:`hmm_rate_blind`).
+
+The sum is computed with the scaled forward recursion :cite:`rabiner1989tutorial`:
+
+.. math::
+
+   \tilde\alpha_1(i) = \pi_i B_{i y_1}, \qquad
+   \tilde\alpha_m(j) = B_{j y_m} \sum_i \alpha_{m-1}(i) \left(A^{\Delta_m}\right)_{ij},
+   \qquad
+   c_m = \sum_i \tilde\alpha_m(i), \qquad
+   \alpha_m(i) = \frac{\tilde\alpha_m(i)}{c_m}, \qquad
+   \ln L_b = \sum_{m=1}^{M} \ln c_m
+
+``HmmModel.loglik`` and ``HMM.evaluate(model).loglik`` are :math:`\ln L` (natural
+logarithm, no unit). If the model makes a photon impossible (:math:`c_m = 0`), this
+photon and all later photons of the burst add nothing to the sum, and :math:`\ln L` is
+too high. ``HMM.gamma(model)[1]`` counts the photons of such bursts and must be 0
+(:doc:`whats_new/v0.27.0`, known issues).
+
+The transition matrix of a gap
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+:math:`A^{\Delta}` is built by repeated squaring: about :math:`\log_2 \Delta` matrix
+products, not :math:`\Delta`. After every product each row is divided by its sum. For a
+matrix whose rows sum to 1 this only removes rounding errors. Two photons with the same
+time (:math:`\Delta = 0`) get the unit matrix, so they have the same state. The powers
+are built once for every different gap of the data (``HMM.get_unique_dt()``), not for
+every photon.
+
+:math:`A` belongs to one tick. For a tick of :math:`\delta` (s) and transition
+probabilities much smaller than 1, :math:`A_{ij} / \delta` (1/s) is the rate constant
+from state :math:`i` to state :math:`j`. The library returns :math:`A` and does not
+convert it.
+
+The fit
+~~~~~~~
+
+``HMM.optimize`` and ``HMM.fit`` maximise :math:`\ln L` with the Baum-Welch algorithm
+(expectation maximisation), as H2MM does :cite:`pirchi2016photon`. One step first
+computes the backward recursion and the probability :math:`\gamma_m(i)` that the molecule
+was in state :math:`i` at photon :math:`m`, given all photons of the burst:
+
+.. math::
+
+   \beta_M(i) = 1, \qquad
+   \beta_m(i) = \frac{1}{c_{m+1}} \sum_j \left(A^{\Delta_{m+1}}\right)_{ij}
+                B_{j y_{m+1}}\, \beta_{m+1}(j), \qquad
+   \gamma_m(i) = \alpha_m(i)\, \beta_m(i)
+
+From these it sums three tables of expected counts over all bursts:
+
+.. math::
+
+   N^{\pi}_i = \sum_b \gamma_1(i), \qquad
+   G_{iy} = \sum_b \sum_{m:\, y_m = y} \gamma_m(i), \qquad
+   \xi_{ij} = \sum_b \sum_{m \ge 2,\ \Delta_m > 0}\ \sum_{u,v}
+              \frac{\alpha_{m-1}(u)\, B_{v y_m}\, \beta_m(v)}{c_m}\,
+              \rho^{(\Delta_m)}_{uv,ij}
+
+.. math::
+
+   \rho^{(\Delta)}_{uv,ij} = \sum_{q=0}^{\Delta - 1}
+       \left(A^{q}\right)_{ui} A_{ij} \left(A^{\Delta - 1 - q}\right)_{jv}
+
+:math:`N^{\pi}_i` is the expected number of bursts that start in state :math:`i`,
+:math:`G_{iy}` the expected number of photons with symbol :math:`y` from state
+:math:`i`, and :math:`\xi_{ij}` the expected number of ticks in which the molecule went
+from :math:`i` to :math:`j` (for :math:`i = j`: stayed). The sum of all :math:`\xi_{ij}`
+is the number of ticks in all gaps. :math:`\rho^{(\Delta)}` counts the steps from
+:math:`i` to :math:`j` inside a gap that starts in state :math:`u` and ends in state
+:math:`v`; it is built by the same repeated squaring as :math:`A^{\Delta}`.
+``HMM.evaluate(model)`` returns the three tables as ``prior_counts``, ``gamma_obs`` and
+``xi``.
+
+The step ends with the new model:
+
+.. math::
+
+   \pi_i \leftarrow \frac{N^{\pi}_i}{\sum_j N^{\pi}_j}, \qquad
+   A_{ij} \leftarrow \frac{\xi_{ij}}{\sum_{j'} \xi_{ij'}}, \qquad
+   B_{iy} \leftarrow \frac{G_{iy}}{\sum_{y'} G_{iy'}}
+
+Every :math:`A_{ij}` with :math:`i \ne j` below ``min_trans`` (default 1e-12) is set to
+``min_trans``, and the rows of :math:`A` are divided by their sums again.
+
+With ``accelerate=False`` the steps are repeated until :math:`\ln L` rises by less than
+``tol`` (default 1e-7) from one step to the next, or until ``max_iter`` steps (default
+500). ``model.converged`` says which of the two ended the fit.
+
+With ``accelerate=True`` (the default) three steps form one cycle of SQUAREM
+:cite:`varadhan2008simple`. :math:`\theta` stands for all entries of :math:`\pi`,
+:math:`A` and :math:`B`, and :math:`F(\theta)` for one step:
+
+.. math::
+
+   \theta_1 = F(\theta_0), \quad
+   \theta_2 = F(\theta_1), \quad
+   r = \theta_1 - \theta_0, \quad
+   v = \theta_2 - 2 \theta_1 + \theta_0, \quad
+   a = \min\!\left(-\frac{\lVert r \rVert}{\lVert v \rVert},\, -1\right), \quad
+   \theta' = \theta_0 - 2 a\, r + a^2 v
+
+Entries of :math:`\theta'` below 0 are set to 0, the rows are divided by their sums and
+``min_trans`` is applied. If :math:`\ln L(\theta') \ge \ln L(\theta_1)`, the cycle ends
+with :math:`F(\theta')`, otherwise with :math:`\theta_2`. The fit stops when
+:math:`\ln L` rises by less than ``tol`` from one cycle to the next. ``model.n_iter``
+counts steps, two or three per cycle.
+
+Three things to know about the result:
+
+* ``model.loglik`` is :math:`\ln L` of the model before the last step, and
+  ``model.prior``, ``model.trans`` and ``model.obs`` are the model after it.
+  ``HMM.evaluate(model).loglik`` is :math:`\ln L` of the returned model.
+* The stop rule looks at the rise of :math:`\ln L`, not at the distance to the maximum.
+* The accelerated and the plain fit do not always end at the same model. In 60 simulated
+  data sets with two states (2 bursts of 300, 3000 or 30000 photons, 20 sets each), the
+  accelerated fit ended more than 0.001 below the plain fit in :math:`\ln L` in 5 sets,
+  by up to 42, and with impossible photons (see above) in 6 sets. Compare the two when a
+  result matters.
+
+``HMM.fit(n_states, n_restarts)`` runs ``optimize`` from ``n_restarts`` start models and
+returns the fit with the largest ``loglik``. Start model :math:`r` is
+``HMM.factory_model(n_states, n_symbols, 1e-4, seed + r)``: :math:`\pi_i = 1/n`,
+:math:`A_{ij} = 10^{-4}` for :math:`i \ne j`, and rows of :math:`B` that go in a
+straight line from :math:`1 - g_i` at the first symbol to :math:`g_i` at the last, with
+:math:`g_i = (i + 1)/(n + 1)` for the states :math:`i = 0 \ldots n - 1`, plus normal
+noise with a standard deviation of 0.05, then divided by the row sum. With one state
+every entry of :math:`B` is :math:`1/p`.
+
+With an ``HmmRestraints`` object, ``optimize`` compares
+:math:`\ln L + \sum (\kappa - 1) \ln \theta` in its stop rule (``model.logpost``). The
+sum runs over all entries :math:`\theta` of :math:`\pi`, :math:`A` and :math:`B` with
+their concentrations :math:`\kappa`. The step adds :math:`\kappa - 1` to
+:math:`\xi_{ij}` and :math:`G_{iy}` before it divides by the row sums; a sum below 0 is
+set to 0. For :math:`\pi` it adds :math:`\kappa - 1` to :math:`N^{\pi}_i` divided by
+the number of bursts.
+
+Number of states: BIC and ICL
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The largest :math:`\ln L` does not fall when a state is added. Two criteria add a price
+for the :math:`K` free numbers of the model; the smaller value is the better model:
+
+.. math::
+
+   K = n^2 + (p - 1)\, n - 1, \qquad
+   \mathrm{BIC} = -2 \ln L + K \ln N, \qquad
+   \mathrm{ICL} = -2 \ln \hat L + K \ln N
+
+.. math::
+
+   \ln \hat L = \sum_b \max_{s_1 \ldots s_M} \left[ \ln \pi_{s_1} + \ln B_{s_1 y_1}
+       + \sum_{m=2}^{M} \left( \ln \left(A^{\Delta_m}\right)_{s_{m-1} s_m}
+       + \ln B_{s_m y_m} \right) \right]
+
+:math:`N` is the number of photons of all loaded bursts (``HMM.get_n_photons()``,
+``model.n_phot``). :math:`K` counts :math:`n - 1` numbers of :math:`\pi`,
+:math:`n (n - 1)` of :math:`A` and :math:`n (p - 1)` of :math:`B` (``model.n_free()``).
+``model.bic()`` is the BIC :cite:`schwarz1978estimating` with ``model.loglik``.
+``HMM.viterbi_path(model)`` returns the ICL :cite:`biernacki2000assessing` as its second
+value; :math:`\ln \hat L` is the logarithm of the probability of the most likely state
+sequence together with the photons. :math:`K` and the ICL are those of Harris et al.
+(equations 1 and 2 of :cite:`harris2022multi`). The modified criterion BIC' used in
+that work is not computed.
+
+:math:`K` counts every column of :math:`B`. For a fit with an ``HmmEmissionSpec``
+(below), which has far fewer free numbers, :math:`K` is too large and both criteria are
+too high.
+
+The states of the photons
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``HMM.viterbi_path(model)`` returns for every photon the state of the sequence that
+maximises the bracket above (the Viterbi algorithm :cite:`rabiner1989tutorial`). It
+works with logarithms; a probability of 0 is replaced by the smallest positive number,
+2.2e-308. ``HMM.gamma(model)`` returns :math:`\gamma_m(i) / \sum_j \gamma_m(j)` for
+every photon and state, as 32-bit numbers. :doc:`hmm-state-decoding` shows which of the
+two answers which question, and how to draw states.
 
 .. _hmm_one_molecule:
 
@@ -491,10 +818,13 @@ pattern are for. On a micro-time alphabet the pattern matters as well as the
 fraction: scatter follows the IRF, while "dirt" carries a long lifetime, and the
 two dilute different parts of the decay.
 
-Per-state **brightness** can still be read out *after* decoding, since state and
-position are independent and the unknown envelope cancels in a ratio. That is a
-post-hoc measurement, not a likelihood term, and it is only trustworthy while
-switching is slow compared with the burst transit.
+The table ``spec.build()`` returns contains the background, so ``viterbi_path``,
+``gamma`` and ``evaluate`` are right for a model with a known background. The fit of
+lifetimes with ``optimize(..., emission)`` is not: see
+`Fitting with a parameterised emission`_.
+
+The brightness of a state is not a result of this analysis, also not after decoding:
+see `Why there is no per-state brightness read-out`_.
 
 .. _hmm_micro_alphabet:
 
@@ -598,6 +928,52 @@ free:
    model = tttrlib.HMM.factory_model(2, eng.get_n_symbols(), 1e-4, 0, 32)
    spec.set_model(model)
 
+``spec.build()`` returns the table. :math:`p_{ik}` is the probability of stream
+:math:`k` in state :math:`i` (``stream_probability``), :math:`f_{ik}(b)` the decay of
+this state and stream in micro-time bin :math:`b` with :math:`\sum_b f_{ik}(b) = 1`,
+:math:`g(k, b)` the shape of the background and :math:`f_\mathrm{bg}` its fraction
+(``background_fraction``):
+
+.. math::
+
+   B_{i,(k,b)} = (1 - f_\mathrm{bg})\, \frac{p_{ik}}{\sum_{k'} p_{ik'}}\, f_{ik}(b)
+                 + f_\mathrm{bg}\, g(k, b)
+
+:math:`g` is ``background`` divided by its sum over all streams and bins. Without
+``background`` it is the same for every symbol. The decay is the sum over the components
+:math:`c` of the spectrum, with the amplitudes :math:`a_c` and the lifetimes
+:math:`\tau_c` (ns):
+
+.. math::
+
+   f_{ik}(b) = \frac{\sum_c a_c\, h(b; \tau_c)}{\sum_{b'} \sum_c a_c\, h(b'; \tau_c)}
+
+:math:`h(b; \tau)` is the integral of :math:`e^{-t/\tau}` over bin :math:`b`. The bin
+starts at :math:`t_b = t_0 + b\, \Delta` and has the width :math:`\Delta` (``t0`` and
+``dt``, ns). Without a response function, and for :math:`t_b \ge 0` (else 0):
+
+.. math::
+
+   h(b; \tau) = \tau \left(1 - e^{-\Delta/\tau}\right) e^{-t_b/\tau}
+
+With a Gaussian response of centre :math:`\mu` (``irf_center``, ns) and standard
+deviation :math:`\sigma` = ``irf_fwhm`` / 2.3548 (ns), and :math:`\Phi` the distribution
+function of the standard normal distribution:
+
+.. math::
+
+   h(b; \tau) = \tau \left[ F(t_b + \Delta) - F(t_b) \right], \qquad
+   F(x) = \Phi(u) - \tfrac{1}{2} \exp\!\left(\tfrac{v^2}{2} - u v\right)
+          \operatorname{erfc}\!\left(\frac{v - u}{\sqrt 2}\right), \qquad
+   u = \frac{x - \mu}{\sigma}, \quad v = \frac{\sigma}{\tau}
+
+With a measured response :math:`R` (``set_irf``), the sum :math:`\sum_c a_c\, h(b; \tau_c)`
+of the first form is replaced by :math:`\sum_{q=0}^{b} R(q) \sum_c a_c\, h(b - q; \tau_c)`.
+
+In all three cases the decay ends at the last bin and its sum over the bins is set
+to 1. Light that arrives after the end of the axis, or from an earlier laser pulse, is
+not in the table. Choose an axis that covers the decay.
+
 The parameter count is the point. A free categorical over a 4-stream,
 1024-bin alphabet carries 4095 numbers per state and EM does not find its good
 optimum; a spectrum carries a handful whatever the binning, and does. The
@@ -631,7 +1007,9 @@ photon count :math:`N`, a Poisson likelihood factorises as
    P(\{n_k\}) = \underbrace{\mathrm{Poisson}(N)}_{\text{photon rate}}
                 \times \underbrace{N!\textstyle\prod_k f_k^{n_k}/n_k!}_{\text{what this engine scores}}
 
-so the counting statistics *are* handled exactly. Binning resolution is a
+so the counting statistics *are* handled exactly. The engine scores
+:math:`\prod_k f_k^{n_k}`; the factor :math:`N!/\prod_k n_k!` does not depend on the
+model and is left out of :math:`\ln L`. Binning resolution is a
 scoring-accuracy knob with no statistical cost. The one piece genuinely omitted is the information in :math:`N`
 itself: H2MM's macro-times only propagate the chain, so a state's **brightness**
 carries no likelihood weight. Making it count needs a state-dependent
@@ -702,7 +1080,7 @@ instead of the ``n_streams * n_micro_bins`` free columns:
    fit = eng.optimize(init, 200, 1e-9, 1e-12, True, False, None, None, spec)
    spec.spectrum[0].lifetimes[0]      # the fitted lifetime, read back out
 
-The M-step factorises exactly, so this costs almost nothing: with
+Without background the M-step factorises exactly, so this costs almost nothing: with
 ``obs[i][k,b] = p_ik · f_ik(b)``,
 
 .. math::
@@ -712,6 +1090,17 @@ The M-step factorises exactly, so this costs almost nothing: with
 
 The stream split keeps the categorical M-step's closed form; only the lifetime
 needs a bounded golden-section search, one scalar per (state, stream).
+:math:`g_{i,k,b}` is the table :math:`G` of expected counts of the fit, split into state
+:math:`i`, stream :math:`k` and bin :math:`b`. The search runs between ``tau_min`` and
+``tau_max`` (0.05 and 20 ns) and ends at an interval of 1e-6 ns.
+
+Both parts use the decay without background. With ``background_fraction`` above 0 the
+step fits the lifetime and the stream split to all expected photons, those of the
+background included, and both come out wrong. For the expected counts of a table with
+lifetimes of 4, 3, 2 and 1 ns, stream splits of 0.7 / 0.3 and 0.2 / 0.8, a Gaussian
+response and 30 % of uniform background, one step from 2.5 ns returned 5.4, 5.8, 5.7 and
+2.3 ns and the splits 0.64 / 0.36 and 0.29 / 0.71. Without background it returned the
+lifetimes and splits of the table.
 
 On the configuration where free EM falls from 0.775 to 0.509, this reaches
 **0.776 starting from a deliberately wrong seed** (8.0 / 0.8 ns against a truth
@@ -723,7 +1112,7 @@ of 4.0 / 2.0), and the fitted table has no interior holes by construction.
    itself the constraint, and a far stronger one. A prior on a *lifetime*
    belongs on the lifetime, not on the table it generates. SQUAREM is also
    disabled, because an extrapolated table need not be reachable from any
-   parameters. Currently only mono-exponential components are re-fitted; a
+   parameters. Only spectra with one lifetime are re-fitted; a
    spectrum with several components keeps its shape and contributes through the
    stream split.
 
