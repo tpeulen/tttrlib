@@ -1304,7 +1304,8 @@ public:
     /// mu + var / (var + s0^2) * (dt - mu), mu and var over the 2m+1 inter-photon
     /// times around it (edge-padded); a burst is a run of filtered times below
     /// `threshold`, kept when its core holds at least `L` photons, then widened by
-    /// `plus_minus` photons on each side. `threshold` and `s0` in seconds.
+    /// `plus_minus` photons on each side: the photons a .. b become a - plus_minus ..
+    /// b + plus_minus, as far as the stream goes. `threshold` and `s0` in seconds.
     std::vector<long long> burst_search_lee(
         int L = 60, int m = 30, double threshold = 1e-4, double s0 = 1e-2,
         int plus_minus = 7);

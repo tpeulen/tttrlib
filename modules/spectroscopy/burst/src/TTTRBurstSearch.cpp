@@ -118,8 +118,8 @@ std::vector<long long> TTTR::burst_search_lee(
     int64_t run_start = -1;
     auto close_run = [&](int64_t a, int64_t b) {   // dt run a..b-1 -> photons a..b
         if (b - a + 1 >= L) {
-            bursts.push_back(std::max<int64_t>(a - plus_minus + 1, 0));
-            bursts.push_back(std::min<int64_t>(b + plus_minus + 1, n - 1));
+            bursts.push_back(std::max<int64_t>(a - plus_minus, 0));
+            bursts.push_back(std::min<int64_t>(b + plus_minus, n - 1));
         }
     };
     for (int64_t i = 0; i < nd; ++i) {

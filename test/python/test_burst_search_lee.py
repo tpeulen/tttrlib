@@ -31,8 +31,9 @@ def reference(times_s, L, m, threshold, s0, plus_minus):
     e = np.flatnonzero(np.diff(np.r_[0, below.astype(np.int8), 0]))
     a, b = e[::2], e[1::2]
     keep = (b - a + 1) >= L
-    return np.column_stack([np.maximum(a[keep] - plus_minus + 1, 0),
-                            np.minimum(b[keep] + plus_minus + 1, n - 1)])
+    # The gaps a .. b-1 lie between the photons a .. b.
+    return np.column_stack([np.maximum(a[keep] - plus_minus, 0),
+                            np.minimum(b[keep] + plus_minus, n - 1)])
 
 
 class TestLeeBurstSearch(unittest.TestCase):
@@ -55,6 +56,15 @@ class TestLeeBurstSearch(unittest.TestCase):
         covers = lambda i: any(a <= i <= b for a, b in got)
         self.assertTrue(covers(2075) and covers(15150))     # the 150- and 300-photon bursts
         self.assertFalse(covers(12020))                     # 40 photons: core below L
+
+    def test_the_burst_is_the_photons_of_the_burst(self):
+        """Photons 100 to 199 are 1 us apart, all others 1 ms: with m=0 no gap is smoothed."""
+        gaps = np.full(299, 1e-3)
+        gaps[100:199] = 1e-6                     # gap i lies between the photons i and i + 1
+        tttr = make_tttr(np.r_[0.0, np.cumsum(gaps)])
+        for plus_minus in (0, 1, 7):
+            got = np.asarray(tttr.burst_search_lee(50, 0, 1e-4, 1e-2, plus_minus)).tolist()
+            self.assertEqual(got, [100 - plus_minus, 199 + plus_minus])
 
     def test_registry_entry_and_dispatch_by_name(self):
         self.assertIn("lee", tttrlib.TTTR.burst_search_algorithms())

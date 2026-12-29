@@ -336,7 +336,7 @@ stream the first or the last value is repeated. The filter of Lee (1980) gives
 
 A run :math:`f_a \ldots f_{b-1}` below ``threshold`` (s) is the photons :math:`a \ldots b`.
 It is kept when it has at least :math:`L` photons. With :math:`p` = ``plus_minus`` the
-search returns ``[a - p + 1, b + p + 1]``, limited to the stream.
+search returns ``[a - p, b + p]``, limited to the stream.
 
 ``cusum_sprt``
 ~~~~~~~~~~~~~~
