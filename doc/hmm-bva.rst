@@ -278,7 +278,9 @@ products, not :math:`\Delta`. After every product each row is divided by its sum
 matrix whose rows sum to 1 this only removes rounding errors. Two photons with the same
 time (:math:`\Delta = 0`) get the unit matrix, so they have the same state. The powers
 are built once for every different gap of the data (``HMM.get_unique_dt()``), not for
-every photon.
+every photon. A ``time_scale`` above 1 makes the ticks longer and the different gaps
+fewer: 4060 with ``time_scale=1`` and 1230 with ``time_scale=7`` for the bursts of the
+example. Photons that fall into the same tick then have the same state.
 
 :math:`A` belongs to one tick. For a tick of :math:`\delta` (s) and transition
 probabilities much smaller than 1, :math:`A_{ij} / \delta` (1/s) is the rate constant
@@ -368,8 +370,9 @@ Three things to know about the result:
 * The accelerated and the plain fit do not always end at the same model. In 60 simulated
   data sets with two states (2 bursts of 300, 3000 or 30000 photons, 20 sets each), the
   accelerated fit ended more than 0.001 below the plain fit in :math:`\ln L` in 5 sets,
-  by up to 42, and with impossible photons (see above) in 6 sets. Compare the two when a
-  result matters.
+  by up to 42, and with impossible photons (see above) in 6 sets. For the bursts of the
+  example above (82 bursts, 12169 photons) both ways gave the same :math:`\ln L` to four
+  decimals for one, two and three states. Compare the two when a result matters.
 
 ``HMM.fit(n_states, n_restarts)`` runs ``optimize`` from ``n_restarts`` start models and
 returns the fit with the largest ``loglik``. Start model :math:`r` is
