@@ -165,9 +165,12 @@ public:
     ///
     /// The photon counter goes back to 0 and an open burst is dropped. Bursts that are already
     /// recorded stay, with their old indices; the indices of later bursts count from the next photon.
-    /// @param m number of photons, at least 1, else an error is raised; default 10
+    /// @param m number of photons, at least 1, else an error is raised and the detector keeps
+    /// the number it had; default 10
     void set_window_photons(int m) {
-        m_ = m; validate();
+        const int before = m_;
+        m_ = m;
+        try { validate(); } catch (...) { m_ = before; throw; }
         ring_.assign(static_cast<size_t>(m_), 0);
         total_photons_ = 0; in_burst_ = false;
     }
@@ -175,8 +178,13 @@ public:
     ///
     /// It holds from the next photon on. The search compares in whole clock ticks: t / macro time
     /// resolution, rounded down.
-    /// @param t time (seconds), larger than 0, else an error is raised; default 5e-6
-    void set_window_time(double t) { T_ = t; validate(); }
+    /// @param t time (seconds), larger than 0, else an error is raised and the detector keeps
+    /// the time it had; default 5e-6
+    void set_window_time(double t) {
+        const double before = T_;
+        T_ = t;
+        try { validate(); } catch (...) { T_ = before; throw; }
+    }
     /// @brief Sets the smallest number of photons a burst needs to be recorded.
     ///
     /// A burst with fewer photons is dropped when it closes.

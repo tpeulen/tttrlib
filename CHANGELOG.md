@@ -171,6 +171,9 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: `StreamingBurstDetector.set_window_photons` and `set_window_time` keep the old value when they refuse a
+  new one.** The value was stored before it was checked: after a refused `set_window_photons(0)` the next photon
+  stopped the program with a division by zero.
 - **Fixed: inspection data of a PTO container (`PtoFile`).** `add_inspection_decay` refuses a negative channel and
   returns `False`; it stored the decay with a very large number in the tag `decay_channel`. `add_inspection_data`
   returns `False` when all its parts are empty and nothing was stored; it returned `True`.

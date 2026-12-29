@@ -51,7 +51,6 @@ build of the branch `r26-docs`. The manual describes these faults where a user m
 
 | where | what happens |
 |---|---|
-| `modules/streaming/include/StreamingBurstDetector.h:169`, `:179` | `set_window_photons`/`set_window_time` store the value before it is checked: after a refused `set_window_photons(0)` the next push takes a modulo by 0 |
 | `modules/streaming/include/StreamingDecayHistogram.h:145` | `StreamingPhasor`: `n_microtime_bins` is stored and never used |
 | `modules/streaming/include/StreamingIntensityTrace.h:93`; `StreamingBurstAnalyzer.h` near `:851` | a jump in macro time fills every bin in between before the trace is trimmed: memory is not bounded on a gap |
 | `modules/streaming/include/StreamingBurstAnalyzer.h:804` against `:508` | trace bins are a whole number of clock ticks, `trace_bin_width()` reports the width that was asked for |
