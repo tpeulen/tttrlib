@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // A/B harness for the header-only numerics in modules/math. It is not a test
 // by itself: test/python/misc/test_math_ab_numerics.py compiles it, feeds each

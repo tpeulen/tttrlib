@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file AccurateFretUncertainty.h
  * \brief Accurate FRET efficiency with propagated uncertainties, distances,

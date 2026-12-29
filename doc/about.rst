@@ -49,7 +49,7 @@ modeling. Katherina Hemmen joined in the same year at the Rudolf Virchow Center 
 Würzburg. The first public release was in 2020.
 
 tttrlib is free software under the
-`BSD 3-clause license <https://opensource.org/licenses/BSD-3-Clause>`__.
+`MIT license <https://opensource.org/license/mit>`__.
 
 Links
 -----

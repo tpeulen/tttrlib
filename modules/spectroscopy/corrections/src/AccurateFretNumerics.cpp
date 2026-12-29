@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // numpy-exact reductions for the accurate-FRET kernels: the A/B reference is
 // numpy, and a naive left-to-right sum already differs in the last bits at
 // n ~ 100, which EM then carries into every later iteration

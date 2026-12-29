@@ -1,9 +1,9 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
 //
 // Ported from scipy/ndimage/src (ni_filters.c, ni_support.c, ni_morphology.c,
 // ni_interpolation.c, ni_splines.c) and scipy/ndimage/src/_ni_label.pyx.
 // Copyright (C) 2003-2005 Peter J. Verveer; Copyright the SciPy developers.
-// BSD-3-Clause, the same license as this file. See NdImage.h for what was
+// BSD-3-Clause; tttrlib's changes are MIT. See NdImage.h for what was
 // kept verbatim and why.
 
 // load-bearing, and the opposite of Cluster.cpp's pragma: scipy's wheels are

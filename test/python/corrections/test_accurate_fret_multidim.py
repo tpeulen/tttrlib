@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Multidimensional gating (S, E, lifetimes, anisotropies) against ground truth.
 
 Not an A/B: chisurf gated on S alone. Synthetic MFD/PIE bursts with known

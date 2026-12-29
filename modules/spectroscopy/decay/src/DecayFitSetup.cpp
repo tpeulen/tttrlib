@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file DecayFitSetup.cpp
  * \brief Build a model's flat setup vector from named values.

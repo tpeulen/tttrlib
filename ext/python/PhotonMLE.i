@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // Photon-by-photon micro-time ML of burst lifetimes (PhotonMLE). Inputs are numpy
 // arrays taken in place (IN_ARRAY1 does not copy a contiguous array of the right

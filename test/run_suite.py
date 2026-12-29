@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Run the Python suite one directory at a time, several at once.
 
 pytest prints its FAILURES section when the session ends. A segmentation fault

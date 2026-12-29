@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // The published package resolves its binary differently from the source tree:
 // index.js hands off to `node-gyp-build` when a prebuilds/ directory exists, and

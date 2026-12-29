@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // The burst-search entry points, which are declared as TTTR methods and
 // implemented here.

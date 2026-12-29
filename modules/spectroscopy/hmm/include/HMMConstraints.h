@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file HMMConstraints.h
  * \brief **Constraints** — hard conditions imposed on an HMM fit, never scored.

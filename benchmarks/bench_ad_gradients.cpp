@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // MEASURE ONLY. Compares gradient strategies for the L-BFGS
 // fitting path without converting any production code.

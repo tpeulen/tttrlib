@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #include <algorithm>
 #include "DecayStatistics.h"
 #include "Verbose.h"

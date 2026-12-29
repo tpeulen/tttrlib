@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // tttr tui FILE.pto - a terminal UI over the container's table of contents.
 //

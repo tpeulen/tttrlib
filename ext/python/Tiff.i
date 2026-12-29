@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // TIFF I/O for 2D / 3D numeric arrays (see include/TiffArrayIO.h).
 //

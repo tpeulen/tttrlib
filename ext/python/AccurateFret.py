@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 # Python face of AccurateFret.h: numpy in, dicts of numpy arrays out. Appended to
 # the SWIG module, so the raw `_afret_*` kernels and the structs are in scope.
 

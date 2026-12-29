@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Minimal writer for FLIM LABS time-tagger ``.bin`` files.
 
 **These files are synthetic.** No FLIM LABS sample data is published anywhere --

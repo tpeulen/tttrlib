@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Per-photon fit23 emission values against DecayFit2's dense forward model."""
 import json
 

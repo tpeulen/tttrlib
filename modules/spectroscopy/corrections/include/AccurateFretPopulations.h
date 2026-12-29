@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file AccurateFretPopulations.h
  * \brief Automatic donor-only / acceptor-only / FRET gating and the

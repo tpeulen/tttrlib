@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #include "DecayPatternFit.h"
 #include "Registry.h"
 

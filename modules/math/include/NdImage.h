@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
 #ifndef TTTRLIB_NDIMAGE_H
 #define TTTRLIB_NDIMAGE_H
 // Validation: A/B-TESTED 2026-10-05 -- vs scipy.ndimage 1.18.0 on random

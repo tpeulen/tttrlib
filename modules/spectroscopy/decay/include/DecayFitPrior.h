@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file DecayFitPrior.h
  * \brief Prior beliefs about a fitted parameter — including its bounds.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // Shared string helpers for the tttr CLI (see tttr_cli.h).
 

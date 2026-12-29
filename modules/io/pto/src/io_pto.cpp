@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // tttrlib's half of the PTO container: what needs a photon library. The
 // container itself is ptolib (thirdparty/ptolib/include/ptolib/ptolib.h),

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // js_shared_ptr.i -- std::shared_ptr support for SWIG's Node-API backend.
 //

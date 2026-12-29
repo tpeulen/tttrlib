@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_NELDER_MEAD_H
 #define TTTRLIB_NELDER_MEAD_H
 
@@ -9,8 +9,8 @@
 /// Header-only Nelder-Mead simplex optimizer.
 ///
 /// A derivative-free minimiser suitable for noisy or non-smooth objective
-/// functions. This replaces GSL's ``gsl_multimin_fminimizer_nmsimplex2`` used
-/// in the original FRET_burstML MEX code, with no external dependency.
+/// functions: J. A. Nelder, R. Mead, Comput. J. 7, 308 (1965), with the usual
+/// coefficients and bounds kept by clamping.
 ///
 /// The algorithm maintains a simplex of n+1 points in n dimensions and
 /// iteratively replaces the worst vertex via reflection, expansion, and

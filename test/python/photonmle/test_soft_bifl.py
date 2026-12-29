@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """PhotonMLE soft BIFL: the background count of a burst against rate x duration.
 
 The case it exists for: the background pattern is taken from photons between the bursts,

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file Nnls.h
  * \brief Non-negative least squares: min ||Ax - b||, x >= 0, exactly (Lawson

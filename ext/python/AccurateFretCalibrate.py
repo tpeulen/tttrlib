@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 # Python face of AccurateFretCalibrate.h: auto_calibrate(columns, constants, options).
 # Appended to the SWIG module after AccurateFret.py, whose helpers it uses.
 

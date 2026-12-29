@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Loading, validating and comparing conformance cases, in Python.
 
 Kept apart from `interpreter.py` because the generator, the pytest runner and

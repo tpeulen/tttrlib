@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Split Python extension `tttrlib.core`: containers, headers, selections,
 // histograms and the DataStore. Every other split module %imports this one;
 // the file formats are `io`, the pure kernels `math`.

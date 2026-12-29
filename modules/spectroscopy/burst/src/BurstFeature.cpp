@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #include "BurstFeature.h"
 #include "BurstFilter.h"
 
@@ -76,9 +76,12 @@ std::vector<double> kde_eval(
     std::vector<double> rates(static_cast<size_t>(n_axis), 0.0);
     if (n_axis == 0 || src.empty() || tau_ticks <= 0.0) return rates;
 
-    const double cutoff = (kernel == BurstFeature::GAUSSIAN ? 3.0 : 5.0) * tau_ticks;
-    const double tau2 = 2.0 * tau_ticks * tau_ticks;
-    const int64_t src_size = static_cast<int64_t>(src.size());
+    // Beyond this distance a photon adds less than 1 % (Tomov et al. 2012 use 5 tau).
+    const double reach = (kernel == BurstFeature::GAUSSIAN ? 3.0 : 5.0) * tau_ticks;
+    const auto weight = [&](double distance) {
+        const double u = distance / tau_ticks;
+        return std::exp(kernel == BurstFeature::GAUSSIAN ? -0.5 * u * u : -u);
+    };
 
     unsigned hc = std::thread::hardware_concurrency();
     int nt = (hc == 0) ? 1 : static_cast<int>(hc);
@@ -89,34 +92,24 @@ std::vector<double> kde_eval(
     parallel_for(n_chunks, [&](int c) {
         const int64_t it0 = static_cast<int64_t>(c) * chunk;
         const int64_t it1 = std::min(it0 + chunk, n_axis);
-        const int64_t t0 = axis[it0];
-        // Seed both window pointers with a *conservative lower bound* (the first
-        // src at or after floor(t0 - cutoff), which is <= the true ineg <= the
-        // true ipos) and let the monotonic while-loops below advance them to the
-        // exact positions. Undershooting is self-correcting; overshooting would
-        // not be (the loops only increment).
-        int64_t seed = std::lower_bound(
-            src.begin(), src.end(),
-            static_cast<int64_t>(std::floor(t0 - cutoff))) - src.begin();
-        int64_t ipos = seed;
-        int64_t ineg = seed;
+        // The first source photon at or after the photon of the axis: from there the sum
+        // walks outwards, forward and backward, as far as the kernel reaches.
+        size_t here = std::lower_bound(src.begin(), src.end(), axis[it0]) - src.begin();
         for (int64_t it = it0; it < it1; ++it) {
             const int64_t t = axis[it];
-            while (ipos < src_size && static_cast<double>(src[ipos] - t) < cutoff) ++ipos;
-            while (ineg < src_size && static_cast<double>(t - src[ineg]) > cutoff) ++ineg;
-            double r = 0.0;
-            if (kernel == BurstFeature::GAUSSIAN) {
-                for (int64_t k = ineg; k < ipos; ++k) {
-                    const double d = static_cast<double>(src[k] - t);
-                    r += std::exp(-(d * d) / tau2);
-                }
-            } else {
-                for (int64_t k = ineg; k < ipos; ++k) {
-                    const double d = std::fabs(static_cast<double>(src[k] - t));
-                    r += std::exp(-d / tau_ticks);
-                }
+            while (here < src.size() && src[here] < t) ++here;
+            double sum = 0.0;
+            for (size_t k = here; k < src.size(); ++k) {
+                const double distance = static_cast<double>(src[k] - t);
+                if (distance >= reach) break;
+                sum += weight(distance);
             }
-            rates[static_cast<size_t>(it)] = r;
+            for (size_t k = here; k > 0; --k) {
+                const double distance = static_cast<double>(t - src[k - 1]);
+                if (distance > reach) break;
+                sum += weight(distance);
+            }
+            rates[static_cast<size_t>(it)] = sum;
         }
     });
     return rates;

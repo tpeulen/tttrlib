@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 %{#include "Pda3cCore.h"%}
 namespace tttrlib {};
 %include "Pda3cCore.h"

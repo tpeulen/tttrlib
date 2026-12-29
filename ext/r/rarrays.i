@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // rarrays.i -- R (SEXP) array marshalling for tttrlib.
 //

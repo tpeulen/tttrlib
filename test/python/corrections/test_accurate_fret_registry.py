@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """The accurate-FRET calibration is discoverable through the algorithm registry."""
 import json
 

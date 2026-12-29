@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
 #ifndef TTTRLIB_SIGNAL_H
 #define TTTRLIB_SIGNAL_H
 // Validation: A/B-TESTED 2026-10-06 -- vs scipy 1.18 (test/python/misc/

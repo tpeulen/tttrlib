@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """rcm_from_dye_solutions refuses channels it cannot use (values: test_rcm_dye_solutions.py)."""
 import pytest
 

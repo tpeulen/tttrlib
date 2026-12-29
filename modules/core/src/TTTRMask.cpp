@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #include "TTTRMask.h"
 #include "info.h"
 #include <nlohmann/json.hpp>

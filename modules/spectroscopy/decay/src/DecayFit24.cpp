@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #include "DecayFit24.h"
 #include "FitConvolution.h"
 #include "DecayFitInRange.h"

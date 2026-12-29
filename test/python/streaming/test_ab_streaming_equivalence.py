@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Streaming kernels against numpy references of the batch definitions,
 under arbitrary chunking.
 

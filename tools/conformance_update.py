@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Fill in the `expect` blocks of the conformance cases, via the Python binding.
 
     python tools/conformance_update.py            # every case

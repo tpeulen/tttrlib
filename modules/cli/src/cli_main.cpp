@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // tttr dispatch: the first argument names the subcommand, everything else is
 // handed to it. `image` is the one nested case (image export). No shared state

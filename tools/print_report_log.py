@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Print the failures out of a pytest --report-log file.
 
 pytest writes its FAILURES section when the session ends, and on Windows that

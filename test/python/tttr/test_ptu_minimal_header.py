@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """A PTU with only the essential tags reads in full.
 
 Every PicoQuant PTU record type is 32 bit, so a file without

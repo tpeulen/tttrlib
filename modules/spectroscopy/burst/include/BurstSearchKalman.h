@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file BurstSearchKalman.h
  * \brief Burst search by Kalman-filtered count rate with a Mahalanobis test.

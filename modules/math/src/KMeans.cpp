@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Do not contract `acc += diff * diff` into a fused multiply-add anywhere in
 // this file. The fit is a bit-exact port of ChiSurf's Python implementation:
 // its Gaussian-HMM seeds from these uniforms and ranks restarts on the

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // Head-to-head for the derivative carrier of the vectorized forward-mode
 // gradient: `tttrlib::GradVec<N>` (modules/math, std-only) against

@@ -33,7 +33,7 @@
   </organization>
   <licenses>
     <license>
-      <name>BSD-3-Clause</name>
+      <name>MIT</name>
       <distribution>repo</distribution>
     </license>
   </licenses>

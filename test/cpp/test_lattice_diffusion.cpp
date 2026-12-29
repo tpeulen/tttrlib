@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // The masked-lattice diffusion solver and its adjoint
 // (modules/math/include/LatticeDiffusion.h).

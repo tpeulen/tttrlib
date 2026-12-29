@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # io_ps -- the Photonscore LINCam ".photons" (D7) reader and writer.
 #

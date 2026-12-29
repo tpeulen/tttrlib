@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file DecayFitModelNExp.cpp
  * \brief The multi-exponential reconvolution fit, behind the common interface.

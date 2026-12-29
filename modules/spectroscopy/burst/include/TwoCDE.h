@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_TWOCDE_H
 #define TTTRLIB_TWOCDE_H
 
@@ -29,7 +29,7 @@ namespace tttrlib {
  *
  * Kernel density (eq. 4) at photon i of stream X from stream Y:
  * @f$ KDE^Y_{X_i} = \sum_j \exp(-|t_{X_i} - t_{Y_j}|/\tau) @f$ (::LAPLACE, the
- * paper's kernel, 5 tau cut-off; ::GAUSSIAN is the FRETBursts smooth variant,
+ * paper's kernel, 5 tau cut-off; ::GAUSSIAN is a smooth variant,
  * 3 tau cut-off).  No-bias KDE (eq. 5): the self term removed and scaled,
  * @f$ nbKDE^X_{X_i} = (1 + 2/N_X)(KDE^X_{X_i} - 1) @f$, N_X the photons of X in
  * the burst (Laplace only; the Gaussian variant uses the raw KDE).
@@ -57,17 +57,10 @@ namespace tttrlib {
  *    that compares donor- vs acceptor-detector photons, which is FRET-2CDE's
  *    question, and reads FRET dynamics as "blinking".
  *
- * Audit (2026-10-29) against the paper's equations as quoted by the FRETBursts
- * 2CDE notebook (junk/FRETBursts): kernel, nbKDE, (E)_D, (1-E)_A, the 110 offset
- * of FRET-2CDE and the BR normalisations (BR_Dex over N_Aex, BR_Aex over N_Dex)
- * agree; ALEX-2CDE uses "+" (sign fixed 2026-09, 04d83cd29). The notebook's
- * markdown prints the ALEX offset as 110, its code as 100; this port uses 100
- * (constant ratio -> 0), so ALEX-2CDE is ~10 lower than a "110" reading.
- * What was wrong was the streams, not the formulas: nothing enforced excitation
- * separation for ALEX-2CDE.
+ * The offset of ALEX-2CDE is 100: a constant ratio gives 0. Some descriptions use
+ * 110; their values are 10 higher.
  *
- * KDEs are computed on the full photon stream (no burst-edge artefacts) with an
- * ascending-index two-pointer sliding window (FRETBursts bit-exact), then
+ * KDEs are computed on the full photon stream (no burst-edge artefacts), then
  * sliced per burst.  Both the global KDE and the per-burst reduction are
  * parallelised (see tttrlib::BurstFeature).
  *

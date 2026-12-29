@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // tttr correlate FILE... --ch1 CH1 [--ch2 CH2] [--n-casc N] [--n-bins N]
 //     [-c N] [-f] [-j]

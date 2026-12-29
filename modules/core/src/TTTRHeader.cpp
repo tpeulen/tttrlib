@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
 #include "TTTR.h"
 #include "TTTRRange.h"
 #include "TTTRHeader.h"

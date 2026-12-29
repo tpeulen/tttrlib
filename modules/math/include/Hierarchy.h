@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
 #ifndef TTTRLIB_HIERARCHY_H
 #define TTTRLIB_HIERARCHY_H
 // Validation: A/B-TESTED 2026-10-05 -- vs scipy.cluster.hierarchy 1.18.0:

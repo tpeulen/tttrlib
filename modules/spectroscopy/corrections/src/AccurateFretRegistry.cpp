@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Registry entry of the accurate-FRET calibration (Registry.h, core): declared
 // next to the code, registered when this library loads.
 #include "Registry.h"

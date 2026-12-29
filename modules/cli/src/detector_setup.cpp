@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // chiSurf-compatible detector setups (see detector_setup.h). The JSON schema
 // here mirrors chisurf/core/data_io/detector_setups.py: everything the CLI

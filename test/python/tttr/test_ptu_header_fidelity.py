@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Writing a file as PTU keeps what its header says.
 
 The tags are read here from the bytes of the file, not with tttrlib: a reader and

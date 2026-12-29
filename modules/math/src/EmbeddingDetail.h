@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Shared by Tsne.cpp, Umap.cpp and Embedding.cpp; not a public header.
 #ifndef TTTRLIB_EMBEDDING_DETAIL_H
 #define TTTRLIB_EMBEDDING_DETAIL_H

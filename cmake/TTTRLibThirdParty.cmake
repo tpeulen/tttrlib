@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # Third-party and build-configuration dependencies, as INTERFACE targets.
 #

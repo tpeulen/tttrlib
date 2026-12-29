@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
 #ifndef TTTRLIB_CLSMIMAGE_H
 #define TTTRLIB_CLSMIMAGE_H
 

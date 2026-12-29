@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file BurstPipeline.h
  * \brief One native pass from a photon stream to a burst table, per-burst decays and fits.

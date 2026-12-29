@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # Module-level support for BurstPipeline's Python surface: the owner-keeping views.
 #

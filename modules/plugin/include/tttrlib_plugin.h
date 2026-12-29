@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-3-Clause */
+/* SPDX-License-Identifier: MIT */
 #ifndef TTTRLIB_PLUGIN_H
 #define TTTRLIB_PLUGIN_H
 

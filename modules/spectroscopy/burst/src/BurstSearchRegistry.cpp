@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file BurstSearchRegistry.cpp
  * \brief Every burst search declares itself here -- what it is, what parameters

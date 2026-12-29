@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """The vendored ptolib source package stays identical to its manifest and upstream.
 
 Refresh with tools/sync_ptolib.sh (ptolib's scripts/vendor.sh, which copies the

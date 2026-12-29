@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file DecayPatternFit.h
  * \brief General N-arbitrary-pattern fit: decompose a decay into a

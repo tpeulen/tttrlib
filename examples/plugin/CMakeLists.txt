@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # The example plugin, built as part of the tree so the test suite can prove the
 # drop-in path end to end rather than describing it.

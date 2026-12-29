@@ -5,7 +5,7 @@ requires-python = ">=3.9"
 description = "Read, write & process time-tagged time-resolved (TTTR) data."
 readme = "README.md"
 authors = [{ name = "Thomas-Otavio Peulen", email = "thomas.otavio.peulen@gmail.com" }]
-license = { text = "BSD-3-Clause" }
+license = { text = "MIT" }
 
 keywords = [
     "fluorescence",

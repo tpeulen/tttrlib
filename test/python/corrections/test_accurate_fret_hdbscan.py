@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Density-based population finding (HDBSCAN) and the outlier pre-cleaning.
 
 Ground truth, not an A/B: synthetic MFD/PIE bursts with donor-only,

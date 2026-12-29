@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """What every entry point does when the file is not there.
 
 This is not a hypothetical. The CI data set is a subset of the published one,

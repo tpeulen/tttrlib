@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file DecayFitInRange.h
  * \brief The model curves of fit23 and fit24 with the signal normalised over a fit range.

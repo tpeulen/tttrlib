@@ -1,7 +1,7 @@
 """BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts
 =======================================================================
 
-FRET_burstML (burstML; I. V. Gopich, J.-Y. Kim, H. S. Chung,
+``tttrlib.BurstML`` (after I. V. Gopich, J.-Y. Kim, H. S. Chung,
 J. Chem. Phys. 159(2), 2023) fits the *photon sequences* of freely
 diffusing molecules with a joint model of diffusion through the focus,
 conformational kinetics and photon counting: the radial coordinate is
@@ -11,9 +11,8 @@ likelihood is a product of diagonal propagations in the eigenbasis. Brightness,
 diffusion time, exchange rate, populations, FRET efficiencies and background
 are all fitted at once, without binning the bursts.
 
-``tttrlib.BurstML`` is a std-only C++ port of the original MATLAB/MEX code
-(``mlhDiffNTRbkg_MT.cpp``); its negative log-likelihood is identical to the
-MEX to 1e-12 and 8× faster. This example simulates bursts from a two-state
+The likelihood is written from the equations of the paper; it agrees with the
+authors' MATLAB program to 1e-12. This example simulates bursts from a two-state
 model with the forward model the likelihood assumes, evaluates the likelihood
 profile around the truth, and runs the Nelder–Mead fit.
 

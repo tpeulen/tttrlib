@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_HMMLATTICE_H
 #define TTTRLIB_HMMLATTICE_H
 

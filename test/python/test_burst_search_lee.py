@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Lee-filtered inter-photon-time burst search (the legacy Paris burstwise search)."""
 from __future__ import annotations
 

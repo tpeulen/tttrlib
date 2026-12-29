@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Fit23 soft BIFL with an expected background count per burst.
 
 The legacy soft-BIFL term `Bexp ln Bexp - lnGamma(Bexp + 1)` (`Bexp = gamma B`, B the

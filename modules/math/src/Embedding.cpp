@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Helpers shared by the t-SNE and UMAP kernels (Tsne.cpp, Umap.cpp), the
 // trustworthiness score both are judged by, and their registry entries.
 

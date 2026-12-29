@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file BurstSearchOnTimes.h
  * \brief The registered burst searches on a bare macro-time array, by name.

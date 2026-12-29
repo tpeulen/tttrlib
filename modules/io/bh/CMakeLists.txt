@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # See include/io_bh.h. Depends on `io` and nothing else; TTTRHeader's
 # statics forward here so the public API is unchanged.

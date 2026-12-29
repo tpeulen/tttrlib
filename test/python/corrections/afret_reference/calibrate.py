@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """numpy transcription of chisurf's auto_calibrate and its estimators (2026-09-23).
 
 From `fret/accurate.py` (beta_from_stoichiometry, gamma_from_lifetime,

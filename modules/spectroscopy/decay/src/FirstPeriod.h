@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file FirstPeriod.h
  * \brief A decay whose photons all lie in the first excitation period.

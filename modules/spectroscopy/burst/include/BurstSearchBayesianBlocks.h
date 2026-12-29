@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file BurstSearchBayesianBlocks.h
  * \brief Burst search by Bayesian Blocks — optimal segmentation of the photon

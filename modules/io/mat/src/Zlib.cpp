@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // zlib streams (RFC 1950) around DEFLATE (RFC 1951), both directions, so that
 // MAT-files -- every variable MATLAB writes since R14 is an miCOMPRESSED zlib

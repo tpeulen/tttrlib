@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file PhotonMLE.h
  * \brief Photon-by-photon micro-time maximum likelihood of a burst's lifetime and

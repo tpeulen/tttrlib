@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file AccurateFretCalibrate.h
  * \brief Automatic determination of the FRET correction factors from one

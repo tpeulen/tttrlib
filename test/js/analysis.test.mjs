@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // The analysis surface: correlation, imaging, burst filtering, decay, phasors,
 // PDA and the simulator.

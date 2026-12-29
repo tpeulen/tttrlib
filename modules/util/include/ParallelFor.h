@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file ParallelFor.h
  * \brief Minimal work-stealing parallel-for over an index range.

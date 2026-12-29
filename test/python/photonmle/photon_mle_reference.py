@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Independent references for PhotonMLE: an exact sampler of its model and a brute-force
 photon-by-photon likelihood.
 

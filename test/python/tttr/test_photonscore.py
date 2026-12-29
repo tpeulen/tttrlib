@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Round-trip tests for the Photonscore LINCam ".photons" (D7) reader.
 
 A synthetic ".photons" file is written with :mod:`d7_writer` and read back

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Record astropy's Bayesian Blocks segmentation as a reference fixture.
 
 Generates ``test/data/reference/bayesian_blocks_astropy_reference.npz`` for

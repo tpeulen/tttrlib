@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Python conveniences over the decay-fit interface.
 
 The C++ side takes flat ``double`` arrays: parameters, setup and results. That

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // One vocabulary for a table in a file, whatever the file is. Must follow
 // StoreFile.i, Hdf5Table.i, Csv.i and Pto.i: it dispatches to all four, and its

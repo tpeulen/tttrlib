@@ -64,8 +64,8 @@ about:
     tttrlib is a simple, fast, library to read, write and process
     time-resolved imaging and spectroscopic data. For speed, it
     is written in C++ and wrapped for Python via SWIG.
-  license: BSD-3-Clause
-  # tttrlib is BSD-3-Clause. NOTICE names the third-party code that is compiled in
+  license: MIT
+  # tttrlib is MIT. NOTICE names the third-party code that is compiled in
   # or ported; every file of licenses/ is listed, as the wheel carries them all.
   license_file:
     - LICENSE.txt
@@ -93,6 +93,7 @@ about:
     - licenses/ptolib-MIT.txt
     - licenses/scikit-image-BSD-3-Clause.txt
     - licenses/scipy-BSD-3-Clause.txt
+    - licenses/tttrlib-contributions-BSD-3-Clause.txt
     - licenses/xxHash-BSD-2-Clause.txt
     - licenses/zlib-Zlib.txt
     - licenses/zstd-BSD-3-Clause.txt

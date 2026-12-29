@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // PhotonMLE in C++: the exact scorer against a brute force written here (every photon
 // against every IRF bin, through the second antiderivative of the periodic kernel), the

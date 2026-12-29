@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Binding-level parity for the Simd-concept image kernels (ImageOps.i).
 
 Every kernel's arithmetic is already pinned against brute-force references in

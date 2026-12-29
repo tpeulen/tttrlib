@@ -49,4 +49,4 @@ See :ref:`citing-tttrlib`.
 Which license does it have?
 ---------------------------
 
-BSD 3-clause. You may use it in commercial programs.
+MIT. You may use it in commercial programs.

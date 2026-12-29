@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file BurstSearchBOCPD.h
  * \brief Burst search by Bayesian Online Changepoint Detection.

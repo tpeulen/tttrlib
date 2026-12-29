@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # burstpipeline -- one native pass from a photon stream to a burst result table.
 #

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file RecurrenceAnalysis.h
  * \brief Recurrence Analysis of Single Particles (RASP).

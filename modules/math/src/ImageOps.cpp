@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // The image kernels are header-only (ImageOps.h and the headers it wraps), so
 // their registry entry needs a translation unit of its own; this is it.

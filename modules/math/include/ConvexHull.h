@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_CONVEXHULL_H
 #define TTTRLIB_CONVEXHULL_H
 // Validation: A/B-TESTED 2026-10-05 -- vs scipy.spatial.ConvexHull (qhull) on

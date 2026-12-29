@@ -5,6 +5,7 @@
 The first pre-release of 0.27.0; the last release is 0.26.2. What a user needs to know, with
 a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 
+- **Licence**: MIT in place of BSD-3-Clause. Parts by other authors keep their licence; `NOTICE` names them.
 - **Results that were wrong and are right now**: a mask (`data[mask]`) selects photons; every event of an `.sm`
   or Photon-HDF5 file is a photon; PTU T3 files with binning, Becker & Hickl files with a `.set` file,
   SPC-600/630, PicoHarp T3 and HHT3v2 files; lifetimes on a time axis longer than the excitation period, and

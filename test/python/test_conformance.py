@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """The Python runner of the cross-language conformance suite.
 
 One parametrised test per case in ``test/conformance/cases/``. Python is where

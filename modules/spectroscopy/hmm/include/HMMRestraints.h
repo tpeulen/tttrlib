@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file HMMRestraints.h
  * \brief **Restraints** — soft, scored terms that bias an HMM fit.

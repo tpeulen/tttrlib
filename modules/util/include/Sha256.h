@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_UTIL_SHA256_H
 #define TTTRLIB_UTIL_SHA256_H
 

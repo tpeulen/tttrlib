@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file FitConvolution.h
  * \brief The convolution the lifetime fits use: the periodic kernel, and the decay

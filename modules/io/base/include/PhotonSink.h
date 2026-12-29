@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_PHOTONSINK_H
 #define TTTRLIB_PHOTONSINK_H
 

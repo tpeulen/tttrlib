@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_IO_CSV_H
 #define TTTRLIB_IO_CSV_H
 // Validation: A/B-TESTED 2026-08-17 -- values and inferred types equal pyarrow.csv on a tricky and a
@@ -14,7 +14,7 @@
  * design this follows: split the file into blocks on record boundaries, parse
  * them in parallel, and infer each column's type by a loosening ladder. The
  * implementation is independent -- Arrow is Apache-2.0 and tttrlib is
- * BSD-3-Clause, and copying source would encumber the license of a library that
+ * MIT, and copying source would encumber the license of a library that
  * does not otherwise carry that obligation.
  *
  * \section csv_direct Why it builds the store itself

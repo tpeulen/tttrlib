@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_SPATIALOPS_H
 #define TTTRLIB_SPATIALOPS_H
 // SpatialOps.h -- batch queries on a KDTree for the language bindings: many

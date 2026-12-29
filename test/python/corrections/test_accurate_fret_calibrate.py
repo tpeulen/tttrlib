@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """A/B of the AccurateFret automatic calibration against the chisurf reference.
 
 Reference: `afret_reference/calibrate.py` and `auto.py`, the numpy

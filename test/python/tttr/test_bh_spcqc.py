@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Tests for the Becker & Hickl SPC-QC reader and writer.
 
 The SPC-QC modules write ".spc" files like the classic SPC-130/600 cards, but

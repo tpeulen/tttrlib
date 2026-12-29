@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // The priors are otherwise header-only; only their JSON serialisation and the
 // `from_json` factory live here, so DecayFitPrior.h needs

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Import chisurf's own accurate-FRET modules, when chisurf still has them.
 
 Used only to check the transcriptions in this package against the original.

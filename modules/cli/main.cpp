@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // The tttr executable's entry point. Everything else lives in the module: this
 // file only calls into tttrlib::cli::run, which is where the dispatch lives.

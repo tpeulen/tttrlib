@@ -16,10 +16,10 @@ import numpy as np
 import tttrlib
 
 
-# --- Reference NumPy implementation (transcribed from FRETBursts) -----------
+# --- Reference: the definition in NumPy -------------------------------------
 
 def kde_ref(ts, tau, axis, kernel="laplace"):
-    """Exact port of FRETBursts kde_laplace/kde_gaussian (ascending-index sum)."""
+    """The kernel sums written out in NumPy."""
     ts = np.asarray(ts, dtype=np.float64)
     axis = np.asarray(axis, dtype=np.float64)
     r = np.zeros(axis.size, dtype=np.float64)

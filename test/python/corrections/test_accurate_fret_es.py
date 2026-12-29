@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """A/B of the AccurateFret E/S kernels against the chisurf reference.
 
 The reference is `afret_reference/es.py`, a numpy transcription of chisurf's

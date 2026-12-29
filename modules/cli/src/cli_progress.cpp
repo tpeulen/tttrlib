@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // Progress reporting for the tttr CLI: the rendering side of the library's
 // general ProgressTicker.

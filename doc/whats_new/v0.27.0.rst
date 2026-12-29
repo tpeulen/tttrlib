@@ -11,6 +11,7 @@ Version 0.27.0
 tttrlib grows from a reader with a few analyses to a toolbox from the raw file to the
 result: live analysis, accurate FRET, one interface for all decay fits, photon-by-photon
 kinetics, a simulator, super-resolution, tables, and bindings for R, Java and JavaScript.
+tttrlib is now under the MIT licence; ``NOTICE`` names the parts under other licences.
 Many old names are gone. Read the first two sections before you update.
 
 Results that change

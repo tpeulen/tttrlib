@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """A/B of the `modules/core` algorithms against independent references.
 
 Every kernel here is compared with something that was not derived from it:

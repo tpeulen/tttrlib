@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // t-SNE, exact and Barnes-Hut, following scikit-learn's sklearn/manifold/_t_sne.py
 // (_joint_probabilities, _joint_probabilities_nn, _kl_divergence,
 // _kl_divergence_bh, _gradient_descent, TSNE._tsne) and _utils.pyx

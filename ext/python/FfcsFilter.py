@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 # Filtered FCS (fFCS): species filters as a tttrlib object and file format.
 #
 # A filter assigns every photon one weight per species from its routing channel

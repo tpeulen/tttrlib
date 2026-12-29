@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file DecayFitDFA.cpp
  * \brief The frequency-domain donor⊗FRET⊗anisotropy decay kernel.

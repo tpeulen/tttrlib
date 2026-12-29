@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file HMMVB.h
  * \brief Variational Bayes for the photon-stream HMM.

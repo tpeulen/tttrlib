@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # io_csv -- a threaded CSV reader that fills a DataStore directly, and the
 # writer that takes one back out.

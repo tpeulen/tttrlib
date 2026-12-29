@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // Image-kernel benchmarks for the ports from ermig1979/Simd's concepts
 // (okf/design/simd-port-survey.md): rank filters, integral images, area

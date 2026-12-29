@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_TTTRRECORDTYPES_H
 #define TTTRLIB_TTTRRECORDTYPES_H
 

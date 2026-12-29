@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """The curated registry and the generated API index."""
 from __future__ import annotations
 

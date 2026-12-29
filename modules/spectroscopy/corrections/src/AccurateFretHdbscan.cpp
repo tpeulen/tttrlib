@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Density-based population gating: HDBSCAN from modules/math over the scaled
 // declared dimensions, clusters described afterwards by diagonal Gaussians for
 // the assignment probabilities. See classify_populations_hdbscan in

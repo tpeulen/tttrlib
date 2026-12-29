@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Standalone sparse photon fits compared to fit23's dense solver on identical data."""
 import json
 

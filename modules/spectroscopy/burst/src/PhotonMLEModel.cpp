@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Decay-fit registry adapter for the global per-photon model.
 #include "PhotonMLE.h"
 #include "DecayFitDescriptors.h"

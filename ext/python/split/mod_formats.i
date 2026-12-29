@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Split Python extension `tttrlib.formats`: the file formats a DataStore or a TTTR
 // is read from and written to (CSV, HDF5 tables, .store, .pto, the table
 // vocabulary, record streams, the B&H .set sidecar, TIFF arrays).

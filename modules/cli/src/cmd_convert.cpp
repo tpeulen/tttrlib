@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // tttr convert INPUT OUTPUT [-c CONTAINER] [-r RECORD]
 //

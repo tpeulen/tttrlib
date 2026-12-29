@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // The subsystems that reach JavaScript through the shared interface files but
 // were never exercised from it: the simulator, BurstVariance, 2CDE, the HMMs and CSV.

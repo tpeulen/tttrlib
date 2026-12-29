@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Split Python extension `tttrlib.kernels`: the array kernels that depend on
 // nothing but NumPy -- k-d tree / k-means / HDBSCAN pieces, Kalman,
 // watershed and marching squares, deconvolution, jitter, the HMM lattice,

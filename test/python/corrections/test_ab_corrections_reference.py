@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """A/B of `modules/spectroscopy/corrections` against independent references.
 
 * `correct_three_cube` / `_batch` -- the Hellenkamp et al. 2018 (Nat. Methods

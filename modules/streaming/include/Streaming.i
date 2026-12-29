@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // This file is the streaming module's SWIG interface, and it lives with the
 // module like every other one. Until 2026-08-11 a second, DIVERGENT copy sat

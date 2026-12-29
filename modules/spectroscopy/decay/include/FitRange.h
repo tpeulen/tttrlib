@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file FitRange.h
  * \brief The channels a decay fit compares with the data, and the setup slots that hold them.

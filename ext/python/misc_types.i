@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // NOTE: do NOT %include "stdint.i" here. Making the int64_t -> long long
 // typedef visible before the API declarations makes SWIG < 4.4 (e.g. the
 // Ubuntu 24.04 swig 4.2.0 used by the R/Java CI jobs) resolve int64_t in the

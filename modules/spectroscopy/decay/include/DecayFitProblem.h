@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file DecayFitProblem.h
  * \brief Everything a decay fit needs that is not an optimised parameter.

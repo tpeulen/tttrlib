@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // Core TTTR reading, selection and header handling -- the JavaScript counterpart
 // of test/python/tttr/.

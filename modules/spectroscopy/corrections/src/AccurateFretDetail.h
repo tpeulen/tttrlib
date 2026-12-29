@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // internal helpers shared by the AccurateFret*.cpp translation units; not installed
 #ifndef TTTRLIB_ACCURATEFRET_DETAIL_H
 #define TTTRLIB_ACCURATEFRET_DETAIL_H

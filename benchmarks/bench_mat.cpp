@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // A/B benchmark: Mat.h (self-contained) vs Eigen on the GEMM patterns of a
 // batched dense layer (forward NN, backward NT and TN).

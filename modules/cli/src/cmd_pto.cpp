@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // tttr pto ls|info|tree|tags|cat|extract FILE [OBJECT] [DIR]
 //

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """numpy transcription of chisurf `core/fluorescence/burst/es.py` (2026-09-23).
 
 The A/B reference for tttrlib's AccurateFret E/S kernels. Transcribed rather

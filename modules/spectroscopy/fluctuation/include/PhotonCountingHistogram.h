@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file PhotonCountingHistogram.h
  * \brief Photon-counting histogram (PCH) and FIDA distributions.

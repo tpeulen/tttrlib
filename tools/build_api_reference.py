@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Write the Python API reference (doc/reference/) from the built module and the C++ comments.
 
 The names come from the module itself, so the reference lists what ``import tttrlib`` really

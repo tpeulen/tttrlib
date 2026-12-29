@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file BurstSearchBayesianBlocks.cpp
  * \brief Implementation of the two-stage Bayesian Blocks burst search.

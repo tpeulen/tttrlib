@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
 //
 // Ports of scipy's _lfilter.cc (filt) and of FITPACK as scipy carries it in
 // C (dfitpack.c). See Signal.h. FP contraction ON: scipy's wheels contract

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // SWIG bindings for the additive photon-simulation subsystem.
 // All classes are Sim-prefixed and live in namespace tttrlib.
 

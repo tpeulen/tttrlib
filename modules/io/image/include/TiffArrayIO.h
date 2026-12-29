@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // TiffIO - read and write 2D / 3D numeric arrays as TIFF files.
 //

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Runs FRETBursts' burst search on arrays from an .npz and writes the result.
 
 Driven as a subprocess by ``test_ab_burst_reference.py`` inside the FRETBursts

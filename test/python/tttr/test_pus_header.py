@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """A SymPhoTime configuration (.pus) reads as a PTU header with no records.
 
 SymPhoTime 64 keeps its defaults (TCSPC levels and offsets per input, sync divider,

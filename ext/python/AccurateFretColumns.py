@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 # Burst-table channel conventions and the calibration report, shared by every
 # accurate-FRET caller (ChiSurf, ndXplorer). Appended after AccurateFretCalibrate.py.
 import re as _afret_re

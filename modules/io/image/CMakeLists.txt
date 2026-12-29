@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # io_image -- TIFF I/O for 2D and 3D numeric arrays.
 #

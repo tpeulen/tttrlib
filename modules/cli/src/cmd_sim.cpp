@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // tttr sim CONFIG.json [-o OUT.ptu] [--progress ...]
 //

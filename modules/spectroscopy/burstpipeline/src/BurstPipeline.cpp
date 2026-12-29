@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // The fused burst pipeline. Reference implementations it reproduces, stage by
 // stage (all in ChiSurf, chisurf/...):

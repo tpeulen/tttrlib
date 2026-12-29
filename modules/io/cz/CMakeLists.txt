@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # See include/io_cz.h. A per-vendor format module: it depends on `io` and nothing
 # else, because a reader for a file format has no business knowing about the

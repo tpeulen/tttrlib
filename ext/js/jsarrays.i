@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // jsarrays.i -- JavaScript (Node-API TypedArray) marshalling for tttrlib.
 //

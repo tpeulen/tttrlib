@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_IO_BRIGHTEYES_H
 #define TTTRLIB_IO_BRIGHTEYES_H
 // Validation: A/B-TESTED 2026-08-17 -- vs the vendor parser libttp 0.1.43 (ttpCython.timeProcessNewProtocol,

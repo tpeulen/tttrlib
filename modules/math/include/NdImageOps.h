@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_NDIMAGEOPS_H
 #define TTTRLIB_NDIMAGEOPS_H
 // NdImageOps.h -- the flat, array-in/array-out facade of NdImage.h that the

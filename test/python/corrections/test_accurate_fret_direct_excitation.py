@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """delta of acceptor-only bursts that were selected by a cut in S.
 
 S contains I_DA, the counts delta averages: a cut S < c removes the bursts with

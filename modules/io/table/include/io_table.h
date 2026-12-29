@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file io_table.h
  * \brief One vocabulary for a table in a file, whatever the file is.

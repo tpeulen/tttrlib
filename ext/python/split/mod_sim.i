@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Split Python extension `tttrlib.sim`: the photon simulator.
 %module(directors="1", package="tttrlib") sim
 #define TTTRLIB_TEMPLATES_IMPORTED

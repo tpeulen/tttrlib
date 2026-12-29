@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """A/B of the AccurateFret population gating and the alpha/delta estimators.
 
 Reference: `afret_reference/populations.py`, the numpy transcription of

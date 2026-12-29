@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file CtmcKinetics.h
  * \brief Continuous-time Markov chain (CTMC) rate-matrix utilities.

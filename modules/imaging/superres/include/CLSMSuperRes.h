@@ -16,7 +16,7 @@
  *    rejection. References: Castello et al., Nat. Methods 16, 175 (2019) (pixel reassignment);
  *    Tortarolo et al., Nat. Commun. 13, 7723 (2022) (focus-ISM).
  *
- * License: Same as tttrlib (see LICENSE)
+ * License: Same as tttrlib (see LICENSE.txt)
  */
 
 #ifndef TTTRLIB_CLSMSUPERRES_H

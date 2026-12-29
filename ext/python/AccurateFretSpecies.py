@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 # Python face of AccurateFretSpecies.h: the per-population factor table that
 # auto_calibrate returns under "species". Appended after AccurateFretCalibrate.py.
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // tttr sm FILE [--config CONFIG.json] [flags] [--output out.json|out.mmfdb.pto]
 //

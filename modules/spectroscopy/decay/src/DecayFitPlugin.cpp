@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file DecayFitPlugin.cpp
  * \brief Makes a plugin's decay fit model into an ordinary DecayFitModel.

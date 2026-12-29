@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """PhotonMLE against DecayFit23 (``BurstPipeline.fit``) on the same bursts, in one process.
 
 Both run natively on one ``BurstPipeline.decays`` result: fit23 on its CSR decays through

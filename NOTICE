@@ -1,6 +1,6 @@
 tttrlib
 Copyright (c) Thomas-Otavio Peulen and the tttrlib developers.
-Licensed under the BSD 3-Clause License (LICENSE.txt).
+Licensed under the MIT License (LICENSE.txt).
 
 This product includes software derived from third-party code. The licence
 texts are in the licenses/ folder.
@@ -31,14 +31,49 @@ Photonscore LINCam ".photons" (D7) reader
   C++ (standard library only, protobuf wire format parsed by hand), only
   the integer delta-encoded datasets are decoded, and it was adapted to
   tttrlib's file I/O and TTTR container. tttrlib's modifications are
-  licensed under the BSD 3-Clause License.
+  licensed under the MIT License.
+
+
+Contributions under the BSD 3-Clause License
+============================================
+
+tttrlib was under the BSD 3-Clause License before version 0.27. The parts that
+these authors wrote stay under it (licenses/tttrlib-contributions-BSD-3-Clause.txt):
+
+- Chen Qian, parts of
+    ext/python/CLSMImage.py
+    modules/core/include/TTTRHeader.h
+    modules/core/include/TTTRRecordReader.h
+    modules/core/src/TTTR.cpp
+    modules/core/src/TTTRHeader.cpp
+    modules/imaging/clsm/include/CLSMImage.h
+    modules/imaging/clsm/src/CLSMImage.cpp
+    modules/io/bh/src/io_bh.cpp
+    test/python/clsm/test_CLSM_bh_markers.py
+- Katherina Hemmen, parts of
+    examples/correlation/plot_correlation_cr_filter.py
+    examples/correlation/plot_estimate_noise.py
+    examples/correlation/plot_full_correlation.py
+    examples/correlation/plot_gated_correlation.py
+    examples/correlation/plot_normal_correlation.py
+    examples/correlation/plot_sliced_correlation.py
+    examples/flim/plot_flim_pie.py
+    examples/flim/plot_imaging_representations.py
+    examples/flim/plot_segmentation_based_decays.py
+    examples/single_molecule/plot_01_burst_analysis.py
+    examples/single_molecule/plot_burst_analysis_json.py
+    examples/single_molecule/plot_burst_analysis_with_filter.py
+    examples/single_molecule/plot_complete_burst_analysis_pipeline.py
+    examples/single_molecule/plot_fret_burst_analysis.py
+    examples/single_molecule/plot_microtime_selection_example.py
+    examples/single_molecule/plot_microtime_selection_example_fixed.py
 
 
 Code ported into tttrlib's own sources
 ======================================
 
 These parts are compiled into every package. The changes of the tttrlib
-developers to them are licensed under the BSD 3-Clause License.
+developers to them are licensed under the MIT License.
 
 SciPy
   modules/math/include/{Hierarchy,Lsap,NdImage,Signal}.h,

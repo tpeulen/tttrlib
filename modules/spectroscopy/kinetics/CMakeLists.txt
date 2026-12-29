@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # kinetics -- continuous-time Markov chain analysis (Gopich-Szabo, CTMC utilities)
 #

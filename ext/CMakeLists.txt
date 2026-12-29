@@ -310,7 +310,7 @@ IF(BUILD_PYTHON_INTERFACE)
 Name: tttrlib
 Version: ${TTTRLIB_PACKAGE_VERSION}
 Summary: Read, write & process time-tagged time-resolved (TTTR) data.
-License: BSD-3-Clause
+License: MIT
 Requires-Python: >=3.9
 Requires-Dist: numpy
 ")

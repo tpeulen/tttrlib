@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """A Fit2x result must not depend on the fit run before it, the row order or the thread count.
 
 DecayFit23 keeps its corrections (gamma among them) in thread_local state, and

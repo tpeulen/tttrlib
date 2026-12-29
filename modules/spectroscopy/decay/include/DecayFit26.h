@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_DECAYFIT26_H
 #define TTTRLIB_DECAYFIT26_H
 

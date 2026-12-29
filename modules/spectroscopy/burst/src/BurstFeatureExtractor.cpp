@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #include "BurstFeatureExtractor.h"
 #include "Registry.h"
 #include <cmath>

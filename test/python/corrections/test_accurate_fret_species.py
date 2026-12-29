@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Species-specific gamma and its model selection, against ground truth.
 
 Not an A/B: chisurf had one global factor set. Synthetic bursts where each

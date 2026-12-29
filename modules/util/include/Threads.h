@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file Threads.h
  * \brief Whether this process can start threads, and how many workers to use.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Split Python extension `tttrlib.imaging`: correlators, CLSM images and their
 // super-resolution / localisation / phasor tools, and the streaming analyses
 // (which reach every other module, so they live in the last one).

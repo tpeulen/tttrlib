@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
 // Bit-exact port of scikit-image (>= 0.25.1), read the header for the history:
 // the flood seeds the queue with markers at their image value (0.25.0 briefly
 // used `-inf`, reverted upstream in PR 7702), and the marching-squares case

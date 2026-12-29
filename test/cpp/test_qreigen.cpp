@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // Self-checking tests for QREigen.h — the real non-symmetric eigensolver and
 // the complex kernels BurstML's likelihood is built on.

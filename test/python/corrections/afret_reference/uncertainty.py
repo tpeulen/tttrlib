@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """numpy transcription of chisurf's uncertainty, distance and bootstrap code (2026-09-23).
 
 From `fret/accurate.py` (efficiency_uncertainty, distance_from_efficiency,

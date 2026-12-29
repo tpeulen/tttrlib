@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
 //
 // Ported from scipy/cluster/hierarchy/_hierarchy.pyx and
 // _hierarchy_distance_update.pxi (BSD-3-Clause, Copyright the SciPy

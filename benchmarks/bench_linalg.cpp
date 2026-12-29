@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // Dense linear-algebra kernel benchmark — the shared math every ported
 // spectroscopy algorithm sits on (Mat.h solvers and GEMM, QREigen.h

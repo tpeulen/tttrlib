@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // jarrays.i -- Java (JNI primitive array) marshalling for tttrlib.
 //

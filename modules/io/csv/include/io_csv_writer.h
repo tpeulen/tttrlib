@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_IO_CSV_WRITER_H
 #define TTTRLIB_IO_CSV_WRITER_H
 // Validation: A/B-TESTED 2026-08-17 -- round trip through pyarrow.csv where available; every double

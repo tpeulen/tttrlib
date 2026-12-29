@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """BurstPipeline through the Python binding.
 
 What the C++ test (test/cpp/test_burst_pipeline.cpp) cannot see: that the

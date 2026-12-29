@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # The I/O layer. Everything here is "a thing that reads or writes a file";
 # nothing here knows what a photon stream is used for. See README.md.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Write ``ext/documentation.i`` anew: the docstrings of the Python API.
 
 The descriptions that ``help(tttrlib.X)`` shows are the Doxygen comments of the C++ headers.
@@ -24,7 +24,7 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-HEAD = ("// SPDX-License-Identifier: BSD-3-Clause\n"
+HEAD = ("// SPDX-License-Identifier: MIT\n"
         "// Made by tools/update_docstrings.py from the comments of the C++ headers. Do not edit:\n"
         "// change the comment in the header and run the script again.\n\n")
 

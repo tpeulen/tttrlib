@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # io_pto -- tttrlib's half of PTO, the PhoTon cOntainer (an EBML document with
 # DocType "pto").

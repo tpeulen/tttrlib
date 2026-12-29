@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 def __getattr__(self, item):
     """
     If an attribute `attribute` is accesses that does not exist

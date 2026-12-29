@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // The JavaScript counterpart of test/python/test_settings.py: one place that
 // knows where the addon and the test data are, so no test file hard-codes a

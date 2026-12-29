@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #include "AccurateFret.h"
 #include "AccurateFretDetail.h"
 #include "Mat.h"

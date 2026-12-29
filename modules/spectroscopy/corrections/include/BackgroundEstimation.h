@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file BackgroundEstimation.h
  * \brief Background count-rate estimation from inter-photon time histograms.

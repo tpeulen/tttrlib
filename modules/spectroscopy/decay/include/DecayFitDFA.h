@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file DecayFitDFA.h
  * \brief Polarisation-resolved donor⊗FRET⊗anisotropy decays, in the frequency domain.

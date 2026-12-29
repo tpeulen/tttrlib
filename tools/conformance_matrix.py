@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Build the published coverage matrix from the four runners' reports.
 
     python tools/conformance_matrix.py --report python=py.json --report r=r.json \

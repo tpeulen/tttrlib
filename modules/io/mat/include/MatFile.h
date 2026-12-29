@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_IO_MAT_FILE_H
 #define TTTRLIB_IO_MAT_FILE_H
 // Validation: A/B-TESTED 2026-10-06 -- every value read back equals scipy.io.loadmat (1.18.0) on the

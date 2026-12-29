@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file HMMEmission.h
  * \brief Build an HMM emission table from per-state lifetime spectra.

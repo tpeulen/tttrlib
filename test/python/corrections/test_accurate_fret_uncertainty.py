@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """A/B of accurate_fret, its uncertainties and distances, and the bootstrap.
 
 Reference: `afret_reference/uncertainty.py` (numpy transcription of chisurf).

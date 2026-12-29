@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """The program `tttr` and the plugin host state the version that Python states.
 
 A pre-release has a suffix (0.27.0a1) that a CMake project version cannot hold. The

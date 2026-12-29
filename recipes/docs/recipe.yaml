@@ -53,7 +53,7 @@ requirements:
 about:
   homepage: https://github.com/fluorescence-tools/tttrlib
   summary: HTML documentation for tttrlib (Sphinx + Doxygen).
-  license: BSD-3-Clause
+  license: MIT
   license_file: LICENSE.txt
   repository: https://github.com/fluorescence-tools/tttrlib
 

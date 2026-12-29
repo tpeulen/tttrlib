@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #include "DecayFit25.h"
 #include "DecayFitInRange.h"
 #include "Verbose.h"

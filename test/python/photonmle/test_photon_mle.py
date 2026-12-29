@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """PhotonMLE through the Python binding, against an independent brute force.
 
 What is pinned:

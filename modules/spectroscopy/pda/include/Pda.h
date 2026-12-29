@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #include "Verbose.h"
 #ifndef TTTRLIB_PDA_H
 #define TTTRLIB_PDA_H

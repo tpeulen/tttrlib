@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file AccurateFret.h
  * \brief Accurate single-molecule FRET: corrected efficiency and

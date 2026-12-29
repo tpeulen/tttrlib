@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file DecayFitModel.cpp
  * \brief The fit-model factory and the one batch loop shared by every model.

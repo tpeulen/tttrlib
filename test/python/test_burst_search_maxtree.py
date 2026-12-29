@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Max-tree burst search and the burst-search registry."""
 from __future__ import annotations
 

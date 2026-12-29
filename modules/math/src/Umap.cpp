@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // UMAP following umap-learn 0.5 (umap_.py: smooth_knn_dist,
 // compute_membership_strengths, fuzzy_simplicial_set, find_ab_params,
 // make_epochs_per_sample, simplicial_set_embedding; spectral.py:

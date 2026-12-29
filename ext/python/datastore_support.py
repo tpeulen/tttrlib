@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # Module-level support for the DataStore Python surface. At module scope for the
 # same reason hist_support.py is: a %pythoncode file inside %extend lands in the

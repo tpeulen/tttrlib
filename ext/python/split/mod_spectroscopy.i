@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Split Python extension `tttrlib.spectroscopy`: bursts, HMMs, kinetics,
 // decays, PDA, PCH, corrections. Types of `core` are imported, not wrapped.
 %module(directors="1", package="tttrlib") spectroscopy

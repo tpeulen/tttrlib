@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // ab_burst_harness -- reaches the burst-search kernels that have no Python
 // binding, so test/python/burstfilter/test_ab_burst_reference.py can A/B them

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 # The PTO.MFDB profile over PtoFile: typed tag lookup, lineage edges, verified
 # payloads, the artifact/operation/edge description, the one-writer lock, and
 # the legacy .bur row interleave. Appended to Pto.i's Python code, so every

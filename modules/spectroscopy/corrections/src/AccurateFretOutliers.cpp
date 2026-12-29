@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Pre-cleaning of the gating dimensions: impossible and far-out values are
 // removed before any scale is computed from the data, so one wild burst can
 // neither stretch a standardised axis nor become a population of its own.

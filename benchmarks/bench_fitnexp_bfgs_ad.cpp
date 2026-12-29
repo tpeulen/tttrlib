@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // PROTOTYPE. Does NOT touch DecayFitNExp.cpp -- the shipped path stays
 // exactly Brent (coordinate-wise, multistart) + EM (amplitude profiling).

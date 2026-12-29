@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # io_mat -- MATLAB Level-5 MAT-files (-v6/-v7), read and written. The flat
 # node tree is here; numpy shaping and scipy's loadmat/savemat semantics are in

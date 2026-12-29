@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """``tttrlib.pipeline`` -- the module an mmfdb workflow step names.
 
 An mmfdb workflow runs a Python step by importing ``module:callable``

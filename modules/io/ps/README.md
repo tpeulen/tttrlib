@@ -12,7 +12,7 @@ A modified C++ port of the Photonscore D7 reference implementation
 ([photonscore/d7](https://github.com/photonscore/d7), Apache-2.0, Copyright 2026 Photonscore GmbH)
 and of [photonsfile](https://github.com/alex1075/photonsfile) (MIT, Copyright (c) 2026 Alex Hunt).
 The upstream notices are in both source files and in the repository's `NOTICE`; the licence texts
-are `licenses/Apache-2.0.txt` and `licenses/photonsfile-MIT.txt`. tttrlib's changes are BSD-3-Clause.
+are `licenses/Apache-2.0.txt` and `licenses/photonsfile-MIT.txt`. tttrlib's changes are MIT.
 
 ## Dependencies
 

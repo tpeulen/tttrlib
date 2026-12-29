@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // The vectorized forward-mode gradient used by the 2D-Gaussian localization
 // fit and DecayFit23's tau/gamma fit: `tttrlib::Dual<GradVec<N>>`

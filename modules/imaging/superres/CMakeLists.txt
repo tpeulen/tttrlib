@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 tttrlib_add_module(
     NAME     superres
     SOURCES  "${CMAKE_CURRENT_SOURCE_DIR}/src/CLSMSuperRes.cpp"

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # rattler-build recipe for the `tttr` CLI and the C++ shared library.
 #
@@ -63,8 +63,8 @@ about:
     time-resolved data. It ships the C++ shared library (libtttrlib) it links
     against, so installing this package makes `tttr` and `libtttrlib` available
     in the environment without the Python bindings.
-  license: BSD-3-Clause
-  # tttrlib is BSD-3-Clause. NOTICE names the third-party code that is compiled in
+  license: MIT
+  # tttrlib is MIT. NOTICE names the third-party code that is compiled in
   # or ported; every file of licenses/ is listed, as the wheel carries them all.
   license_file:
     - LICENSE.txt
@@ -92,6 +92,7 @@ about:
     - licenses/ptolib-MIT.txt
     - licenses/scikit-image-BSD-3-Clause.txt
     - licenses/scipy-BSD-3-Clause.txt
+    - licenses/tttrlib-contributions-BSD-3-Clause.txt
     - licenses/xxHash-BSD-2-Clause.txt
     - licenses/zlib-Zlib.txt
     - licenses/zstd-BSD-3-Clause.txt

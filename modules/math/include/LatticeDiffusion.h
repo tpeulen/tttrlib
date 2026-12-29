@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_LATTICEDIFFUSION_H
 #define TTTRLIB_LATTICEDIFFUSION_H
 

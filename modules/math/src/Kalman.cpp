@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Do not contract `acc += a * b` into a fused multiply-add anywhere in this
 // file. The filter is a bit-exact port of ChiSurf's `_kalman_filter_loop`,
 // and ChiSurf's fcs plugin thresholds the Mahalanobis distance to find

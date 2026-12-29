@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file BlindIRF.h
  * \brief Blind instrument response function estimation from fluorescence decays.
@@ -7,15 +7,11 @@
  * measurement, using truncated exponential fitting and Richardson-Lucy
  * deconvolution.
  *
- * Reference: Gomez-Sanchez et al., "Blind instrument response function
- * identification from fluorescence decays", Biophysical Reports, 2024 --
- * implementation: https://github.com/VicidominiLab/birfi (torch). Differences
- * kept on purpose: birfi rolls its output by n/2 (an ifftshift after each FFT
- * product) -- here the IRF sits where it is in the data; the decay rate is a
- * Poisson-weighted log-linear fit of the tail (birfi: Adam on the MSE, seeded
- * by the same centroid); the RL back-projection is the exact adjoint of the
- * circular forward model (birfi: convolution with the time-reversed kernel,
- * one bin off). The circular (periodic) forward model is birfi's.
+ * Method: Gomez-Sanchez et al., "Blind instrument response function
+ * identification from fluorescence decays", Biophysical Reports, 2024. The
+ * decay rate is a Poisson-weighted fit of the tail, the back-projection of
+ * Richardson-Lucy is the adjoint of the circular forward model, and the IRF
+ * sits where it is in the data.
  */
 #ifndef TTTRLIB_BLINDIRF_H
 #define TTTRLIB_BLINDIRF_H

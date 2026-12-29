@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // MATLAB Level-5 MAT-file parsing and serialisation. Layout reference:
 // "MATLAB 7 MAT-File Format" (The MathWorks, 2017), chapter 1. The reader

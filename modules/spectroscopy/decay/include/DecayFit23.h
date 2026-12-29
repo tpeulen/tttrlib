@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file DecayFit23.h
  * \brief Single-lifetime Poisson MLE with a time-resolved anisotropy.

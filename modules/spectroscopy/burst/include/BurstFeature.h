@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_BURSTFEATURE_H
 #define TTTRLIB_BURSTFEATURE_H
 // Validation: A/B-TESTED (via TwoCDE) 2026-08-17 -- build_kde is the one KDE in the library

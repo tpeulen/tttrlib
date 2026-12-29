@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Tests for T2 <-> T3 record-mode conversion.
 
 T2 records carry a single fine time tag (no micro time); T3 records reference

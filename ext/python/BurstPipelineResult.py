@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # Pythonic surface for BurstPipelineResult, injected as methods by SWIG (%extend).
 # Read path only, and no copies on it: every array is a view of a buffer the result

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_PDACALLBACK_H
 #define TTTRLIB_PDACALLBACK_H
 

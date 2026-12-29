@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # io_store -- the native store file (.dstore): a DataStore, saved and reloaded.
 #

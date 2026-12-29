@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """The Python dispatch table for the conformance vocabulary.
 
 This is the reference implementation of `../OPS.md`: the R, Java and JavaScript

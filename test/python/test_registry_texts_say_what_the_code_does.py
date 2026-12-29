@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Registry texts that a program shows to its user: units, parameters and results as the code has them."""
 import json
 

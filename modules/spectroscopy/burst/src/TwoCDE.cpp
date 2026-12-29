@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #include "TwoCDE.h"
 
 #include "Registry.h"
@@ -85,8 +85,6 @@ std::function<double(int, int64_t, int64_t)> TwoCDE::make_reducer(int variant, i
         // ALEX-2CDE = 100 - 50 (BR_Dex + BR_Aex)  (Tomov et al. 2012, eq. 12).
         // Each BR is ~1 when the Dex/Aex brightness ratio is constant, so a
         // clean burst sits near 0 and acceptor blinking raises it. Raw KDE.
-        // (FRETBursts' 2CDE notebook code has "- BR_Aex", which puts clean
-        // bursts at ~100; this port copied it until 2026-09.)
         const std::vector<uint8_t>& is_dex = membership(DONOR_EXC);
         const std::vector<uint8_t>& is_aex = membership(ACCEPTOR_EXC);
         const std::vector<double>& kde_dex = kde(DONOR_EXC);

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """The installed tttrlib is known to Python by its name and version, however it was installed.
 
 A wheel brings this information; the conda packages are installed by CMake, which wrote none until

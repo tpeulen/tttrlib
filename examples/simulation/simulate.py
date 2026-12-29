@@ -436,64 +436,7 @@ def two_colour_filaments(
     return emitters, params
 
 
-def detector_grid(n_side: int, geometry: str = "rect") -> np.ndarray:
-    """
-    Normalized coordinates of the detector element centres.
-
-    Ported from BrightEyes-ISM ``detector.rect_grid`` / ``hex_grid``. A
-    hexagonal packing is what real SPAD arrays use -- the 23-element array of
-    the CW-SOFISM work, for instance -- not the square lattice a Gaussian toy
-    model usually assumes.
-
-    Parameters
-    ----------
-    n_side : int
-        Elements per side of the generating square.
-    geometry : str
-        ``'rect'`` or ``'hex'``.
-
-    Returns
-    -------
-    np.ndarray
-        ``(n_elements, 2)`` array of (x, y) centres in element units. A
-        hexagonal grid is trimmed to the inscribed region, so it returns fewer
-        than ``n_side ** 2`` elements.
-    """
-    x = np.arange(-(n_side // 2), n_side // 2 + 1)
-    if geometry == "rect":
-        return np.array([[i, j] for i in x for j in x], dtype=float)
-    if geometry == "hex":
-        s = np.array([[0.5 * np.sqrt(3) * i, j - 0.5 * (i % 2)] for i in x for j in x])
-        return s[np.abs(s[:, 1]) <= (n_side // 2)]
-    raise ValueError("geometry must be 'rect' or 'hex'")
-
-
-def airy_psf(shape, na: float, wavelength_nm: float, pixel_size_nm: float,
-             centre=None) -> np.ndarray:
-    """
-    Scalar diffraction-limited PSF: the Airy pattern ``(2 J1(v) / v) ** 2``.
-
-    The exact scalar result rather than the Gaussian approximation to it. The
-    difference is in the *wings*: a Gaussian has none, so it understates both
-    the out-of-focus background and the crosstalk between neighbouring
-    detector elements.
-    """
-    from scipy.special import j1
-
-    ny, nx = shape
-    cy, cx = ((ny - 1) / 2.0, (nx - 1) / 2.0) if centre is None else centre
-    y, x = np.mgrid[0:ny, 0:nx]
-    r_nm = np.hypot(x - cx, y - cy) * pixel_size_nm
-    v = 2.0 * np.pi * na * r_nm / wavelength_nm
-    out = np.ones_like(v)
-    nz = v > 1e-12
-    out[nz] = (2.0 * j1(v[nz]) / v[nz]) ** 2
-    return out
-
-
-# The optical models now live in the installed library, so a consumer outside
-# this repository can import them. Re-exported here because generate_ism_psf
-# and the examples below still use them by these names.
+# The optical models of the library, by the names the functions below use.
 from tttrlib import CLSMSuperRes as _SR
 
 jones_vector = _SR.jones_vector

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """A data-processing pipeline as a document: compose, save, reload, replay.
 
 A pipeline is a list of steps, each naming a registry entry plus its

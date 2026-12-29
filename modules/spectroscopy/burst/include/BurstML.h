@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file BurstML.h
  * \brief Maximum-likelihood analysis of multi-state FRET bursts with diffusion.

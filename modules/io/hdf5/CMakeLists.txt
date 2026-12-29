@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # HDF5. One directory, because HDF5 is a file format like any other and the
 # person looking for "where does tttrlib do HDF5" should find one place.

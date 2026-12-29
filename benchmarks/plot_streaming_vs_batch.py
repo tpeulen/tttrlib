@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Visual check: StreamingCorrelator against the batch Wahl correlator.
 
 Produces `plots/streaming_correlator_validation.png`. The claim being checked is

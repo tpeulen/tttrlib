@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
 #include "RecordEncoders.h"
 #include "info.h"
 #include "TTTR.h"

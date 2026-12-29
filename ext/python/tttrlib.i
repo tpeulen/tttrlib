@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Linking issues against Python in Windows
 %begin %{
 #ifdef _MSC_VER

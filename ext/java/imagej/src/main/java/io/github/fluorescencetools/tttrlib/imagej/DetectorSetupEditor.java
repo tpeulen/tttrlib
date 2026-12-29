@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 package io.github.fluorescencetools.tttrlib.imagej;
 
 import io.github.fluorescencetools.tttrlib.NativeLoader;

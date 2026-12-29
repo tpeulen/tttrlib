@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Run the Python code blocks of the documentation pages, so a page cannot promise what fails.
 
 The blocks of one page run in order in one namespace, statement by statement, inside a new

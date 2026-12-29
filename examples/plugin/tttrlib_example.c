@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-3-Clause */
+/* SPDX-License-Identifier: MIT */
 /*!
  * \file tttrlib_example.c
  * \brief A complete tttrlib file-format plugin, in plain C.

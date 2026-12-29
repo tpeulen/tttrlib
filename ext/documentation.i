@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Made by tools/update_docstrings.py from the comments of the C++ headers. Do not edit:
 // change the comment in the header and run the script again.
 
@@ -28,10 +28,10 @@ par: The rule
     existing regular file**; everything after it is the member path, `\"\"` for
     the whole container. A directory is never a container, whatever it is
     called, so `fake.pto/real.pto/run1` finds `real.pto` inside the directory
-    `fake.pto`. The separator is `/` (on Windows `\\` also separates, in the
-    filesystem part); the member path always comes back with `/`. Nothing else
-    separates: `|`, which earlier versions used as a selector, is an ordinary
-    character of a file name, so `run.pto|m001.ptu` names no container.
+    `fake.pto`. The separator is `/` (on Windows `\\\\endiskip` also separates,
+    in the filesystem part); the member path always comes back with `/`. Nothing
+    else separates: `|`, which earlier versions used as a selector, is an
+    ordinary character of a file name, so `run.pto|m001.ptu` names no container.
 
 Resolution touches the filesystem, so an address is only an address of something
 that exists: `new/out.pto` with nothing on disk is not found, and a writer
@@ -163,14 +163,15 @@ photon at macro time t with alternation phase phi is mapped to
     k   = the slot containing psi
     c   = t - psi                  macro time at which its period started
     t'  = floor(c * L / P) + (psi - (s_k - s_0)) + L
- so consecutive periods are L folded ticks apart and the position of a photon
+
+so consecutive periods are L folded ticks apart and the position of a photon
 inside its slot is kept. For two equal slots at phase 0 this is t' = floor(t /
 P) * P/2 + (t mod P) mod P/2 + P/2. The constant L at the end keeps the folded
 time of a photon in the first, partial period of a file non-negative; it shifts
 every folded time equally and does not change any interval.
 
 One folded tick corresponds on average to P / L macro-time ticks of real time
-(get_tick_scale): 2 for a 50/50 duty cycle, P / L_max in general. Rates and
+(::get_tick_scale): 2 for a 50/50 duty cycle, P / L_max in general. Rates and
 correlation lags computed on the folded clock are converted to real time with
 that factor.
 
@@ -182,7 +183,7 @@ P.
 
 The slot layout has to match the excitation windows: every window must lie
 inside one slot without crossing a slot boundary, or part of it lands at the
-other end of the folded period. from_windows places the slots for a set of
+other end of the folded period. ::from_windows places the slots for a set of
 windows and also aligns them: the detection windows of the lasers rarely have
 the same length or the same position in their slot (2026-11 BmrA data: 578-3782
 and 4278-7762 of 8000, i.e. offsets 578 and 278 in their half periods), so a
@@ -194,14 +195,15 @@ the centre of every window and placed at the centre of the folded period,
 
     x  = psi - lo_k,  lo_k = start of window k + (length_k - l) / 2
     t' = floor(c * L / P) + (L - l) / 2 + x + L      for 0 <= x < l,
- so that at every folded time inside it all excitations are gated.
-in_common_window tells the photons inside; analyses that compare the excitations
-photon by photon (H2MM) use only those, analyses of one excitation's photons
-(BVA, PDA) or of whole periods (SVA) use all. Photons outside keep the plain
-slot position. The folded clock is not monotonic within a period (a late donor-
-excitation photon folds after an early acceptor-excitation photon); consumers
-that need sorted times sort the folded times of a burst (stably) and permute the
-photon attributes with them.
+
+so that at every folded time inside it all excitations are gated.
+::in_common_window tells the photons inside; analyses that compare the
+excitations photon by photon (H2MM) use only those, analyses of one excitation's
+photons (BVA, PDA) or of whole periods (SVA) use all. Photons outside keep the
+plain slot position. The folded clock is not monotonic within a period (a late
+donor-excitation photon folds after an early acceptor-excitation photon);
+consumers that need sorted times sort the folded times of a burst (stably) and
+permute the photon attributes with them.
 
 What is folded and what is not: quantities that model the arrival process at
 time scales of the alternation period or below use the folded clock (photon-by-
@@ -945,7 +947,7 @@ Parameters
 ";
 
 %feature("docstring") tttrlib::bimap::insert "
-Insert a pair into the bimap (convenience overload)
+Insert a pair into the bimap (convenience overload).
 ";
 
 %feature("docstring") tttrlib::bimap::at_left "
@@ -1003,6 +1005,37 @@ Expand into a caller-provided byte-per-row array. Takes a length because a
 language binding cannot pass a bare pointer safely.
 ";
 
+%feature("docstring") tttrlib::data::BitMask::count "
+Number of set bits.
+";
+
+%feature("docstring") tttrlib::data::BitMask::words "
+Raw words, for building a mask 64 rows at a time rather than bit by bit.
+";
+
+%feature("docstring") tttrlib::data::BitMask::assign_words "
+The inverse of words -- take a mask back from packed words, for a loader that
+read them out of a file rather than computing them. Keeps the packing an
+implementation detail on both sides.
+";
+
+%feature("docstring") tttrlib::data::BitMask::andnot_with "
+Clear every bit that is set in `o`.
+";
+
+%feature("docstring") tttrlib::data::BitMask::from_bytes "
+Set from a byte-per-row array, which is what numpy hands over.
+
+A word at a time. Setting one bit at a time is a read-modify-write of a whole
+word per row, and this is on the interactive path -- every redraw hands over a
+fresh mask of every row in the table.
+";
+
+%feature("docstring") tttrlib::data::BitMask::to_bytes "
+Expand into a caller-provided byte-per-row array. Takes a length because a
+language binding cannot pass a bare pointer safely.
+";
+
 %feature("docstring") tttrlib::BocpdBurstSettings "
 Parameters of the BOCPD burst search.
 ";
@@ -1023,18 +1056,19 @@ The base provides the machinery shared by this family:
 *   **named photon streams** defined by routing channels, (inclusive) micro-time
     windows and macro-time phase windows (so polarisation-/ spectrally-split
     detectors, PIE time gating and µs-ALEX alternation gating are supported),
-    via set_stream and set_alternation;
+    via ::set_stream and ::set_alternation;
 *   per-photon **stream membership** masks and the per-stream **timestamp
-    subsets** (build_streams);
+    subsets** (::build_streams);
 *   an optional **kernel-density estimate** (KDE) of each stream evaluated at
     every photon, Laplace or Gaussian, computed with the bit-exact FRETBursts
-    two-pointer sliding window (build_kde) — only features that need it call it;
-*   a parallel for_each_burst dispatcher that calls a subclass reducer and
-    stores its primary result in get_result (subclasses may write further per-
+    two-pointer sliding window (::build_kde) — only features that need it call
+    it;
+*   a parallel ::for_each_burst dispatcher that calls a subclass reducer and
+    stores its primary result in ::get_result (subclasses may write further per-
     burst outputs of their own, keyed by the burst index passed in).
 
 Concrete features subclass this, declare the streams they need, call
-build_streams (and build_kde if required), and implement their per-burst
+::build_streams (and ::build_kde if required), and implement their per-burst
 reduction.
 ";
 
@@ -1058,7 +1092,7 @@ Parameters
     Half-open [start, stop) windows of the macro-time phase within the
     alternation period (µs-ALEX), in macro-time ticks; `start > stop` wraps
     around the end of the period. An empty list accepts every phase. Needs
-    set_alternation.
+    ::set_alternation.
 ";
 
 %feature("docstring") tttrlib::BurstFeature::set_stream_channel_ranges "
@@ -1225,7 +1259,7 @@ Vector of background rates (photons per second)
 ";
 
 %feature("docstring") tttrlib::BurstFilter::get_burst_properties "
-Get burst properties (size, duration, count rate, etc.)
+Get burst properties (size, duration, count rate, etc.).
 
 Parameters
 ----------
@@ -1460,7 +1494,7 @@ Parameters
 ";
 
 %feature("docstring") tttrlib::BurstFilter::set_photon_mask "
-Set photon mask for pre-filtering (channel, microtime, etc)
+Set photon mask for pre-filtering (channel, microtime, etc).
 
 Parameters
 ----------
@@ -2064,7 +2098,7 @@ Bytes of every buffer this result holds.
 Sub-burst variance of a two-stream photon ratio — the engine behind BVA and SVA.
 
 Burst variance analyses share one computation (BVA, SVA, and anisotropy variance
-with set_statistic). Each burst is cut into slices, and for every slice the
+with ::set_statistic). Each burst is cut into slices, and for every slice the
 ratio $ r = n_A / (n_A + n_B) $ of two photon streams is computed. The burst's
 scatter of $ r $ over its slices is compared with the scatter a static molecule
 produces from shot noise alone. A burst whose scatter is larger changed its
@@ -2080,10 +2114,10 @@ ratio within the burst.
 Slicing works on the photons of A ∪ B inside the burst. Photons in neither
 stream are not counted.
 
-*   PHOTONS: consecutive chunks of `photons_per_slice` photons. The trailing
+*   ::PHOTONS: consecutive chunks of `photons_per_slice` photons. The trailing
     partial chunk is dropped, so every slice has the same photon number.
-*   TIME: abutting windows of `window_ticks` on the time axis (macro time, or
-    the axis given to set_time_axis, e.g. folded µs-ALEX time or alternation-
+*   ::TIME: abutting windows of `window_ticks` on the time axis (macro time, or
+    the axis given to ::set_time_axis, e.g. folded µs-ALEX time or alternation-
     period indices). The windows are aligned to the burst's earliest photon, and
     the trailing partial window is dropped. With `align_ticks > 0` the first
     window starts at the first whole multiple of `align_ticks` after the
@@ -2095,17 +2129,17 @@ A slice counts when it holds at least `min_photons` photons. A burst is *tested*
 when it has at least `min_slices` counted slices.
 
 Per tested burst: mean and SD (`ddof`) of the slice ratios, the pooled ratio $ p
-= \\sum n_A / \\sum N $, the binomial $ \\chi^2 = \\sum (n_{A,i} - N_i p)^2 /
+= \\sum n_A / \\sum N $, the binomial  $ \\chi^2 = \\sum (n_{A,i} - N_i p)^2 /
 (N_i p (1-p)) $ (`k - 1` degrees of freedom), the slice count and the mean slice
 photon number. The photon number of every counted slice is kept
-(get_slice_photons / get_slice_owner) for the static bound.
+(::get_slice_photons / ::get_slice_owner) for the static bound.
 
-static_bound simulates each tested burst as a static molecule: binomial slices
+::static_bound simulates each tested burst as a static molecule: binomial slices
 with the burst's own photon numbers and pooled ratio, drawn from the counter-
 based tttrlib RNG, so the result is the same for any thread count. The bound is
 the quantile of the simulated slice SD times $ \\sqrt{\\phi} $, where $ \\phi $
-is the dispersion every molecule of a population shares. classify turns observed
-SD and bound into 1 (static), 0 (dynamic) or -1 (untested).
+is the dispersion every molecule of a population shares. ::classify turns
+observed SD and bound into 1 (static), 0 (dynamic) or -1 (untested).
 ";
 
 %feature("docstring") tttrlib::BurstVariance::set_stream_a "
@@ -2121,8 +2155,8 @@ Per-photon stream membership instead of channel/micro-time streams.
 
 One 0/1 entry per photon of the TTTR stream for A and for B. This takes any
 gating the caller computes (per-detector PIE gates, µs-ALEX excitation phase, a
-folded clock) and overrides set_stream_a / set_stream_b. Empty masks restore the
-streams.
+folded clock) and overrides ::set_stream_a / ::set_stream_b. Empty masks restore
+the streams.
 ";
 
 %feature("docstring") tttrlib::BurstVariance::set_time_axis "
@@ -2134,12 +2168,12 @@ empty axis restores the macro times.
 ";
 
 %feature("docstring") tttrlib::BurstVariance::set_statistic "
-The slice statistic: RATIO (default) or ANISOTROPY of the photons of the VV
+The slice statistic: ::RATIO (default) or ::ANISOTROPY of the photons of the VV
 detector (A) and of the VH detector (B) with the G factor and the l1, l2
 polarisation mixing.
 
-Every statistic is a function of the slice fraction n_A / N, so static_bound
-simulates the same binomial slices and transforms them. get_ratio stays the
+Every statistic is a function of the slice fraction n_A / N, so ::static_bound
+simulates the same binomial slices and transforms them. ::get_ratio stays the
 pooled fraction.
 ";
 
@@ -2155,13 +2189,13 @@ Parameters
 * `bursts` :
     Inclusive photon index ranges as an (n_bursts, 2) array.
 * `slice_mode` :
-    PHOTONS or TIME.
+    ::PHOTONS or ::TIME.
 * `photons_per_slice` :
-    Photons per slice (PHOTONS).
+    Photons per slice (::PHOTONS).
 * `window_ticks` :
-    Window length in time-axis units (TIME).
+    Window length in time-axis units (::TIME).
 * `align_ticks` :
-    Window grid alignment in time-axis units (TIME, 0: none).
+    Window grid alignment in time-axis units (::TIME, 0: none).
 * `align_offset` :
     Added to the time axis before aligning (alternation offset).
 * `min_photons` :
@@ -2173,7 +2207,7 @@ Parameters
 ";
 
 %feature("docstring") tttrlib::BurstVariance::get_mean "
-Mean of the slice statistic per burst (NaN: untested); alias of get_result.
+Mean of the slice statistic per burst (NaN: untested); alias of ::get_result.
 ";
 
 %feature("docstring") tttrlib::BurstVariance::get_sd "
@@ -2201,22 +2235,23 @@ Photon number of every counted slice of every tested burst, in burst order.
 ";
 
 %feature("docstring") tttrlib::BurstVariance::get_slice_a "
-Stream-A photon number of every counted slice (aligned with get_slice_photons).
+Stream-A photon number of every counted slice (aligned with
+::get_slice_photons).
 ";
 
 %feature("docstring") tttrlib::BurstVariance::get_pooled_statistic "
-The statistic of the pooled counts per burst (the ratio itself for RATIO; NaN:
+The statistic of the pooled counts per burst (the ratio itself for ::RATIO; NaN:
 untested).
 ";
 
 %feature("docstring") tttrlib::BurstVariance::get_slice_duration "
 Duration of every counted slice in time-axis units: last minus first photon of a
 photon slice, the window length of a time window (aligned with
-get_slice_photons).
+::get_slice_photons).
 ";
 
 %feature("docstring") tttrlib::BurstVariance::get_slice_owner "
-Burst index of every counted slice (aligned with get_slice_photons).
+Burst index of every counted slice (aligned with ::get_slice_photons).
 ";
 
 %feature("docstring") tttrlib::BurstVariance::get_tested "
@@ -2237,7 +2272,7 @@ Parameters
 * `dispersion` :
     Shared dispersion phi; the bound is scaled by sqrt(phi).
 * `ddof` :
-    Delta degrees of freedom of the simulated SD (use the one of compute).
+    Delta degrees of freedom of the simulated SD (use the one of ::compute).
 * `background_a`, `background_b` :
     Background rates of A and B in photons per time-axis unit. Each slice is
     then a mixture: a fraction f = (b_A + b_B) d / N of its photons is
@@ -2248,7 +2283,7 @@ Parameters
 
 Returns
 -------
-One bound per burst (NaN where untested). Requires compute.
+One bound per burst (NaN where untested). Requires ::compute.
 ";
 
 %feature("docstring") tttrlib::BurstVariance::shot_noise_sd "
@@ -4122,7 +4157,7 @@ Parameters
 ";
 
 %feature("docstring") CLSMSuperRes::get_photon_positions "
-Get per-photon positions from a CLSMImage (exact fractional x)
+Get per-photon positions from a CLSMImage (exact fractional x).
 
 This exposes the photon position stream that for_each_mask_photon uses
 internally, making exact-x photon positions available for reassignment.
@@ -4693,6 +4728,337 @@ so is that it silently lands in a flow bin and is counted as data that was
 merely off-scale.
 ";
 
+%feature("docstring") tttrlib::data::Column "
+One column.
+
+Exactly one of the typed vectors is populated, chosen by type. Nothing is
+promoted on the way in: a float32 column stays float32, because half the memory
+is the point and the histogram fill is templated on the type anyway.
+Strings are stored, not binned
+A text column is dictionary-encoded: the distinct values once, plus an int32
+code per row. That is the compression, and it is also what makes such a column
+usable -- the codes ARE a category axis, so \"how many rows per label\" needs no
+separate pass. The strings themselves never reach a histogram.
+";
+
+%feature("docstring") tttrlib::data::Column::name "
+The column's name, and the key it is looked up by.
+
+An attribute of metadata rather than a field beside it, cached here because
+lookup is the hot path and parsing JSON per lookup would not be. Returned by
+reference: no allocation, no parse.
+";
+
+%feature("docstring") tttrlib::data::Column::set_name "
+Set the name, and the `name` attribute of metadata with it.
+";
+
+%feature("docstring") tttrlib::data::Column::metadata "
+Everything known about the column, as a JSON object.
+
+A column carries one extensible description instead of a growing list of
+members: units, the dictionary item it corresponds to, a longer label. Adding
+one is another key rather than a change to this class, to the `.dstore`
+directory record, to four bindings and to the format version.
+
+The store neither validates nor interprets what is in here. `units` is
+conventional and is what this exists for -- a burst duration in milliseconds and
+a lifetime in nanoseconds otherwise say so only in their column names, when
+whoever wrote them remembered.
+
+Empty when the column has none; nothing fabricates an object.
+";
+
+%feature("docstring") tttrlib::data::Column::set_metadata "
+Replace the description.
+
+Parameters
+----------
+* `json` :
+    a JSON **object**, or the empty string for none.
+
+Exceptions
+----------
+* `std::invalid_argument` :
+    if it does not parse, or is not an object. Rejecting here rather than
+    storing it means the failure is at the call that got it wrong, not at some
+    later read.
+";
+
+%feature("docstring") tttrlib::data::Column::attribute "
+One attribute, or `\"\"` when absent, so a caller never has to parse.
+";
+
+%feature("docstring") tttrlib::data::Column::attribute_json "
+One attribute as JSON **text**, or `\"\"` when absent.
+
+The difference from attribute is quoting, and it is what makes the round trip
+exact: a stored string comes back as `\"ns\"` with its quotes, a stored array as
+`[[2,4]]`. attribute unquotes a string so a caller reading `units` need not
+parse, which leaves it unable to say whether `[[2,4]]` was an array or a string
+that looked like one.
+";
+
+%feature("docstring") tttrlib::data::Column::set_attribute "
+Set one attribute to a string value, creating the description if there was none.
+
+The value is stored as a JSON **string**, whatever it looks like:
+`set_attribute(\"na\", \"[[2,4]]\")` stores the seven characters, not an array
+of ranges. Use set_attribute_json for anything structured.
+";
+
+%feature("docstring") tttrlib::data::Column::set_attribute_json "
+Set one attribute to a JSON value given as text.
+
+Parameters
+----------
+* `json_value` :
+    a JSON value -- `42`, `[[2,4]]`, `{\"of\":\"run.ptu\"}`, `\"ns\"` **with**
+    its quotes for a string. The empty string erases the key, matching
+    set_attribute.
+
+Exceptions
+----------
+* `std::invalid_argument` :
+    if it does not parse.
+
+Text rather than a variant because a string crosses four bindings with no
+typemap; the type is preserved from here on, and metadata is stored as msgpack,
+so an integer written as an integer stays one.
+";
+
+%feature("docstring") tttrlib::data::Column::units "
+The `units` attribute -- what this was built for. `\"\"` when unsaid.
+";
+
+%feature("docstring") tttrlib::data::Column::set_units "
+Set the `units` attribute.
+";
+
+%feature("docstring") tttrlib::data::Column::shrink_to_fit "
+Release any capacity beyond what is stored.
+
+Bulk-loading a column through push_string leaves a vector with up to twice the
+capacity it needs, which on a hundred-million-row column is hundreds of
+megabytes of nothing. nbytes() reports capacity rather than size precisely so
+that this is visible.
+";
+
+%feature("docstring") tttrlib::data::Column::nbytes "
+Bytes actually held -- CAPACITY, not size.
+
+The buffers: values, dictionary and mask. NOT the description, which is how a
+column that records its gaps as ranges rather than as bits shows that it
+allocated no mask -- and which is a description rather than a buffer, so
+counting it would make \"a float32 column is half a float64
+one\" false for a reason that has nothing to do with dtypes.
+";
+
+%feature("docstring") tttrlib::data::Column::push_string "
+Append one string, dictionary-encoded.
+
+Repeated values cost four bytes, not the string. A column of ten million rows
+drawn from twenty labels is 40 MB of codes plus a few hundred bytes, rather than
+several hundred megabytes of std::string.
+";
+
+%feature("docstring") tttrlib::data::Column::set_dictionary "
+Install a dictionary and codes wholesale.
+
+For a bulk loader that already knows the distinct values. push_string does a
+hash lookup per row, which is right when values arrive one at a time and
+catastrophic when a million of them arrive at once: merging per-block
+dictionaries this way turned a million lookups into one per distinct value.
+";
+
+%feature("docstring") tttrlib::data::Column::set_codes "
+See also: set_dictionary. Codes must index into it.
+";
+
+%feature("docstring") tttrlib::data::Column::reserve "
+Room for `n` elements of the column's own type, for an appending loader.
+";
+
+%feature("docstring") tttrlib::data::Column::resize "
+Size the column and hand out its buffer.
+
+For a loader that knows where each of its pieces belongs and wants to write them
+straight into place. That is the difference between a parser that produces the
+column and one that produces something which is then copied into the column --
+at a hundred million rows the copy is the dominant cost and the peak is twice
+what it needs to be.
+
+Bool and String have no raw buffer here on purpose: bool is bit-packed, so two
+writers can collide inside one word, and a string needs its dictionary. Both
+take a staging array and one pass at the end.
+";
+
+%feature("docstring") tttrlib::data::Column::resize_uninitialized "
+Size the column WITHOUT initialising it.
+
+For a reader that is about to write every element. resize() zeroes first, which
+on a large file is a full extra pass over the memory; this is what the malloc it
+replaced did. Anything not written is whatever was in the page, so a caller that
+does not fill the column must use resize().
+";
+
+%feature("docstring") tttrlib::data::Column::grow "
+Grow to `n`, KEEPING what is already there.
+
+resize() clears, which is what a loader filling a column wants; this is what a
+container growing one wants. Two names because getting the wrong one silently
+loses data rather than failing.
+";
+
+%feature("docstring") tttrlib::data::Column::truncate "
+Keep the first `n` elements and drop the rest, without reallocating.
+
+For a reader that allocated for the record count in the file and then found
+fewer valid events -- which is every photon-record reader, because invalid and
+overflow records are not events.
+";
+
+%feature("docstring") tttrlib::data::Column::append_f64 "
+Append raw values of the column's own type, without an intermediate copy.
+";
+
+%feature("docstring") tttrlib::data::Column::append_from "
+Append `src`'s values to this column.
+
+Exceptions
+----------
+* `std::invalid_argument` :
+    if the types differ. Promoting silently -- a float32 column meeting a
+    float64 one -- would lose the dtype this whole class exists to keep, and
+    quietly.
+";
+
+%feature("docstring") tttrlib::data::Column::append_missing "
+Extend by `n` rows that were never measured.
+
+The values are zeroed and the column says so, which is what lets a column absent
+from one store keep its dtype through a concat instead of being widened to hold
+a NaN.
+
+Recorded as one range, not as `n` zero bits: the rows are contiguous by
+construction -- they are one store's whole contribution -- so a bit per row
+would be a million copies of one fact.
+
+Parameters
+----------
+* `why` :
+    travels with it, which is the part a bit cannot carry.
+
+See also: add_na_range, which decides between the two representations.
+";
+
+%feature("docstring") tttrlib::data::Column::take_from "
+Gather rows `rows[0..n)` of `src` into this column, which is emptied first.
+";
+
+%feature("docstring") tttrlib::data::Column::value_at "
+The value of row `i` as a double, whatever the column holds.
+
+For a string column this is the dictionary CODE, not the text -- which is the
+only numeric thing a string has, and is what a category axis wants.
+";
+
+%feature("docstring") tttrlib::data::Column::copy_f64 "
+Rows `[first, first + n)` widened to double, into `out`.
+
+One switch on the type per call rather than one per row, which is what makes a
+two-column scan run at the speed of the memory rather than of the dispatch:
+value_at is the right call for one value and the wrong one for a million. For a
+String column the dictionary codes; for a Bool column 0 or 1. Rows past the end
+are not written; the return value says how many were.
+";
+
+%feature("docstring") tttrlib::data::Column::get_f64_view "
+Zero-copy views, valid while the column is alive and unmodified.
+";
+
+%feature("docstring") tttrlib::data::Column::data_ptr "
+The buffer itself, untyped.
+
+For a reader or writer that moves a whole column at once and already knows its
+type -- an HDF5 dataset, a memory-mapped block. Untyped because the alternative
+is a switch that names all eleven typed accessors at every such call site, and
+the caller has just read type to decide which one it would name.
+
+Null for a Bool column, whose values are bit-packed and so do not exist as
+elements to point at.
+";
+
+%feature("docstring") tttrlib::data::Column::data_ptr "
+See also: data_ptr
+";
+
+%feature("docstring") tttrlib::data::Column::has_mask "
+Whether a bit mask is allocated.
+
+Storage, not meaning: a column whose missing rows are recorded as ranges answers
+`false` here and still has missing rows. Ask has_missing for the question that
+is usually meant, and valid for one row.
+";
+
+%feature("docstring") tttrlib::data::Column::has_missing "
+Whether any row is not valid, in whichever form this column stores it.
+";
+
+%feature("docstring") tttrlib::data::Column::validity "
+Validity as a bit mask, whatever the storage.
+
+Empty when every row is valid, which is the same convention mask uses. Ranges
+are expanded here rather than kept expanded, so a column that nobody asks pays
+nothing: the whole point of the range form is that a million rows of one fact do
+not become a million bits.
+";
+
+%feature("docstring") tttrlib::data::Column::na_ranges "
+The runs recorded as not measured, in the order they were recorded.
+";
+
+%feature("docstring") tttrlib::data::Column::add_na_range "
+Record `[first, last)` as never measured, with a reason.
+
+Stored in metadata under `na`, so it travels with the column through any format
+that carries a description and costs about forty bytes rather than one bit per
+row. A column that already carries a bit mask gets bits instead -- mixing the
+two representations in one column would make every reader carry both paths for
+no gain.
+";
+
+%feature("docstring") tttrlib::data::Column::bits "
+The packed bits of a Bool column, for a writer that moves memory rather than
+values. Empty for every other type, which have data_ptr.
+";
+
+%feature("docstring") tttrlib::data::Column::set_bits "
+See also: bits. The inverse, for a loader reading packed words off disk -- eight
+    times less to read than a byte per row, and no expansion pass.
+";
+
+%feature("docstring") tttrlib::data::Column::set_mask_bits "
+See also: mask. The inverse, same reason.
+";
+
+%feature("docstring") tttrlib::data::Column::valid "
+Whether row `i` holds a measurement.
+
+The interface, whichever way the answer is stored. The range scan is a loop over
+as many entries as there were files in the merge, and it is reached only by a
+column that has ranges at all -- a column with neither form costs the one branch
+it always cost.
+";
+
+%feature("docstring") tttrlib::data::Column::mask_non_finite "
+Mark every non-finite value invalid.
+
+A NaN in a measured column means \"not measured\", and the alternative to saying
+so is that it silently lands in a flow bin and is counted as data that was
+merely off-scale.
+";
+
 %feature("docstring") pto::ColumnInfo "
 What StoreReader::info reports about one column.
 ";
@@ -4977,7 +5343,7 @@ channels, respectively.
 ";
 
 %feature("docstring") Correlator::get_x_axis "
-Get correlation bins (axis)
+Get correlation bins (axis).
 
 Parameters
 ----------
@@ -6057,7 +6423,454 @@ lists. A subtotal that counted anything else would make the two disagree.
     deadlocks. Groups are unregistered, which is what makes that safe.
 ";
 
+%feature("docstring") tttrlib::data::DataStore "
+A table of columns, all the same length.
+
+Plus a row mask, which is the selection: \"the bursts currently shown\". A fill
+honours it and the column's own validity mask together, so neither a deselected
+row nor an unmeasured value can reach a histogram.
+";
+
+%feature("docstring") tttrlib::data::DataStore::DataStore "
+Registration is per INSTANCE, including copies.
+
+A copy is a second table holding a second lot of memory, and the registry exists
+to show exactly that. Move transfers the identity instead, because a moved-from
+store holds nothing.
+";
+
+%feature("docstring") tttrlib::data::DataStore::id "
+Registry identity. Stable for the life of this instance.
+";
+
+%feature("docstring") tttrlib::data::DataStore::label "
+What this store is, for someone reading the registry listing.
+";
+
+%feature("docstring") tttrlib::data::DataStore::release "
+Drop every column and free the memory, keeping the object.
+
+For a caller who knows a table is finished with but cannot drop the handle -- a
+cache eviction, a plot that has been closed. Views handed out before this DO
+keep their own memory alive, because they hold a reference to the column; what
+is freed is this store's claim on it.
+
+**Drops the groups too**, so nbytes() really does go to zero. A release that
+left most of a tree alive would defeat the one thing it is for. Handles into the
+tree die with it, exactly as for clear_groups().
+";
+
+%feature("docstring") tttrlib::data::DataStore::find "
+The index of a column of this store, or -1.
+
+Never looks in a group, and must not start. This is the hottest lookup in the
+class -- column_by_name goes through it, and so does every
+where/region/interval/histogram call from a binding -- and a group is not a
+column, so a hit here could not be returned anyway. It is also what keeps
+`store[\"meta\"]` unambiguous when there is both a column and a group called
+meta: the accessors differ, so nothing has to guess.
+";
+
+%feature("docstring") tttrlib::data::DataStore::column_names "
+The columns of this store. A group is not a column and never appears here;
+
+See also: group_names.
+";
+
+%feature("docstring") tttrlib::data::DataStore::add_column "
+Add an empty column and return its index.
+";
+
+%feature("docstring") tttrlib::data::DataStore::remove_column "
+Drop a column and free it.
+
+Indices of the columns after it shift down by one, which is the price of keeping
+them contiguous; a caller holding indices must adjust them.
+";
+
+%feature("docstring") tttrlib::data::DataStore::set_n_rows "
+Declare the row count.
+
+Columns are checked against it rather than resized: a column of the wrong length
+is a mistake upstream, and silently padding it turns that into a plot nobody can
+explain.
+";
+
+%feature("docstring") tttrlib::data::DataStore::inconsistent_columns "
+Every column of THIS store that disagrees with n_rows(), by name.
+
+Does not look into the groups, and must not: a group with a different row count
+from its parent is the normal shape, not a fault. A results table has one row
+per pixel and the meta beside it has one row, and reporting that would make the
+arrangement this feature exists for look broken.
+";
+
+%feature("docstring") tttrlib::data::DataStore::append_rows "
+Append `other`'s rows to this store.
+
+Columns line up by NAME, not by position: two burst tables written by different
+runs need not have listed their columns in the same order. A column whose type
+differs between the two throws rather than being promoted -- widening a float32
+to meet a float64 loses the dtype the store exists to keep, and does it
+silently.
+
+With Join::Outer a column missing from one side keeps its dtype and the rows
+that had no value are marked not-measured. That is the advantage over a data
+frame here, and it is not a small one: pandas has to widen an int64 column to
+float64 to hold a NaN, and the dtype cannot be recovered afterwards.
+
+Exceptions
+----------
+* `std::invalid_argument` :
+    on a type conflict, naming the column.
+";
+
+%feature("docstring") tttrlib::data::DataStore::append_columns "
+Put `other`'s columns beside this store's.
+
+For files describing the SAME rows -- several analyses of one burst table. Row
+counts must match: a mismatch throws and names both counts rather than skipping
+the file, because a merge that quietly drops a measurement is worse than one
+that stops.
+
+Exceptions
+----------
+* `std::invalid_argument` :
+    on a row-count mismatch, or on a duplicate column name unless
+    OnDuplicate::KeepFirst is asked for.
+";
+
+%feature("docstring") tttrlib::data::DataStore::take_into "
+Fill `out` with rows `take_rows[0..n)` of this store.
+
+A copy, not a view: a `Column` owns its buffer and cannot borrow one, and making
+it able to is a far larger change than this is worth. Column order, dtypes,
+metadata, dictionaries and validity all come across. The row selection does not,
+because the result IS the selection.
+
+Groups are not descended into -- their row counts are their own, so one index
+list cannot mean anything across them.
+";
+
+%feature("docstring") tttrlib::data::DataStore::compact_into "
+See also: take_into, for the rows the selection currently keeps. What every
+    `select_*` was missing: 29 ways to express a gate and not one that yielded a
+    store you could hand on or write back out.
+";
+
+%feature("docstring") tttrlib::data::DataStore::copy_into "
+Fill `out` with an independent copy of this store, tree and all.
+
+Deep: every column owns its own buffer afterwards, so writing through one
+store's values does not touch the other's. The group tree, dtypes, dictionaries,
+validity, descriptions, labels and the row selection all come across -- unlike
+take_into and compact_into, which drop the selection because their result *is*
+one.
+
+The copy constructor did this already. It is a named method as well because that
+is what a caller looks for, and because a constructor is not how the other three
+bindings say it: `take_into` and `compact_into` are reachable from all four and
+this has to be too, or \"copy the store before
+mutating it\" is a Python-only idea.
+";
+
+%feature("docstring") tttrlib::data::DataStore::set_row_mask_bits "
+See also: BitMask::assign_words -- for a loader taking the selection back off
+    disk in the form it is held in.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_range "
+Select the rows whose value in column `col` lies in [lo, hi).
+
+Evaluated in C++ over the column's own type -- a float32 column is compared as
+float32 -- and written straight into the bit-packed selection. The pattern this
+replaces is a bool array per condition, combined with numpy and then turned into
+an index array: eight times the memory for the mask, plus a second array of
+indices, plus the copy that fancy-indexing makes.
+
+Rows the column marks invalid are never selected: \"not measured\" cannot
+satisfy a range.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_expression "
+Select the rows for which a boolean expression is true.
+
+The general form of a gate, where select_range and the geometric selectors are
+fixed shapes: `\"(g-b)/(r-b) > 0.3\"` names columns and is compiled once, then
+evaluated over the store's own memory.
+
+Columns are referred to by name. Only the columns the expression names are read,
+so a gate on two columns of a forty-column store touches two. The expression is
+compiled by ExpressionEngine and evaluated a block of rows at a time, straight
+into the packed bits of the answer. An expression over float32 columns is
+evaluated in single precision -- the data's own -- so it agrees bit for bit with
+the same expression in numpy or pandas; anything else is evaluated in double,
+with each column converted as its block is read rather than widened into a copy
+first.
+
+Rows a referenced column marks invalid are never selected, the same rule
+select_range follows: \"not measured\" cannot satisfy a condition. A row past
+the end of a referenced column is treated the same way.
+
+Python's `**` may be used for exponentiation, and `&`, `|`, `~` for the
+elementwise boolean operators. A result that is not already boolean is true
+where it is not zero, as `numpy.ndarray.astype(bool)` is.
+
+There is no second evaluator behind this one: an expression the engine cannot
+compile is an error, stated, rather than an answer from a slower path that might
+disagree. A Bool or String column reads as 0/1 or as its dictionary code, the
+way Column::value_at reports it.
+
+Parameters
+----------
+* `expr` :
+    boolean expression over the column names
+* `how` :
+    how to combine the result with the current selection
+
+Exceptions
+----------
+* `std::invalid_argument` :
+    if the expression does not compile, names an unknown column, or reads an
+    Int64/UInt64 column whose values cannot be represented exactly. Python
+    callers see this as a ValueError.
+";
+
+%feature("docstring") tttrlib::data::DataStore::expression_mask "
+The rows an expression selects, without touching the selection.
+
+Shared by select_expression and count_expression so the two cannot drift apart.
+";
+
+%feature("docstring") tttrlib::data::DataStore::clear_expression_cache "
+Drop compiled expressions; anything that moves a column must call this.
+";
+
+%feature("docstring") tttrlib::data::DataStore::apply_validity "
+Clear the bit of every row a referenced column marks as not measured.
+";
+
+%feature("docstring") tttrlib::data::DataStore::count_expression "
+How many rows an expression selects, without changing the selection or
+materialising a mask.
+
+The cheapest form of the question, for a caller that only wants the count.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_equal "
+Select the rows whose value in `col` equals `value`. For categories and integer
+columns, where a range is the wrong question.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_interval "
+Select the rows whose value in `col` lies in an interval whose endpoints may
+each be open or closed.
+
+select_range is the library's own rule -- half-open, missing values dropped --
+and is unchanged. This is for reproducing a gate defined somewhere else, where
+those two decisions were made differently and changing them would change which
+points a published figure contains:
+
+*   **Closed endpoints.** Most gates a scientist draws are `lo <= v <= hi`. A
+    half-open interval quietly drops the points exactly on the upper edge, which
+    for integer-valued or binned columns is not a rounding detail but a visible
+    bite out of the population.
+*   **`invalid_selected`.** A front end that writes its gate as `(v >= lo) & (v
+    <= hi)` in numpy keeps every NaN, because both comparisons are false and the
+    point is never excluded by THIS gate -- it is left for a separate \"drop the
+    non-finite\" step to decide. Passing true reproduces that; the default
+    reproduces the library's rule.
+
+`lo` and `hi` may be infinite, which is how a one-sided gate is written. An
+infinite bound is a real comparison, not a missing value: with `hi = +inf` a
+stored `+inf` is inside a closed interval and outside an open one, exactly as
+the arithmetic says.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_finite "
+Select the rows where every listed column has a finite, valid value.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_rectangle "
+Rows inside the axis-aligned rectangle [x0, x1) x [y0, y1).
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_ellipse "
+Rows inside an ellipse centred at (cx, cy) with semi-axes (rx, ry), rotated by
+`angle` radians.
+
+The rotation is folded into two constants so the inner test is a pair of
+multiply-adds and a comparison -- no trigonometry per point.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_quadratic "
+Rows where a quadratic form about (cx, cy) is at most `threshold`.
+
+`(dx, dy) M (dx, dy)^T <= threshold` with `M = [[a, b], [b, c]]`. With `M` the
+inverse of a covariance matrix and `threshold` the square of a number of
+standard deviations, this is a Mahalanobis gate -- the ellipse drawn around a
+fitted 2-D Gaussian population.
+
+select_ellipse says the same thing in centre-radii-angle form and is what a
+drawn shape has. This says it in the form a FIT has, and the difference is not
+presentation: converting one to the other means diagonalising `M`, and a
+comparison against a boundary computed through two square roots and an
+arctangent does not agree bit for bit with one computed from the coefficients
+directly. For a gate that decides which points appear in a published population,
+reproducing the arithmetic is worth a second entry point. It also stays
+meaningful when `M` is not positive definite -- a covariance from a failed fit
+-- where the radii form has no answer at all.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_mask_rows "
+Combine a row-per-byte boolean mask into the selection.
+
+The way in for a condition the store has no primitive for. A caller can read the
+one or two columns it needs as zero-copy views, decide in whatever language it
+is written in, and combine the answer here -- rather than taking the selection
+out, combining outside, and putting a whole new one back, which is where a
+second representation of the selection starts.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_polygon "
+Rows inside a polygon, by the crossing-number rule.
+
+A lasso has a hundred vertices and the test is O(vertices) per point, so the
+bounding box is checked first: a drawn region covers a small part of the plane,
+most points fail four comparisons and never touch the edge loop, and that is the
+difference between this being usable and not.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_mask_image "
+Rows whose (x, y) falls on a set pixel of a painted mask.
+
+`image` is `ny` rows of `nx` bytes -- row-major, y varying slowest -- covering
+[x0, x1) x [y0, y1). The parameter order says so: a 2-D numpy array binds its
+first dimension to the first length, and that dimension is the row count. Naming
+the row count `nx` and then indexing `iy * nx + ix` transposes every non-square
+mask, silently and only for non-square masks, which is exactly the bug this
+order exists to prevent.
+
+One multiply-add and a load per point, whatever the shape painted -- which is
+why an arbitrary drawing is no more expensive than a rectangle.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_all "
+Everything selected.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_none "
+Nothing selected.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_all_recursive "
+Ungate this store and every group under it.
+
+A selection does NOT propagate down a tree: groups have different row counts, so
+a mask over one of them means nothing over another. Clearing every gate at once
+is the exception, because it is the one tree-wide operation callers actually
+want -- \"show me all of it again\" -- and it is well defined whatever the row
+counts are.
+
+This is the one that also frees the masks, select_all() being a clear rather
+than a fill.
+";
+
+%feature("docstring") tttrlib::data::DataStore::select_none_recursive "
+See also: select_all_recursive. Selects nothing, everywhere; keeps the masks.
+";
+
+%feature("docstring") tttrlib::data::DataStore::invert_selection "
+Flip the selection.
+
+Every row flips, including rows whose coordinates a region could not be
+evaluated on because a column marks them missing. That is what \"flip\" means
+and it is the only thing a mask operation can mean, but it is usually not what a
+caller inverting a REGION wants: a point whose position is unknown cannot be
+shown to be outside a shape any more than inside it. Express that as
+`select_finite({x, y})` followed by the region with Combine::AndNot, which keeps
+the missing rows out under both polarities.
+";
+
+%feature("docstring") tttrlib::data::DataStore::n_groups "
+Direct children only.
+";
+
+%feature("docstring") tttrlib::data::DataStore::clear_groups "
+Drop every group, and everything under them. Invalidates any handle into the
+tree; the store's own columns are untouched.
+";
+
+%feature("docstring") tttrlib::data::DataStore::group "
+The group at `path`.
+
+A borrowed reference into the tree, owned by the root. It survives any number of
+later add_group calls and the removal of unrelated siblings; what invalidates it
+is removing it, or an ancestor.
+
+note: A group has no registry identity -- `id()` is 0 and it never appears in
+    the live-store listing. The root's entry reports the whole tree.
+
+Exceptions
+----------
+* `std::invalid_argument` :
+    if there is no such group.
+";
+
+%feature("docstring") tttrlib::data::DataStore::add_group "
+Add an empty group as a direct child.
+
+Parameters
+----------
+* `name` :
+    a name, not a path -- a separator in it throws, because add_group(\"a/b\")
+    reads as \"make b inside a\" and does not.
+
+Exceptions
+----------
+* `std::invalid_argument` :
+    if a group of that name is already there. Replacing one is remove_group then
+    add_group, said out loud.
+";
+
+%feature("docstring") tttrlib::data::DataStore::ensure_group "
+The group at `path`, creating it and any intermediate it needs. Idempotent:
+calling it twice gives the same group, not two.
+";
+
+%feature("docstring") tttrlib::data::DataStore::remove_group "
+False when there was no such group. Handles into the removed subtree die with
+it; handles to anything else survive.
+";
+
+%feature("docstring") tttrlib::data::DataStore::group_names "
+Direct children, in the order they were added. Not alphabetical: insertion order
+is what a round trip has to preserve.
+";
+
+%feature("docstring") tttrlib::data::DataStore::group_paths "
+Every descendant, depth first and parent before child, so every intermediate
+appears before anything under it.
+";
+
+%feature("docstring") tttrlib::data::DataStore::nbytes "
+Total bytes held, by this store and every group under it.
+
+Columns and row masks only -- not the group names, not the container -- so the
+total stays exactly the sum of the per-column figures that memory_report()
+lists. A subtotal that counted anything else would make the two disagree.
+
+**Warning**: Called by DataStoreRegistry::list() and total_bytes() while they
+    hold a non-recursive mutex. Nothing this reaches -- including the recursion
+    into groups -- may touch the registry, or the first data_store_report()
+    deadlocks. Groups are unregistered, which is what makes that safe.
+";
+
 %feature("docstring") pto::DataStoreInfo "
+What one live store is, for the registry.
+";
+
+%feature("docstring") tttrlib::data::DataStoreInfo "
 What one live store is, for the registry.
 ";
 
@@ -6091,6 +6904,39 @@ Snapshot of what is live. Defined after DataStore, which it inspects.
 ";
 
 %feature("docstring") pto::DataStoreRegistry::size "
+Number of live stores.
+";
+
+%feature("docstring") tttrlib::data::DataStoreRegistry "
+Every store currently alive in the process.
+
+A session accumulates these without meaning to: a photon stream is one, the
+bursts extracted from it are another, an SMLM localisation table a third, and
+each is potentially most of the memory in the process. Without somewhere to
+look, \"why is this using 12 GB\" has no answer short of a profiler.
+
+Stores register themselves and deregister on destruction, so the list is always
+what is actually there rather than what someone remembered to record. It holds
+raw pointers deliberately -- a registry that kept the stores alive would be the
+leak it exists to diagnose.
+";
+
+%feature("docstring") tttrlib::data::DataStoreRegistry::instance "
+The one registry in the process.
+
+Defined in DataStore.cpp, NOT inline here. A function-local static in an inline
+function is merged across translation units only when the symbol is exported,
+and the Python extension is built with hidden visibility -- so core and the
+extension each got their own registry, and a store created through one was
+invisible to a listing taken through the other. It looked exactly like the
+registration not happening.
+";
+
+%feature("docstring") tttrlib::data::DataStoreRegistry::list "
+Snapshot of what is live. Defined after DataStore, which it inspects.
+";
+
+%feature("docstring") tttrlib::data::DataStoreRegistry::size "
 Number of live stores.
 ";
 
@@ -7319,6 +8165,18 @@ Only reachable through Column::resize_uninitialized, which says what it does.
 Column::resize still zeroes, because a general table should.
 ";
 
+%feature("docstring") tttrlib::data::DefaultInitAllocator "
+An allocator whose vectors do not zero what they are about to overwrite.
+
+`std::vector<T>::resize` value-initialises, so growing a buffer for a reader
+that is about to write every element writes it twice: once with zeros and once
+with the data. On a 28-million-event file that is 458 MB of pointless stores,
+and it is exactly what the malloc this replaced did not do.
+
+Only reachable through Column::resize_uninitialized, which says what it does.
+Column::resize still zeroes, because a general table should.
+";
+
 %feature("docstring") tttrlib::cli::DetectorDef "
 One named detector inside a setup.
 ";
@@ -7407,6 +8265,10 @@ With E = F_da/(F_da + gamma F_dd): d_gamma = |E(1-E)/gamma| sigma_gamma, d_alpha
 One element of the file as File::elements reports it.
 ";
 
+%feature("docstring") tttrlib::io::Element "
+One element of the file as File::elements reports it.
+";
+
 %feature("docstring") pto::Encoding "
 An object encoding split at its codec suffix.
 
@@ -7454,6 +8316,15 @@ State dict, `kind` plus the distribution parameters.
 ";
 
 %feature("docstring") pto::ExprColumn "
+One input column, as a pointer and a type.
+
+The engine reads the caller's memory in place; nothing is copied into it and
+nothing is widened ahead of time. A column whose is_vector is false is a single
+value at data that broadcasts over every row, which is how a fit parameter
+enters an equation without becoming an array.
+";
+
+%feature("docstring") tttrlib::data::ExprColumn "
 One input column, as a pointer and a type.
 
 The engine reads the caller's memory in place; nothing is copied into it and
@@ -7586,6 +8457,145 @@ the same expression in the engine's spelling
 ";
 
 %feature("docstring") pto::ExpressionEngine::free_variables "
+The free names of an already-normalised expression.
+
+Parameters
+----------
+* `s` :
+    an expression, after normalise
+
+Returns
+-------
+the names, deduplicated, in first-appearance order
+
+Exposed for the same reason as normalise: a caller that resolves columns before
+compiling needs exactly this list.
+";
+
+%feature("docstring") tttrlib::data::ExpressionEngine "
+An expression compiled to a block-vectorised program.
+
+Compile once, evaluate many times. The compiled form carries no per-call state,
+so the same engine may be evaluated over different row counts and different
+buffers without reparsing. Scratch buffers are kept between calls -- allocating
+the block stack per call was measured to be most of the cost for the few-
+hundred-point curves a fit evaluates -- which makes one engine instance **not**
+safe to evaluate from two threads at once.
+
+See also: DataStore::select_expression, which is this engine's first caller.
+";
+
+%feature("docstring") tttrlib::data::ExpressionEngine::compile "
+Compile an expression, or report that this evaluator cannot.
+
+Parameters
+----------
+* `expression` :
+    the expression, in the Python spelling a query is written in
+
+Returns
+-------
+true when a program was produced; false when the expression is malformed, names
+a function this evaluator does not implement, or nests deeper than the block
+stack allows. Nothing is thrown: a caller that has a fallback wants an answer,
+not an exception.
+
+On false the engine is left empty, and ready answers false.
+";
+
+%feature("docstring") tttrlib::data::ExpressionEngine::expression "
+The expression as it was handed to compile.
+";
+
+%feature("docstring") tttrlib::data::ExpressionEngine::variables "
+The free names of the expression, in first-appearance order.
+
+These are the columns compute_mask and compute_values expect, in the order they
+expect them. Names the engine resolves itself -- `pi`, `e`, and every function
+it implements -- are not among them.
+";
+
+%feature("docstring") tttrlib::data::ExpressionEngine::ready "
+Whether a program is compiled and can be evaluated.
+";
+
+%feature("docstring") tttrlib::data::ExpressionEngine::program_size "
+How many instructions the compiled program holds. For tests that pin what the
+folder and the subexpression pass actually did.
+";
+
+%feature("docstring") tttrlib::data::ExpressionEngine::cache_slots "
+How many block-sized slots the shared-subexpression cache asked for.
+";
+
+%feature("docstring") tttrlib::data::ExpressionEngine::compute_mask "
+Evaluate as a gate, writing one bit per row.
+
+Parameters
+----------
+* `columns` :
+    one per name in variables, in that order
+* `n_rows` :
+    how many rows to evaluate
+* `words` :
+    destination, `(n_rows + 63) / 64` words, bit *i* of word *i/64* being row
+    *i*. Every word written is overwritten whole, and bits past `n_rows` in the
+    final word are cleared.
+
+The answer to a gate is a bit, and returning it as an array of doubles costs
+eight bytes a row to say one. The block loop already carries its booleans as one
+byte per row, so only the block's closing store differs from compute_values: the
+bytes are packed into words as the block finishes, and no full-length
+intermediate exists at any point.
+
+A result that is not already boolean -- `\"g\"`, or `\"g*2\"` -- is taken as
+true where it is not zero, which is numpy's cast to bool.
+
+Exceptions
+----------
+* `std::domain_error` :
+    if no program is compiled, or if `columns` is not one per variable.
+";
+
+%feature("docstring") tttrlib::data::ExpressionEngine::compute_values "
+Evaluate as a curve, writing one double per row.
+
+Parameters
+----------
+* `columns` :
+    one per name in variables, in that order
+* `n_rows` :
+    how many rows to evaluate
+* `out` :
+    destination, `n_rows` doubles
+
+The arithmetic itself is done in whatever type the columns are -- float32
+columns are evaluated in float32 -- and only the result is written as a double.
+
+Exceptions
+----------
+* `std::domain_error` :
+    if no program is compiled, or if `columns` is not one per variable.
+";
+
+%feature("docstring") tttrlib::data::ExpressionEngine::normalise "
+Rewrite the Python and pandas spellings into the engine's own.
+
+`**` becomes `^`, and `&`, `|`, `~` become `and`, `or`, `not`. Exposed because a
+caller with a second evaluator behind this one has to hand it the same string,
+and the two must not drift.
+
+Parameters
+----------
+* `s` :
+    the expression as the user wrote it
+
+Returns
+-------
+the same expression in the engine's spelling
+";
+
+%feature("docstring") tttrlib::data::ExpressionEngine::free_variables "
 The free names of an already-normalised expression.
 
 Parameters
@@ -10782,7 +11792,7 @@ in the byte order of this machine, column by column. Their number must fit the
 dimensions of the node: elements x bytes per value for numbers, at least that
 for text in UTF-8 or UTF-16; another number raises an error. In Python the call
 takes the node index and one numpy array of uint8, for example
-values.astype('f8).ravel(order='F').view('u1')` for a node with the real type
+`values.astype('f8').ravel(order='F').view('u1')` for a node with the real type
 double.
 
 Parameters
@@ -11087,6 +12097,22 @@ nested class does not reach three of the four bindings, so it would have been an
 opaque pointer everywhere but C++.
 ";
 
+%feature("docstring") tttrlib::data::NaRange "
+A run of rows that were never measured, and why.
+
+The form a concat leaves behind: a column absent from one of twenty files is
+missing for that file's whole contribution, which is one contiguous run, so a
+bit per row would store a million copies of one fact. Half-open, `[first,
+last)`.
+
+`why` is the part a bit cannot carry. \"Not measured because that file did not
+have this column\" is information; a zero bit is the absence of it.
+
+At namespace scope rather than inside Column, where it belongs by meaning: a
+nested class does not reach three of the four bindings, so it would have been an
+opaque pointer everywhere but C++.
+";
+
 %feature("docstring") NormalPrior "
 Gaussian $\\mathcal{N}(\\mu, \\sigma^2)$ — the Tikhonov/ridge prior.
 ";
@@ -11139,11 +12165,11 @@ par: Matrix index convention
     `s1s2` input of get_1dhistogram() -- is stored row-major with
 
         M[ch1 * (Nmax + 1) + ch2] == p(S1 == ch1, S2 == ch2)
-     so the ROW index is channel 1 (green in a FRET experiment) and the COLUMN
-    index is channel 2 (red). Feeding a transposed matrix in still runs and
-    still produces a plausible-looking histogram -- it simply mirrors the
-    projected axis (E <-> 1 - E), which is why the convention is spelled out
-    here rather than left implicit.
+
+so the ROW index is channel 1 (green in a FRET experiment) and the COLUMN index
+is channel 2 (red). Feeding a transposed matrix in still runs and still produces
+a plausible-looking histogram -- it simply mirrors the projected axis (E <-> 1 -
+E), which is why the convention is spelled out here rather than left implicit.
 ";
 
 %feature("docstring") Pda::evaluate "
@@ -11667,8 +12693,7 @@ molecule with fixed transfer efficiencies the signal photons partition
 multinomially, and each channel additionally collects uncorrelated Poisson
 background:
 
-\\[
-  L(F \\mid p, B) = \\sum_{b \\le F} \\Big[\\prod_c \\mathrm{Pois}(b_c;
+\\[  L(F \\mid p, B) = \\sum_{b \\le F} \\Big[\\prod_c \\mathrm{Pois}(b_c;
 B_c)\\Big]
                    P(n)\\, \\mathrm{Multinom}(F - b;\\, p),
   \\qquad n = N - \\textstyle\\sum_c b_c .
@@ -11881,7 +12906,8 @@ S_p(a, b) / Z_S
     F_VV = IRF_VV (x) [exp(-k1 t) + r0 (2 - 3 l1) exp(-k2 t)]
     F_VH = IRF_VH (x) [exp(-k1 t) - r0 (1 - 3 l2) exp(-k2 t)] / G
     k1 = 1 / tau,  k2 = 1 / tau + 1 / rho
- — DecayFit23's convention. `(x)` is the exact convolution of the IRF taken as
+
+— DecayFit23's convention. `(x)` is the exact convolution of the IRF taken as
 piecewise constant per bin with the periodically summed exponential (period
 `T`). `F(a, b)` is a mass over the interval and `Z_F` the mass over both
 windows, so the model is normalised over the fit window. `B` is the background
@@ -12452,6 +13478,10 @@ The following represents the readable ASCII file header portion in a HT3 file.
 One thing File::verify found.
 ";
 
+%feature("docstring") tttrlib::io::Problem "
+One thing File::verify found.
+";
+
 %feature("docstring") ProductPrior "
 Product of independent priors on the same parameter.
 
@@ -12562,7 +13592,7 @@ Parameters
 ";
 
 %feature("docstring") ProgressMonitor::start "
-Start monitoring (resets counters and timer)
+Start monitoring (resets counters and timer).
 ";
 
 %feature("docstring") ProgressMonitor::update "
@@ -12603,7 +13633,7 @@ Progress as percentage (0.0 to 100.0)
 ";
 
 %feature("docstring") ProgressMonitor::get_rate "
-Get processing rate (items per second)
+Get processing rate (items per second).
 
 Returns
 -------
@@ -12685,6 +13715,11 @@ A note somebody wrote down. Prose for people, as against PtoTag, which is values
 for programs.
 ";
 
+%feature("docstring") tttrlib::io::PtoAnnotation "
+A note somebody wrote down. Prose for people, as against PtoTag, which is values
+for programs.
+";
+
 %feature("docstring") pto::PtoCue "
 One entry of a cue table: where an event ordinal sits in a payload.
 
@@ -12693,7 +13728,21 @@ wrong answer, which is why a reader seeks to the nearest cue *at or before* what
 it wants and decodes forward from there.
 ";
 
+%feature("docstring") tttrlib::io::PtoCue "
+One entry of a cue table: where an event ordinal sits in a payload.
+
+Advisory, always. A cue that is wrong must cost a slower decode and never a
+wrong answer, which is why a reader seeks to the nearest cue *at or before* what
+it wants and decodes forward from there.
+";
+
 %feature("docstring") pto::PtoExtent "
+A run of free space inside the file.
+
+See also: File::free_extents.
+";
+
+%feature("docstring") tttrlib::io::PtoExtent "
 A run of free space inside the file.
 
 See also: File::free_extents.
@@ -12842,7 +13891,20 @@ it, and what to call it when it leaves again.
 See also: pto_classify_path.
 ";
 
+%feature("docstring") tttrlib::io::PtoFileType "
+What a file on disk would become inside a container.
+
+The three things an object needs before its bytes: what it is for, how to decode
+it, and what to call it when it leaves again.
+
+See also: pto_classify_path.
+";
+
 %feature("docstring") pto::PtoObject "
+What the container knows about one payload without decoding it.
+";
+
+%feature("docstring") tttrlib::io::PtoObject "
 What the container knows about one payload without decoding it.
 ";
 
@@ -12908,6 +13970,18 @@ The store took `n` bytes; returns the object's uid, or 0.
 ";
 
 %feature("docstring") pto::PtoTag "
+One piece of typed metadata, and what it is about.
+
+par: What PTO guarantees, and what it does not
+    A tag names its subject with target, and may name another object as its
+    value with PtoType::UID. That is a labelled edge, and it is the whole of
+    what the container provides. PTO does not define `derived_from`, does not
+    check that a referenced UID exists, and does not detect cycles: applications
+    disagree about all three, and a container that picks a winner is wrong for
+    everyone else.
+";
+
+%feature("docstring") tttrlib::io::PtoTag "
 One piece of typed metadata, and what it is about.
 
 par: What PTO guarantees, and what it does not
@@ -16855,7 +17929,7 @@ Parameters
     Number of events.
 * `fold` :
     Slot layout. A default-constructed (invalid) fold means two equal slots
-    starting at phase 0 of get_alternation_period, the layout of a 50/50 duty
+    starting at phase 0 of ::get_alternation_period, the layout of a 50/50 duty
     cycle whose windows do not straddle half a period; pass
     AlternationFold::from_windows with the excitation windows when they are
     known.
@@ -16869,8 +17943,9 @@ Parameters
 Exceptions
 ----------
 * `std::invalid_argument` :
-    when no period is known (default fold and get_alternation_period is 0, or it
-    is odd), or a micro time is outside [0, period) with phase_from_micro_time.
+    when no period is known (default fold and ::get_alternation_period is 0, or
+    it is odd), or a micro time is outside [0, period) with
+    phase_from_micro_time.
 ";
 
 %feature("docstring") TTTR::append_event "
@@ -18693,7 +19768,7 @@ of micro time channels.
 ";
 
 %feature("docstring") TTTRHeader::get_macro_time_resolution "
-Resolution for the macro time in seconds (e.g. 2.5e-8 for a 40 MHz sync)
+Resolution for the macro time in seconds (e.g. 2.5e-8 for a 40 MHz sync).
 ";
 
 %feature("docstring") TTTRHeader::get_micro_time_resolution "
@@ -18703,7 +19778,7 @@ MeasDesc_Resolution); -1 if the header has no such tag
 
 %feature("docstring") TTTRHeader::set_micro_time_resolution "
 Set the micro time resolution in seconds (the value of the tag
-MeasDesc_Resolution)
+MeasDesc_Resolution).
 ";
 
 %feature("docstring") TTTRHeader::set_macro_time_resolution "
@@ -20287,11 +21362,11 @@ class only *computes* the feature; selecting bursts on the values happens
 downstream.
 
 Kernel density (eq. 4) at photon i of stream X from stream Y: $ KDE^Y_{X_i} =
-\\sum_j \\exp(-|t_{X_i} - t_{Y_j}|/\\tau) $ (LAPLACE, the paper's kernel, 5 tau
-cut-off; GAUSSIAN is the FRETBursts smooth variant, 3 tau cut-off). No-bias KDE
-(eq. 5): the self term removed and scaled, $ nbKDE^X_{X_i} = (1 +
-2/N_X)(KDE^X_{X_i} - 1) $, N_X the photons of X in the burst (Laplace only; the
-Gaussian variant uses the raw KDE).
+\\sum_j \\exp(-|t_{X_i} - t_{Y_j}|/\\tau) $ (::LAPLACE, the paper's kernel, 5
+tau cut-off; ::GAUSSIAN is a smooth variant, 3 tau cut-off). No-bias KDE (eq.
+5): the self term removed and scaled, $ nbKDE^X_{X_i} = (1 + 2/N_X)(KDE^X_{X_i}
+- 1) $, N_X the photons of X in the burst (Laplace only; the Gaussian variant
+uses the raw KDE).
 
 *   **FRET-2CDE** flags fluctuating FRET efficiency (eqs. 6-8): $ (E)_D =
     \\frac{1}{N_D}\\sum_{i \\in D} \\frac{KDE^A_{D_i}}{KDE^A_{D_i} +
@@ -20310,24 +21385,17 @@ Gaussian variant uses the raw KDE).
     KDE). Streams: **all detectors under donor excitation** (DexDem + DexAem)
     and **acceptor detector(s) under acceptor excitation** (AexAem). The streams
     must be separated by excitation -- PIE micro-time windows or µs-ALEX
-    alternation phases (set_alternation); two ungated detectors (green vs red)
-    are not, and compute refuses them: that compares donor- vs acceptor-detector
-    photons, which is FRET-2CDE's question, and reads FRET dynamics as
+    alternation phases (::set_alternation); two ungated detectors (green vs red)
+    are not, and ::compute refuses them: that compares donor- vs acceptor-
+    detector photons, which is FRET-2CDE's question, and reads FRET dynamics as
     \"blinking\".
 
-Audit (2026-10-29) against the paper's equations as quoted by the FRETBursts
-2CDE notebook (junk/FRETBursts): kernel, nbKDE, (E)_D, (1-E)_A, the 110 offset
-of FRET-2CDE and the BR normalisations (BR_Dex over N_Aex, BR_Aex over N_Dex)
-agree; ALEX-2CDE uses \"+\" (sign fixed 2026-09, 04d83cd29). The notebook's
-markdown prints the ALEX offset as 110, its code as 100; this port uses 100
-(constant ratio -> 0), so ALEX-2CDE is ~10 lower than a \"110\" reading. What
-was wrong was the streams, not the formulas: nothing enforced excitation
-separation for ALEX-2CDE.
+The offset of ALEX-2CDE is 100: a constant ratio gives 0. Some descriptions use
+110; their values are 10 higher.
 
-KDEs are computed on the full photon stream (no burst-edge artefacts) with an
-ascending-index two-pointer sliding window (FRETBursts bit-exact), then sliced
-per burst. Both the global KDE and the per-burst reduction are parallelised (see
-tttrlib::BurstFeature).
+KDEs are computed on the full photon stream (no burst-edge artefacts), then
+sliced per burst. Both the global KDE and the per-burst reduction are
+parallelised (see tttrlib::BurstFeature).
 
 Usage: `TwoCDE(tttr)`; FRET-2CDE: `set_donor(channels, prompt)` +
 `set_acceptor(channels, prompt)`; ALEX-2CDE (PIE):
@@ -20343,30 +21411,30 @@ empty in the burst). Example: `examples/single_molecule/plot_two_cde.py`.
 %feature("docstring") tttrlib::TwoCDE::set_donor "
 FRET-2CDE donor stream: donor detector(s) under donor excitation (DexDem).
 `micro_time_ranges`: inclusive PIE windows; `macro_phase_ranges`: µs-ALEX phase
-windows [start, stop) in macro ticks (needs set_alternation).
+windows [start, stop) in macro ticks (needs ::set_alternation).
 ";
 
 %feature("docstring") tttrlib::TwoCDE::set_acceptor "
 FRET-2CDE acceptor stream: acceptor detector(s) under donor excitation (DexAem).
 `micro_time_ranges`: inclusive PIE windows; `macro_phase_ranges`: µs-ALEX phase
-windows [start, stop) in macro ticks (needs set_alternation).
+windows [start, stop) in macro ticks (needs ::set_alternation).
 ";
 
 %feature("docstring") tttrlib::TwoCDE::set_donor_excitation "
 ALEX-2CDE donor-excitation stream: every detector under donor excitation (DexDem
 + DexAem). `micro_time_ranges`: inclusive PIE windows; `macro_phase_ranges`: µs-
-ALEX phase windows [start, stop) in macro ticks (needs set_alternation).
+ALEX phase windows [start, stop) in macro ticks (needs ::set_alternation).
 ";
 
 %feature("docstring") tttrlib::TwoCDE::set_acceptor_excitation "
 ALEX-2CDE acceptor-excitation stream: acceptor detector(s) under acceptor
 excitation (AexAem). `micro_time_ranges`: inclusive PIE windows;
 `macro_phase_ranges`: µs-ALEX phase windows [start, stop) in macro ticks (needs
-set_alternation).
+::set_alternation).
 ";
 
 %feature("docstring") tttrlib::TwoCDE::compute "
-Compute the per-burst 2CDE feature value into get_result.
+Compute the per-burst 2CDE feature value into ::get_result.
 
 Parameters
 ----------
@@ -20377,17 +21445,17 @@ Parameters
     Kernel time constant in **seconds** (converted to macro-time ticks via the
     header resolution).
 * `variant` :
-    FRET_2CDE or ALEX_2CDE.
+    ::FRET_2CDE or ::ALEX_2CDE.
 * `kernel` :
-    LAPLACE (Tomov original) or GAUSSIAN (smooth variant).
+    ::LAPLACE (Tomov original) or ::GAUSSIAN (smooth variant).
 
 Bursts lacking photons in a required stream yield NaN.
 
 Exceptions
 ----------
 * `std::invalid_argument` :
-    for ALEX_2CDE when the donor- and acceptor-excitation streams are not
-    separated by excitation (see excitation_separated).
+    for ::ALEX_2CDE when the donor- and acceptor-excitation streams are not
+    separated by excitation (see ::excitation_separated).
 ";
 
 %feature("docstring") tttrlib::TwoCDE::compute "
@@ -20402,7 +21470,7 @@ that do not overlap. Detector channels alone do not separate excitation.
 ";
 
 %feature("docstring") tttrlib::TwoCDE::get_two_cde "
-Per-burst 2CDE value (alias of get_result).
+Per-burst 2CDE value (alias of ::get_result).
 ";
 
 %feature("docstring") UniformPrior "
@@ -21883,9 +22951,10 @@ reconstructs without ever forming that rectangle. It is the list-mode form of
 the same maximum-likelihood iteration:
 
     f <- f / s * sum_i h(u_i - x) / (sum_x' h(u_i - x') f(x'))
- where `u_i` is the i-th photon's position and `s` the sensitivity, which is
-what keeps the borders -- where part of the PSF falls outside the frame -- from
-being driven up to compensate for photons that were never detectable.
+
+where `u_i` is the i-th photon's position and `s` the sensitivity, which is what
+keeps the borders -- where part of the PSF falls outside the frame -- from being
+driven up to compensate for photons that were never detectable.
 
 Parameters
 ----------
@@ -22586,14 +23655,14 @@ x, length n, x >= 0.
 
 %feature("docstring") tttrlib::bitops::poisson_score "
 tttrlib::poisson_score
-grad = J w (y/m - 1)`and`A = J' W J` for a Poisson likelihood.
+`grad = J' w (y/m - 1)` and `A = J' W J` for a Poisson likelihood.
 
 For `log L = sum_b w_b [ y_b log m_b - m_b ]` with `m = m(theta)`, the gradient
-is J w (y/m - 1)`and the two standard curvature matrices differ only in`W`: the
-EXPECTED information puts`w/m`there and the OBSERVED one `w y / m^2`. They agree
-in expectation because`E[y] = m`, and the choice between them is Fisher scoring
-against Newton-Raphson (McCullagh & Nelder, *Generalized Linear Models*, 2nd
-ed., 2.5).
+is `J' w (y/m - 1)` and the two standard curvature matrices differ only in `W`:
+the EXPECTED information puts `w/m` there and the OBSERVED one `w y / m^2`. They
+agree in expectation because `E[y] = m`, and the choice between them is Fisher
+scoring against Newton-Raphson (McCullagh & Nelder, *Generalized Linear Models*,
+2nd ed., 2.5).
 
 **Neither is an approximation to the objective.** The mode is where the gradient
 vanishes either way; the choice only changes how fast the iteration walks there,
@@ -22625,9 +23694,9 @@ parameters each: a donor-only histogram does not see the distance distribution,
 a reference dye not the donor spectrum. Rows `[k * block_bins, (k + 1) *
 block_bins)` are then accumulated on `block_columns[k]` only (sorted, unique),
 which is where the work is: on the CBM56 global fit (136 parameters, 6 x 488
-bins) half of J W J`. The arithmetic per entry
-is`poisson_score`'s;`grad`and`A`are the same up to rounding.`parallel_for(n,
-body)`runs`body(k)` for the blocks; pass a serial loop, or a pool.
+bins) half of `J' W J`. The arithmetic per entry is `poisson_score`'s; `grad`
+and `A` are the same up to rounding. `parallel_for(n, body)` runs `body(k)` for
+the blocks; pass a serial loop, or a pool.
 ";
 
 %feature("docstring") tttrlib::bitops::poisson_deviance "
@@ -22655,7 +23724,7 @@ the deviance, unlike `(y - m)/sqrt(y)`.
 
 %feature("docstring") tttrlib::bitops::zmatmul "
 tttrlib::zmatmul
-C = A * B (all n*n, row-major complex)
+C = A * B (all n*n, row-major complex).
 ";
 
 %feature("docstring") tttrlib::bitops::zmatvec "
@@ -23230,11 +24299,10 @@ unknown.
 tttrlib::log_gamma_p
 Natural log of the regularized lower incomplete gamma $P(a, x)$.
 
-Numerical Recipes §6.2: the ascending series converges quickly for $x < a+1$,
-the Lentz continued fraction for $Q = 1 - P$ elsewhere. Both are evaluated so
-that the huge prefactor $e^{-x + a\\ln x - \\ln\\Gamma(a)}$ stays in the
-exponent and never materializes as a number — which is the whole point of
-returning a log.
+For $x < a+1$ the power series $P = e^{-x}x^a/\\Gamma(a)\\,\\sum_n
+x^n/(a(a+1)\\cdots(a+n))$ (DLMF 8.7.1), above it Legendre's continued fraction
+of $Q = 1-P$ (DLMF 8.9.2) summed by Steed's method. The factor in front is kept
+as a logarithm, so that nothing underflows far out in the tail.
 
 Parameters
 ----------
@@ -23318,8 +24386,7 @@ poisson_significance() this propagates the statistical error of the *measured*
 background, so it does not overstate a detection when the baseline itself is
 noisy.
 
-\\[
-  S = \\sqrt{2}\\left\\{ N_\\mathrm{on}\\ln\\left[\\frac{1+\\alpha}{\\alpha}
+\\[  S = \\sqrt{2}\\left\\{ N_\\mathrm{on}\\ln\\left[\\frac{1+\\alpha}{\\alpha}
       \\frac{N_\\mathrm{on}}{N_\\mathrm{on}+N_\\mathrm{off}}\\right]
     + N_\\mathrm{off}\\ln\\left[(1+\\alpha)
 \\frac{N_\\mathrm{off}}{N_\\mathrm{on}+N_\\mathrm{off}}\\right]\\right\\}^{1/2}
@@ -23336,7 +24403,7 @@ Parameters
 
 Returns
 -------
-significance in sigma, signed by $N_\\mathrm{on} - \\alpha
+significance in sigma, signed by  $N_\\mathrm{on} - \\alpha
         N_\\mathrm{off}$ so a deficit comes back negative.
 
 See also: Li, T.-P. & Ma, Y.-Q. (1983), ApJ 272, 317, eq. (17).
@@ -23502,7 +24569,8 @@ For donor i and each of its requested acceptors j
 
     F_ij = (I_ij - Bg_ij) - alpha_ij (I_ii - Bg_ii) - delta_ij (I_jj - Bg_jj)
     E_ij = (F_ij / gamma_ij) / (F_ii + sum_k F_ik / gamma_ik)
- so a donor quenched by several acceptors yields each pairwise E exactly; a
+
+so a donor quenched by several acceptors yields each pairwise E exactly; a
 single acceptor reduces to `corrected_es`. E is 0 where the budget is 0.
 
 Parameters
@@ -25102,6 +26170,54 @@ reaching the histogram: the axis bins the integer codes, and the labels come
 back from the dictionary for the tick marks.
 ";
 
+%feature("docstring") tttrlib::data::is_floating "
+Whether a column type can hold a NaN or an infinity at all.
+";
+
+%feature("docstring") tttrlib::data::column_type_name "
+The dtype's name, as the bindings spell it. For error messages that have to say
+which two types would not combine.
+";
+
+%feature("docstring") tttrlib::data::column_type_size "
+Bytes per element of a stored column, for reporting memory use.
+";
+
+%feature("docstring") tttrlib::data::metadata_to_msgpack "
+The msgpack encoding of a column description held as JSON text.
+
+Storage, not API: Column::metadata keeps a text face because a string crosses
+four bindings with no typemap and is what a human reads in a debugger. This is
+what a *file* holds, for four reasons -- types survive (JSON has one number
+type, so an integer row index comes back as a double), binary values need no
+base64, the description is parsed on every open whether or not anyone looks at
+it, and it is about a quarter smaller.
+
+Empty in, empty out: a column with no description costs one length prefix.
+
+Exceptions
+----------
+* `std::invalid_argument` :
+    if the text does not parse, matching Column::set_metadata rather than
+    silently storing nothing.
+";
+
+%feature("docstring") tttrlib::data::metadata_from_msgpack "
+JSON text from what metadata_to_msgpack wrote.
+
+Returns `\"\"` for a byte range that is not msgpack. A corrupt description is
+not a reason to refuse the column -- the values are still exactly what was
+measured, and losing the units is the smaller loss.
+";
+
+%feature("docstring") tttrlib::data::live_data_stores "
+Every store currently alive, largest first.
+";
+
+%feature("docstring") tttrlib::data::live_data_store_bytes "
+Total bytes held by every live store.
+";
+
 %feature("docstring") tttrlib::drift_estimator::detail::estimate_shift "
 tttrlib::drift_estimator::estimate_shift
 Estimate the translation between `ref` and `img` (both `rows x cols`, same
@@ -26054,6 +27170,274 @@ Whether the spec names a readable table, and that group in it. Silent on any
 input, including files that are not tables: probing is a normal thing to do.
 ";
 
+%feature("docstring") tttrlib::io::element_name "
+The name of a known element id, or \"\" -- for tools that print a tree.
+";
+
+%feature("docstring") tttrlib::io::classify_by_extension "
+What a name alone says a file is.
+
+A table of extensions: `csv` is a `table`, `png` an `image`, `pdf` an
+`attachment` with its media type, and anything the table does not know is an
+`attachment` encoded `raw` -- carried, named, and left alone. Nothing here opens
+the file. File::classify is the hook an application overrides to look at the
+bytes as well.
+";
+
+%feature("docstring") tttrlib::io::pto_add_store "
+Add a DataStore as an object, encoded as `dstore`.
+
+Serialised straight into the container with no intermediate copy and no
+temporary file, so a photon stream of any size costs its own bytes and nothing
+more.
+
+Parameters
+----------
+* `reserve` :
+    extra bytes for a later in-place File::update.
+
+Returns
+-------
+the new object's UID, or 0.
+";
+
+%feature("docstring") tttrlib::io::pto_update_store "
+Replace a `dstore` object's payload from a store, in place where it fits.
+";
+
+%feature("docstring") tttrlib::io::pto_mark_sidecar "
+Record that `uid` accompanies `primary`.
+
+See also: kPtoSidecarTag.
+";
+
+%feature("docstring") tttrlib::io::pto_read_store "
+Read a `dstore` object back.
+
+Exceptions
+----------
+* `std::runtime_error` :
+    if it is not one.
+";
+
+%feature("docstring") tttrlib::io::pto_store_region "
+Where a `dstore` object's payload lies, ready to be read.
+
+The seam between the container and the `.dstore` reader, made namable: a caller
+with its own reason to reach a store hands the returned `offset` and `size` to
+any of the region-taking read_store_into overloads. Everything below is this
+plus one call.
+
+Exceptions
+----------
+* `std::runtime_error` :
+    if there is no such object, or it is not a store.
+";
+
+%feature("docstring") tttrlib::io::pto_store_columns "
+An embedded store's column names, without reading a single column. Empty if the
+object is not a `dstore`.
+";
+
+%feature("docstring") tttrlib::io::pto_store_groups "
+An embedded store's group paths, without reading any data.
+";
+
+%feature("docstring") tttrlib::io::pto_bundle_files "
+Bundle files and directories into an open container, one object each.
+
+The way a measurement scattered over a directory becomes one file: the
+instrument file, its settings sidecar, the analysis that produced the burst
+table, the protocol PDF and the note somebody left. Each keeps its name, so
+File::disassemble puts the directory back as it was.
+
+par: What it does that a loop over \\ref File::attach does not
+    *   **A directory means everything under it**, recursively, with each object
+        named by its path relative to that directory -- `raw/m001.ptu`, not
+        `m001.ptu` -- so two files of the same name in different folders stay
+        two files. Entries are visited in sorted order, so the same directory
+        bundles to the same object order twice running.
+    *   **A `.set` is tied to the `.spc` it belongs to** with kPtoSidecarTag,
+        which is what makes the pair readable afterwards: a Becker & Hickl
+        reader handed the `.spc` alone silently reads half a header.
+
+Nothing is committed. The caller decides when the container becomes visible,
+because bundling is usually one step of building it -- see File::commit.
+
+Parameters
+----------
+* `link_sidecars` :
+    false to bundle a `.set` as a plain object, for a caller that wants to say
+    what accompanies what itself.
+
+Returns
+-------
+the objects made, in the order they were written. Short of `paths` if something
+could not be read; File::error says what.
+
+Exceptions
+----------
+* `std::runtime_error` :
+    if a directory cannot be walked to the end. A walk that stopped early would
+    bundle some of a directory and report that it bundled the directory, which
+    is the one outcome nobody could detect afterwards.
+";
+
+%feature("docstring") tttrlib::io::is_pto_file "
+True for a file that begins with an EBML header whose DocType is \"pto\". Silent
+on any input, including a missing file.
+";
+
+%feature("docstring") tttrlib::io::write_store "
+Write a store, and everything under it, to `filename`.
+
+Goes to a temporary beside the target and is renamed into place, so a failed
+write never leaves a half file where a good one was.
+
+Returns
+-------
+false if the file could not be written. The reason goes to stderr.
+";
+
+%feature("docstring") tttrlib::io::read_store_into "
+Read a store file into `out`, replacing whatever it held.
+
+Exceptions
+----------
+* `std::runtime_error` :
+    if the file is missing, not a store file, written by a newer version, byte-
+    swapped, truncated, or corrupt in its directory. All of those are stated
+    rather than guessed at: a reader that silently returns an empty table cannot
+    be told apart from one that read an empty table.
+";
+
+%feature("docstring") tttrlib::io::read_store "
+See also: read_store_into. Returns by value, which copies the whole tree at the
+    peak -- prefer the in-place form from a binding.
+";
+
+%feature("docstring") tttrlib::io::is_store_file "
+Whether this file begins with the store magic. Silent on any input, including a
+missing file: probing is a normal thing for a caller to do.
+";
+
+%feature("docstring") tttrlib::io::write_store_at "
+Write a store into an already-open file, at its current position.
+
+Every offset the directory records is relative to where the store starts, so the
+result is a self-contained store file that happens to live inside something
+bigger -- a PTO container, say. Nothing is buffered and no temporary file is
+used, so a multi-gigabyte table costs its own bytes.
+
+Not exposed to the bindings: a FILE* is not something a binding can hold.
+
+Returns
+-------
+bytes written, or 0 on failure.
+";
+
+%feature("docstring") tttrlib::io::store_has "
+Whether the file holds this group.
+
+A directory read, touching no payload. Silent on any input, including files that
+are not ours: probing is a normal thing to do.
+";
+
+%feature("docstring") tttrlib::io::store_columns "
+See also: store_columns, for a store in memory.
+";
+
+%feature("docstring") tttrlib::io::store_groups "
+See also: store_groups, for a store in memory.
+";
+
+%feature("docstring") tttrlib::io::store_bytes_read "
+How many bytes the store reader has moved since the process started.
+
+A counter, because the claim \"the reader did not touch those bytes\" is not one
+a wall clock can make: a warm page cache measures the cache. Every read the
+store reader does goes through one place, and this is what that place counts.
+Test scaffolding, and cheap enough to leave in.
+
+Atomic, so concurrent readers (StoreReader) count correctly. Take a difference
+around a single call and compare it to a difference around another; the absolute
+value means nothing.
+";
+
+%feature("docstring") tttrlib::mat_detail::saxpy "
+SIMD SAXPY: `y[0:n] += alpha * x[0:n]`. Explicit intrinsics so it works even
+when the compiler can't prove non-aliasing. Two-way unrolled so the FMA pipeline
+stays busy on in-order cores.
+";
+
+%feature("docstring") tttrlib::mat_detail::dot "
+SIMD dot product of two contiguous arrays. Two independent accumulators for
+pipeline throughput.
+";
+
+%feature("docstring") tttrlib::mat_detail::jacobi_rotate "
+In-place Givens rotation of two contiguous columns: `(xp, xq) <- (c*xp - s*xq,
+s*xp + c*xq)`. Both new values depend on both old ones, so the pair is loaded
+before either store.
+";
+
+%feature("docstring") tttrlib::mat_detail::microkernel "
+Register-blocked micro-kernel: C[MR×NR] = A[MR×K] × B[K×NR]. A has stride ldA, B
+has stride ldB, C has stride ldC. C accumulators stay in SIMD registers across
+the K loop — no C memory traffic per k.
+";
+
+%feature("docstring") tttrlib::mat_detail::gemm_nn_rows "
+Rows [i0, i1) of the NN kernel, micro-kernel path. Shared by the serial core and
+the parallel tile loop -- each tile writes only its own C rows, which is what
+makes the tile loop race-free without touching B.
+";
+
+%feature("docstring") tttrlib::mat_detail::gemm_nn_core "
+Core NN kernel: C = A * B, all row-major, all contiguous. Outer loop blocks over
+(MR × NR) tiles, dispatching to the register-blocked micro-kernel. Row/column
+tails fall back to SAXPY / scalar dot.
+";
+
+%feature("docstring") tttrlib::mat_detail::gemm_nn_core_mt "
+Core NN kernel, threaded over row tiles.
+
+The history this replaces: `gemm_nn` used to take the OpenMP branch with a per-
+row SAXPY loop and only the *serial* path reached the micro-kernel, so
+`gemm_nt`/`gemm_tn` (which pack, then call the core) were single-threaded no
+matter the batch -- training GEMMs ran on one core of an 8-core machine. Tiles
+of 32 rows keep a tile's C slice in L2 while the micro-kernel streams B; B is
+read-only, each tile owns its C rows.
+";
+
+%feature("docstring") tttrlib::mat_detail::gemm_nn "
+NN GEMM (threaded over row tiles for large M).
+";
+
+%feature("docstring") tttrlib::mat_detail::pack_buffer "
+Reusable packing buffer — avoids per-call heap allocation in hot loops (training
+does thousands of GEMMs per epoch).
+";
+
+%feature("docstring") tttrlib::mat_detail::blocked_transpose "
+Cache-blocked transpose of an r×c row-major matrix into c×r row-major. Blocking
+at BT×BT keeps both source and destination tiles in L1, avoiding the thrash that
+makes the naive O(NK) transpose 10× slower than it should be.
+";
+
+%feature("docstring") tttrlib::mat_detail::gemm_nt "
+NT GEMM: C(M×N) = A(M×K) * B(N×K)^T. B is stored as N×K row-major. For small M
+the packing cost dominates the GEMM — use dot products directly. For larger M,
+cache-blocked-transpose B into a contiguous K×N buffer and dispatch to the
+register-blocked NN micro-kernel.
+";
+
+%feature("docstring") tttrlib::mat_detail::gemm_tn "
+TN GEMM: C(M×N) = A(K×M)^T * B(K×N). A is stored as K×M row-major. For small M,
+use SAXPY directly (B rows are contiguous). For larger M, cache-blocked-
+transpose A into a contiguous M×K buffer and dispatch to NN.
+";
+
 %feature("docstring") tttrlib::ndimage::shape_size "
 Number of elements of an array of shape `shape`.
 ";
@@ -26494,7 +27878,7 @@ one state index per entry of `times`.
 ";
 
 %feature("docstring") tttrlib::string_encoding::utf8_to_native "
-Convert UTF-8 string to native system encoding (ISO-8859-1 on Windows/Linux)
+Convert UTF-8 string to native system encoding (ISO-8859-1 on Windows/Linux).
 
 Parameters
 ----------
@@ -26590,10 +27974,11 @@ diffuses, silently added into every population sum.
 %feature("docstring") TTTRLIB_LATTICE_NAMESPACE::lattice_sweep_weighted "
 One explicit sweep with the detailed-balance flux, writing into `nxt`.
 
-p_c = decay_c [p_c - sum_m h_cm (r_m/r_c p_c - r_c/r_m p_m)]`, `h_cm = 0.5 (d_c
-+ d_m) b_m`,`r = sqrt(w)`from lattice_root_weight(). At`p = w`every bracket is
-zero, so with`decay = 1` the weight field is a fixed point of the *discrete*
-step to roundoff. Same threading and shell handling as lattice_sweep().
+`p'_c = decay_c [p_c - sum_m h_cm (r_m/r_c p_c - r_c/r_m p_m)]`, `h_cm = 0.5
+(d_c + d_m) b_m`, `r = sqrt(w)` from lattice_root_weight(). At `p = w` every
+bracket is zero, so with `decay = 1` the weight field is a fixed point of the
+*discrete* step to roundoff. Same threading and shell handling as
+lattice_sweep().
 ";
 
 %feature("docstring") TTTRLIB_LATTICE_NAMESPACE::lattice_adjoint_sweep "
@@ -27600,7 +28985,7 @@ FITPACK's ier.
 ";
 
 %feature("docstring") rescale "
-Scale model function to the data (old version)
+Scale model function to the data (old version).
 
 This function rescales the model function (fit) to the data by the number of
 photons between a start and a stop micro time counting channel. The number of
@@ -27626,7 +29011,7 @@ Parameters
 ";
 
 %feature("docstring") rescale_w "
-Scale model function to the data (with weights)
+Scale model function to the data (with weights).
 
 This function rescales the model function (fit) to the data by the number of
 photons between a start and a stop micro time counting channel. The number of
@@ -27693,7 +29078,7 @@ Parameters
 
 %feature("docstring") fconv "
 Convolve lifetime spectrum with instrument response (fast convolution, low
-repetition rate)
+repetition rate).
 
 This function computes the convolution of a lifetime spectrum (a set of
 lifetimes with corresponding amplitudes) with a instrument response function
@@ -27720,7 +29105,7 @@ Parameters
 
 %feature("docstring") fconv_simd "
 Convolve lifetime spectrum with instrument response (fast convolution, SIMD
-optimized for large lifetime spectra)
+optimized for large lifetime spectra).
 
 This function is a modification of fconv for large lifetime spectra. The
 lifetime spectrum is processed with SIMD intrinsics, several lifetimes at once;
@@ -27738,7 +29123,7 @@ The parameters are those of fconv().
 
 %feature("docstring") fconv_per "
 Convolve lifetime spectrum with instrument response (fast convolution, high
-repetition rate)
+repetition rate).
 
 This function computes the convolution of a lifetime spectrum (a set of
 lifetimes with corresponding amplitudes) with a instrument response function
@@ -28598,7 +29983,7 @@ note: Every entry is the same model. Mixed models in one linked fit are rejected
 ";
 
 %feature("docstring") statistics::log_m_ext "
-`log(m)`, continued below kModelFloor rather than left undefined.
+`log(m)`, continued below ::kModelFloor rather than left undefined.
 
 The Poisson log-likelihood is undefined at `m <= 0`, and the likelihood
 functions here used to handle that by **skipping the bin** -- contributing zero.

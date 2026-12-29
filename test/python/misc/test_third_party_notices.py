@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Code ported from third-party sources keeps its upstream notices, and packaging ships them.
 
 Apache-2.0 section 4 asks a derivative to keep the upstream copyright notice, to
@@ -24,7 +24,7 @@ class TestThirdPartyNotices(unittest.TestCase):
     def test_ported_files_carry_upstream_notices_and_a_change_statement(self):
         for rel in PORTED:
             head = _read(rel)[:2000]
-            self.assertIn("SPDX-License-Identifier: BSD-3-Clause AND Apache-2.0 AND MIT", head, rel)
+            self.assertIn("SPDX-License-Identifier: MIT AND Apache-2.0", head, rel)
             self.assertIn("Copyright 2026 Photonscore GmbH", head, rel)
             self.assertIn("Copyright (c) 2026 Alex Hunt", head, rel)
             self.assertIn("MODIFIED by the tttrlib developers", head, rel)

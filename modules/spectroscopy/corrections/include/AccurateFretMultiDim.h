@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file AccurateFretMultiDim.h
  * \brief Population gating over every per-burst dimension that is present.

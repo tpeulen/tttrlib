@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // The fused burst pipeline. Every array it returns is a view of a buffer the result
 // object owns -- ARGOUTVIEW, not ARGOUTVIEWM, so nothing is copied -- and the Python

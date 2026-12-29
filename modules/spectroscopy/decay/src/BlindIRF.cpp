@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #include "BlindIRF.h"
 #include "Registry.h"
 
@@ -6,6 +6,7 @@
 #include <cmath>
 #include <complex>
 #include <limits>
+#include <numeric>
 
 namespace tttrlib {
 
@@ -45,8 +46,7 @@ int next_pow2(int n) {
 }
 
 // CIRCULAR convolution of period n: result[i] = sum_j signal[j] * kernel[(i-j) mod n].
-// The forward model of the reference (ChiSurf `irf_estimation.py`, from
-// BrightEyes-FLISM / BIRFI, Gomez-Sanchez et al. 2024) is periodic: a TCSPC
+// The forward model (Gomez-Sanchez et al. 2024) is periodic: a TCSPC
 // histogram spans one excitation period and the decay tail wraps into the next,
 // so the convolution over the period is circular. Computed exactly for ANY n by
 // a zero-padded linear FFT convolution folded back onto the period -- the
@@ -84,9 +84,7 @@ std::vector<double> fft_convolve(
 
 // Circular cross-correlation: result[i] = sum_j signal[j] * kernel[(j-i) mod n] --
 // the adjoint of fft_convolve, which is what the Richardson-Lucy back-projection
-// needs. The reference convolves with the time-reversed kernel instead, which is
-// this correlation shifted by one bin; measured to move nothing visible on the
-// known answer (peak and shape identical), so the exact adjoint is kept.
+// needs.
 std::vector<double> fft_correlate(
     const std::vector<double>& signal,
     const std::vector<double>& kernel
@@ -226,6 +224,35 @@ std::vector<double> sg_derivative(
     return deriv;
 }
 
+// The last bin of the decay that falls from bin `start`: the end of the histogram, or
+// where it rises again (the next pulse, an after-pulse). The counts of `width`
+// neighbouring bins are summed. Such a sum belongs to a new rise when it exceeds the
+// lowest sum so far by more than five standard deviations of the two (Poisson) and by
+// more than 3 % of the largest sum; the decay then ends at the lowest sum.
+int end_of_decay(const std::vector<double>& y, int start, int width) {
+    const int n = static_cast<int>(y.size());
+    if (start + width >= n) return n - 1;
+    double sum = 0.0, largest = 0.0;
+    for (int i = 0; i < n; ++i) {
+        sum += y[i] - (i >= width ? y[i - width] : 0.0);
+        if (i >= width - 1) largest = std::max(largest, sum);
+    }
+    sum = std::accumulate(y.begin() + start, y.begin() + start + width, 0.0);
+    double lowest = sum;
+    int lowest_at = start;
+    for (int i = start + 1; i + width <= n; ++i) {
+        sum += y[i + width - 1] - y[i - 1];
+        if (sum < lowest) {
+            lowest = sum;
+            lowest_at = i;
+        } else if (sum - lowest > 0.03 * largest &&
+                   sum - lowest > 5.0 * std::sqrt(std::max(sum + lowest, 0.0))) {
+            return lowest_at + width / 2;
+        }
+    }
+    return n - 1;
+}
+
 } // anonymous namespace
 
 std::vector<double> blind_irf_estimate(
@@ -239,49 +266,19 @@ std::vector<double> blind_irf_estimate(
 ) {
     // --- Step 1: Find decay start/end per channel ---
     std::vector<int> t0(n_channels, 0), t1(n_channels, n_samples - 1);
-    std::vector<double> y_range(n_channels);
-
     for (int c = 0; c < n_channels; ++c) {
         std::vector<double> y(n_samples);
-        for (int i = 0; i < n_samples; ++i)
-            y[i] = data_in[i * n_channels + c];
+        for (int i = 0; i < n_samples; ++i) y[i] = data_in[i * n_channels + c];
 
-        double ymin = *std::min_element(y.begin(), y.end());
-        double ymax = *std::max_element(y.begin(), y.end());
-        y_range[c] = ymax - ymin;
-
-        auto dy = sg_derivative(y, n_samples, sg_window, sg_order, dt);
-
-        // t0: global minimum of derivative
-        int t0_c = 0;
-        double dy_min = dy[0];
-        for (int i = 1; i < n_samples; ++i) {
-            if (dy[i] < dy_min) { dy_min = dy[i]; t0_c = i; }
-        }
-        t0[c] = t0_c;
-
-        // t1: first point after t0 with persistent positive derivative
-        int t1_c = n_samples - 1;
-        int persistence = 5;
-        for (int i = t0_c + 1; i < n_samples - persistence; ++i) {
-            double avg = 0.0;
-            for (int p = 0; p < persistence; ++p) avg += dy[i + p];
-            avg /= persistence;
-            double amplitude = std::max(0.0, y[std::min(i + persistence, n_samples - 1)] - ymin);
-            if (avg > 0 && amplitude > 0.05 * y_range[c]) {
-                t1_c = i;
-                break;
-            }
-        }
-        t1[c] = t1_c;
+        const auto slope = sg_derivative(y, n_samples, sg_window, sg_order, dt);
+        t0[c] = static_cast<int>(std::min_element(slope.begin(), slope.end()) - slope.begin());
+        t1[c] = end_of_decay(y, t0[c], sg_window);
     }
 
     // --- Step 2: Fit truncated exponential ---
-    // The reference model (birfi / ChiSurf): one shared decay rate k, per-channel
-    // amplitude A and background C, least squares over each channel's decay
-    // region. birfi minimises it with Adam (1000 steps, often not converged);
-    // here it is solved: for a given k the (A, C) of every channel are a 2x2
-    // weighted linear least-squares problem (variable projection), so only k is
+    // One shared decay rate k, per channel an amplitude A and a background C, least
+    // squares over each channel's decay region. For a given k the (A, C) of every
+    // channel are a 2x2 weighted linear least-squares problem, so only k is
     // searched -- golden section on log k around a centroid guess. Weights are
     // Poisson (1/max(y,1)). The region starts one SG window after the steepest
     // descent, past the IRF-broadened bins. C matters twice: it is subtracted
@@ -421,7 +418,7 @@ const char* const kBlindIrfEntry = R"JSON({
   "name": "blind_irf",
   "label": "Blind IRF estimation from a decay",
   "summary": "Recovers the instrument response function from a measured decay alone by regularised Richardson-Lucy deconvolution with Savitzky-Golay smoothing.",
-  "description": "When no scatterer measurement exists the IRF is estimated blind: the decay is deconvolved iteratively (Richardson-Lucy) against a smooth kernel estimate, with entropy-type regularisation and Savitzky-Golay smoothing of the estimate between iterations. Reproduces birfi (Vicidomini lab). Assumes a mono- or few-exponential decay much longer than the IRF; the estimate carries no absolute time zero.",
+  "description": "When no scatterer measurement exists the IRF is estimated blind: the decay is deconvolved iteratively (Richardson-Lucy) against a smooth kernel estimate, with entropy-type regularisation and Savitzky-Golay smoothing of the estimate between iterations. Assumes a mono- or few-exponential decay much longer than the IRF; the estimate carries no absolute time zero.",
   "operation_type": "calibration",
   "method": "blind_irf_estimate",
   "params_schema": {

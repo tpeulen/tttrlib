@@ -733,4 +733,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on contributing to tttrlib
 
 ## 📜 License
 
-tttrlib is licensed under the BSD-3-Clause license. See [LICENSE.txt](LICENSE.txt) for details.
+tttrlib is licensed under the MIT license. See [LICENSE.txt](LICENSE.txt) for details.

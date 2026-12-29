@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """2I* of the sums VV + 2 VH written out, to compare the library with."""
 import math
 

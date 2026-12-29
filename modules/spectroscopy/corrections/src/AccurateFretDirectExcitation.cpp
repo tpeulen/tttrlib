@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // delta of acceptor-only bursts that were selected by S < cut: S contains I_DA,
 // so the cut removes the upper tail of the very counts delta averages
 #include "AccurateFretPopulations.h"

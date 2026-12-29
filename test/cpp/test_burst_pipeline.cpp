@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // BurstPipeline against the unfused path, on a simulated two-detector stream.
 //

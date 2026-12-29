@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // ab_simulation_harness.cpp -- expose the header-only samplers of modules/simulation
 // to test/python/simulation/test_ab_simulation_reference.py so they can be A/B'd

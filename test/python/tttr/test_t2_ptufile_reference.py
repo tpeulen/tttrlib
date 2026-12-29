@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Validate tttrlib's PicoQuant T2 decoding against the independent ``ptufile``
 reference decoder (Christoph Gohlke).
 

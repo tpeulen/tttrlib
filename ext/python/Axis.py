@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # Pythonic surface for Axis, injected as methods by SWIG (%extend).
 

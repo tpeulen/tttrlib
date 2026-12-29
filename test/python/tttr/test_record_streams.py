@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Decoding a buffer, reading a container in pieces, and the whole .set sidecar.
 
 Three gaps in the same seam, all of them "the library can do this and

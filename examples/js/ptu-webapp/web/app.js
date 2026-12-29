@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // The front end. Plain ES modules and <canvas>: no framework and no build step,
 // so this file is readable as source and cannot rot through a toolchain upgrade.

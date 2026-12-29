@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 #
 # io_fl -- the FLIM LABS time-tagger readers, STT1 and ITT1.
 #

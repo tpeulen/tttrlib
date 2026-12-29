@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file GopichSzabo.h
  * \brief Photon-by-photon maximum likelihood for continuous-time Markov chains.

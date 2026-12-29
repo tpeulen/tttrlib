@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Minimal writer for Photonscore ".photons" (D7) files.
 
 This produces a byte-exact D7 container that the tttrlib reader (and the public

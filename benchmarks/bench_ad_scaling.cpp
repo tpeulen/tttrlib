@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // How does the vectorized forward-mode gradient scale in the parameter count?
 //

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // DecayFitProblem is otherwise header-only; only its JSON serialisation lives
 // here, so DecayFitProblem.h needs <nlohmann/json_fwd.hpp> rather than the

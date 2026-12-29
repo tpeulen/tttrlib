@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #define _CRT_SECURE_NO_DEPRECATE
 
 #ifndef TTTRLIB_TTTR_H

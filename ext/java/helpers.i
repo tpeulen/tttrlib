@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // Java-only convenience additions. Included last by ext/java/tttrlib.i, so
 // everything here is Java-specific by construction.

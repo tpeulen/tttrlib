@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Smoke test for the image-kernel gallery example.
 
 Runs ``examples/miscellaneous/plot_image_kernels.py`` end to end (headless)

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """The registry's Python accessors: registry(), describe(), resolve(), defaults(), compose(), api_index().
 
 One module-agnostic file, embedded with SWIG's ``%pythoncode`` into every extension module whose C++

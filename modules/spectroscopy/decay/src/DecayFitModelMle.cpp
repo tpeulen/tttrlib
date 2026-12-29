@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file DecayFitModelMle.cpp
  * \brief The Fit2x estimators, presented through the common fit interface.

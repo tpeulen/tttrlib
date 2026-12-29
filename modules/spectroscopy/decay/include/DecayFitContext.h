@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file DecayFitContext.h
  * \brief What the MLE decay-model objective kernels read while an optimiser runs.

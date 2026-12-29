@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file BurstSearchMaxTree.h
  * \brief Threshold-free burst search by max-tree attribute filtering.

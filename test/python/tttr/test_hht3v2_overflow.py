@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """HydraHarp V2 T3 overflow records: the count is in n_sync, and a count of 0
 is one overflow (1024 syncs) -- PicoQuant's Read_PTU.py, the GENERIC_T3 reader
 and the independent ptufile decoder all read it so. The HHT3v2 reader used to

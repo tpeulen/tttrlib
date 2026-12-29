@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """numpy transcription of chisurf's `auto_calibrate` loop (2026-09-23).
 
 Everything but the chisurf-side plumbing: the light-path payload parsing and

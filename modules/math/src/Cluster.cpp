@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Do not contract `acc += diff * diff` into a fused multiply-add anywhere in
 // this file. The minimum spanning tree this file builds is consumed by
 // callers that keep their own pure-Python implementation of the same

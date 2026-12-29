@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
 #ifndef TTTRLIB_LSAP_H
 #define TTTRLIB_LSAP_H
 // Validation: A/B-TESTED 2026-10-05 -- vs scipy.optimize.linear_sum_assignment

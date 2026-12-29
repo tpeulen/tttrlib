@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // Shared preamble of the split Python modules (generated from tttrlib.i's head; keep in step).
 // Linking issues against Python in Windows
 %begin %{

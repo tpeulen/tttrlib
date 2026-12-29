@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """numpy transcription of chisurf's population gating (2026-09-23).
 
 From `core/fluorescence/fret/accurate.py` (gaussian_mixture_1d, _em_1d,

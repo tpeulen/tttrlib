@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Check that the public Python API says what it does: ``help(tttrlib.X)`` for every class, function and method.
 
 SWIG writes a signature and the C++ types of the arguments into every docstring. That is not a

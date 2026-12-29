@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // A minimal web application over the tttrlib JavaScript binding: open a PTU (or
 // any other TTTR file), and see its header, its time trace and its micro-time

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 #ifndef TTTRLIB_RESIZEIMAGE_H
 #define TTTRLIB_RESIZEIMAGE_H
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
 //
 // Ported from scipy/optimize/rectangular_lsap/rectangular_lsap.cpp
 // (Copyright (c) 2019 Peter M. Larsen; BSD-3-Clause). See Lsap.h.

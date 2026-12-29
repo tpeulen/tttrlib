@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file Pda3cCore.h
  * \brief Three-colour PDA compute core: Gauss-Hermite quadrature and transfer matrix.

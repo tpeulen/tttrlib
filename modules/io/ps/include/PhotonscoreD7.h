@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause AND Apache-2.0 AND MIT
+// SPDX-License-Identifier: MIT AND Apache-2.0
 //
 // Derived from third-party code (see NOTICE and licenses/ at the repository root):
 //   D7 (.photons) file format reference implementation, https://github.com/photonscore/d7
@@ -12,7 +12,7 @@
 //
 // MODIFIED by the tttrlib developers: rewritten as a std-only C++ port (protobuf wire format
 // parsed by hand, integer delta datasets only) and adapted to tttrlib's I/O. The modifications
-// are licensed under the BSD 3-Clause License (LICENSE.txt).
+// are licensed under the MIT License (LICENSE.txt).
 #ifndef TTTRLIB_PHOTONSCORED7_H
 #define TTTRLIB_PHOTONSCORED7_H
 // Validation: A/B-TESTED 2026-08-17 -- the public reference decoder photonsfile (Python port of

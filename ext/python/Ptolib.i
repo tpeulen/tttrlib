@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // ptolib -- the PTO container and the DataStore -- wrapped ONCE for every
 // binding. ptolib's public API is one header (thirdparty/ptolib/include/ptolib/

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 // AlternationFold: the µs-ALEX fold against its definition.
 //   c++ -std=c++17 -O2 -I modules/core/include test/cpp/test_alternation_fold.cpp -o /tmp/t && /tmp/t
 // Exit status is the number of failed checks.

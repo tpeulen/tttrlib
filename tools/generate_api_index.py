@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-License-Identifier: MIT
 """Dump tttrlib's complete API index to a JSON file.
 
 The index itself is built by :func:`tttrlib.api_index`, which derives it from the

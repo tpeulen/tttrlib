@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 //
 // Self-checking tests for the dense linear algebra in Mat.h — the solvers the
 // Kalman burst search and the HMMs depend on. Header-only, so this builds with nothing but the include path:

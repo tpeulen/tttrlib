@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: MIT
 /*!
  * \file SpectralCrosstalk.h
  * \brief Spectral crosstalk correction and linear mixing utilities.
