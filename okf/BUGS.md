@@ -39,7 +39,6 @@ build of the branch `r26-docs`. The manual describes these faults where a user m
 |---|---|---|
 | `modules/spectroscopy/burst/src/TTTRBurstSearch.cpp:293`, `:121-122` | `cusum_sprt` drops the last candidate of a stream; the output of `lee` is shifted by one photon against the run | compared with a NumPy port |
 | `modules/spectroscopy/burst/src/BurstSearchBOCPD.cpp:257` | no rate test: with the defaults `bocpd` returns background as bursts; `kalman` likewise | m000.spc (2.5 kHz): bocpd 1345 stretches, 69 % of the photons, 2450 Hz; kalman 625 bursts, 33 %, 2495 Hz |
-| `ImageLocalization.cpp:448-482`; `ImageLocalization.h:64`, `:74`, `:119` | registry and header describe least squares, `min_photons`, `max_iter`, `sigma_x` and a reset to the bounds that the code does not have | text only |
 | `modules/imaging/clsm/src/DecayPhasor.cpp:213`; `CLSMImage.cpp:4030`; `CLSMImage.h:1034`, `:1065-1073` | the phasor frequency is in cycles per micro time channel, the texts say MHz and GHz; the IRF shift uses the half maximum, the text says maximum; texts on `minimum_number_of_photons` and `stack_frames` | channel 232 against 268 |
 | `modules/imaging/clsm/include/CLSMImage.h:590` against `modules/core/include/TTTRMask.h` | micro time ranges of an image include both ends, those of a mask are half-open | by reading |
 

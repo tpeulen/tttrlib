@@ -171,6 +171,9 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: the registry entry `gaussian_localization`** names the parameters of the fit (`model`, `fit_background`,
+  `allow_elliptical`) and its results (`sigma`, `ellipticity`). It described least squares, `min_photons`,
+  `max_iter` and two widths, which the fit does not have. `fit_image`, a decay fit, is listed with the decay fits.
 - **Fixed: the unit of the background of PDA in the registry**: the mean number of background photons in a time
   window or burst, not a rate in kHz. `help(tttrlib.gauss_hermite_grid)` gives the layout of the result (rows of K
   coordinates and one weight).

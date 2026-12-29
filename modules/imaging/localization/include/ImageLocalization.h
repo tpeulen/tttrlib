@@ -70,8 +70,9 @@ protected:
 
     /*!
      *
-    check if var is within bounds
-    If out-of-bound, reset parameter to the middle of the bounds
+    Gives var, or (max - min) / 2 when var is outside of [min, max].
+    fit2DGaussian does not call it: it keeps a position inside the image with a
+    logistic function.
      * @param var
      * @param min
      * @param max
@@ -80,8 +81,9 @@ protected:
     static inline double varinbounds(double var, double min, double max);
 
     /*!
-    check if var is below lower bound
-    if yes, reset to lower-bound + 1
+    Gives var, or min + 1 when var is below min.
+    fit2DGaussian does not call it: it keeps the background positive with an
+    exponential function.
      * @param var
      * @param min
      * @return
@@ -121,10 +123,10 @@ protected:
     static int modelThree2DGaussian(double *vars, double *model, int xlen, int ylen);
 
     /*
-    Function to minimize by bfgs object.
-    bfgs constructor needs function with arguments (double *, void*)
-    This function resets parameters within bounds, calculates model and gets goodness
-    Maybe these functionalities should be split up further?
+    Sets the positions and the background into their ranges (varinbounds,
+    varlowerbound), calculates the model and gives its W2DG.
+    fit2DGaussian does not minimise this function: it minimises the same
+    Poisson cost in coordinates without bounds, with an exact gradient.
     */
     static double target2DGaussian(double *vars, void *gdata);
 

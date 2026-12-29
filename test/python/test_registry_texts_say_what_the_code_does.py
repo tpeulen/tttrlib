@@ -47,6 +47,30 @@ class TestPda:
             assert "kHz" not in text and "number of background photons" in text
 
 
+class TestLocalization:
+    """`gaussian_localization` names the parameters and results of `ImageLocalizer`."""
+
+    def test_the_parameters_are_those_of_the_fit(self):
+        for entry in entries(name="gaussian_localization"):
+            assert sorted(properties(entry)) == ["allow_elliptical", "fit_background", "model"]
+            assert properties(entry)["model"]["enum"] == [0, 1, 2]
+
+    def test_the_results_are_those_of_the_fit(self):
+        for entry in entries(name="gaussian_localization"):
+            columns = entry["outputs"]["columns"]
+            assert "sigma" in columns and "ellipticity" in columns
+            assert "sigma_x" not in columns and "sigma_y" not in columns
+
+    def test_the_text_does_not_promise_least_squares(self):
+        for entry in entries(name="gaussian_localization"):
+            assert "least" not in (entry["label"] + entry["description"]).lower()
+
+    def test_fit_image_is_a_decay_fit(self):
+        for entry in entries(name="gaussian_localization"):
+            assert "fit_image" not in entry["api"]
+        assert any("fit_image" in entry.get("api", []) for entry in entries(operation_type="tcspc_fitting"))
+
+
 class TestDecayFits:
     """What `fit23` and `fit24` do with their parameters."""
 

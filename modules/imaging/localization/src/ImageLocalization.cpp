@@ -450,28 +450,31 @@ double localization::twoIstar_G(double *C, double *M, int osize) {
 namespace {
 const char* const kGaussianLocalizationEntry = R"JSON({
   "name": "gaussian_localization",
-  "label": "2-D Gaussian localisation (MLE / least squares) of emitters",
-  "summary": "Fits a 2-D Gaussian (position, width, amplitude, background) to a spot or to every pixel neighbourhood of an image, with a photon threshold.",
-  "description": "Per-spot maximum-likelihood / least-squares fit of a symmetric or elliptical 2-D Gaussian, the standard localisation model of single-molecule microscopy (Smith et al.), plus a whole-image driver that fits every candidate and masks the ones with too few photons. Returns positions, widths, amplitude, background and the goodness of fit; benchmarked against the reference implementations in `benchmarks/bench_localization.py`.",
+  "label": "2-D Gaussian localisation (maximum likelihood) of emitters",
+  "summary": "Fits one, two or three 2-D Gaussians (position, width, ellipticity, amplitude, background) to a small image of a spot.",
+  "description": "Maximum-likelihood fit for Poisson counts of one, two or three 2-D Gaussians with one width, one ellipticity and one background, the standard localisation model of single-molecule microscopy (Smith et al.). The positions stay inside the image; width, ellipticity and background stay positive. Returns positions, width, ellipticity, amplitudes, background and 2I*, the Poisson deviance per pixel; benchmarked against the reference implementations in `benchmarks/bench_localization.py`.",
   "operation_type": "molecule_localization",
   "method": "fit2DGaussian",
   "params_schema": {
     "type": "object",
     "properties": {
       "model": {
-        "type": "string",
+        "type": "integer",
         "title": "Model",
-        "default": "gaussian_2d"
+        "default": 0,
+        "enum": [0, 1, 2],
+        "description": "0: one Gaussian, 1: two, 2: three."
       },
-      "min_photons": {
-        "type": "integer",
-        "title": "Min photons",
-        "default": 30
+      "fit_background": {
+        "type": "boolean",
+        "title": "Fit background",
+        "default": true
       },
-      "max_iter": {
-        "type": "integer",
-        "title": "Max iterations",
-        "default": 100
+      "allow_elliptical": {
+        "type": "boolean",
+        "title": "Allow elliptical",
+        "default": false,
+        "description": "false holds the ellipticity at 1."
       }
     }
   },
@@ -484,9 +487,9 @@ const char* const kGaussianLocalizationEntry = R"JSON({
     "columns": [
       "x",
       "y",
-      "sigma_x",
-      "sigma_y",
       "amplitude",
+      "sigma",
+      "ellipticity",
       "background",
       "chi2"
     ]
@@ -506,7 +509,6 @@ const char* const kGaussianLocalizationEntry = R"JSON({
   "api": [
     "localization",
     "ImageLocalizer",
-    "fit_image",
     "GaussianFitResult",
     "GaussDataType"
   ],

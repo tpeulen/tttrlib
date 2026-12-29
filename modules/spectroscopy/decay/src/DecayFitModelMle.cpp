@@ -1054,7 +1054,7 @@ const char* const kFit26Entry = R"JSON({
 const char* const kMleSetupEntry = R"JSON({
   "name": "mle",
   "operation_type": "tcspc_fitting",
-  "api": ["DecayFitProblem", "DecayFitConstraints", "DecayFitOutcome", "DecayFitBatchOutcome", "DecayFitLinkedOutcome", "fit_linked", "fit_names", "result_names", "results_as_dict", "parameter_vector", "setup_vector", "default_links", "decay_fit_names", "decay_fit_parameter_names", "decay_fit_result_names", "decay_fit_setup_names", "decay_fit_setup_vector", "decay_fit_default_links", "decay_fit_is_registered", "install_plugin_decay_fits"],
+  "api": ["DecayFitProblem", "DecayFitConstraints", "DecayFitOutcome", "DecayFitBatchOutcome", "DecayFitLinkedOutcome", "fit_linked", "fit_image", "fit_names", "result_names", "results_as_dict", "parameter_vector", "setup_vector", "default_links", "decay_fit_names", "decay_fit_parameter_names", "decay_fit_result_names", "decay_fit_setup_names", "decay_fit_setup_vector", "decay_fit_default_links", "decay_fit_is_registered", "install_plugin_decay_fits"],
   "label": "MLE decay-model construction inputs",
   "summary": "Inputs set once when an MLE decay model is built (not optimised).",
   "description": "The instrument description and correction factors shared by every MLE decay model (fit23/24/25/26). Supplied to the model constructor. Fit23/24/25 accept a one-channel problem as a scalar decay without anisotropy, or a two-channel Jordi (VV|VH) problem; the IRF and background have the same length as the data. Referenced from each fit entry's 'setup' link.",
