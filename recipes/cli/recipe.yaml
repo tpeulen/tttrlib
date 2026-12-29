@@ -8,7 +8,7 @@
 # tool and installs both into the environment, so `conda install tttr` puts
 # `bin/tttr` and `lib/libtttrlib.{so,dylib}` on PATH / the link path.
 context:
-  version: ${{ env.get("PKG_VERSION", default="0.27.0") }}
+  version: ${{ env.get("PKG_VERSION", default="0.27.0a1") }}
 
 package:
   name: tttr

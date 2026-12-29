@@ -6,7 +6,7 @@
 # Build with:
 #   rattler-build build --recipe recipes/docs -c <channel-with-tttrlib> -c conda-forge
 context:
-  version: ${{ env.get("PKG_VERSION", default="0.27.0") }}
+  version: ${{ env.get("PKG_VERSION", default="0.27.0a1") }}
 
 package:
   name: tttrlib-docs
