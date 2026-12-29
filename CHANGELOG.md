@@ -107,6 +107,24 @@ by what a user notices, not by time.
   the library does not have, as in `TTTR("run.spc", "SPC")`, is called unknown, with the list of the names. With
   the type named, as in `TTTR("run.spc", "SPC-130")`, a missing file gives an empty stream and a warning, as in
   0.26.
+- **Fixed: no empty `.lock` file stays beside a container on a file system without locks** (a web page, some
+  network shares). `PtoWriteLock` made the file to try the lock and left it there; the write goes ahead unlocked, as
+  before.
+- **Fixed: the unit of time windows in `help()`.** `TTTR.get_time_window_ranges` and
+  `Pda.compute_experimental_histograms` take the length of a window in seconds; the texts said milliseconds. The
+  stop index of a window is one behind its last photon. The verbose output of `ranges_by_time_window` names the unit.
+- **Fixed: the reference of the method `wahl`** is Optics Express 11, page 3583 (the registry entry
+  `fcs_correlation` and `help()` said 3383); the one of `laurence` is in Optics Letters.
+- **Fixed: the example `plot_single_molecule_pda_1.py`** plotted 1 − E as the FRET efficiency: the function divided
+  red by green counts. γ in its text has g_G in the denominator.
+- **Changed: the source package (`.tar.gz`) holds what a build needs**, 5 MB in place of 245 MB, which PyPI does not
+  take. The Python tests with their reference data, the examples and the sources of the manual are in the repository.
+  A wheel built from the unpacked package has the same files as one built from the repository.
+- **Changed: `-DBUILD_PYTHON_DOCS=ON` writes the docstrings anew** from the comments of the headers
+  (`ext/documentation.i`) and stops the build when Doxygen fails; the option read a folder that Doxygen never wrote
+  and changed nothing. `python tools/update_docstrings.py` does the same without a build. The packages use the file
+  that is checked in.
+- **Changed: the extra `examples`** names `scipy` and `pandas`, which the example scripts import.
 - **Added: Carl Zeiss ConfoCor3 files are recognised** by their first bytes, so `TTTR("file.raw")` needs no type.
   A file with an unusual name or without an extension is recognised by its content where the format has a
   signature. The SPC-600 variants have none and need their type.

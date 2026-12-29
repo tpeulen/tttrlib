@@ -3,6 +3,84 @@
 Found from outside the library, with a reproduction each. Anything fixed moves
 to the changelog and leaves here.
 
+## Found while the manual and the docstrings were compared with the code (2026-12-29)
+
+For the pre-release 0.27.0a1 the formulas of the manual were written out in NumPy and run against the library,
+and every new docstring was read against the implementation. The pages agree with the code; where the code
+itself looks wrong, it is listed here and not repaired: most entries change results, and that is a decision.
+The scripts of the comparison were not kept. Each line names the place and what was seen; the numbers are from a
+build of the branch `r26-docs`. The manual describes these faults where a user meets them
+(`doc/fit-guide.rst` "Known limits", `doc/pda-guide.rst`, `doc/burst-analysis.rst`): take the text out with the repair.
+
+**Decay fits** (`modules/spectroscopy/decay/src/`)
+
+| where | what happens | seen |
+|---|---|---|
+| `DecayStatistics.cpp:184` (with `:106-110`) | the reported P+2S 2I* is lowered by 2·Z_i/W for every channel with photons in one detector only | −0.055 at 3000 photons (69 of 256 channels); the lifetime that fit25 chooses is not affected |
+| `DecayFitModel.cpp:301` | `fit_linked` adds −2·ln prior to scores that are per channel: a prior weighs 2W times too much | τ 1.9032 where the maximum of `lnprob` is at 1.972 |
+| `DecayFitModelMle.cpp:148` | `fit` and `fit_many` use a prior only as bounds | a normal(1.0, 0.01) prior left τ at 1.98873 |
+| `DecayFit26.cpp:131`, `:116`, `:52` | fit26 ignores `fixed`; `fit` normalises the patterns, `evaluate`/`lnprob`/`model_curve` do not | x1 held at 0.9 returns 0.303; lnprob −1508.5 against −1033.8 |
+| `DecayFit24.cpp:35`, `:47`, `:152` | γ + A2 > 0.999 sets γ = 0.999, also when held; γ never reaches `fit_corrections`, so r_scatter equals r_experimental and the soft-BIFL flag does nothing | results bit-identical with the flag on and off |
+| `FirstPeriod.h:76` | the background pattern is cut to one period without scaling | axis 256, period 128 channels: γ went to 0, τ 2.156 ± 0.043 for 1.997 ns |
+| `DecayFit23.cpp:809-810` | r0 is never searched, a free rho is derived and not fitted; a search of τ alone ends at the period and reports converged | true 20 ns gives 12.7998 |
+| `DecayFitModelMle.cpp:716`, `:733`, `:821`, `:848`, `:1078` | registry texts: "free rho to fit anisotropy", `converged`, `offset` "added to every channel", fit24 scatter, g_factor "only for the anisotropy" do not say what the code does | see the rows above; `converged` is only τ ≥ 0 |
+
+**PDA** (`modules/spectroscopy/pda/`)
+
+| where | what happens | seen |
+|---|---|---|
+| `src/Pda.cpp:554-573`, `:262` | with `PDA_OPTIMIZED` and 0 < pF[0] < 1e-15 the model holds twice the photons | mean 79.9995 for 40.0; per-species histogram off by up to 0.081 per bin |
+| `src/Pda.cpp:701-702`, `:741`; `include/Pda3cCore.h:36-37`; `README.md:11` | comments: background "in kHz" (it is counts per window), the output layout, the default callback | text only |
+
+**Hidden Markov models and burst variance** (reported only; repairs wait for the decision on H2MM)
+
+| where | what happens | seen |
+|---|---|---|
+| `modules/spectroscopy/hmm/src/HMM.cpp:1034-1038` | the restraint on π adds α−1 after the division by the number of bursts (`HMMRestraints.h:17-19` says counts + α − 1) | [0.744, 0.128, 0.128] for [0.615, 0.192, 0.192] |
+| `modules/spectroscopy/hmm/include/HMMEmission.h:198-219`, `:481-497` | the lifetime fit ignores `background_fraction` | 30 % background: 4/3/2/1 ns come back as 5.40/5.78/5.69/2.26 ns |
+| `modules/spectroscopy/hmm/include/HMM.h:372`, `:551` | SQUAREM is said to have the same fixed point as plain EM | 5 of 60 simulated sets ended up to 42 in ln L lower |
+| `HMM.cpp:1104/1195`, `:1933`; `HMM.h:369`, `:591` | `n_iter` is 501 at the limit; tolerance 1e-8 against 1e-7 in the header; "OpenMP" where the code uses `std::thread` (`OMP_NUM_THREADS` has no effect on HMM and BurstVariance) | text and counts |
+
+**Correlation, bursts, images**
+
+| where | what happens | seen |
+|---|---|---|
+| `modules/spectroscopy/burst/src/TTTRBurstSearch.cpp:293`, `:121-122` | `cusum_sprt` drops the last candidate of a stream; the output of `lee` is shifted by one photon against the run | compared with a NumPy port |
+| `modules/spectroscopy/burst/src/BurstSearchBOCPD.cpp:257` | no rate test: with the defaults `bocpd` returns background as bursts; `kalman` likewise | m000.spc (2.5 kHz): bocpd 1345 stretches, 69 % of the photons, 2450 Hz; kalman 625 bursts, 33 %, 2495 Hz |
+| `ext/python/TTTR.py:549` | the coincidence search counts marks per burst | 203 photons get two marks from one group, 7 are "coincident" with one group |
+| `modules/imaging/localization/src/ImageLocalization.cpp:414`, `:433` | `fit2DGaussian` returns 1 always, so `GaussianFitResult.success` is always True; `twoIstar_G` is not the Poisson deviance | states 4 and 2 occur (81 and 1 of 2000); 0.835 against 1.180 on one image |
+| `ext/python/Localization.i:92`, `:133` | the model image holds only the first Gaussian for `model=1, 2`; `model=1` without `initial` leaves the second Gaussian at (0, 0) | difference 45.7 counts |
+| `ImageLocalization.cpp:448-482`; `ImageLocalization.h:64`, `:74`, `:119` | registry and header describe least squares, `min_photons`, `max_iter`, `sigma_x` and a reset to the bounds that the code does not have | text only |
+| `modules/imaging/clsm/src/DecayPhasor.cpp:213`; `CLSMImage.cpp:4030`; `CLSMImage.h:1034`, `:1065-1073` | the phasor frequency is in cycles per micro time channel, the texts say MHz and GHz; the IRF shift uses the half maximum, the text says maximum; texts on `minimum_number_of_photons` and `stack_frames` | channel 232 against 268 |
+| `modules/imaging/clsm/include/CLSMImage.h:590` against `modules/core/include/TTTRMask.h` | micro time ranges of an image include both ends, those of a mask are half-open | by reading |
+| `modules/spectroscopy/fcs/include/Correlator.h:14`; `CorrelatorCurve.h:49-51` | comments contradict `CorrelatorCurve.cpp:67-76` (the old axis) | text only |
+
+**Streaming, simulation, files**
+
+| where | what happens |
+|---|---|
+| `modules/streaming/include/StreamingBurstDetector.h:169`, `:179` | `set_window_photons`/`set_window_time` store the value before it is checked: after a refused `set_window_photons(0)` the next push takes a modulo by 0 |
+| `modules/streaming/include/StreamingDecayHistogram.h:195`, `:198`, `:145` | `StreamingPhasor`: g and s divide by the photon count, not by the sum of weights; `n_microtime_bins` is stored and never used |
+| `modules/streaming/include/StreamingIntensityTrace.h:93`; `StreamingBurstAnalyzer.h` near `:851` | a jump in macro time fills every bin in between before the trace is trimmed: memory is not bounded on a gap |
+| `modules/streaming/include/StreamingBurstAnalyzer.h:804` against `:508` | trace bins are a whole number of clock ticks, `trace_bin_width()` reports the width that was asked for |
+| `modules/streaming/include/StreamingCorrelator.h:297` | a photon older than the current bin is counted in the current bin without a message |
+| `modules/simulation/include/SimSimd.h:363`, `:401` | `SimRandomV::seed` keeps the spare value: after an odd number of `draw()` the first draw after `seed()` is of the old seed |
+| `modules/simulation/include/SimIntegrator.h:32` against `src/SimMicrotimeEncoder.cpp:53`, `include/SimSpecies.h:21-23`, `doc/simulator-guide.rst:86-90` | `dt` is called seconds in one place and used as milliseconds in the others |
+| `modules/simulation/include/SimEngine.h:260`; `src/SimEngine.cpp:526`, `:620` | `n_photons()` counts markers; background photons carry molecule id 0 like molecule 0 |
+| `modules/simulation/src/SimRandom.cpp:40` | `init_by_array` reads `key[0]` of an empty key |
+| `modules/io/pto/src/io_pto.cpp:89`, `:117-127` | a negative channel becomes a huge unsigned number in the tag `decay_channel`; `add_inspection_data` returns true when all parts are empty and stores the decay as channel 0 |
+| `modules/io/base/src/TTTRStreamWriter.cpp:266`; `modules/io/pto/src/io_pto.cpp:836` | a batch is durable only from `auto_checkpoint` or `checkpoint()`, not "when the buffer limit is reached" as the header says; the PTO stream ignores the flag |
+| `modules/io/mat/src/MatFile.cpp:196-197`; `modules/io/base/src/PhotonSink.cpp:39-43` | `set_node_real/imag` do not check the byte count against the dimensions; `add_sink` takes the same sink twice |
+| `StreamingBurstDetector::get_bursts`, `SimSystem::emitters` | cannot be read from Python: no vector template for `Burst` and `SimEmitter` |
+
+**Version and packaging**
+
+| where | what happens |
+|---|---|
+| `modules/cli/CMakeLists.txt:46`, `modules/plugin/CMakeLists.txt:28` | `${PROJECT_VERSION}`: the program `tttr` and the plugin host state 0.27.0 where Python states 0.27.0a1 |
+| `recipes/py/build.sh`, `build.bat` | `-DBUILD_LIBRARY=OFF`: the conda package for Windows has no program `tttr`; the pip wheels have none either |
+| `recipes/py/recipe.yaml` host | `doxygen`, `highfive`, `nlohmann_json`, `eigen` are listed and not used by the build |
+
 ## `add_pile_up_to_model` counts a channel's own photons as earlier ones
 
 Found 2026-12-28 from ChiSurf. `add_pile_up_to_model_ad` (`modules/spectroscopy/decay/include/DecayConvolution.h`)
