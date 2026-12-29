@@ -42,6 +42,18 @@ void register_fcs_descriptors();
 }
 #endif
 
+/// @brief Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the cross-correlation of two.
+///
+/// `correlator = tttrlib.Correlator(tttr=data, channels=([0], [2]))` correlates the photons
+/// of routing channel 0 with those of routing channel 2. `tttr=(tttr_1, tttr_2)` takes two
+/// TTTR objects, and `macro_times=(t1, t2)` with `weights=(w1, w2)` takes plain arrays.
+/// `method` is "wahl" (default), "felekyan" or "laurence"; `n_bins` (default 17) and
+/// `n_casc` (default 25) set the lag times; `make_fine=True` adds the micro time to the
+/// macro time for lag times below one macro time clock tick.
+///
+/// `correlator.x_axis` gives the lag times (seconds for TTTR data) and
+/// `correlator.correlation` the normalised correlation, both as numpy arrays. The curve is
+/// computed when it is first read, and again after a setting or the data changed.
 class Correlator {
 
     friend class CorrelatorCurve;
@@ -117,7 +129,7 @@ protected:
      * Based on:
      *  Fast calculation of fluorescence correlation data with asynchronous
      *  time-correlated single-photon counting, Michael Wahl, Ingo Gregor,
-     *  Matthias Patting, Joerg Enderlein, Optics Express Vol. 11, No. 26, p. 3383
+     *  Matthias Patting, Joerg Enderlein, Optics Express Vol. 11, No. 26, p. 3583
      *
      * @param[in] n_casc The number of the cascades
      * @param[in] n_bins The number of bins per cascase
@@ -143,7 +155,7 @@ protected:
      * Based on:
      *  Fast calculation of fluorescence correlation data with asynchronous
      *  time-correlated single-photon counting, Michael Wahl, Ingo Gregor,
-     *  Matthias Patting, Joerg Enderlein, Optics Express Vol. 11, No. 26, p. 3383
+     *  Matthias Patting, Joerg Enderlein, Optics Express Vol. 11, No. 26, p. 3583
      *
      * @param[in] np1 The sum of the weights in the first correlation channel
      * @param[in] dt1 The time difference between the first event and the last event in the
@@ -174,7 +186,7 @@ protected:
      * 
      * Based on:
      *  Fast, flexible algorithm for calculating photon correlations, Ted A.
-     *  Laurence, Samantha Fore, Thomas Huser, Optics Express Vol. 31 No. 6, p.829
+     *  Laurence, Samantha Fore, Thomas Huser, Optics Letters Vol. 31, No. 6, p. 829
     */
     static void ccf_laurence(
             std::vector<unsigned long long> &taus, 
@@ -333,7 +345,7 @@ public:
      * - Felekyan, S., et al., 2005. Full correlation from picoseconds to seconds by time-resolved and
      *   time-correlated single photon detection. Review of Scientific Instruments, 76(8), p.083104.
      * - Wahl, M., et al., 2003. Fast calculation of fluorescence correlation data with asynchronous
-     *   time-correlated single-photon counting, Opt Express Vol. 11, No. 26, p. 3383.
+     *   time-correlated single-photon counting, Opt Express Vol. 11, No. 26, p. 3583.
      * - Laurence, T.A., et al., 2006. Fast, flexible algorithm for calculating photon correlations,
      *   Opt Lett. 15;31(6):829-31.
      */
@@ -378,6 +390,11 @@ public:
     static std::vector<std::string> correlation_method_names();
     /// Whether `name` is a built-in or plugin method.
     static bool has_correlation_method(const std::string& name);
+    /// @brief Gives the names of all correlation methods as one text.
+    ///
+    /// The names are those of `correlation_method_names`: the methods of the library and
+    /// the methods that plugins added, sorted by name.
+    /// @return the names joined by a comma and a blank, for example "felekyan, laurence, wahl"
     static std::string joined_correlation_method_names();
 
 
@@ -554,6 +571,13 @@ public:
             bool make_fine = false
     );
 
+    /// @brief Gives the two TTTR objects that are correlated (in Python also `correlator.tttr`).
+    ///
+    /// They are the objects given to `set_tttr` or made by the constructor from
+    /// `tttr` and `channels`. For an auto-correlation both are the same object.
+    /// @return in Python a tuple (TTTR of the first stream, TTTR of the second stream);
+    ///         an entry is None when the stream never got a TTTR object, as with data
+    ///         from plain arrays (`set_macrotimes`)
     std::pair<std::shared_ptr<TTTR>, std::shared_ptr<TTTR>> get_tttr();
 
     /*!
