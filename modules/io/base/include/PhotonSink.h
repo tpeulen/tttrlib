@@ -129,6 +129,9 @@ public:
     /// Detach a consumer. Safe to call for one that was never attached.
     void remove_sink(PhotonSink* sink);
 
+    /// @brief Number of consumers attached to the hub.
+    /// @return number of sinks; a sink attached twice with add_sink() counts twice and gets every
+    /// batch of events twice
     std::size_t n_sinks() const;
 
     /// Events handed to this hub.

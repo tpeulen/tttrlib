@@ -93,6 +93,12 @@ public:
 
     //! The 116-byte descriptive text, trailing blanks and NULs removed.
     std::string header_text() const { return header_text_; }
+    /// @brief Sets the descriptive text that save() writes at the start of the file.
+    ///
+    /// The file holds 116 bytes of text: a longer text is cut, a shorter one is filled with blanks.
+    /// With an empty text save() writes "MATLAB 5.0 MAT-file Platform: tttrlib, Created on: " and
+    /// the local date and time.
+    /// @param text the text; default empty
     void set_header_text(const std::string& text) { header_text_ = text; }
     //! The header's version word (0x0100 for every Level-5 writer).
     int version() const { return version_; }
@@ -104,19 +110,65 @@ public:
     //! The variables, in file order.
     std::vector<int> top_level() const { return top_level_; }
 
+    /// @brief Name of an array.
+    /// @param i index of the node, 0 to n_nodes() - 1; another index raises an error
+    /// @return the name stored with the array; for a variable of the file (top_level) this is the
+    /// variable name
     std::string node_name(int i) const;
+    /// @brief MATLAB class of an array, as a number of MatClass.
+    /// @param i index of the node, 0 to n_nodes() - 1; another index raises an error
+    /// @return 1 cell, 2 struct, 3 object, 4 char, 6 double, 7 single, 8 int8, 9 uint8, 10 int16,
+    /// 11 uint16, 12 int32, 13 uint32, 14 int64, 15 uint64 (in Python tttrlib.MAT_CELL and so on);
+    /// -1 (MAT_UNREADABLE) for a variable that could not be read, see node_error()
     int node_class(int i) const;
+    /// @brief Says whether an array has an imaginary part (node_imag).
+    /// @param i index of the node, 0 to n_nodes() - 1; another index raises an error
+    /// @return true for a complex array
     bool node_complex(int i) const;
+    /// @brief Says whether an array is a MATLAB logical array (true/false values).
+    /// @param i index of the node, 0 to n_nodes() - 1; another index raises an error
+    /// @return true for a logical array
     bool node_logical(int i) const;
+    /// @brief Says whether a variable is marked as global in the file.
+    /// @param i index of the node, 0 to n_nodes() - 1; another index raises an error
+    /// @return true for a global variable; always false for an array inside a cell or a struct
+    /// that was read from a file
     bool node_global(int i) const;
+    /// @brief Dimensions of an array, as MATLAB counts them (rows, columns, ...).
+    ///
+    /// The values of the array are stored column by column: the first index runs fastest.
+    /// @param i index of the node, 0 to n_nodes() - 1; another index raises an error
+    /// @return the size along each dimension (elements)
     std::vector<long long> node_dims(int i) const;
+    /// @brief Storage type of the bytes of the real (or only) part, as a number of MatDataType.
+    ///
+    /// This is the type the bytes of node_real() have. It can be smaller than the class: MATLAB may
+    /// store a double array of small whole numbers as uint8.
+    /// @param i index of the node, 0 to n_nodes() - 1; another index raises an error
+    /// @return 1 int8, 2 uint8, 3 int16, 4 uint16, 5 int32, 6 uint32, 7 single, 9 double, 12 int64,
+    /// 13 uint64, 16 UTF-8, 17 UTF-16, 18 UTF-32 (in Python tttrlib.MI_INT8 and so on); 0 for a
+    /// cell, a struct and an object read from a file
     int node_real_type(int i) const;
+    /// @brief Storage type of the bytes of the imaginary part, as a number of MatDataType.
+    /// @param i index of the node, 0 to n_nodes() - 1; another index raises an error
+    /// @return the type of the bytes of node_imag(), numbered as in node_real_type(). For an array
+    /// read from a file it is 0 unless the array is complex; for a node made with add_node() it is
+    /// the real type when no other type was given
     int node_imag_type(int i) const;
     //! Number of struct/object fields.
     int node_n_fields(int i) const;
     //! Name of field \p k (fields are exposed one at a time so no binding needs a string-vector type).
     std::string node_field_name(int i, int k) const;
+    /// @brief Name of the MATLAB class of an object (array class 3, MAT_OBJECT).
+    /// @param i index of the node, 0 to n_nodes() - 1; another index raises an error
+    /// @return the class name; empty for every array that is not an object
     std::string node_class_name(int i) const;
+    /// @brief The arrays inside a cell, a struct or an object, as node indices.
+    ///
+    /// A cell has one child per element, column by column. A struct or object has, for each of its
+    /// elements column by column, one child per field, in the order of the fields.
+    /// @param i index of the node, 0 to n_nodes() - 1; another index raises an error
+    /// @return indices of the child nodes; empty for a numeric or char array
     std::vector<int> node_children(int i) const;
     //! Why an MAT_UNREADABLE node could not be read.
     std::string node_error(int i) const;
@@ -130,11 +182,51 @@ public:
     int add_node(const std::string& name, int mx_class, std::vector<long long> dims,
                  int real_type = 0, bool is_complex = false, bool is_logical = false,
                  int imag_type = 0, bool is_global = false);
+    /// @brief Sets the bytes of the real (or only) part of a numeric or char array.
+    ///
+    /// The bytes are the values in the storage type given to add_node() as real_type, in the byte
+    /// order of this machine, column by column. Their number is not checked against the
+    /// dimensions. In Python the call takes the node index and one numpy array of uint8, for
+    /// example `values.astype('f8').ravel(order='F').view('u1')` for a node with the real type double.
+    /// @param i index of the node, as add_node() returned it; another index raises an error
+    /// @param in_data the bytes
+    /// @param n_data number of bytes
     void set_node_real(int i, const unsigned char* in_data, int n_data);
+    /// @brief Sets the bytes of the imaginary part of a complex array.
+    ///
+    /// The bytes are the values in the storage type imag_type of the node, laid out as for
+    /// set_node_real(). save() writes them only for a node that was added as complex. In Python the
+    /// call takes the node index and one numpy array of uint8.
+    /// @param i index of the node, as add_node() returned it; another index raises an error
+    /// @param in_data the bytes
+    /// @param n_data number of bytes
     void set_node_imag(int i, const unsigned char* in_data, int n_data);
+    /// @brief Adds a field to a struct or object node; the fields keep the order of the calls.
+    ///
+    /// save() needs one child for every element and field of a struct (add_child) and raises an
+    /// error otherwise.
+    /// @param i index of the struct or object node; an unknown index raises an error
+    /// @param name name of the field
     void add_node_field_name(int i, const std::string& name);
+    /// @brief Sets the name of the MATLAB class of an object node (array class 3, MAT_OBJECT).
+    ///
+    /// save() writes the name only for an object node.
+    /// @param i index of the node; an unknown index raises an error
+    /// @param name the class name
     void set_node_class_name(int i, const std::string& name);
+    /// @brief Puts one array inside another: appends a node to the children of a cell, struct or
+    /// object node.
+    ///
+    /// The order of the calls is the order in the file: for a cell its elements column by column;
+    /// for a struct, element after element, the fields in the order of the field names.
+    /// @param parent index of the cell, struct or object node; an unknown index raises an error
+    /// @param child index of the node to put inside; an unknown index raises an error
     void add_child(int parent, int child);
+    /// @brief Makes a node a variable of the file.
+    ///
+    /// save() writes the variables in the order of these calls, each with everything inside it. A
+    /// node that is neither a variable nor inside one is not written.
+    /// @param i index of the node; an unknown index raises an error
     void add_top_level(int i);
 
 private:

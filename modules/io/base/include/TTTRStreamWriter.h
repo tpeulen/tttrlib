@@ -93,6 +93,8 @@ public:
     /// Drain, checkpoint, stop the writer thread, close. Also done by the destructor.
     bool close();
 
+    /// @brief Says whether a file is open for writing.
+    /// @return true from a successful create() until close(); false before and after
     bool is_open() const;
 
     /// Events a reader would get from the file right now.
@@ -122,6 +124,10 @@ public:
      * limit is taken when nothing else is waiting.
      */
     void set_buffer_limit(std::uint64_t events);
+    /// @brief Largest number of events that may wait in memory before append() blocks
+    /// (see set_buffer_limit).
+    /// @return the limit (events); default 8388608 (8 x 1024 x 1024); after set_buffer_limit(0)
+    /// it is 1
     std::uint64_t buffer_limit() const;
 
     /*!
@@ -132,6 +138,14 @@ public:
      * buffer limit is reached".
      */
     void set_auto_checkpoint(std::uint64_t events);
+    /// @brief Number of waiting events from which the writer makes a batch durable by itself
+    /// (see set_auto_checkpoint).
+    ///
+    /// When append() has this many events or more waiting in memory, its batch is written the way
+    /// checkpoint() writes. A format that makes every batch durable, as the PTO stream does, is
+    /// not changed by this value.
+    /// @return the threshold (events); default 0, and then only checkpoint() and close() ask for
+    /// a durable write
     std::uint64_t auto_checkpoint() const;
 
     /// Why the last call returned false.

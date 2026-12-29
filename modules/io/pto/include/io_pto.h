@@ -135,8 +135,43 @@ public:
 
     /// Embed cheap inspection data (time trace, fluorescence decays, TTTR metadata) into the PTO container.
     bool add_inspection_trace(const std::vector<std::uint32_t>& counts, double dt_s);
+    /// @brief Stores the decay histogram of one detection channel in the container, for a quick
+    /// look at a measurement without reading its photons.
+    ///
+    /// The counts become an object of the kind "decay" with the encoding "uint32" and the name
+    /// "decay_ch" followed by the channel number. It carries three tags: decay_channel, decay_bins
+    /// and microtime_resolution_ns. A second call for the same channel adds a second object with
+    /// the same name; find() gives the last one. Call commit() afterwards: without it the object
+    /// is not part of the file.
+    /// @param channel number of the detection channel, 0 or more; a negative number is stored in
+    /// the tag decay_channel as a very large number
+    /// @param counts counts per micro time bin; in Python a list or a numpy array of uint32
+    /// @param microtime_ns width of one micro time bin (nanoseconds)
+    /// @return true when the object was added; false when the container is not open, is open
+    /// read-only (see error()) or counts is empty
     bool add_inspection_decay(int channel, const std::vector<std::uint32_t>& counts, double microtime_ns);
+    /// @brief Stores the metadata of a measurement as JSON text in the container.
+    ///
+    /// The text becomes an object of the kind "metadata" with the encoding "json" and the name
+    /// "tttr_metadata". It is stored as given and is not checked. Call commit() afterwards:
+    /// without it the object is not part of the file.
+    /// @param metadata_json the JSON text
+    /// @return true when the object was added; false when the container is not open, is open
+    /// read-only (see error()) or the text is empty
     bool add_inspection_metadata(const std::string& metadata_json);
+    /// @brief Stores an intensity trace, a decay histogram and metadata in one call.
+    ///
+    /// Calls add_inspection_trace(), add_inspection_decay() with channel 0 and
+    /// add_inspection_metadata(), and leaves out each part that is empty. Call commit()
+    /// afterwards: without it the objects are not part of the file.
+    /// @param trace_counts counts per time bin of the intensity trace; in Python a list or a
+    /// numpy array of uint32
+    /// @param trace_dt_s width of one time bin of the trace (seconds)
+    /// @param decay_counts counts per micro time bin; stored as the decay of channel 0
+    /// @param microtime_ns width of one micro time bin (nanoseconds)
+    /// @param metadata_json metadata as JSON text; default empty
+    /// @return true when every part that is not empty was added; also true when all parts are
+    /// empty and nothing was added
     bool add_inspection_data(const std::vector<std::uint32_t>& trace_counts,
                             double trace_dt_s,
                             const std::vector<std::uint32_t>& decay_counts,
