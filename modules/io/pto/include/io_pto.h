@@ -143,12 +143,11 @@ public:
     /// and microtime_resolution_ns. A second call for the same channel adds a second object with
     /// the same name; find() gives the last one. Call commit() afterwards: without it the object
     /// is not part of the file.
-    /// @param channel number of the detection channel, 0 or more; a negative number is stored in
-    /// the tag decay_channel as a very large number
+    /// @param channel number of the detection channel, 0 or more
     /// @param counts counts per micro time bin; in Python a list or a numpy array of uint32
     /// @param microtime_ns width of one micro time bin (nanoseconds)
     /// @return true when the object was added; false when the container is not open, is open
-    /// read-only (see error()) or counts is empty
+    /// read-only (see error()), counts is empty or the channel is negative
     bool add_inspection_decay(int channel, const std::vector<std::uint32_t>& counts, double microtime_ns);
     /// @brief Stores the metadata of a measurement as JSON text in the container.
     ///
@@ -170,8 +169,8 @@ public:
     /// @param decay_counts counts per micro time bin; stored as the decay of channel 0
     /// @param microtime_ns width of one micro time bin (nanoseconds)
     /// @param metadata_json metadata as JSON text; default empty
-    /// @return true when every part that is not empty was added; also true when all parts are
-    /// empty and nothing was added
+    /// @return true when every part that is not empty was added; false when one of them was
+    /// not, and when all parts are empty
     bool add_inspection_data(const std::vector<std::uint32_t>& trace_counts,
                             double trace_dt_s,
                             const std::vector<std::uint32_t>& decay_counts,

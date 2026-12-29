@@ -171,6 +171,9 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: inspection data of a PTO container (`PtoFile`).** `add_inspection_decay` refuses a negative channel and
+  returns `False`; it stored the decay with a very large number in the tag `decay_channel`. `add_inspection_data`
+  returns `False` when all its parts are empty and nothing was stored; it returned `True`.
 - **Fixed: `SimRandomV.seed` gives the numbers of the seed, whatever was drawn before.** `draw()` computes two sets
   of normals and keeps the second. After an odd number of calls the first `draw()` after `seed()` returned the set
   of the old seed.

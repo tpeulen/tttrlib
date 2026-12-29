@@ -77,7 +77,8 @@ bool PtoFile::add_inspection_trace(const std::vector<std::uint32_t>& counts, dou
 }
 
 bool PtoFile::add_inspection_decay(int channel, const std::vector<std::uint32_t>& counts, double microtime_ns) {
-    if (!is_open() || counts.empty()) return false;
+    // The tag decay_channel is an unsigned number: a negative channel has no place in it.
+    if (!is_open() || counts.empty() || channel < 0) return false;
     std::size_t nbytes = counts.size() * sizeof(std::uint32_t);
     const unsigned char* ptr = reinterpret_cast<const unsigned char*>(counts.data());
     std::string obj_name = "decay_ch" + std::to_string(channel);
@@ -119,6 +120,9 @@ bool PtoFile::add_inspection_data(const std::vector<std::uint32_t>& trace_counts
                                   const std::vector<std::uint32_t>& decay_counts,
                                   double microtime_ns,
                                   const std::string& metadata_json) {
+    // Nothing to store is no success: the caller would take the container for one with
+    // inspection data.
+    if (trace_counts.empty() && decay_counts.empty() && metadata_json.empty()) return false;
     bool ok = true;
     if (!trace_counts.empty()) ok &= add_inspection_trace(trace_counts, trace_dt_s);
     if (!decay_counts.empty()) ok &= add_inspection_decay(0, decay_counts, microtime_ns);
