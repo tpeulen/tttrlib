@@ -5214,6 +5214,21 @@ peak memory across releases. Measured numbers: [`PERF.md`](PERF.md).
 - Portable SIMD: AVX/NEON kernels are compiled in and selected at runtime, so a
   single binary stays fast across CPUs.
 
+## [0.26.2] - 2026-03-16
+
+### Fixed
+- Windows: arrays that a function gives to Python (histograms, the tables of the micro-time linearization,
+  selections of `TTTR`) are allocated the way Python frees them. The heap could be damaged.
+- The Python binding builds with SWIG 4.2 and newer.
+- The command line script `bin/tttrlib` is back, and loads its heavy imports only in the command that needs
+  them.
+
+## [0.26.1] - 2026-03-16
+
+### Changed
+- HighFive and nlohmann_json are part of the source tree; they were git submodules. Photon-HDF5 support is
+  compiled only when HighFive is found.
+
 ## [0.26.0] - 2026-03-08
 
 ### Added
