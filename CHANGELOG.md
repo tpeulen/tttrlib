@@ -16,7 +16,8 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
   `image.intensity` is `uint32`.
 - **Removed**: the classes of the old decay fits (`Fit23` to `Fit26`, `DecayFit23` to
   `DecayFit26` and their settings) for `DecayFit2`, `setup_vector` and `DecayFitProblem`;
-  `fconv_avx` for `fconv`; `CLSMISM` for `CLSMSuperRes`; the header constants of Python.
+  `fconv_avx` for `fconv`; `CLSMISM` for `CLSMSuperRes`; the header constants of Python; the program
+  `tttrlib` for `tttr`. The old names have no alias.
 - **New**: live analysis, burst table in one pass, eight burst searches, accurate FRET, hidden
   Markov models and burst variance, one interface for decay fits, photon simulator,
   super-resolution, tables and the PTO container, five more file formats, bindings for R, Java and
