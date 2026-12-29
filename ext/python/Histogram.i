@@ -56,6 +56,22 @@
 %rename (bincount1D) bincount1D_arrays;
 %apply (int* IN_ARRAY1, int DIM1) { (const int* bincount_data, int n_bincount_data) }
 %apply (int* INPLACE_ARRAY1, int DIM1) { (int* bincount_out, int n_bincount_out) }
+// docstring by the C++ name of the wrapper: the text of bincount1D in Histogram.h does not reach it
+%feature("docstring") bincount1D_arrays "
+Count how often each whole number occurs in an array.
+
+For every value v of `bincount_data` with 0 <= v < len(bincount_out) the entry
+bincount_out[v] is raised by one. Other values are skipped. The counts are added to
+what `bincount_out` holds: start with zeros for a plain count.
+
+Parameters
+----------
+* `bincount_data` :
+    the values to count, an int32 array
+* `bincount_out` :
+    int32 array that receives the counts, entry v for the value v. It is changed in
+    place; its length is the number of bins
+";
 %inline %{
 void bincount1D_arrays(const int* bincount_data, int n_bincount_data,
                        int* bincount_out, int n_bincount_out) {
