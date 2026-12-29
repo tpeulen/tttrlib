@@ -16,87 +16,154 @@ Many old names are gone. Read the first two sections before you update.
 Results that change
 -------------------
 
-* **PDA histograms are no longer mirrored.** The model histogram had channel 1 and
-  channel 2 exchanged. A ``probability_ch1`` fitted with an older version may be the
-  complement, :math:`1 - p`, of the right one. The row of every matrix is channel 1.
-* **Correlation curves have the right lag times.** From the second cascade on, the lags
-  were up to one step off (``wahl``: 10 where it said 11). ``felekyan`` has a lag axis of
-  its own, with half the spacing. The amplitudes are the same.
-* **Lifetimes from a time axis longer than the excitation period are right.** That is the
-  usual case for time-tagged files: 4096 channels of 16 ps are 65.5 ns, a laser with 40 MHz
-  has a period of 25 ns. The light of the earlier pulses was too weak or missing in the
-  model, and the fits compared it with channels that are never filled. With a
-  period of 12.5 ns, a lifetime of 4.0 ns gave 3.95 ns on an axis of 12.8 ns, 3.67 on 16.4,
-  3.64 on 25 and 4.15 on 65.5 ns in ``fit23``; two lifetimes of 1.0 and 4.0 ns gave 0.41 and
-  2.77 ns in the n-exponential fit on 65.5 ns. Now they are right to 0.2 %. Repeat fits
-  whose decay was longer than the period. Decays cut to one period or less give the same
-  numbers as before. When no photon was counted after the first period, ``fit23``,
-  ``fit24``, ``fit25`` and the n-exponential fit now leave these channels out by themselves.
-  A single count there brings the whole axis back: ``get_microtime_histogram(minlength=-2)``
-  cuts the decay to one period.
-* **Fits without an instrument response** gave lifetimes that were too long: with 256
-  channels and a period of 12.5 ns by 4.5 % at 1 ns, 2.7 % at 2 ns and 2.3 % at 4 ns, with
-  4096 channels by 0.3 % or less. A response whose only light is in channel 0 now means
-  "no response" to every fit, for each polarisation on its own. Fits with a measured
-  response give the same numbers as before.
-* **A fit range is used.** ``fit_start`` and ``fit_stop`` in the setup of ``fit23`` to
-  ``fit26`` and ``photonmle`` were accepted and ignored: scattered light or a second pulse
-  that you had excluded was still fitted. Now only these channels are compared, in both
-  polarisations. ``gamma`` is the background fraction inside the range. Fits that set a
-  range give other numbers than before; fits without one give the same. See
-  :doc:`/fit-guide`.
-* **PhotonMLE with a pulse late in the range or after it** gave 0.001 ns. Now it gives the
-  lifetime, from the light of the pulse before. If no lifetime fits, ``tau`` is NaN and
-  ``reason`` 3.
-* **``DecayFit2.lnprob`` is the whole log likelihood**, no longer divided by the number of
-  channels. Errors from a sampler were too large by the square root of that number, 22 times
-  for two detectors with 250 channels. See :doc:`/fit-guide`. For ``fit25``, ``evaluate``
-  and ``lnprob`` scored a wrong curve; the fit was right.
-* **The n-exponential fit of two detection channels** through ``DecayFit2("fit_nexp")`` took
-  the responses of the two channels for one long response with two pulses, and gave 1.05 and
-  4.11 ns for 1.0 and 4.0 ns. ``FitNExp`` was right.
-* **T2 files number their inputs from 1.** Channel 0 is the sync input, as in PicoQuant's
-  own programs. In HydraHarp, MultiHarp and TimeHarp 260 T2 files add 1 to every channel
-  number in your scripts.
-* **SPC-600/630 files (256 channels) have the right macro times.** The counter overflow is
-  :math:`2^{17}`; before, the times ran backwards and the measurement was too short. The
-  clock is read from the file.
-* **PicoHarp T3 files (PT3, Leica SP8)** follow the format of the manufacturer, and their
-  decays have as many bins as a record can fill. The bins beyond were always empty.
-* **Leica SP5 images** use the frame markers that share a record with the last line, so all
-  frames are found (230 instead of 1 in the test file). ``marker_frame_start`` is
-  ``[4, 6]``.
-* **Images without a tag for the scan direction** are read as unidirectional outside Python
-  too; every second line was mirrored there.
-* **Pixels hold more than 65535 photons.**
-* **Burst filter results are arrays with one row per burst**, ``(n, 2)`` with the first and
-  last photon. ``TTTR.burst_search`` still returns a flat array: use ``.reshape(-1, 2)``.
-* **A file of unknown format raises an error.** Before, it gave an empty stream.
-  ``TTTR("run.spc")`` also raises if the file is missing. If you name the type, as in
-  ``TTTR("run.spc", "SPC-130")``, a missing file still gives an empty stream and a warning:
-  check ``len(data)``.
-* **The strict background selection works between many bursts.** ``StrictBackground.select()``
-  kept almost nothing from about one burst per hundred background photons on, and its rate was
-  random or 0.
-* **FIDA histograms with 16, 32, 64 or 128 bins were wrong** (``fida_pch`` with ``k_max`` 15,
-  31, 63 or 127), and fits of them ended far from the data. Repeat them; other lengths were
-  right.
+Each group starts with the results that were wrong. Every item says what to do after the update.
+
+Files and selections
+~~~~~~~~~~~~~~~~~~~~
+
+* **A mask selects photons.** ``data[data.micro_times > 100]`` returned as many events as before, all
+  of them the first or the second event of the file. Repeat what was done with such a selection;
+  ``data[np.flatnonzero(mask)]`` and ``TTTR(data, selection)`` were right.
+* **Every event of an** ``.sm`` **or a Photon-HDF5 file is a photon.** The readers did not set the type of the
+  events. An event could count as a marker, and was then missing in correlations, bursts and decays, in one run
+  and not in the next. Repeat analyses of such files.
 * **A file read as the wrong type raises an error.** ``TTTR("scan.ptu", "SPC-130")`` gave
   thousands of photons that were never measured, and as ``"HT3"`` it could take all memory.
   A file that names its format in its first bytes (PTU, HDF5, Photonscore, FLIM LABS, PTO) is
   now read as that format only. Results that came from such a call are wrong: read the file
   without a type. The SPC variants have no signature; there the type you pass is still used.
+* **PTU T3 files recorded with binning keep all channels.** The decay had 32768 channels divided by the binning
+  factor, and the photons of later channels were left out: with a binning of 32 those from channel 1024 on.
+  Compute the decays of such files again.
+* **Becker & Hickl files with a** ``.set`` **file have the channel width of the measurement.** SPC-130 files kept
+  the estimate from the macro clock: 6.1 ps for a FLIM file where SPCM says 3.05 ps. Lifetimes from such files
+  scale with the width: compute them again. Files without a ``.set`` file read as before.
+* **SPC-600/630 files (256 channels) have the right macro times.** The counter overflow is
+  :math:`2^{17}`; before, the times ran backwards and the measurement was too short. The
+  clock is read from the file. Read such files again.
+* **PicoHarp T3 files (PT3, Leica SP8)** follow the format of the manufacturer: 0.1 % of the photons were
+  lost, and markers were counted wrong. Their decays have as many bins as a record can fill; the bins beyond
+  were always empty. Read such files again.
+* **T3 files of the HydraHarp family (HHT3v2) with overflow records of count 0 have the right macro times.**
+  Such a record counted as no overflow, and every later macro time was 1024 sync periods early. Read such files
+  again.
+* **A micro-time range includes its first channel.** ``(2, 5)`` kept the channels 3 and 4 in masks and in
+  ``CLSMImage``; it keeps 2, 3 and 4. Compute decays and images of a range again where one channel matters.
+* **Flags of a PTU header that are set read as set.** A true tag of the type Bool8 could read as false. Check
+  scripts that read flags of inputs, markers or outputs from the header.
+* **T2 files number their inputs from 1.** Channel 0 is the sync input, as in PicoQuant's
+  own programs. In HydraHarp, MultiHarp and TimeHarp 260 T2 files add 1 to every channel
+  number in your scripts.
+* **A file of unknown format raises an error.** Before, it gave an empty stream.
+  ``TTTR("run.spc")`` also raises if the file is missing. If you name the type, as in
+  ``TTTR("run.spc", "SPC-130")``, a missing file still gives an empty stream and a warning:
+  check ``len(data)``.
 
+Decay fits
+~~~~~~~~~~
+
+* **Lifetimes from a time axis longer than the excitation period are right.** That is the
+  usual case for time-tagged files: 4096 channels of 16 ps are 65.5 ns, a laser with 40 MHz
+  has a period of 25 ns. The light of the earlier pulses was too weak or missing in the
+  model, and the fits compared it with channels that are never filled. With a
+  period of 12.5 ns, a lifetime of 4.0 ns gave 3.95 ns on an axis of 12.8 ns, 3.67 on 16.4,
+  3.64 on 25 and 4.15 on 65.5 ns in ``fit23``. Now it is right to 0.2 %. Repeat fits
+  whose decay was longer than the period. Decays cut to one period or less give the same
+  numbers as before. When no photon was counted after the first period, ``fit23``,
+  ``fit24`` and ``fit25`` now leave these channels out by themselves.
+  A single count there brings the whole axis back: ``get_microtime_histogram(minlength=-2)``
+  cuts the decay to one period.
+* **Fits without an instrument response** gave lifetimes that were too long: with 256
+  channels and a period of 12.5 ns by 4.5 % at 1 ns, 2.7 % at 2 ns and 2.3 % at 4 ns, with
+  4096 channels by 0.3 % or less. A response whose only light is in channel 0 now means
+  "no response" to every fit, for each polarisation on its own. Repeat fits that had no response. Fits with a
+  measured response give the same numbers as before.
+* **Fits without background of decays with few photons.** ``fit23`` and ``fit25`` left a channel out of the
+  likelihood, with its counts, where the model was 0, so a model that missed the late photons cost nothing. The
+  reference decay of 58 photons gives a lifetime of 0.721 where it gave 0.742. Repeat fits that had a background
+  of zero. With background the numbers are the same.
+* **The result of a fit depended on the fit before it**, for ``fit23`` with soft BIFL and without P+2S, for
+  ``fit25`` with soft BIFL, and for the rows of a ``fit26`` batch. Of 65 424 fits of one measurement, 95 and 802
+  changed with the number of threads. Repeat fits with these options. The default options were not affected.
+* ``fit24`` **reports the fraction it used.** A second amplitude outside 0 to 0.999 was held at the limit in the
+  curve, but came back as it was: -0.018 where the curve used 0. Where an old result is negative, read it as 0.
+* **Pile-up correction with empty channels.** ``add_pile_up_to_model`` set the model to 0 where the data had no
+  count, and ignored its ``stop`` argument. Repeat fits with pile-up correction of decays that have empty channels.
+
+Correlation
+~~~~~~~~~~~
+
+* **Correlation curves have the right lag times.** From the second cascade on, the lags were up to one step
+  too long: with the default of 17 bins per cascade 19 where the pairs have a lag of 18, at most 6 % of the lag.
+  ``felekyan`` has a lag axis of its own, with half the spacing. The amplitudes are the same. Fit the curves
+  again with the new lags.
 * **Correlation with** ``method="laurence"`` is normalised to the part of the measurement in which a pair of the
   given lag can exist. In 0.26 the curve of uncorrelated light fell with the lag: to 0.90 at a tenth of the
   measurement time and to about 0.5 at half of it. A value now stands at the first lag of its bin, before at the first lag
-  of the next one. The mean lag of the bin is ``(x[k] + x[k+1] - 1) / 2``; use it when you fit.
-* **A mask selects photons.** ``data[data.micro_times > 100]`` returned as many events as before, all
-  of them the first or the second event of the file. Repeat what was done with such a selection;
-  ``data[np.flatnonzero(mask)]`` and ``TTTR(data, selection)`` were right.
+  of the next one. The mean lag of the bin is ``(x[k] + x[k+1] - 1) / 2``; use it when you fit. Correlate and
+  fit again.
 * **Correlation with a lag axis of your own.** ``correlator.curve.set_x_axis`` only changed the lags;
   the values beside them were those of the standard axis. Repeat such curves with
   ``correlator.set_x_axis(lags)`` and ``method="laurence"``.
+
+Bursts and PDA
+~~~~~~~~~~~~~~
+
+* **PDA histograms are no longer mirrored.** The model histogram had channel 1 and
+  channel 2 exchanged. A ``probability_ch1`` fitted with an older version may be the
+  complement, :math:`1 - p`, of the right one: check it, or fit again. The row of every matrix is channel 1;
+  swap the indices where you read the matrix of the measurement.
+* **The CUSUM burst search finds the bursts.** ``burst_search_cusum_sprt`` with a signal-to-background ratio,
+  which it has by default, took nearly the background rate for the rate inside a burst. It missed bursts, and the
+  ratio acted the wrong way round. Search again.
+* **Burst filter results are arrays with one row per burst**, ``(n, 2)`` with the first and
+  last photon. ``TTTR.burst_search`` still returns a flat array: use ``.reshape(-1, 2)``.
+
+Images
+~~~~~~
+
+* **Leica SP5 images** use the frame markers that share a record with the last line, so all
+  frames are found (230 instead of 1 in the test file). ``marker_frame_start`` is
+  ``[4, 6]``. Build such images again.
+* **Image correlation of images that are not square.** ``CLSMImage.compute_ics`` read the lines with the wrong
+  step: wide frames were scrambled, tall ones could give NaN. Square images were right. Repeat the others.
+* ``image.intensity`` **holds more than 65535 photons per pixel**, as ``uint32``. ``get_intensity()`` still
+  counts in 16 bits: use ``get_intensity_u32()`` for bright pixels.
+* **A phasor without a response.** ``(0, 0)`` as the phasor of the response gave NaN. It raises ``ValueError``
+  now: pass ``(1, 0)``, the default, for "no response".
+* **Images without a tag for the scan direction** are read as unidirectional outside Python
+  too; every second line was mirrored there.
+
+Parts that are new in 0.27
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+0.26 did not have them. Their results changed between development versions.
+
+* **A fit range is used.** ``fit_start`` and ``fit_stop`` in the setup of ``fit23`` to
+  ``fit26`` and ``photonmle`` were accepted and ignored: scattered light or a second pulse
+  that you had excluded was still fitted. Now only these channels are compared, in both
+  polarisations. ``gamma`` is the background fraction inside the range. Fits that set a
+  range give other numbers than before: repeat them. Fits without one give the same. See
+  :doc:`/fit-guide`.
+* **The n-exponential fit on a time axis longer than the excitation period.** Two lifetimes of 1.0 and 4.0 ns
+  gave 0.41 and 2.77 ns on an axis of 65.5 ns with a period of 12.5 ns. Now they are right to 0.2 %, and the
+  fit leaves out the channels after the period when no photon was counted there. Repeat such fits.
+* **PhotonMLE with a pulse late in the range or after it** gave 0.001 ns. Now it gives the
+  lifetime, from the light of the pulse before. If no lifetime fits, ``tau`` is NaN and
+  ``reason`` 3. Repeat fits that gave 0.001 ns.
+* ``DecayFit2.lnprob`` **is the whole log likelihood**, no longer divided by the number of
+  channels. Errors from a sampler were too large by the square root of that number, 22 times
+  for two detectors with 250 channels. Sample again. See :doc:`/fit-guide`. For ``fit25``, ``evaluate``
+  and ``lnprob`` scored a wrong curve; the fit was right.
+* **The n-exponential fit of two detection channels** through ``DecayFit2("fit_nexp")`` took
+  the responses of the two channels for one long response with two pulses, and gave 1.05 and
+  4.11 ns for 1.0 and 4.0 ns. Repeat such fits. ``FitNExp`` was right.
+* **The strict background selection works between many bursts.** ``StrictBackground.select()``
+  kept almost nothing from about one burst per hundred background photons on, and its rate was
+  random or 0. Select again.
+* **FIDA histograms with 16, 32, 64 or 128 bins were wrong** (``fida_pch`` with ``k_max`` 15,
+  31, 63 or 127), and fits of them ended far from the data. Repeat them; other lengths were
+  right.
 
 Removed and renamed
 -------------------
@@ -110,8 +177,9 @@ There are no transition names.
    * - 0.26
      - 0.27
    * - ``Fit23`` to ``Fit26``, ``Fit2x``
-     - :class:`~tttrlib.DecayFit2` with the model name ``"fit23"`` to ``"fit26"``; same
-       results for the old test cases (:doc:`../fit-guide`)
+     - :class:`~tttrlib.DecayFit2` with the model name ``"fit23"`` to ``"fit26"``; the old test
+       cases give the same results within their tolerances, what differs is listed above
+       (:doc:`../fit-guide`)
    * - ``DecayFit``, ``DecayFit23`` to ``DecayFit26``
      - the same; ``DecayFit2.model_curve`` gives the curve of a model
    * - ``DecayFitSettings``, ``DecayFitCorrections``, ``MParam``, ``CreateMParam``, ``MGParam``
@@ -147,6 +215,8 @@ If you used a development version of 0.27:
      - :class:`~tttrlib.BurstVariance`: stream A is the acceptor, stream B the donor
    * - ``"run.pto|bursts"``
      - ``"run.pto/bursts"``
+   * - ``fconv_simd``, ``fconv_per_simd``
+     - ``fconv``, ``fconv_per``; the two old names still work and warn
    * - maximum entropy, ``NeuralNet``, the surrogate of the hidden Markov model
      - in the package `IMP.bff <https://github.com/Fluorescence-Tools/IMP.bff>`__
 
@@ -209,8 +279,9 @@ Live, simulated, and in other languages
   (:doc:`../simulator-guide`).
 * **Command line program** ``tttr``: ``tttr --help``, or the
   `list of commands <https://github.com/Fluorescence-Tools/tttrlib/blob/dev/modules/cli/README.md>`__.
-* **JavaScript, and more of the library in R and Java** (:doc:`../languages`), with one set
-  of test cases for all languages (:doc:`../conformance`).
+* **R, Java and JavaScript**, and a plugin for ImageJ/Fiji; 0.26 had Python only
+  (:doc:`../languages`, :doc:`../imagej-plugin`). One set of test cases serves all languages
+  (:doc:`../conformance`).
 * **Plugins and pipelines**: analyses are entries of a registry, can be extended, and can
   be stored as a document (:doc:`../pipelines`).
 
@@ -230,16 +301,26 @@ Measured against 0.26.2; more in the
 Fixed
 -----
 
-* **Several writers of one** ``.pto`` **file no longer lose results.** Two of them could write
-  at the same time when a third had just ended.
-* **The ImageJ plugin runs on Intel Macs.** Its Intel library was one for Apple silicon.
+* ``TTTR.write`` returns ``False`` when the file could not be written completely, as on a full disk. It
+  returned ``True``.
+* PTU files written by tttrlib open in other programs, and a PTU file written from an HT3 scan keeps its image
+  size and frame marker.
 * ``Pda.compute_experimental_histograms`` used a quarter of the time windows.
-* PTU files written by tttrlib open in other programs.
-* The micro-time range of ``CLSMImage`` and masks includes the first channel.
+* ``TTTR.alex_to_microtime`` gives a phase from 0 on also where the shift is larger than the macro time.
+* The Gaussian fit of the localization returns the fitted parameters; it returned the start values.
 * ``for frame in image`` ends after the last frame; it crashed before.
+* A header of a file that does not exist and a correlation of a stream without photons no longer crash.
 * PicoHarp images from a selection, a copy or a container have their frames.
 * Errors in C++ become exceptions; they no longer end the program.
 * Memory of PDA results is freed.
+* On Windows, settings and exported headers are UTF-8, a file can be written under a path with letters outside
+  the code page, and file offsets beyond 2 GiB are right.
+
+In parts that are new in 0.27:
+
+* **Several writers of one** ``.pto`` **file no longer lose results.** Two of them could write
+  at the same time when a third had just ended.
+* **The ImageJ plugin runs on Intel Macs.** Its Intel library was one for Apple silicon.
 
 Known issues
 ------------
@@ -276,6 +357,8 @@ Known issues
 * **A scan written as** ``.sm`` **has its markers as photons.** The format has no markers, and
   ``TTTR.write`` stores each one as a photon of the channel with its number (1, 2 or 4 for
   PicoQuant). Write the photons only: ``data[data.event_types == 0].write("photons.sm", "SM")``.
+* ``fit24`` **does not use soft BIFL.** With ``soft_bifl_scatter_flag`` it gives the same result as without.
+  ``fit23`` and ``fit25`` use it.
 
 Every change is in the
 `changelog <https://github.com/Fluorescence-Tools/tttrlib/blob/dev/CHANGELOG.md>`__.

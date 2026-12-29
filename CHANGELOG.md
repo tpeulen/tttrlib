@@ -5,18 +5,23 @@
 The first pre-release of 0.27.0; the last release is 0.26.2. What a user needs to know, with
 a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 
-- **Results that change**: PDA histograms are no longer mirrored; the lag times of correlation
-  curves from the second cascade on; T2 input channels count from 1, channel 0 is the sync;
-  SPC-600/630 macro times; frames of Leica SP5 and PicoHarp images; `BurstFilter` returns
-  `(n, 2)` arrays; a file of unknown format raises an error.
+- **Results that were wrong and are right now**: a mask (`data[mask]`) selects photons; every event of an `.sm`
+  or Photon-HDF5 file is a photon; PTU T3 files with binning, Becker & Hickl files with a `.set` file,
+  SPC-600/630, PicoHarp T3 and HHT3v2 files; lifetimes on a time axis longer than the excitation period, and
+  without an instrument response; the lag times of correlation curves, and the method `laurence`; PDA
+  histograms are no longer mirrored; the CUSUM burst search; frames of Leica SP5 images; image correlation of
+  images that are not square. The page says for each one which analyses to repeat.
+- **Calls that behave in another way**: T2 input channels count from 1, channel 0 is the sync; a file of
+  unknown format, or read as the wrong type, raises an error; `BurstFilter` returns `(n, 2)` arrays;
+  `image.intensity` is `uint32`.
 - **Removed**: the classes of the old decay fits (`Fit23` to `Fit26`, `DecayFit23` to
   `DecayFit26` and their settings) for `DecayFit2`, `setup_vector` and `DecayFitProblem`;
   `fconv_avx` for `fconv`; `CLSMISM` for `CLSMSuperRes`; the header constants of Python.
 - **New**: live analysis, burst table in one pass, eight burst searches, accurate FRET, hidden
   Markov models and burst variance, one interface for decay fits, photon simulator,
-  super-resolution, tables and the PTO container, five more file formats, JavaScript, and the
-  command line program `tttr`.
-- **Faster**: confocal images need a third of the time and less memory.
+  super-resolution, tables and the PTO container, five more file formats, bindings for R, Java and
+  JavaScript, and the command line program `tttr`.
+- **Faster**: a confocal image takes 63 % less time and 12 % less memory (`PERF.md`).
 
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
@@ -36,6 +41,12 @@ by what a user notices, not by time.
   default (4). The count rate inside a burst was set to nearly the rate of the background, so the test could not
   tell the two apart, and the ratio acted the wrong way round. The rate inside a burst is now the ratio times the
   background rate. Also wrong in 0.26: bursts of this search differ.
+- **Fixed: the lag times of `Correlator`, method `wahl`.** A cascade counts its pairs at whole multiples of its
+  step, but the axis kept the remainder of the lag at which the cascade starts. The lags were too long by up to
+  one step: with the default of 17 bins per cascade from the second cascade on (19 where the pairs have a lag of
+  18), at most 6 % of the lag; with 8 bins from the fifth cascade on. The values of the curve are the same. The
+  correlation time fitted to a two-state emitter was 9, 5 and 2.5 % off with 8, 16 and 32 bins; it is 0.5 %
+  off now. `StreamingCorrelator` has the same axis. Also wrong in 0.26.
 - **Fixed: `CLSMImage.compute_ics` for images that are not square.** The lines were read with the wrong step, and
   the transform back did not fit the transform forth. Frames with more pixels per line than lines came out
   scrambled; the others were read past their end and could give NaN. Square images were right. The result now
@@ -102,8 +113,8 @@ by what a user notices, not by time.
 - **Added: `CLSMImage.get_fluorescence_decay(max_micro_time_channels=...)`** limits the channels of the decay
   stack. `set_pixel_duration_matrix(durations)` gives every pixel its own dwell time (lines x pixels).
 - **Added: `CLSMImage.get_record_kinds()`** says for every record what it is: photon, pixel marker, line start,
-  line stop, frame marker or another marker (`CLSMRecordKind`). `classify_records` and
-  `classify_records_events` do the same for a `TTTR` and for arrays.
+  line stop, frame marker or another marker (`CLSM_RECORD_PHOTON` to `CLSM_RECORD_OTHER_MARKER`).
+  `classify_records` and `classify_records_events` do the same for a `TTTR` and for arrays.
 - **Added: `tttrlib.imappend(path, page)`** adds one grey or RGB page to a TIFF file, for recordings that grow. A
   file it creates is a BigTIFF.
 - **Added: filtered FCS.** `FfcsFilter` holds the filters of the species for every routing channel, is stored as
