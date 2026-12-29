@@ -15,15 +15,27 @@
 
 
 
+/// @brief The lag axis of a correlation curve: how many lag times it has, how they are spaced and
+/// how long one clock tick is.
+///
+/// Every CorrelatorCurve has one as its field `settings`. A Correlator fills it: the tick
+/// duration when it gets TTTR data, the method when a correlation method is chosen. To change
+/// the number of lag times use set_n_bins and set_n_casc of the curve or of the Correlator (in
+/// Python the attributes n_bins and n_casc): they compute the lag times again. Writing a field
+/// here does not.
 struct CorrelationCurveSettings{
 
-    /// Time calibration the duration of a single macro time unit
+    /// Duration of one clock tick of the lag axis (seconds). CorrelatorCurve::get_x_axis
+    /// multiplies the lag times by it. A Correlator sets it from the macro time resolution of
+    /// its TTTR data, divided by the number of micro time channels when the micro times are
+    /// used. Default: 1.0, the lag times are then in clock ticks.
     double macro_time_duration = 1.0;
 
-    /// The number of cascades that coarsen the data
+    /// Number of cascades. From one cascade to the next the spacing of the lag times doubles
+    /// (with the method "felekyan" the first two cascades have the same spacing). Default: 25.
     unsigned int n_casc = 25;
 
-    /// The number of bins (correlation channels) per cascade
+    /// Number of lag times in one cascade. Default: 17.
     unsigned int n_bins = 17;
 
     /// The number of points in a correlation curve
@@ -31,11 +43,24 @@ struct CorrelationCurveSettings{
         return n_casc * n_bins + 1;
     }
 
+    /// Name of the correlation method that the lag times are made for. "felekyan" has lag
+    /// times of its own; every other name, and the empty string, gives the multi-tau lag times.
+    /// Correlator::set_correlation_method writes it. Default: empty string.
     std::string correlation_method;
 
 };
 
 
+/// @brief A correlation curve: the lag times, the correlation as counted and the normalized
+/// correlation.
+///
+/// A Correlator owns its curve and fills it. Get it with Correlator.get_curve(), which computes
+/// the correlation first when that is needed. get_x_axis() gives the lag times (clock ticks
+/// times settings.macro_time_duration; seconds for TTTR data), get_corr() the correlation before
+/// normalization and get_corr_normalized() the normalized correlation; all three are arrays
+/// of size() values. In Python `curve.x` is get_x_axis() and
+/// `curve.y` is get_corr_normalized(). A curve made by itself, CorrelatorCurve(), has no lag
+/// times until set_n_bins or set_n_casc is called, and its correlation stays zero.
 class CorrelatorCurve{
 
     friend class Correlator;
