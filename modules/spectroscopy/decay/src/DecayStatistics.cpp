@@ -178,11 +178,14 @@ double twoIstar_p2s(const int* C, double* M, int Nchannels)
   int Cp2s;
   for (int i=0; i<Nchannels; i++) {
     Cp2s = C[i]+2*C[i+Nchannels];
-    mp = M[i];
-    ms = M[i+Nchannels];
+    // A mean can be 0: in the model, and in the reference, the model that equals the
+    // counts, for a detector without photons in this channel. The floor stands for it.
+    // Below the floor wcm_p2s() adds the restoring term of an optimiser, no part of ln P.
+    mp = std::max<double>(M[i], kModelFloor);
+    ms = std::max<double>(M[i+Nchannels], kModelFloor);
     W += wcm_p2s(Cp2s, mp, ms);
-    W0 += wcm_p2s(Cp2s, C[i], C[i+Nchannels]);
-    // this might be not 100% correct but anyhow not used in optimization
+    W0 += wcm_p2s(Cp2s, std::max<double>(C[i], kModelFloor),
+                  std::max<double>(C[i+Nchannels], kModelFloor));
   }
   return -2.*(W-W0)/(double)Nchannels;
 }

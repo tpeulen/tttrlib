@@ -336,11 +336,12 @@ Two things not to undo:
   the compiler stops contracting it into the accumulate and every ordinary
   evaluation shifts by an ulp — in functions pinned by cross-language reference
   tests. `test/cpp/test_decay_likelihood.cpp` checks this bitwise.
-* **`twoIstar`/`twoIstar_p2s` are deliberately left alone.** They guard on the
-  *counts* rather than the model, so unlike `Wcm` they genuinely can return NaN
-  for a non-positive model — but they are computed after the fit for reporting
-  and are never minimised, and changing them would move numbers the reference
-  tests pin for no benefit to any optimiser.
+* **`twoIstar` is left alone.** It guards on the *counts* rather than the model, so
+  unlike `Wcm` it can return NaN for a non-positive model, but it is computed after the
+  fit for reporting and never minimised. `twoIstar_p2s` puts the floor in place of a mean
+  of 0, without the restoring term: that term is no part of ln P. Until 2026-12-29 the
+  reference, the model that equals the counts, had it, and the `fit25` value above was
+  3.887975. It is 4.825475.
 
 ## MLE decay-model state between fits: nothing carries from one fit to the next
 

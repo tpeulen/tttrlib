@@ -907,7 +907,7 @@
         {"op": "fit.parameters", "on": "out", "as": "params"},
         {"op": "first", "on": "params", "as": "best"}
       ],
-      "expect": {"objective": 3.887974578895796, "best": 0.5},
+      "expect": {"objective": 4.825474578895794, "best": 0.5},
       "tolerance": {"objective": 1e-06, "best": 1e-06}
     },
     {

@@ -479,7 +479,8 @@ The setup value ``objective`` selects another statistic:
    :math:`-M_i^{VV} - M_i^{VH}`. Above :math:`Z_i = 500` a normal distribution with the
    mean :math:`M_i^{VV} + 2 M_i^{VH}` and the variance :math:`M_i^{VV} + 4 M_i^{VH}` is
    used. The reported value is :math:`2I^* = \frac{2}{W} \sum_i (w_i^0 - w_i)`, where
-   :math:`w_i^0` is :math:`w_i` with the counts in place of the model. ``lnprob`` is
+   :math:`w_i^0` is :math:`w_i` with the counts in place of the model; with a count of 0,
+   :math:`0^0 = 1`. ``lnprob`` is
    :math:`\sum_i w_i - \sum_i M_i + s` plus the priors.
 ``"neyman_lsq"``, ``"gehrels_lsq"``
    Least squares, :math:`\chi^2 = \sum_i (M_i - C_i)^2 / \sigma_i^2` with
@@ -521,11 +522,6 @@ Known limits
 * Counts are taken as whole numbers: 2.9 counts as 2.
 * A lifetime longer than the period cannot be found when only the lifetime is free: the
   search ends at the period, and ``converged`` is ``False``.
-* With the statistic of the sums VV + 2 VH (``fit25``, ``"p2s_mle"``) the reported
-  :math:`2I^*` is too low when a channel has photons in one detector only: every such
-  channel lowers it by :math:`2 Z_i / W`. For 3000 photons in 2 x 256 channels it was -0.05
-  where the formula above gives 1.30. The value is the same for the four lifetimes of
-  ``fit25``, so the choice is not affected.
 * If the time axis is longer than the period and no photon lies after the first period,
   the channels after it are left out. The part of the background pattern that is kept
   gets the sum of the whole pattern (``fit23``, ``fit24``, ``fit25``).

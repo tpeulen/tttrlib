@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 import tttrlib
+from two_istar import two_istar_p2s
 
 
 @pytest.fixture
@@ -98,7 +99,13 @@ def test_measured_fit_reports_the_mixture_used_for_its_unchanged_score(measured_
         problem,
     )
     assert 0.0 <= result.parameters[3] <= 1.0
-    assert result.objective == pytest.approx(1.7064816013903084, rel=1e-10)
+    # The data have channels with photons in one detector only: the reported 2I* was
+    # 1.7065 while the reference of these channels had 2 Z_i / W too little.
+    one_sided = (arrays["data"].reshape(2, -1) > 0).sum(axis=0) == 1
+    assert one_sided.any()
+    independent = two_istar_p2s(arrays["data"], np.asarray(problem.model))
+    assert result.objective == pytest.approx(independent, rel=1e-9)
+    assert result.objective == pytest.approx(1.972106601390351, rel=1e-9)
     expected = arrays["result_x"].copy()
     expected[3] = 0.0
     np.testing.assert_allclose(list(result.parameters), expected, rtol=1e-6, atol=1e-7)
@@ -129,3 +136,24 @@ def test_a_fit_without_a_background_pattern(one_channel):
     assert list(result.parameters)[0] == pytest.approx(1.0, rel=0.02)
     assert list(result.parameters)[2] == pytest.approx(4.0, rel=0.02)
     assert np.isfinite(result.objective)
+
+
+def test_a_model_that_equals_the_counts_has_the_two_istar_zero():
+    """2I* compares with the best possible model, so it is 0 there and never below.
+
+    The model of fit26 is a mixture of two patterns; with the counts as the pattern it is
+    the data. A third of the channels have photons in one detector only.
+    """
+    counts = np.array([5, 0, 3, 2, 0, 9, 4, 1, 0, 2, 7, 0], dtype=float)
+    n = counts.size // 2
+    problem = tttrlib.DecayFitProblem(2, n, 1.0)
+    problem.irf = tttrlib.VectorDouble(counts.tolist())
+    problem.background = tttrlib.VectorDouble(np.ones(2 * n).tolist())
+    problem.data = tttrlib.VectorDouble(counts.tolist())
+    setup = tttrlib.setup_vector("fit26", dt=1.0, period=float(n), objective="p2s_mle")
+    fit = tttrlib.DecayFit2("fit26", setup, counts.tolist())
+    held = tttrlib.DecayFitConstraints(tttrlib.VectorInt32([-1]))
+    exact = fit.fit([1.0], held, problem)
+    np.testing.assert_allclose(np.asarray(problem.model), counts, atol=1e-9)
+    assert exact.objective == pytest.approx(0.0, abs=1e-9)
+    assert fit.fit([0.7], held, problem).objective > 0.01

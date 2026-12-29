@@ -15,6 +15,7 @@ import numpy as np
 
 import tttrlib
 from misc.compute_irf import model_irf
+from two_istar import two_istar_p2s
 
 
 def _problem(n_bins, dt, irf, background=None, n_channels=2):
@@ -278,11 +279,15 @@ class TestCrossLanguageReference(unittest.TestCase):
         self.assertAlmostEqual(out.objective, 2.14890, places=3)
 
     def test_fit25_matches_the_reference_and_names_the_winner(self):
+        problem = self._problem(0.2)
         out = self._fit("fit25").fit(
             [0.5, 1.0, 2.0, 4.0, 0.02, 0.38],
             tttrlib.DecayFitConstraints(tttrlib.VectorInt32([0, 0, 0, 0, -1, -1])),
-            self._problem(0.2))
-        self.assertAlmostEqual(out.objective, 3.887975, places=3)
+            problem)
+        # 3.887975 until 2026-12-29: 2 Z / W too little for the photons in the
+        # channels that have photons in one detector only.
+        self.assertAlmostEqual(out.objective, two_istar_p2s(self.DATA, problem.model), places=9)
+        self.assertAlmostEqual(out.objective, 4.825474578895794, places=9)
         self.assertAlmostEqual(out.parameters[0], 0.5, places=3)
         # The winning candidate is now reported directly rather than having to be
         # recovered by matching the returned lifetime against the four inputs.
