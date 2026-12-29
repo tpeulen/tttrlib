@@ -28,7 +28,6 @@ requirements:
     - ninja
   host:
     - swig >=4.1
-    - doxygen
     - if: osx
       then: llvm-openmp
     - if: linux
@@ -36,11 +35,10 @@ requirements:
     - python
     - pip
     - numpy
-    - hdf5
+    # The build of HDF5 without MPI: with a bare "hdf5" the solver may take the
+    # OpenMPI build, and the package would then require it of every installation.
+    - hdf5 * nompi_*
     - libtiff
-    - highfive
-    - nlohmann_json
-    - eigen
   run:
     - python
     - if: osx

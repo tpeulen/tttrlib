@@ -38,3 +38,8 @@ done
 if [[ -f "${PYTHON_SITE_PACKAGES}/tttrlib.py" ]]; then
     mv "${PYTHON_SITE_PACKAGES}/tttrlib.py" "${PYTHON_SITE_PACKAGES}/tttrlib/__init__.py"
 fi
+
+# One copy of the module libraries. CMake installs them into lib/ and, for an
+# installation over an older wheel, beside the Python module as well. The package
+# keeps those in lib/: the extension looks there first.
+rm -f "${PYTHON_SITE_PACKAGES}"/libtttrlib_* "${PYTHON_SITE_PACKAGES}/tttrlib"/libtttrlib_*
