@@ -21,6 +21,117 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 The entries below are the development log, newest first. An entry may describe something that
 a later one changed or removed.
 
+The first entries, down to the line of dashes, are changes since 0.26.2 that the log had left out. They are sorted
+by what a user notices, not by time.
+
+- **Fixed: decays of PTU T3 files recorded with binning had too few channels.** A record holds 32768 channels
+  (PicoHarp: 4096). This number was divided by `MeasDesc_BinningFactor`, although the binning is already in the
+  width of a channel. `get_microtime_histogram` left out the photons of every later channel: with a binning of 32
+  those from channel 1024 on. Also wrong in 0.26. Compute such decays again. Files without binning read as before.
+- **Fixed: every event of an `.sm` or a Photon-HDF5 file is a photon.** The two readers did not set the event
+  types, which then held what was in the memory before: often zeros in a new process, anything after other data
+  had been read. An event of another type than 0 counts as a marker, and correlations, burst searches and decays
+  leave it out without a message. Also wrong in 0.26. Repeat an analysis that lost photons this way.
+- **Fixed: `TTTR.burst_search_cusum_sprt` with a signal-to-background ratio missed bursts.** The ratio is given by
+  default (4). The count rate inside a burst was set to nearly the rate of the background, so the test could not
+  tell the two apart, and the ratio acted the wrong way round. The rate inside a burst is now the ratio times the
+  background rate. Also wrong in 0.26: bursts of this search differ.
+- **Fixed: `CLSMImage.compute_ics` for images that are not square.** The lines were read with the wrong step, and
+  the transform back did not fit the transform forth. Frames with more pixels per line than lines came out
+  scrambled; the others were read past their end and could give NaN. Square images were right. The result now
+  agrees with NumPy to 1e-15 for six shapes, for auto- and cross-correlation.
+- **Fixed: the result of a decay fit depended on the fit before it.** `fit23` with soft BIFL and without P+2S, and
+  `fit25` with soft BIFL, scored with the background fraction that the fit before had left on the same thread.
+  `fit26` normalised the response and the background of the problem in place, each further row of a batch a last
+  digit off. Of 65 424 fits of one measurement, 95 (`fit23`) and 802 (`fit25`) changed between 1 and 4 threads.
+  Now a fit gives the same bits alone, in a batch, in any order and with any number of threads. The default
+  options were not affected.
+- **Fixed: `fit24` reports the fraction it used.** The model holds the second amplitude `A2` between 0 and 0.999,
+  but the result kept the raw value of the optimiser: -0.018 for a measured decay whose curve used 0. The reported
+  parameters now give the fitted curve.
+- **Changed: pile-up in a decay model (`add_pile_up_to_model`).** An empty channel of the data no longer sets the
+  model to 0 there. A measurement with fewer laser pulses than detected photons leaves the model as it is; before
+  it became NaN. `start` and `stop` are used; `stop` was always replaced by the length of the arrays.
+- **Fixed: flags in a PTU header that are set read as set.** A tag of the type Bool8 that is true could read as
+  false, so the flags of inputs, markers and outputs were wrong. Tags of the types Int8, BitSet64 and Color8 keep
+  their 64 bits; they were cut to 32. Also wrong in 0.26.
+- **Fixed: `TTTR.alex_to_microtime` at the start of a file.** The phase is `(macro time - shift) modulo period`,
+  never negative, also where the shift is larger than the macro time. A period of 0 or of more than 65536 raises
+  an error before any event is changed. `get_macro_times` keeps all 64 bits.
+- **Changed: `CLSMImage.intensity` counts in 32 bits.** A pixel with 65536 photons or more keeps its count, and
+  the array is `uint32`. `get_intensity()` still counts in 16 bits; `get_intensity_u32()` is its 32-bit twin.
+- **Fixed: images of scanners whose markers come at the same time.** Line and pixel markers that share the macro
+  time of the frame marker belong to the frame they open. A scanner with one line clock and no stop marker gives
+  its image; before, every second line was lost, or the scan had one frame without lines. The pixel clock closes
+  the last line. A frame without lines no longer counts when the number of lines is found.
+- **Fixed: the Gaussian fit of the localization gives the fitted parameters back** (`fit2DGaussian`,
+  `fit2DGaussian_numpy`, `fit2DGaussian_array`). It worked on a copy of the start values.
+- **Fixed: a photon file that could not be written completely is reported.** `TTTR.write` returned `True` on a
+  full disk, and PTU, SPC-130 and SPC-QC crashed when the folder did not exist. It returns `False` now, and
+  `RecordStreamWriter.error()` names the file. An `.spc` file reads back with the width of its channels (8 ps came
+  back as 7.62 ps), and its macro clock is rounded, not cut (4.1 ns was written as 4.0 ns). An HT3 file is written
+  with the channel width and number that were set last.
+- **Fixed: a PTU file written from another format keeps its header.** From an HT3 scan the image size and the
+  frame marker were lost: 40 frames came back as one. A character above 0x7F, such as the micro sign, is written
+  as one byte, as PicoQuant does. The values of a Float8Array are written, and read within their length.
+- **Fixed: `TTTR.write` leaves the stream it writes as it is.** It set the target format in the header of the
+  stream, so a second write to another format started from a wrong one. An HT3 file names the version of the
+  records it holds; with the version of the source, every macro time after the first overflow could come back
+  multiplied.
+- **Fixed on Windows.** Settings and exported headers are UTF-8 ("µs" came out as "Âµs"). A file can be written
+  under a path with letters outside the code page of the system. File offsets are 64 bit in every reader and
+  writer, for files and containers beyond 2 GiB. A header opened by its file name is read as bytes, not as text.
+  With MSVC the first word of an `.spc` file is read as 4 bytes; it was 8, which took the first record.
+- **Fixed: crashes and reads past the end.** `TTTRHeader(path, type)` crashed for a file that does not exist, and
+  `Correlator` for a stream without photons. The last line of a Becker & Hickl recording that was cut off was read
+  past the last event. `fconv_per_cs` without `conv_stop` read and wrote one channel past its arrays.
+- **Fixed: a header without a channel width has 0 effective micro-time channels on every system.** On x86 it
+  was 4294967295.
+- **Fixed: `TTTRSelection(start, stop)` and `TTTRSelection(other)` can be called.** `start` and `stop` are
+  attributes.
+- **Changed: a missing file.** `TTTR("run.spc")` raises an error. With the type named, as in
+  `TTTR("run.spc", "SPC-130")`, a missing file gives an empty stream and a warning, as in 0.26.
+- **Added: Carl Zeiss ConfoCor3 files are recognised** by their first bytes, so `TTTR("file.raw")` needs no type.
+  A file with an unusual name or without an extension is recognised by its content where the format has a
+  signature. The SPC-600 variants have none and need their type.
+- **Added: `TTTR.write(path)` takes the format from the extension**: `.ptu`, `.ht3`, `.spc`, `.hdf5`/`.h5`, `.raw`,
+  `.sm`. A second argument names it otherwise: `data.write("run.dat", "PTU")`. Tags that the target needs and the
+  source lacks are filled in. The `.set` file of a Becker & Hickl measurement is carried in the header and
+  written again beside an `.spc` file, so a scan converted to PTU and back keeps its image.
+- **Added: `get_microtime_histogram(minlength=-2)`** cuts the decay to one excitation period.
+- **Added: `CLSMImage.get_fluorescence_decay(max_micro_time_channels=...)`** limits the channels of the decay
+  stack. `set_pixel_duration_matrix(durations)` gives every pixel its own dwell time (lines x pixels).
+- **Added: `CLSMImage.get_record_kinds()`** says for every record what it is: photon, pixel marker, line start,
+  line stop, frame marker or another marker (`CLSMRecordKind`). `classify_records` and
+  `classify_records_events` do the same for a `TTTR` and for arrays.
+- **Added: `tttrlib.imappend(path, page)`** adds one grey or RGB page to a TIFF file, for recordings that grow. A
+  file it creates is a BigTIFF.
+- **Added: filtered FCS.** `FfcsFilter` holds the filters of the species for every routing channel, is stored as
+  `.ffcs.json` and reads the `.jef` files of older programs. `ffcs_correlation` correlates with it;
+  `Correlator.species_matrix_correlation` computes all pairs of species in one pass.
+- **Added: burst search `lee`** on inter-photon times smoothed with the Lee filter (`TTTR.burst_search_lee`).
+  `BurstFilter.bursts_from_mask` turns a mask of selected photons into bursts.
+- **Added: `StreamingBurstAnalyzer.set_block_search(algorithm, parameters, block, context)`** runs a search that
+  must see the photons around a burst (max-tree, Bayesian Blocks, CUSUM) on blocks of the live stream.
+- **Added: `SimEngine.set_dipole_tensors(exc6, det6)`** simulates polarised detection at high numerical aperture
+  from tensors of the excitation and of every detection channel.
+- **Added: `tttrlib.ndimage`, `tttrlib.signal`, `tttrlib.interpolate` and `tttrlib.matfile`**, with the names
+  and the results of SciPy: filters, labels, morphology and distance transforms of images; `lfilter` and
+  `savgol_filter`; `splrep` with given knots and `splev`; `loadmat`, `savemat` and `whosmat` for MATLAB files of
+  level 5. Also `linear_sum_assignment`, `linkage`, `fcluster`, `inconsistent` and `ConvexHull2D`. Python only.
+- **Added: `tttr pto exec FILE`** makes a container that runs: `./run.pto` lists it with the `tttr` program.
+- **Added: bindings for R and Java, and a plugin for ImageJ/Fiji.** 0.26 had Python only.
+- **Added: a wheel for Pyodide**, to use the library in a web page (`tools/pyodide/build_wheel.sh`).
+- **Changed: columns of burst tables** (`tttr sm`, `StreamingBurstAnalyzer`). The detectors are named `G|G`, `R|G`
+  and `R|R` (emission|excitation). A window is written as `lo:hi`. Every window has a column of photon counts and
+  one of its duration (ms) beside the rate (kHz). Tables with the earlier names are still read.
+- **Changed: 2CDE takes streams that are gated by the excitation** (PIE windows, phases of µs-ALEX, for every
+  detector). ALEX-2CDE raises an error for streams without a gate.
+- **Changed: `fit23`, `fit24` and `fit25` fit a decay of one detection channel**, without polarisation. In a
+  fit of the tail, signal and background are shares of the fitted channels.
+
+---
+
 - **Fixed: a crash when two threads read their first file at the same moment.** Both filled the table of file
   formats, which has had no lock. It is now filled once and then only read.
 - **Fixed: `write_csv` writes the same text on every system.** The standard library's shortest form was found by the
