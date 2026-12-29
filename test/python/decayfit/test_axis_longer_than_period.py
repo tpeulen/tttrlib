@@ -12,6 +12,7 @@ the period.
 import numpy as np
 import pytest
 import tttrlib
+from channel_shares import share
 
 PERIOD = 12.5
 DT = 0.05
@@ -34,18 +35,18 @@ def response(n, second_pulse, at=1.5, width=0.1):
 
 
 def all_pulses(irf, spectrum, conv_stop=None):
-    """What `irf` and the pulses before the axis send into every channel (trapezoid rule)."""
+    """What `irf` and the pulses before the axis send into every channel."""
     n = len(irf)
     irf = irf.copy()
     if conv_stop is not None:
         irf[conv_stop + 1:] = 0.0
-    lag = np.arange(n) * DT
+    lag = np.arange(n)
     out = np.zeros(n)
     for a, tau in np.reshape(spectrum, (-1, 2)):
-        out += a * DT * (np.convolve(irf, np.exp(-lag / tau))[:n] - 0.5 * irf)
+        out += a * np.convolve(irf, share(lag, tau, DT))[:n]
         for j in np.flatnonzero(irf[:P]):
             for m in range(1, int(40 * tau / PERIOD) + 3):
-                out += a * DT * irf[j] * np.exp(-(lag + m * PERIOD - j * DT) / tau)
+                out += a * irf[j] * share(lag + m * PERIOD / DT - j, tau, DT)
     return out
 
 

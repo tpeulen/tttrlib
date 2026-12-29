@@ -54,13 +54,9 @@ using json = nlohmann::json;
  *    cross-language reference tests.
  *  * **C1 at the join.** Value and slope both match at `m_0` (the exponential's
  *    derivative there is `1`), so there is no kink for a line search to trip on.
- *  * **Non-negative for every finite input, and safe where it reaches zero.**
- *    The result decays toward `0+` as `v -> -inf` and, below roughly
- *    `v = -709 m_0`, underflows to *exactly* zero -- so "strictly positive" is
- *    not a property to rely on. It does not need to be: the failure direction
- *    has flipped. A zero `tau` makes `exp(-dt/tau)` underflow to zero instead of
- *    a negative `tau` making it overflow to infinity, and a zero contribution is
- *    something the likelihood's own floor continuation absorbs (`log_m_ext`).
+ *  * **Positive for every finite input.** The result decays towards `0+` as
+ *    `v -> -inf` and stays at `m_0 e^{-230}` from there on. At exactly zero a decay
+ *    has no light, and a model normalised to its sum would be 0 / 0.
  *    Verified on the real model down to `tau = rho = -1e300`: every bin finite,
  *    objective finite.
  *
@@ -86,7 +82,7 @@ using json = nlohmann::json;
  */
 inline double soft_floor(double v, double floor) {
     if (v >= floor) return v;
-    return floor * std::exp((v - floor) / floor);
+    return floor * std::exp(std::max((v - floor) / floor, -230.0));
 }
 
 /*!
@@ -104,7 +100,7 @@ inline double soft_floor(double v, double floor) {
 template <typename T>
 inline T soft_floor_ad(const T& v, double floor) {
     using std::exp;
-    if (v < floor) return floor * exp((v - floor) / floor);
+    if (v < floor) return (v - floor) / floor > -230.0 ? floor * exp((v - floor) / floor) : T(floor * std::exp(-230.0));
     return v;
 }
 

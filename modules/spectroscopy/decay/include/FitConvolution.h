@@ -4,20 +4,15 @@
  * \brief The convolution the lifetime fits use: the periodic kernel, and the decay
  * itself for a response without a width.
  *
- * `fconv_per_cs` integrates with the trapezoid rule: channel 0 of the response counts
- * fully in channel 0 of the decay and half in the channels after it. That is right for
- * a pulse several channels wide and not for one whose only light is in channel 0,
- * which is how "no response" is written: the first channel came out twice too high
- * and a fitted lifetime 2 to 8 % too long at 256 channels.
+ * `fconv_per_cs` takes the light of a response channel as spread over the channel. That is
+ * right for a recorded response and not for one whose only light is in channel 0, which is
+ * how "no response" is written. The fits take such a response as what it means: a pulse at
+ * the start of channel 0. The decay of an amplitude a and a lifetime tau then collects in
+ * channel i, with q = exp(-dt / tau) and the period T,
  *
- * The fits therefore take such a response as what it means. The decay of an amplitude
- * a and a lifetime tau then has in channel i, with q = exp(-dt / tau) and the period T,
+ *     a * irf[0] * tau * (1 - q) * q^i / (1 - q^(T / dt)).
  *
- *     a * irf[0] * dt * (1 + q) / 2 * q^i / (1 - q^(T / dt)):
- *
- * the trapezoid rule over channel i of the decay after a pulse at the start of channel
- * 0, with what the earlier pulses left. Every other response goes through the kernel,
- * with the same result to the last bit. VV and VH are looked at one by one.
+ * VV and VH are looked at one by one.
  */
 #ifndef TTTRLIB_FITCONVOLUTION_H
 #define TTTRLIB_FITCONVOLUTION_H
@@ -54,7 +49,10 @@ inline void decay_without_response(T *fit, const T *x, double light, int numexp,
     for (int i = 0; i < n; ++i) fit[i] = T(0.0);
     for (int k = 0; k < numexp; ++k) {
         const T q = exp(-dt / x[2 * k + 1]);
-        const T first = (0.5 * dt * light) * (q + 1.0) * x[2 * k] /
+        T same, next;
+        exponential_channel_shares(x[2 * k + 1], dt, same, next);
+        // dt - same * dt / tau = tau (1 - q), without the loss of digits for long lifetimes
+        const T first = light * (dt - same * dt / x[2 * k + 1]) * x[2 * k] /
                         (1.0 - exp(-period / x[2 * k + 1]));
         add_geometric(fit, n, first, q);
     }

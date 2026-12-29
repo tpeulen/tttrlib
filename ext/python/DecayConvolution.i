@@ -23,6 +23,9 @@ static inline void PyErr_Format(int, const char* fmt, ...) {
 #endif
 
 
+// the period as the kernels of DecayConvolution.h need it
+%ignore ExcitationPeriod;
+
 // manually added instead of including header file as all other functions
 %apply (double* INPLACE_ARRAY1, int DIM1) {
     (double* fit, int n_fit),
@@ -501,7 +504,7 @@ void my_fconv_ref(
                      stop, n_irf);
     }
     // dt used to be dropped here (C++ default 0.05 regardless of the
-    // argument); found by the A/B vs the trapezoid sum, 2026-08-17.
+    // argument); found by a comparison with a written-out sum, 2026-08-17.
     fconv_ref(fit, x, irf, n_x / 2, start, stop, tauref, dt);
 }
 %}

@@ -1,5 +1,16 @@
 # Bundle update log
 
+## 2026-12-29 -- The convolution is the integral over the channels
+
+- Light of a response channel is spread over the channel, the decay is collected over channels:
+  `exponential_channel_shares`. One recursion (`convolve_exponentials`) for all variants, with transcriptions for
+  AVX, NEON and two detection channels. Lifetimes far below a channel and light in channel 0 are right, a period need
+  not be a whole number of channels. Every photon is counted: sum = amplitude x lifetime x response.
+- Removed: `fconv_per_cs_ad_serial`, `FCONV_AD_BLOCK_MIN`, the never declared `fconv_cs_time_axis_old`.
+- `FitConvolution.h` stays: light in channel 0 only means a pulse at the start of the channel.
+- The time per call fell by 15 to 50 % (Apple M1, 1024 channels).
+- IMP.bff corrected around the old kernels in `WindowConvolution.h`; that part goes with the new copy of the header.
+
 ## 2026-12-28 -- lnprob is the whole log likelihood
 
 - `DecayFitModel::lnprob` was -evaluate/2, written for a score that is -2 ln L. The built-in models return a score per

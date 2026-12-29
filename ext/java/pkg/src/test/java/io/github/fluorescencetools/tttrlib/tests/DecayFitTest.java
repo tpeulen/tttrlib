@@ -15,12 +15,12 @@ public class DecayFitTest {
     static final int FN = 32;
     static final double DT = 0.5;
 
-    static final double REF_TWO_ISTAR = 23.791124;
-    static final double REF_FIT_TAU = 0.721353;
+    static final double REF_TWO_ISTAR = 24.043119;
+    static final double REF_FIT_TAU = 0.760762;
     static final double REF_FIT_RS = 0.25974;
     static final double REF_FIT24_TI = 2.14890;
-    static final double REF_FIT25_TI = 4.825475;
-    static final double REF_FIT25_BEST_TAU = 0.5;
+    static final double REF_FIT25_TI = 4.895593;
+    static final double REF_FIT25_BEST_TAU = 1.0;
     static final double REF_FIT26_TI = 2.218772;
 
     static final int[] DATA = {
@@ -115,8 +115,8 @@ public class DecayFitTest {
         assertTrue(Math.abs(r25.getParameters().get(0) - REF_FIT25_BEST_TAU) < 1e-3,
               "fit25 best tau == " + REF_FIT25_BEST_TAU);
         // fit25 classifies rather than measures, so which candidate won is the answer.
-        assertTrue(resultOf("fit25", r25, "selected_index") == 0.0,
-              "fit25 selected_index == 0");
+        assertTrue(resultOf("fit25", r25, "selected_index") == 1.0,
+              "fit25 selected_index == 1");
 
         DecayFitOutcome r26 = runFit("fit26", vd(0.5), vi(0), 0.2);
         assertTrue(Math.abs(r26.getObjective() - REF_FIT26_TI) < 1e-3,

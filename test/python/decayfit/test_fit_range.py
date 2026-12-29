@@ -10,6 +10,7 @@ import json
 import numpy as np
 import pytest
 import tttrlib
+from channel_shares import share
 
 PERIOD, N = 12.5, 250
 DT = PERIOD / N
@@ -26,12 +27,11 @@ def response(n=N, at=1.5, width=0.12):
 
 
 def decay(spectrum, irf):
-    """`irf` and all pulses before it, trapezoid rule; periodic with PERIOD."""
-    lag = np.subtract.outer(np.arange(len(irf)), np.arange(len(irf))) * DT
+    """`irf` and all pulses before it; periodic with PERIOD."""
+    lag = np.subtract.outer(np.arange(len(irf)), np.arange(len(irf)))
     out = np.zeros(len(irf))
     for a, tau in np.reshape(spectrum, (-1, 2)):
-        one = np.where(lag > 0, np.exp(-np.abs(lag) / tau), np.where(lag == 0, 0.5, 0.0))
-        out += a * DT * (one + np.exp(-(lag + PERIOD) / tau) / (1.0 - np.exp(-PERIOD / tau))) @ irf
+        out += a * (share(lag, tau, DT) + share(lag + PERIOD / DT, tau, DT) / (1.0 - np.exp(-PERIOD / tau))) @ irf
     return out
 
 

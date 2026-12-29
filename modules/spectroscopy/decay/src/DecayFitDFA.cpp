@@ -250,28 +250,24 @@ void convolve(ConvolutionMethod method,
     // Spectral. The two backends must be the same convolution, and they are made
     // so exactly rather than approximately.
     //
-    // The recursion applies the trapezoid rule to the convolution integral. Work
-    // out which kernel that leaves and it is e^{-kL} at every lag L >= 1 and
-    // *one half* at L = 0 — the trapezoid rule evaluated across the exponential's
-    // jump from 0 to 1. Nothing else changes. Halving one sample of the kernel is
-    // subtracting half a delta, and a delta has a flat spectrum, so in frequency
-    // space the whole difference is the constant 1/2 subtracted below.
-    //
-    // This matters more than it looks. Left uncorrected the two backends differ
-    // by (1 + e^{-k})/2 — a factor that depends on the *rate*, so it does not
-    // divide out of a rate spectrum but reweights it, 0.5% at k = 0.01 and 5% at
-    // k = 0.1. Distorting the relative weights of a rate spectrum is precisely
-    // the failure this file's header documents in a formula that circulates for
-    // this model; it would be poor to reproduce it here by a different route.
-    double weight_sum = 0.0;
-    for (double p : weights) weight_sum += p;
-
-    std::vector<std::complex<double>> si, sd;
+    // The kernel is that of the recursion, exponential_channel_shares(): `same` at lag 0 and
+    // `next` e^{-k (L - 1)} at every lag L >= 1. The sum over L >= 1 and all periods is
+    // next phase / (1 - e^{-k} phase) at a frequency with the phase e^{-2 pi i w / n}.
+    std::vector<std::complex<double>> si, sd(n_bins / 2 + 1);
     normalised_spectrum(response, n_bins, si);
-    periodic_spectrum(rates, weights, n_bins, sd);
-    for (std::size_t w = 0; w < si.size(); ++w) {
-        sd[w] = (sd[w] - 0.5 * weight_sum) * si[w];
+    for (std::size_t r = 0; r < rates.size(); ++r) {
+        const double k = rates[r] > 0.0 ? rates[r] : 1.0e-12;
+        double same, next;
+        exponential_channel_shares(1.0 / k, 1.0, same, next);
+        const double decayed = std::exp(-k), lost = -std::expm1(-k);
+        for (std::size_t w = 0; w < sd.size(); ++w) {
+            const double angle = kTwoPi * static_cast<double>(w) / static_cast<double>(n_bins);
+            const std::complex<double> phase(std::cos(angle), -std::sin(angle));
+            const std::complex<double> rest = w == 0 ? std::complex<double>(lost) : 1.0 - decayed * phase;
+            sd[w] += weights[r] * (same + next * phase / rest);
+        }
     }
+    for (std::size_t w = 0; w < sd.size(); ++w) sd[w] *= si[w];
     inverse(sd, n_bins, decay);
 }
 

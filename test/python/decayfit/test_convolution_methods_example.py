@@ -132,21 +132,9 @@ class TestConvolutionMethodsExample(unittest.TestCase):
         self.assertTrue(np.all(speedup > 1.0),
                         "the text says the recursion wins everywhere: %s" % speedup)
 
-    def test_a_wrapping_response_separates_the_backends(self):
-        """When the transform is not merely slower but necessary.
-
-        With a broad IRF whose tail wraps around the excitation period, the two
-        backends must DISAGREE: the recursion begins at bin 0 as though nothing
-        preceded it and so misses the wrapped tail, while the spectral path is
-        periodic by construction and sees it.
-
-        Both bounds matter. The absolute one says the disagreement is real
-        rather than rounding; the comparison against `agreement` says it is a
-        million times larger than the two backends' disagreement on a compact
-        IRF, which is what makes it a capability difference and not noise.
-        """
-        self.assertGreater(self.ns["wrapped_gap"], 1e-3)
-        self.assertGreater(self.ns["wrapped_gap"], 1e6 * self.ns["agreement"])
+    def test_the_backends_agree_for_a_wrapping_response(self):
+        """Until 2026-12-29 the recursion gave light in channel 0 a wrong weight."""
+        self.assertLess(self.ns["wrapped_gap"], 1e-12)
 
     def test_a_sub_bin_shift_stays_positive_and_interpolates(self):
         """A fractional IRF shift must behave like a shift, not like ringing.

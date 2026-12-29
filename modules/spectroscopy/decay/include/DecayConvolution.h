@@ -2,13 +2,12 @@
 #ifndef TTTRLIB_FSCONV_H
 #define TTTRLIB_FSCONV_H
 
-// Validation: A/B-TESTED 2026-08-17 -- fconv/fconv_per/fconv_per_cs (scalar and SIMD lifetime counts), sconv,
-//   fconv_ref, the *_time_axis wrapper vs NumPy transcriptions of the trapezoid convolution
-//   integral (np.convolve, no recursion) and a brute-force periodic sum (IRF tiled over 40
-//   periods, folded back): 1e-13 abs; shift_lamp vs np.interp; rescale* vs the closed
+// Validation: A/B-TESTED 2026-12-29 -- fconv/fconv_per/fconv_per_cs (scalar and SIMD lifetime counts),
+//   fconv_ref, the *_time_axis wrapper vs the convolution integral over whole channels in NumPy
+//   (np.convolve, no recursion; the shares also by numerical integration) and a brute-force periodic
+//   sum (IRF tiled over 40 periods, folded back): 1e-13 abs; sconv vs its trapezoid rule; shift_lamp vs np.interp; rescale* vs the closed
 //   formulas; add_pile_up_to_model vs a Coates (1968) transcription (the pulses left before
-//   each channel). Two things on record there: fconv_per_cs bin 0 carries a (1+exp(-dt/tau)) factor
-//   fconv_per does not, and the Python `fconv_ref` binding drops `dt`. test/python/decayfit/test_ab_decay_reference.py.
+//   each channel). test/python/decayfit/test_ab_decay_reference.py.
 //   A/B-TESTED 2026-09-09 -- fconv_per_cs_jacobian: the value column against fconv_per_cs
 //   (7e-16 relative to the peak) and every derivative column, the timeshift's included,
 //   against a central difference of the shipped scalar route (3.5e-9 relative, which is the
@@ -106,6 +105,9 @@ void rescale_w_bg(double *fit, double *decay, double *w_sq, double bg, double *s
  * @brief Convolve lifetime spectrum with instrument response (fast convolution,
  * low repetition rate)
  *
+ * The integral is exact for a response recorded in channels, see
+ * exponential_channel_shares().
+ *
  * This function computes the convolution of a lifetime spectrum (a set of
  * lifetimes with corresponding amplitudes) with a instrument response function
  * (irf). This function does not consider periodic excitation and is suited for
@@ -115,7 +117,7 @@ void rescale_w_bg(double *fit, double *decay, double *w_sq, double bg, double *s
  * @param[in] x lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
  * @param[in] lamp instrument response function
  * @param[in] numexp number of fluorescence lifetimes
- * @param[in] start start micro time index for convolution (not used)
+ * @param[in] start first channel of the result; the channels before it are 0
  * @param[in] stop stop micro time index for convolution.
  * @param[in] dt time difference between two micro time channels
  */
@@ -150,11 +152,7 @@ void fconv_simd(double *fit, double *x, double *lamp, int numexp, int start, int
  * (irf). This function does consider periodic excitation and is suited for experiments
  * at high repetition rate.
  *
- * `fit` is **overwritten**, not accumulated into: the caller need not clear it.
- * That was not always true of every kernel -- the scalar one accumulated while
- * both SIMD ones cleared, so the contract depended on `numexp` (one lifetime is
- * below the SIMD threshold and so always scalar) and on the host CPU. Fixed
- * 2026-09-09. Every convolution in this header overwrites; none accumulates.
+ * `fit` is **overwritten**, as by every convolution in this header.
  *
  * An axis longer than the period: see fconv_per_cs().
  *
@@ -162,7 +160,7 @@ void fconv_simd(double *fit, double *x, double *lamp, int numexp, int start, int
  * @param[in] x lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
  * @param[in] lamp instrument response function
  * @param[in] numexp number of fluorescence lifetimes
- * @param[in] start start micro time index for convolution (not used)
+ * @param[in] start first channel of the result; the channels before it are 0
  * @param[in] stop stop micro time index for convolution.
  * @param n_points number of points in the model function.
  * @param period excitation period in units of the fluorescence lifetimes (typically
@@ -185,7 +183,7 @@ void fconv_per(
  * @param[in] x lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
  * @param[in] lamp instrument response function
  * @param[in] numexp number of fluorescence lifetimes
- * @param[in] start start micro time index for convolution (not used)
+ * @param[in] start first channel of the result; the channels before it are 0
  * @param[in] stop stop micro time index for convolution.
  * @param n_points number of points in the model function.
  * @param period excitation period in units of the fluorescence lifetimes (typically
@@ -213,12 +211,9 @@ void fconv_per_simd(
  * channels empty; they are then to be left out of a comparison with data (the fits
  * of this library do that when no photon was counted after the period).
  *
- * **Known limit: light in channel 0 of the response** counts fully in channel 0
- * of the decay and half in the channels after it. An impulse in channel 0 does
- * therefore not give the decay without a response: the first channel is twice too
- * high. A response that is dark in channel 0 is not affected. The lifetime fits of
- * this library take an impulse in channel 0 as "no response" and use the decay
- * itself (FitConvolution.h).
+ * A response whose only light is in channel 0 is light that came anywhere within that
+ * channel. The lifetime fits of this library take it as "no response" instead and use the
+ * decay after a pulse at the start of the channel (FitConvolution.h).
  *
  * @param[out] fit model function. The convoluted decay is written to this array
  * @param[in] x lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
@@ -240,10 +235,8 @@ void fconv_per_cs(double *fit, double *x, double *lamp, int numexp, int stop,
  * detection channels that share the same set of lifetimes (e.g. the detectors
  * VV and VH of a polarisation-resolved decay).
  *
- * Equivalent to calling fconv_per_cs twice, but on AArch64 the two channels are
- * evaluated together in NEON float64x2 lanes. The per-channel recurrence is
- * latency-bound, so packing the two channels into one register advances both
- * per FMA-latency and roughly doubles convolution throughput. ``x0[2k+1]`` must
+ * The result of two calls of fconv_per_cs(), but on AArch64 both channels are evaluated
+ * together. ``x0[2k+1]`` must
  * equal ``x1[2k+1]`` for every lifetime k (only the amplitudes and IRF differ).
  */
 void fconv_per_cs_2ch(double *fit0, double *fit1,
@@ -254,207 +247,167 @@ void fconv_per_cs_2ch(double *fit0, double *fit1,
 
 
 /*!
- * @brief Templated scalar core of fconv_per_cs(), for automatic
- * differentiation.
+ * @brief What a detector channel collects of an exponential decay, header-only
  *
- * Same recursion as fconv_per_cs's own scalar fallback, transcribed onto a
- * template parameter so it also runs under `tttrlib::Dual<GradVec<N>>`
- * (modules/math/include/Dual.h): one forward-mode pass then yields the model
- * *and* its gradient with respect to whichever entries of `x` carry a
- * derivative, in place of a central-difference gradient's 2N evaluations.
+ * The response is a histogram: channel `i` holds the light that came anywhere within
+ * the channel, so it is taken as constant over the channel. The decay is collected
+ * over a whole channel as well. The light of response channel `i` then leaves in
+ * channel `i + k`, for an amplitude of one and with `v = dt / tau`, `q = exp(-v)`,
  *
- * `lamp` (the IRF) stays `double` -- it is measured data, never a fit
- * parameter, so there is nothing to differentiate it with respect to. The
- * runtime-dispatched NEON/AVX kernels in DecayConvolution.cpp are untouched
- * and still serve the plain-`double` objective through fconv_per_cs(); this
- * is a second, separate body for the type that needs to carry a derivative.
+ *     k = 0:   dt (v - 1 + q) / v^2
+ *     k >= 1:  dt ((1 - q) / v)^2 q^(k - 1)
  *
- * `exp` is called unqualified so ADL finds `tttrlib::exp` for
- * `T = Dual<G>`; the local `using std::exp` supplies the `T = double`
- * overload.
+ * This is the integral itself, for every channel width. The trapezoid rule used
+ * before has 1/2 and q^k: with 50 ps channels it gave 0.103 ns for 0.1 ns.
  *
- * **The species are interleaved, because the recursion is latency-bound.**
- * Each species is a serial dependency chain over the channels --
- * `fitcurr = (fitcurr + a) * expcurr + c` -- so one species at a time leaves
- * the pipeline mostly empty: at ~4 cycles per dependent FMA, 53 species x
- * 512 channels x 2 loops x 4 is ~62 us of a measured 103 at 3.5 GHz. The
- * species are *independent of one another*, so `FCONV_AD_BLOCK` of their
- * recursions are advanced together and the latency is hidden. Measured on
- * this header, 512 channels, min-of-many interleaved in one process:
- *
- *     species    serial     B=2      B=4      B=8
- *           1    2.0 us    1.9      2.0      2.5
- *           2    3.9 us    1.9      2.0      2.5
- *           4    7.8 us    3.8      2.0      2.5
- *          53  103.2 us   50.3     27.6     17.4     <- 5.9x
- *          97  188.2 us   91.2     49.3     32.4     <- 5.8x
- *
- * It is **ILP, not vectorisation**: plain `-O3` and `-mcpu=native` give the
- * same figures, so it holds on x86 too -- which matters, because x86 has no
- * AVX kernel for this variant and takes the scalar path for the plain-double
- * case as well.
- *
- * **What moves.** Interleaving changes the *order* the per-species
- * contributions are summed into `fit[i]`: a block is summed and added once,
- * rather than each species being added in turn. That is a few ULP --
- * measured at **5e-16** relative to the curve peak against the serial body,
- * where the callers that pin curves do so at 1e-10 to 1e-14. A spectrum of
- * one species has nothing to interleave and B=8 is *slower* there than the
- * plain recursion, so `numexp < FCONV_AD_BLOCK_MIN` keeps the serial body --
- * which also leaves every single-exponential result bit-identical.
+ * @param[in] tau lifetime
+ * @param[in] dt channel width
+ * @param[out] same the share of the same channel (k = 0)
+ * @param[out] next the share of the next channel (k = 1)
  */
-/// How many independent species recursions fconv_per_cs_ad advances at once.
-/// 8 on the measurement in the comment above; the block is a compile-time
-/// bound so the inner loop unrolls into registers rather than a memory array.
-#define FCONV_AD_BLOCK 8
-
-/// Below this many species there is not enough work to fill the pipeline and
-/// the blocked body is *slower*, so the plain recursion is used -- which also
-/// keeps every one-species result bit-identical to what it always was.
-#define FCONV_AD_BLOCK_MIN 2
-
-/// The plain recursion, one species at a time. Reproduces fconv_per_cs's own
-/// scalar fallback op-for-op, and is what fconv_per_cs_ad falls back to for a
-/// spectrum too small to interleave.
-///
-/// `L` is the response function's sample type and defaults to `double`, which
-/// is what it is for every caller that fits a spectrum against a measured IRF.
-/// It becomes a dual number when the *timeshift* is a fit parameter: the
-/// shifted response then carries d/d(shift) into the convolution, which is how
-/// `fconv_per_cs_jacobian` gets that column. Defaulted, so no existing call
-/// site changes and the `double` instantiation is the same code it was.
-template <typename T, typename L = double>
-void fconv_per_cs_ad_serial(T *fit, const T *x, const L *lamp, int numexp,
-                            int stop, int n_points, double period,
-                            int conv_stop, double dt) {
+template <typename T>
+inline void exponential_channel_shares(const T &tau, double dt, T &same, T &next) {
     using std::exp;
-    const int period_n = (int)std::ceil(period / dt - 0.5);
-    const double deltathalf = dt * 0.5;
-    for (int i = 0; i <= stop; i++) fit[i] = T(0.0);
-    const int stop1 = (period_n > n_points - 1) ? n_points - 1 : period_n;
-    const int conv1 = (conv_stop > stop1) ? stop1 : conv_stop;
+    using tttrlib::ad_value;
+    const T v = dt / tau;
+    T part, mean;  // (v - 1 + q) / v^2 and (1 - q) / v
+    if (std::fabs(ad_value(v)) < 0.25) {  // the closed form loses digits: series
+        part = T(1.0 / 479001600.0);  // sum of (-v)^m / (m + 2)!
+        static const double c[10] = {1. / 39916800, 1. / 3628800, 1. / 362880, 1. / 40320, 1. / 5040,
+                                     1. / 720, 1. / 120, 1. / 24, 1. / 6, 1. / 2};
+        for (double term : c) part = term - v * part;
+        mean = 1.0 - v * part;
+    } else {
+        mean = (1.0 - exp(-v)) / v;
+        part = (1.0 - mean) / v;
+    }
+    same = dt * part;
+    next = dt * mean * mean;
+}
 
-    for (int ne = 0; ne < numexp; ne++) {
-        const T expcurr = exp(-dt / x[2 * ne + 1]);
-        const T tail_a = 1.0 / (1.0 - exp(-period / x[2 * ne + 1]));
-        T fitcurr(0.0);
-        fit[0] += (deltathalf * lamp[0]) * (expcurr + 1.0) * x[2 * ne];
-        int i = 1;
-        for (; i <= conv1; i++) {
-            fitcurr = (fitcurr + deltathalf * lamp[i - 1]) * expcurr + deltathalf * lamp[i];
-            fit[i] += fitcurr * x[2 * ne];
+
+/// The period of the excitation as the kernels need it: in channels, and what is left.
+struct ExcitationPeriod {
+    double period = 0.0;   ///< 0: a single pulse
+    int whole = 0;         ///< channels of the response that end within the period
+    bool partial = false;  ///< one more channel ends after it, by less than half of its width
+    double rest = 0.0;     ///< time from the end of the whole channels to the end of the period
+
+    ExcitationPeriod() = default;
+    ExcitationPeriod(double period_, int n_points, double dt) : period(period_) {
+        const int covered = std::max(0, std::min((int) std::ceil(period / dt - 0.5), n_points));
+        partial = covered > 0 && period - covered * dt < 0.0;
+        whole = covered - partial;
+        rest = period - whole * dt;
+    }
+};
+
+
+/*!
+ * @brief `B` lifetimes of a spectrum convolved with a response, *added* to `fit`
+ *
+ * The one recursion behind every `fconv*` function; the NEON and AVX kernels in
+ * DecayConvolution.cpp are transcriptions of it. For each lifetime `s` is what the light
+ * before channel `i` leaves:
+ *
+ *     fit[i] += amplitude * (next * s + same * light[i]);   s = q * s + light[i]
+ *
+ * With periodic excitation a first pass over one period finds what a pulse leaves for the
+ * next one. The sum over all earlier pulses is a geometric series, and it is the value of
+ * `s` the second pass starts from.
+ *
+ * Each lifetime is a serial chain of dependent operations. `B` chains advance together, so
+ * that the processor does not wait for one of them.
+ *
+ * @param[in,out] fit model, `end` channels, added to
+ * @param[in] x interleaved amplitudes and lifetimes
+ * @param[in] light the response, `end` channels and those of `pulses`
+ * @param[in] numexp number of lifetimes, at most `B`
+ * @param[in] end one past the last channel written
+ * @param[in] pulses the period; it need not be a whole number of channels
+ * @param[in] dt channel width
+ */
+template <int B, typename T, typename L>
+void convolve_exponentials(T *fit, const T *x, const L *light, int numexp, int end,
+                           const ExcitationPeriod &pulses, double dt) {
+    using std::exp;
+    T q[B], amp[B], s[B], both(0.0);
+    for (int b = 0; b < B; b++) {
+        s[b] = T(0.0);
+        if (b >= numexp) {  // a lane without a lifetime adds nothing
+            q[b] = T(0.0);
+            amp[b] = T(0.0);
+            continue;
         }
-        for (; i <= stop1; i++) {
-            fitcurr = fitcurr * expcurr;
-            fit[i] += fitcurr * x[2 * ne];
+        const T tau = x[2 * b + 1];
+        T same, next;
+        exponential_channel_shares(tau, dt, same, next);
+        q[b] = exp(-dt / tau);
+        amp[b] = x[2 * b] * next;
+        both += x[2 * b] * same;
+    }
+    if (pulses.period > 0.0) {
+        for (int i = 0; i < pulses.whole; i++)
+            for (int b = 0; b < B; b++) s[b] = s[b] * q[b] + light[i];
+        for (int b = 0; b < B; b++) {
+            if (b >= numexp) { s[b] = T(0.0); continue; }
+            const T tau = x[2 * b + 1];
+            s[b] = s[b] * exp(-pulses.rest / tau);
+            if (pulses.partial) s[b] += light[pulses.whole];
+            s[b] = s[b] / (1.0 - exp(-pulses.period / tau));
         }
-        // What is left at the end of the period goes on as the wrap-around tail
-        // -- see fconv_per_cs's own scalar fallback for why it is used as-is at
-        // bin 0 before it steps. The next pulse's own light is not part of it.
-        T tail = fitcurr;
-        if (conv1 == period_n) tail = tail - deltathalf * lamp[period_n];
-        tail = tail * exp(-(period_n - stop1) * dt / x[2 * ne + 1]);
-        for (; i <= stop; i++) {  // after the period
-            if (i <= conv_stop)
-                fitcurr = (fitcurr + deltathalf * lamp[i - 1]) * expcurr + deltathalf * lamp[i];
-            else
-                fitcurr = fitcurr * expcurr;
-            fit[i] += fitcurr * x[2 * ne];
+    }
+    for (int i = 0; i < end; i++) {
+        T sum = both * light[i];
+        for (int b = 0; b < B; b++) {
+            sum += s[b] * amp[b];
+            s[b] = s[b] * q[b] + light[i];
         }
-        for (i = 0; i <= stop; i++) {
-            fit[i] += tail * x[2 * ne] * tail_a;
-            tail = tail * expcurr;
-        }
+        fit[i] += sum;
     }
 }
 
+/// How many lifetimes advance together in the header-only functions.
+#define FCONV_AD_BLOCK 8
+
+/// `fit[0, end)` = the spectrum convolved with the first `n_light` channels of `lamp`.
+/// `periodic`: over `min(period, n_points)` channels, see convolve_exponentials().
+template <typename T, typename L>
+void convolve_spectrum_ad(T *fit, const T *x, const L *lamp, int numexp, int end, int n_light,
+                          int n_points, bool periodic, double period, double dt) {
+    const ExcitationPeriod pulses = periodic ? ExcitationPeriod(period, n_points, dt) : ExcitationPeriod();
+    const int size = std::max(end, pulses.whole + pulses.partial);
+    std::vector<L> light((std::size_t) std::max(size, 0), L(0.0));
+    for (int i = 0; i < std::min(n_light, size); i++) light[i] = lamp[i];
+    for (int i = 0; i < end; i++) fit[i] = T(0.0);
+    for (int k = 0; k < numexp; k += FCONV_AD_BLOCK) {
+        const int left = numexp - k;
+        if (left == 1)
+            convolve_exponentials<1>(fit, x + 2 * k, light.data(), 1, end, pulses, dt);
+        else
+            convolve_exponentials<FCONV_AD_BLOCK>(fit, x + 2 * k, light.data(), left, end, pulses,
+                                                  dt);
+    }
+}
+
+
+/*!
+ * @brief fconv_per_cs(), header-only and for dual numbers
+ *
+ * The result of fconv_per_cs(), also under `tttrlib::Dual<GradVec<N>>`
+ * (modules/math/include/Dual.h): one pass gives the model and its derivatives with
+ * respect to the entries of `x` that carry one.
+ *
+ * `L` is the sample type of the response, `double` for measured data. It is a dual
+ * number when the time shift of the response is fitted: `fconv_per_cs_jacobian` gets that
+ * column in this way.
+ */
 template <typename T, typename L = double>
 void fconv_per_cs_ad(T *fit, const T *x, const L *lamp, int numexp,
                      int stop, int n_points, double period, int conv_stop,
                      double dt) {
-    using std::exp;
-    if (numexp < FCONV_AD_BLOCK_MIN) {
-        fconv_per_cs_ad_serial<T, L>(fit, x, lamp, numexp, stop, n_points, period,
-                                     conv_stop, dt);
-        return;
-    }
-    const int period_n = (int)std::ceil(period / dt - 0.5);
-    const double deltathalf = dt * 0.5;
-    for (int i = 0; i <= stop; i++) fit[i] = T(0.0);
-    const int stop1 = (period_n > n_points - 1) ? n_points - 1 : period_n;
-    const int conv1 = (conv_stop > stop1) ? stop1 : conv_stop;
-
-    for (int base = 0; base < numexp; base += FCONV_AD_BLOCK) {
-        const int nb = (numexp - base < FCONV_AD_BLOCK) ? numexp - base
-                                                        : FCONV_AD_BLOCK;
-        // Per-species constants, hoisted so the channel loops below carry
-        // nothing but the recursion itself.
-        T expcurr[FCONV_AD_BLOCK], amp[FCONV_AD_BLOCK];
-        T tail_a[FCONV_AD_BLOCK], post[FCONV_AD_BLOCK], fitcurr[FCONV_AD_BLOCK];
-        for (int b = 0; b < FCONV_AD_BLOCK; b++) {
-            if (b < nb) {
-                const T tau = x[2 * (base + b) + 1];
-                expcurr[b] = exp(-dt / tau);
-                amp[b] = x[2 * (base + b)];
-                tail_a[b] = 1.0 / (1.0 - exp(-period / tau));
-                post[b] = exp(-(period_n - stop1) * dt / tau);
-            } else {
-                // A padding lane. Zero amplitude and zero decay make it
-                // contribute exactly nothing, which is cheaper than a branch
-                // in the inner loop and is what keeps that loop unrollable.
-                expcurr[b] = T(0.0); amp[b] = T(0.0);
-                tail_a[b] = T(0.0); post[b] = T(0.0);
-            }
-            fitcurr[b] = T(0.0);
-        }
-        {
-            T acc(0.0);
-            for (int b = 0; b < FCONV_AD_BLOCK; b++)
-                acc += (expcurr[b] + 1.0) * amp[b];
-            fit[0] += (deltathalf * lamp[0]) * acc;
-        }
-        int i = 1;
-        T tail[FCONV_AD_BLOCK];
-        for (int part = 0; part < 2; part++) {  // the first period, what comes after it
-            const int lit = part == 0 ? conv1 : conv_stop < stop ? conv_stop : stop;
-            const int last = part == 0 ? stop1 : stop;
-            for (; i <= lit; i++) {
-                // `L`, not double: these are the response samples, which carry a
-                // derivative when the timeshift is a fit parameter.
-                const L lo = deltathalf * lamp[i - 1];
-                const L hi = deltathalf * lamp[i];
-                T acc(0.0);
-                for (int b = 0; b < FCONV_AD_BLOCK; b++) {
-                    fitcurr[b] = (fitcurr[b] + lo) * expcurr[b] + hi;
-                    acc += fitcurr[b] * amp[b];
-                }
-                fit[i] += acc;
-            }
-            for (; i <= last; i++) {
-                T acc(0.0);
-                for (int b = 0; b < FCONV_AD_BLOCK; b++) {
-                    fitcurr[b] = fitcurr[b] * expcurr[b];
-                    acc += fitcurr[b] * amp[b];
-                }
-                fit[i] += acc;
-            }
-            if (part == 1) break;
-            // wrap-around tail, as in fconv_per_cs_ad_serial
-            for (int b = 0; b < FCONV_AD_BLOCK; b++) {
-                tail[b] = fitcurr[b];
-                if (conv1 == period_n) tail[b] = tail[b] - deltathalf * lamp[period_n];
-                tail[b] = tail[b] * post[b];
-            }
-        }
-        for (i = 0; i <= stop; i++) {
-            T acc(0.0);
-            for (int b = 0; b < FCONV_AD_BLOCK; b++) {
-                acc += tail[b] * amp[b] * tail_a[b];
-                tail[b] = tail[b] * expcurr[b];
-            }
-            fit[i] += acc;
-        }
-    }
+    convolve_spectrum_ad(fit, x, lamp, numexp, stop + 1, std::min(conv_stop + 1, n_points),
+                         n_points, true, period, dt);
 }
 
 
@@ -475,7 +428,7 @@ void fconv_per_cs_ad(T *fit, const T *x, const L *lamp, int numexp,
  * @param[in] x lifetime spectrum (amplitude1, lifetime1, amplitude2, lifetime2, ...)
  * @param[in] lamp instrument response function
  * @param[in] numexp number of fluorescence lifetimes
- * @param[in] start start micro time index for convolution (not used)
+ * @param[in] start first channel of the result; the channels before it are 0
  * @param[in] stop stop micro time index for convolution.
  * @param tauref a reference lifetime used to rescale the amplitudes of the
  * fluorescence lifetime spectrum
@@ -568,39 +521,21 @@ void fconv_per_cs_jacobian(
 
 
 /*!
- * @brief Non-periodic reconvolution of a lifetime spectrum, header-only
+ * @brief fconv(), header-only and for dual numbers
  *
- * The scalar body of `fconv`: each species' exponential convolved with the
- * response by the recursive trapezoid rule, *added* to `fit` over
- * `[start, stop)` (the caller zeroes it). `fit[0]` takes the first half-step.
- * Model type templated like `fconv_per_cs_ad`, so a consumer holding only the
- * header -- imp.bff's TCSPC decay node -- runs this implementation rather than
- * a copy; `fconv`'s scalar path calls it too.
- *
- * @param[in,out] fit model, accumulated into
+ * @param[out] fit model, `stop` channels
  * @param[in] x interleaved amplitudes and lifetimes
- * @param[in] lamp the response, at least `stop` long
- * @param[in] numexp number of species
- * @param[in] start first channel convolved (at least 1)
- * @param[in] stop one past the last channel convolved
+ * @param[in] lamp the response, at least `stop` channels
+ * @param[in] numexp number of lifetimes
+ * @param[in] start first channel of the result; the channels before it are 0
+ * @param[in] stop one past the last channel
  * @param[in] dt channel width
  */
 template <typename T, typename L = double>
 void fconv_ad(T *fit, const T *x, const L *lamp, int numexp, int start, int stop, double dt) {
     if (stop <= 0) return;
-    std::vector<double> l2(static_cast<std::size_t>(stop));
-    start = start > 1 ? start : 1;
-    for (int i = 0; i < stop; i++) l2[i] = dt * 0.5 * lamp[i];
-    for (int ne = 0; ne < numexp; ne++) {
-        const T expcurr = exp(-dt / x[2 * ne + 1]);
-        const T a = x[2 * ne];
-        T fitcurr = T(0.0);
-        fit[0] += l2[0] * a;
-        for (int i = start; i < stop; i++) {
-            fitcurr = (fitcurr + l2[i - 1]) * expcurr + l2[i];
-            fit[i] += fitcurr * a;
-        }
-    }
+    convolve_spectrum_ad(fit, x, lamp, numexp, stop, stop, stop, false, 0.0, dt);
+    for (int i = 0; i < std::min(start, stop); i++) fit[i] = T(0.0);
 }
 
 

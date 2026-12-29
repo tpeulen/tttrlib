@@ -469,7 +469,7 @@ Parameters
     shift of the response (bins). It may be a fraction of a bin. A positive value
     moves the response to later bins
 * `method` :
-    0: convolution in time with the trapezoid rule. 1: product of the Fourier
+    0: convolution in time, by recursion. 1: product of the Fourier
     spectra. Every other value counts as 0
 
 Returns
@@ -514,7 +514,7 @@ Parameters
     shift of the response (bins); may be a fraction; a positive value moves the
     response to later bins
 * `method` :
-    0: convolution in time with the trapezoid rule. 1: product of the Fourier
+    0: convolution in time, by recursion. 1: product of the Fourier
     spectra. Every other value counts as 0
 
 Returns
@@ -533,8 +533,8 @@ The first n_bins values of `irf` are used, values below 0 are set to 0, the resp
 scaled to the sum 1 and moved by `shift_bins`. The decay of dfa_periodic_decay is then
 convolved with it around the period:
 result[i] = sum over j of response[j] * decay[(i - j) modulo n_bins].
-dfa_convolve counts the first bin of the decay after a pulse by one half (trapezoid
-rule), so its values differ from these.
+dfa_convolve spreads the light of a response bin over the bin and collects the decay over
+bins, so its values differ from these.
 
 Parameters
 ----------
@@ -589,10 +589,7 @@ void dfa_periodic_decay(
 
 /*!
  * Convolve a periodic multiexponential with the IRF, choosing the backend.
- * method 0 = recursive (default, ~7x faster), 1 = spectral. Both describe the
- * same instrument: the spectral path pre-filters the IRF with the same [1/2,1/2]
- * kernel the recursion's trapezoid rule applies, so they do not sit half a bin
- * apart. See DecayFitDFA.h.
+ * method 0 = recursive (default, faster), 1 = spectral. The same convolution, see DecayFitDFA.h.
  */
 void dfa_convolve(
         double* rates, int n_rates, double* weights, int n_weights,

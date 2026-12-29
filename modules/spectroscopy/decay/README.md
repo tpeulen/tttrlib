@@ -186,27 +186,35 @@ refuses a response longer than the period.
 The test is `test_axis_longer_than_period.py`: the kernels against the sum over all
 pulses written out, the fits against known lifetimes and against the cut data.
 
+## The convolution
+
+A response is a histogram: its light is spread evenly over each channel. The decay is
+collected over each channel, too. For a lifetime tau, a channel width dt, `v = dt / tau` and
+`q = exp(-v)`, the light of a response channel leaves
+
+    in its own channel:       dt (v - 1 + q) / v^2
+    in the channel k later:   dt ((1 - q) / v)^2 q^(k - 1)
+
+`exponential_channel_shares` computes the two and `convolve_exponentials` runs the recursion;
+both are in `DecayConvolution.h`. Every `fconv*` function, `fconv_ref`, the derivatives and
+the photon-by-photon fit use them, and so does IMP.bff, which has a copy of the header. The
+AVX and NEON kernels in `DecayConvolution.cpp` are transcriptions. The spectral backend of
+`DecayFitDFA` uses the transform of the same shares.
+
+Until 2026-12-29 the kernels used the trapezoid rule, dt / 2 and dt q^k. That gave the channel
+of a pulse too much light for lifetimes that are short against a channel: 0.1 ns came out as
+0.103 ns with 50 ps channels.
+
 ## A response whose only light is in channel 0
 
-The kernels integrate with the trapezoid rule. Channel 0 of the response counts
-fully in channel 0 of the decay and half in the channels after it; the pinned test
-`test_bin_zero_of_fconv_per_cs_differs_from_fconv_per_when_the_irf_starts_nonzero`
-keeps it so. "No response" is written as an impulse in channel 0, and the first
-channel of its decay came out twice too high: with 256 channels and a period of
-12.5 ns, lifetimes of 1, 2 and 4 ns were fitted 4.5, 2.7 and 2.3 % too long, with a
-period of 25 ns 7.7, 4.5 and 2.7 %.
+"No response" is written as an impulse in channel 0. For the kernels that is light from
+anywhere within channel 0. The fits therefore do not call the kernels but `FitConvolution.h`:
+such a response gives the decay after a pulse at the start of channel 0, collected over
+each channel. VV and VH are looked at one by one. fit23, fit24, fit25, the n-exponential fit
+and the photon-by-photon fit with the discrete response use it; the test is
+`test_fit_without_response.py`. A new fit should use it, too.
 
-The fits therefore do not call the kernels but `FitConvolution.h`: a response whose
-only light is in channel 0 gives the decay itself, sampled so that its channels have
-the area the kernel would give them. Every other response goes through the kernel and
-gives the same bits. VV and VH are looked at one by one. fit23, fit24, fit25, the
-n-exponential fit and the photon-by-photon fit with the discrete response use it; the
-test is `test_fit_without_response.py`. A new fit should use it, too.
-
-An impulse in a later channel is not "no response" but a sharp pulse at a known time.
-The kernel gives half of it in its own channel, which makes lifetimes 1 to 2.5 % too
-short at 256 channels. A measured response is several channels wide and has neither
-problem.
+An impulse in a later channel is light from anywhere within that channel.
 
 ## The fit range
 

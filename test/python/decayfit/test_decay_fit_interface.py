@@ -150,10 +150,10 @@ class TestFit23Reference(unittest.TestCase):
 
         np.testing.assert_allclose(
             list(out.parameters), [1.79, 0.0, 0.38, 1.2], rtol=1e-2, atol=0.02)
-        self.assertAlmostEqual(out.objective, 0.512, places=2)
+        self.assertAlmostEqual(out.objective, 0.526, places=2)
 
         named = tttrlib.results_as_dict("fit23", list(out.results))
-        self.assertAlmostEqual(named["twoIstar"], 0.512, places=2)
+        self.assertAlmostEqual(named["twoIstar"], 0.526, places=2)
         self.assertAlmostEqual(named["r_scatter"], 0.26, places=2)
         self.assertAlmostEqual(named["r_experimental"], 0.26, places=2)
 
@@ -222,8 +222,8 @@ class TestCrossLanguageReference(unittest.TestCase):
             [1.0, 0.01, 0.38, 1.2],
             tttrlib.DecayFitConstraints(tttrlib.VectorInt32([0, 0, -1, -1])),
             self._problem(0.0))
-        self.assertAlmostEqual(out.objective, 23.791124, places=3)
-        self.assertAlmostEqual(out.parameters[0], 0.721353, places=3)
+        self.assertAlmostEqual(out.objective, 24.043119, places=3)
+        self.assertAlmostEqual(out.parameters[0], 0.760762, places=3)
         named = tttrlib.results_as_dict("fit23", list(out.results))
         self.assertAlmostEqual(named["r_experimental"], 0.25974, places=3)
 
@@ -269,7 +269,7 @@ class TestCrossLanguageReference(unittest.TestCase):
         period = self.corrections["period"]
         self.assertGreater(out.parameters[0], 100.0 * period)
         # and it looks *better* than the physical answer by the objective alone
-        self.assertLess(out.objective, 23.791124)
+        self.assertLess(out.objective, 24.043119)
 
     def test_fit24_matches_the_reference(self):
         out = self._fit("fit24").fit(
@@ -284,15 +284,14 @@ class TestCrossLanguageReference(unittest.TestCase):
             [0.5, 1.0, 2.0, 4.0, 0.02, 0.38],
             tttrlib.DecayFitConstraints(tttrlib.VectorInt32([0, 0, 0, 0, -1, -1])),
             problem)
-        # 3.887975 until 2026-12-29: 2 Z / W too little for the photons in the
-        # channels that have photons in one detector only.
+        # By itself 0.5 ns scores 4.93885, 2 ns 5.02147 and 4 ns 5.39304.
         self.assertAlmostEqual(out.objective, two_istar_p2s(self.DATA, problem.model), places=9)
-        self.assertAlmostEqual(out.objective, 4.825474578895794, places=9)
-        self.assertAlmostEqual(out.parameters[0], 0.5, places=3)
+        self.assertAlmostEqual(out.objective, 4.895593273758619, places=9)
+        self.assertAlmostEqual(out.parameters[0], 1.0, places=3)
         # The winning candidate is now reported directly rather than having to be
         # recovered by matching the returned lifetime against the four inputs.
         named = tttrlib.results_as_dict("fit25", list(out.results))
-        self.assertEqual(named["selected_index"], 0)
+        self.assertEqual(named["selected_index"], 1)
 
     def test_fit26_matches_the_reference(self):
         out = self._fit("fit26").fit(

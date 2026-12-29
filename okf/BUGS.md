@@ -58,45 +58,6 @@ method of Hellenkamp et al. 2018) and the ratio of sums agree within 0.15.
 What helps: select bursts by all photons, DD + DA + AA. Not done: a warning in `auto_calibrate`, which does not see the
 cut, and an estimator that models it.
 
-## The convolution gives the channel of the pulse half of its light at every lifetime
-
-Found 2026-12-28 from ChiSurf. `fconv`, `fconv_per`, `fconv_per_cs`, their SIMD and derivative variants use the
-trapezium rule: for x = dt/tau, light of channel j adds dt/2 to channel j and dt exp(-k x) to channel j+k. Counts are
-integrals over a channel. For light spread evenly over channel j they are
-
-    channel j:    tau (1 - (1 - exp(-x)) / x)            = dt (1/2 - x/6 + ...)
-    channel j+k:  tau (2 sinh(x/2))^2 / x * exp(-k x)    = dt exp(-k x) (1 + x^2/12 + ...)
-
-The second factor is the same for all k and only scales the species: its amplitude is off by x^2/12. The first is
-the error of the shape: the pulse channel gets too much, by x/6 dt.
-
-Noise-free counts, light even over four channels, 50 ns, 1e6 photons. In brackets: what one measurement scatters.
-With the two weights above every fit gives the truth.
-
-| channel | 0.1 ns | 0.3 ns | 1 ns | 4 ns | 4 and 0.3 ns, amplitudes 1:1 |
-|---|---|---|---|---|---|
-| 12.2 ps | 0.1002 (0.0001) | 0.3001 (0.0003) | 1.0000 (0.0010) | 4.0000 (0.0040) | 4.0001 / 0.3003, 1:0.999 |
-| 25 ps | 0.1009 | 0.3003 | 1.0001 | 4.0000 | 4.0002 / 0.3011, 1:0.997 |
-| 50 ps | 0.1031 | 0.3012 | 1.0004 | 4.0001 | 4.0008 / 0.3039, 1:0.989 |
-| 100 ps | 0.1101 | 0.3045 | 1.0016 | 4.0004 | 4.0025 / 0.3135, 1:0.959 |
-
-A second error of the same size remains with wide channels: the light of a real response is not even within a channel.
-With a Gaussian response of 0.1 ns width and 50 ps channels, 0.3 ns gives 0.3009 with the present weights and 0.2997
-with the exact ones. Only narrower channels remove that.
-
-**Reproduction** (prints 0.591 for the library and 0.558 for the integrals):
-
-    import numpy as np, tttrlib
-    tau, dt = 0.3, 0.05
-    lamp = np.zeros(64); lamp[10] = 1.0
-    fit = np.zeros(64); tttrlib.fconv(fit, lamp, np.array([1.0, tau]), 0, 64, dt)
-    x = dt / tau
-    print(fit[10] / fit[11], (1 + np.expm1(-x) / x) / ((1 - np.exp(-x)) ** 2 / x))
-
-**Why it is not repaired yet**: `test/python/decayfit/test_ab_decay_reference.py`,
-`TestFconvAgainstTrapezoidSum` and the classes after it, fix the trapezium rule to 1e-13. All decay results on wide
-channels would change.
-
 ## Environment: `import torch` before `numpy`/`tttrlib` loads a second OpenMP runtime, and `KMP_DUPLICATE_LIB_OK=TRUE` turns the resulting error into a segfault
 
 **Not a tttrlib defect — an environment fact, recorded because the crash lands

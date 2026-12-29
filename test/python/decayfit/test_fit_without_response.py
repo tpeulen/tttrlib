@@ -1,8 +1,7 @@
 """A response whose only light is in channel 0 means "no response" to every fit.
 
-The periodic kernels integrate with the trapezoid rule and count channel 0 of the
-response fully in channel 0 of the decay, half after it. Without a response the first
-channel came out twice too high, and the lifetimes 2 to 8 % too long at 256 channels.
+The periodic kernels spread the light of a response channel over the channel. Without a
+response that would shift the decay by a part of a channel.
 
 References: the counts of a periodic decay in a channel, integrated by hand, and the
 convolution written out as a sum over all pulses.
@@ -10,6 +9,7 @@ convolution written out as a sum over all pulses.
 import numpy as np
 import pytest
 import tttrlib
+from channel_shares import share
 
 TAU, R0, RHO = 4.0, 0.3, 1.5
 FAST = 1.0 / (1.0 / TAU + 1.0 / RHO)
@@ -23,14 +23,13 @@ def decay(spectrum, n, period):
 
 
 def convolved(irf, spectrum, period):
-    """The same behind a response that is dark in channel 0 (trapezoid rule, all pulses)."""
+    """The same behind a response that is dark in channel 0 (all pulses)."""
     n, dt = len(irf), period / len(irf)
-    lag = np.arange(-n + 1, n) * dt
+    lag = np.arange(-n + 1, n)
     out = np.zeros(n)
     for a, tau in np.reshape(spectrum, (-1, 2)):
-        one = np.where(lag > 0, np.exp(-np.abs(lag) / tau), np.where(lag == 0, 0.5, 0.0))
-        one = one + np.exp(-(lag + period) / tau) / (1.0 - np.exp(-period / tau))
-        out += a * dt * np.array([irf @ one[n - 1 + i - np.arange(n)] for i in range(n)])
+        one = share(lag, tau, dt) + share(lag + n, tau, dt) / (1.0 - np.exp(-period / tau))
+        out += a * np.array([irf @ one[n - 1 + i - np.arange(n)] for i in range(n)])
     return out
 
 

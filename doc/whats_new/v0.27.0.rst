@@ -80,11 +80,15 @@ Decay fits
 * **Fits without an instrument response** gave lifetimes that were too long: with 256
   channels and a period of 12.5 ns by 4.5 % at 1 ns, 2.7 % at 2 ns and 2.3 % at 4 ns, with
   4096 channels by 0.3 % or less. A response whose only light is in channel 0 now means
-  "no response" to every fit, for each polarisation on its own. Repeat fits that had no response. Fits with a
-  measured response give the same numbers as before.
+  "no response" to every fit, for each polarisation on its own. Repeat fits that had no response.
+* **Lifetimes that are short against a channel** came out too long: 0.1 ns as 0.103 ns with channels of 50 ps and
+  0.110 ns with 100 ps, 0.3 ns as 0.301 and 0.305 ns. From 1 ns on the error was below 0.05 % with 50 ps. The
+  convolution with the response (``fconv`` and its variants, ``dfa_convolve``) is now the integral over the
+  channels and right for every width. Amplitudes change by the factor 1 / (1 + (dt / tau)\ :sup:`2` / 12). Repeat fits
+  with lifetimes below about five channels.
 * **Fits without background of decays with few photons.** ``fit23`` and ``fit25`` left a channel out of the
   likelihood, with its counts, where the model was 0, so a model that missed the late photons cost nothing. The
-  reference decay of 58 photons gives a lifetime of 0.721 where it gave 0.742. Repeat fits that had a background
+  lifetime of a reference decay of 58 photons went from 0.742 to 0.721 by this alone. Repeat fits that had a background
   of zero. With background the numbers are the same.
 * **The result of a fit depended on the fit before it**, for ``fit23`` with soft BIFL and without P+2S, for
   ``fit25`` with soft BIFL, and for the rows of a ``fit26`` batch. Of 65 424 fits of one measurement, 95 and 802
@@ -396,12 +400,6 @@ In parts that are new in 0.27:
 Known issues
 ------------
 
-* **Short lifetimes on wide channels come out too long.** The convolution (``fconv`` and its
-  variants) gives half of a channel's light to the channel of the pulse itself. This is right
-  only if the lifetime is much longer than the channel. A lifetime of 0.3 ns is fitted 0.03 %
-  too long with channels of 12 ps, 0.4 % with 50 ps and 1.5 % with 100 ps; 0.1 ns with 50 ps
-  is 3 % too long. From 1 ns on, the error is below 0.05 % with 50 ps. Use channels of at most
-  a tenth of the shortest lifetime to stay below 0.2 %.
 * **Selections by channel contain markers.** ``TTTR.get_tttr_by_channel`` and
   ``get_selection_by_channel`` select events, so the markers of a scan come along when they have the
   number of a detector (1, 2 and 4 for PicoQuant). For photons only, keep those with

@@ -23,7 +23,7 @@
 #ifndef TTTRLIB_DECAYFIT23_H
 #define TTTRLIB_DECAYFIT23_H
 
-// Validation: A/B-TESTED 2026-08-17 -- objective vs a NumPy Poisson likelihood on an independent trapezoid/periodic
+// Validation: A/B-TESTED 2026-08-17 -- objective vs a NumPy Poisson likelihood on an independent periodic
 //   convolution (1e-9 rel), optimum vs scipy Nelder-Mead on that likelihood (1e-5), r()/rs()
 //   outputs vs the closed formulas; known-answer 2.7 ns recovered. test/python/decayfit/test_ab_decay_reference.py.
 //   Register: okf/testing/algorithm-validation.md

@@ -814,19 +814,15 @@ is SIMD-optimised on top of that.
 
 The gap *widens* with the rate count — the regime a donor ⊗ FRET ⊗ anisotropy
 outer product lives in — so the frequency domain is at its worst where a
-rate-spectrum model would need it most. The spectral path is kept for the three
-things the recursion cannot do: convolving an arbitrary measured pattern, an
-independent cross-check, and a response broad enough to wrap around the period.
+rate-spectrum model would need it most. The spectral path is kept for the two
+things the recursion cannot do: convolving an arbitrary measured pattern, and an
+independent cross-check.
 A sub-bin timeshift is not one of them — the recursion borrows a single
 transform of the *response* for that, costing 24% (53 → 66 µs at 1024 bins and
 16 rates) and not growing with the rate count.
 
-The two agree to **machine precision** (≤1.4e-14 relative across the table),
-which required correcting a rate-dependent factor rather than tolerating it: the
-recursion's trapezoid rule leaves the kernel `exp(-k L)` at every lag except
-`L = 0`, where it leaves one half, and left uncorrected the two backends differ
-by `(1 + exp(-k))/2` — 0.5% at `k = 0.01` against 5% at `k = 0.1`. That does not
-divide out of a rate spectrum, it reweights it.
+The two agree to **machine precision**: both use the same share of a channel's light in
+every later channel, the integral over both channels (`exponential_channel_shares`).
 
 Reproduce with `python benchmarks/bench_convolution.py`.
 

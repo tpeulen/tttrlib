@@ -1040,6 +1040,10 @@ language binding cannot pass a bare pointer safely.
 Parameters of the BOCPD burst search.
 ";
 
+%feature("docstring") tttrlib::StreamingBurstDetector::Burst "
+One burst: its first and last photon and their macro times.
+";
+
 %feature("docstring") tttrlib::BurstFeature "
 Base class for per-burst *features*.
 
@@ -1060,8 +1064,8 @@ The base provides the machinery shared by this family:
 *   per-photon **stream membership** masks and the per-stream **timestamp
     subsets** (::build_streams);
 *   an optional **kernel-density estimate** (KDE) of each stream evaluated at
-    every photon, Laplace or Gaussian, summed over the photons in reach (::build_kde) — only features that need it call
-    it;
+    every photon, Laplace or Gaussian, summed over the photons in reach
+    (::build_kde) — only features that need it call it;
 *   a parallel ::for_each_burst dispatcher that calls a subclass reducer and
     stores its primary result in ::get_result (subclasses may write further per-
     burst outputs of their own, keyed by the burst index passed in).
@@ -8286,6 +8290,11 @@ Per-burst efficiency, stoichiometry and sensitised emission.
 `E`, `S` and `fc` have one entry per burst. `S` is empty and `has_s` is false
 when no acceptor-excitation channel was given. `fc` is the corrected sensitised
 emission F_da (empty for `apparent_es`).
+";
+
+%feature("docstring") ExcitationPeriod "
+The period of the excitation as the kernels need it: in channels, and what is
+left.
 ";
 
 %feature("docstring") ExponentialPrior "
@@ -29079,6 +29088,9 @@ Parameters
 Convolve lifetime spectrum with instrument response (fast convolution, low
 repetition rate).
 
+The integral is exact for a response recorded in channels, see
+exponential_channel_shares().
+
 This function computes the convolution of a lifetime spectrum (a set of
 lifetimes with corresponding amplitudes) with a instrument response function
 (irf). This function does not consider periodic excitation and is suited for
@@ -29095,7 +29107,7 @@ Parameters
 * `numexp` :
     number of fluorescence lifetimes
 * `start` :
-    start micro time index for convolution (not used)
+    first channel of the result; the channels before it are 0
 * `stop` :
     stop micro time index for convolution.
 * `dt` :
@@ -29129,11 +29141,7 @@ lifetimes with corresponding amplitudes) with a instrument response function
 (irf). This function does consider periodic excitation and is suited for
 experiments at high repetition rate.
 
-`fit` is **overwritten**, not accumulated into: the caller need not clear it.
-That was not always true of every kernel -- the scalar one accumulated while
-both SIMD ones cleared, so the contract depended on `numexp` (one lifetime is
-below the SIMD threshold and so always scalar) and on the host CPU. Fixed
-2026-09-09. Every convolution in this header overwrites; none accumulates.
+`fit` is **overwritten**, as by every convolution in this header.
 
 An axis longer than the period: see fconv_per_cs().
 
@@ -29148,7 +29156,7 @@ Parameters
 * `numexp` :
     number of fluorescence lifetimes
 * `start` :
-    start micro time index for convolution (not used)
+    first channel of the result; the channels before it are 0
 * `stop` :
     stop micro time index for convolution.
 * `n_points` :
@@ -29179,7 +29187,7 @@ Parameters
 * `numexp` :
     number of fluorescence lifetimes
 * `start` :
-    start micro time index for convolution (not used)
+    first channel of the result; the channels before it are 0
 * `stop` :
     stop micro time index for convolution.
 * `n_points` :
@@ -29206,12 +29214,10 @@ one the decay continues. A counter that times from pulse to pulse leaves these
 channels empty; they are then to be left out of a comparison with data (the fits
 of this library do that when no photon was counted after the period).
 
-**Known limit: light in channel 0 of the response** counts fully in channel 0 of
-the decay and half in the channels after it. An impulse in channel 0 does
-therefore not give the decay without a response: the first channel is twice too
-high. A response that is dark in channel 0 is not affected. The lifetime fits of
-this library take an impulse in channel 0 as \"no response\" and use the decay
-itself (FitConvolution.h).
+A response whose only light is in channel 0 is light that came anywhere within
+that channel. The lifetime fits of this library take it as \"no response\"
+instead and use the decay after a pulse at the start of the channel
+(FitConvolution.h).
 
 Parameters
 ----------
@@ -29241,24 +29247,88 @@ Two-channel periodic convolution (as fconv_per_cs) for a pair of detection
 channels that share the same set of lifetimes (e.g. the detectors VV and VH of a
 polarisation-resolved decay).
 
-Equivalent to calling fconv_per_cs twice, but on AArch64 the two channels are
-evaluated together in NEON float64x2 lanes. The per-channel recurrence is
-latency-bound, so packing the two channels into one register advances both per
-FMA-latency and roughly doubles convolution throughput. `x0[2k+1]` must equal
-`x1[2k+1]` for every lifetime k (only the amplitudes and IRF differ).
+The result of two calls of fconv_per_cs(), but on AArch64 both channels are
+evaluated together. `x0[2k+1]` must equal `x1[2k+1]` for every lifetime k (only
+the amplitudes and IRF differ).
 ";
 
-%feature("docstring") fconv_per_cs_ad_serial "
-The plain recursion, one species at a time. Reproduces fconv_per_cs's own scalar
-fallback op-for-op, and is what fconv_per_cs_ad falls back to for a spectrum too
-small to interleave.
+%feature("docstring") exponential_channel_shares "
+What a detector channel collects of an exponential decay, header-only.
 
-`L` is the response function's sample type and defaults to `double`, which is
-what it is for every caller that fits a spectrum against a measured IRF. It
-becomes a dual number when the *timeshift* is a fit parameter: the shifted
-response then carries d/d(shift) into the convolution, which is how
-`fconv_per_cs_jacobian` gets that column. Defaulted, so no existing call site
-changes and the `double` instantiation is the same code it was.
+The response is a histogram: channel `i` holds the light that came anywhere
+within the channel, so it is taken as constant over the channel. The decay is
+collected over a whole channel as well. The light of response channel `i` then
+leaves in channel `i + k`, for an amplitude of one and with `v = dt / tau`, `q =
+exp(-v)`,
+
+    k = 0:   dt (v - 1 + q) / v^2
+    k >= 1:  dt ((1 - q) / v)^2 q^(k - 1)
+
+This is the integral itself, for every channel width. The trapezoid rule used
+before has 1/2 and q^k: with 50 ps channels it gave 0.103 ns for 0.1 ns.
+
+Parameters
+----------
+* `tau` :
+    lifetime
+* `dt` :
+    channel width
+* `same` :
+    the share of the same channel (k = 0)
+* `next` :
+    the share of the next channel (k = 1)
+";
+
+%feature("docstring") convolve_exponentials "
+`B` lifetimes of a spectrum convolved with a response, *added* to `fit`
+
+The one recursion behind every `fconv*` function; the NEON and AVX kernels in
+DecayConvolution.cpp are transcriptions of it. For each lifetime `s` is what the
+light before channel `i` leaves:
+
+    fit[i] += amplitude * (next * s + same * light[i]);   s = q * s + light[i]
+
+With periodic excitation a first pass over one period finds what a pulse leaves
+for the next one. The sum over all earlier pulses is a geometric series, and it
+is the value of `s` the second pass starts from.
+
+Each lifetime is a serial chain of dependent operations. `B` chains advance
+together, so that the processor does not wait for one of them.
+
+Parameters
+----------
+* `fit` :
+    model, `end` channels, added to
+* `x` :
+    interleaved amplitudes and lifetimes
+* `light` :
+    the response, `end` channels and those of `pulses`
+* `numexp` :
+    number of lifetimes, at most `B`
+* `end` :
+    one past the last channel written
+* `pulses` :
+    the period; it need not be a whole number of channels
+* `dt` :
+    channel width
+";
+
+%feature("docstring") convolve_spectrum_ad "
+`fit[0, end)` = the spectrum convolved with the first `n_light` channels of
+`lamp`. `periodic`: over `min(period, n_points)` channels, see
+convolve_exponentials().
+";
+
+%feature("docstring") fconv_per_cs_ad "
+fconv_per_cs(), header-only and for dual numbers
+
+The result of fconv_per_cs(), also under `tttrlib::Dual<GradVec<N>>`
+(modules/math/include/Dual.h): one pass gives the model and its derivatives with
+respect to the entries of `x` that carry one.
+
+`L` is the sample type of the response, `double` for measured data. It is a dual
+number when the time shift of the response is fitted: `fconv_per_cs_jacobian`
+gets that column in this way.
 ";
 
 %feature("docstring") fconv_ref "
@@ -29284,7 +29354,7 @@ Parameters
 * `numexp` :
     number of fluorescence lifetimes
 * `start` :
-    start micro time index for convolution (not used)
+    first channel of the result; the channels before it are 0
 * `stop` :
     stop micro time index for convolution.
 * `tauref` :
@@ -29380,29 +29450,22 @@ Parameters
 ";
 
 %feature("docstring") fconv_ad "
-Non-periodic reconvolution of a lifetime spectrum, header-only.
-
-The scalar body of `fconv`: each species' exponential convolved with the
-response by the recursive trapezoid rule, *added* to `fit` over `[start, stop)`
-(the caller zeroes it). `fit[0]` takes the first half-step. Model type templated
-like `fconv_per_cs_ad`, so a consumer holding only the header -- imp.bff's TCSPC
-decay node -- runs this implementation rather than a copy; `fconv`'s scalar path
-calls it too.
+fconv(), header-only and for dual numbers
 
 Parameters
 ----------
 * `fit` :
-    model, accumulated into
+    model, `stop` channels
 * `x` :
     interleaved amplitudes and lifetimes
 * `lamp` :
-    the response, at least `stop` long
+    the response, at least `stop` channels
 * `numexp` :
-    number of species
+    number of lifetimes
 * `start` :
-    first channel convolved (at least 1)
+    first channel of the result; the channels before it are 0
 * `stop` :
-    one past the last channel convolved
+    one past the last channel
 * `dt` :
     channel width
 ";
@@ -29733,15 +29796,10 @@ Three properties, and all three are load-bearing:
     language reference tests.
 *   **C1 at the join.** Value and slope both match at `m_0` (the exponential's
     derivative there is `1`), so there is no kink for a line search to trip on.
-*   **Non-negative for every finite input, and safe where it reaches zero.** The
-    result decays toward `0+` as `v -> -inf` and, below roughly `v = -709 m_0`,
-    underflows to *exactly* zero -- so \"strictly positive\" is not a property
-    to rely on. It does not need to be: the failure direction has flipped. A
-    zero `tau` makes `exp(-dt/tau)` underflow to zero instead of a negative
-    `tau` making it overflow to infinity, and a zero contribution is something
-    the likelihood's own floor continuation absorbs (`log_m_ext`). Verified on
-    the real model down to `tau = rho = -1e300`: every bin finite, objective
-    finite.
+*   **Positive for every finite input.** The result decays towards `0+` as `v ->
+    -inf` and stays at `m_0 e^{-230}` from there on. At exactly zero a decay has
+    no light, and a model normalised to its sum would be 0 / 0. Verified on the
+    real model down to `tau = rho = -1e300`: every bin finite, objective finite.
 
 The derivative below the floor is `e^{(v-m_0)/m_0}`, which is small but never
 zero, so the *transform* no longer contributes a structural zero.

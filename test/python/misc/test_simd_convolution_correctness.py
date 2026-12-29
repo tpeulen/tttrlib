@@ -490,10 +490,9 @@ class TestTheScalarAndSimdKernelsActuallyAgree(unittest.TestCase):
         reporter's own unfixed build gave this value on its *first* call, before
         the growth started, which is the other half of the confirmation.
 
-        With `stop = n_points - 1` the last bin differs, and should: the tail
-        loop is `i < stop`, so bin `stop` never receives its periodic tail.
-        That is what `stop` means, and it is asserted here so it is not
-        mistaken for the overrun coming back.
+        With a `stop` before the end of the period the curve is the same: it covers
+        the first period. Until 2026-12-29 the bins from `stop` on had no light of
+        the earlier pulses.
         """
         body = (
             "K = 33\n"
@@ -516,15 +515,11 @@ class TestTheScalarAndSimdKernelsActuallyAgree(unittest.TestCase):
         for label, env in (("simd", {"TTTRLIB_USE_NEON": "1", "TTTRLIB_USE_AVX": "1"}),
                            ("scalar", {"TTTRLIB_USE_NEON": "0", "TTTRLIB_USE_AVX": "0"})):
             with self.subTest(kernel=label):
-                full_vs_cs, short_vs_cs_body, short_vs_cs_last = self.run_in(env, body)
+                full_vs_cs, *short_vs_cs = self.run_in(env, body)
                 self.assertLessEqual(full_vs_cs, 1e-14,
                                      "the two periodic kernels no longer agree over "
                                      "the full range")
-                self.assertLessEqual(short_vs_cs_body, 1e-14,
-                                     "a short stop changed a bin other than the last")
-                self.assertGreater(short_vs_cs_last, 1e-14,
-                                   "the last bin should lack its periodic tail "
-                                   "when stop excludes it")
+                self.assertLessEqual(max(short_vs_cs), 1e-14, "a short stop changed the curve")
 
     def test_fconv_per_overwrites_on_every_path_and_every_numexp(self):
         """The regression itself: calling twice into one buffer must not double.

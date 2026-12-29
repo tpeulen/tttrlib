@@ -41,20 +41,10 @@
  * are (measured: +24%, 53 to 66 us at n = 1024 and 16 rates). These functions
  * provide both, plus the closed form as an independent check on the recursion.
  *
- * \par The two conventions differ by exactly half a bin
- * `fconv_per_cs` integrates the response with the trapezoid rule
- * (\f$\tfrac{dt}{2}(\mathrm{irf}_{i-1} + \mathrm{irf}_i)\f$), which centres it
- * between samples; a spectral product is a rectangular rule, which does not.
- * Left uncorrected the two sit half a bin apart — which would show up as an
- * unexplained lifetime bias between two models fitted to the same data, not as
- * an error. `convolve()` therefore pre-filters the response with the same
- * \f$[\tfrac12, \tfrac12]\f$ kernel the trapezoid rule applies before the
- * spectral product, so the two backends describe the *same* instrument rather
- * than two half a bin apart. What is left is genuine second-order
- * discretisation, \f$O((dt/\tau)^2)\f$: measured at 2.0e-2 for a lifetime of
- * 3 bins, 1.2e-4 at 51 bins and 1.0e-5 at 205 bins. Sample a decay finely enough
- * to fit and the two agree to five digits; sample it at three bins per lifetime
- * and no discretisation will save the fit anyway.
+ * \par Both are the same convolution
+ * The response is constant over a channel and the decay is collected over a channel,
+ * see `exponential_channel_shares()`. `convolve()` uses these shares in the time domain and
+ * their transform in the frequency domain, so the two agree to rounding for every lifetime.
  *
  * \par A note on a formula that circulates for this model
  * A widely-copied form of the above carries two extra factors,

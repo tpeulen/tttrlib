@@ -274,7 +274,9 @@ response :math:`L` of a detector the library computes
    I_\tau(t) = \int_0^{t} L(t')\, e^{-(t - t')/\tau}\, \mathrm{d}t' .
 
 The first term is the light of the last pulse, the second what the earlier pulses left.
-The integrals are sums over the channels by the trapezoid rule. The response is convolved
+The integrals are exact for a response recorded in channels: its light is spread evenly over
+each channel, and the decay is collected over each channel. Lifetimes far below the width of
+a channel are therefore no problem of the model. The response is convolved
 over all channels, also with a fit range. A response with light in channel 0 only means
 "no response": the model is then the decay itself.
 

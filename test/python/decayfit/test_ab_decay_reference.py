@@ -4,9 +4,8 @@ Every check here compares a `modules/spectroscopy/decay` kernel with something
 that was NOT derived from it:
 
 * the convolution family (`fconv`, `fconv_per`, `fconv_per_cs`, `sconv`,
-  `fconv_ref`, the `*_time_axis` wrappers) against NumPy transcriptions of the
-  trapezoid-rule convolution integral written as an explicit sum / `np.convolve`
-  (no recursion), and the periodic variants against a brute-force periodic
+  `fconv_ref`, the `*_time_axis` wrappers) against the convolution integral over
+  whole channels as an `np.convolve` (no recursion), and the periodic variants against a brute-force periodic
   sum -- the IRF repeated over many periods and folded back;
 * `shift_lamp` against `np.interp`, the `rescale*` family against their closed
   formulas, `add_pile_up_to_model` against a transcription of Coates (1968);
@@ -28,47 +27,38 @@ import unittest
 
 import numpy as np
 import scipy.optimize
+import scipy.signal
 import tttrlib
+from channel_shares import share
 
 
 # ---------------------------------------------------------------------------
 # NumPy references (no recursion; written from the integral, not from the code)
 # ---------------------------------------------------------------------------
 
-def trap_conv(lamp, a, tau, dt, n):
-    """Trapezoid-rule convolution of the IRF with a*exp(-t/tau).
-
-    c[i] = a*dt*sum_{j<=i} w_j lamp[j] exp(-(i-j) dt/tau), w = 1/2 at the two
-    endpoints j = 0 and j = i, 1 inside; c[0] = a*dt/2*lamp[0].
-    """
-    lamp = np.asarray(lamp, dtype=float)[:n]
-    e = np.exp(-np.arange(n) * dt / tau)
-    full = np.convolve(lamp, e)[:n]
-    c = dt * full - 0.5 * dt * (lamp + lamp[0] * e)
-    c[0] = 0.5 * dt * lamp[0]
-    return a * c
+def exact_conv(lamp, a, tau, dt, n):
+    """The convolution integral of the response with a*exp(-t/tau), over whole channels."""
+    return a * np.convolve(np.asarray(lamp, dtype=float)[:n], share(np.arange(n), tau, dt))[:n]
 
 
-def trap_conv_matrix(lamp, a, tau, dt, n):
-    """The same integral as an explicit weighted sum -- a second, slower form."""
-    lamp = np.asarray(lamp, dtype=float)[:n]
-    i = np.arange(n)[:, None]
-    j = np.arange(n)[None, :]
-    lag = np.clip(i - j, 0, None)
-    K = np.where(j <= i, np.exp(-lag * dt / tau), 0.0)
-    W = np.ones((n, n))
-    W[:, 0] = 0.5
-    W[np.arange(n), np.arange(n)] = 0.5
-    return a * dt * (K * W * lamp[None, :]).sum(axis=1)
+def integrated_conv(lamp, a, tau, dt, n, fine=400):
+    """The same by brute force: every channel cut into `fine` pieces, pulses in their middles,
+    collected at the middles; second order in 1/fine except in the pulse's own piece."""
+    t = (np.arange(n * fine) + 0.5) * dt / fine
+    light = np.repeat(np.asarray(lamp, dtype=float)[:n], fine) * dt / fine
+    e = np.exp(-(t - t[0]) / tau)
+    e[0] = 0.5
+    out = scipy.signal.fftconvolve(light, e)[:n * fine]
+    return a * out.reshape(n, fine).mean(axis=1)
 
 
 def spectrum_conv(irf, x, dt, n):
-    return sum(trap_conv(irf, x[2 * k], x[2 * k + 1], dt, n) for k in range(len(x) // 2))
+    return sum(exact_conv(irf, x[2 * k], x[2 * k + 1], dt, n) for k in range(len(x) // 2))
 
 
 def periodic_conv(irf, x, dt, n, conv_stop=None, n_periods=40):
     """Brute-force periodic model: the IRF (truncated after conv_stop) repeated
-    over many periods of n bins, trapezoid-convolved, folded back into one period.
+    over many periods of n bins, convolved, folded back into one period.
     Valid when period == n*dt."""
     if conv_stop is None:
         conv_stop = n - 1
@@ -93,7 +83,7 @@ def gaussian_irf(n, dt, position, width):
 # Convolutions
 # ---------------------------------------------------------------------------
 
-class TestFconvAgainstTrapezoidSum(unittest.TestCase):
+class TestFconvAgainstTheIntegral(unittest.TestCase):
 
     def setUp(self):
         self.n, self.period = 64, 13.0
@@ -103,20 +93,19 @@ class TestFconvAgainstTrapezoidSum(unittest.TestCase):
         self.spectra = [np.array([1.0, 4.1]),
                         np.array([0.4, 4.1, 0.3, 1.7, 0.2, 0.6, 0.1, 9.0])]
 
-    def test_fconv_is_the_trapezoid_rule(self):
+    def test_fconv_is_the_convolution_integral(self):
         for x in self.spectra:
             with self.subTest(numexp=len(x) // 2):
                 ref = spectrum_conv(self.irf, x, self.dt, self.n)
-                ref2 = sum(trap_conv_matrix(self.irf, x[2 * k], x[2 * k + 1], self.dt, self.n)
+                ref2 = sum(integrated_conv(self.irf, x[2 * k], x[2 * k + 1], self.dt, self.n)
                            for k in range(len(x) // 2))
-                np.testing.assert_allclose(ref, ref2, rtol=0, atol=1e-13)  # the two references agree
+                np.testing.assert_allclose(ref, ref2, rtol=0, atol=1e-6)  # the two references agree
                 got = np.zeros(self.n)
                 tttrlib.fconv(fit=got, irf=self.irf, x=x, dt=self.dt)
                 np.testing.assert_allclose(got, ref, rtol=0, atol=1e-13)
 
-    def test_fconv_cs_time_axis_is_the_trapezoid_rule_on_a_uniform_axis(self):
-        """fconv_cs_time_axis (uneven-axis capable) on a uniform axis equals the
-        same trapezoid convolution as fconv. Until 2026-08-17 the wrapper was
+    def test_fconv_cs_time_axis_is_fconv(self):
+        """fconv_cs_time_axis takes the channel width from the axis. Until 2026-08-17 it was
         unreachable from Python (its IRF parameter name was missing from
         DecayConvolution.i's %apply list, SWIG exposed a bare double*); found by
         this A/B and fixed the same day."""
@@ -126,21 +115,18 @@ class TestFconvAgainstTrapezoidSum(unittest.TestCase):
                 tttrlib.fconv_cs_time_axis(got, np.arange(self.n) * self.dt, self.irf, x,
                                            0, self.n)
                 ref = spectrum_conv(self.irf, x, self.dt, self.n)
-                # the uneven-axis kernel carries the same bin-0 start-term
-                # convention as fconv_per_cs (see the pinned test below)
-                np.testing.assert_allclose(got[1:], ref[1:], rtol=1e-12, atol=1e-13)
+                np.testing.assert_allclose(got, ref, rtol=1e-12, atol=1e-13)
 
     def _fconv_ref_reference(self, x, tauref, dt):
-        """fconv_ref: fit = sum_a * irf + sum_k a_k (1/tau_ref - 1/tau_k) conv_k, bins >= 1."""
+        """fconv_ref: fit = sum_a * irf + sum_k a_k (1/tau_ref - 1/tau_k) conv_k."""
         ref = np.zeros(self.n)
         for k in range(len(x) // 2):
             a, tau = x[2 * k], x[2 * k + 1]
-            ref += trap_conv(self.irf, a * (1.0 / tauref - 1.0 / tau), tau, dt, self.n)
+            ref += exact_conv(self.irf, a * (1.0 / tauref - 1.0 / tau), tau, dt, self.n)
         ref += self.irf * x[0::2].sum()
-        ref[0] = 0.0
         return ref
 
-    def test_fconv_ref_is_a_reference_corrected_trapezoid_sum(self):
+    def test_fconv_ref_is_a_reference_corrected_sum(self):
         """The kernel agrees with the transcription at the C++ default bin
         width when the wrapper is asked for exactly that."""
         x = self.spectra[1]
@@ -196,9 +182,7 @@ class TestPeriodicConvolutionAgainstBruteForce(unittest.TestCase):
                     got = np.zeros(self.n)
                     tttrlib.fconv_per_cs(fit=got, irf=self.irf, x=x, period=self.period,
                                          stop=-1, conv_stop=conv_stop, dt=self.dt)
-                    # bin 0 carries a documented extra factor (see the next test)
-                    np.testing.assert_allclose(got[1:], ref[1:], rtol=0, atol=1e-13)
-                    self.assertLess(abs(got[0] - ref[0]), 1e-13 + 0.5 * self.dt * self.irf[0] * x[0::2].sum())
+                    np.testing.assert_allclose(got, ref, rtol=0, atol=1e-13)
 
     def test_fconv_per_cs_time_axis_is_fconv_per(self):
         x = self.spectra[1]
@@ -208,28 +192,49 @@ class TestPeriodicConvolutionAgainstBruteForce(unittest.TestCase):
         np.testing.assert_allclose(got, periodic_conv(self.irf, x, self.dt, self.n),
                                    rtol=0, atol=1e-13)
 
-    def test_bin_zero_of_fconv_per_cs_differs_from_fconv_per_when_the_irf_starts_nonzero(self):
-        """Documented divergence, pinned so a change is noticed.
-
-        Both kernels put the trapezoid start term into bin 0, but with a
-        different weight: fconv_per uses dt/2*irf[0]*a (the trapezoid rule
-        exactly, and what the brute-force reference gives), fconv_per_cs uses
-        dt/2*irf[0]*(1 + exp(-dt/tau))*a. Invisible whenever irf[0] == 0, which
-        is every real IRF; bins >= 1 are identical.
-        """
+    def test_light_in_channel_zero(self):
+        """`fconv_per_cs` gave channel 0 more light than `fconv_per` until 2026-12-29."""
         irf = self.irf.copy()
         irf[0] = 0.7
-        x = np.array([1.0, 4.1])
-        ref = periodic_conv(irf, x, self.dt, self.n)
-        per = np.zeros(self.n)
-        tttrlib.fconv_per(fit=per, irf=irf, x=x, period=self.period, start=0, stop=-1, dt=self.dt)
-        cs = np.zeros(self.n)
-        tttrlib.fconv_per_cs(fit=cs, irf=irf, x=x, period=self.period, stop=-1,
-                             conv_stop=self.n - 1, dt=self.dt)
-        np.testing.assert_allclose(per, ref, rtol=0, atol=1e-13)
-        np.testing.assert_allclose(cs[1:], ref[1:], rtol=0, atol=1e-13)
-        expected_bin0 = ref[0] + 0.5 * self.dt * irf[0] * np.exp(-self.dt / 4.1) * x[0]
-        self.assertAlmostEqual(cs[0], expected_bin0, places=12)
+        for x in self.spectra:
+            ref = periodic_conv(irf, x, self.dt, self.n)
+            for kernel, stop in ((tttrlib.fconv_per, dict(start=0, stop=-1)),
+                                 (tttrlib.fconv_per_cs, dict(stop=-1, conv_stop=self.n - 1))):
+                got = np.zeros(self.n)
+                kernel(fit=got, irf=irf, x=x, period=self.period, dt=self.dt, **stop)
+                np.testing.assert_allclose(got, ref, rtol=0, atol=1e-13)
+
+    def test_a_period_that_is_not_a_whole_number_of_channels(self):
+        for period in (self.period + 0.3 * self.dt, self.period - 0.4 * self.dt, 1.7 * self.period):
+            for x in self.spectra:
+                ref, i = spectrum_conv(self.irf, x, self.dt, self.n), np.arange(self.n)
+                for a, tau in np.reshape(x, (-1, 2)):
+                    for pulse in range(1, 60):
+                        lag = np.subtract.outer(i, i) + pulse * period / self.dt
+                        ref = ref + a * share(lag, tau, self.dt) @ self.irf
+                got = np.zeros(self.n)
+                tttrlib.fconv_per_cs(fit=got, irf=self.irf, x=x, period=period, stop=-1,
+                                     conv_stop=self.n - 1, dt=self.dt)
+                np.testing.assert_allclose(got, ref, rtol=1e-9, atol=1e-13)
+
+    def test_a_tiny_lifetime_with_a_period_that_ends_within_a_channel(self):
+        """The light of the last channel, half of it after the period, must not grow."""
+        irf = np.ones(self.n)
+        for tau in (1e-100, 1e-4, 0.01):
+            for x in (np.array([1.0, tau]), np.array([0.5, tau, 0.5, tau])):
+                got = np.zeros(self.n)
+                tttrlib.fconv_per_cs(fit=got, irf=irf, x=x, period=self.period - 0.4 * self.dt,
+                                     stop=-1, conv_stop=self.n - 1, dt=self.dt)
+                np.testing.assert_allclose(got[1:], tau, rtol=1e-10)
+
+    def test_every_photon_is_counted_whatever_the_lifetime(self):
+        """The light in a period is amplitude x lifetime x response, also far below a channel."""
+        for tau in (1e-6, 0.01, 0.1, 0.7, 5.0, 1e4):
+            for x in (np.array([1.0, tau]), np.array([0.5, tau, 0.5, tau])):
+                got = np.zeros(self.n)
+                tttrlib.fconv_per_cs(fit=got, irf=self.irf, x=x, period=self.period, stop=-1,
+                                     conv_stop=self.n - 1, dt=self.dt)
+                np.testing.assert_allclose(got.sum(), tau * self.irf.sum(), rtol=1e-10)
 
 
 class TestShiftLampAgainstInterp(unittest.TestCase):
@@ -692,9 +697,8 @@ class TestFitNExpAgainstScipyMle(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 class TestDfaConvolveAgainstNumpyFft(unittest.TestCase):
-    """The recursion's kernel is exp(-kL) for L>0 and 1/2 at L=0 (trapezoid);
-    periodically that is K(L) = e^{-kL}/(1-e^{-kn}) - delta(L)/2, and the
-    convolution with the (unit-area) response is circular. np.fft does that
+    """The kernel is the share of a channel L channels later, summed over the
+    periods, and the convolution with the (unit-area) response is circular. np.fft does that
     with no closed-form spectrum and no recursion."""
 
     def _reference(self, k, irf, n, shift=0.0):
@@ -702,8 +706,7 @@ class TestDfaConvolveAgainstNumpyFft(unittest.TestCase):
         w = np.fft.fftfreq(n) * 2 * np.pi
         irf = irf / irf.sum()
         irf_s = np.real(np.fft.ifft(np.fft.fft(irf) * np.exp(-1j * w * shift)))
-        K = np.exp(-k * i) / (1.0 - np.exp(-k * n))
-        K[0] -= 0.5
+        K = share(i, 1 / k, 1.0) + share(i + n, 1 / k, 1.0) / (1.0 - np.exp(-k * n))
         return np.real(np.fft.ifft(np.fft.fft(irf_s) * np.fft.fft(K)))
 
     def test_both_backends_and_a_fractional_shift(self):

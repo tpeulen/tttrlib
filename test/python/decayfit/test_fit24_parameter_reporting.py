@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 import tttrlib
+from channel_shares import share
 from two_istar import two_istar_p2s
 
 
@@ -105,7 +106,7 @@ def test_measured_fit_reports_the_mixture_used_for_its_unchanged_score(measured_
     assert one_sided.any()
     independent = two_istar_p2s(arrays["data"], np.asarray(problem.model))
     assert result.objective == pytest.approx(independent, rel=1e-9)
-    assert result.objective == pytest.approx(1.972106601390351, rel=1e-9)
+    assert result.objective == pytest.approx(1.9665876695294457, rel=1e-9)
     expected = arrays["result_x"].copy()
     expected[3] = 0.0
     np.testing.assert_allclose(list(result.parameters), expected, rtol=1e-6, atol=1e-7)
@@ -121,8 +122,7 @@ def test_a_fit_without_a_background_pattern(one_channel):
     n, dt = 512, 0.032
     t = np.arange(n) * dt
     irf = np.exp(-0.5 * ((t - 1.3) / 0.1) ** 2)
-    law = 0.6 * np.exp(-t / 1.0) + 0.4 * np.exp(-t / 4.0)
-    law[0] /= 2                                         # trapezoid rule, as in the fit
+    law = 0.6 * share(np.arange(n), 1.0, dt) + 0.4 * share(np.arange(n), 4.0, dt)
     light = np.convolve(irf, law)[:n]
     channels = 1 if one_channel else 2
     counts = np.round(np.tile(light, channels) * 1e7 / light.sum())

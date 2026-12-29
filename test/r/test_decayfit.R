@@ -10,12 +10,12 @@
 # The setup vector is built by `decay_fit_setup_vector`, never by hand: that
 # builder lives in C++ precisely so no binding has to count slot positions.
 
-REF_TWO_ISTAR      <- 23.791124
-REF_FIT_TAU        <- 0.721353
+REF_TWO_ISTAR      <- 24.043119
+REF_FIT_TAU        <- 0.760762
 REF_FIT_RS         <- 0.25974
 REF_FIT24_TI       <- 2.14890
-REF_FIT25_TI       <- 4.825475
-REF_FIT25_BEST_TAU <- 0.5
+REF_FIT25_TI       <- 4.895593
+REF_FIT25_BEST_TAU <- 1.0
 REF_FIT26_TI       <- 2.218772
 
 FN   <- 32
@@ -90,7 +90,7 @@ r25 <- run_fit("fit25", c(0.5, 1.0, 2.0, 4.0, 0.02, 0.38), c(0, 0, 0, 0, -1, -1)
 stopifnot(abs(r25$objective - REF_FIT25_TI) < 1e-3)
 stopifnot(abs(r25$parameters[1] - REF_FIT25_BEST_TAU) < 1e-3)
 # fit25 classifies rather than measures, so which candidate won *is* the answer.
-stopifnot(result_of("fit25", r25, "selected_index") == 0)
+stopifnot(result_of("fit25", r25, "selected_index") == 1)
 
 r26 <- run_fit("fit26", c(0.5), c(0), 0.2)
 stopifnot(abs(r26$objective - REF_FIT26_TI) < 1e-3)

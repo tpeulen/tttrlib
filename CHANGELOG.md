@@ -9,7 +9,7 @@ a table from old to new names, is in `doc/whats_new/v0.27.0.rst`. In short:
 - **Results that were wrong and are right now**: a mask (`data[mask]`) selects photons; every event of an `.sm`
   or Photon-HDF5 file is a photon; PTU T3 files with binning, Becker & Hickl files with a `.set` file,
   SPC-600/630, PicoHarp T3 and HHT3v2 files; lifetimes on a time axis longer than the excitation period, and
-  without an instrument response; the lag times of correlation curves, and the method `laurence`; PDA
+  without an instrument response; lifetimes that are short against a channel; the lag times of correlation curves, and the method `laurence`; PDA
   histograms are no longer mirrored; the CUSUM burst search; frames of Leica SP5 images; image correlation of
   images that are not square. The page says for each one which analyses to repeat.
 - **Calls that behave in another way**: T2 input channels count from 1, channel 0 is the sync; a file of
@@ -31,6 +31,13 @@ a later one changed or removed.
 The first entries, down to the line of dashes, are changes since 0.26.2 that the log had left out. They are sorted
 by what a user notices, not by time.
 
+- **Fixed: the convolution with the instrument response is exact for channels of any width.** All `fconv*` functions,
+  `fconv_ref`, `dfa_convolve` and the decay fits used the trapezoid rule, which gives the channel of a pulse too much
+  light. With channels of 50 ps, 0.1 ns came out as 0.103 ns, 0.3 ns as 0.301 ns; with 100 ps 0.110 and 0.305 ns.
+  Now the integral over the channels is used, as fast as before or faster. Model curves change by a part of dt / tau
+  in the rise, and by the factor 1 + (dt / tau)^2 / 12 after it. Repeat fits with lifetimes below about five channels.
+  With it go: `fconv_per_cs` gave light in channel 0 twice its weight there, `fconv_ref` left channel 0 empty, and
+  with a period that is not a whole number of channels the light of earlier pulses came up to half a channel off.
 - **Fixed: a hidden Markov model under which a burst is impossible has the log-likelihood minus infinity.** Photons
   that no state emits were left out of the sum, so the log-likelihood was too high, and the accelerated fit, the
   default of `HMM.optimize` and `HMM.fit`, could end in such a model. BIC then took too many states: in simulations

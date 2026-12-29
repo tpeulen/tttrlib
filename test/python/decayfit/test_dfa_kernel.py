@@ -13,6 +13,7 @@ import unittest
 import numpy as np
 
 import tttrlib
+from channel_shares import share
 
 
 N_BINS = 64
@@ -125,11 +126,8 @@ class TestConvolutionBackends(unittest.TestCase):
     def test_the_backends_agree_to_machine_precision(self):
         """Two algorithms, one convolution — not two that are merely close.
 
-        The recursion applies the trapezoid rule to the convolution integral,
-        which leaves the kernel ``exp(-k L)`` at every lag except ``L = 0``,
-        where it leaves one half. The spectral path subtracts that half a delta
-        and the two become the *same* computation, so machine precision is the
-        right tolerance and anything looser would be hiding something.
+        Both use the same share of a channel in every later one, the spectral path
+        the transform of it, so machine precision is the right tolerance.
         """
         n = 1024
         for tau in (5.0, 20.0, 50.0, 200.0):
@@ -139,14 +137,10 @@ class TestConvolutionBackends(unittest.TestCase):
                             "backends disagree at tau=%g bins" % tau)
 
     def test_the_backends_agree_on_a_rate_spectrum(self):
-        """The reconciliation must not depend on the rate.
+        """The agreement must not depend on the rate.
 
-        Without the correction the two differ by ``(1 + exp(-k)) / 2`` — which
-        varies with the rate, so it does not cancel out of a spectrum but
-        *reweights* it: 0.5% at k = 0.01 against 5% at k = 0.1. A donor(x)FRET
-        product spans exactly that range, and its relative weights are the
-        measurement, so a rate-dependent scale would be a systematic error in the
-        answer rather than in the last digit.
+        A scale that varies with the rate would *reweight* a spectrum, and the relative
+        weights of a donor(x)FRET product are the measurement.
         """
         n, rates = 1024, [0.005, 0.01, 0.05, 0.1, 0.3]
         weights = [0.2] * len(rates)
@@ -162,29 +156,16 @@ class TestConvolutionBackends(unittest.TestCase):
             self.assertLess(np.abs(one_a - one_b).max() / np.abs(one_a).max(),
                             1e-4, "rate %g disagrees" % k)
 
-    def test_a_response_that_wraps_needs_the_spectral_backend(self):
-        """Where the two legitimately part company, and which one is right.
-
-        The recursion starts at bin 0 as though nothing preceded it, so it cannot
-        see an instrument response whose tail wraps around the period boundary.
-        With a compact response the two agree to machine precision; widen it
-        until it is no longer near zero at both ends and the recursion loses the
-        wrapped photons while the spectral path keeps them. That is not a
-        tolerance to relax — it is the answer to "which backend should I use"
-        when a response is broad relative to the excitation period.
-        """
+    def test_a_response_that_wraps_around_the_period(self):
+        """Both backends keep its light. Light in channel 0 had a wrong weight in the
+        recursion until 2026-12-29."""
         n = 256
         i = np.arange(n)
-
-        compact = np.exp(-0.5 * ((i - 0.1 * n) / (0.012 * n)) ** 2).tolist()
-        a = np.asarray(tttrlib.dfa_convolve([0.02], [1.0], compact, n, 0.0, self.RECURSIVE))
-        b = np.asarray(tttrlib.dfa_convolve([0.02], [1.0], compact, n, 0.0, self.SPECTRAL))
-        self.assertLess(np.abs(a - b).max() / np.abs(a).max(), 1e-10)
-
-        wrapped = np.exp(-0.5 * ((i - 0.1 * n) / (0.25 * n)) ** 2).tolist()
-        a = np.asarray(tttrlib.dfa_convolve([0.02], [1.0], wrapped, n, 0.0, self.RECURSIVE))
-        b = np.asarray(tttrlib.dfa_convolve([0.02], [1.0], wrapped, n, 0.0, self.SPECTRAL))
-        self.assertGreater(np.abs(a - b).max() / np.abs(a).max(), 1e-3)
+        for width in (0.012, 0.25):
+            irf = np.exp(-0.5 * ((i - 0.1 * n) / (width * n)) ** 2).tolist()
+            a = np.asarray(tttrlib.dfa_convolve([0.02], [1.0], irf, n, 0.0, self.RECURSIVE))
+            b = np.asarray(tttrlib.dfa_convolve([0.02], [1.0], irf, n, 0.0, self.SPECTRAL))
+            np.testing.assert_allclose(a, b, rtol=1e-10)
 
     def test_both_backends_are_linear_in_the_weights(self):
         n = 1024
@@ -195,27 +176,12 @@ class TestConvolutionBackends(unittest.TestCase):
             np.testing.assert_allclose(both, a + b, atol=1e-10, rtol=0)
 
     def test_a_whole_bin_shift_is_a_roll(self):
-        """Exactly, spectrally; to ~1e-6 under the recursion.
-
-        The recursion is not quite circular in the *response*: it starts at bin 0
-        as though nothing preceded it and accounts for the period boundary with
-        an analytic tail rather than with the samples that wrapped. That
-        approximation is what makes it fast, and it costs about 1e-6 of the peak
-        in the handful of bins the shift wraps around. Worth knowing before
-        reading a difference of that size as a bug.
-        """
+        """With both backends: the recursion is circular in the response, too."""
         n = 1024
-        exact = self._convolved(self.SPECTRAL, [0.01], [1.0], n)
-        np.testing.assert_allclose(
-            self._convolved(self.SPECTRAL, [0.01], [1.0], n, shift=5.0),
-            np.roll(exact, 5), atol=1e-14, rtol=0)
-
-        approx = self._convolved(self.RECURSIVE, [0.01], [1.0], n)
-        deviation = np.abs(self._convolved(self.RECURSIVE, [0.01], [1.0], n, shift=5.0)
-                           - np.roll(approx, 5))
-        self.assertLess(deviation.max() / approx.max(), 1e-5)
-        # and it is confined to the bins that wrapped, not spread over the curve
-        self.assertTrue(np.all(np.where(deviation > 1e-12)[0] < 5))
+        for method in (self.SPECTRAL, self.RECURSIVE):
+            np.testing.assert_allclose(
+                self._convolved(method, [0.01], [1.0], n, shift=5.0),
+                np.roll(self._convolved(method, [0.01], [1.0], n), 5), atol=1e-13, rtol=0)
 
     def test_a_sub_bin_shift_works_under_the_recursion_too(self):
         """The recursion cannot express a fractional shift — it borrows one.
@@ -236,20 +202,13 @@ class TestConvolutionBackends(unittest.TestCase):
         self.assertTrue(np.all(half <= np.maximum(a, b) + 1e-6 * a.max()))
 
     def test_a_delta_response_returns_the_periodic_decay(self):
-        """With no instrument to convolve with, convolution is nearly identity.
-
-        Nearly, not exactly: the trapezoid rule halves the kernel's first sample,
-        so the decay comes back with bin 0 at half height. That half is not a
-        rounding artefact — it is the discretisation this library has always
-        used, and pinning it here is what stops a future "fix" from silently
-        moving every fitted lifetime.
-        """
+        """Light in one channel gives the decay collected over channels, all periods summed."""
         n, k = 1024, 0.01
         irf = [0.0] * n
         irf[0] = 1.0
         out = np.asarray(tttrlib.dfa_convolve([k], [1.0], irf, n, 0.0, self.SPECTRAL))
-        want = np.asarray(tttrlib.dfa_periodic_decay([k], [1.0], n))
-        want[0] -= 0.5
+        lag = np.arange(n)
+        want = share(lag, 1 / k, 1.0) + share(lag + n, 1 / k, 1.0) / (1.0 - np.exp(-k * n))
         np.testing.assert_allclose(out, want, atol=1e-10, rtol=0)
 
     def test_the_convolved_vv_vh_keeps_the_polarisation_projection(self):

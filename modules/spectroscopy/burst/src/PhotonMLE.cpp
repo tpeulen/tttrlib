@@ -54,6 +54,7 @@ inline D1 exp(D1 a) { const double e = std::exp(a.v); return {e, a.d * e}; }
 inline D1 expm1(D1 a) { return {std::expm1(a.v), a.d * std::exp(a.v)}; }
 inline double val(double a) { return a; }
 inline double val(D1 a) { return a.v; }
+inline double ad_value(D1 a) { return a.v; }  // for the kernels of DecayConvolution.h
 using std::exp;
 using std::expm1;
 
@@ -145,11 +146,9 @@ template <class T> struct ConvSums {
 };
 
 /*!
- * The fit23 single-exponential discrete response, evaluated with the same
- * trapezoidal recurrence as fconv_per_cs_ad_serial. Keeping this scalar
- * recurrence here avoids a dependency from burst onto the decay fit module.
- * Its values are native-bin probabilities, uniformly apportioned if the raw
- * TAC has sub-bins; they are not continuous-IRF convolution integrals.
+ * The single-exponential response of fit23, from the convolution of fit23. Its values are
+ * native-bin probabilities, uniformly apportioned if the raw TAC has sub-bins; they are not
+ * continuous-IRF convolution integrals.
  */
 template <class T> struct ExpComponent {
     ConvSums<T> continuous;
@@ -160,25 +159,9 @@ template <class T> struct ExpComponent {
         discrete = discrete_;
         if (!discrete) { continuous.compute(irf, k, dt, period); return; }
         const int n = static_cast<int>(irf.size());
-        const int period_n = static_cast<int>(std::ceil(period / dt - 0.5));
-        const int stop1 = std::min(period_n, n - 1);
-        const T r = exp(-dt * k);
-        const T tail = 1.0 / (1.0 - exp(-period * k));
+        const T spectrum[2] = {T(1.0), 1.0 / k};
         bins.assign(n, T(0.0));
-        if (is_no_response(irf.data(), n)) {
-            add_geometric(bins.data(), n, (dt * 0.5 * irf[0]) * (r + 1.0) * tail, r);
-            return;
-        }
-        T current(0.0);
-        bins[0] = (dt * 0.5 * irf[0]) * (r + 1.0);
-        int j = 1;
-        for (; j <= conv_stop; ++j) {
-            current = (current + dt * 0.5 * irf[j - 1]) * r + dt * 0.5 * irf[j];
-            bins[j] += current;
-        }
-        for (; j <= stop1; ++j) { current = current * r; bins[j] += current; }
-        current = current * exp(-(period_n - stop1) * dt * k);
-        for (j = 0; j < n; ++j) { bins[j] += current * tail; current = current * r; }
+        fit_fconv_per_cs_ad(bins.data(), spectrum, irf.data(), 1, n, period, conv_stop, dt);
     }
     T density(int i, double dt) const {
         return discrete ? (i < static_cast<int>(bins.size()) ? bins[i] / dt : T(0.0))
