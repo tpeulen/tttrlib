@@ -405,6 +405,18 @@ public:
     }
 
     /*!
+     * \brief Change of `log_likelihood` when the score grows by one.
+     *
+     * Minus 0.5 for a score that is \f$-2\ln L\f$ or \f$\chi^2\f$. A built-in model returns
+     * its score per channel, so one unit of it is worth more. `fit_linked` weighs the priors
+     * against the scores of the rows with it.
+     */
+    virtual double log_likelihood_per_score(const DecayFitProblem &problem) const {
+        (void)problem;
+        return -0.5;
+    }
+
+    /*!
      * \brief Log posterior at \p x: log likelihood plus log prior, for a sampler.
      *
      * The log likelihood is the natural logarithm of the probability of all counts in the

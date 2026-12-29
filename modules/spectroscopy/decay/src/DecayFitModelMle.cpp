@@ -201,6 +201,12 @@ public:
         return -sum - left_out;
     }
 
+    /*! One unit of the score is the score of all channels of the range: see `log_likelihood`. */
+    double log_likelihood_per_score(const DecayFitProblem &p) const override {
+        const double channels = range_of(p).width() * channels_per_bin();
+        return statistic() == kNeymanLsq || statistic() == kGehrelsLsq ? -0.5 * channels : -channels;
+    }
+
     /*! What FirstPeriodOnly asks a model for. */
     double period() const { return setup_at(setup_, kPeriod, 0.0); }
     double channel_width(const DecayFitProblem &p) const { return setup_at(setup_, kDt, p.dt); }
@@ -548,6 +554,11 @@ public:
         const FitRange range = this->range_of(p);
         const bool squares = this->objective_ == kNeymanLsq || this->objective_ == kGehrelsLsq;
         return squares ? -0.5 * score * range.width() : poisson_log_likelihood(p, range);
+    }
+    /*! One detector: the score is chi2 or the Poisson deviance, per channel. */
+    double log_likelihood_per_score(const DecayFitProblem &p) const override {
+        if (p.n_channels != 1) return Model::log_likelihood_per_score(p);
+        return -0.5 * this->range_of(p).width();
     }
     double fit(double *x, const DecayFitConstraints &c, DecayFitProblem &p, double *r) const override {
         if (p.n_channels != 1) return Model::fit(x, c, p, r);

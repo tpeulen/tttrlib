@@ -531,9 +531,6 @@ Known limits
   patterns to the sum 1; ``evaluate``, ``lnprob`` and ``model_curve`` take them as given.
   Hand over patterns with the sum 1.
 * Priors: ``fit`` and ``fit_many`` use the limits of a prior, not its shape.
-  ``fit_linked`` minimises the sum of the scores :math:`\Phi` of the decays minus
-  :math:`2 \sum_k \ln \pi_k`. As :math:`\Phi` is per channel, a prior weighs :math:`2W` times
-  more there than in ``lnprob`` (:math:`4W` times in ``fit26``).
 * If the time axis is longer than the period and no photon lies after the first period,
   the channels after it are left out. The background pattern is cut there and not scaled.
   Hand over a pattern that is 0 after the first period and sums to 1 within it. With a

@@ -171,6 +171,10 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: a prior in `DecayFit2.fit_linked` weighs what it weighs in `lnprob`.** The search added -2 ln(prior) to
+  scores that are per channel, so a prior counted 2W times too much for W channels (4W in `fit26`). With 400 photons
+  in 2 x 128 channels and a prior normal(1.5 ns, 0.05 ns) on the lifetime, `fit_linked` returned 1.501 ns; the
+  maximum of `lnprob` is at 1.622 ns, and that is the result now. Repeat joint fits with a prior other than `uniform`.
 - **Fixed: a crash when two threads read their first file at the same moment.** Both filled the table of file
   formats, which has had no lock. It is now filled once and then only read.
 - **Fixed: `write_csv` writes the same text on every system.** The standard library's shortest form was found by the

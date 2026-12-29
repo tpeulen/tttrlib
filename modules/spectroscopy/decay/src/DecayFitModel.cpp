@@ -264,6 +264,10 @@ struct LinkedContext {
     int n_parameters = 0;
     std::size_t n_rows = 0;
     int evaluations = 0;
+    // Change of the log likelihood of each row when its score grows by one
+    // (DecayFitModel::log_likelihood_per_score), divided by that of the first row.
+    std::vector<double> row_weight;
+    double lnl_per_score = -0.5;             // of the first row
 };
 
 /*!
@@ -292,13 +296,15 @@ double linked_target(double *variables, void *pv) {
     });
 
     double total = 0.0;
-    for (double v : per_row) {
-        if (!std::isfinite(v)) return std::numeric_limits<double>::max();
-        total += v;
+    for (std::size_t row = 0; row < ctx->n_rows; ++row) {
+        if (!std::isfinite(per_row[row])) return std::numeric_limits<double>::max();
+        total += ctx->row_weight[row] * per_row[row];
     }
-    // Minimising -2 ln posterior: the objective is already a deviance, so the
-    // log prior enters with the same factor rather than being added raw.
-    return total - 2.0 * lp;
+    // The log posterior is the sum of the log likelihoods of the rows plus the log prior, and a
+    // row's log likelihood is its score times log_likelihood_per_score (plus a constant).
+    // Divided by minus that factor of the first row, what is minimised stays in the unit of
+    // the scores, and the prior has the weight it has in lnprob.
+    return total + lp / ctx->lnl_per_score;
 }
 
 }  // namespace
@@ -366,6 +372,11 @@ DecayFitLinkedOutcome fit_linked(
     ctx.full = &full;
     ctx.n_parameters = n_par;
     ctx.n_rows = n_rows;
+    ctx.lnl_per_score = model.log_likelihood_per_score(problems[0]);
+    ctx.row_weight.assign(n_rows, 1.0);
+    for (std::size_t row = 1; row < n_rows; ++row) {
+        ctx.row_weight[row] = model.log_likelihood_per_score(problems[row]) / ctx.lnl_per_score;
+    }
 
     if (map.n_variables() > 0) {
         std::vector<double> variables(map.n_variables(), 0.0);
