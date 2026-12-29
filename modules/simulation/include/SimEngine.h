@@ -105,6 +105,9 @@ public:
     /// its dependence on the pupil fill and the pinhole, and the polarizer leakage are in the tensors.
     /// The scalar excitation / detection grids should be tr M and tr C_j (isotropic species use them).
     void set_dipole_tensors(std::vector<SimGrid> exc6, std::vector<SimGrid> det6);
+    /// @brief Says whether dipole tensors are set (set_dipole_tensors).
+    /// @return true when tensors are set; false at the start and after set_dipole_tensors() with
+    /// two empty lists
     bool has_dipole_tensors() const { return !texc_.empty(); }
 
     /// Advance the simulation until `n_ph_max` (or `max_windows`) is reached.
@@ -139,11 +142,36 @@ public:
     void set_trajectory_reporter(uint64_t stride) { traj_stride_ = stride; }
 
     // --- molecule trajectory (flat, one row per (frame, molecule)) ---------------
+    /// @brief Window index of every row of the recorded molecule trajectory.
+    ///
+    /// The trajectory has one row for every snapshot and every molecule alive in it. A snapshot is
+    /// taken at the start of each time window whose index is a multiple of the stride given to
+    /// set_trajectory_reporter(). The six trajectory arrays have the same length and belong together
+    /// row by row. Nothing is recorded in a run with independent_molecules, and no snapshot is taken
+    /// in the windows that per_molecule_skip jumps over.
+    /// @return window indices, one per row; the time of a row is the index x SimIntegrator.dt
     const std::vector<uint32_t>& trajectory_frame() const { return traj_frame_; }
+    /// @brief Molecule id of every row of the recorded molecule trajectory (see trajectory_frame).
+    /// @return molecule ids, one per row; ids count from 0 in the order the molecules were made
     const std::vector<int32_t>&  trajectory_id() const { return traj_id_; }
+    /// @brief Species (state) of the molecule in every row of the recorded molecule trajectory
+    /// (see trajectory_frame).
+    /// @return species indices, one per row
     const std::vector<int32_t>&  trajectory_species() const { return traj_species_; }
+    /// @brief x position of the molecule in every row of the recorded molecule trajectory
+    /// (see trajectory_frame).
+    ///
+    /// A molecule that is skipped far from the focus (per_molecule_skip) keeps the position at which
+    /// it was put to sleep until it wakes.
+    /// @return x positions (µm), one per row
     const std::vector<double>&   trajectory_x() const { return traj_x_; }
+    /// @brief y position of the molecule in every row of the recorded molecule trajectory
+    /// (see trajectory_frame and trajectory_x).
+    /// @return y positions (µm), one per row
     const std::vector<double>&   trajectory_y() const { return traj_y_; }
+    /// @brief z position of the molecule in every row of the recorded molecule trajectory
+    /// (see trajectory_frame and trajectory_x).
+    /// @return z positions (µm), one per row
     const std::vector<double>&   trajectory_z() const { return traj_z_; }
 
     /*!
@@ -171,6 +199,8 @@ public:
             for (const auto& m : mols_) if (m.alive) log_state(T0_, 0.0, m.id, -1, m.state);
         state_log_ = on;
     }
+    /// @brief Says whether the state log is on (set_state_log).
+    /// @return true when every change of state is recorded; default false
     bool state_log() const { return state_log_; }
 
     // --- state trajectory (flat, one row per transition; see set_state_log) ------
@@ -180,9 +210,16 @@ public:
     // globally ordered stream — the Python `state_trajectory()` view already does.
     const std::vector<uint32_t>& state_window() const { return st_w_; }    ///< macro-window
     const std::vector<double>&   state_time() const { return st_t_; }      ///< within-window time
+    /// @brief Molecule id of every row of the state log.
+    ///
+    /// The log has one row per birth, change of state and death of a molecule. state_window(),
+    /// state_time(), state_from() and state_to() give the other values of the same row.
+    /// @return molecule ids, one per row, in the order of recording
     const std::vector<int32_t>&  state_molecule() const { return st_mol_; }
     const std::vector<int16_t>&  state_from() const { return st_from_; }   ///< -1 = birth
     const std::vector<int16_t>&  state_to() const { return st_to_; }       ///< -1 = death
+    /// @brief Number of rows of the state log.
+    /// @return number of recorded births, changes of state and deaths; 0 when the log was never on
     uint64_t n_state_events() const { return st_w_.size(); }
 
     /// Write the recorded trajectory to an HDF5 file (group /trajectory). Requires HDF5.
@@ -205,12 +242,27 @@ public:
     const std::vector<uint32_t>& macro_window() const { return T_; }   ///< data_T
     const std::vector<double>&   arrival_time() const { return t_; }    ///< data_t (within window)
     const std::vector<int16_t>&  channel() const { return N_; }         ///< detector ch (or marker ch)
+    /// @brief Species (state) the emitting molecule was in, for every record of the stream.
+    /// @return one value per record: the species index for a photon of a molecule, the number of
+    /// species (SimSystem.n_species) for a background photon, -1 for a marker
     const std::vector<int16_t>&  emitting_species() const { return sp_; }
+    /// @brief Id of the molecule that emitted, for every record of the stream.
+    /// @return one value per record: the molecule id for a photon of a molecule, 0 for a background
+    /// photon (emitting_species() tells it from molecule 0), -1 for a marker
     const std::vector<int32_t>&  emitting_molecule() const { return mol_; }
     const std::vector<int8_t>&   event_type() const { return et_; }     ///< 0 = photon, 1 = marker
     const std::vector<uint16_t>& micro_time() const { return micro_; }  ///< FLIM micro-time channel
+    /// @brief Number of records in the stream so far: photons and markers together.
+    ///
+    /// This is the length of the record arrays (macro_window, arrival_time, channel, micro_time,
+    /// event_type, emitting_species, emitting_molecule). The limit n_ph_max counts photons only.
+    /// @return number of records
     uint64_t n_photons() const { return T_.size(); }
+    /// @brief Index of the time window that is simulated next: the number of windows done so far.
+    /// @return window index; the simulated time is the index x SimIntegrator.dt
     uint64_t current_window() const { return T0_; }
+    /// @brief Number of molecules that are alive at this moment.
+    /// @return number of molecules; 0 after a run with independent_molecules, which keeps no molecules
     int n_molecules() const { return int(mol_alive_); }
 
     // --- ALEX (alternating laser excitation) -------------------------------------
@@ -251,7 +303,16 @@ public:
     }
 
     // --- reproducible continuation ---------------------------------------------
+    /// @brief State of the random generator that makes the molecules: start positions, entries
+    /// through the surface of the box and dipole orientations.
+    ///
+    /// The random numbers of the single molecules (motion, emission, changes of state) are not part
+    /// of it: they start anew in every window from the two seeds, the window index and the molecule
+    /// id (the worker thread with rng_scope PerThread).
+    /// @return the state as SimRngState: 624 state words, left and pos
     SimRngState diffusion_state() const { return rng_diff_.getState(); }
+    /// @brief State of the random generator that draws the background photons and their micro times.
+    /// @return the state as SimRngState: 624 state words, left and pos
     SimRngState emission_state() const { return rng_emit_.getState(); }
 
 private:

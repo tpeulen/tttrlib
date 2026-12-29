@@ -103,6 +103,21 @@
 // surface by hand: parsing SimSimd.h would make it try to wrap the intrinsic vector types
 // (uint32x4_t, __m256i, ...), which are not structures it can generate accessors for.
 // See SimSimd.h for why this cannot reproduce the scalar ziggurat stream.
+%feature("docstring") tttrlib::SimRandomV::seed "
+Seeds all lanes from one number: lane k gets the key base + k x 0x85EBCA6B (see seed_lane).
+
+Call it before the first draw(): a generator that was never seeded does not give
+random numbers. The same base gives the same numbers. draw() computes two sets of
+normals and keeps the second for its next call; seed() does not drop a set that is
+kept. So after an odd number of draw() calls, the first draw() after seed() still
+gives numbers of the old seed.
+
+Parameters
+----------
+* `base` :
+    the seed, 0 to 2^32 - 1
+";
+
 namespace tttrlib {
     struct SimRandomV {
         void seed(uint32_t base);

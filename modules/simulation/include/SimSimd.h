@@ -353,6 +353,13 @@ struct SimRandomV {
         if ((s0[k] | s1[k] | s2[k] | s3[k]) == 0u) s0[k] = 1u;   // all-zero state is fixed
     }
 
+    /// @brief Seeds all lanes from one number: lane k gets the key base + k x 0x85EBCA6B (see seed_lane).
+    ///
+    /// Call it before the first draw(): a generator that was never seeded does not give random
+    /// numbers. The same base gives the same numbers. draw() computes two sets of normals and keeps
+    /// the second for its next call; seed() does not drop a set that is kept. So after an odd number
+    /// of draw() calls, the first draw() after seed() still gives numbers of the old seed.
+    /// @param base the seed, 0 to 2^32 - 1
     inline void seed(uint32_t base) {
         for (int k = 0; k < kSimdLanes; ++k)
             seed_lane(k, base + uint32_t(k) * 0x85EBCA6Bu);

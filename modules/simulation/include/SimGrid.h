@@ -40,10 +40,33 @@ public:
           nx(nx_), ny(ny_), nz(nz_), dx(dx_), dy(dy_), dz(dz_),
           x0(x0_), y0(y0_), z0(z0_) {}
 
+    /// @brief Position of a voxel in the flat array `data`: (iz x ny + iy) x nx + ix.
+    ///
+    /// The indices are not checked. A grid made by a radial builder or by analytic_gaussian3d has
+    /// no voxels (nx, ny and nz are 0), so there is nothing to index.
+    /// @param ix voxel index along x, 0 to nx - 1
+    /// @param iy voxel index along y, 0 to ny - 1
+    /// @param iz voxel index along z, 0 to nz - 1
+    /// @return index into `data`
     inline size_t index(int ix, int iy, int iz) const {
         return (size_t(iz) * ny + iy) * nx + ix;
     }
+    /// @brief Value stored in one voxel, without interpolation.
+    ///
+    /// The indices are not checked: an index outside the grid reads outside the data. Use at() for
+    /// the value at a position in µm.
+    /// @param ix voxel index along x, 0 to nx - 1
+    /// @param iy voxel index along y, 0 to ny - 1
+    /// @param iz voxel index along z, 0 to nz - 1
+    /// @return the stored value (in the unit of the field)
     inline double at_voxel(int ix, int iy, int iz) const { return data[index(ix, iy, iz)]; }
+    /// @brief Sets the value of one voxel.
+    ///
+    /// The indices are not checked: an index outside the grid writes outside the data.
+    /// @param ix voxel index along x, 0 to nx - 1
+    /// @param iy voxel index along y, 0 to ny - 1
+    /// @param iz voxel index along z, 0 to nz - 1
+    /// @param v the value to store (in the unit of the field)
     inline void set_voxel(int ix, int iy, int iz, double v) { data[index(ix, iy, iz)] = v; }
 
     // --- optional two-step lookup: cheap bounding-box reject before the trilinear ----
@@ -63,6 +86,11 @@ public:
     void build_bbox(double threshold_frac);
     /// Disable the two-step reject (restore exact `at()`).
     void clear_bbox() { bb_x1_ = bb_x0_ - 1; }
+    /// @brief Says whether a reject box is in use (build_bbox).
+    ///
+    /// With a box, at() gives 0 for every position outside the box without looking at the voxels.
+    /// @return true after build_bbox() found voxels above its threshold; false at the start, after
+    /// clear_bbox() and always for a grid without voxels (radial or analytic)
     bool has_bbox() const { return bb_x1_ >= bb_x0_; }
 
     // --- optional analytic Gaussian mode (no voxels) --------------------------------
@@ -174,6 +202,20 @@ public:
     static SimGrid gaussian3d_radial(double w0, double z0,
                                      double extent_xy, double extent_z,
                                      double spacing, double amplitude = 1.0);
+    /// @brief Makes the Gaussian-Lorentzian focus of gaussian_lorentzian() as a table over the
+    /// distance from the optical axis and z.
+    ///
+    /// The value at (x, y, z) is amplitude x (w0/w(z))^2 x exp(-2 (x^2 + y^2) / w(z)^2) with
+    /// w(z)^2 = w0^2 (1 + (z/zR)^2). The table runs from 0 to extent_xy in the distance from the
+    /// axis and from -extent_z to +extent_z in z; at() interpolates in it and gives 0 outside. The
+    /// grid has no voxels: nx, ny, nz are 0 and `data` is empty.
+    /// @param w0 beam waist in the focal plane, the 1/e^2 radius (µm)
+    /// @param zR Rayleigh range (µm); 0 or less gives a beam of the same width at every z
+    /// @param extent_xy largest distance from the optical axis in the table (µm)
+    /// @param extent_z half length of the table along z (µm)
+    /// @param spacing step of the table in both directions (µm)
+    /// @param amplitude value at the centre of the focus; default 1.0
+    /// @return the grid, for use as an excitation or detection field
     static SimGrid gaussian_lorentzian_radial(double w0, double zR,
                                               double extent_xy, double extent_z,
                                               double spacing, double amplitude = 1.0);

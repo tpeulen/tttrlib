@@ -22,6 +22,14 @@
 
 namespace tttrlib {
 
+/// @brief A velocity field for flow: the velocity (vx, vy, vz) at every place of the sample.
+///
+/// The field is either one velocity everywhere or three components on a regular grid. Between the
+/// grid points the velocity is interpolated linearly; outside the grid it is 0. Make a field with
+/// SimVectorGrid.uniform(vx, vy, vz), SimVectorGrid.poiseuille(...), SimVectorGrid.rotation(...),
+/// SimVectorGrid.from_components(...) or, in Python, SimVectorGrid.from_numpy(vx, vy, vz, ...), and
+/// give it to SimSystem.set_flow_field(). Positions are in µm, velocities in µm per time unit of
+/// SimIntegrator.dt. An object made without one of these builders is empty: no flow.
 class SimVectorGrid {
 public:
     SimVectorGrid() = default;
@@ -88,6 +96,9 @@ public:
     double max_speed() const;
 
     bool empty()      const { return !uniform_ && nx_ <= 0; }
+    /// @brief Says whether the field is one velocity everywhere, as uniform() makes it.
+    /// @return true for a uniform field, which has no grid; false for a field on a grid and for
+    /// an empty field
     bool is_uniform() const { return uniform_; }
 
     /// Physical AABB of the lattice; false for the uniform (lattice-free) field.

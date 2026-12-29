@@ -50,6 +50,13 @@ public:
     explicit SimRandom(uint32_t s) { seed(s); }
 
     void seed(uint32_t s);                         ///< (re)initialise from a seed
+    /// @brief Seeds the generator from several numbers, as init_by_array of the MT19937 reference
+    /// code does.
+    ///
+    /// The same key gives the same random numbers. In Python the call takes one argument, a numpy
+    /// array of uint32, in place of key and key_length. The key needs at least one value.
+    /// @param key the seed values (unsigned 32 bit integers)
+    /// @param key_length number of values in key
     void init_by_array(const uint32_t* key, int key_length);
 
     /// Uniform per-molecule RNG interface: seed from hash(base, id, counter_start).

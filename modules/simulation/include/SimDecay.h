@@ -24,6 +24,16 @@
 
 namespace tttrlib {
 
+/// @brief A decay pattern: the probability of each micro time bin, from which the simulation draws
+/// the micro times of the photons.
+///
+/// Make one with SimDecay.from_pattern(pattern, dt, t0) from any array (values below 0 count as 0),
+/// with SimDecay.multi_exponential(amplitudes, lifetimes, n_bins, dt) or, with an instrument
+/// response, with SimDecay.multi_exponential_with_irf(...). Give it to a species (SimSpecies.decay)
+/// or to the background (SimSystem.set_background_decay). pdf() gives the pattern scaled to the
+/// sum 1 and n_bins() its length. The bin width dt and the start t0 are in nanoseconds. The engine
+/// wraps a drawn time at the laser period and puts it on the micro time channels of SimIntegrator.
+/// An object made without a pattern is empty: its photons get the micro time 0.
 class SimDecay {
 public:
     double t0 = 0.0;   ///< micro-time of pattern bin 0 (ns)
@@ -32,6 +42,8 @@ public:
     SimDecay() = default;
 
     bool empty() const { return prob_.empty(); }
+    /// @brief Number of bins of the pattern.
+    /// @return number of bins, each dt wide (dt in nanoseconds); 0 for an empty decay
     int n_bins() const { return int(pdf_.size()); }
 
     /*!
