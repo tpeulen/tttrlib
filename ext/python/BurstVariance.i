@@ -30,6 +30,44 @@ TTTRLIB_NOGIL(tttrlib::BurstVariance::static_bound)
 
 %include "BurstVariance.h"
 
+%feature("docstring") tttrlib::BurstVariance::compute_bursts "
+Cuts every burst into slices and computes the scatter of the slice ratio.
+
+The same as compute(bursts, ...), with every argument given: no defaults. The
+results are read afterwards from mean, sd, ratio, chi2, n_slices and tested.
+
+Parameters
+----------
+* `bursts` :
+    2D numpy array of int64 with the shape (n_bursts, 2): index of the first and
+    of the last photon of every burst; the last photon belongs to the burst. An
+    array with another number of columns gives no results and no error
+* `slice_mode` :
+    0 (BurstVariance.PHOTONS): slices of a fixed number of photons; 1
+    (BurstVariance.TIME): windows of a fixed length on the time axis. Another
+    value raises a ValueError
+* `photons_per_slice` :
+    photons per slice in mode PHOTONS (photons); must be 1 or more there
+* `window_ticks` :
+    length of a window in mode TIME (units of the time axis; macro time ticks
+    unless set_time_axis gave another axis); must be above 0 there
+* `align_ticks` :
+    in mode TIME the windows start at whole multiples of this length (units of
+    the time axis); 0 starts them at the first photon of the burst
+* `align_offset` :
+    added to the time axis before the windows are aligned (units of the time
+    axis)
+* `min_photons` :
+    a slice counts only with at least this many photons (photons); values below
+    1 are taken as 1
+* `min_slices` :
+    a burst is tested only with at least this many counted slices; values below
+    1 are taken as 1
+* `ddof` :
+    1 for the sample standard deviation of the slice ratios, 0 for the
+    population standard deviation; values below 0 are taken as 0
+";
+
 %extend tttrlib::BurstVariance {
 // A non-overloaded entry point for the burst-array form (see BVA.i: R's overload dispatcher
 // cannot select an overload taking a matrix).

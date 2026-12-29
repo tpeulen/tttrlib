@@ -12,6 +12,34 @@
 TTTRLIB_NOGIL(tttrlib::TwoCDE::compute)
 
 %include "TwoCDE.h"
+%feature("docstring") tttrlib::TwoCDE::compute_bursts "
+Computes the 2CDE value of every burst of an array of bursts.
+
+The same as compute(bursts, tau, variant, kernel), with every argument given:
+no defaults. Set the photon streams first: set_donor and set_acceptor for
+FRET-2CDE, set_donor_excitation and set_acceptor_excitation for ALEX-2CDE; a
+stream that is not set raises a ValueError. The values are read afterwards from
+two_cde or get_two_cde(): one per burst, NaN for a burst without photons in one
+of the two streams.
+
+Parameters
+----------
+* `bursts` :
+    2D numpy array of int64 with the shape (n_bursts, 2): index of the first and
+    of the last photon of every burst; the last photon belongs to the burst. An
+    array with another number of columns gives no results and no error
+* `tau` :
+    time constant of the kernel (seconds); compute uses 100e-6 as default
+* `variant` :
+    0 (TwoCDE.FRET_2CDE): donor against acceptor photons under donor
+    excitation; 1 (TwoCDE.ALEX_2CDE): photons under donor excitation against
+    acceptor photons under acceptor excitation. ALEX-2CDE raises a ValueError
+    when the two streams are not separated by excitation windows
+* `kernel` :
+    0 (LAPLACE): exp(-|dt| / tau), cut at 5 tau; 1 (GAUSSIAN):
+    exp(-dt^2 / (2 tau^2)), cut at 3 tau
+";
+
 %extend tttrlib::TwoCDE {
 // A non-overloaded entry point for the burst-array form.
 //

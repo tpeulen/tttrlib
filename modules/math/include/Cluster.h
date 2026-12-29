@@ -71,8 +71,8 @@ inline bool edge_less(double w1, int u1, int v1, double w2, int u2, int v2) {
 
 /// A static k-d tree over a row-major (n_samples x n_features) table.
 ///
-/// Built once and queried many times. The data is not copied; the caller must
-/// keep it alive for the lifetime of the tree.
+/// Built once and queried many times. The tree keeps its own copy of the data,
+/// so the array it was built from can be changed or dropped afterwards.
 class KDTree {
 public:
     /// Build the tree over a copy of `data`. `leaf_size` is the point count
@@ -84,7 +84,12 @@ public:
     /// binding.
     KDTree(const double* data, int n_samples, int n_features, int leaf_size = 32);
 
+    /// @brief Gives the number of points in the tree.
+    /// @return number of rows of the table the tree was built from
     int n_samples() const { return n_samples_; }
+    /// @brief Gives the number of coordinates of every point.
+    /// @return number of columns of the table the tree was built from; a point
+    ///         given to a query must have as many values
     int n_features() const { return n_features_; }
 
     /// Squared distances and indices of the `k` nearest neighbours of `point`,

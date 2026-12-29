@@ -171,7 +171,13 @@ public:
             double** output, int* n_output1, int* n_output2
     );
 
+    /// @brief Gives the number of bursts the object was made with.
+    /// @return number of rows of the count table given to the constructor; the
+    ///         likelihood arrays have one value per burst
     int get_n_bursts() const { return _n_bursts; }
+    /// @brief Gives the number of detection channels of every burst.
+    /// @return number of columns of the count table given to the constructor; the
+    ///         background and every point of the model must have as many values
     int get_n_channels() const { return _n_channels; }
 
     /// Background box currently in use, one entry per channel.
