@@ -69,7 +69,7 @@ SimEngine::SimEngine(SimSystem sample, std::vector<SimGrid> excitation,
     // Precompute per-species anisotropy parameters (legacy rotdiff model).
     aniso_.assign(nsp, 0);
     qtot_.assign(nsp, 0.0); tg_th0_.assign(nsp, 0.0);
-    l1l2f_.assign(nsp, 1.0); rot_step_.assign(nsp, 0.0);
+    l1l2f_.assign(nsp, 1.0);
     diff_step_.assign(nsp, 0.0);
     for (int i = 0; i < nsp; ++i) {
         const SimSpecies& s = sample_.species()[i];
@@ -83,7 +83,6 @@ SimEngine::SimEngine(SimSystem sample, std::vector<SimGrid> excitation,
         if (arg < 0.0) arg = 0.0; else if (arg > 1.0) arg = 1.0;
         tg_th0_[i] = std::tan(std::acos(std::sqrt(arg)));
         l1l2f_[i] = (s.l1 > s.l2) ? 1.0 / (1.0 - s.l2 + s.l1) : 1.0 / (1.0 - s.l1 + s.l2);
-        rot_step_[i] = std::sqrt(2.0 * s.D_rot * set_.dt);
     }
 
     flow_dt_.assign(nsp, 0.0);

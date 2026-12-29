@@ -940,7 +940,7 @@ private:
     std::vector<double> koff_rad_, koff_nrad_;
     // precomputed per-species anisotropy parameters (empty q-sum for aniso rate)
     std::vector<char> aniso_;                         // 1 if species has anisotropy
-    std::vector<double> qtot_, tg_th0_, l1l2f_, rot_step_;
+    std::vector<double> qtot_, tg_th0_, l1l2f_;
     std::vector<double> diff_step_;                   // precomputed sqrt(2·D·dt) per species
     std::vector<double> flow_dt_;                     // v_scale[i] * dt, precomputed per species
     bool has_flow_ = false;
