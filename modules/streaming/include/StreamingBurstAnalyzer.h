@@ -329,7 +329,8 @@ public:
     }
 
     /// A per-stream count-rate trace: bins of `bin_width` [s], aligned to macro
-    /// time 0, the newest `max_bins` kept.
+    /// time 0, the newest `max_bins` kept. A bin is a whole number of clock ticks;
+    /// trace_bin_width() gives the width that is used.
     void set_trace(double bin_width, int max_bins) {
         require_setup_phase("set_trace");
         if (!(bin_width > 0.0) || max_bins < 1)
@@ -500,12 +501,13 @@ public:
     /// Row-major (nx, ny) for a 2-D histogram, length nx for a 1-D one.
     const std::vector<double>& histogram(int i) const { return hist(i).counts; }
 
-    /// @brief Bin width of the count trace, as given to set_trace().
+    /// @brief True bin width of the count trace.
     ///
-    /// A bin holds a whole number of clock ticks: bin width / macro time resolution, rounded down, at
-    /// least 1. When the width is not a whole number of ticks, the bins are shorter than this value.
+    /// A bin holds a whole number of clock ticks: the width given to set_trace() / macro time
+    /// resolution, rounded down, at least 1. When the width asked for is not a whole number of ticks,
+    /// this value differs from it. Counts divided by this value are count rates.
     /// @return bin width (seconds); 0 when no trace is set
-    double trace_bin_width() const { return trace_width_; }
+    double trace_bin_width() const { return static_cast<double>(ticks_per_trace_bin()) * dt_; }
     /// Absolute index (macro time 0 = bin 0) of the first retained trace bin.
     int64_t trace_first_bin() const { return trace_first_; }
     /// @brief Count trace of a stream: the photons per bin in the bins that are kept, oldest first.
@@ -707,6 +709,9 @@ private:
     std::vector<int64_t> total_, in_bursts_;   // per stream
     uint64_t burst_ticks_ = 0;
     std::deque<std::vector<double>> trace_;
+    uint64_t ticks_per_trace_bin() const {
+        return trace_width_ > 0.0 ? std::max<uint64_t>(1, static_cast<uint64_t>(trace_width_ / dt_)) : 0;
+    }
     int64_t trace_first_ = 0;
     std::vector<double> decay_all_, decay_burst_;
     std::vector<std::vector<double>> burst_decays_;
@@ -801,7 +806,7 @@ private:
         b_n_.assign(ns, 0); b_s_t0_.assign(ns, 0); b_s_t1_.assign(ns, 0);
         b_s_i0_.assign(ns, 0); b_s_i1_.assign(ns, 0); b_s_micro_.assign(ns, 0.0);
         trace_.clear(); trace_first_ = 0;
-        trace_ticks_ = trace_width_ > 0.0 ? std::max<uint64_t>(1, static_cast<uint64_t>(trace_width_ / dt_)) : 0;
+        trace_ticks_ = ticks_per_trace_bin();
         const size_t db = static_cast<size_t>(decay_bins_);
         decay_all_.assign(ns * db, 0.0); decay_burst_.assign(ns * db, 0.0);
         b_decay_.assign(ns * db, 0.0);

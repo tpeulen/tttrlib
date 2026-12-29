@@ -99,3 +99,20 @@ def test_the_analyzer_trace_after_a_pause_is_that_of_the_filled_trace(gap):
     snap = a.snapshot()["trace"]
     np.testing.assert_array_equal(np.asarray(snap["counts"]["green"]), counts)
     assert a.trace_first_bin() == first
+
+
+@pytest.mark.parametrize("width, ticks", [(1e-3, 80000), (1.0e-7, 7), (1e-9, 1)])
+def test_the_analyzer_reports_the_width_that_its_trace_bins_have(width, ticks):
+    """100 ns are 7.4 ticks of 13.5 ns: a bin has 7. One photon per tick gives 7 counts per bin."""
+    resolution = 12.5e-9 if ticks == 80000 else 13.5e-9
+    a = tttrlib.StreamingBurstAnalyzer.from_setup(
+        {"detectors": {"green": {"chs": [0]}}}, preset="single_color", min_photons=20, window_photons=10,
+        window_time=1e-4, macro_time_resolution=resolution, micro_time_resolution=16e-12, trace=(width, 50))
+    assert a.trace_bin_width() == pytest.approx(ticks * resolution, rel=1e-12)
+    n = min(ticks, 7) * 20
+    macro = np.arange(n, dtype=np.uint64)
+    a.push_np(macro, np.zeros(n, dtype=np.uint16), np.zeros(n, dtype=np.int8))
+    trace = a.snapshot()["trace"]
+    if ticks < 100:
+        rate = np.asarray(trace["counts"]["green"]) / trace["bin_width_s"]
+        np.testing.assert_allclose(rate, 1.0 / resolution)
