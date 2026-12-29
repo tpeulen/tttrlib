@@ -349,6 +349,22 @@ Pattern 1 is handed over in place of the response (``problem.irf``), pattern 2 i
 the background (``problem.background``). Nothing is convolved. :math:`x_1` is the share of
 the photons that follow pattern 1 (no unit), searched between 0 and 1.
 
+fit23 to fit25 with one detector
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``fit23``, ``fit24`` and ``fit25`` also take a problem with one detector,
+``DecayFitProblem(1, n, dt)``. The curve is that of the model without rotation:
+:math:`r_0` is set to 0 and returned as 0, :math:`g = 1` and :math:`l_1 = l_2 = 0`. The
+constant of ``fit24`` is :math:`2c / W` in every fitted channel, so the curve sums to
+:math:`1 + 2c` as with two detectors. The soft-BIFL term is off, and the two anisotropies
+are ``nan``. The reported value is the Poisson deviance per fitted channel,
+
+.. math::
+
+   2I^* = \frac{2}{W} \sum_i \left[ M_i - C_i + C_i \ln \frac{C_i}{M_i} \right] ,
+
+A channel without photons adds :math:`2 M_i / W`.
+
 Free parameters
 ~~~~~~~~~~~~~~~
 
