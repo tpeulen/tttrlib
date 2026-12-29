@@ -695,32 +695,8 @@ focus — the safe answer is to never skip windows.
 API reference
 =============
 
-.. currentmodule:: tttrlib
-
-.. autoclass:: SimEngine
-   :members:
-   :undoc-members:
-
-.. autoclass:: SimSystem
-   :members:
-
-.. autoclass:: SimIntegrator
-   :members:
-
-.. autoclass:: SimSpecies
-   :members:
-
-.. autoclass:: SimGrid
-   :members:
-
-.. autoclass:: SimVectorGrid
-   :members:
-
-.. autoclass:: SimDecay
-   :members:
-
-.. autoclass:: SimScanner
-   :members:
-
-.. autoclass:: SimState
-   :members:
+The classes of the simulator are listed on the page :ref:`api_reference_simulation`, each with
+a table of its methods: ``SimEngine``, ``SimSystem``, ``SimIntegrator``, ``SimSpecies``,
+``SimGrid``, ``SimVectorGrid``, ``SimDecay``, ``SimScanner`` and ``SimState``. In Python,
+``help(tttrlib.SimSystem.set_box)`` prints what a method does, with its arguments and
+their units.

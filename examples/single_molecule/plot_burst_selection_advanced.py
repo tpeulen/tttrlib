@@ -44,10 +44,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib import cm, colors
 import tttrlib
-try:
-    from sklearn.mixture import GaussianMixture
-except ImportError:
-    GaussianMixture = None
+from sklearn.mixture import GaussianMixture
 from scipy.optimize import least_squares
 from scipy.stats import norm
 

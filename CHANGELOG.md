@@ -129,7 +129,7 @@ by what a user notices, not by time.
   (`ext/documentation.i`) and stops the build when Doxygen fails; the option read a folder that Doxygen never wrote
   and changed nothing. `python tools/update_docstrings.py` does the same without a build. The packages use the file
   that is checked in.
-- **Changed: the extra `examples`** names `scipy` and `pandas`, which the example scripts import.
+- **Changed: the extra `examples`** names `scipy`, `pandas` and `scikit-learn`, which the example scripts import.
 - **Added: Carl Zeiss ConfoCor3 files are recognised** by their first bytes, so `TTTR("file.raw")` needs no type.
   A file with an unusual name or without an extension is recognised by its content where the format has a
   signature. The SPC-600 variants have none and need their type.

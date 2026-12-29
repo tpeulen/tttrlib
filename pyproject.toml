@@ -46,6 +46,7 @@ examples = [
     "scipy",
     "pandas",
     "scikit-image",
+    "scikit-learn",
     "click",
     "click-didyoumean",
     "tqdm",
