@@ -29,6 +29,35 @@ take the text out with the repair.
 **Hidden Markov models and burst variance** (reported only; repairs wait for the decision on H2MM)
 
 | where | what happens | seen |
+## Accurate FRET: a cut on the photons of donor excitation shifts gamma, beta and delta
+
+Measured 2026-12-29 with simulated bursts of known factors. It comes from the selection, not from the code of the
+calibration: with all bursts the factors are right.
+
+`auto_calibrate` (gamma and beta from 1/S against E) on 1500 donor-only, 1200 acceptor-only and 2500 + 3000 FRET
+bursts (E = 0.25 and 0.7; gamma 0.8, beta 1.111, alpha 0.07, delta 0.05); with a cut three times as many before
+it, 20 photons plus an exponential distribution of mean 40. Deviation from the truth in %, mean of 6 data sets
+(error of the mean).
+
+| data | gamma | beta | alpha | delta |
+|---|---|---|---|---|
+| 40-160 photons, no cut | -0.7 (0.6) | +0.4 (0.4) | -0.3 (0.3) | +0.2 (0.6) |
+| and E spread by 0.06 | -1.0 (0.6) | +0.6 (0.3) | -0.3 (0.3) | +0.2 (0.6) |
+| and background 5/4/3 counts per ms, subtracted | +0.2 (0.4) | 0.0 (0.2) | +0.8 (0.4) | +1.0 (0.8) |
+| cut: all photons >= 50 | +0.6 (0.4) | -0.3 (0.2) | -0.1 (0.3) | 0.0 (0.4) |
+| cut: DD + DA >= 30 | +1.4 (0.4) | -7.5 (0.2) | 0.0 (0.3) | no acceptor-only burst is left: delta stays 0 |
+| the same with background and E spread | +2.2 (0.2) | -1.2 (0.2) | +1.0 (0.4) | +21 (2) |
+
+The last row has the size of the bias that was suspected (gamma +2.2 %, beta -0.9 %). A cut on DD + DA keeps bursts
+that have by chance many photons after donor excitation, so S comes out too high, more for weak bursts. With the
+true populations and the true alpha and delta the same cut leaves gamma +1.2 (0.4) and beta -2.4 (0.2). Without a cut
+12 data sets each with bursts of 1, 3 and 10 times the size gave gamma -0.05 (0.40), +0.02 (0.14) and +0.22 (0.09) and
+beta +0.06, -0.02 and -0.09: no bias that falls with the burst size. The mean of ratios per burst (as in the
+method of Hellenkamp et al. 2018) and the ratio of sums agree within 0.15.
+
+What helps: select bursts by all photons, DD + DA + AA. Not done: a warning in `auto_calibrate`, which does not see the
+cut, and an estimator that models it.
+
 |---|---|---|
 | `modules/spectroscopy/hmm/src/HMM.cpp:1034-1038` | the restraint on π adds α−1 after the division by the number of bursts (`HMMRestraints.h:17-19` says counts + α − 1) | [0.744, 0.128, 0.128] for [0.615, 0.192, 0.192] |
 | `modules/spectroscopy/hmm/include/HMMEmission.h:198-219`, `:481-497` | the lifetime fit ignores `background_fraction` | 30 % background: 4/3/2/1 ns come back as 5.40/5.78/5.69/2.26 ns |
