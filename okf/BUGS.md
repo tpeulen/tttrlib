@@ -25,6 +25,7 @@ take the text out with the repair.
 
 | where | what happens | seen |
 |---|---|---|
+| `modules/spectroscopy/pda/src/Pda.cpp` | with `PDA_OPTIMIZED` and 0 < pF[0] < 1e-15 the model holds twice the photons | mean 79.9995 for 40.0; per-species histogram off by up to 0.081 per bin; `test_multimolecule_correction_makes_the_paths_diverge` pins it: the repair waits on the branch `old-references` |
 
 **Hidden Markov models and burst variance** (reported only; repairs wait for the decision on H2MM)
 

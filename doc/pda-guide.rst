@@ -207,7 +207,11 @@ Speed
 * Keep ``hist2d_nmax`` as small as the data allow; the time grows with its square.
 * Use one ``Pda`` object for all steps of a fit.
 * ``implementation=tttrlib.PDA_OPTIMIZED`` calculates several species in parallel. It
-  gives the same matrix as ``PDA_DEFAULT``.
+  gives the same matrix as ``PDA_DEFAULT``, except when ``pF[0]`` is above 0 and below
+  1e-15. Then it calculates the model for two or more molecules at a time, with two or
+  more times the photons of ``pF`` (:ref:`pda_what_is_computed`). A Poisson distribution
+  with a mean above 34.5 photons is such a ``pF``. Set ``pF[0] = 0`` to get the same
+  matrix as with ``PDA_DEFAULT``.
 
 Report
 ------
