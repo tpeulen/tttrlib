@@ -210,6 +210,8 @@ public:
     /*! What FirstPeriodOnly asks a model for. */
     double period() const { return setup_at(setup_, kPeriod, 0.0); }
     double channel_width(const DecayFitProblem &p) const { return setup_at(setup_, kDt, p.dt); }
+    /*! gamma is the share of the background photons: the sum of the pattern is given. */
+    static bool background_is_a_share() { return true; }
 
     /*! The channels that are compared: what the setup and the problem both allow. */
     FitRange range_of(const DecayFitProblem &p) const {

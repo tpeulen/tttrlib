@@ -216,6 +216,8 @@ public:
     /*! What FirstPeriodOnly asks a model for. */
     double period() const { return options_.period; }
     double channel_width(const DecayFitProblem &) const { return options_.dt; }
+    /*! The background has an amplitude of its own, which is fitted for the pattern as given. */
+    static bool background_is_a_share() { return false; }
     FitRange range_of(const DecayFitProblem &p) const {
         return fit_range(p, setup_at(setup_, kFitStart, 0.0), setup_at(setup_, kFitStop, -1.0));
     }

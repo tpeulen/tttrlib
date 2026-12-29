@@ -526,11 +526,8 @@ Known limits
   where the formula above gives 1.30. The value is the same for the four lifetimes of
   ``fit25``, so the choice is not affected.
 * If the time axis is longer than the period and no photon lies after the first period,
-  the channels after it are left out. The background pattern is cut there and not scaled.
-  Hand over a pattern that is 0 after the first period and sums to 1 within it. With a
-  pattern over the whole axis (256 channels, a period of 128 channels, 6000 photons,
-  5 % background, 20 simulated decays) a free :math:`\gamma` went to 0 and the lifetime
-  came out as 2.16 ns instead of 2.00 ns.
+  the channels after it are left out. The part of the background pattern that is kept
+  gets the sum of the whole pattern (``fit23``, ``fit24``, ``fit25``).
 * The convolution is right only for lifetimes much longer than a channel. Shorter
   lifetimes come out too long: see "Known issues" in :doc:`whats_new/v0.27.0`.
 

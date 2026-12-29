@@ -58,8 +58,10 @@ inline std::vector<double> with_block_size(const std::vector<double> &v, int fro
 /*!
  * \brief Fits a decay without photons after the first period as the decay cut there.
  *
- * \tparam Model a decay model with `period()`, `channel_width(problem)` and
- * `range_of(problem)`, the channels its setup and the problem leave to be fitted.
+ * \tparam Model a decay model with `period()`, `channel_width(problem)`,
+ * `range_of(problem)`, the channels its setup and the problem leave to be fitted, and
+ * `background_is_a_share()`: true when the background parameter is a share of the
+ * photons, false when it is an amplitude of the pattern as given.
  * The model curve is zero in the channels that are left out.
  */
 template <class Model>
@@ -75,6 +77,20 @@ class FirstPeriodOnly final : public Model {
         if (q.fit_stop > n) q.fit_stop = n;
         for (auto *v : {&q.data, &q.irf, &q.background, &q.model}) *v = with_block_size(*v, p.n_bins, n);
         for (auto &pattern : q.patterns) pattern = with_block_size(pattern, p.n_bins, n);
+        // For a model whose background parameter is a share of the photons, the pattern is
+        // the distribution of the background photons over the channels that are compared,
+        // and its sum is taken as given. The photons all lie in the first period, so the
+        // part of the pattern that is kept gets the sum of the whole pattern back. A pattern
+        // that is 0 after the period is not changed.
+        if (Model::background_is_a_share()) {
+            double whole = 0.0, kept = 0.0;
+            for (double b : p.background) whole += b;
+            for (double b : q.background) kept += b;
+            if (kept > 0.0 && whole > kept) {
+                const double scale = whole / kept;
+                for (double &b : q.background) b *= scale;
+            }
+        }
         return q;
     }
     static void give_back(const DecayFitProblem &q, DecayFitProblem &p) {

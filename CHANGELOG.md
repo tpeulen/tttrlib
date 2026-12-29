@@ -171,6 +171,12 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: a background pattern on a time axis longer than the excitation period** (`fit23`, `fit24`, `fit25`). When
+  no photon lies after the first period, these fits leave the later channels out. The background pattern was cut
+  there and kept only the sum of its first part, so gamma was not the share of the background any more: with a flat
+  pattern over 256 channels, a period of 128 channels, 6000 photons and 5 % background, the lifetime came out as
+  2.23 ns for 2.00 ns. The part that is kept gets the sum of the whole pattern now, and the result is that of a
+  pattern which is 0 after the first period. `fit_nexp` fits an amplitude of the pattern as given and is not changed.
 - **Fixed: `fit24`: the limits of the background fraction gamma, and the anisotropy without the background.** gamma
   was set to 0.999 when gamma + A2 was above 0.999, also when gamma was held: 0.3 beside A2 = 0.8 came back as
   0.999. Its limits are 0 and 0.999 now, whatever A2 is. `r_scatter` is the anisotropy of the photons without the
