@@ -42,5 +42,5 @@ def test_a_fit_without_start_values_finds_every_spot(n):
     result = tttrlib.ImageLocalizer(model=n - 1).fit(image, return_model=True)
     found = sorted((round(result.parameters[i], 1), round(result.parameters[i + 1], 1))
                    for i in (0, 6, 9)[:n])
-    assert found == pytest.approx(sorted((x0, y0) for x0, y0, _ in SPOTS[:n]), abs=0.15)
+    np.testing.assert_allclose(found, sorted((x0, y0) for x0, y0, _ in SPOTS[:n]), rtol=0, atol=0.15)
     np.testing.assert_allclose(result.model, image, atol=0.02 * image.max())

@@ -24,6 +24,9 @@ print((after - before) * unit)
 """
 
 
+needs_rusage = pytest.mark.skipif(sys.platform == "win32", reason="Python has no resource module on Windows")
+
+
 def memory_growth(setup, push):
     out = subprocess.run([sys.executable, "-c", MEASURE.format(setup=setup, push=push)],
                          capture_output=True, text=True, check=True)
@@ -61,6 +64,7 @@ def test_a_trace_that_keeps_every_bin_is_not_changed():
     assert np.asarray(trace.counts()).sum() == 4
 
 
+@needs_rusage
 def test_the_memory_of_a_rolling_trace_does_not_grow_with_the_pause():
     grown = memory_growth(
         "trace = tttrlib.StreamingIntensityTrace(1e-3, 50e-9); trace.set_max_bins(1000); trace.push_photon(0)",
@@ -77,6 +81,7 @@ a.push_np(np.arange(5, dtype=np.uint64) * 1000, zeros(5, np.uint16), zeros(5, np
 """
 
 
+@needs_rusage
 def test_the_memory_of_the_analyzer_trace_does_not_grow_with_the_pause():
     grown = memory_growth(
         ANALYZER,
