@@ -1309,6 +1309,24 @@ public:
         int L = 60, int m = 30, double threshold = 1e-4, double s0 = 1e-2,
         int plus_minus = 7);
 
+    /// @brief Finds bursts with a cumulative sum test (CUSUM) and a sequential probability ratio test (SPRT).
+    ///
+    /// The search compares two count rates on the times between photons: the background
+    /// and the rate in a burst (background times the signal to background ratio). A CUSUM
+    /// finds where a burst starts, the SPRT finds where the rate is back at the
+    /// background, and a CUSUM that runs backwards from the next start places the last
+    /// photon. A burst is stored only when a further start follows it: the last burst of
+    /// a measurement is not in the result.
+    /// @param min_photons smallest number of photons of a burst; smaller bursts are dropped (default 20)
+    /// @param background_cps count rate of the background (counts per second). 0 or less
+    ///        (default 0.0): the median count rate of blocks of 100 photons is used
+    /// @param signal_to_background_ratio count rate in a burst divided by the count rate
+    ///        of the background (default 4.0). 0 or less: taken from the highest count
+    ///        rate of blocks of 30 photons
+    /// @param alpha probability to accept a burst where there is none (default 0.05)
+    /// @param beta probability to miss a burst (default 0.05)
+    /// @return in Python a numpy array (int64) of photon indices [start, stop, start, stop, ...];
+    ///         the stop photon belongs to the burst. Empty for a TTTR without events
     std::vector<long long> burst_search_cusum_sprt(
         int min_photons = 20,
         double background_cps = 0.0,
@@ -1505,6 +1523,39 @@ public:
     std::vector<long long> burst_search_plugin(
             const std::string& name, const std::string& parameters_json = "");
 
+    /// @brief Finds bursts without a count rate threshold, from the tree of all count rate levels (max-tree).
+    ///
+    /// The local count rate is computed from m consecutive photons. Every stretch of
+    /// photons whose rate stays above a level is a candidate, for every level. A
+    /// candidate is kept when its extent changes little as the level is lowered, and
+    /// when its photon count, duration, contrast and significance pass the limits
+    /// below. Of overlapping candidates the most stable one wins. A dim and a bright
+    /// burst of the same trace are each found at their own level.
+    /// @param L smallest number of photons of a burst (default 20)
+    /// @param m number of consecutive photons for the local count rate (default 10)
+    /// @param delta step down in level that tests the stability (log2 of the count rate,
+    ///        default 0.15, a rate change by a factor of about 1.11). Smaller accepts more
+    /// @param max_variation largest relative growth of the extent over delta (default 0.5).
+    ///        Larger accepts less sharply bounded bursts
+    /// @param background_window window of the rolling background (seconds, default 0.05);
+    ///        must be much longer than a burst. 0: no rolling background, the contrast is
+    ///        taken against the median count rate
+    /// @param min_contrast smallest ratio of the count rate of a burst to the background
+    ///        (default 2.0). 0 switches the limit off
+    /// @param min_duration shortest burst (seconds, default 0.0). 0 switches the limit off
+    /// @param max_duration longest burst (seconds, default 0.0). 0 switches the limit off
+    /// @param n_levels number of levels of the log count rate (default 1024)
+    /// @param min_significance smallest significance of the photons above the local
+    ///        background (sigma, default 4.0). 0 switches the test off
+    /// @param significance_mode statistic of the significance: 0 Gaussian
+    ///        (k - mu) / sqrt(mu) (default), 1 exact Poisson, 2 Li and Ma, which
+    ///        treats the background as measured
+    /// @param max_false_alarm_rate false bursts expected per second (default 0.0). Above 0
+    ///        it replaces min_significance by a threshold that counts the number of trials
+    /// @param background_off_ratio time off the burst divided by the time on it, for the
+    ///        Li and Ma test (default 0.0). 0 takes it from background_window
+    /// @return in Python a numpy array (int64) of photon indices [start, stop, start, stop, ...],
+    ///         sorted, without overlap; the stop photon belongs to the burst
     std::vector<long long> burst_search_maxtree(
         int L = 20,
         int m = 10,
@@ -1584,8 +1635,20 @@ public:
         int trials_model = 0
     );
 
+    /// @brief Adds the events of another TTTR object to this one.
+    ///
+    /// Macro time, micro time, routing channel and event type of every event of `other`
+    /// are copied. The header of this object stays as it is; the time resolutions of the
+    /// two objects are not compared.
+    /// @param other TTTR object whose events are added; it is not changed
+    /// @param offset_macro_time added to every macro time of `other` (macro time clock ticks)
+    /// @param channel_offset added to every routing channel number of `other`; the sum
+    ///        is limited to -128 ... 127
+    /// @param strategy 0 (default): the events of `other` follow the events of this
+    ///        object, not sorted by time. 1: all events are sorted by macro time; at
+    ///        equal times the events of this object come first. Other values raise an error
     void merge(
-        const TTTR& other, 
+        const TTTR& other,
         unsigned long long offset_macro_time, 
         int channel_offset, 
         int strategy = 0
