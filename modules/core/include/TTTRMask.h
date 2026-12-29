@@ -13,6 +13,17 @@ namespace tttrlib {
     class BurstFilter;
 }
 
+/// @brief A mask over the events of a TTTR object: one entry per event, 1 for masked (left out), 0 for selected.
+///
+/// `mask = tttrlib.TTTRMask(tttr)` makes a mask with one entry per event of `tttr`, all
+/// selected. `select_microtime_ranges(tttr, [(start, stop)])` masks the events outside the
+/// micro time ranges (micro time channels; start belongs to the range, stop does not).
+/// `select_channels(tttr, channels, mask)` sets the entries of the events of the given
+/// routing channels to `mask`. Entries that a call does not set stay as they are, so
+/// the calls add up.
+///
+/// `get_indices()` gives the indices of the selected events, `mask.mask` the entries as a
+/// numpy array, `flip()` exchanges masked and selected, `to_json()` stores the mask.
 class TTTRMask{
 
     friend class TTTR;
@@ -63,6 +74,9 @@ public:
         return static_cast<int>(masked_size);
     }
 
+    /// @brief Exchanges masked and selected: every masked event becomes selected and every selected event masked.
+    ///
+    /// The number of entries stays the same.
     void flip() {
         for (auto& w : masked_words) {
             w = ~w;
@@ -72,6 +86,10 @@ public:
         }
     }
 
+    /// @brief Sets the mask from a list of booleans, one per event.
+    ///
+    /// The mask takes the length of the list.
+    /// @param mask True masks the event (leaves it out), False selects it
     void set_mask(std::vector<bool> mask){
         resize_bits(mask.size(), true);
         for (size_t i = 0; i < mask.size(); i++) {
@@ -87,16 +105,15 @@ public:
         return result;
     }
 
-    /*!
-     * @brief Get mask as byte array
-     *
-     * Returns a pointer to an internally cached unpacked copy of the mask
-     * (values 0/1). The buffer stays valid until the next get_mask call or
-     * until the mask is modified.
-     *
-     * @param output Pointer to unsigned char array (points to internal memory)
-     * @param n_output Size of the output array
-     */
+    /// @brief Gives the mask as an array, one entry per event (in Python `get_mask_array()`, also `mask.mask`).
+    ///
+    /// Python gets the two output arguments as the returned numpy array. The array
+    /// shows memory of the mask that is written anew by the next call, and it does not
+    /// follow later changes of the mask. Copy it if you keep it.
+    /// @param output in Python not given: the returned array
+    /// @param n_output in Python not given: the length of the returned array
+    /// @return in Python a numpy array (uint8) with one entry per event: 1 masked
+    ///         (left out), 0 selected
     void get_mask(unsigned char** output, int* n_output){
         byte_cache.resize(masked_size);
         for (size_t i = 0; i < masked_size; i++) {
@@ -106,12 +123,12 @@ public:
         *output = byte_cache.data();
     }
 
-    /*!
-     * @brief Set mask from byte array
-     *
-     * @param input Unsigned char array (nonzero values select)
-     * @param n_input Size of input array
-     */
+    /// @brief Sets the mask from an array, one entry per event (in Python `set_mask_array(array)`, also `mask.mask = array`).
+    ///
+    /// The mask takes the length of the array; entries from before are dropped.
+    /// @param input array (uint8 or bool) with one entry per event: a value other than
+    ///        0 masks the event (leaves it out), 0 selects it
+    /// @param n_input in Python not given: the length of the array
     void set_mask(unsigned char* input, int n_input){
         resize_bits(static_cast<size_t>(n_input < 0 ? 0 : n_input), true);
         for (int i = 0; i < n_input; i++) {
@@ -119,6 +136,12 @@ public:
         }
     }
 
+    /// @brief Gives the mask the length of a TTTR object: one entry per event.
+    ///
+    /// Only the number of events is taken; the mask keeps no link to the TTTR object.
+    /// Entries that are there stay as they are, added entries are 0 (selected), and
+    /// entries beyond the number of events are dropped.
+    /// @param tttr TTTR object whose number of events sets the length of the mask
     void set_tttr(TTTR* tttr);
 
     /*!
