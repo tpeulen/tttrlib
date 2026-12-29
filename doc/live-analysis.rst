@@ -73,7 +73,7 @@ for the kind of experiment:
    * - ``alex``
      - the same from the alternation period (``alex_period`` in seconds)
    * - ``mfd``
-     - anisotropy per colour, from parallel and perpendicular detectors
+     - anisotropy per colour, from the detectors VV and VH
    * - ``three_color_pie``
      - three proximity ratios and two stoichiometries
 

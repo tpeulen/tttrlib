@@ -150,7 +150,7 @@ The recipes below all follow from this table:
    * - PIE
      - place a species' decay in the *prompt* vs *delayed* TAC window via ``SimDecay.t0`` within the ``laser_period``.
    * - Anisotropy
-     - a parallel/perpendicular channel pair per spectral band; ``r0``/``D_rot``/``l1``/``l2`` on the species.
+     - a pair of detectors VV and VH per spectral band; ``r0``/``D_rot``/``l1``/``l2`` on the species.
    * - ISM
      - several detection fields with lateral ``x0/y0`` offsets.
    * - CLSM / FLIM

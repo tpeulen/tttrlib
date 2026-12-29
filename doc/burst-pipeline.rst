@@ -187,7 +187,7 @@ sums over the fit window, so the probabilities add up to one.
    np.median(fits["tau"][ok]), np.median(fits["rho"][ok])
 
 For the bursts of a file use ``model.fit_tttr(data, first, last)`` with the
-configuration key ``channels`` (parallel and perpendicular routing channels in turn), or
+configuration key ``channels`` (the routing channels of the detectors VV and VH in turn), or
 ``model.fit_csr`` with the decays of the pipeline.
 
 Background

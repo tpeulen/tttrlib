@@ -163,11 +163,11 @@ can be gated differently, which those fields cannot express.
 ``true``, editable in *Detector Definition…*) decides whether there is a VV/VH
 split at all:
 
-* **resolved** — a detector's ``chs`` list is read as interleaved
-  parallel/perpendicular: **even positions in the list** are parallel, odd are
-  perpendicular. Explicit ``ch_p`` / ``ch_s`` lists override the interleaving.
+* **resolved** — a detector's ``chs`` list is read as VV and VH in turn:
+  **even positions in the list** are VV, odd are VH. Explicit ``ch_p`` / ``ch_s``
+  lists override the interleaving.
 * **not resolved** — the channels are a single unpolarised stream; there is no
-  perpendicular set, and a leftover ``ch_p``/``ch_s`` does not resurrect one.
+  VH set, and a leftover ``ch_p``/``ch_s`` does not resurrect one.
 
 Tick *Split parallel / perpendicular* to get separate ``…_p`` and ``…_s`` image
 channels. ``g_factor``, ``l1`` and ``l2`` are carried through for downstream

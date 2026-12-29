@@ -143,10 +143,10 @@ Glossary
     Jordi-format
         An array layout for polarisation-resolved decays: the decays are stacked in a
         one-dimensional array.
-        In a typical polarization resolved Jordi file the first decay is
-        the parallel and the subsequent decay is the perpendicular decay. In the
-        Jordi format both decays must have the same length, i.e., the same number
-        of micro time counting channels.
+        In a typical polarisation-resolved Jordi file the first decay is that of the
+        detector VV (emission polarised parallel to the excitation) and the second that
+        of the detector VH (perpendicular). In the Jordi format both decays must have
+        the same length, i.e., the same number of micro time counting channels.
 
     PIE
         Pulsed-Interleaved Excitation (PIE) experiments excite the studied samples
