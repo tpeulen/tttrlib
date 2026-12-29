@@ -74,7 +74,7 @@ Mersenne Twister MT19937
     BSD 3-Clause License (licenses/mt19937ar-BSD-3-Clause.txt)
 
 NanoJ-eSRRF
-  The radial gradient convergence and the temporal analysis in
+  The radial gradient convergence (eSRRF) in
   modules/imaging/superres/include/CLSMSuperRes.h and
   modules/imaging/superres/src/CLSMSuperRes.cpp are a modified C++ port of
   NanoJ-eSRRF (https://github.com/HenriquesLab/NanoJ-eSRRF: liveSRRF.cl,
