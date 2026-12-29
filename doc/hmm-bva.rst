@@ -212,6 +212,7 @@ arrive at irregular macro-times, propagating the chain across a gap of
    print(best.n_states(), best.obs_np)     # emission (FRET) per state
 
    path, icl = eng.viterbi_path(best)      # most-likely state per photon
+   eng.gamma(best)[1]                      # photons the model makes impossible: must be 0
 
 The engine also provides :func:`HMM.factory_model` and
 :func:`HMM.simulate_bursts` for generating test data, and
@@ -675,6 +676,16 @@ burst bootstrap            **94.4 % ± 1.8 %**  honest
 ``posterior_sd_analytic``  ~63 %               **do not quote**
 =========================  ==================  ==================
 
+``HmmEval.posterior_sd_analytic(n_states, alpha=1.0)`` reads every row of the three
+tables of expected counts (``prior_counts``, ``xi``, ``gamma_obs``) as a Dirichlet
+distribution with the parameters :math:`a_i` = count + ``alpha`` and returns its
+standard deviations:
+
+.. math::
+
+   \mathrm{sd}_i = \sqrt{\frac{a_i\, (a_0 - a_i)}{a_0^2\, (a_0 + 1)}}, \qquad
+   a_0 = \sum_i a_i
+
 The analytic gap is not a defect — it is what that function's own
 documentation says. Conditioning on the state path drops
 :math:`\mathrm{Var}(E[\theta \mid y, \text{path}])`, so it is a *lower bound*
@@ -843,6 +854,17 @@ A symbol does not have to be a detection stream. Load the data with
    eng.set_bursts_from_filter(bf, [green, red], min_photons=10, n_micro_bins=32)
    eng.get_n_symbols()        # 2 * 32
 
+The bin :math:`b` of a photon follows from its micro-time channel :math:`c` and the
+number of micro-time channels of the file :math:`n_c`
+(``data.get_number_of_micro_time_channels()``):
+
+.. math::
+
+   b = \left\lfloor \frac{c\; n_\mathrm{bins}}{n_c} \right\rfloor
+
+The bins cover the whole micro-time range of the file, also when the streams use only a
+part of it. One bin is ``eng.get_micro_time_bin_width_ns()`` wide (ns).
+
 This costs the recursions nothing. They read ``obs[i*p + y]`` with ``p`` a
 runtime integer and never ask what ``y`` means, so the micro-time axis is a
 wider emission table rather than a second code path — and ``n_micro_bins == 1``
@@ -918,7 +940,8 @@ free:
 
 .. code-block:: python
 
-   spec = tttrlib.HmmEmissionSpec.uniform(2, 2, 32, dt=0.5, tau=4.0)
+   dt = eng.get_micro_time_bin_width_ns()     # the bin width of the loaded data, ns
+   spec = tttrlib.HmmEmissionSpec.uniform(2, 2, 32, dt=dt, tau=4.0)
    spec.set_spectrum(0, 0, tttrlib.HmmLifetimeSpectrum(4.0))       # donor, dark acceptor
    spec.set_spectrum(1, 0, tttrlib.HmmLifetimeSpectrum(2.0))       # donor, E = 0.5
    spec.irf_center, spec.irf_fwhm = 1.2, 0.09    # analytic Gaussian IRF, ns
@@ -927,6 +950,10 @@ free:
    # factory_model(n_states, n_symbols, trans_scale, seed, n_micro_bins)
    model = tttrlib.HMM.factory_model(2, eng.get_n_symbols(), 1e-4, 0, 32)
    spec.set_model(model)
+
+``dt`` must be the bin width of the data in the engine. With another value the table is
+built on another time axis than the photons, and a fitted lifetime is scaled by the
+ratio of the two widths.
 
 ``spec.build()`` returns the table. :math:`p_{ik}` is the probability of stream
 :math:`k` in state :math:`i` (``stream_probability``), :math:`f_{ik}(b)` the decay of
@@ -1073,7 +1100,8 @@ instead of the ``n_streams * n_micro_bins`` free columns:
 
 .. code-block:: python
 
-   spec = tttrlib.HmmEmissionSpec.uniform(2, 2, 256, dt=0.0625, tau=3.0)
+   dt = eng.get_micro_time_bin_width_ns()     # the bin width of the loaded data, ns
+   spec = tttrlib.HmmEmissionSpec.uniform(2, 2, 256, dt=dt, tau=3.0)
    init = tttrlib.HmmModel(prior, trans, spec.build())
    init.n_micro_bins = 256
 
@@ -1285,7 +1313,7 @@ Why the tttrlib H2MM engine is fast
 -----------------------------------
 
 The reference implementation of H2MM is Harris's ``H2MM_C`` (a pthreads C
-library). The tttrlib engine implements the same Baum-Welch EM and Viterbi
+library, :cite:`harris2022multi`). The tttrlib engine implements the same Baum-Welch EM and Viterbi
 decoding but reaches the **identical** optimum several-fold faster. On a
 simulated 3-state, 200k-photon dataset (macOS, Apple silicon, CPU only):
 
@@ -1326,10 +1354,12 @@ algorithmic choices, not from micro-optimising the reference's inner loops:
 
 **3. SQUAREM acceleration.**
    Plain Baum-Welch converges linearly. tttrlib wraps the EM map in SQUAREM
-   (Varadhan & Roland 2008, scheme S3), a squared-extrapolation accelerator with
-   a monotonicity safeguard. It reaches the *same* EM fixed point in far fewer
-   maps — 54 vs. 172 on the benchmark above — which is the difference between
-   the 345 ms and 103 ms rows. ``H2MM_C`` has no equivalent.
+   (Varadhan & Roland 2008, scheme S3 :cite:`varadhan2008simple`), a
+   squared-extrapolation accelerator with a monotonicity safeguard. On the
+   benchmark above it reaches the *same* EM fixed point in far fewer
+   maps — 54 vs. 172 — which is the difference between
+   the 345 ms and 103 ms rows. This does not hold for every data set: see
+   `The fit`_. ``H2MM_C`` has no equivalent.
 
 **4. Allocation-free, persistently-threaded kernels.**
    The :math:`A^{\Delta t}` / :math:`\rho` caches are rebuilt every EM map, so
