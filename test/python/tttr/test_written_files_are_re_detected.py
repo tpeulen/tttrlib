@@ -85,9 +85,11 @@ class TestATranscodeIsAlsoReDetected:
         assert src.write(out, None, SM)
 
         back = tttrlib.TTTR(out)
-        assert len(back) == len(src), "opened by name but came back empty"
+        # The format has no markers: the photons are written, and only they.
+        photons = np.asarray(src.event_types) == 0
+        assert len(back) == photons.sum() > 0
         np.testing.assert_array_equal(np.asarray(back.macro_times),
-                                      np.asarray(src.macro_times))
+                                      np.asarray(src.macro_times)[photons])
 
     def test_the_transcode_is_stored_as_sm_not_as_the_source_format(self, tmp_path):
         """What "different types" means concretely: the file must describe
