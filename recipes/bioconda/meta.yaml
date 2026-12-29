@@ -26,7 +26,6 @@ requirements:
     - make
   host:
     - swig <4.3.0
-    - doxygen
     - llvm-openmp   # [osx]
     - libgomp   # [linux]
     - hdf5

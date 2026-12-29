@@ -18,7 +18,7 @@ cmake -S .. -B . \
   -DBUILD_LIBRARY=ON \
   -DPYTHON_VERSION=$(python -c 'import platform; print(platform.python_version())') \
   -DPython_ROOT_DIR="${PREFIX}/bin" \
-  -DBUILD_PYTHON_DOCS=ON \
+  -DBUILD_PYTHON_DOCS=OFF \
   -DWITH_AVX=OFF \
   -G Ninja \
   "${CONFIG_ARGS}"

@@ -57,15 +57,18 @@ LIST(APPEND CMAKE_SWIG_FLAGS ${TTTRLIB_SWIG_MODULE_FLAGS})
 IF(BUILD_PYTHON_INTERFACE)
 
     IF(BUILD_PYTHON_DOCS)
-        # Doxygen: To create the python interface documentation
+        # Write ext/documentation.i anew from the comments of the headers. The file is
+        # checked in, so the option is only needed after a comment changed.
         FIND_PACKAGE(Doxygen REQUIRED)
-        MESSAGE(STATUS "Building documentation for Python interface")
-        MESSAGE(STATUS "Doxygen executable " ${DOXYGEN_EXECUTABLE})
-        #This will be the main output of our command
-        execute_process(COMMAND ${DOXYGEN_EXECUTABLE} WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/doc OUTPUT_QUIET)
+        FIND_PACKAGE(Python3 REQUIRED COMPONENTS Interpreter)
+        MESSAGE(STATUS "Docstrings of the Python interface: doxygen " ${DOXYGEN_EXECUTABLE})
         execute_process(
-                COMMAND python ${CMAKE_SOURCE_DIR}/tools/doxy2swig.py ${CMAKE_SOURCE_DIR}/doc/_doxygen_build/xml/index.xml ${CMAKE_SOURCE_DIR}/ext/documentation.i
-                WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+                COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/update_docstrings.py --doxygen ${DOXYGEN_EXECUTABLE}
+                WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+                RESULT_VARIABLE TTTRLIB_DOCSTRINGS_RESULT)
+        IF(NOT TTTRLIB_DOCSTRINGS_RESULT EQUAL 0)
+            MESSAGE(FATAL_ERROR "BUILD_PYTHON_DOCS: tools/update_docstrings.py failed. Build with -DBUILD_PYTHON_DOCS=OFF to use ext/documentation.i as it is.")
+        ENDIF()
     ENDIF()
 
     MESSAGE(STATUS "Building Python interface")
@@ -151,6 +154,9 @@ IF(BUILD_PYTHON_INTERFACE)
             set(SWIG_MODULE_${TARGET}_EXTRA_DEPS ${SWIG_DEPENDENCIES})
         else()
             set_property(SOURCE ${IFACE} PROPERTY USE_SWIG_DEPENDENCIES TRUE)
+            # swig lists what %include reads, not what %pythoncode "file.py" reads:
+            # without this a changed helper stays out of a build directory that is kept.
+            set_property(SOURCE ${IFACE} APPEND PROPERTY DEPENDS ${SWIG_PYTHON_HELPERS})
         endif()
         # Release the GIL around every wrapped C++ call (-threads): a long
         # correlation, burst search or file read must not freeze every other
