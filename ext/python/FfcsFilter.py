@@ -81,6 +81,18 @@ class FfcsFilter(object):
 
     # ------------------------------------------------------------- file format
     def to_dict(self):
+        """Give the filters as a dict of plain Python values, ready for JSON.
+
+        Returns
+        -------
+        dict
+            Keys ``format`` ("tttrlib.ffcs_filter"), ``version`` (1),
+            ``species`` (list of names), ``micro_time_binning`` (micro time
+            channels per filter bin), ``filters`` (``{"routing channel":
+            nested list (n_species, n_bins)}``, the channel number as text),
+            ``metadata`` and, when the object has patterns, ``patterns`` in
+            the layout of ``filters``. ``from_dict`` reads it back.
+        """
         d = {"format": self.FORMAT, "version": self.VERSION, "species": self.species,
              "micro_time_binning": self.micro_time_binning,
              "filters": {str(c): self.filters[c].tolist() for c in self.channels},
@@ -91,6 +103,25 @@ class FfcsFilter(object):
 
     @classmethod
     def from_dict(cls, d):
+        """Make an FfcsFilter from a dict as ``to_dict`` gives it.
+
+        Parameters
+        ----------
+        d : dict
+            Must have ``format`` equal to "tttrlib.ffcs_filter", ``species``
+            and ``filters``. ``micro_time_binning`` (default 1), ``patterns``
+            and ``metadata`` are optional.
+
+        Returns
+        -------
+        FfcsFilter
+
+        Raises
+        ------
+        ValueError
+            Another ``format``, a ``version`` above 1, or a filter whose
+            number of rows is not the number of species.
+        """
         if d.get("format") != cls.FORMAT:
             raise ValueError("not a %s document" % cls.FORMAT)
         if int(d.get("version", 0)) > cls.VERSION:
@@ -101,11 +132,38 @@ class FfcsFilter(object):
                    metadata=d.get("metadata"))
 
     def save(self, path):
+        """Write the filters to a JSON file; ``load`` reads it back.
+
+        The file holds what ``to_dict`` gives. An existing file is replaced.
+
+        Parameters
+        ----------
+        path : str
+            Name of the file to write; by convention it ends in ``.ffcs.json``.
+        """
         with open(path, "w", encoding="utf-8") as fh:
             _ffcs_json.dump(self.to_dict(), fh)
 
     @classmethod
     def load(cls, path):
+        """Read an FfcsFilter from a JSON file written by ``save``.
+
+        Parameters
+        ----------
+        path : str
+            Name of the file to read (``.ffcs.json``). For a legacy ``.jef``
+            file use ``from_legacy_jef``.
+
+        Returns
+        -------
+        FfcsFilter
+
+        Raises
+        ------
+        ValueError
+            The file is JSON, but not an FfcsFilter document (see
+            ``from_dict``).
+        """
         with open(path, encoding="utf-8") as fh:
             return cls.from_dict(_ffcs_json.load(fh))
 

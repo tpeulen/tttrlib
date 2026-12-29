@@ -58,9 +58,23 @@ void register_photon_mle_model();
  */
 class PhotonMLEResult {
 public:
+    /// @brief Gives the number of bursts of the fit (in Python also `len(result)`).
+    /// @return number of bursts; every column has one value per burst
     long long n_bursts() const { return n_bursts_; }
+    /// @brief Gives the names of all columns of the result.
+    /// @return the names of the float columns in alphabetical order, then the names
+    ///         of the integer columns in alphabetical order; in Python a tuple of str.
+    ///         `column_view(name)` gives the values of one column
     std::vector<std::string> column_names() const;
+    /// @brief Tells whether the result has a float column of this name.
+    /// @param name name of the column, for example "tau"
+    /// @return True for a float column; False for an integer column and for an
+    ///         unknown name
     bool has_column(const std::string &name) const;
+    /// @brief Tells whether the result has an integer column of this name.
+    /// @param name name of the column, for example "n_photons"
+    /// @return True for an integer column; False for a float column and for an
+    ///         unknown name
     bool has_index_column(const std::string &name) const;
     /*! Zero-copy view of a float column (`std::invalid_argument` if unknown). */
     void column(const std::string &name, double **view, int *n);
@@ -226,6 +240,25 @@ public:
     double fit23_objective(const std::vector<double> &params, int *micro, int n_micro,
                           signed char *pol, int n_pol) const;
 
+    /// @brief Gives the log likelihood of the photons of one burst for given model parameters.
+    ///
+    /// It is the sum of `photon_log_prob` over the photons inside the fit windows;
+    /// photons outside the windows and photons with a detector code other than 0, 1
+    /// or 2 are left out. Nothing is fitted.
+    /// @param params [tau, gamma, r0, rho] and, optional, sigma as fifth value
+    ///        (default 0): lifetime (nanoseconds), fraction of background, fundamental
+    ///        anisotropy, rotational correlation time (nanoseconds), fraction of
+    ///        scattered light. Fewer than 4 values raise an error
+    /// @param micro micro time of every photon (raw TAC channels; `binning` of them
+    ///        make one IRF bin); in Python one numpy array of int32
+    /// @param n_micro number of photons; not given in Python
+    /// @param pol detector of every photon: 0 VV, 1 VH, 2 not known (scored with the
+    ///        sum of VV and VH); in Python one numpy array of int8 as long as `micro`,
+    ///        another length raises an error
+    /// @param n_pol length of `pol`; not given in Python
+    /// @param exact True (default): the model is computed in closed form; False: it
+    ///        is read from the table of the detector, which is faster and approximate
+    /// @return the log likelihood (natural logarithm); 0 when no photon is inside the windows
     double log_likelihood(const std::vector<double> &params, int *micro, int n_micro,
                           signed char *pol, int n_pol, bool exact = true) const;
 

@@ -272,6 +272,15 @@ class StorePath:
         return _ds_resolve_parts(self._base, self._parts)
 
     def exists(self):
+        """Tell whether the path names a column or a group of the store.
+
+        Returns
+        -------
+        bool
+            True if ``resolve()`` finds a column or a group, and for the
+            path to the store itself; False if a group on the way or the
+            last name is missing. No error is raised.
+        """
         try:
             self.resolve()
         except KeyError:
