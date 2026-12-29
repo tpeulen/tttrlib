@@ -5,3 +5,6 @@ logs/
 results/
 # raw per-burst arrays; the scripts write them again
 photon_mle/measurements/*.npz
+# built from bench_linalg.cpp and bench_mat.cpp
+/bench_linalg
+/bench_mat

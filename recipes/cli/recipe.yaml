@@ -64,13 +64,37 @@ about:
     against, so installing this package makes `tttr` and `libtttrlib` available
     in the environment without the Python bindings.
   license: BSD-3-Clause
-  # tttrlib is BSD-3-Clause; the Photonscore .photons reader is a modified port of
-  # Apache-2.0 and MIT code (NOTICE, licenses/).
+  # tttrlib is BSD-3-Clause. NOTICE names the third-party code that is compiled in
+  # or ported; every file of licenses/ is listed, as the wheel carries them all.
   license_file:
     - LICENSE.txt
     - NOTICE
     - licenses/Apache-2.0.txt
     - licenses/photonsfile-MIT.txt
+    - licenses/BSL-1.0.txt
+    - licenses/HDF5-BSD-3-Clause.txt
+    - licenses/Simd-MIT.txt
+    - licenses/brotli-MIT.txt
+    - licenses/cxxopts-MIT.txt
+    - licenses/doxy2swig-BSD-2-Clause.txt
+    - licenses/libaec-BSD-2-Clause.txt
+    - licenses/libdivsufsort-lite-MIT.txt
+    - licenses/libgomp-GCC-exception-3.1.txt
+    - licenses/libgomp-GPL-3.0-or-later.txt
+    - licenses/libtiff-libtiff.txt
+    - licenses/llvm-openmp-Apache-2.0-WITH-LLVM-exception.txt
+    - licenses/lz4-BSD-2-Clause.txt
+    - licenses/miniz-MIT.txt
+    - licenses/mt19937ar-BSD-3-Clause.txt
+    - licenses/nlohmann_json-MIT.txt
+    - licenses/numpy-BSD-3-Clause.txt
+    - licenses/pocketfft-BSD-3-Clause.txt
+    - licenses/ptolib-MIT.txt
+    - licenses/scikit-image-BSD-3-Clause.txt
+    - licenses/scipy-BSD-3-Clause.txt
+    - licenses/xxHash-BSD-2-Clause.txt
+    - licenses/zlib-Zlib.txt
+    - licenses/zstd-BSD-3-Clause.txt
   repository: https://github.com/fluorescence-tools/tttrlib
 
 extra:
