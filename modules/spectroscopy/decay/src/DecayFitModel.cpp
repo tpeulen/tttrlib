@@ -226,8 +226,8 @@ std::vector<double> fit_batch(
                                       : x0.data();
             std::copy(start, start + n_par, x.begin());
 
-            objective[row] = model.fit(x.data(), constraints, local,
-                                       n_res > 0 ? res.data() : nullptr);
+            objective[row] = fit_with_priors(model, x.data(), constraints, local,
+                                             n_res > 0 ? res.data() : nullptr);
 
             // The fitted parameters are the point of the batch, so they travel
             // back per row alongside the results rather than being discarded
@@ -428,6 +428,34 @@ DecayFitLinkedOutcome fit_linked(
         out.objective += out.row_objective[row];
     }
     return out;
+}
+
+
+double fit_with_priors(const DecayFitModel &model,
+                       double *x,
+                       const DecayFitConstraints &constraints,
+                       DecayFitProblem &problem,
+                       double *results) {
+    const int n_par = model.n_parameters(problem);
+    // A prior counts when its parameter is searched and its density is not flat.
+    bool informative = false;
+    for (int i = 0; i < n_par && !informative; ++i) {
+        const auto prior = constraints.prior(i);
+        informative = prior && !constraints.is_fixed(i) && std::string(prior->kind()) != "uniform";
+    }
+    if (!informative) return model.fit(x, constraints, problem, results);
+
+    // The model's own fit first: the maximum of the likelihood inside the supports, with the
+    // search that this model is good at. It is the start of the search for the posterior.
+    model.fit(x, constraints, problem, results);
+    const std::vector<double> start(x, x + n_par);
+    const DecayFitLinkedOutcome joint = fit_linked(
+        model, problem, problem.data, 1, problem.total_size(), start, constraints, 0);
+    std::copy(joint.parameters.begin(), joint.parameters.begin() + n_par, x);
+
+    // Results and model curve at these parameters: everything is held, nothing is searched.
+    const DecayFitConstraints all_held(std::vector<int>(static_cast<std::size_t>(n_par), -1));
+    return model.fit(x, all_held, problem, results);
 }
 
 

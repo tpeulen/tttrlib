@@ -171,6 +171,11 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: `DecayFit2.fit` and `fit_many` use the shape of a prior.** A prior was a pair of limits for them and
+  nothing else. With a prior other than `uniform` on a free parameter the result is the maximum of `lnprob` now, as
+  in `fit_linked`: 1.622 ns in the example of the entry below, where they returned 1.968 ns. The reported 2I* is
+  that of the returned parameters. A uniform prior, a prior on a held parameter and a fit without a prior give the
+  results of before.
 - **Fixed: a prior in `DecayFit2.fit_linked` weighs what it weighs in `lnprob`.** The search added -2 ln(prior) to
   scores that are per channel, so a prior counted 2W times too much for W channels (4W in `fit26`). With 400 photons
   in 2 x 128 channels and a prior normal(1.5 ns, 0.05 ns) on the lifetime, `fit_linked` returned 1.501 ns; the

@@ -530,7 +530,6 @@ Known limits
 * ``fit26``: :math:`x_1` is searched also when its code is ``-1``. ``fit`` scales both
   patterns to the sum 1; ``evaluate``, ``lnprob`` and ``model_curve`` take them as given.
   Hand over patterns with the sum 1.
-* Priors: ``fit`` and ``fit_many`` use the limits of a prior, not its shape.
 * If the time axis is longer than the period and no photon lies after the first period,
   the channels after it are left out. The background pattern is cut there and not scaled.
   Hand over a pattern that is 0 after the first period and sums to 1 within it. With a
@@ -575,8 +574,9 @@ If you know a parameter roughly, give it a prior instead of fixing it:
 Kinds: ``uniform`` (limits), ``normal``, ``truncated_normal``, ``half_normal``,
 ``lognormal``, ``exponential``, ``gamma``, ``beta`` and ``product``.
 
-A prior counts in ``lnprob`` and in ``fit_linked``. ``fit`` and ``fit_many`` take only
-its limits, as limits of the parameters they search (`Known limits`_).
+A prior counts in ``lnprob``, ``fit``, ``fit_many`` and ``fit_linked``: with a prior on a
+free parameter the fits return the parameters with the largest ``lnprob``. A ``uniform``
+prior is a pair of limits. A prior on a held parameter changes no result.
 
 Many decays
 -----------

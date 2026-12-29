@@ -81,6 +81,7 @@ using json = nlohmann::json;
 %ignore register_decay_fit;
 %ignore DecayFitModel;
 %ignore fit_batch;
+%ignore fit_with_priors;
 %ignore DecayFitLinkMap;
 
 %feature("docstring") DecayFitProblem::get_json "

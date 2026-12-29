@@ -17,7 +17,6 @@ build of the branch `r26-docs`. The manual describes these faults where a user m
 | where | what happens | seen |
 |---|---|---|
 | `DecayStatistics.cpp:184` (with `:106-110`) | the reported P+2S 2I* is lowered by 2·Z_i/W for every channel with photons in one detector only | −0.055 at 3000 photons (69 of 256 channels); the lifetime that fit25 chooses is not affected |
-| `DecayFitModelMle.cpp:148` | `fit` and `fit_many` use a prior only as bounds | a normal(1.0, 0.01) prior left τ at 1.98873 |
 | `DecayFit26.cpp:131`, `:116`, `:52` | fit26 ignores `fixed`; `fit` normalises the patterns, `evaluate`/`lnprob`/`model_curve` do not | x1 held at 0.9 returns 0.303; lnprob −1508.5 against −1033.8 |
 | `DecayFit24.cpp:35`, `:47`, `:152` | γ + A2 > 0.999 sets γ = 0.999, also when held; γ never reaches `fit_corrections`, so r_scatter equals r_experimental and the soft-BIFL flag does nothing | results bit-identical with the flag on and off |
 | `FirstPeriod.h:76` | the background pattern is cut to one period without scaling | axis 256, period 128 channels: γ went to 0, τ 2.156 ± 0.043 for 1.997 ns |

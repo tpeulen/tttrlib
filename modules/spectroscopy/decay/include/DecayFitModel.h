@@ -555,6 +555,25 @@ std::vector<int> decay_fit_default_links(const std::string &name, int n = 0);
 
 
 /*!
+ * \brief Fit one decay: with a prior on a searched parameter, the maximum of the posterior.
+ *
+ * A uniform prior is a bound, and `DecayFitModel::fit` keeps the search inside it. Any other
+ * prior on a parameter that is searched has a density that changes with the value, so the
+ * best parameters are those where log likelihood plus log prior is largest: the search
+ * continues from the result of `DecayFitModel::fit` with the objective of `fit_linked` for
+ * one row. Without such a prior this is `model.fit`.
+ *
+ * \param x        start values in, fitted parameters out, `n_parameters` long.
+ * \param results  `n_results` long, or null.
+ * \return the objective of the model at the parameters returned (without the prior).
+ */
+double fit_with_priors(const DecayFitModel &model,
+                       double *x,
+                       const DecayFitConstraints &constraints,
+                       DecayFitProblem &problem,
+                       double *results);
+
+/*!
  * \brief Fit many measurements with one model.
  *
  * Replaces the per-model `fit_matrix` / `fit_many` / `fit_map` copies with a
@@ -791,6 +810,8 @@ public:
     /*!
      * \brief Optimise from \p parameters.
      *
+     * A uniform prior bounds its parameter. With any other prior on a searched parameter
+     * the result is the maximum of the posterior (see ::fit_with_priors).
      * `problem.model` is left evaluated at the optimum.
      */
     DecayFitOutcome fit(const std::vector<double> &parameters,
@@ -800,8 +821,8 @@ public:
         out.parameters = parameters;
         out.parameters.resize(static_cast<std::size_t>(model_->n_parameters(problem)), 0.0);
         out.results.assign(static_cast<std::size_t>(model_->n_results(problem)), 0.0);
-        out.objective = model_->fit(out.parameters.data(), constraints, problem,
-                                    out.results.data());
+        out.objective = fit_with_priors(*model_, out.parameters.data(), constraints, problem,
+                                        out.results.data());
         return out;
     }
 
