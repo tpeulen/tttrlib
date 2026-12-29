@@ -113,58 +113,89 @@ static std::pair<int, int> find_clsm_start_stop(
 
 
 
+/// @brief The settings that tell a CLSMImage where frames, lines and pixels are in the records of a TTTR object.
+///
+/// A scanning microscope writes marker records at the start of a frame and at the start and the
+/// stop of a line. The settings name these markers, the size of the image and the reading routine
+/// of the microscope. Make one with
+/// CLSMSettings(marker_frame_start=[4], marker_line_start=1, marker_line_stop=2, ...); every field
+/// can be read and set afterwards. In Python, CLSMImage(tttr, marker_frame_start=..., ...) takes
+/// the same names as keyword arguments and makes the settings itself.
+/// CLSMImage.get_settings() gives the settings an image works with: what was left open is filled
+/// in from the file header, and a reading routine other than CLSM_DEFAULT sets its own markers.
+/// CLSMImage.classify_records(tttr, settings) uses the settings to tell photons from markers.
 class CLSMSettings {
     friend class CLSMImage;
 
 public:
-    /// Skip events before the first frame marker?
+    /// If true, the records before the first frame marker belong to no frame. If false, they
+    /// form a frame, which stays in the image only when it has the full number of lines.
+    /// Default: false.
     bool skip_before_first_frame_marker = false;
 
-    /// Skip events after the last frame marker?
+    /// If true, the records after the last frame marker belong to no frame. If false, they
+    /// form the last frame, which stays in the image only when it has the full number of lines.
+    /// Default: false.
     bool skip_after_last_frame_marker  = false;
 
-    /// Which reading routine to use (e.g. CLSM_SP5, CLSM_SP8, or CLSM_DEFAULT)
+    /// The reading routine of the microscope: CLSM_DEFAULT (0), CLSM_SP5 (1, Leica SP5),
+    /// CLSM_SP8 (2, Leica SP8) or CLSM_BH_SPC130 (3, Becker & Hickl SPC-130). With CLSM_SP5,
+    /// CLSM_SP8 and CLSM_BH_SPC130 the image sets the marker fields itself and does not use the
+    /// values given here. Default: CLSM_DEFAULT.
     int reading_routine = CLSM_DEFAULT;
 
-    /// Marker for a line start (routing channel or micro‐time channel)
+    /// Marker number of a line start: the routing channel of the marker record (with CLSM_SP8
+    /// its micro time). Default: 3.
     int marker_line_start = 0;
 
-    /// Marker for a line stop (routing channel or micro‐time channel)
+    /// Marker number of a line stop: the routing channel of the marker record (with CLSM_SP8
+    /// its micro time). With 255 (CLSM_MARKER_NO_STOP) or the number of the line start, a line
+    /// ends where the next line starts. With a negative number, a line ends after the line
+    /// duration of the file header. Default: 2.
     int marker_line_stop = 0;
 
-    /// Vector of TTTR indices that mark the start of each frame
+    /// Marker numbers that start a frame: routing channels of marker records (with CLSM_SP8
+    /// their micro times). With an empty list all records form one frame. Default: [1].
     std::vector<int> marker_frame_start = {};
 
-    /// The event type to interpret as a “marker” for frame/line
+    /// Event type of the marker records. With CLSM_SP8 it is the routing channel that carries
+    /// the markers (15). Default: 1.
     int marker_event_type = 0;
 
-    /// Number of pixels per line. If 0, it will be auto‐determined from the first frame.
+    /// Number of pixels in a line (pixels). 0 means: take the image size from the file header
+    /// (with CLSM_BH_SPC130 else from the pixel markers of the first line). If nothing gives
+    /// it, the lines have no pixels. Default: 0.
     int n_pixel_per_line = 0;
 
-    /// Number of lines per frame. If -1, auto‐detect based on first frame.
+    /// Number of lines in a frame (lines). 0 or a negative number means: use the line count
+    /// that most frames have. When the image size is taken from the file header
+    /// (n_pixel_per_line is 0), the header sets this field too. Frames with another line count
+    /// are left out; if no frame has the count, the frames with the most lines stay.
+    /// Default: -1.
     int n_lines = 0;
 
-    /*** Bidirectional‐scan flag ***/
-    ///
-    /// If true, every odd‐indexed line was scanned in reverse direction.
-    /// After filling pixels, call CLSMImage::handleBidirectionalScanning() to flip them.
+    /// If true, every second line (line 1, 3, 5, ... counted from 0) was scanned backwards:
+    /// filling the image puts the photons of these lines into the pixels in reverse order.
+    /// When the image size comes from the file header, the header also sets this field.
+    /// Default: false.
     bool bidirectional_scan = false;
 
-    /// When true, split frames into separate channel groups using channel-flip markers.
-    /// When false (default), keep a flat single-channel view regardless of flips.
+    /// If true, filling the image with more than one routing channel repeats the frames once
+    /// per channel, and each block of frames holds the photons of one channel. If false, the
+    /// photons of all chosen channels go into the same frames. Default: false.
     bool split_by_channel = false;
 
-    /// If true, use markers to determine pixel edges (Becker & Hickl mode).
+    /// If true, pixel marker records set the pixel edges in a line (Becker & Hickl pixel
+    /// clock). If false, a line is cut into pixels of equal duration. Default: false.
     bool use_pixel_markers = false;
 
-    /// The routing channel of the pixel markers (Becker & Hickl mode).
+    /// Routing channel of the pixel marker records; used when use_pixel_markers is true.
+    /// Default: 1.
     int marker_pixel = 1;
 
-    /// If false, skip eager allocation of the per-pixel photon-index containers
-    /// during construction. The frame/line structure is still built, so the
-    /// single-pass "virtual fill" intensity path (get_intensity_masked) works
-    /// and is faster, but fill()/pixel access is not available until pixels are
-    /// materialized. Default true keeps the classic behaviour.
+    /// If true, the image makes its pixels (the containers for the photons of each pixel) when
+    /// it is built. If false, only frames and lines are made: get_intensity_masked works and is
+    /// faster, but fill() and access to pixels need the pixels first. Default: true.
     bool build_pixels = true;
 
 public:
@@ -339,6 +370,18 @@ struct CLSMImageInfo {
 };
 
 
+/// @brief An image of a laser scanning microscope made from TTTR data: frames of lines of pixels, every pixel with the indices of its photons.
+///
+/// `image = tttrlib.CLSMImage(tttr, channels=[0, 1])` takes the scan settings (markers,
+/// pixels per line) from the header of the file, builds frames and lines from the markers
+/// and puts the photons of the routing channels into the pixels; without `channels` all
+/// used channels are taken. `micro_time_ranges=[(start, stop)]` keeps the photons with
+/// start <= micro time <= stop (micro time channels; both ends belong to the range).
+/// `split_by_channel=True` makes one block of frames per channel.
+///
+/// First calls: `image.intensity` (counts; frames x lines x pixels), `image.shape`,
+/// `image.get_mean_lifetime(tttr)`, `image.get_phasor(tttr)`,
+/// `image.get_fluorescence_decay(tttr)`. `image[i]` is a CLSMFrame.
 class CLSMImage {
 
     friend class CLSMFrame;
@@ -632,14 +675,31 @@ public:
         int* n_photons
     );
 
+    /// @brief Gives the TTTR object that the image keeps.
+    ///
+    /// It is the object the image was made from, or the one given to `set_tttr`.
+    /// `fill` and `get_intensity_masked` use it when they get no TTTR object.
+    /// @return the TTTR object; None if the image has none
     std::shared_ptr<TTTR> get_tttr(){
         return tttr;
     }
 
+    /// @brief Sets the TTTR object that the image keeps.
+    ///
+    /// Frames, lines and the photons in the pixels stay as they are; call `fill` to
+    /// put the photons of the given object into the pixels. The photon indices of the
+    /// image are only right for data with the same events in the same order.
+    /// @param v TTTR object that the image uses from this call on
     void set_tttr(std::shared_ptr<TTTR> v){
         tttr = v;
     }
 
+    /// @brief Gives the scan settings the image was made with.
+    ///
+    /// They hold the reading routine, the marker numbers of frame start, line start
+    /// and line stop, the number of pixels per line and the switches given to the
+    /// constructor, as the image resolved them from the header and the arguments.
+    /// @return the CLSMSettings of the image (read only; it belongs to the image)
     const CLSMSettings* get_settings(){
         return &settings;
     }
@@ -1232,6 +1292,13 @@ public:
         return static_cast<int>(n_channels);
     }
 
+    /// @brief Gives the number of frames of one channel block.
+    ///
+    /// An image that is split by channel holds one block of frames per channel, in
+    /// the order of the channels given to the constructor.
+    /// @param ch number of the block, counted from 0 (not the routing channel number)
+    /// @return number of frames of the block; 0 if there is no such block. For an
+    ///         image that is not split: the number of all frames, for every ch
     int get_channel_frame_count(int ch) const {
         if (n_channels <= 1) return static_cast<int>(n_frames);
         if (ch < 0 || static_cast<size_t>(ch) >= channel_counts.size()) return 0;
@@ -1271,6 +1338,14 @@ public:
     }
 
     // Channel+frame accessor
+    /// @brief Gives one frame of one channel block.
+    ///
+    /// For an image that is not split by channel, ch is not used and frame counts
+    /// over all frames. The frame belongs to the image.
+    /// @param ch number of the channel block, counted from 0 (not the routing channel number)
+    /// @param frame number of the frame in the block, counted from 0; negative numbers
+    ///        do not count from the end
+    /// @return the CLSMFrame; None if ch or frame is out of range
     CLSMFrame* get_frame_for_channel(int ch, int frame) {
         materialize_pixel_handles();
         if (n_channels <= 1) {
