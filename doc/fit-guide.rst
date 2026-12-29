@@ -525,8 +525,6 @@ Known limits
   channel lowers it by :math:`2 Z_i / W`. For 3000 photons in 2 x 256 channels it was -0.05
   where the formula above gives 1.30. The value is the same for the four lifetimes of
   ``fit25``, so the choice is not affected.
-* ``fit24``: when :math:`\gamma + A_2` is above 0.999, :math:`\gamma` is set to 0.999, also
-  when it is held.
 * If the time axis is longer than the period and no photon lies after the first period,
   the channels after it are left out. The background pattern is cut there and not scaled.
   Hand over a pattern that is 0 after the first period and sums to 1 within it. With a
