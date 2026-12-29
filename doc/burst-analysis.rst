@@ -25,7 +25,7 @@ of photons. The burst search finds them.
 
 ``m / T`` is the count rate a burst must exceed, here 20 kHz. Set it to a few times the
 background rate and well below the rate of a molecule in the focus. ``L`` sets the smallest
-burst.
+burst. The exact rule of every search is in :ref:`burst_what_is_computed`.
 
 What to do next:
 
@@ -155,15 +155,47 @@ background, and ``significance_mode`` selects how:
        the case here. Li & Ma (1983), *ApJ* **272**, 317, eq. 17,
        :doi:`10.1086/161295`.
 
-With the default ``delta``, the choice matters more for ``maxtree`` than it used
-to: Li & Ma reaches purity 0.994 against the Gaussian form's 0.964 on the
-simulated benchmark, for about 0.02 less completeness.
+With the default ``delta`` the choice matters for ``maxtree``: Li & Ma reaches
+purity 0.994 against the Gaussian form's 0.964 on the simulated benchmark, for
+about 0.02 less completeness.
+
+With :math:`k` photons in the candidate and :math:`\mu` photons expected from the
+background in the same time, the three statistics are:
+
+* ``0``: :math:`S = (k - \mu) / \sqrt{\mu}`.
+* ``1``: the probability :math:`p = \sum_{j \ge k} e^{-\mu} \mu^j / j!` of
+  :math:`k` or more background photons, given as the :math:`S` of a normal
+  distribution with the same one-sided tail, :math:`p = \tfrac{1}{2}\,
+  \mathrm{erfc}(S / \sqrt{2})`. For :math:`k \le \mu` it is the value of ``0``.
+* ``2``: equation 17 of Li & Ma (1983),
+
+  .. math::
+
+     S = \sqrt{2} \left\{ N_\mathrm{on} \ln\left[ \frac{1 + \alpha}{\alpha}
+         \frac{N_\mathrm{on}}{N_\mathrm{on} + N_\mathrm{off}} \right]
+         + N_\mathrm{off} \ln\left[ (1 + \alpha)
+         \frac{N_\mathrm{off}}{N_\mathrm{on} + N_\mathrm{off}} \right] \right\}^{1/2} ,
+
+  with :math:`N_\mathrm{on} = k`, the :math:`N_\mathrm{off}` background photons of a
+  time :math:`t_\mathrm{off}` (s) and :math:`\alpha = t_\mathrm{on} / t_\mathrm{off}`,
+  where :math:`t_\mathrm{on}` is the duration of the candidate (s). :math:`S` is
+  negative when :math:`N_\mathrm{on} < \alpha N_\mathrm{off}`. ``bayesian_blocks``
+  counts :math:`N_\mathrm{off}` and :math:`t_\mathrm{off}` in the two blocks that
+  flank the region. ``maxtree`` has no counted background: it sets
+  :math:`t_\mathrm{off}` to ``background_window`` (or to ``background_off_ratio``
+  times :math:`t_\mathrm{on}` when that is set) and :math:`N_\mathrm{off}` to the
+  background rate times :math:`t_\mathrm{off}`.
 
 Both searches also accept ``max_false_alarm_rate``, which replaces the sigma
 threshold with a post-trials one expressed in expected spurious bursts per
 second. Unlike a bare sigma, one such setting means the same thing on a 10 s and
 a 1 h acquisition. The trials correction is approximate — verify it against a
 background-only measurement before relying on the absolute number.
+
+For a rate :math:`f` (1/s), a measurement of :math:`T_\mathrm{acq}` (s) and
+:math:`N` photons the threshold is the :math:`S` with the tail probability
+:math:`p = f \, T_\mathrm{acq} \, m / N`: the stream counts as :math:`N / m`
+independent trials.
 
 Cost
 ~~~~
@@ -214,6 +246,264 @@ completeness. Lowering it below ~2 is counterproductive — the trigger then fir
 on so much background that, once regions are padded and merged, the segmentation
 covers essentially the whole stream and the trigger stops filtering anything.
 
+.. _burst_what_is_computed:
+
+What the searches compute
+-------------------------
+
+:math:`t_i` is the macro time of photon :math:`i` (clock ticks) and :math:`\delta` the
+macro-time resolution (s). Every search returns pairs ``[first, last]`` of photon
+indices, both inclusive.
+
+``burst_search(L, m, T, mode, alpha, beta)`` has five numbers for all searches, so each
+search reads them in its own way. ``burst_search_by_name`` and the methods
+``burst_search_<mode>`` take every parameter by its name, and
+``burst_search_defaults(mode)`` returns the defaults.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 78
+
+   * - ``mode``
+     - What ``burst_search`` passes on
+   * - ``sliding_window``
+     - ``L``, ``m``, ``T`` (s)
+   * - ``lee``
+     - ``L``, ``m``, ``T`` as ``threshold`` (s), ``alpha`` as ``s0`` (s), ``beta`` as
+       ``plus_minus``
+   * - ``cusum_sprt``
+     - ``L`` as ``min_photons``, ``m`` as ``background_cps`` (Hz), ``T`` as
+       ``signal_to_background_ratio``, ``alpha``, ``beta``
+   * - ``kalman``, ``bocpd``
+     - ``L``, and ``T`` as the bin width ``dt`` (s) when it is positive
+   * - ``maxtree``
+     - ``L``, ``m``, and ``T`` as ``background_window`` (s) when it is positive
+   * - ``bayesian_blocks``
+     - ``L``, ``m``, and ``T`` as ``p0`` when it is positive
+   * - ``coincident``
+     - Raises an error: call ``burst_search_coincident``
+
+Where ``T`` is not positive, and for every parameter that ``burst_search`` cannot pass,
+the default holds. A ``mode`` that is not in the list runs ``sliding_window``.
+
+``sliding_window``
+~~~~~~~~~~~~~~~~~~
+
+Window :math:`i` is the :math:`m` photons :math:`i \ldots i + m - 1`. It fires when
+
+.. math::
+
+   t_{i+m-1} - t_i \le \lfloor T / \delta \rfloor .
+
+A run of firing windows :math:`a \ldots b` gives the burst ``[a, b + m - 1]``. It is kept
+when it has at least :math:`L` photons.
+
+.. code-block:: python
+
+   import numpy as np
+
+   t = data.macro_times.astype(np.int64)
+   m, L = 10, 30
+   ticks = int(0.5e-3 / data.header.macro_time_resolution)
+   fires = t[m - 1:] - t[:len(t) - m + 1] <= ticks        # window i: photons i .. i+m-1
+   edges = np.flatnonzero(np.diff(np.concatenate(([0], fires, [0]))))
+   first, last = edges[0::2], edges[1::2] - 1 + m - 1     # runs of firing windows
+   keep = last - first + 1 >= L
+   bool(np.array_equal(np.stack([first[keep], last[keep]], axis=1), bursts))    # True
+
+The :math:`m` photons of a window have :math:`m - 1` gaps. So between the first and the
+last photon of a firing window the mean rate is at least :math:`(m - 1) / T`, 18 kHz
+in the example. :math:`m / T` counts :math:`m` photons in the time :math:`T`.
+
+This is the search of Eggeling et al. (1998) and Fries et al. (1998) in the form of
+FRETBursts (Ingargiola et al. 2016): :math:`m` consecutive photons within :math:`T`, the
+threshold named :math:`m / T`, and bursts below :math:`L` photons discarded. Bursts are
+not fused. When one window between two firing windows fails, two bursts follow each
+other and share up to :math:`m - 2` photons; 15 pairs of the 142 bursts of the example
+do. ``BurstFilter.merge_bursts`` joins them.
+
+``lee``
+~~~~~~~
+
+:math:`\Delta_i = (t_{i+1} - t_i)\,\delta` is the time between the photons :math:`i` and
+:math:`i + 1` (s). :math:`\mu_i` and :math:`\sigma_i^2` are the mean and the variance of
+the :math:`2m + 1` values :math:`\Delta_{i-m} \ldots \Delta_{i+m}`; beyond the ends of the
+stream the first or the last value is repeated. The filter of Lee (1980) gives
+
+.. math::
+
+   f_i = \mu_i + \frac{\sigma_i^2}{\sigma_i^2 + s_0^2} \, (\Delta_i - \mu_i) .
+
+A run :math:`f_a \ldots f_{b-1}` below ``threshold`` (s) is the photons :math:`a \ldots b`.
+It is kept when it has at least :math:`L` photons. With :math:`p` = ``plus_minus`` the
+search returns ``[a - p + 1, b + p + 1]``, limited to the stream.
+
+``cusum_sprt``
+~~~~~~~~~~~~~~
+
+Two rates are compared: the background :math:`I_B` (``background_cps``, Hz) and the burst
+:math:`I_1 = \rho\, I_B`, with :math:`\rho` = ``signal_to_background_ratio``. With
+``background_cps=0`` :math:`I_B` is the median rate of consecutive groups of 100 photons.
+With ``signal_to_background_ratio=0`` the burst rate is :math:`I_1 = I_0 / e^2 + I_B`,
+where :math:`I_0` is the highest rate of consecutive groups of 30 photons.
+:math:`\Delta_j` is the time before photon :math:`j` (s).
+
+A burst starts where the cumulative sum of Page (1954) reaches :math:`h`:
+
+.. math::
+
+   S_j = \max\left(0,\; S_{j-1} + \ln\frac{I_1}{I_B} - (I_1 - I_B)\,\Delta_j\right) \ge h,
+   \qquad
+   h = -\ln\left[\frac{\alpha}{3}\,\frac{\ln(1/\alpha)}{(D + 1)^2}\right],
+   \quad D = \ln\frac{I_1}{I_B} - \frac{I_1 - I_B}{I_1} .
+
+From there the sequential test of Wald (1945) adds up the times of :math:`n` photons.
+It decides for the burst, and starts again, when
+
+.. math::
+
+   \sum \Delta_j \le \frac{n \ln(I_1 / I_B) - \ln A}{I_1 - I_B},
+   \qquad A = \frac{1 - \beta}{\alpha},
+
+and for the background when
+
+.. math::
+
+   \sum \Delta_j > \frac{n \ln(I_1 / I_B) - \ln B}{I_1 - I_B},
+   \qquad B = \frac{\beta}{1 - \alpha} .
+
+:math:`\alpha` is the probability to take background for a burst and :math:`\beta` the
+probability to take a burst for background. After the decision for the background the
+cumulative sum runs on to the start of the next burst. The end of the burst is where a
+cumulative sum that runs backwards from :math:`\mathrm{round}(\ln(1/\alpha) / D)` photons
+before that start reaches :math:`h`. The burst is kept when it has at least
+``min_photons`` photons.
+
+A burst is returned when the start of the next one is found. In the example file
+with the defaults that start lies 8 to 750 photons after the burst, 36 in the median.
+A burst at the very end of a stream is not returned. The method follows Zhang & Yang
+(2005).
+
+``kalman``
+~~~~~~~~~~
+
+The photons are counted in bins of the width ``dt`` (s), :math:`c_b` in bin :math:`b`.
+The filter of Kalman (1960) follows the count rate :math:`x` (Hz) and its variance
+:math:`P` (Hz²). For every bin:
+
+.. math::
+
+   P^- = P + q, \qquad \nu = \frac{c_b}{dt} - x, \qquad
+   S = P^- + r_\mathrm{scale}\,\frac{x}{dt}, \qquad z_b = \frac{|\nu|}{\sqrt{S}},
+
+.. math::
+
+   K = \frac{P^-}{S}, \qquad x \leftarrow x + K \nu, \qquad P \leftarrow (1 - K)\,P^- .
+
+``q`` (Hz²) is the variance that the rate may gain from one bin to the next.
+:math:`x / dt` is the variance of :math:`c_b / dt` for a Poisson count, so
+``r_scale=1`` is shot noise. The filter starts with :math:`x = 0` and
+:math:`P = 10^6` Hz². Bins with :math:`z_b` above ``z_thresh`` are marked, for a rise
+and for a drop of the rate. At least ``min_len`` marked bins in a row count, and rows
+with at most ``merge_gap`` bins between them are joined. The burst is all photons of
+these bins, kept when it has at least :math:`L` photons. With ``per_channel=True`` and
+up to 8 detectors :math:`x` is a vector with one rate per detector, and
+:math:`z_b^2 = \nu^\mathsf{T} S^{-1} \nu`.
+
+Choose ``dt`` so that a bin of background holds several photons. The example file has
+2.5 kHz. With the defaults (``dt`` 0.1 ms, ``r_scale`` 0.1) a bin with one photon
+already has :math:`z_b` near 10; the search then returns 625 bursts with 33 % of all
+photons and a median rate of 2.5 kHz, which is the background. With ``dt=1e-3`` and
+``r_scale=1`` it returns 252 bursts with a median rate of 12 kHz.
+
+``bocpd``
+~~~~~~~~~
+
+The photons are counted in bins of the width ``dt`` (s). For every run length
+:math:`r`, the number of bins since the last change of the rate, the rate has a Gamma
+distribution with the parameters :math:`a_r` and :math:`b_r`. A run starts with
+:math:`a` = ``prior_count`` and :math:`b` = ``prior_duration`` (bins); every bin adds
+its count :math:`c` to :math:`a` and 1 to :math:`b`. The probabilities :math:`R(r)` of
+the run lengths follow Adams & MacKay (2007), with :math:`H` = ``changepoint_prob``:
+
+.. math::
+
+   R(r + 1) \propto R_\mathrm{prev}(r)\,\pi_r\,(1 - H), \qquad
+   R(0) \propto H \sum_r R_\mathrm{prev}(r)\,\pi_r, \qquad
+   \pi_r = \frac{\lambda_r^{c}\, e^{-\lambda_r}}{c!}, \quad \lambda_r = \frac{a_r}{b_r} .
+
+A bin is a changepoint when :math:`r = 0` is the most probable run length. Three things
+differ from the paper. :math:`\pi_r` is the Poisson probability at the mean rate, where
+the paper integrates over the rate. Run lengths above ``max_run`` are dropped. And the
+paper gives :math:`R(r)` but no rule for a changepoint.
+
+The search returns every stretch between two changepoints that has at least :math:`L`
+photons. These are stretches of constant rate, of background as well as of bursts: in
+the example file the defaults return 1345 stretches with 69 % of all photons and a
+median rate of 2.5 kHz. Select the bursts among them by their count rate.
+
+``maxtree``
+~~~~~~~~~~~
+
+The rate signal is :math:`s_j = \log_2[(m - 1) / \Delta_j]` with
+:math:`\Delta_j = (t_{j+m-1} - t_j)\,\delta` (s), placed at photon
+:math:`j + \lfloor (m - 1)/2 \rfloor`. The baseline is the running minimum of :math:`s`
+over ``background_window`` (s) followed by the running maximum over the same window
+(Sternberg 1983). The search works on the difference, the base-2 logarithm of rate
+over background, in ``n_levels`` steps. A node of the max-tree (Salembier et al. 1998)
+is a row of photons whose signal is at or above one level. A node with :math:`n`
+photons at the level :math:`\ell` is a candidate when
+
+* :math:`n \ge L`,
+* :math:`2^\ell`, its rate over the baseline, is at least ``min_contrast``,
+* its statistic :math:`S` for :math:`k = n` and :math:`\mu` = background rate times
+  duration is at least ``min_significance``. The background rate is the baseline,
+  raised by one factor for the whole stream so that its median is the median rate,
+* its variation :math:`q = (n' - n) / n` is at most ``max_variation``, where
+  :math:`n'` is the size of the node that encloses it ``delta`` below :math:`\ell`.
+
+Candidates are taken from the smallest :math:`q` on, and a candidate that overlaps an
+accepted one is dropped. :math:`q` follows the stability of Matas et al. (2004), here
+as the growth towards lower levels only and with a fixed limit.
+
+``bayesian_blocks``
+~~~~~~~~~~~~~~~~~~~
+
+1. The background rate :math:`r_B` (Hz) is the median rate of consecutive groups of
+   100 photons.
+2. A sliding window marks :math:`m` photons within :math:`m / (c\, r_B)` seconds, with
+   :math:`c` = ``trigger_contrast``. Each marked run gets ``pad_photons`` photons more
+   on both sides, and runs that touch are joined. A region with more than
+   ``max_region_photons`` photons is split at a wide gap.
+3. Each of these regions, with :math:`n` photons, is cut into the blocks that maximise
+   the fitness of Scargle et al. (2013, equations 19 and 21),
+
+   .. math::
+
+      \sum_k \left[ N_k \ln\frac{N_k}{T_k} - 4 + \ln\left(73.53\; p_0\; n^{-0.478}\right) \right] ,
+
+   where block :math:`k` has :math:`N_k` photons and the length :math:`T_k`. The
+   length of a block is the sum of the intervals of its photons, and the interval of
+   a photon reaches half way to each neighbour. The pruning of Killick et al. (2012)
+   keeps the search fast and exact.
+4. The first and the last block of a region give the local background. A block
+   between them with :math:`k` photons is tested against it with the statistic
+   :math:`S` and kept at ``min_significance`` or above. Kept blocks that touch are
+   joined, and the burst is returned when it has at least :math:`L` photons. A region
+   with fewer than three blocks gives no burst.
+
+``coincident``
+~~~~~~~~~~~~~~
+
+``burst_search_coincident(channel_groups, algorithm, min_groups, L, parameters)`` runs
+the search ``algorithm`` on the photons of each group of detectors. A burst found in
+one group marks all photons of the whole stream between its first and its last photon.
+Photons with at least ``min_groups`` marks are coincident (``min_groups=0``: as many
+marks as there are groups with photons). Rows of coincident photons with at least
+:math:`L` photons are returned. With two groups this is the dual-channel burst search
+of Nir et al. (2006). The marks are counted per burst: two bursts of one group that
+overlap give two marks.
+
 Filter and merge
 ----------------
 
@@ -262,6 +552,21 @@ Primary sources for the algorithms above, in the order the table introduces them
   Quantitative identification of different single molecules by selective
   time-resolved confocal fluorescence spectroscopy. *J. Phys. Chem. A* **102**,
   6601–6613. :doi:`10.1021/jp980965t`
+* Eggeling, C., Fries, J. R., Brand, L., Günther, R. & Seidel, C. A. M. (1998).
+  Monitoring conformational dynamics of a single molecule by selective
+  fluorescence spectroscopy. *Proc. Natl. Acad. Sci. USA* **95**, 1556–1561.
+  :doi:`10.1073/pnas.95.4.1556`
+* Ingargiola, A., Lerner, E., Chung, S., Weiss, S. & Michalet, X. (2016).
+  FRETBursts: an open source toolkit for analysis of freely-diffusing
+  single-molecule FRET. *PLoS ONE* **11**, e0160716.
+  :doi:`10.1371/journal.pone.0160716`
+* Nir, E., Michalet, X., Hamadani, K. M., Laurence, T. A., Neuhauser, D.,
+  Kovchegov, Y. & Weiss, S. (2006). Shot-noise limited single-molecule FRET
+  histograms: comparison between theory and experiments. *J. Phys. Chem. B*
+  **110**, 22103–22124. :doi:`10.1021/jp063483n`
+* Lee, J.-S. (1980). Digital image enhancement and noise filtering by use of
+  local statistics. *IEEE Trans. Pattern Anal. Mach. Intell.* **PAMI-2**,
+  165–168. :doi:`10.1109/TPAMI.1980.4766994`
 * Page, E. S. (1954). Continuous inspection schemes. *Biometrika* **41**,
   100–115. :doi:`10.1093/biomet/41.1-2.100`
 * Wald, A. (1945). Sequential tests of statistical hypotheses.
@@ -274,6 +579,8 @@ Primary sources for the algorithms above, in the order the table introduces them
   617–628. :doi:`10.1021/jp0467548`
 * Kalman, R. E. (1960). A new approach to linear filtering and prediction
   problems. *J. Basic Eng.* **82**, 35–45. :doi:`10.1115/1.3662552`
+* Adams, R. P. & MacKay, D. J. C. (2007). Bayesian online changepoint detection.
+  :arxiv:`0710.3742`
 * Salembier, P., Oliveras, A. & Garrido, L. (1998). Anti-extensive connected
   operators for image and sequence processing. *IEEE Trans. Image Process.*
   **7**, 555–570. :doi:`10.1109/83.663500`
