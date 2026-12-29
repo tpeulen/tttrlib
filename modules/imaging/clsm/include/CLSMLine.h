@@ -8,6 +8,13 @@
 #include "CLSMPixel.h"
 #include "TTTRSelection.h"
 
+/// @brief One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.
+///
+/// A line comes from an image: `line = image[frame_number][line_number]`. `line[i]` is a
+/// CLSMPixel and `len(line)` the number of pixels. A line is a TTTRSelection: `line.start`
+/// and `line.stop` are the first and the last event of the line, and `line.tttr_indices`
+/// gives all events between them, not only the photons that are in the pixels.
+/// `line.pixel_duration` is the duration of one pixel (macro time clock ticks).
 class CLSMLine : public TTTRSelection{
 
     friend class CLSMImage;
@@ -27,34 +34,70 @@ public:
         return pixels.size();
     }
 
+/// @brief Gives the pixels of the line, in the order of the scan.
+/// @return the list of CLSMPixel of the line. In Python it is a plain handle without
+///         list functions: use `line[i]` and `len(line)` for the pixels
     std::vector<CLSMPixel>& get_pixels(){
         return pixels;
     }
     
+/// @brief Gives the TTTR object of the line.
+///
+/// The image sets it when it builds the line. The line reads the macro times of its
+/// first and last event from it for the duration of a pixel.
+/// @return the TTTR object; None if the line has none
     std::shared_ptr<TTTR> get_tttr(){
         return _tttr;
     }
 
+/// @brief Sets the TTTR object of the line.
+///
+/// The pixels and the range of events of the line stay as they are.
+/// @param tttr TTTR object whose macro times give the duration of the line
     void set_tttr(std::shared_ptr<TTTR> tttr){
         _tttr = std::move(tttr);
     }
 
+/// @brief Sets one duration for all pixels of the line.
+///
+/// `CLSMImage.fill` uses this duration to put the photons of the line into its pixels.
+/// @param v duration of one pixel (macro time clock ticks). A negative value (the
+///        default is -1) means: the time from the first to the last event of the
+///        line, divided by the number of pixels
     void set_pixel_duration(int v){
         this->pixel_duration = v;
     }
 
+/// @brief Stores a list of pixel durations in the line.
+///
+/// With a list that is not empty, `pixel_duration` gives its first entry and
+/// `has_non_uniform_durations` is True. `CLSMImage.fill` does not read this list: to
+/// fill an image with pixels of unequal duration, give the durations to
+/// `CLSMImage.set_pixel_duration_matrix`.
+/// @param durations one duration per pixel (macro time clock ticks); an empty list
+///        removes the list
     void set_pixel_durations(const std::vector<double>& durations){
         this->pixel_durations = durations;
     }
 
+/// @brief Gives the list of pixel durations stored with `set_pixel_durations`.
+/// @return one duration per pixel (macro time clock ticks), in Python a tuple; empty
+///         if no list was set
     const std::vector<double>& get_pixel_durations() const{
         return pixel_durations;
     }
 
+/// @brief Tells whether the line has a list of pixel durations.
+/// @return True if `set_pixel_durations` stored a list that is not empty (default False)
     bool has_non_uniform_durations() const{
         return !pixel_durations.empty();
     }
 
+/// @brief Gives the running sum of the list of pixel durations.
+///
+/// Entry i is the time from the start of the line to the end of pixel i.
+/// @return one sum per pixel (macro time clock ticks), in Python a tuple; empty if
+///         no list was set with `set_pixel_durations`
     std::vector<double> get_cumulative_durations() const{
         if(pixel_durations.empty()){
             return {};
@@ -138,6 +181,15 @@ public:
         return &pixels[i_pixel];
     }
 
+/// @brief Cuts the line down to a range of its pixels.
+///
+/// The pixels pixel_start to pixel_stop - 1 stay; the others are removed with their
+/// photons. The range of events of the line does not change. pixel_start must not be
+/// above pixel_stop and pixel_stop must not be negative; the line does not check this.
+/// @param pixel_start number of the first pixel that stays, counted from 0; a
+///        negative number is taken as 0
+/// @param pixel_stop number of the first pixel that is removed again; a number above
+///        the number of pixels is taken as the number of pixels
     void crop(int pixel_start, int pixel_stop){
         pixel_stop = std::min(pixel_stop, (int) size());
         pixel_start = std::max(0, pixel_start);

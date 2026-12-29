@@ -7,6 +7,13 @@
 #include "TTTR.h"
 #include "TTTRRange.h"
 
+/// @brief One pixel of a CLSMLine: the sorted list of the indices of its photons in the TTTR data.
+///
+/// A pixel comes from an image: `pixel = image[frame_number][line_number][pixel_number]`.
+/// `pixel.tttr_indices` (also `get_tttr_indices()`) gives the photon indices as a numpy
+/// array and `pixel.size()` the number of photons. `get_mean_microtime(tttr)`,
+/// `get_microtime_histogram(tttr, ...)` and `get_mean_lifetime(tttr)` work on these photons.
+/// The list is empty before the image is filled.
 class CLSMPixel : public TTTRRange{
     // Inherit directly from TTTRRange, not TTTRSelection
     // Pixels don't need selection flags (always dense, never inverted)
@@ -26,7 +33,11 @@ public:
     CLSMPixel& operator=(const CLSMPixel& other) = default;
     
     // Pixels are always dense (no need for flag)
+    /// @brief Tells that a pixel stores a list of photon indices and not a range.
+    /// @return always True
     bool is_dense() const { return true; }
+    /// @brief Tells that the list of a pixel is the photons of the pixel and not their complement.
+    /// @return always False
     bool is_inverted() const { return false; }
 
     /*!

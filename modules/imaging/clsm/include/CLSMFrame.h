@@ -10,6 +10,13 @@
 #include "TTTRSelection.h"
 
 
+/// @brief One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR data.
+///
+/// A frame comes from an image: `frame = image[i]`. `frame[j]` is a CLSMLine,
+/// `len(frame)` the number of lines, `frame.intensity` the counts per pixel (numpy
+/// array lines x pixels) and `frame.shape` the pair (lines, pixels). A frame is a
+/// TTTRSelection: `frame.start` and `frame.stop` are its first and its last event.
+/// `frame.copy()` gives a frame that does not belong to the image.
 class CLSMFrame: public TTTRSelection{
 
     friend class CLSMImage;
@@ -34,10 +41,18 @@ public:
         return lines;
     }
     
+    /// @brief Gives the TTTR object of the frame.
+    ///
+    /// The image sets it when it builds the frame.
+    /// @return the TTTR object; None if the frame has none
     std::shared_ptr<TTTR> get_tttr(){
         return _tttr_shared;
     }
 
+    /// @brief Sets the TTTR object of the frame and of all its lines.
+    ///
+    /// Lines, pixels and the range of events of the frame stay as they are.
+    /// @param tttr TTTR object that the frame and its lines use from this call on
     void set_tttr(std::shared_ptr<TTTR> tttr){
         _tttr_shared = tttr;
         _tttr = tttr.get();
