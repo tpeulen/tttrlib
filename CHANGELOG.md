@@ -120,6 +120,11 @@ by what a user notices, not by time.
 - **Changed: the source package (`.tar.gz`) holds what a build needs**, 5 MB in place of 245 MB, which PyPI does not
   take. The Python tests with their reference data, the examples and the sources of the manual are in the repository.
   A wheel built from the unpacked package has the same files as one built from the repository.
+- **Changed: `help()` describes 1905 of the 2238 public classes, functions and methods** of the Python module (428
+  before): what the call does, in most cases with its arguments, their units and what is returned. The 333 names
+  without a text are listed in `doc/api-docstrings-baseline.txt`, most of them functions of the module and the
+  column and store classes of the container library. `python tools/check_api_docstrings.py` fails when a name
+  comes without a description that is not in that list.
 - **Changed: `-DBUILD_PYTHON_DOCS=ON` writes the docstrings anew** from the comments of the headers
   (`ext/documentation.i`) and stops the build when Doxygen fails; the option read a folder that Doxygen never wrote
   and changed nothing. `python tools/update_docstrings.py` does the same without a build. The packages use the file

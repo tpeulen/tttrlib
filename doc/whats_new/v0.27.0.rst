@@ -294,6 +294,8 @@ Live, simulated, and in other languages
   (:doc:`../conformance`).
 * **Plugins and pipelines**: analyses are entries of a registry, can be extended, and can
   be stored as a document (:doc:`../pipelines`).
+* ``help()`` **describes 1905 of the 2238 public classes, functions and methods** of the Python
+  module: what the call does, in most cases with its arguments, their units and what is returned.
 
 Faster
 ------
