@@ -110,6 +110,8 @@ def _batch(fit, rows, x0, link):
 @pytest.mark.parametrize("soft_bifl", [False, True])
 @pytest.mark.parametrize("p2s", [False, True])
 def test_batch_rows_do_not_depend_on_order_or_threads(monkeypatch, model, soft_bifl, p2s):
+    if model == "fit24" and soft_bifl:
+        pytest.skip("fit24 has no soft-BIFL term and refuses the flag")
     x0, link = _MODELS[model]
     setup = list(tttrlib.setup_vector(
         model, dt=DT, period=32.0, g_factor=1.0, l1=0.0, l2=0.0,

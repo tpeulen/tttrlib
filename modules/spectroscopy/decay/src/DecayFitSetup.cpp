@@ -77,6 +77,7 @@ std::vector<double> decay_fit_setup_vector(const std::string &name,
     }
     const ojson properties = setups.at(setup_name).at("params_schema").at("properties");
 
+    const ojson fit_defaults = entry.value("setup_defaults", ojson::object());
     ojson values = ojson::object();
     if (!values_json.empty()) {
         values = ojson::parse(values_json);
@@ -105,8 +106,10 @@ std::vector<double> decay_fit_setup_vector(const std::string &name,
         const ojson &schema = prop.value();
         const std::string type = schema.value("type", "number");
 
+        // The value of the caller, else the default of this fit, else that of the schema.
         ojson value = values.contains(prop.key()) ? values.at(prop.key())
-                                                 : schema.value("default", ojson(0.0));
+                    : fit_defaults.contains(prop.key()) ? fit_defaults.at(prop.key())
+                    : schema.value("default", ojson(0.0));
 
         if (type == "string" && schema.contains("enum")) {
             // Carried as the index of the value within the enum, per the

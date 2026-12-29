@@ -72,12 +72,15 @@ def test_r_scatter_is_the_anisotropy_without_the_background():
     assert named["r_scatter"] < named["r_experimental"] - 0.05
 
 
-def test_the_soft_bifl_flag_has_no_effect():
-    """gamma is searched in fit24: the term that fit25 adds for the flag has no optimum in gamma."""
-    with_flag, problem, _ = fit_and_problem(soft_bifl=True)
-    without, _, _ = fit_and_problem(soft_bifl=False)
-    assert with_flag.evaluate(TRUE, problem) == without.evaluate(TRUE, problem)
-    free = codes(0, 0, 0, 0, -1)
-    a = with_flag.fit([1.5, 0.1, 3.0, 0.5, 0.0], free, problem)
-    b = without.fit([1.5, 0.1, 3.0, 0.5, 0.0], free, problem)
-    assert list(a.parameters) == list(b.parameters)
+def test_fit24_refuses_the_soft_bifl_flag():
+    """gamma is searched in fit24, and the term that fit25 adds for the flag has no optimum in gamma."""
+    with pytest.raises(Exception, match="soft_bifl_scatter_flag"):
+        fit_and_problem(soft_bifl=True)
+    defaults = tttrlib.setup_vector("fit24", dt=DT, period=N * DT)
+    flag = list(tttrlib.decay_fit_setup_names("fit24")).index("soft_bifl_scatter_flag")
+    assert defaults[flag] == 0.0                                        # off unless asked for
+    assert tttrlib.setup_vector("fit23", dt=DT, period=N * DT)[flag] == 1.0
+    fit, problem, _ = fit_and_problem(soft_bifl=False)
+    by_default = tttrlib.DecayFit2("fit24", tttrlib.setup_vector(
+        "fit24", dt=DT, period=N * DT, g_factor=1.0, l1=0.0, l2=0.0, convolution_stop=N - 1), list(problem.irf))
+    assert by_default.evaluate(TRUE, problem) == fit.evaluate(TRUE, problem)

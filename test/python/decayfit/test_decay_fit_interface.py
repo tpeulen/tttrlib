@@ -206,7 +206,7 @@ class TestCrossLanguageReference(unittest.TestCase):
 
     def _fit(self, name):
         setup = tttrlib.setup_vector(
-            name, dt=self.DT, soft_bifl_scatter_flag=True, **self.corrections)
+            name, dt=self.DT, soft_bifl_scatter_flag=name != "fit24", **self.corrections)
         return tttrlib.DecayFit2(name, setup, self.irf.tolist())
 
     def test_fit23_matches_the_reference(self):

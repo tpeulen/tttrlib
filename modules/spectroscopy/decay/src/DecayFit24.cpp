@@ -156,7 +156,7 @@ double DecayFit24::targetf(double *x, void *pv) {
     w = decay_objective_score(p->objective, expdata, M, Nchannels, false);
 
     // No soft-BIFL term: gamma is searched here, and the term of fit25 has no optimum in
-    // gamma. The flag of the setup has no effect on fit24.
+    // gamma. DecayFit2("fit24") therefore refuses soft_bifl_scatter_flag.
     return w / Nchannels;
 
 }

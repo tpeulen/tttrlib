@@ -88,8 +88,8 @@ public:
      *
      *
      * @param[in,out] x array containing the parameters of the model
-     * [0] tau1, [1] gamma, [2] tau2, [3] A2, [4] offset, [5] BIFL scatter fit?
-     * (flag) - if smaller than 0 uses soft bifl scatter fit (seems to be unused)
+     * [0] tau1, [1] gamma, [2] tau2, [3] A2, [4] offset, [5] not used (fit24 has no
+     * soft-BIFL term),
      * [6] r Scatter (output only), [7] r Experimental (output only)
      * @param fixed an array at least of length 5 for the parameters [0] tau1,
      * [1] gamma, [2] tau2, [3] A2, [4] offset. If a value is not set to fixed

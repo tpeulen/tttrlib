@@ -491,7 +491,7 @@ The setup value ``objective`` selects another statistic:
 The soft-BIFL term
 ~~~~~~~~~~~~~~~~~~
 
-With ``soft_bifl_scatter_flag`` (on by default) the number of background photons
+With ``soft_bifl_scatter_flag`` (on by default, except for ``fit24``) the number of background photons
 :math:`\gamma S` of a decay enters the score:
 
 .. list-table::
@@ -507,7 +507,9 @@ With ``soft_bifl_scatter_flag`` (on by default) the number of background photons
      - :math:`B \ln B - \ln \Gamma(B + 1)` with :math:`B = \gamma \max(1, \sum_i b_i)`
    * - ``fit25``
      - :math:`\gamma S \ln B - \ln \Gamma(\gamma S + 1)` with the same :math:`B`
-   * - ``fit24``, ``fit26``
+   * - ``fit24``
+     - has no such term: the flag is off by default, and an error when it is set
+   * - ``fit26``
      - 0: the flag has no effect
 
 :math:`\mathrm{Poisson}(x \mid \mu) = \mu^x e^{-\mu} / \Gamma(x + 1)`. For a background

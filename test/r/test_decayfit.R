@@ -47,8 +47,9 @@ for (half in c(0, FN))
 # Setup by name; a JSON object is the one structured type every binding has.
 setup_json <- sprintf(
   paste0('{"dt": %f, "period": %f, "g_factor": 1.0, "l1": 0.1, "l2": 0.1, ',
-         '"convolution_stop": %d, "soft_bifl_scatter_flag": true}'),
-  DT, 2.0 * FN, as.integer(FN / 2 - 1))
+         '"convolution_stop": %d, "soft_bifl_scatter_flag": %s}'),
+  DT, 2.0 * FN, as.integer(FN / 2 - 1), c("true", "false"))
+names(setup_json) <- c("with", "without")   # fit24 has no soft-BIFL term and refuses the flag
 
 make_problem <- function(bg_level) {
   p <- DecayFitProblem(2L, as.integer(FN), DT)
@@ -59,7 +60,8 @@ make_problem <- function(bg_level) {
 }
 
 run_fit <- function(name, start, link, bg_level) {
-  fit <- DecayFit2(name, decay_fit_setup_vector(name, setup_json), vd(irf))
+  fit <- DecayFit2(name, decay_fit_setup_vector(
+    name, setup_json[[if (name == "fit24") "without" else "with"]]), vd(irf))
   fit$fit(vd(start), DecayFitConstraints(vi(link)), make_problem(bg_level))
 }
 

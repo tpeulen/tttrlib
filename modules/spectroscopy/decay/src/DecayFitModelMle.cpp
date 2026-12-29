@@ -364,7 +364,15 @@ public:
 /*! \brief Two lifetimes with a mixing fraction, scatter and an offset. */
 class Fit24Model : public MleDecayModelBase {
 public:
-    using MleDecayModelBase::MleDecayModelBase;
+    Fit24Model(const std::vector<double> &setup, const std::vector<double> &irf)
+        : MleDecayModelBase(setup, irf) {
+        // A setup without this slot means the default of fit24, which is off.
+        if (setup_at(setup_, kSoftBifl, 0.0) != 0.0)
+            throw std::invalid_argument(
+                "fit24 has no soft-BIFL term: set soft_bifl_scatter_flag to false. "
+                "fit24 fits the background share gamma itself; fit23 and fit25 have the term");
+        bifl_flag_ = 0.0;
+    }
 
     const char *name() const override { return "fit24"; }
     int n_parameters(const DecayFitProblem &) const override { return 5; }
@@ -777,6 +785,7 @@ const char* const kFit24Entry = R"JSON({
   "api": ["DecayFit2"],
   "n_patterns": 0,
   "label": "Bi-exponential (Fit24)",
+  "setup_defaults": {"soft_bifl_scatter_flag": false},
   "summary": "Poisson MLE of two lifetimes with a mixing fraction, scatter and a constant offset.",
   "description": "Two-lifetime maximum-likelihood fit for a decay that a single exponential cannot describe — a mixture of two states (e.g. FRET and no-FRET donor populations) with distinct lifetimes. The second component's amplitude fraction A2, a scatter fraction gamma and a constant offset are fit alongside the two lifetimes. Parameters map to initial_values as [tau1, gamma, tau2, A2, offset].",
   "setup": {
@@ -1128,7 +1137,7 @@ const char* const kMleSetupEntry = R"JSON({
         "type": "boolean",
         "title": "Discount background photons",
         "default": true,
-        "description": "When true the reported score is reduced by the background photon contribution (background photons carry no lifetime information)."
+        "description": "When true the score of fit23 and fit25 takes the number of background photons into account (soft BIFL). fit24 has no such term: its default is false, and true raises an error. fit26 fits a mixture of two patterns and does not use the flag."
       },
       "objective": {
         "type": "string",

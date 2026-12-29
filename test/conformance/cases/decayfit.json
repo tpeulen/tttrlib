@@ -311,7 +311,7 @@
           "op": "fit.setup_vector",
           "args": [
             "fit24",
-            "{\"dt\": 0.5, \"period\": 64.0, \"g_factor\": 1.0, \"l1\": 0.1, \"l2\": 0.1, \"convolution_stop\": 15, \"soft_bifl_scatter_flag\": true}"
+            "{\"dt\": 0.5, \"period\": 64.0, \"g_factor\": 1.0, \"l1\": 0.1, \"l2\": 0.1, \"convolution_stop\": 15, \"soft_bifl_scatter_flag\": false}"
           ],
           "as": "setup"
         },

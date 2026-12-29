@@ -71,7 +71,9 @@ public class DecayFitTest {
     static DecayFitOutcome runFit(String name, VectorDouble start,
                                   VectorInt32 link, double bgLevel) {
         DecayFit2 fit = new DecayFit2(
-            name, tttrlib.decay_fit_setup_vector(name, SETUP_JSON), irf());
+            // fit24 has no soft-BIFL term and refuses the flag
+            name, tttrlib.decay_fit_setup_vector(name, name.equals("fit24")
+                ? SETUP_JSON.replace("true", "false") : SETUP_JSON), irf());
         return fit.fit(start, new DecayFitConstraints(link), problem(bgLevel));
     }
 
