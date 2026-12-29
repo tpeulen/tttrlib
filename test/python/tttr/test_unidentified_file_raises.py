@@ -69,6 +69,56 @@ class TestUnidentifiedFileRaises(unittest.TestCase):
         with self.assertRaises(Exception):
             tttrlib.TTTR(str(p), "NoSuchContainerFormat")
 
+    def test_a_missing_file_is_called_missing(self):
+        """Not "unsupported container type": the fault is in the path, not in the format."""
+        p = self.tmp / "does_not_exist.ptu"
+        for arguments in ((str(p),), (str(p), "auto"), (str(p), "auto", True)):
+            with self.subTest(arguments=arguments[1:]):
+                with self.assertRaises(RuntimeError) as caught:
+                    tttrlib.TTTR(*arguments)
+                msg = str(caught.exception)
+                self.assertIn(str(p), msg)
+                self.assertIn("does not exist", msg)
+                self.assertNotIn("container type", msg)
+
+    def test_an_empty_file_is_called_empty(self):
+        p = self.tmp / "empty.ptu"
+        p.write_bytes(b"")
+        with self.assertRaises(RuntimeError) as caught:
+            tttrlib.TTTR(str(p))
+        msg = str(caught.exception)
+        self.assertIn(str(p), msg)
+        self.assertIn("is empty", msg)
+        self.assertNotIn("container type", msg)
+
+    def test_a_file_that_may_not_be_read_says_so(self):
+        import os
+        p = self.tmp / "locked.ptu"
+        p.write_bytes(b"\x00" * 64)
+        os.chmod(p, 0)
+        try:
+            if os.access(p, os.R_OK):
+                self.skipTest("this user reads every file (administrator, or Windows)")
+            with self.assertRaises(RuntimeError) as caught:
+                tttrlib.TTTR(str(p))
+            msg = str(caught.exception)
+            self.assertIn(str(p), msg)
+            self.assertIn("cannot be opened for reading", msg)
+        finally:
+            os.chmod(p, 0o600)
+
+    def test_an_unknown_container_name_is_called_unknown(self):
+        """With the names that are known, and without advice to pass a type: one was passed."""
+        p = self.tmp / "x.ptu"
+        p.write_bytes(b"\x00" * 64)
+        with self.assertRaises(RuntimeError) as caught:
+            tttrlib.TTTR(str(p), "NoSuchContainerFormat")
+        msg = str(caught.exception)
+        self.assertIn("'NoSuchContainerFormat' is not known", msg)
+        self.assertIn("PTU", msg)
+        self.assertIn(str(p), msg)
+        self.assertNotIn("could not be determined", msg)
+
     def test_a_real_file_is_unaffected(self):
         from test_settings import settings, DATA_AVAILABLE  # type: ignore
         if not DATA_AVAILABLE:

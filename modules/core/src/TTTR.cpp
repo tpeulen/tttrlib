@@ -270,7 +270,35 @@ struct ContainerMismatch : std::runtime_error { using std::runtime_error::runtim
             " events.");
 }
 
+/// What stands in the way of reading \p fn at all, or "" when the file is there
+/// and opens. A path that is not there has no format: "unsupported container
+/// type" sent the reader to the list of formats, and the fault was a typo in
+/// the path. A folder passes, because a format may be one.
+static std::string tttr_unreadable_reason(const char* fn) {
+    const std::string only_path = tttrlib::subfile_path(fn ? fn : "");
+    if (only_path.empty()) return "no file name was given";
+    try {
+        const std::filesystem::path p = std::filesystem::u8path(only_path);
+        std::error_code ec;
+        if (!std::filesystem::exists(p, ec)) return "the file does not exist";
+        if (!std::filesystem::is_regular_file(p, ec)) return {};
+        const auto size = std::filesystem::file_size(p, ec);
+        if (!ec && size == 0) return "the file is empty";
+        FILE* fp = open_file(only_path, "rb", false);
+        if (fp == nullptr) return "the file cannot be opened for reading";
+        std::fclose(fp);
+    } catch (const std::exception&) {
+        // a path the system cannot express: the format message is still true
+    }
+    return {};
+}
+
 static void tttr_throw_unidentified(const char* fn, const char* what) {
+    const std::string unreadable = tttr_unreadable_reason(fn);
+    if (!unreadable.empty()) {
+        throw std::runtime_error(std::string("TTTR: cannot read '") + (fn ? fn : "") +
+                                 "': " + unreadable + ". Nothing was read.");
+    }
     std::string msg = std::string("TTTR: ") + what + " for '" + (fn ? fn : "") +
             "'. The file's format could not be determined, so nothing was "
             "read. Pass the container type explicitly -- TTTR(path, type) -- "
@@ -286,6 +314,46 @@ static void tttr_throw_unidentified(const char* fn, const char* what) {
                "from content, so one of them has to be named: " + undetectable + ".";
     }
     throw std::runtime_error(msg);
+}
+
+/// The number of a container name; "auto", in any case, asks the file.
+/// A step of its own: the constructors below once caught every exception of
+/// the reader as well and called it "container type not supported", so a PTU
+/// file cut in its header was reported as a type the library does not have.
+static int tttr_container_of_name(const char* fn, const char* container_type,
+                                  const tttrlib::bimap<std::string, int>& names) {
+    std::string lowered(container_type ? container_type : "");
+    std::transform(lowered.begin(), lowered.end(), lowered.begin(), ::tolower);
+    if (lowered == "auto") {
+        const int inferred = inferTTTRFileType(fn);
+        if (inferred < 0) tttr_throw_unidentified(fn, "unsupported container type");
+        return inferred;
+    }
+    try {
+        return names.left.at(std::string(container_type ? container_type : ""));
+    } catch (const std::out_of_range&) {
+        std::string known;
+        for (const auto& kv : names.left) known += (known.empty() ? "" : ", ") + kv.first;
+        throw std::runtime_error(std::string("TTTR: container type '") +
+                                 (container_type ? container_type : "") + "' is not known, so '" +
+                                 (fn ? fn : "") + "' was not read. Known types: " + known +
+                                 ". Leave the type out to have it detected.");
+    }
+}
+
+/// Reads the file of a constructor that was given a container name. What the
+/// reader reports reaches the caller with the path and the type in front.
+template <typename Read>
+static void tttr_read_named(const char* fn, const std::string& type_name, Read&& read) {
+    try {
+        read();
+    } catch (const ContainerMismatch&) {
+        throw;
+    } catch (const std::exception& e) {
+        const std::string unreadable = tttr_unreadable_reason(fn);
+        throw std::runtime_error(std::string("TTTR: '") + (fn ? fn : "") + "' could not be read as " +
+                                 type_name + ": " + (unreadable.empty() ? e.what() : unreadable) + ".");
+    }
 }
 
 TTTR::TTTR(const char *filename, int container_type, bool read_input) : TTTR(){
@@ -327,86 +395,35 @@ TTTR::TTTR(const char *filename, int container_type,
 }
 
 TTTR::TTTR(const char *fn, const char *container_type, bool read_input) : TTTR() {
-    try {
-        std::string container_type_str_lower(container_type);
-        std::transform(container_type_str_lower.begin(), container_type_str_lower.end(),
-                       container_type_str_lower.begin(), ::tolower);
-
-        if (container_type_str_lower == "auto") {
-            tttr_container_type = inferTTTRFileType(fn);
-            tttr_container_type_str = container_names().right.at(tttr_container_type);
-        } else {
-            tttr_container_type_str.assign(container_type);
-            tttr_container_type = container_names().left.at(std::string(container_type));
-        }
-
-        filename.assign(fn);
+    tttr_container_type = tttr_container_of_name(fn, container_type, container_names());
+    tttr_container_type_str = container_names().right.at(tttr_container_type);
+    filename.assign(fn);
+    tttr_read_named(fn, tttr_container_type_str, [&] {
         if (read_input && read_file())
             find_used_routing_channels();
-    }
-    catch (const ContainerMismatch&) {
-        throw;
-    }
-    catch (const std::exception&) {
-        tttr_throw_unidentified(fn, std::string("container type '")
-                                        .append(container_type ? container_type : "")
-                                        .append("' not supported").c_str());
-    }
+    });
 }
 
 TTTR::TTTR(const char *fn, const char *container_type) : TTTR() {
-    try {
-        std::string container_type_str_lower(container_type);
-        std::transform(container_type_str_lower.begin(), container_type_str_lower.end(),
-                       container_type_str_lower.begin(), ::tolower);
-
-        if (container_type_str_lower == "auto") {
-            tttr_container_type = inferTTTRFileType(fn);
-            tttr_container_type_str = container_names().right.at(tttr_container_type);
-        } else {
-            tttr_container_type_str.assign(container_type);
-            tttr_container_type = container_names().left.at(std::string(container_type));
-        }
-
-        filename.assign(fn);
+    tttr_container_type = tttr_container_of_name(fn, container_type, container_names());
+    tttr_container_type_str = container_names().right.at(tttr_container_type);
+    filename.assign(fn);
+    tttr_read_named(fn, tttr_container_type_str, [&] {
         if (read_file())
             find_used_routing_channels();
-    }
-    catch (const ContainerMismatch&) {
-        throw;
-    }
-    catch (const std::exception&) {
-        tttr_throw_unidentified(fn, std::string("container type '")
-                                        .append(container_type ? container_type : "")
-                                        .append("' not supported").c_str());
-    }
+    });
 }
 
 TTTR::TTTR(const char *fn, const char *container_type,
            const std::string& parameters, bool read_input) : TTTR() {
     tttr_container_parameters = parameters;
-    try {
-        std::string lowered(container_type);
-        std::transform(lowered.begin(), lowered.end(), lowered.begin(), ::tolower);
-        if (lowered == "auto") {
-            tttr_container_type = inferTTTRFileType(fn);
-            tttr_container_type_str = container_names().right.at(tttr_container_type);
-        } else {
-            tttr_container_type_str.assign(container_type);
-            tttr_container_type = container_names().left.at(std::string(container_type));
-        }
-        filename.assign(fn);
+    tttr_container_type = tttr_container_of_name(fn, container_type, container_names());
+    tttr_container_type_str = container_names().right.at(tttr_container_type);
+    filename.assign(fn);
+    tttr_read_named(fn, tttr_container_type_str, [&] {
         if (read_input && read_file())
             find_used_routing_channels();
-    }
-    catch (const ContainerMismatch&) {
-        throw;
-    }
-    catch (const std::exception&) {
-        tttr_throw_unidentified(fn, std::string("container type '")
-                                        .append(container_type ? container_type : "")
-                                        .append("' not supported").c_str());
-    }
+    });
 }
 
 TTTR::TTTR(const char *fn, int container_type,
