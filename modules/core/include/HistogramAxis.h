@@ -83,14 +83,19 @@ inline int calc_bin_idx(T begin, T bin_width, T value){
 }
 
 
-/*!
- * \brief The bin edges a range implies, so a caller can get them back.
- *
- * A front end that says "64 bins from 0 to 100" still has to label the axis it
- * just asked for, and reconstructing the edges by hand is where an off-by-one
- * or a half-bin shift gets in. `n_bins` values are written: bin i starts at
- * `lo + i * (hi - lo) / (n_bins - 1)`, geometrically spaced when `log`.
- */
+/// @brief Write evenly spaced bin starts from lo to hi into an array.
+///
+/// For an array of n entries, entry i is lo + i * (hi - lo) / (n - 1); with log = true the
+/// entries are evenly spaced in the logarithm, from lo to hi. These are the bin starts that
+/// histogram1D_range and histogram2D_range use for the same lo, hi and number of bins, so the
+/// array labels their bins without a shift. An array of one entry gets lo.
+/// In Python: make_bin_edges_double(edges_out, lo, hi, log) fills a float64 array in place.
+/// @param edges_out the array that is filled
+/// @param n_edges_out number of entries; in Python taken from the array
+/// @param lo first entry (in the unit of the values that are binned)
+/// @param hi last entry (in the unit of the values that are binned)
+/// @param log if true, the entries have equal ratio and not equal distance; lo and hi must be
+///        above zero
 template<typename T>
 inline void make_bin_edges(T* edges_out, int n_edges_out, double lo, double hi, bool log) {
     // edges_out, not bin_edges: this one is written to rather than read from, so
@@ -220,6 +225,17 @@ private:
     bool degenerate_ = false;
 };
 
+/// @brief One axis of a Histogram: a name, a range from begin to end and a number of bins.
+///
+/// In Python the class is doubleAxis (float64 values). Make one with
+/// doubleAxis(name, begin, end, n_bins, "lin") and give it to a histogram with
+/// doubleHistogram.set_axis(column, axis). getBinIdx(value) tells the bin of a value,
+/// getBins(array) copies the bin starts. With "lin" the bins have the width
+/// (end - begin) / n_bins and bin i starts at begin + i * width. If begin is above end, the two
+/// are swapped. An axis made without arguments, doubleAxis(), is not set up.
+/// With "log10" bin i starts at 10 to the power of ln(begin) + i * w with
+/// w = (ln(end) - ln(begin)) / n_bins, and the bin of a value is (log10(value) - begin) / w, cut
+/// to a whole number: these bins do not divide the range from begin to end.
 template<class T>
 class HistogramAxis{
 
@@ -253,6 +269,12 @@ public:
         }
     }
 
+    /// @brief Choose how the bins of the axis are spaced.
+    ///
+    /// The bin starts keep their values until update() computes them again; Histogram::update
+    /// does that for its axes.
+    /// @param axis_type "lin" or "log10" (see the class description); any other text leaves the
+    ///        type as it is
     void setAxisType(const std::string &axis_type) {
         if(axis_type == "log10")
             HistogramAxis::axis_type = 1;
@@ -260,10 +282,20 @@ public:
             HistogramAxis::axis_type = 0;
     }
 
+    /// @brief The number of bins of the axis.
+    /// @return number of bins, as given when the axis was made
     int getNumberOfBins(){
         return n_bins;
     }
 
+    /// @brief The bin that a value falls into.
+    ///
+    /// For a "lin" axis the result is (value - begin) / (bin width), cut towards zero. It is
+    /// not limited to the bins of the axis: a value at or above end gives n_bins or more, a
+    /// value more than one bin width below begin gives a negative number, and a value up to
+    /// one bin width below begin gives 0. For a "log10" axis see the class description.
+    /// @param value the value (in the unit of the axis)
+    /// @return index of the bin, counted from 0
     int getBinIdx(T value){
         switch (axis_type){
             case 0:
@@ -277,20 +309,36 @@ public:
         }
     }
 
+    /// @brief The bin starts of the axis as a pointer into the axis (C++).
+    ///
+    /// In Python this form, getBins() without an argument, returns a raw pointer that cannot
+    /// be read as an array; use getBins(array).
+    /// @return pointer to getNumberOfBins() bin starts (in the unit of the axis)
     T* getBins(){
         return bin_edges.data();
     }
 
+    /// @brief Copy the bin starts of the axis into an array.
+    ///
+    /// In Python: getBins(array) with a C-contiguous float64 array, which is filled in place.
+    /// The length is not checked: the array must not have more entries than the axis has bins.
+    /// @param bin_edges the array that receives the bin starts (in the unit of the axis)
+    /// @param n_bins number of entries to copy, at most getNumberOfBins(); in Python taken from
+    ///        the array
     void getBins(T* bin_edges, int n_bins){
         for(int i = 0; i < n_bins; i++){
             bin_edges[i] = this->bin_edges[i];
         }
     }
 
+    /// @brief The name of the axis.
+    /// @return the label given when the axis was made or set with setName
     const std::string &getName() const {
         return name;
     }
 
+    /// @brief Set the name of the axis. The name is a label only; it changes no bin.
+    /// @param name the new label
     void setName(const std::string &name) {
         HistogramAxis::name = name;
     }
