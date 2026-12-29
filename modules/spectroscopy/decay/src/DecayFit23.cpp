@@ -211,6 +211,20 @@ inline double brent_minimize_tau(double a, double b, Feval &&feval,
     return x;
 }
 
+/*!
+ * \brief True when \p x, the result of brent_minimize_tau over [\p a, \p b] with the
+ *        tolerance \p tol, lies at an end of the interval.
+ *
+ * The search stops when the bracket is 4 (eps |x| + tol) wide. A minimum at a limit
+ * leaves the result within that distance of the limit.
+ */
+inline bool ended_at_a_limit(double x, double a, double b, double tol) {
+    if (!(b > a)) return false;
+    const double eps = std::sqrt(std::numeric_limits<double>::epsilon());
+    const double reach = 4.0 * (eps * std::fabs(x) + tol);
+    return x - a <= reach || b - x <= reach;
+}
+
 inline double safe_harmonic_mean(double a, double b) {
     if (b <= 0.) {
         return a;
@@ -764,6 +778,7 @@ double DecayFit23::fit(double *x, short *fixed, DecayFitContext *p) {
         x[0] = brent_minimize_tau(lo_tau, hi_tau, feval, 1.0e-4, 100);
         feval(x[0]);  // leave p->model evaluated at the minimizer
         info = 1;
+        p->at_bound = ended_at_a_limit(x[0], lo_tau, hi_tau, 1.0e-4);
     } else {
         bfgs bfgs_o(DecayFit23::targetf, 4);
 
@@ -1085,6 +1100,7 @@ bool DecayFit23::fit_tau_only_unpolarized_row(
                           : std::max(1.0, n_channels * p->dt);
     auto objective = [&](double tau) { return evaluate(tau, false); };
     const double tau = brent_minimize_tau(kMinTau, hi, objective, 1.0e-4, 100);
+    p->at_bound = ended_at_a_limit(tau, kMinTau, hi, 1.0e-4);
     const double target_at_tau = objective(tau);
     const bool entropy_identity_is_exact = used_sufficient_statistics;
     double two_istar;

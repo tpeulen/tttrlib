@@ -111,6 +111,15 @@ struct DecayFitContext {
     /*! Optimiser status of the last fit; model-specific, 0 when unset. */
     int info = 0;
 
+    /*!
+     * \brief True when a search between two limits ended at one of them.
+     *
+     * The search of the lifetime alone (fit23) looks between a smallest lifetime and
+     * the excitation period. A result at a limit is the limit and not a minimum, so
+     * the fit is reported as not converged.
+     */
+    bool at_bound = false;
+
     const double *irf() const { return problem ? problem->irf.data() : nullptr; }
     const double *background() const { return problem ? problem->background.data() : nullptr; }
     double *model() const { return problem ? problem->model.data() : nullptr; }

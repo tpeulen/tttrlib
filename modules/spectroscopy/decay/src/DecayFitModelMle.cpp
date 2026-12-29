@@ -339,7 +339,7 @@ public:
             two_istar = row[4];
             if (results != nullptr) {
                 results[0] = two_istar;
-                results[1] = (x[0] >= 0.0) ? 1.0 : 0.0;
+                results[1] = (x[0] >= 0.0 && !ctx.at_bound) ? 1.0 : 0.0;
                 results[2] = 0.0;      // the closed-form path does not iterate
                 results[3] = row[5];
                 results[4] = row[6];
@@ -351,7 +351,7 @@ public:
         for (int i = 0; i < 4; ++i) x[i] = packed[i];
         if (results != nullptr) {
             results[0] = two_istar;
-            results[1] = (packed[0] >= 0.0) ? 1.0 : 0.0;
+            results[1] = (packed[0] >= 0.0 && !ctx.at_bound) ? 1.0 : 0.0;
             results[2] = static_cast<double>(ctx.iterations);
             results[3] = packed[6];
             results[4] = packed[7];
@@ -750,7 +750,7 @@ const char* const kFit23Entry = R"JSON({
       "converged": {
         "type": "boolean",
         "title": "Converged",
-        "description": "Whether the optimiser reached its tolerance rather than stopping on the iteration limit. Carried as 0.0 or 1.0 in the flat result vector."
+        "description": "False when the search stopped at its limit of iterations (tau is then -1), and when the search of the lifetime alone ended at a limit of the lifetime: 0.001 ns or the excitation period. True otherwise. Carried as 0.0 or 1.0 in the flat result vector."
       },
       "iterations": {
         "type": "integer",
@@ -855,7 +855,7 @@ const char* const kFit24Entry = R"JSON({
       "converged": {
         "type": "boolean",
         "title": "Converged",
-        "description": "Whether the optimiser reached its tolerance. Carried as 0.0 or 1.0."
+        "description": "False when the search stopped at its limit of iterations; tau1 and tau2 are then -1. True otherwise. Carried as 0.0 or 1.0."
       },
       "iterations": {
         "type": "integer",

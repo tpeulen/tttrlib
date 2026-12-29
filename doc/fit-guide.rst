@@ -164,7 +164,8 @@ Results
    (`What is minimised`_). It is close to 1 for a good fit with many photons.
 ``converged``, ``iterations``
    Whether the search ended before its limit of steps, and how often the score was
-   computed. The search of the lifetime alone always reports ``True``.
+   computed. ``fit23``: also ``False`` when the search of the lifetime alone ended at a
+   limit of the lifetime, 0.001 ns or the period.
 ``r_scatter``, ``r_experimental``
    Steady-state anisotropy with and without background correction
    (`Anisotropy from the photon numbers`_).
@@ -519,7 +520,7 @@ Known limits
 
 * Counts are taken as whole numbers: 2.9 counts as 2.
 * A lifetime longer than the period cannot be found when only the lifetime is free: the
-  search ends at the period and reports ``converged``.
+  search ends at the period, and ``converged`` is ``False``.
 * With the statistic of the sums VV + 2 VH (``fit25``, ``"p2s_mle"``) the reported
   :math:`2I^*` is too low when a channel has photons in one detector only: every such
   channel lowers it by :math:`2 Z_i / W`. For 3000 photons in 2 x 256 channels it was -0.05

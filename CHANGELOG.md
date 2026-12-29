@@ -171,6 +171,9 @@ by what a user notices, not by time.
 
 ---
 
+- **Changed: `converged` of `fit23` is `False` when the search of the lifetime alone ends at a limit of the
+  lifetime**, 0.001 ns or the excitation period. It was `True`: a decay of 20 ns with a period of 12.8 ns came back
+  as 12.8 ns, converged. The registry says for `fit23` and `fit24` what `converged` means.
 - **Added: Python reads the lists of `StreamingBurstDetector.get_bursts()` and `SimSystem.emitters()`.** Both
   returned an object that could not be used (`'SwigPyObject' object is not iterable`). A burst is a
   `tttrlib.StreamingBurst` with `start_idx`, `end_idx`, `start_time`, `end_time` and `count`; an emitter is a
