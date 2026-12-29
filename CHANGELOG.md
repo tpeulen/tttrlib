@@ -101,8 +101,12 @@ by what a user notices, not by time.
   was 4294967295.
 - **Fixed: `TTTRSelection(start, stop)` and `TTTRSelection(other)` can be called.** `start` and `stop` are
   attributes.
-- **Changed: a missing file.** `TTTR("run.spc")` raises an error. With the type named, as in
-  `TTTR("run.spc", "SPC-130")`, a missing file gives an empty stream and a warning, as in 0.26.
+- **Changed: a missing file.** `TTTR("run.spc")` raises an error that names the cause: `cannot read 'run.spc':
+  the file does not exist`, `the file is empty` or `the file cannot be opened for reading`. "Unsupported
+  container type" is said only of a file that is there and whose format is not recognised. A container name that
+  the library does not have, as in `TTTR("run.spc", "SPC")`, is called unknown, with the list of the names. With
+  the type named, as in `TTTR("run.spc", "SPC-130")`, a missing file gives an empty stream and a warning, as in
+  0.26.
 - **Added: Carl Zeiss ConfoCor3 files are recognised** by their first bytes, so `TTTR("file.raw")` needs no type.
   A file with an unusual name or without an extension is recognised by its content where the format has a
   signature. The SPC-600 variants have none and need their type.
