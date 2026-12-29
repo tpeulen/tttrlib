@@ -110,13 +110,29 @@ enum class CsvQuoting {
     Never,    ///< fails rather than write a value that needs quoting
 };
 
+/// @brief The options of the CSV writer: the delimiter and the quotes, the text for missing
+/// values and for numbers, which rows and columns are written, and the threads.
+///
+/// Make one with CsvWriteOptions(), set the fields that differ from the defaults and give it to
+/// write_csv(filename, store, options) or write_csv_string(store, options). In Python
+/// write_csv(filename, store, delimiter=",", ...) takes the settings as keyword arguments and
+/// makes the options itself; there has_header is `header`, null_string is `na_rep` and
+/// nan_string is `nan_rep`.
 struct CsvWriteOptions {
+    /// The character written between two values of a row. Default: ','.
     char delimiter = ',';
+
+    /// The character that encloses a quoted value; a quote inside the value is written twice.
+    /// Default: '"'.
     char quote = '"';
 
-    /// Write the column names as the first row.
+    /// If true, the names of the columns are written as the first row. Default: true.
     bool has_header = true;
 
+    /// Which values are written inside quotes. CsvQuoting::Needed: only values that hold the
+    /// delimiter, the quote or a line end. CsvQuoting::All: every value, numbers too.
+    /// CsvQuoting::Never: none, and the write fails when a value needs quotes. In Python the
+    /// values are CsvQuoting_Needed, CsvQuoting_All and CsvQuoting_Never. Default: Needed.
     CsvQuoting quoting = CsvQuoting::Needed;
 
     /// "\n", or "\r\n" for the strict RFC 4180 reading. Both read back.
@@ -188,7 +204,9 @@ struct CsvWriteOptions {
 
     // A Bool column written as 1/0 would be inferred as an integer on the way
     // back in, which is why these are words and not digits.
+    /// The text written for true in a column of booleans. Default: "true".
     std::string true_string = "true";
+    /// The text written for false in a column of booleans. Default: "false".
     std::string false_string = "false";
 
     /*!
@@ -231,18 +249,20 @@ struct CsvWriteOptions {
      */
     bool keep_decimal_point = false;
 
-    /// Write only the selected rows, when the store is gated. False writes the
-    /// whole table and ignores the selection.
+    /// If true and the store has a row selection, only the selected rows are written. If
+    /// false, the whole table is written and the selection is ignored. Default: true.
     bool selected_only = true;
 
-    /// Which columns, by name and in this order. Empty for all of them, in
-    /// store order. A name that is not a column is an error, not a skip.
+    /// Which columns are written, by name and in this order. Empty: all columns, in the order
+    /// of the store. A name that is not a column is an error, not a skip. Default: empty.
     std::vector<std::string> columns = {};
 
-    /// 0 to decide, 1 to force serial, or an explicit count.
+    /// Number of threads that format the rows. 0: as many as the computer has cores; 1 or a
+    /// negative number: one thread; a larger number: that many. Default: 0.
     int threads = 0;
 
-    /// Rows per parallel block. Also the flush granularity.
+    /// Number of rows that one thread formats as a block (rows). Blocks are written to the
+    /// file in order. Default: 16384.
     std::size_t block_rows = 16384;
 };
 

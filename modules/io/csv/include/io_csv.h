@@ -55,9 +55,24 @@ namespace io {
 /// Which C++ type a column was inferred to hold.
 enum class CsvColumnKind { Null, Integer, Boolean, Real, Text };
 
+/// @brief The options of the CSV reader: how a row is split into values, which values count as
+/// missing and how the columns get their types.
+///
+/// Make one with CsvOptions(), set the fields that differ from the defaults and give it to
+/// read_csv_into(store, filename, options), infer_csv_columns(filename, options) or
+/// read_csv_column_names(filename, options). In Python read_csv(filename, delimiter=",", ...)
+/// takes the same settings as keyword arguments, makes the options itself and returns the
+/// DataStore.
 struct CsvOptions {
+    /// The character between two values of a row. Default: ','.
     char delimiter = ',';
+
+    /// The character that encloses a value which holds the delimiter or the quote itself;
+    /// inside such a value the quote is written twice. Default: '"'.
     char quote = '"';
+
+    /// If true, the first row gives the names of the columns. If false, the first row is data
+    /// and the columns are named f0, f1, ... Default: true.
     bool has_header = true;
 
     /*!
@@ -71,21 +86,25 @@ struct CsvOptions {
      */
     bool newlines_in_values = false;
 
-    /// Store inferred floating-point columns as float32. Half the memory, and
-    /// more than the precision a plot axis can show.
+    /// If true, columns of real numbers are stored as float32 and not as float64: half the
+    /// memory, and more than the precision a plot axis can show. Default: false.
     bool use_float32 = false;
 
-    /// 0 to decide, 1 to force serial, or an explicit count.
+    /// Number of threads that parse the file. 0: as many as the computer has cores; 1 or a
+    /// negative number: one thread; a larger number: that many. Default: 0.
     int threads = 0;
 
-    /// Target bytes per parallel block. Boundaries move to the next record end.
+    /// Largest size of a block that one thread parses (bytes). A block ends at the next end
+    /// of a row; the reader takes smaller blocks for a small file. Default: 16777216 (16 MiB).
     std::size_t block_size = 16u << 20;
 
-    /// Values read as "missing": the row is marked invalid in that column.
+    /// Values read as "missing": the row is marked invalid in that column. Default: the empty
+    /// value, "NA", "N/A", "na", "null", "NULL", "NaN", "nan", "None" and "-".
     std::vector<std::string> na_values = {"", "NA", "N/A", "na", "null", "NULL",
                                           "NaN", "nan", "None", "-"};
 
-    /// Explicit types by column name, bypassing inference for those columns.
+    /// Names of the columns that are kept as text, whatever their values look like. For these
+    /// columns no type is inferred. Default: none.
     std::vector<std::string> force_text_columns = {};
 
     /*!
