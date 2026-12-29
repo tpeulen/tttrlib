@@ -198,6 +198,22 @@ def test_spc132_encoder_roundtrip(tmp_path):
     assert t.get_n_valid_events() == eng.n_photons()
 
 
+@pytest.mark.parametrize("mode", ["windows", "independent", "skip"])
+def test_background_photons_carry_an_id_that_no_molecule_has(mode):
+    """They had the id 0, the id of the first molecule."""
+    cfg = _minimal_config()
+    cfg["background"] = [20.0] * cfg["settings"]["n_channels"]
+    cfg["settings"].update(n_ph_max=5000, independent_molecules=mode == "independent",
+                           per_molecule_skip=mode == "skip")
+    eng = tttrlib.SimEngine.from_dict(cfg)
+    eng.run()
+    ph = eng.photons()
+    background = ph["species"] == len(cfg["species"])
+    assert background.any() and not background.all()
+    assert set(ph["molecule"][background]) == {tttrlib.SimEngine.kBackgroundMolecule} == {-2}
+    assert ph["molecule"][~background].min() >= 0
+
+
 # ──────────────────────────────────────────────────────────────────────────────
 # Config errors are errors, not defaults
 # ──────────────────────────────────────────────────────────────────────────────

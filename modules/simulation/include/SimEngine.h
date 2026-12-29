@@ -55,7 +55,7 @@ namespace tttrlib {
  */
 struct SimState {
     uint32_t window = 0;                ///< current macro-window index (T0)
-    uint64_t n_photons = 0;             ///< photons generated so far
+    uint64_t n_photons = 0;             ///< photons generated so far (without markers)
     int n_molecules = 0;                ///< number of alive molecules (== id.size())
     std::vector<int32_t> id;            ///< molecule id per alive molecule
     std::vector<int16_t> species;       ///< current species/state index per molecule
@@ -68,6 +68,9 @@ struct SimState {
  */
 class SimEngine {
 public:
+    /// emitting_molecule() of a background photon. Molecules have ids from 0 on, markers -1.
+    static constexpr int32_t kBackgroundMolecule = -2;
+
     /*!
      * \param sample     species/kinetics/background/box + fluorophore population.
      * \param excitation excitation intensity fields, one per ALEX laser (size == n_lasers).
@@ -238,7 +241,7 @@ public:
     /// Parallelise a window only when this many molecules are alive (0 keeps the default).
     void set_parallel_threshold(size_t n) { parallel_threshold_ = n; }
 
-    // --- abstract photon records (parallel arrays, length n_photons) -------------
+    // --- abstract photon records (parallel arrays, length n_records) -------------
     const std::vector<uint32_t>& macro_window() const { return T_; }   ///< data_T
     const std::vector<double>&   arrival_time() const { return t_; }    ///< data_t (within window)
     const std::vector<int16_t>&  channel() const { return N_; }         ///< detector ch (or marker ch)
@@ -247,17 +250,22 @@ public:
     /// species (SimSystem.n_species) for a background photon, -1 for a marker
     const std::vector<int16_t>&  emitting_species() const { return sp_; }
     /// @brief Id of the molecule that emitted, for every record of the stream.
-    /// @return one value per record: the molecule id for a photon of a molecule, 0 for a background
-    /// photon (emitting_species() tells it from molecule 0), -1 for a marker
+    /// @return one value per record: the molecule id (0 or more) for a photon of a molecule,
+    /// kBackgroundMolecule (-2) for a background photon, -1 for a marker
     const std::vector<int32_t>&  emitting_molecule() const { return mol_; }
     const std::vector<int8_t>&   event_type() const { return et_; }     ///< 0 = photon, 1 = marker
     const std::vector<uint16_t>& micro_time() const { return micro_; }  ///< FLIM micro-time channel
+    /// @brief Number of photons in the stream so far, those of the background included, without markers.
+    ///
+    /// The limit n_ph_max is on this number. n_records() is the length of the record arrays.
+    /// @return number of photons
+    uint64_t n_photons() const { return T_.size() - n_markers_; }
     /// @brief Number of records in the stream so far: photons and markers together.
     ///
     /// This is the length of the record arrays (macro_window, arrival_time, channel, micro_time,
-    /// event_type, emitting_species, emitting_molecule). The limit n_ph_max counts photons only.
+    /// event_type, emitting_species, emitting_molecule).
     /// @return number of records
-    uint64_t n_photons() const { return T_.size(); }
+    uint64_t n_records() const { return T_.size(); }
     /// @brief Index of the time window that is simulated next: the number of windows done so far.
     /// @return window index; the simulated time is the index x SimIntegrator.dt
     uint64_t current_window() const { return T0_; }

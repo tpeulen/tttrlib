@@ -240,6 +240,10 @@ def test_markers_excluded_from_photon_budget():
     photons = (ph["event_type"] == 0).sum()
     # the run stops on the PHOTON count, not total records — markers do not steal the budget
     assert photons >= 50000
+    # n_photons() leaves the markers out, n_records() is the length of the arrays
+    assert e.n_photons() == photons == e.get_state().n_photons
+    assert e.n_records() == len(ph["event_type"]) == photons + (ph["event_type"] == 2).sum()
+    assert e.n_records() > e.n_photons()
 
 
 def test_q_alex_validation():

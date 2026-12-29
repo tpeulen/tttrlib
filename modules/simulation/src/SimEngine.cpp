@@ -524,7 +524,7 @@ void SimEngine::emit_window() {
                 else if (ch >= set_.n_microtime_channels) ch = set_.n_microtime_channels - 1;
                 micro = uint16_t(ch);
             }
-            bg.push(t_bg_[j], j, nsp, 0, micro);   // emitting_species = n_species
+            bg.push(t_bg_[j], j, nsp, kBackgroundMolecule, micro);   // emitting_species = n_species
             t_bg_[j] -= std::log(rng_emit_.random0e1e()) / rate;
         }
         t_bg_[j] -= set_.dt;
@@ -568,7 +568,7 @@ void SimEngine::step(uint64_t n_windows) {
 SimState SimEngine::get_state() const {
     SimState s;
     s.window = T0_;
-    s.n_photons = T_.size();
+    s.n_photons = n_photons();
     s.id.reserve(mol_alive_); s.species.reserve(mol_alive_);
     s.x.reserve(mol_alive_); s.y.reserve(mol_alive_); s.z.reserve(mol_alive_);
     for (const auto& m : mols_) {
@@ -617,7 +617,7 @@ void SimEngine::batch_background(uint64_t n_windows) {
     });
     for (const auto& p : bgph) {
         T_.push_back(p.win); t_.push_back(p.t); N_.push_back(p.ch);
-        sp_.push_back(int16_t(nsp)); mol_.push_back(0); et_.push_back(0); micro_.push_back(p.micro);
+        sp_.push_back(int16_t(nsp)); mol_.push_back(kBackgroundMolecule); et_.push_back(0); micro_.push_back(p.micro);
     }
 }
 
@@ -635,7 +635,7 @@ void SimEngine::run() {
     const bool coast = set_.per_molecule_skip;
     // Stop on the PHOTON count, not the total record count — markers (CLSM scan or ALEX
     // laser-switch) must not consume the photon budget.
-    while (n_photons() - n_markers_ < set_.n_ph_max) {
+    while (n_photons() < set_.n_ph_max) {
         // Fast-forward when every alive molecule is asleep and not yet due to wake: nothing
         // can enter the focus during the gap, so only background is emitted. Surface flux
         // injection still runs over the whole gap, so the open-volume population stays balanced.
@@ -776,7 +776,7 @@ void SimEngine::run_independent_impl(uint64_t W) {
                 if (ch < 0) ch = 0; else if (ch >= set_.n_microtime_channels) ch = set_.n_microtime_channels - 1;
                 micro = uint16_t(ch);
             }
-            bg.push_back(IndPh{uint32_t(w), arr, int16_t(j), int16_t(nsp), 0, micro});
+            bg.push_back(IndPh{uint32_t(w), arr, int16_t(j), int16_t(nsp), kBackgroundMolecule, micro});
             t_bg_[j] -= std::log(rng_emit_.random0e1e()) / rate;
         }
     }
@@ -800,8 +800,8 @@ void SimEngine::run_independent_impl(uint64_t W) {
     if (!bg.empty()) runs.push_back({&bg, 0});
     if (!alexm.empty()) {
         runs.push_back({&alexm, 0});
-        // These bypass push_marker, so account for them here — otherwise `n_photons() -
-        // n_markers_` counts laser-switch markers as photons and overstates the budget.
+        // These bypass push_marker, so account for them here — otherwise `n_photons()`
+        // counts laser-switch markers as photons and overstates the budget.
         n_markers_ += alexm.size();
     }
     size_t total = 0; for (auto& c : runs) total += c.run->size();
@@ -880,7 +880,7 @@ uint64_t SimEngine::run_independent_budgeted() {
         reset_for_retry(diff0, emit0);
         run_independent(W);
 
-        const uint64_t got = n_photons() - n_markers_;
+        const uint64_t got = n_photons();
         if (got >= budget) { truncate_to_photon_budget(budget); return W; }
         if (cap && W >= cap) return W;          // the window horizon bound first
         if (W >= kMaxHorizon) return W;

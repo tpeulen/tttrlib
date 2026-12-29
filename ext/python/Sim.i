@@ -200,7 +200,8 @@ namespace tttrlib {
 
             ``macro_window`` (window index), ``arrival_time`` (within-window, macro units),
             ``channel`` (routing/detector), ``micro_time`` (TAC channel index),
-            ``species`` (== n_species marks background), ``molecule`` (emitter id),
+            ``species`` (== n_species marks background), ``molecule`` (emitter id, 0 or more;
+            -2 marks background, -1 a marker),
             ``event_type`` (0 = photon, 1 = marker).
             """
             import numpy as _np
