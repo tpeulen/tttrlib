@@ -8,6 +8,8 @@
  */
 #include "SimRandom.h"
 
+#include <stdexcept>
+
 namespace tttrlib {
 
 namespace {
@@ -32,6 +34,9 @@ void SimRandom::seed(uint32_t s) {
 }
 
 void SimRandom::init_by_array(const uint32_t* key, int key_length) {
+    // The reference mixes key[j] into the state: without a number there is nothing to read.
+    if (key == nullptr || key_length < 1)
+        throw std::invalid_argument("SimRandom::init_by_array: the key needs at least one number");
     seed(19650218UL);
     int i = 1, j = 0;
     int k = (N > key_length ? N : key_length);

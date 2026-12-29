@@ -56,7 +56,6 @@ build of the branch `r26-docs`. The manual describes these faults where a user m
 | `modules/streaming/include/StreamingCorrelator.h:297` | a photon older than the current bin is counted in the current bin without a message |
 | `modules/simulation/include/SimIntegrator.h:32` against `src/SimMicrotimeEncoder.cpp:53`, `include/SimSpecies.h:21-23`, `doc/simulator-guide.rst:86-90` | `dt` is called seconds in one place and used as milliseconds in the others |
 | `modules/simulation/include/SimEngine.h:260`; `src/SimEngine.cpp:526`, `:620` | `n_photons()` counts markers; background photons carry molecule id 0 like molecule 0 |
-| `modules/simulation/src/SimRandom.cpp:40` | `init_by_array` reads `key[0]` of an empty key |
 | `modules/io/base/src/TTTRStreamWriter.cpp:266`; `modules/io/pto/src/io_pto.cpp:836` | a batch is durable only from `auto_checkpoint` or `checkpoint()`, not "when the buffer limit is reached" as the header says; the PTO stream ignores the flag |
 | `modules/io/mat/src/MatFile.cpp:196-197`; `modules/io/base/src/PhotonSink.cpp:39-43` | `set_node_real/imag` do not check the byte count against the dimensions; `add_sink` takes the same sink twice |
 | `StreamingBurstDetector::get_bursts`, `SimSystem::emitters` | cannot be read from Python: no vector template for `Burst` and `SimEmitter` |

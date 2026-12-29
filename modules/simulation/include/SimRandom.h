@@ -54,7 +54,8 @@ public:
     /// code does.
     ///
     /// The same key gives the same random numbers. In Python the call takes one argument, a numpy
-    /// array of uint32, in place of key and key_length. The key needs at least one value.
+    /// array of uint32, in place of key and key_length. The key needs at least one value: an
+    /// empty key raises an error.
     /// @param key the seed values (unsigned 32 bit integers)
     /// @param key_length number of values in key
     void init_by_array(const uint32_t* key, int key_length);

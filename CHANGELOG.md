@@ -171,6 +171,8 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: `SimRandom.init_by_array` with an empty key raises an error** ("the key needs at least one number"). It
+  read a number behind the end of the key.
 - **Fixed: a pause in the photon stream does not fill the memory of a rolling intensity trace.**
   `StreamingIntensityTrace` with `set_max_bins(m)` and the trace of `StreamingBurstAnalyzer` (`set_trace(width, m)`)
   filled every bin of the pause before they cut the trace to m bins: a pause of 5e7 bins took 400 MB (the analyzer:
