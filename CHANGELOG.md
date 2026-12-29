@@ -171,6 +171,8 @@ by what a user notices, not by time.
 
 ---
 
+- **Fixed: the comments on the lag axis of `Correlator`** describe the axis that is computed (for 3 cascades of 10
+  bins: 0, 1, ..., 10, 12, ..., 30, 32, 36, ..., 68).
 - **Fixed: `help(tttrlib.SimIntegrator)`: `dt` is in milliseconds**, the unit of the macro time, as the simulator
   guide says. The text said seconds.
 - **Changed: the registry says what `fit23` and `fit24` do with their parameters**: `r0` and `rho` of `fit23` (`fit`

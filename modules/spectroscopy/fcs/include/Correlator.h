@@ -11,7 +11,7 @@
 //   cross-correlation formed t2 - t1 unsigned (all-zero when the second stream started first);
 //   `felekyan` was labelled with the wahl axis (spacing 2^k) while counting at 2^(k-1) -- it now
 //   has its own contiguous axis (CorrelatorCurve::update_axis).
-//   Also: the `wahl` label is the upper end of its coarse bin by up to one coarse step.
+//   The `wahl` label of a bin is the lag at which its pairs are counted.
 //   test/python/correlator/test_ab_correlator_reference.py.
 //   Register: okf/testing/algorithm-validation.md
 

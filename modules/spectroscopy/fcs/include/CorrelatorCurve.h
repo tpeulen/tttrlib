@@ -70,12 +70,16 @@ private:
     /*!
      *
      * @brief Updates x-axis (correlation bins) to the current parameters
-     *  
-     * tau_j = tau_(i_casc -1 ) + 2 ** (floor(i_casc-1 / n_bins))
      *
-     * for n_casc = 3, n_bins = 10 tau_j = [0, 1, 2, ..., 9, 10, 12, ..., 28, 30, 34, ..., 70] (j=0...n_casc*n_bins)
+     * Multi-tau axis: tau_0 = 0 and the first cascade is 1 ... n_bins. Cascade i (i >= 1)
+     * has the step 2^i and counts its pairs at whole multiples of it:
+     * tau_j = (floor(tau_(i n_bins) / 2^i) + m) 2^i for bin m = 1 ... n_bins of the cascade.
      *
-     * 
+     * for n_casc = 3, n_bins = 10 tau_j = [0, 1, 2, ..., 10, 12, 14, ..., 30, 32, 36, ..., 68]
+     * (j = 0 ... n_casc * n_bins)
+     *
+     * The method "felekyan" has an axis of its own: n_bins lags with the step 1, then
+     * cascades of n_bins lags with the steps 1, 2, 4, ...
      */
     void update_axis();
 

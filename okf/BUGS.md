@@ -43,7 +43,6 @@ build of the branch `r26-docs`. The manual describes these faults where a user m
 | `ImageLocalization.cpp:448-482`; `ImageLocalization.h:64`, `:74`, `:119` | registry and header describe least squares, `min_photons`, `max_iter`, `sigma_x` and a reset to the bounds that the code does not have | text only |
 | `modules/imaging/clsm/src/DecayPhasor.cpp:213`; `CLSMImage.cpp:4030`; `CLSMImage.h:1034`, `:1065-1073` | the phasor frequency is in cycles per micro time channel, the texts say MHz and GHz; the IRF shift uses the half maximum, the text says maximum; texts on `minimum_number_of_photons` and `stack_frames` | channel 232 against 268 |
 | `modules/imaging/clsm/include/CLSMImage.h:590` against `modules/core/include/TTTRMask.h` | micro time ranges of an image include both ends, those of a mask are half-open | by reading |
-| `modules/spectroscopy/fcs/include/Correlator.h:14`; `CorrelatorCurve.h:49-51` | comments contradict `CorrelatorCurve.cpp:67-76` (the old axis) | text only |
 
 **Streaming, simulation, files**
 
