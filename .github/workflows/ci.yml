@@ -278,7 +278,11 @@ jobs:
       - name: Install R packages
         # jsonlite reads the conformance case list. It is the only new R
         # dependency the suite needs; hand-rolling a JSON parser in R is worse.
-        run: Rscript -e 'install.packages("jsonlite", repos="https://cloud.r-project.org")'
+        # Several servers: a new version is missing from some mirrors for hours (404).
+        run: |
+          Rscript -e 'for (r in c(Sys.getenv("RSPM"), "https://cran.r-project.org", "https://cloud.r-project.org"))
+            if (nzchar(r) && !requireNamespace("jsonlite", quietly = TRUE)) install.packages("jsonlite", repos = r)
+            library(jsonlite)'
       # Retries and -f, because this is a plain web server and a blip fails the
       # job: `Build & test R interface` died here on a run where the host was
       # answering fine a minute later. -f matters as much as the retries -- without
