@@ -42,7 +42,8 @@ def test_sparse_and_dense_fit23_match(monkeypatch, objective, soft, fixed_bg):
     # The two sums round differently, so the optimiser may take other steps to the same optimum:
     # the objective agrees best, and the step count (third result of a fit) is not compared.
     np.testing.assert_allclose(actual[1], objectives, rtol=1e-9)
-    np.testing.assert_allclose(actual[0], parameters, rtol=1e-6, atol=1e-9)
+    # A background fraction of 1e-7 is none: its digits depend on the steps.
+    np.testing.assert_allclose(actual[0], parameters, rtol=1e-6, atol=1e-7)
     results, sparse = results.reshape(3, 5), actual[2].reshape(3, 5)
     np.testing.assert_allclose(np.delete(sparse, 2, 1), np.delete(results, 2, 1), rtol=1e-6, atol=1e-9)
     assert (sparse[:, 2] > 0).all()

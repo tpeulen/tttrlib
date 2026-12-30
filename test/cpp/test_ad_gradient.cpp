@@ -559,16 +559,16 @@ static void run() {
             report(std::fabs(rv.val - fd0) < 1e-12, label, std::fabs(rv.val - fd0), 1e-12);
 
             double gc[4];
-            const double eps13 = std::cbrt(2.220446049250313e-16);
-            double x[4] = {u[0], u[1], u[2], u[3]};
+            // Five points and a step of 1e-3: the slope along r0 is 0.016 at a cost of 1000,
+            // so a step near cbrt(epsilon) measured the rounding of the cost (4e-6).
+            const double h = 1e-3;
             for (int j = 0; j < 4; ++j) {
-                const double h = eps13 * std::max(std::fabs(u[j]), 1.0);
-                x[j] = u[j] + h;
-                const double fp = cost<double>(x, fixedrho, fx, counts_v.data());
-                x[j] = u[j] - h;
-                const double fm = cost<double>(x, fixedrho, fx, counts_v.data());
-                x[j] = u[j];
-                gc[j] = (fp - fm) / (2.0 * h);
+                auto at = [&](double d) {
+                    double x[4] = {u[0], u[1], u[2], u[3]};
+                    x[j] += d;
+                    return cost<double>(x, fixedrho, fx, counts_v.data());
+                };
+                gc[j] = (8.0 * (at(h) - at(-h)) - (at(2 * h) - at(-2 * h))) / (12.0 * h);
             }
 
             double max_rel = 0.0;
