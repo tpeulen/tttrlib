@@ -1,0 +1,12 @@
+ptolib is MIT-licensed (LICENSE). Its source package contains these libraries, unchanged except where
+their folder says so, each under its own licence:
+
+  thirdparty/zstd            Zstandard, Meta Platforms and contributors. BSD-3-Clause. zstd.c contains
+                             libdivsufsort-lite, Yuta Mori. MIT (its text is in zstd.c).
+  thirdparty/brotli          Brotli, the Brotli Authors. MIT.
+  thirdparty/lz4             LZ4 and xxHash, Yann Collet. BSD-2-Clause (texts: LICENSE, xxhash.c).
+  thirdparty/miniz           miniz, Rich Geldreich, RAD Game Tools, Valve Software. MIT.
+  thirdparty/nlohmann_json   JSON for Modern C++, Niels Lohmann. MIT.
+
+A program built with ptolib contains the codecs unless they are switched off, and then has to
+reproduce their notices.

@@ -16,8 +16,7 @@ bool brotli_compress(const unsigned char* in, std::size_t n, int level,
     // twenty times slower than 5 for no more ratio, and a caller that wants
     // an archive setting asks for it. The window is the largest standard one
     // (24) at every quality, so a stream written here at quality 11 is the
-    // byte-identical twin of the reference tool's `brotli -q 11 -w 24` --
-    // what the .drot libraries are pinned against.
+    // byte-identical twin of the reference tool's `brotli -q 11 -w 24`.
     int quality = level < 0 ? 5 : level;
     if (quality > BROTLI_MAX_QUALITY) quality = BROTLI_MAX_QUALITY;
     if (quality < BROTLI_MIN_QUALITY) quality = BROTLI_MIN_QUALITY;

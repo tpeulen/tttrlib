@@ -31,6 +31,8 @@ a later one changed or removed.
 The first entries, down to the line of dashes, are changes since 0.26.2 that the log had left out. They are sorted
 by what a user notices, not by time.
 
+- **ptolib 0.5.0**, the first public version. A damaged `.pto` or `.dstore` file gives an error; before, it could
+  end the process or ask for any amount of memory. Files and their contents are read as before.
 - **Fixed: asking for the type of a missing file (`inferTTTRFileType`) prints nothing.** Each of eight checks wrote
   "Error opening file". In a program that replaces its error output meanwhile, Windows ended the process there.
 - **Fixed: the convolution with the instrument response is exact for channels of any width.** All `fconv*` functions,

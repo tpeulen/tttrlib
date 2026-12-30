@@ -139,7 +139,7 @@ Libraries in thirdparty/
 The sources are in the repository and in the source distribution. They are
 compiled into the packages as said for each.
 
-ptolib 0.4.0 (v0.3.2-52-gc2e85c5), thirdparty/ptolib
+ptolib 0.5.0 (a2fe41f), thirdparty/ptolib
   The PTO container and the DataStore. Compiled into every package.
     Copyright (c) 2026 Thomas-Otavio Peulen
     MIT License (licenses/ptolib-MIT.txt)

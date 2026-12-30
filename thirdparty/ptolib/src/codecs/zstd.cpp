@@ -23,7 +23,8 @@ bool zstd_decompress(const unsigned char* in, std::size_t n, std::size_t raw_siz
                      std::vector<unsigned char>& out) {
     if (raw_size == 0) {
         const unsigned long long known = ZSTD_getFrameContentSize(in, n);
-        if (known != ZSTD_CONTENTSIZE_UNKNOWN && known != ZSTD_CONTENTSIZE_ERROR)
+        if (known != ZSTD_CONTENTSIZE_UNKNOWN && known != ZSTD_CONTENTSIZE_ERROR &&
+            within_ratio(kZstdMaxRatio, n, known))
             raw_size = static_cast<std::size_t>(known);
     }
     if (raw_size != 0) {
@@ -135,7 +136,8 @@ bool zstd_decompress_with(const unsigned char* in, std::size_t n, std::size_t ra
     }
     if (raw_size == 0) {
         const unsigned long long known = ZSTD_getFrameContentSize(in, n);
-        if (known == ZSTD_CONTENTSIZE_UNKNOWN || known == ZSTD_CONTENTSIZE_ERROR) return false;
+        if (known == ZSTD_CONTENTSIZE_UNKNOWN || known == ZSTD_CONTENTSIZE_ERROR ||
+            !within_ratio(kZstdMaxRatio, n, known)) return false;
         raw_size = static_cast<std::size_t>(known);
     }
     out.resize(raw_size);
@@ -148,6 +150,7 @@ bool zstd_decompress_with(const unsigned char* in, std::size_t n, std::size_t ra
 Codec zstd_codec() {
     Codec codec;
     codec.name = "zstd";
+    codec.max_ratio = kZstdMaxRatio;
 #ifndef PTOLIB_ZSTD_DECODE_ONLY
     codec.compress = &zstd_compress;
     codec.train = &zstd_train;

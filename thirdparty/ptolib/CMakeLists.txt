@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.16)
-project(ptolib VERSION 0.4.0 LANGUAGES C CXX)
+project(ptolib VERSION 0.5.0 LANGUAGES C CXX)
 include(GNUInstallDirs)
 # The header itself compiles as C++14 (a consumer builds it so); the tools and tests here use 17.
 
@@ -38,7 +38,7 @@ set_target_properties(ptolib PROPERTIES POSITION_INDEPENDENT_CODE ON CXX_STANDAR
     CXX_VISIBILITY_PRESET default VISIBILITY_INLINES_HIDDEN OFF)
 if(NOT PTOLIB_SHARED)
     # A static ptolib ends up inside a consumer's shared library, and two
-    # consumers in one process (imp.bff and tttrlib) may carry different
+    # consumers in one process may carry different
     # versions. Inline functions -- an implicit copy constructor among them --
     # are weak symbols the loader merges across libraries, so one library ran
     # the other's copy for a struct whose layout had changed (a SIGBUS in the
@@ -150,6 +150,12 @@ if(PTOLIB_BUILD_TESTS)
     if(TARGET test_torn_write)
         target_link_libraries(test_torn_write PRIVATE Threads::Threads)
     endif()
+    # Damaged files: a short run each time; CI runs it longer, with the sanitizers.
+    add_executable(fuzz_open tests/fuzz/fuzz_open.cpp)
+    target_link_libraries(fuzz_open PRIVATE ptolib_impl)
+    file(GLOB _ptolib_seeds "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/*.pto"
+                            "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/*.dstore")
+    add_test(NAME test_damaged_files COMMAND fuzz_open ${_ptolib_seeds} --runs 2000)
     # The conformance corpus writer: the canonical table and container the
     # Python reference builds too, so the two implementations are compared
     # file for file (python/tests/test_conformance.py).

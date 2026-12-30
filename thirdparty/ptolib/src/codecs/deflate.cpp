@@ -90,6 +90,7 @@ bool deflate_decompress(const unsigned char* in, std::size_t n, std::size_t raw_
 Codec deflate_codec() {
     Codec codec;
     codec.name = "deflate";
+    codec.max_ratio = kDeflateMaxRatio;
 #ifndef PTOLIB_DEFLATE_DECODE_ONLY
     codec.compress = &deflate_compress;
 #endif

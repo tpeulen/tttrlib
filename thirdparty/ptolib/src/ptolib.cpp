@@ -496,10 +496,60 @@ namespace pto {
 
 namespace {
 
+/// Descriptions nest a few levels. The JSON library works recursively, so one that nests
+/// deeper than any description does would use up the stack.
+const int kMaxJsonDepth = 128;
+
+bool json_nests_too_deep(const std::string& text) {
+    int depth = 0;
+    bool in_string = false;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        const char c = text[i];
+        if (in_string) {
+            if (c == '\\') ++i;
+            else if (c == '"') in_string = false;
+        } else if (c == '"') {
+            in_string = true;
+        } else if (c == '[' || c == '{') {
+            if (++depth > kMaxJsonDepth) return true;
+        } else if (c == ']' || c == '}') {
+            --depth;
+        }
+    }
+    return false;
+}
+
+/// Discarded when the text is not JSON.
+nlohmann::json parse_json(const std::string& text) {
+    if (json_nests_too_deep(text)) return nlohmann::json(nlohmann::json::value_t::discarded);
+    return nlohmann::json::parse(text, nullptr, false);
+}
+
+/// Reads msgpack for its nesting alone, and stops where it is too deep.
+struct NestingCheck : nlohmann::json_sax<nlohmann::json> {
+    int depth = 0;
+    bool deeper() { return ++depth <= kMaxJsonDepth; }
+    bool null() override { return true; }
+    bool boolean(bool) override { return true; }
+    bool number_integer(number_integer_t) override { return true; }
+    bool number_unsigned(number_unsigned_t) override { return true; }
+    bool number_float(number_float_t, const string_t&) override { return true; }
+    bool string(string_t&) override { return true; }
+    bool binary(binary_t&) override { return true; }
+    bool start_object(std::size_t) override { return deeper(); }
+    bool key(string_t&) override { return true; }
+    bool end_object() override { --depth; return true; }
+    bool start_array(std::size_t) override { return deeper(); }
+    bool end_array() override { --depth; return true; }
+    bool parse_error(std::size_t, const std::string&, const nlohmann::detail::exception&) override {
+        return false;
+    }
+};
+
 /// Read one string attribute out of a JSON object, or "" if it is not there.
 std::string attribute_of(const std::string& blob, const std::string& key) {
     if (blob.empty()) return std::string();
-    const nlohmann::json j = nlohmann::json::parse(blob, nullptr, false);
+    const nlohmann::json j = parse_json(blob);
     if (j.is_discarded() || !j.is_object()) return std::string();
     const auto it = j.find(key);
     if (it == j.end() || it->is_null()) return std::string();
@@ -511,7 +561,7 @@ std::string with_attribute(const std::string& blob, const std::string& key,
                            const nlohmann::json& value) {
     nlohmann::json j = nlohmann::json::object();
     if (!blob.empty()) {
-        nlohmann::json parsed = nlohmann::json::parse(blob, nullptr, false);
+        nlohmann::json parsed = parse_json(blob);
         if (!parsed.is_discarded() && parsed.is_object()) j = std::move(parsed);
     }
     if (value.is_null()) j.erase(key);
@@ -541,7 +591,7 @@ std::string with_attribute(const std::string& blob, const std::string& key,
 std::vector<NaRange> na_ranges_of(const std::string& blob) {
     std::vector<NaRange> out;
     if (blob.empty()) return out;
-    const nlohmann::json j = nlohmann::json::parse(blob, nullptr, false);
+    const nlohmann::json j = parse_json(blob);
     if (j.is_discarded() || !j.is_object()) return out;
     const auto it = j.find("na");
     if (it == j.end() || !it->is_array()) return out;
@@ -570,7 +620,7 @@ std::vector<NaRange> na_ranges_of(const std::string& blob) {
 
 std::vector<unsigned char> metadata_to_msgpack(const std::string& json_text) {
     if (json_text.empty()) return std::vector<unsigned char>();
-    const nlohmann::json parsed = nlohmann::json::parse(json_text, nullptr, false);
+    const nlohmann::json parsed = parse_json(json_text);
     if (parsed.is_discarded())
         throw std::invalid_argument("column metadata is not JSON: " + json_text);
     return nlohmann::json::to_msgpack(parsed);
@@ -578,6 +628,9 @@ std::vector<unsigned char> metadata_to_msgpack(const std::string& json_text) {
 
 std::string metadata_from_msgpack(const unsigned char* bytes, std::size_t n) {
     if (bytes == nullptr || n == 0) return std::string();
+    NestingCheck nesting;
+    if (!nlohmann::json::sax_parse(bytes, bytes + n, &nesting, nlohmann::json::input_format_t::msgpack))
+        return std::string();
     const nlohmann::json parsed =
         nlohmann::json::from_msgpack(bytes, bytes + n, true, false);
     if (parsed.is_discarded() || !parsed.is_object()) return std::string();
@@ -591,7 +644,7 @@ void Column::set_metadata(const std::string& json) {
         na_.clear();
         return;
     }
-    const nlohmann::json parsed = nlohmann::json::parse(json, nullptr, false);
+    const nlohmann::json parsed = parse_json(json);
     if (parsed.is_discarded())
         throw std::invalid_argument("column metadata is not JSON: " + json);
     if (!parsed.is_object())
@@ -635,7 +688,7 @@ void Column::set_attribute(const std::string& key, const std::string& value) {
 
 std::string Column::attribute_json(const std::string& key) const {
     if (metadata_.empty()) return std::string();
-    const nlohmann::json j = nlohmann::json::parse(metadata_, nullptr, false);
+    const nlohmann::json j = parse_json(metadata_);
     if (j.is_discarded() || !j.is_object()) return std::string();
     const auto it = j.find(key);
     if (it == j.end()) return std::string();
@@ -646,7 +699,7 @@ void Column::set_attribute_json(const std::string& key,
                                 const std::string& json_value) {
     nlohmann::json value;                       // null, which erases
     if (!json_value.empty()) {
-        value = nlohmann::json::parse(json_value, nullptr, false);
+        value = parse_json(json_value);
         if (value.is_discarded())
             throw std::invalid_argument("attribute '" + key +
                                         "' is not JSON: " + json_value);
@@ -680,7 +733,7 @@ void Column::add_na_range(std::size_t first, std::size_t last,
     nlohmann::json list = nlohmann::json::array();
     const std::string existing = attribute_json("na");
     if (!existing.empty()) {
-        nlohmann::json parsed = nlohmann::json::parse(existing, nullptr, false);
+        nlohmann::json parsed = parse_json(existing);
         if (!parsed.is_discarded() && parsed.is_array()) list = std::move(parsed);
     }
     list.push_back(entry);
@@ -3036,9 +3089,19 @@ bool compress_with_dictionary(const std::string& codec, const unsigned char* in,
     try { return c.compress_with(in, n, level, dictionary, out); } catch (...) { return false; }
 }
 
+namespace detail {
+bool can_expand_to(const std::string& codec, std::uint64_t n, std::uint64_t raw_size) {
+    CodecRegistry& r = codec_registry();
+    std::lock_guard<std::mutex> lock(r.mutex);
+    const auto it = r.codecs.find(codec);
+    return it == r.codecs.end() || within_ratio(it->second.max_ratio, n, raw_size);
+}
+}  // namespace detail
+
 bool decompress_with_dictionary(const std::string& codec, const unsigned char* in, std::size_t n,
                                 std::size_t raw_size, const std::vector<unsigned char>& dictionary,
                                 std::vector<unsigned char>& out) {
+    if (!detail::can_expand_to(codec, n, raw_size)) { out.clear(); return false; }
     Codec c;
     if (!find_codec(codec, &c) || !c.decompress_with) return false;
     try { return c.decompress_with(in, n, raw_size, dictionary, out); } catch (...) { return false; }
@@ -3047,8 +3110,17 @@ bool decompress_with_dictionary(const std::string& codec, const unsigned char* i
 bool decompress_bytes(const std::string& codec, const unsigned char* in, std::size_t n,
                       std::size_t raw_size, std::vector<unsigned char>& out) {
     Codec c;
-    if (!find_codec(codec, &c) || !c.decompress) { out.clear(); return false; }
-    try { return c.decompress(in, n, raw_size, out); } catch (...) { out.clear(); return false; }
+    if (!find_codec(codec, &c) || !c.decompress || !detail::can_expand_to(codec, n, raw_size)) {
+        out.clear();
+        return false;
+    }
+    try {
+        // Without a limit to the ratio (Brotli), a size far beyond the usual is not taken at its
+        // word: 0 asks for the output to grow as the stream delivers it.
+        if (c.max_ratio == 0 && raw_size > (std::size_t(64) << 20) && raw_size / 1024 > n)
+            return c.decompress(in, n, 0, out) && out.size() == raw_size;
+        return c.decompress(in, n, raw_size, out);
+    } catch (...) { out.clear(); return false; }
 }
 
 Encoding split_encoding(const std::string& encoding) {
@@ -3260,11 +3332,12 @@ void huffman_decode(const unsigned char* p, std::size_t bytes, std::uint64_t fir
     const std::size_t sample_at = at + 4;
     const std::size_t head = sample_at + 8 * std::size_t(samples);
     if (head > bytes || samples != (n + kHuffmanSample - 1) / kHuffmanSample) bad();
-    // the table: the next 12 bits -> {value, length}
+    // the table: the next 12 bits -> {value, length}. Kept per thread for the last code seen,
+    // which is matched by content: another segment can lie at the same address later.
     thread_local std::vector<std::uint16_t> table;
-    thread_local const unsigned char* table_for = nullptr;
-    thread_local std::size_t table_bytes = 0;
-    if (table_for != p || table_bytes != bytes) {
+    thread_local std::vector<unsigned char> table_for;
+    if (table.empty() || table_for.size() != at - 4 || std::memcmp(table_for.data(), p + 4, at - 4) != 0) {
+        table_for.clear();
         unsigned char len[256] = {0};
         for (std::uint16_t k = 0; k < symbols; ++k) {
             const unsigned char v = p[6 + 2 * k], l = p[7 + 2 * k];
@@ -3279,8 +3352,7 @@ void huffman_decode(const unsigned char* p, std::size_t bytes, std::uint64_t fir
             for (std::uint32_t fill = code[k]; fill < (1u << kHuffmanMaxBits); fill += 1u << len[k])
                 table[fill] = static_cast<std::uint16_t>(k | (len[k] << 8));
         }
-        table_for = p;
-        table_bytes = bytes;
+        table_for.assign(p + 4, p + at);
     }
     const unsigned char* bits = p + head;
     const std::size_t nbits = bytes - head;
@@ -3294,7 +3366,6 @@ void huffman_decode(const unsigned char* p, std::size_t bytes, std::uint64_t fir
         const std::size_t byte = static_cast<std::size_t>(bit / 8);
         std::memcpy(&word, bits + byte, std::min<std::size_t>(8, nbits - byte));
         const std::uint16_t e = table[(word >> (bit % 8)) & mask];
-        if (e == 0 && (table.size() == 0)) bad();
         const unsigned l = e >> 8;
         if (l == 0) bad();
         if (i >= first) out[i - first] = static_cast<unsigned char>(e & 0xFF);
@@ -3373,12 +3444,13 @@ struct LiteralCode {
 
     void set_lengths(const unsigned char* lengths) {
         huffman = true;
+        for (int k = 0; k < 256; ++k)
+            if (lengths[k] > kHuffmanMaxBits) throw std::runtime_error("store file: invalid literal code");
         std::memcpy(len, lengths, 256);
         huffman_codes(len, code);
         table.assign(std::size_t(1) << kHuffmanMaxBits, 0);
         for (int k = 0; k < 256; ++k) {
             if (!len[k]) continue;
-            if (len[k] > kHuffmanMaxBits) throw std::runtime_error("store file: invalid literal code");
             for (std::uint32_t fill = code[k]; fill < (1u << kHuffmanMaxBits); fill += 1u << len[k])
                 table[fill] = static_cast<std::uint16_t>(k | (len[k] << 8));
         }
@@ -3414,7 +3486,9 @@ struct LiteralCode {
 /// Script versions: 1 (the first, literals `w` bits, the parent's row only)
 /// and 2 (a reference selector -- the parent's row, or a sibling row `d`
 /// earlier in the same parent -- and literals by LiteralCode).
-const unsigned kMaxReferenceDepth = 8;   ///< a row resolves through at most 8 others
+const unsigned kMaxReferenceDepth = 8;   ///< a row resolves through at most 8 others of its column
+/// The same across columns, whose references may refer on. Beyond it a file is damaged.
+const unsigned kMaxReferenceChain = 64;
 
 struct ScriptHead {
     unsigned mode = 0;            // 0 literal, 1 edited
@@ -3511,7 +3585,8 @@ ScriptHead read_script_head(BitReader& in, unsigned version) {
 void apply_script(BitReader& in, const ScriptHead& head, const unsigned char* ref,
                   std::size_t ref_n, const LiteralCode& lit, std::vector<unsigned char>& out) {
     const std::uint64_t n = in.gamma() - 1;
-    if (n > (std::uint64_t(1) << 40)) throw std::runtime_error("store file: invalid reference row");
+    // A value takes a bit at least, or comes from the reference.
+    if (n > std::uint64_t(in.bytes) * 8 + ref_n) throw std::runtime_error("store file: invalid reference row");
     out.clear();
     out.reserve(static_cast<std::size_t>(n));
     if (head.mode == 0) {
@@ -3521,7 +3596,7 @@ void apply_script(BitReader& in, const ScriptHead& head, const unsigned char* re
     const std::uint64_t first = in.gamma() - 1, span = in.gamma() - 1;
     const unsigned k = static_cast<unsigned>(in.get(4));
     const std::uint64_t n_events = in.gamma() - 1;
-    if (first + span > ref_n) throw std::runtime_error("store file: a reference row reaches past its reference");
+    if (first > ref_n || span > ref_n - first) throw std::runtime_error("store file: a reference row reaches past its reference");
     std::uint64_t column = 0, events_read = 0;
     std::uint64_t next_column = 0;
     unsigned next_kind = 3;
@@ -3931,6 +4006,10 @@ struct BlobRef {
     std::vector<std::uint64_t> starts;  ///< decoded byte offset of each part
     const std::vector<unsigned char>* dictionary = nullptr;   ///< its column's, when it has one
 
+    /// Throws where a length cannot be: everything is sized from these before a byte is decoded.
+    static void check(std::uint64_t bytes, std::uint8_t codec, std::uint8_t transform,
+                      std::uint64_t raw_bytes);
+
     std::size_t n_parts() const { return parts.empty() ? 1 : parts.size(); }
     BlobSegment part(std::size_t k) const {
         if (!parts.empty()) return parts[k];
@@ -3951,6 +4030,9 @@ struct BlobRef {
         return lo;
     }
     void add_part(const BlobSegment& s) {
+        check(s.bytes, s.codec, s.transform, s.raw_bytes);
+        if (s.bytes > ~std::uint64_t(0) - bytes || s.raw_bytes > ~std::uint64_t(0) - raw_bytes)
+            throw std::runtime_error("store file: the lengths of a column's segments are damaged");
         if (parts.empty() && bytes == 0 && raw_bytes == 0 && offset == 0) {
             offset = s.offset; codec = s.codec; transform = s.transform;
         }
@@ -3960,6 +4042,24 @@ struct BlobRef {
         raw_bytes += s.raw_bytes;
     }
 };
+
+void BlobRef::check(std::uint64_t bytes, std::uint8_t codec, std::uint8_t transform,
+                    std::uint64_t raw_bytes) {
+    bool possible = true;
+    if (codec != kCodecNone) {
+        // An unknown codec is refused when its column is read.
+        possible = codec >= kCodecCount || detail::can_expand_to(kCodecNames[codec], bytes, raw_bytes);
+    } else if (transform == kTransformHuffman) {
+        possible = raw_bytes / 8 <= bytes;                      // a bit a value
+    } else if (transform == kTransformOffsets) {
+        possible = raw_bytes / 32 <= bytes;                     // 16 bytes a block of 64
+    } else if ((transform & 0xF0) == kTransformPack) {
+        possible = raw_bytes / 8 <= bytes;
+    } else {
+        possible = raw_bytes == bytes;
+    }
+    if (!possible) throw std::runtime_error("store file: a column's length is damaged");
+}
 
 // --- the directory, as bytes -------------------------------------------------
 
@@ -4003,8 +4103,9 @@ struct Reader {
     /// positional, so a field added in a later version has to be consumed
     /// exactly when it is present -- including for a column being skipped.
     std::uint32_t version = kVersion;
+    unsigned depth = 0;           ///< groups entered; \see GroupLevel
 
-    void need(std::size_t k) const {
+    void need(std::uint64_t k) const {
         if (i > n || k > n - i) throw std::runtime_error("store file: the directory is truncated");
     }
     void raw(void* out, std::size_t k) { need(k); std::memcpy(out, p + i, k); i += k; }
@@ -4024,7 +4125,7 @@ struct Reader {
             const std::uint32_t n = u32();
             // Each record is 26 bytes; a count the directory cannot hold is a
             // corrupt file, not an allocation to attempt.
-            need(static_cast<std::size_t>(n) * 26);
+            need(std::uint64_t(n) * 26);
             for (std::uint32_t k = 0; k < n; ++k) {
                 BlobSegment s;
                 s.offset = u64(); s.bytes = u64(); s.codec = u8(); s.transform = u8();
@@ -4037,8 +4138,25 @@ struct Reader {
         r.offset = u64(); r.bytes = u64();
         if (version >= 4) { r.codec = u8(); r.transform = u8(); r.raw_bytes = u64(); }
         else r.raw_bytes = r.bytes;
+        BlobRef::check(r.bytes, r.codec, r.transform, r.raw_bytes);
         return r;
     }
+};
+
+/// Groups nest at most this deep. The walks over the directory are recursive, so a damaged
+/// file must not decide how deep they go.
+const unsigned kMaxGroupDepth = 256;
+
+/// One group deeper, for as long as it lives.
+struct GroupLevel {
+    Reader& dir;
+    explicit GroupLevel(Reader& d) : dir(d) {
+        if (dir.depth >= kMaxGroupDepth) throw std::runtime_error("store file: groups nest too deep");
+        ++dir.depth;
+    }
+    ~GroupLevel() { --dir.depth; }
+    GroupLevel(const GroupLevel&) = delete;
+    GroupLevel& operator=(const GroupLevel&) = delete;
 };
 
 /// Version 6: the column record ends with a list of extensions,
@@ -4064,7 +4182,7 @@ std::vector<ColumnExtension> read_extensions(Reader& dir, std::uint8_t column_fl
         e.tag = dir.u32();
         e.flags = dir.u32();
         const std::uint64_t len = dir.u64();
-        dir.need(static_cast<std::size_t>(len));
+        dir.need(len);
         e.bytes.assign(reinterpret_cast<const char*>(dir.p + dir.i), static_cast<std::size_t>(len));
         dir.i += static_cast<std::size_t>(len);
         out.push_back(e);
@@ -4074,7 +4192,7 @@ std::vector<ColumnExtension> read_extensions(Reader& dir, std::uint8_t column_fl
 
 std::vector<std::uint64_t> read_row_starts(Reader& dir) {
     const std::uint32_t n = dir.u32();
-    dir.need(static_cast<std::size_t>(n) * 8);
+    dir.need(std::uint64_t(n) * 8);
     std::vector<std::uint64_t> out(n);
     for (std::uint32_t k = 0; k < n; ++k) out[k] = dir.u64();
     return out;
@@ -4301,7 +4419,11 @@ static_assert(static_cast<int>(ColumnType::Float64) == 0 &&
               "ColumnType values are part of the .dstore format; see kVersion");
 
 void write_node(BlobStream& out, Writer& dir, const DataStore& store,
-                const CodecPlan& plan) {
+                const CodecPlan& plan, unsigned depth = 1) {
+    if (depth > kMaxGroupDepth) {      // what no reader would open is not written
+        out.ok = false;
+        return;
+    }
     dir.str(store.label());
     dir.u64(store.n_rows());
 
@@ -4364,7 +4486,7 @@ void write_node(BlobStream& out, Writer& dir, const DataStore& store,
     dir.u32(static_cast<std::uint32_t>(names.size()));
     for (const std::string& name : names) {
         dir.str(name);
-        write_node(out, dir, store.group(name), plan);
+        write_node(out, dir, store.group(name), plan, depth + 1);
     }
 }
 
@@ -4379,6 +4501,17 @@ struct Blobs {
     std::uint64_t base = 0;
     /// The store's bytes when it is in memory rather than in `f`.
     const unsigned char* mem = nullptr;
+
+    /// Throws unless every segment lies inside the store: a stored length is bounded by the file
+    /// before anything is sized from it.
+    const BlobRef& inside(const BlobRef& r) const {
+        for (std::size_t k = 0; k < r.n_parts(); ++k) {
+            const BlobSegment s = r.part(k);
+            if (s.bytes != 0 && (s.offset > file_bytes || s.bytes > file_bytes - s.offset))
+                throw std::runtime_error("store file: a column points past the end");
+        }
+        return r;
+    }
 
     /// `n` stored bytes from `off` into a blob, or throw. An offset past the
     /// end of the file is the shape a truncated or doctored file takes, and
@@ -4543,7 +4676,7 @@ struct Blobs {
     }
     /// A whole blob, decoded.
     std::vector<unsigned char> read(const BlobRef& r) const {
-        std::vector<unsigned char> out(static_cast<std::size_t>(r.raw_bytes));
+        std::vector<unsigned char> out(static_cast<std::size_t>(inside(r).raw_bytes));
         read_range(r, 0, r.raw_bytes, out.data());
         return out;
     }
@@ -4623,6 +4756,7 @@ std::vector<std::uint64_t> read_bits(const Blobs& blobs, const BlobRef& r,
 
 void read_node(Reader& dir, const Blobs& blobs, DataStore& store,
                const ColumnFilter& want, const RowRange& rows) {
+    const GroupLevel level(dir);
     store.set_label(dir.str());
     const std::uint64_t node_rows = dir.u64();
     const std::uint64_t take = rows.take(node_rows);
@@ -4632,17 +4766,23 @@ void read_node(Reader& dir, const Blobs& blobs, DataStore& store,
     const std::uint64_t row_bits = dir.u64();
     const BlobRef row_blob = dir.blob();
     if (row_bits > 0) {
-        const std::uint64_t bits = rows.everything ? row_bits : take;
+        if (row_bits / 8 > blobs.inside(row_blob).raw_bytes)
+            throw std::runtime_error("store file: the row selection is shorter than its record says");
+        // A selection covers the rows it has; one shorter than the table selects none beyond.
+        const std::uint64_t left = row_bits > from ? row_bits - from : 1;
+        const std::uint64_t bits = rows.everything ? row_bits : std::min(take, left);
         std::vector<std::uint64_t> words = read_bits(blobs, row_blob, from, bits);
         if (bits > 0)
             store.set_row_mask_bits(words.data(), static_cast<std::size_t>(bits));
     }
 
     const std::uint32_t n_columns = dir.u32();
+    std::uint64_t longest = row_bits;
     for (std::uint32_t c = 0; c < n_columns; c++) {
         const std::string name = dir.str();
         const std::uint8_t raw_type = dir.u8();
         const std::uint64_t n = dir.u64();
+        longest = std::max(longest, n);
         const std::uint8_t flags = dir.u8();
         const BlobRef data_blob = dir.blob();
         BlobRef offsets_blob;
@@ -4676,6 +4816,13 @@ void read_node(Reader& dir, const Blobs& blobs, DataStore& store,
         const std::uint64_t got = rows.take(n);
         const std::uint64_t at = rows.start() < n ? rows.start() : n;
 
+        // Before anything is sized by it. (Division: a product could overflow.)
+        blobs.inside(data_blob);
+        const std::uint64_t holds = type == ColumnType::Bool ? data_blob.raw_bytes / 8 * 64
+                                  : data_blob.raw_bytes / (type == ColumnType::String ? 4 : element_bytes(type));
+        if (n > holds || (flags & kColumnHasMask && mask_bits / 8 > blobs.inside(mask_blob).raw_bytes))
+            throw std::runtime_error("store file: '" + name + "' is shorter than its record says");
+
         Column& column = store.column(store.add_column(name, type));
         if (!meta.empty()) column.set_metadata(meta);
         if (type == ColumnType::Bool) {
@@ -4686,11 +4833,18 @@ void read_node(Reader& dir, const Blobs& blobs, DataStore& store,
             // the rows, and is small by construction.
             const std::vector<unsigned char> raw = blobs.read(dict_blob);
             Reader d{raw.data(), raw.size(), 0};
-            std::vector<std::string> dictionary(d.u32());
+            const std::uint32_t labels = d.u32();
+            d.need(std::uint64_t(labels) * 4);             // the length of each, at least
+            std::vector<std::string> dictionary(labels);
             for (std::string& s : dictionary) s = d.str();
+            if (got > static_cast<std::uint64_t>(std::numeric_limits<int>::max()))
+                throw std::runtime_error("store file: '" + name + "' has more rows of text than fit; read it in windows");
             column.set_dictionary(dictionary);
             std::vector<int> codes(static_cast<std::size_t>(got));
             blobs.read_range(data_blob, at * 4, got * 4, codes.data());
+            for (int code : codes)
+                if (code < 0 || static_cast<std::uint32_t>(code) >= labels)
+                    throw std::runtime_error("store file: '" + name + "' refers to a text it does not hold");
             column.set_codes(codes.data(), static_cast<int>(got));
         } else {
             // Straight into the column's own buffer. resize_uninitialized does
@@ -4706,6 +4860,10 @@ void read_node(Reader& dir, const Blobs& blobs, DataStore& store,
             column.set_mask_bits(words.data(), static_cast<std::size_t>(bits));
         }
     }
+
+    // A selection takes a bit a row, so a count that nothing in the table bears out costs memory.
+    if (node_rows > longest && node_rows >> 32 != 0)
+        throw std::runtime_error("store file: the number of rows is damaged");
 
     const std::uint32_t n_groups = dir.u32();
     for (std::uint32_t g = 0; g < n_groups; g++) {
@@ -4815,6 +4973,7 @@ struct OpenStore {
 void walk_paths(Reader& dir, const std::string& prefix,
                 std::vector<std::string>& out, std::vector<std::string>* columns,
                 const std::string& want, bool here) {
+    const GroupLevel level(dir);
     dir.str();                                       // label
     dir.u64();                                       // n_rows
     dir.u64(); dir.blob();                           // row mask
@@ -4862,6 +5021,7 @@ void skip_node(Reader& dir);
 
 bool seek_to_group(Reader& dir, const std::string& prefix,
                    const std::string& want) {
+    const GroupLevel level(dir);
     dir.str();                                       // label
     dir.u64();                                       // n_rows
     dir.u64(); dir.blob();                           // row mask
@@ -5882,6 +6042,16 @@ struct StoreReader::Impl {
     std::map<std::string, Col> cols;
     std::vector<std::string> order;
     std::vector<std::string> levels;   // child levels by path; each is an extent column too
+    const std::uint64_t id;            // of this reader, never given again (an address is)
+
+    Impl() : id(next_id()) {}
+    ~Impl() { unmap(); }
+    Impl(const Impl&) = delete;
+    Impl& operator=(const Impl&) = delete;
+    static std::uint64_t next_id() {
+        static std::atomic<std::uint64_t> last{0};
+        return ++last;
+    }
 
     Blobs blobs() const {
         Blobs b;
@@ -5908,11 +6078,26 @@ struct StoreReader::Impl {
         if (s.offset > size || s.bytes > size - s.offset) return nullptr;
         return map + s.offset + in_part;
     }
-    std::uint64_t offset_at(const Col& c, std::uint64_t row) const {
-        std::uint64_t v = 0;
-        blobs().read_range(c.offsets, row * 8, 8, &v);
-        return v;
+    /// Where a ragged row's values lie: [first, second), inside the column.
+    std::pair<std::uint64_t, std::uint64_t> row_values(const Col& c, std::uint64_t row) const {
+        if (!c.info.ragged) throw std::runtime_error(filename + ": '" + c.info.name + "' is not ragged");
+        if (row >= c.info.n_rows)
+            throw std::runtime_error(filename + ": '" + c.info.name + "' has no row " + std::to_string(row));
+        std::uint64_t o[2];
+        blobs().read_range(c.offsets, row * 8, 16, o);
+        if (o[0] > o[1] || o[1] > c.info.n_values)
+            throw std::runtime_error(filename + ": '" + c.info.name + "' has damaged offsets");
+        return std::make_pair(o[0], o[1]);
     }
+    /// A referencing column's script for a row.
+    std::vector<unsigned char> script(const Col& c, std::uint64_t row) const {
+        const std::pair<std::uint64_t, std::uint64_t> at = row_values(c, row);
+        std::vector<unsigned char> out(static_cast<std::size_t>(at.second - at.first));
+        if (!out.empty()) blobs().read_range(c.data, at.first, at.second - at.first, out.data());
+        return out;
+    }
+    void row(const StoreReader& self, const std::string& name, std::uint64_t row,
+             std::vector<unsigned char>& out, unsigned chain) const;
     void unmap() {
 #ifdef _WIN32
         if (mapped) UnmapViewOfFile(mapped);
@@ -5985,6 +6170,7 @@ void StoreReader::Impl::open(const std::string& name, std::uint64_t base, std::u
     Reader dir{store.directory.data(), store.directory.size(), 0, store.format_version};
     // A node per level: the root, then groups, named "level/column" below it.
     std::function<void(const std::string&)> node = [&](const std::string& prefix) {
+        const GroupLevel level(dir);
         dir.str();                       // label
         dir.u64();                       // rows
         dir.u64(); dir.blob();           // row mask
@@ -6015,7 +6201,7 @@ void StoreReader::Impl::open(const std::string& name, std::uint64_t base, std::u
             for (const ColumnExtension& e : read_extensions(dir, flags)) {
                 if (e.tag == kExtensionZoneMap) {
                     c.zone.resize(e.bytes.size() / 16);
-                    std::memcpy(c.zone.data(), e.bytes.data(), c.zone.size() * 16);
+                    if (!c.zone.empty()) std::memcpy(c.zone.data(), e.bytes.data(), c.zone.size() * 16);
                 } else if (e.tag == kExtensionDictionary) {
                     c.dictionary.assign(e.bytes.begin(), e.bytes.end());
                 } else if (e.tag == kExtensionReference && !e.bytes.empty()) {
@@ -6043,6 +6229,8 @@ void StoreReader::Impl::open(const std::string& name, std::uint64_t base, std::u
                                              std::to_string(e.tag) + ")");
                 }
             }
+            blobs().inside(c.data);
+            blobs().inside(c.offsets);
             c.info.ragged = (flags & kColumnRagged) != 0;
             c.info.extent = (flags & kColumnExtent) != 0;
             c.width = std::max<std::size_t>(element_bytes(c.info.type), 1);
@@ -6050,6 +6238,13 @@ void StoreReader::Impl::open(const std::string& name, std::uint64_t base, std::u
             c.info.stored_bytes = c.data.bytes;
             c.info.raw_bytes = c.data.raw_bytes;
             c.info.n_values = c.info.ragged ? c.data.raw_bytes / c.width : c.info.n_rows;
+            // n_rows + 1 offsets; a column that never got a row may have none.
+            if (c.info.ragged && c.info.n_rows >= c.offsets.raw_bytes / 8 &&
+                !(c.info.n_rows == 0 && c.offsets.raw_bytes == 0))
+                throw std::runtime_error(filename + ": '" + c.info.name + "' has fewer offsets than rows");
+            for (std::size_t j = 0; j < c.row_starts.size(); ++j)
+                if (c.row_starts[j] > (j + 1 < c.row_starts.size() ? c.row_starts[j + 1] : c.info.n_rows))
+                    throw std::runtime_error(filename + ": '" + c.info.name + "' has a damaged row index");
             if (c.info.extent) {
                 // its values are the child level's rows, which it does not store
                 std::uint64_t last = 0;
@@ -6071,7 +6266,7 @@ void StoreReader::Impl::open(const std::string& name, std::uint64_t base, std::u
     node(std::string());
 }
 
-StoreReader::~StoreReader() { if (impl_) impl_->unmap(); }
+StoreReader::~StoreReader() = default;
 
 std::vector<std::string> StoreReader::levels() const { return impl_->levels; }
 
@@ -6154,61 +6349,62 @@ void StoreReader::offsets(const std::string& name, std::uint64_t first, std::uin
 }
 
 std::uint64_t StoreReader::row_size(const std::string& name, std::uint64_t row) const {
-    std::uint64_t o[2];
-    offsets(name, row, 1, o);
     const Impl::Col& c = impl_->col(name);
-    if (!c.reference.empty()) {
-        // the row's length leads its script
-        std::vector<unsigned char> script(static_cast<std::size_t>(o[1] - o[0]));
-        if (!script.empty()) impl_->blobs().read_range(c.data, o[0], o[1] - o[0], script.data());
-        BitReader in{script.data(), script.size(), 0};
-        read_script_head(in, c.script_version);
-        return in.gamma() - 1;
+    if (c.reference.empty()) {
+        const std::pair<std::uint64_t, std::uint64_t> at = impl_->row_values(c, row);
+        return at.second - at.first;
     }
-    return o[1] - o[0];
+    // the row's length leads its script
+    const std::vector<unsigned char> script = impl_->script(c, row);
+    BitReader in{script.data(), script.size(), 0};
+    read_script_head(in, c.script_version);
+    return in.gamma() - 1;
 }
 
 void StoreReader::row(const std::string& name, std::uint64_t row,
                       std::vector<unsigned char>& out) const {
-    if (impl_->col(name).info.extent)
-        throw std::runtime_error(impl_->filename + ": '" + name + "' is a level; read its extent");
-    const Impl::Col& rc = impl_->col(name);
-    if (!rc.reference.empty()) {
-        // A small per-thread cache of decoded rows: a run of siblings read in
-        // order then decodes each row once.
-        struct Cached { const void* reader; std::string column; std::uint64_t row; std::vector<unsigned char> v; };
-        thread_local std::vector<Cached> cache;
-        for (const Cached& k : cache)
-            if (k.reader == this && k.row == row && k.column == name) { out = k.v; return; }
-        std::uint64_t o[2];
-        offsets(name, row, 1, o);
-        std::vector<unsigned char> script(static_cast<std::size_t>(o[1] - o[0]));
-        if (!script.empty()) impl_->blobs().read_range(rc.data, o[0], o[1] - o[0], script.data());
-        const std::string::size_type slash = name.find_last_of('/');
-        const std::string level = slash == std::string::npos ? std::string() : name.substr(0, slash);
-        BitReader in{script.data(), script.size(), 0};
-        const ScriptHead head = read_script_head(in, rc.script_version);
-        std::vector<unsigned char> ref;
-        if (head.mode == 1) {
-            if (head.sibling) {
-                const std::uint64_t first = extent(level, parent(level, row)).first;
-                if (head.sibling > row - first)
-                    throw std::runtime_error(impl_->filename + ": '" + name + "': a sibling outside its parent");
-                this->row(name, row - head.sibling, ref);
-            } else {
-                this->row(rc.reference, parent(level, row), ref);
-            }
-        }
-        apply_script(in, head, ref.data(), ref.size(), rc.lit, out);
-        if (cache.size() >= 16) cache.erase(cache.begin());
-        cache.push_back(Cached{this, name, row, out});
+    impl_->row(*this, name, row, out, 0);
+}
+
+void StoreReader::Impl::row(const StoreReader& self, const std::string& name, std::uint64_t row,
+                            std::vector<unsigned char>& out, unsigned chain) const {
+    const Col& c = col(name);
+    if (c.info.extent) throw std::runtime_error(filename + ": '" + name + "' is a level; read its extent");
+    if (c.reference.empty()) {
+        const std::pair<std::uint64_t, std::uint64_t> at = row_values(c, row);
+        const std::uint64_t n = (at.second - at.first) * c.width;
+        out.resize(static_cast<std::size_t>(n));
+        if (n != 0) blobs().read_range(c.data, at.first * c.width, n, out.data());
         return;
     }
-    std::uint64_t o[2];
-    offsets(name, row, 1, o);
-    const Impl::Col& c = impl_->col(name);
-    out.resize(static_cast<std::size_t>((o[1] - o[0]) * c.width));
-    if (o[1] > o[0]) impl_->blobs().read_range(c.data, o[0] * c.width, (o[1] - o[0]) * c.width, out.data());
+    if (chain > kMaxReferenceChain)
+        throw std::runtime_error(filename + ": '" + name + "' refers to itself without end");
+    // A small per-thread cache of decoded rows: a run of siblings read in
+    // order then decodes each row once.
+    struct Cached { std::uint64_t reader; std::string column; std::uint64_t row; std::vector<unsigned char> v; };
+    thread_local std::vector<Cached> cache;
+    for (const Cached& k : cache)
+        if (k.reader == id && k.row == row && k.column == name) { out = k.v; return; }
+    const std::vector<unsigned char> stored = script(c, row);
+    BitReader in{stored.data(), stored.size(), 0};
+    const ScriptHead head = read_script_head(in, c.script_version);
+    std::vector<unsigned char> ref;
+    if (head.mode == 1) {
+        const std::string::size_type slash = name.find_last_of('/');
+        const std::string level = slash == std::string::npos ? std::string() : name.substr(0, slash);
+        const std::uint64_t parent = self.parent(level, row);
+        if (head.sibling) {
+            const std::uint64_t first = self.extent(level, parent).first;
+            if (first > row || head.sibling > row - first)
+                throw std::runtime_error(filename + ": '" + name + "': a sibling outside its parent");
+            this->row(self, name, row - head.sibling, ref, chain + 1);
+        } else {
+            this->row(self, c.reference, parent, ref, chain + 1);
+        }
+    }
+    apply_script(in, head, ref.data(), ref.size(), c.lit, out);
+    if (cache.size() >= 16) cache.erase(cache.begin());
+    cache.push_back(Cached{id, name, row, out});
 }
 
 const void* StoreReader::row_view(const std::string& name, std::uint64_t row,
@@ -6219,12 +6415,11 @@ const void* StoreReader::row_view(const std::string& name, std::uint64_t row,
         if (n) *n = row_size(name, row);
         return nullptr;
     }
-    std::uint64_t o[2];
-    offsets(name, row, 1, o);
-    if (n) *n = o[1] - o[0];
     const Impl::Col& c = impl_->col(name);
-    if (o[1] == o[0]) return impl_->map;   // an empty row: any valid pointer
-    return impl_->in_place(c.data, o[0] * c.width, (o[1] - o[0]) * c.width);
+    const std::pair<std::uint64_t, std::uint64_t> at = impl_->row_values(c, row);
+    if (n) *n = at.second - at.first;
+    if (at.first == at.second) return impl_->map;   // an empty row: any valid pointer
+    return impl_->in_place(c.data, at.first * c.width, (at.second - at.first) * c.width);
 }
 
 std::size_t StoreReader::n_segments(const std::string& name) const {

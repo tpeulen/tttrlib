@@ -5,7 +5,7 @@
  *        encoding, with separately compiled codec implementations.
  * \author Thomas-Otavio Peulen
  * \copyright MIT License, Thomas-Otavio Peulen
- * \version 0.4.0
+ * \version 0.5.0
  *
  * PTO is a self-contained, packed data container: an EBML document (DocType
  * `"pto"`) that binds opaque payloads into one file, gives each a UID that
@@ -26,9 +26,9 @@
 #define PTOLIB_H
 
 #define PTOLIB_VERSION_MAJOR 0
-#define PTOLIB_VERSION_MINOR 4
+#define PTOLIB_VERSION_MINOR 5
 #define PTOLIB_VERSION_PATCH 0
-#define PTOLIB_VERSION_STRING "0.4.0"
+#define PTOLIB_VERSION_STRING "0.5.0"
 
 #ifndef PTOLIB_API
 #define PTOLIB_API
@@ -394,7 +394,7 @@ private:
 /*!
  * \brief One column.
  *
- * Exactly one of the typed vectors is populated, chosen by \ref type. Nothing
+ * Exactly one of the typed vectors is populated, chosen by `type`. Nothing
  * is promoted on the way in: a float32 column stays float32, because half the
  * memory is the point and the histogram fill is templated on the type anyway.
  *
@@ -995,7 +995,7 @@ public:
      * For a reader or writer that moves a whole column at once and already
      * knows its type -- an HDF5 dataset, a memory-mapped block. Untyped because
      * the alternative is a switch that names all eleven typed accessors at
-     * every such call site, and the caller has just read \ref type to decide
+     * every such call site, and the caller has just read `type` to decide
      * which one it would name.
      *
      * Null for a Bool column, whose values are bit-packed and so do not exist
@@ -1041,7 +1041,7 @@ public:
     /*!
      * \brief Validity as a bit mask, whatever the storage.
      *
-     * Empty when every row is valid, which is the same convention \ref mask
+     * Empty when every row is valid, which is the same convention `mask`
      * uses. Ranges are expanded here rather than kept expanded, so a column
      * that nobody asks pays nothing: the whole point of the range form is that
      * a million rows of one fact do not become a million bits.
@@ -2388,7 +2388,7 @@ public:
     /*!
      * \brief The free names of the expression, in first-appearance order.
      *
-     * These are the columns \ref compute_mask and \ref compute_values expect,
+     * These are the columns \ref compute_mask and `compute_values` expect,
      * in the order they expect them. Names the engine resolves itself -- `pi`,
      * `e`, and every function it implements -- are not among them.
      */
@@ -2416,7 +2416,7 @@ public:
      * The answer to a gate is a bit, and returning it as an array of doubles
      * costs eight bytes a row to say one. The block loop already carries its
      * booleans as one byte per row, so only the block's closing store differs
-     * from \ref compute_values: the bytes are packed into words as the block
+     * from `compute_values`: the bytes are packed into words as the block
      * finishes, and no full-length intermediate exists at any point.
      *
      * A result that is not already boolean -- `"g"`, or `"g*2"` -- is taken as
@@ -2460,10 +2460,10 @@ public:
     /*!
      * \brief The free names of an already-normalised expression.
      *
-     * \param s an expression, after \ref normalise
+     * \param s an expression, after `normalise`
      * \return the names, deduplicated, in first-appearance order
      *
-     * Exposed for the same reason as \ref normalise: a caller that resolves
+     * Exposed for the same reason as `normalise`: a caller that resolves
      * columns before compiling needs exactly this list.
      */
     static std::vector<std::string> free_variables(const std::string& s);
@@ -2602,6 +2602,9 @@ struct Codec {
     std::function<bool(const unsigned char* in, std::size_t n, std::size_t raw_size,
                        const std::vector<unsigned char>& dictionary,
                        std::vector<unsigned char>& out)> decompress_with;
+    /// The most bytes one coded byte can decode to, by the format's own limits; 0 when there is
+    /// no such limit. A reader refuses a decoded size beyond it before it asks for the memory.
+    std::uint64_t max_ratio = 0;
 };
 /// Register a codec, replacing one of the same name. At least one callback
 /// must be present; a missing callback denotes an unsupported operation.
@@ -2697,7 +2700,7 @@ static constexpr const char* kStoreExtension = ".dstore";
  * \return false if the file could not be written. The reason goes to stderr.
  */
 bool write_store(const std::string& filename, const DataStore& store);
-/// \see write_store, with the codec and transforms \ref StoreOptions names.
+/// \see write_store, with the codec and transforms `StoreOptions` names.
 /// False, with the reason on stderr, if the codec is not registered.
 bool write_store(const std::string& filename, const DataStore& store,
                  const StoreOptions& options);
@@ -2746,7 +2749,7 @@ bool is_store_file(const std::string& filename);
  * \return bytes written, or 0 on failure.
  */
 std::uint64_t write_store_at(std::FILE* f, const DataStore& store);
-/// \see write_store_at, with \ref StoreOptions.
+/// \see write_store_at, with `StoreOptions`.
 std::uint64_t write_store_at(std::FILE* f, const DataStore& store,
                              const StoreOptions& options);
 
@@ -2890,7 +2893,7 @@ std::uint64_t store_bytes_read();
 
 class File;
 
-/// What \ref StoreReader::info reports about one column.
+/// What `StoreReader::info` reports about one column.
 struct ColumnInfo {
     std::string name;
     ColumnType type = ColumnType::UInt8;   ///< of a value
@@ -2904,7 +2907,7 @@ struct ColumnInfo {
     std::uint64_t raw_bytes = 0;           ///< of the values blob, decoded
 };
 
-/// One segment of a column's values, as \ref StoreReader::segment reports it.
+/// One segment of a column's values, as `StoreReader::segment` reports it.
 struct SegmentInfo {
     std::uint64_t first_value = 0;   ///< index of its first value
     std::uint64_t n_values = 0;
@@ -2917,13 +2920,13 @@ struct SegmentInfo {
  * \brief Writes a store column by column, in memory bounded by one segment per
  *        open column.
  *
- * The large-data counterpart of \ref write_store: the table never exists in
+ * The large-data counterpart of `write_store`: the table never exists in
  * memory. Each column buffers up to `segment_bytes` and then writes that as one
  * **segment** -- raw, or transformed and compressed on its own -- so any
  * number of columns can be filled interleaved (residues and their headers,
  * say, one record at a time). The file is format version 5; the directory
- * follows the last segment and the header is completed at \ref close, which
- * renames a temporary into place, as \ref write_store does.
+ * follows the last segment and the header is completed at `close`, which
+ * renames a temporary into place, as `write_store` does.
  *
  * A **ragged** column holds variable-length rows: \ref append_row adds one row
  * of `n` values, and the file stores the values back to back plus `rows + 1`
@@ -2944,10 +2947,10 @@ public:
      * \brief Stream the store into an open, writable container, as a new
      *        `dstore` object of `kind` called `name`.
      *
-     * The object is laid down at the container's tail and sized at \ref close,
+     * The object is laid down at the container's tail and sized at `close`,
      * so the store never exists anywhere else: no temporary, no copy. Until
      * then the container takes no other writes, and it must outlive the
-     * writer. \ref uid names the object after \ref close.
+     * writer. \ref uid names the object after `close`.
      */
     StoreWriter(File& container, const std::string& kind, const std::string& name,
                 const StoreOptions& options = StoreOptions(),
@@ -2958,7 +2961,7 @@ public:
 
     /*!
      * \brief A new column; returns its index.
-     * \param codec "" for the file's \ref StoreOptions codec, "none" for raw,
+     * \param codec "" for the file's `StoreOptions` codec, "none" for raw,
      *        else a codec name
      * \param segment_bytes this column's segment size; 0 for the writer's. A
      *        compressed column read row by row at random wants small ones: a
@@ -3055,8 +3058,8 @@ public:
      *
      * For small alphabets: 21 residue codes take 5 bits, 62.5 % of a byte.
      * The width is fixed, so any range still decodes alone -- a row is read
-     * without its segment -- and the column is served decoded (\ref view
-     * returns null; \ref read, \ref row and \ref segment_data decode). Set
+     * without its segment -- and the column is served decoded (`view`
+     * returns null; `read`, `row` and `segment_data` decode). Set
      * before the first append; a value that does not fit throws.
      */
     void set_bit_width(int column, unsigned bits);
@@ -3076,7 +3079,7 @@ public:
     /// Flush, write the directory, rename into place (or size the container's
     /// object). False on an I/O error.
     bool close();
-    /// The container object written, after \ref close; 0 for a file.
+    /// The container object written, after `close`; 0 for a file.
     std::uint64_t uid() const;
 
 private:
@@ -3089,8 +3092,8 @@ private:
  *
  * Opens the file, checks and parses the directory once, and maps the file
  * read-only. Every accessor is `const` and safe to call from many threads at
- * once. Raw segments are served zero-copy (\ref view, \ref row_view,
- * \ref segment_data); a compressed segment is decoded into the caller's
+ * once. Raw segments are served zero-copy (`view`, \ref row_view,
+ * `segment_data`); a compressed segment is decoded into the caller's
  * buffer, and only that segment. Root-level columns of any store version.
  */
 class StoreReader {
@@ -3254,14 +3257,14 @@ static constexpr const char* kPtoSidecarTag = "pto.sidecar_of";
  *
  * **Remote targets.** `pto.link.path` may itself be a URI (`scheme://...`,
  * e.g. `mmfdb://artifact/42`). ptolib does not fetch anything: an application
- * registers a resolver per scheme (\ref register_link_resolver) that fetches
+ * registers a resolver per scheme (`register_link_resolver`) that fetches
  * the object into its own cache and returns the local path; ptolib then
  * checks the recorded size (and SHA-256 when verifying) exactly as for a file.
  * Credentials belong to the resolver, never to the container or the URI. An
  * unregistered scheme or a failing resolver is an error naming the URI.
  *
- * \ref File::pack replaces a link by the target's bytes and keeps the record
- * under `pto.packed.*` (same four names), so \ref File::unpack can write the
+ * `File::pack` replaces a link by the target's bytes and keeps the record
+ * under `pto.packed.*` (same four names), so `File::unpack` can write the
  * file back out and restore the link.
  * @{
  */
@@ -3434,7 +3437,7 @@ PtoFileType classify_by_extension(const std::string& path);
 std::uint64_t pto_add_store(File& file, const std::string& kind,
                             const std::string& name, const DataStore& store,
                             std::uint64_t reserve = 0);
-/// \see pto_add_store, written with \ref StoreOptions: the object stays
+/// \see pto_add_store, written with `StoreOptions`: the object stays
 /// encoded `dstore`, and the compression is inside it, per column, so the
 /// directory and every partial read still work.
 std::uint64_t pto_add_store(File& file, const std::string& kind,
@@ -3443,7 +3446,7 @@ std::uint64_t pto_add_store(File& file, const std::string& kind,
 
 /// Replace a `dstore` object's payload from a store, in place where it fits.
 bool pto_update_store(File& file, std::uint64_t uid, const DataStore& store);
-/// \see pto_update_store, with \ref StoreOptions.
+/// \see pto_update_store, with `StoreOptions`.
 bool pto_update_store(File& file, std::uint64_t uid, const DataStore& store,
                       const StoreOptions& options);
 
@@ -3623,7 +3626,7 @@ public:
      * that state, whose space a later commit may use again; open again to see
      * the newer one.
      *
-     * The lock lives on the descriptor: \ref close drops it, so does a failed
+     * The lock lives on the descriptor: `close` drops it, so does a failed
      * open, and so does the process ending, however it ends.
      */
     bool open(const std::string& filename, bool writable = false);
@@ -3789,7 +3792,7 @@ public:
     /*!
      * \brief Bundle a file on disk, letting the file say what it is.
      *
-     * \ref add_file with \ref pto_classify_path in front of it: the caller
+     * \ref add_file with `pto_classify_path` in front of it: the caller
      * hands over a path and gets an object whose kind, encoding and media type
      * come from the file itself, named after it. The difference is who decides
      * -- `add_file` is for a caller that knows what it embedded, this is for
@@ -3813,7 +3816,7 @@ public:
      *
      * The object's encoding becomes `inner_encoding + "+" + codec` -- see
      * \ref split_encoding -- and its decoded size is recorded, so
-     * \ref read hands the original bytes back and a listing can say how big
+     * `read` hands the original bytes back and a listing can say how big
      * they are. \param level the codec's level, -1 for its default.
      * \return the uid, or 0 if the codec is not registered or failed; see
      *         \ref error.
@@ -3822,7 +3825,7 @@ public:
                             const std::string& codec, const std::string& name,
                             const unsigned char* data, std::size_t n,
                             int level = -1, std::uint64_t reserve = 0);
-    /// \see update, for an object added with \ref add_coded: the new payload is
+    /// \see update, for an object added with `add_coded`: the new payload is
     /// compressed with the object's own codec, in place where it fits.
     bool update_coded(std::uint64_t uid, const unsigned char* data, std::size_t n,
                       int level = -1);
@@ -3844,12 +3847,12 @@ public:
     /*!
      * \brief `n` bytes of a payload, starting `at` bytes into it.
      *
-     * The binding-facing half of \ref read_at: a caller pages through a payload
+     * The binding-facing half of `read_at`: a caller pages through a payload
      * at whatever granularity suits, instead of materialising all of it to look
      * at part of it. Reads short at the end of the payload rather than
      * throwing, like a file read does. Pages the bytes as stored: a compressed
      * object is paged compressed, since a window of a compressed stream has no
-     * meaning on its own -- \ref read decodes it whole.
+     * meaning on its own -- `read` decodes it whole.
      *
      * \throws std::runtime_error if there is no such object.
      */
@@ -3911,11 +3914,11 @@ public:
      * what a Becker & Hickl `.spc` needs: its reader looks for the `.set` next
      * to it on disk, and would otherwise silently read half a header.
      *
-     * Each object is named by its \ref PtoObject::name, or by its UID when it has none
+     * Each object is named by its `PtoObject::name`, or by its UID when it has none
      * -- and when two share a name, the later ones get the UID as well, because
      * a name is a label and nothing stops two objects having the same one.
      *
-     * A name is a relative path and is checked against \ref pto_object_names
+     * A name is a relative path and is checked against `pto_object_names`
      * before **anything** is written: one object that would land outside
      * `directory` fails the whole call, so a caller who sees the failure does
      * not also have half a directory. This is the check that stands between a
@@ -3999,7 +4002,7 @@ public:
     void set_cues(std::uint64_t uid, const std::vector<PtoCue>& cues);
 
     /// Push buffered writes to the operating system, so a second handle on
-    /// \ref File::filename sees what this one wrote.
+    /// `File::filename` sees what this one wrote.
     void flush() const;
 
     /// Where the EBML header begins: 0 for a plain container, more for an
@@ -4028,7 +4031,7 @@ public:
     /*!
      * \brief What a path would become inside this container. \see attach
      *
-     * The default is \ref classify_by_extension: a table of names, and
+     * The default is `classify_by_extension`: a table of names, and
      * `attachment`/`raw` for anything it does not know. An application that
      * can recognise a file by its bytes -- a photon library with format
      * sniffers -- overrides this, and \ref attach and \ref pto_bundle_files
@@ -4054,8 +4057,8 @@ public:
      *
      * The target's path is recorded relative to the container's directory
      * (absolute when it is on another volume), with its size, its SHA-256
-     * (read once, in blocks) and its modification time; see \ref kPtoLinkPath.
-     * \ref stream, \ref extract, \ref read and \ref File::open_address then
+     * (read once, in blocks) and its modification time; see `kPtoLinkPath`.
+     * \ref stream, \ref extract, `read` and \ref File::open_address then
      * read the target as if it were inside. Kind, encoding and media type are
      * inferred like \ref attach when left empty; `name` defaults to the
      * target's file name.
@@ -4071,7 +4074,7 @@ public:
      *
      * ptolib cannot hash a remote object, so the caller supplies its size and
      * SHA-256 (lowercase hex); reads then go through the scheme's resolver
-     * (\ref register_link_resolver) and are checked against them. `name`
+     * (`register_link_resolver`) and are checked against them. `name`
      * defaults to the last segment of the URI's path; kind and encoding to
      * "attachment" and "raw" when left empty.
      *
@@ -4081,7 +4084,7 @@ public:
                                const std::string& sha256, const std::string& name = "",
                                const std::string& kind = "", const std::string& encoding = "",
                                const std::string& media_type = "");
-    /// Whether `uid` is a link (\ref kPtoLinkPath).
+    /// Whether `uid` is a link (`kPtoLinkPath`).
     bool is_link(std::uint64_t uid) const;
     /// Whether `uid` is a packed link (\ref pack), whose record \ref unpack restores.
     bool is_packed(std::uint64_t uid) const;
@@ -4170,7 +4173,7 @@ public:
      *        all. The file is as small as the format allows and its payloads
      *        can no longer be mapped and used in place. For an archive or a
      *        copy that is about to be sent somewhere; alignment is a SHOULD, so
-     *        the result is still conformant. \see \ref pto_align.
+     *        the result is still conformant. \see `pto_align`.
      * \param reserve room to leave after every object, as a fraction of its
      *        payload — 0.25 gives a 4 MiB table a megabyte to grow into. The
      *        opposite trade: a bigger file that absorbs the next few updates
@@ -4218,7 +4221,7 @@ private:
  * table, the protocol PDF and the note somebody left. Each keeps its name, so
  * \ref File::disassemble puts the directory back as it was.
  *
- * \par What it does that a loop over \ref File::attach does not
+ * \par What it does that a loop over File::attach does not
  * - **A directory means everything under it**, recursively, with each object
  *   named by its path relative to that directory -- `raw/m001.ptu`, not
  *   `m001.ptu` -- so two files of the same name in different folders stay two
@@ -4302,7 +4305,7 @@ struct AddressTarget {
  *
  * An object whose name is the whole member path wins (the newest, as \ref
  * File::find); otherwise the shortest leading `/`-prefix of the member path
- * that names an object, with the remainder in \ref AddressTarget::rest -- the
+ * that names an object, with the remainder in `AddressTarget::rest` -- the
  * same shortest-prefix rule as \ref split_address, one level down.
  *
  * \return false, with `why` filled when given, if no prefix names an object.

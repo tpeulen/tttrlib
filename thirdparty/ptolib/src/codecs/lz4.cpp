@@ -32,7 +32,8 @@ bool lz4_decompress(const unsigned char* in, std::size_t n, std::size_t raw_size
         LZ4F_frameInfo_t info;
         std::size_t peek = n;
         const std::size_t r = LZ4F_getFrameInfo(d, &info, in, &peek);
-        if (!LZ4F_isError(r) && info.contentSize != 0) raw_size = static_cast<std::size_t>(info.contentSize);
+        if (!LZ4F_isError(r) && info.contentSize != 0 &&
+            within_ratio(kLz4MaxRatio, n, info.contentSize)) raw_size = static_cast<std::size_t>(info.contentSize);
         LZ4F_resetDecompressionContext(d);
     }
     out.reserve(raw_size);
@@ -59,6 +60,7 @@ bool lz4_decompress(const unsigned char* in, std::size_t n, std::size_t raw_size
 Codec lz4_codec() {
     Codec codec;
     codec.name = "lz4";
+    codec.max_ratio = kLz4MaxRatio;
 #ifndef PTOLIB_LZ4_DECODE_ONLY
     codec.compress = &lz4_compress;
 #endif
