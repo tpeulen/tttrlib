@@ -31,6 +31,8 @@ a later one changed or removed.
 The first entries, down to the line of dashes, are changes since 0.26.2 that the log had left out. They are sorted
 by what a user notices, not by time.
 
+- **Fixed: asking for the type of a missing file (`inferTTTRFileType`) prints nothing.** Each of eight checks wrote
+  "Error opening file". In a program that replaces its error output meanwhile, Windows ended the process there.
 - **Fixed: the convolution with the instrument response is exact for channels of any width.** All `fconv*` functions,
   `fconv_ref`, `dfa_convolve` and the decay fits used the trapezoid rule, which gives the channel of a pulse too much
   light. With channels of 50 ps, 0.1 ns came out as 0.103 ns, 0.3 ns as 0.301 ns; with 100 ps 0.110 and 0.305 ns.

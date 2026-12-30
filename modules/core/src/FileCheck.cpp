@@ -28,7 +28,7 @@ std::vector<std::string> get_supported_filetypes() {
 // Function to check if the file is a Photonscore ".photons" (D7) file
 bool isPhotonsFile(const std::string& filename) {
     char buf[64] = {};
-    FILE* file = open_file(filename, "rb");
+    FILE* file = open_file(filename, "rb", false);
     if (!file) return false;
     std::rewind(file);
     size_t read_size = std::fread(buf, 1, sizeof(buf), file);
@@ -41,7 +41,7 @@ bool isPhotonsFile(const std::string& filename) {
 
 // HDF5 file signature: "\x89HDF\r\n\x1A\n"
 bool isHDF5File(const std::string& filename) {
-    FILE* file = open_file(filename, "rb");
+    FILE* file = open_file(filename, "rb", false);
     if (!file) return false;
 
     const std::array<unsigned char, 8> hdf5_signature = {0x89, 'H', 'D', 'F', 0x0D, 0x0A, 0x1A, 0x0A};
@@ -65,7 +65,7 @@ bool isSMFile(const std::string& filename) {
     // little-endian machine the first eight bytes of a real SM file read as
     // 33554432, so the predicate rejected every genuine .sm file -- which is
     // why detection accepted ".sm" on the extension alone and never called it.
-    FILE* file = open_file(filename, "rb");
+    FILE* file = open_file(filename, "rb", false);
     if (!file) return false;
 
     auto read_be32 = [&](uint32_t& out) -> bool {
@@ -103,7 +103,7 @@ bool isSMFile(const std::string& filename) {
 // Function to check if the file is a PTU file
 bool isPTUFile(const std::string& filename) {
     char Magic[8] = {};
-    FILE* file = open_file(filename, "rb");
+    FILE* file = open_file(filename, "rb", false);
     if (!file) return false;
 
     std::rewind(file);
@@ -123,7 +123,7 @@ bool isPTUFile(const std::string& filename) {
 // Function to check if the file is an HT3 file
 bool isHT3File(const std::string& filename) {
     pq_ht3_Header_t ht3_header_begin{};
-    FILE* file = open_file(filename, "rb");
+    FILE* file = open_file(filename, "rb", false);
     if (!file) return false;
 
     std::rewind(file);
@@ -140,7 +140,7 @@ bool isHT3File(const std::string& filename) {
 // Function to check if the file is a BH132 file
 bool isBH132File(const std::string& filename) {
     bh_spc132_header_t rec{};
-    FILE* file = open_file(filename, "rb");
+    FILE* file = open_file(filename, "rb", false);
     if (!file) return false;
 
     std::rewind(file);
@@ -170,7 +170,7 @@ bool is_text(const void* data, size_t n) {
 // Function to check if the file is a Becker & Hickl SPC-QC file
 bool isBHSPCQCFile(const std::string& filename) {
     bh_spcqc_header_t head{};
-    FILE* file = open_file(filename, "rb");
+    FILE* file = open_file(filename, "rb", false);
     if (!file) return false;
 
     std::rewind(file);
@@ -212,7 +212,7 @@ bool isBHSPCQCFile(const std::string& filename) {
  * @brief Determines if the given file is a Carl Zeiss Confocor3 raw data file.
  */
 bool isCZConfocor3File(const std::string& filename) {
-    FILE* file = open_file(filename, "rb");
+    FILE* file = open_file(filename, "rb", false);
     if (!file) return false;
 
     cz_confocor3_settings_t rec{};
