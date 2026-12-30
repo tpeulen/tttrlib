@@ -310,12 +310,12 @@ bool write_bh_set_file(const std::string& filename, nlohmann::json &data){
     const int channels = container == BH_SPC600_256_CONTAINER ? 256 : 4096;
     double width = 0.0;
     if(find_tag(json, TTTRTagRes) >= 0){
-        const auto &v = get_tag(json, TTTRTagRes)["value"];
+        const nlohmann::json v = get_tag(json, TTTRTagRes)["value"];
         if(v.is_number()) width = v.get<double>();
     }
     double clock = 0.0;
     if(find_tag(json, TTTRTagGlobRes) >= 0){
-        const auto &v = get_tag(json, TTTRTagGlobRes)["value"];
+        const nlohmann::json v = get_tag(json, TTTRTagGlobRes)["value"];
         if(v.is_number()) clock = std::floor(v.get<double>() * 10.e9 + 0.5) / 10.e9;
     }
     const bool guessed = container != BH_SPCQC_CONTAINER && clock > 0.0 &&
