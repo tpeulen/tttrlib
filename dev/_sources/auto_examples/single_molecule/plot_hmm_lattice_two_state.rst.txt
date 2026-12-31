@@ -198,7 +198,7 @@ transition counts xi_sum re-estimate the transition matrix.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.287 seconds)
+   **Total running time of the script:** (0 minutes 0.111 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_hmm_lattice_two_state.py:

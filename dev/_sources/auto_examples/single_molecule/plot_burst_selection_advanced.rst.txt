@@ -122,9 +122,9 @@ Key Methods Demonstrated
     ================================================================================
     STEP 6: EXPORTING RESULTS
     ================================================================================
-    Exported burst properties to: /tmp/tmpb6sspsis/burst_analysis_20261231_080636.csv
-    Exported burst properties to: /tmp/tmpb6sspsis/burst_analysis_20261231_080636.json
-    Exported ChiSurf-compatible .bur file to: /tmp/tmpb6sspsis/burst_analysis_20261231_080636.bur
+    Exported burst properties to: /tmp/tmp9ssys9xp/burst_analysis_20261231_082627.csv
+    Exported burst properties to: /tmp/tmp9ssys9xp/burst_analysis_20261231_082627.json
+    Exported ChiSurf-compatible .bur file to: /tmp/tmp9ssys9xp/burst_analysis_20261231_082627.bur
 
     ================================================================================
     ANALYSIS COMPLETED SUCCESSFULLY
@@ -736,7 +736,7 @@ Key Methods Demonstrated
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.022 seconds)
+   **Total running time of the script:** (0 minutes 1.381 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_burst_selection_advanced.py:

@@ -114,7 +114,7 @@ The optimized parameter is ``fraction_1``. The fraction of the second pattern is
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.068 seconds)
+   **Total running time of the script:** (0 minutes 0.060 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_fit26.py:

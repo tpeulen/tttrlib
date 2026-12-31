@@ -203,13 +203,13 @@ absolute time — that is hardware — but how the ratio moves.
 
  .. code-block:: none
 
-      1 rates: the spectral method takes 3.7 times as long
-      2 rates: the spectral method takes 2.8 times as long
-      4 rates: the spectral method takes 4.3 times as long
-      8 rates: the spectral method takes 6.8 times as long
-     16 rates: the spectral method takes 11.8 times as long
-     32 rates: the spectral method takes 14.4 times as long
-     64 rates: the spectral method takes 16.8 times as long
+      1 rates: the spectral method takes 4.1 times as long
+      2 rates: the spectral method takes 2.9 times as long
+      4 rates: the spectral method takes 4.7 times as long
+      8 rates: the spectral method takes 8.2 times as long
+     16 rates: the spectral method takes 14.8 times as long
+     32 rates: the spectral method takes 21.6 times as long
+     64 rates: the spectral method takes 28.7 times as long
 
 
 
@@ -378,7 +378,7 @@ the numerics differ — and only one of the two is usable.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.662 seconds)
+   **Total running time of the script:** (0 minutes 0.274 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_convolution_methods.py:

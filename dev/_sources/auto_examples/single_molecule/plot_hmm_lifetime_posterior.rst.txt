@@ -373,7 +373,7 @@ not merely in practice.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 33.378 seconds)
+   **Total running time of the script:** (0 minutes 21.629 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_hmm_lifetime_posterior.py:

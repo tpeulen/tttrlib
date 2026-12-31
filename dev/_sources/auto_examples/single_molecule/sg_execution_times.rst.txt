@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**04:18.038** total execution time for 38 files **from auto_examples/single_molecule**:
+**02:45.870** total execution time for 38 files **from auto_examples/single_molecule**:
 
 .. container::
 
@@ -33,116 +33,116 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_bootstrap.py` (``plot_hmm_bootstrap.py``)
-     - 01:23.647
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_lifetime_posterior.py` (``plot_hmm_lifetime_posterior.py``)
-     - 00:33.378
+     - 00:53.101
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_clsm_superres_esrrf.py` (``plot_clsm_superres_esrrf.py``)
-     - 00:29.565
+     - 00:23.039
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_search_comparison.py` (``plot_burst_search_comparison.py``)
-     - 00:23.060
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_lifetime_posterior.py` (``plot_hmm_lifetime_posterior.py``)
+     - 00:21.629
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_analysis.py` (``plot_hmm_analysis.py``)
-     - 00:23.030
+     - 00:14.540
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_search_comparison.py` (``plot_burst_search_comparison.py``)
+     - 00:14.370
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_coincidence.py` (``plot_hmm_coincidence.py``)
-     - 00:20.872
+     - 00:13.489
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burstml_two_state.py` (``plot_burstml_two_state.py``)
-     - 00:17.345
+     - 00:08.434
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_phasor_diagnostic.py` (``plot_hmm_phasor_diagnostic.py``)
-     - 00:05.471
+     - 00:03.401
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_variational_bayes.py` (``plot_hmm_variational_bayes.py``)
-     - 00:03.682
+     - 00:02.747
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_selection_advanced.py` (``plot_burst_selection_advanced.py``)
-     - 00:02.022
+     - 00:01.381
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_blinking_acceptor.py` (``plot_hmm_blinking_acceptor.py``)
-     - 00:01.632
+     - 00:01.027
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_clsm_superres_limitations.py` (``plot_clsm_superres_limitations.py``)
-     - 00:01.606
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_state_channels.py` (``plot_hmm_state_channels.py``)
-     - 00:01.369
+     - 00:01.023
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_distance_refinement.py` (``plot_hmm_distance_refinement.py``)
-     - 00:01.229
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_microtime_selection_minimal.py` (``plot_microtime_selection_minimal.py``)
-     - 00:01.043
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_burst_pipeline.py` (``plot_hmm_burst_pipeline.py``)
-     - 00:00.896
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_microtime_selection_example.py` (``plot_microtime_selection_example.py``)
-     - 00:00.857
+     - 00:00.799
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_background_rate.py` (``plot_background_rate.py``)
-     - 00:00.836
+     - 00:00.795
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_state_channels.py` (``plot_hmm_state_channels.py``)
+     - 00:00.788
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_burst_pipeline.py` (``plot_hmm_burst_pipeline.py``)
+     - 00:00.569
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_alex_sm.py` (``plot_alex_sm.py``)
-     - 00:00.654
+     - 00:00.413
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_microtime_selection_minimal.py` (``plot_microtime_selection_minimal.py``)
+     - 00:00.402
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_single_molecule_pda_2.py` (``plot_single_molecule_pda_2.py``)
-     - 00:00.650
+     - 00:00.400
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_reference_decay_linearization.py` (``plot_reference_decay_linearization.py``)
-     - 00:00.520
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_microtime_selection_example.py` (``plot_microtime_selection_example.py``)
+     - 00:00.396
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_complete_burst_analysis_pipeline.py` (``plot_complete_burst_analysis_pipeline.py``)
-     - 00:00.501
+     - 00:00.299
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_feature_clustering.py` (``plot_burst_feature_clustering.py``)
-     - 00:00.380
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_variance.py` (``plot_burst_variance.py``)
-     - 00:00.372
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_reference_decay_linearization.py` (``plot_reference_decay_linearization.py``)
+     - 00:00.269
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_two_cde.py` (``plot_two_cde.py``)
-     - 00:00.370
+     - 00:00.242
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_variance.py` (``plot_burst_variance.py``)
+     - 00:00.230
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_fret_burst_analysis.py` (``plot_fret_burst_analysis.py``)
-     - 00:00.366
+     - 00:00.217
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_feature_clustering.py` (``plot_burst_feature_clustering.py``)
+     - 00:00.216
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_kalman_burst_detection.py` (``plot_kalman_burst_detection.py``)
-     - 00:00.337
+     - 00:00.214
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burstfilter_with_selection.py` (``plot_burstfilter_with_selection.py``)
-     - 00:00.309
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_lattice_two_state.py` (``plot_hmm_lattice_two_state.py``)
-     - 00:00.287
+     - 00:00.191
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_analysis_json.py` (``plot_burst_analysis_json.py``)
-     - 00:00.277
+     - 00:00.184
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_01_burst_analysis.py` (``plot_01_burst_analysis.py``)
-     - 00:00.254
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_pda_synthetic.py` (``plot_pda_synthetic.py``)
-     - 00:00.212
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burstfilter_dynamic_enhanced.py` (``plot_burstfilter_dynamic_enhanced.py``)
-     - 00:00.195
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_analysis_with_filter.py` (``plot_burst_analysis_with_filter.py``)
-     - 00:00.186
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_microtime_linearization.py` (``plot_microtime_linearization.py``)
-     - 00:00.179
+     - 00:00.170
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_single_molecule_mcs.py` (``plot_single_molecule_mcs.py``)
-     - 00:00.175
+     - 00:00.147
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_single_molecule_burst_selection.py` (``plot_single_molecule_burst_selection.py``)
-     - 00:00.138
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burst_analysis_with_filter.py` (``plot_burst_analysis_with_filter.py``)
+     - 00:00.143
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_microtime_linearization.py` (``plot_microtime_linearization.py``)
+     - 00:00.122
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_burstfilter_dynamic_enhanced.py` (``plot_burstfilter_dynamic_enhanced.py``)
+     - 00:00.118
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_hmm_lattice_two_state.py` (``plot_hmm_lattice_two_state.py``)
+     - 00:00.111
      - 0.0
    * - :ref:`sphx_glr_auto_examples_single_molecule_plot_single_molecule_pda_1.py` (``plot_single_molecule_pda_1.py``)
-     - 00:00.138
+     - 00:00.094
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_pda_synthetic.py` (``plot_pda_synthetic.py``)
+     - 00:00.085
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_single_molecule_plot_single_molecule_burst_selection.py` (``plot_single_molecule_burst_selection.py``)
+     - 00:00.074
      - 0.0

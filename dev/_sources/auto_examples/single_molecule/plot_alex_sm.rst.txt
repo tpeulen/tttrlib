@@ -465,7 +465,7 @@ so it is used here only to demonstrate loading and an intensity trace.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.654 seconds)
+   **Total running time of the script:** (0 minutes 0.413 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_alex_sm.py:

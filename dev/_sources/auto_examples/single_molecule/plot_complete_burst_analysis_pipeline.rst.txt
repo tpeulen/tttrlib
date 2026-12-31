@@ -592,7 +592,7 @@ Get burst properties
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.501 seconds)
+   **Total running time of the script:** (0 minutes 0.299 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_complete_burst_analysis_pipeline.py:

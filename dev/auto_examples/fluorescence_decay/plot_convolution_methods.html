@@ -948,13 +948,13 @@ absolute time — that is hardware — but how the ratio moves.</p>
 </span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">s</span></a> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">counts</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">speedup</span></a><span class="p">)</span><span class="p">:</span><span class="w">
 </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%3d</span><span class="s2"> rates: the spectral method takes </span><span class="si">%.1f</span><span class="s2"> times as long</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">s</span></a><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_convolution_methods_002.png" srcset="../../_images/sphx_glr_plot_convolution_methods_002.png" alt="plot convolution methods" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span> 1 rates: the spectral method takes 3.7 times as long
- 2 rates: the spectral method takes 2.8 times as long
- 4 rates: the spectral method takes 4.3 times as long
- 8 rates: the spectral method takes 6.8 times as long
-16 rates: the spectral method takes 11.8 times as long
-32 rates: the spectral method takes 14.4 times as long
-64 rates: the spectral method takes 16.8 times as long
+<img src="../../_images/sphx_glr_plot_convolution_methods_002.png" srcset="../../_images/sphx_glr_plot_convolution_methods_002.png" alt="plot convolution methods" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span> 1 rates: the spectral method takes 4.1 times as long
+ 2 rates: the spectral method takes 2.9 times as long
+ 4 rates: the spectral method takes 4.7 times as long
+ 8 rates: the spectral method takes 8.2 times as long
+16 rates: the spectral method takes 14.8 times as long
+32 rates: the spectral method takes 21.6 times as long
+64 rates: the spectral method takes 28.7 times as long
 </pre></div>
 </div>
 <p>The recursion is faster. How much depends on the computer and the compiler; only
@@ -1042,7 +1042,7 @@ overshoot beyond the neighbours: 2.2e-04 of the peak
 the numerics differ — and only one of the two is usable.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.662 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.274 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-fluorescence-decay-plot-convolution-methods-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/e60980901c8b1bf7bafb4afff4577336/plot_convolution_methods.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_convolution_methods.ipynb</span></code></a></p>

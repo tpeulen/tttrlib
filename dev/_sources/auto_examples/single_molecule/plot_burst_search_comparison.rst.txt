@@ -117,11 +117,11 @@ through the PSF rather than assumed pulse shapes.
     throughput and accuracy at the base condition
     method            recall    prec      F1   split   merge    Mph/s
     -----------------------------------------------------------------
-    sliding_window       0.842   0.689   0.758   0.171   0.015   360.20
-    cusum_sprt           0.925   1.000   0.961   0.000   0.135    68.82
-    maxtree              1.000   0.975   0.988   0.000   0.129     9.31
-    maxtree (Li&Ma)      1.000   0.997   0.998   0.000   0.135    10.64
-    bayesian_blocks      0.963   0.925   0.943   0.048   0.065     3.40
+    sliding_window       0.842   0.689   0.758   0.171   0.015   692.52
+    cusum_sprt           0.925   1.000   0.961   0.000   0.135    99.90
+    maxtree              1.000   0.975   0.988   0.000   0.129    16.05
+    maxtree (Li&Ma)      1.000   0.997   0.998   0.000   0.135    15.02
+    bayesian_blocks      0.963   0.925   0.943   0.048   0.065     5.52
 
     injection-recovery sweep
       condition 1/5: 200000 photons, 496 transits
@@ -854,7 +854,7 @@ through the PSF rather than assumed pulse shapes.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 23.060 seconds)
+   **Total running time of the script:** (0 minutes 14.370 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_burst_search_comparison.py:

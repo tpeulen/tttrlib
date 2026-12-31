@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**05:32.213** total execution time for 13 files **from auto_examples/correlation**:
+**03:36.979** total execution time for 13 files **from auto_examples/correlation**:
 
 .. container::
 
@@ -33,41 +33,41 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_auto_examples_correlation_plot_fdc_2d_microsecond_fret.py` (``plot_fdc_2d_microsecond_fret.py``)
-     - 01:56.452
+     - 01:41.977
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_fdc_2d_microsecond_fret_diffusion.py` (``plot_fdc_2d_microsecond_fret_diffusion.py``)
-     - 01:51.171
+     - 01:07.371
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_lifetime_fcs.py` (``plot_lifetime_fcs.py``)
-     - 00:51.649
+     - 00:23.134
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_fdc_2d_dynamics_resolution.py` (``plot_fdc_2d_dynamics_resolution.py``)
-     - 00:29.472
+     - 00:11.737
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_confocor3_two_ch_correlation_merge.py` (``plot_confocor3_two_ch_correlation_merge.py``)
-     - 00:09.259
+     - 00:04.423
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_confocor3_two_ch_correlation.py` (``plot_confocor3_two_ch_correlation.py``)
-     - 00:05.810
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_correlation_plot_estimate_noise.py` (``plot_estimate_noise.py``)
-     - 00:02.973
+     - 00:03.572
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_sliced_correlation.py` (``plot_sliced_correlation.py``)
-     - 00:02.269
+     - 00:01.859
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_correlation_plot_estimate_noise.py` (``plot_estimate_noise.py``)
+     - 00:01.337
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_fdc_2d.py` (``plot_fdc_2d.py``)
-     - 00:01.695
+     - 00:00.672
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_correlation_cr_filter.py` (``plot_correlation_cr_filter.py``)
-     - 00:00.570
+     - 00:00.356
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_gated_correlation.py` (``plot_gated_correlation.py``)
-     - 00:00.381
+     - 00:00.237
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_full_correlation.py` (``plot_full_correlation.py``)
-     - 00:00.330
+     - 00:00.195
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_normal_correlation.py` (``plot_normal_correlation.py``)
-     - 00:00.181
+     - 00:00.109
      - 0.0

@@ -219,7 +219,7 @@ good compromise on a bursty stream like this one.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.836 seconds)
+   **Total running time of the script:** (0 minutes 0.795 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_background_rate.py:

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:04.903** total execution time for 3 files **from auto_examples/streaming**:
+**00:03.248** total execution time for 3 files **from auto_examples/streaming**:
 
 .. container::
 
@@ -33,11 +33,11 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_auto_examples_streaming_plot_streaming_correlation.py` (``plot_streaming_correlation.py``)
-     - 00:04.246
+     - 00:02.928
      - 0.0
    * - :ref:`sphx_glr_auto_examples_streaming_plot_streaming_flim.py` (``plot_streaming_flim.py``)
-     - 00:00.413
+     - 00:00.229
      - 0.0
    * - :ref:`sphx_glr_auto_examples_streaming_plot_streaming_bursts.py` (``plot_streaming_bursts.py``)
-     - 00:00.244
+     - 00:00.090
      - 0.0

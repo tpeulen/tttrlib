@@ -100,10 +100,10 @@ programs.
 
  .. code-block:: none
 
-    SPC-132                      1.2 MB   tttrlib   1.30 ms/MB   phconvert    nan ms/MB
-    SPC-630, 256 channels        1.2 MB   tttrlib   1.32 ms/MB   phconvert    nan ms/MB
-    HT3                         71.8 MB   tttrlib   1.24 ms/MB   phconvert   5.70 ms/MB
-    PTU                         18.7 MB   tttrlib   1.68 ms/MB   phconvert   3.82 ms/MB
+    SPC-132                      1.2 MB   tttrlib   0.76 ms/MB   phconvert    nan ms/MB
+    SPC-630, 256 channels        1.2 MB   tttrlib   0.75 ms/MB   phconvert    nan ms/MB
+    HT3                         71.8 MB   tttrlib   0.62 ms/MB   phconvert   3.89 ms/MB
+    PTU                         18.7 MB   tttrlib   1.01 ms/MB   phconvert   2.38 ms/MB
 
 
 
@@ -137,7 +137,7 @@ programs.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 6.101 seconds)
+   **Total running time of the script:** (0 minutes 4.805 seconds)
 
 
 .. _sphx_glr_download_auto_examples_tttr_plot_tttr_read_benchmark.py:
