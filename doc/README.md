@@ -23,8 +23,9 @@ pip install .                                       # tttrlib must be importable
 make -C doc html
 ```
 
-The gallery scripts are shown but not run. `TTTRLIB_DOCS_EXECUTE_EXAMPLES=1` with
-`TTTRLIB_DATA=/path/to/tttr-data` runs them, which takes long; the CI does not do it.
+The gallery scripts are shown but not run, so they have no pictures. To run them, set
+`TTTRLIB_DOCS_EXECUTE_EXAMPLES=1`, `TTTRLIB_DATA=/path/to/tttr-data` and, to run three at
+a time, `TTTRLIB_DOCS_JOBS=3`. The CI does this for the web page.
 
 ## Check
 

@@ -47,8 +47,9 @@ Note: Replace the file paths with your own data.
 
 import sys
 from pathlib import Path
-import tttrlib
+import matplotlib.pyplot as plt
 import numpy as np
+import tttrlib
 # Make the `examples` package importable when this script is run directly,
 # from any working directory.
 sys.path[:0] = [str(_p) for _p in Path(__file__).resolve().parents
@@ -106,3 +107,28 @@ print("Number of events in channel 0:", len(data_ch0))
 indices_low_cr = data.get_selection_by_count_rate(1e-3, 10)
 data_low_cr = data[indices_low_cr]
 print("Number of events with low count rate:", len(data_low_cr))
+
+########################
+# Plotting the photons
+########################
+
+# The number of photons per 10 ms shows single molecules as peaks. The micro times of all photons
+# together are the fluorescence decay.
+time = data.macro_times * data.header.macro_time_resolution
+micro_ns = data.header.micro_time_resolution * 1e9
+
+fig, (ax_trace, ax_decay) = plt.subplots(1, 2, figsize=(10, 3.6))
+counts, edges = np.histogram(time, bins=np.arange(0.0, time[-1], 0.01))
+ax_trace.plot(edges[:-1], counts, lw=0.7)
+ax_trace.set_xlabel("time (s)")
+ax_trace.set_ylabel("photons per 10 ms")
+for channel in data.used_routing_channels:
+    micro = data[data.get_selection_by_channel([int(channel)])].micro_times
+    decay = np.bincount(micro // 16)
+    ax_decay.semilogy(np.arange(decay.size) * 16 * micro_ns, np.maximum(decay, 0.5), lw=0.9,
+                      label=f"channel {channel}")
+ax_decay.set_xlabel("micro time (ns)")
+ax_decay.set_ylabel("photons")
+ax_decay.legend(fontsize=8)
+fig.tight_layout()
+plt.show()

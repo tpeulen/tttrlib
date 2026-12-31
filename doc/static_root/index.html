@@ -49,8 +49,7 @@
   <body>
     <main>
       <h1>tttrlib documentation</h1>
-      <p>Select a documentation version. The stable documentation is the
-      release-oriented default.</p>
+      <p>Choose the version that you use.</p>
       <div id="versions" class="versions">
         <a class="version" href="stable/index.html">
           <strong>stable</strong><br>
@@ -71,7 +70,8 @@
             link.className = "version";
             link.href = entry.url || "stable/index.html";
             const label = entry.label || entry.version;
-            const suffix = entry.stable ? "Current stable documentation" : "Archived documentation";
+            const suffix = entry.version === "dev" ? "Newest state, before a release"
+              : entry.stable ? "Current stable documentation" : "Documentation of this release";
             link.innerHTML = "<strong>" + label + "</strong><br>" + suffix;
             root.appendChild(link);
           });

@@ -56,6 +56,15 @@ resource.setrlimit(resource.RLIMIT_FSIZE, ({limit}, resource.RLIM_INFINITY))
 """
 
 
+#: HDF5 1.10 (Ubuntu 24.04) crashes when the process ends after a file could not be closed. The
+#: error is reported before that; the process then ends without the clean-up of HDF5.
+_LEAVE_OLD_HDF5 = """
+import os, re, sys
+if sys.platform == "linux" and re.search(r"libhdf5[a-z_]*\\.so\\.10[0-9]", open("/proc/self/maps").read()):
+    os._exit(0)
+"""
+
+
 def _run(code):
     run = subprocess.run(
         [sys.executable, "-c", code], capture_output=True, text=True, errors="replace"
@@ -81,6 +90,7 @@ def test_a_file_that_is_cut_off_is_an_error(tmp_path, container, limit):
         + "assert write() is True\n"  # it fits without the limit
         + _LIMIT.format(limit=limit)
         + "assert write() is False\n"
+        + (_LEAVE_OLD_HDF5 if container == "PHOTON-HDF5" else "")
     )
 
 

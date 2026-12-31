@@ -2227,7 +2227,8 @@ jobs:
       CMAKE_CXX_COMPILER_LAUNCHER: sccache
       TTTRLIB_DATA: ${{ github.workspace }}/tttr-data
       BUILD_TIER: 4
-      TTTRLIB_DOCS_EXECUTE_EXAMPLES: "0"
+      TTTRLIB_DOCS_EXECUTE_EXAMPLES: "1"
+      TTTRLIB_DOCS_JOBS: "3"
     steps:
       - uses: mozilla-actions/sccache-action@v0.0.9
       - uses: actions/checkout@v4

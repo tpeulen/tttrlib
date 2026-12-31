@@ -116,16 +116,14 @@ plt.tight_layout()
 
 speedup = np.asarray(t_spec) / np.asarray(t_rec)
 for n, s in zip(counts, speedup):
-    print("%3d rates: spectral is %.1fx slower" % (n, s))
+    print("%3d rates: the spectral method takes %.1f times as long" % (n, s))
 
 # %%
-# The recursion wins everywhere, and the gap *widens* with the rate count. That
-# is exactly the regime a donor ⊗ FRET ⊗ anisotropy model lives in — its rate
-# spectrum is an outer product, so tens of rates is normal — which means the
-# frequency domain is at its worst precisely where such a model would want it.
+# The recursion is faster. How much depends on the computer and the compiler; only
+# for one to four rates can the two be equally fast, as on Windows. Models with
+# FRET and anisotropy combine the rates of all parts and easily have tens of them.
 #
-# **Use the recursion.** It is the default, so this is also the "do nothing"
-# answer.
+# **Use the recursion.** It is the default.
 #
 # When you do need the transform
 # ------------------------------

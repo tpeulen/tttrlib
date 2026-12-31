@@ -282,6 +282,8 @@ if BUILD_TIER >= 4:
             "remove_config_comments": True,
             "run_stale_examples": False,
             "abort_on_example_error": False,
+            # examples run at the same time; each may need some GB of memory
+            "parallel": int(os.environ.get("TTTRLIB_DOCS_JOBS", "1")),
 
         }
 

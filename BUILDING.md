@@ -292,8 +292,9 @@ python ../tools/check_docs_coverage.py api-coverage.yml . _build/html/stable
 ```
 
 The build ends without a warning. The scripts of the example gallery are shown, not
-run; `TTTRLIB_DOCS_EXECUTE_EXAMPLES=1` with `TTTRLIB_DATA=/path/to/tttr-data` runs
-them, which takes long. `test/download_test_data.py --output-dir ./tttr-data` fetches
+run, and have no pictures. `TTTRLIB_DOCS_EXECUTE_EXAMPLES=1` with
+`TTTRLIB_DATA=/path/to/tttr-data` runs them, `TTTRLIB_DOCS_JOBS=3` three at a time; the
+build of the web page does both. `test/download_test_data.py --output-dir ./tttr-data` fetches
 the data.
 
 The docstrings of the Python module come from the comments of the C++ headers. After a

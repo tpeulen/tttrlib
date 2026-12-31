@@ -14,6 +14,9 @@ A ``TTTR`` object has the attribute ``header``, a :class:`tttrlib.TTTRHeader`.
 
 import os
 from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
 import tttrlib
 
 # Use TTTRLIB_DATA if set, otherwise fall back to repository layout
@@ -105,3 +108,19 @@ header = tttrlib.TTTRHeader()
 # in which each dictionary corresponds to a meta-data field in the header. For instance,
 
 print(header.json) # '{\n "tags": []\n}'
+
+#%%
+# Using the calibration
+# =====================
+# With the resolution of the micro time, the decay gets a time axis in nanoseconds.
+
+photons = data.micro_times[data.event_types == 0]
+decay = np.bincount(photons)
+time_ns = np.arange(decay.size) * micro_time_resolution * 1e9
+
+fig, ax = plt.subplots(figsize=(6.5, 3.8))
+ax.semilogy(time_ns, np.maximum(decay, 0.5), lw=0.8)
+ax.set_xlabel("micro time (ns)")
+ax.set_ylabel("photons")
+fig.tight_layout()
+plt.show()

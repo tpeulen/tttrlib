@@ -55,77 +55,75 @@ channel = data.routing_channels
 event_type = data.event_types
 header = data.header
 
-"""
-For a more detailed description on the meaning of these attributes see :ref:`_tttr-attributes`.
-A detailed description on the meta data in :class:`TTTRHeader`is given in :ref:`_TTTR-Header`.
+#%%
+# For a more detailed description on the meaning of these attributes see :ref:`tttr-attributes`.
+# A detailed description on the meta data in :class:`TTTRHeader` is given in :ref:`sphx_glr_auto_examples_tttr_plot_tttr_header.py`.
+#
+# .. _tttr-attributes:
+#
+# .. table:: Description of the most important TTTR object attributes
+#     :widths: auto
+#
+#     +----------------+----------------------------------------------------------------------------------+
+#     | Name           | Description                                                                      |
+#     +================+==================================================================================+
+#     |Macro time      | Number of macro time clock cycles since the start of the recording               |
+#     +----------------+----------------------------------------------------------------------------------+
+#     |Micro time      | Number of micro time channels since last macro time (unused in PicoQuant T2 mode)|
+#     +----------------+----------------------------------------------------------------------------------+
+#     |Channel number  | Channel number (an identifier) of the event                                      |
+#     +----------------+----------------------------------------------------------------------------------+
+#     |Event type      | Type of the event                                                                |
+#     +----------------+----------------------------------------------------------------------------------+
+#     |Header          | Contains meta data of TTTR objects                                               |
+#     +----------------+----------------------------------------------------------------------------------+
+#
+# Some manufactures inject special markers that relate to "events" into the TTTR
+# stream. Some manufacturers use the same routing channel numbers for markers and
+# for photon detection channels. To distinguish photons from markers, ``TTTR``
+# objects present for every event an additional event type specifier. The event
+# types stored in TTTR objects help to distinguish such events from normal photon
+# events. Currently the following events are considered.
+#
+# .. _event-types:
+#
+# .. table:: Table of event type identifiers
+#     :widths: auto
+#
+#     +--------------------------+-------------------------+
+#     | Event type               | Event type number       |
+#     +==========================+=========================+
+#     |Photon event              |0                        |
+#     +--------------------------+-------------------------+
+#     |Special event             |1                        |
+#     +--------------------------+-------------------------+
+#
+# Overflow events that are used in some file formats are implicitly considered
+# when reading the files. The precise type of a special event depends often on
+# channel number associated to the event. A use case for the decoding of imaging
+# data is in :doc:`/clsm-flim-guide`.
+#
+# .. note::
+#     The units of the macro time and the micro time *depend* on the specific
+#     instrument settings.
+#
+#
+#
+# Some records contain no event but, for instance, the number of overflows since the last record. A file
+# can therefore have more records than the ``TTTR`` object has events.
 
-.. _tttr-attributes:
-.. table:: Description of the most important TTTR object attributes
-    :widths: auto
+import matplotlib.pyplot as plt
+import numpy as np
 
-    +----------------+----------------------------------------------------------------------------------+
-    | Name           | Description                                                                      |
-    +================+==================================================================================+
-    |Macro time      | Number of macro time clock cycles since the start of the recording               |
-    +----------------+----------------------------------------------------------------------------------+
-    |Micro time      | Number of micro time channels since last macro time (unused in PicoQuant T2 mode)|
-    +----------------+----------------------------------------------------------------------------------+
-    |Channel number  | Channel number (an identifier) of the event                                      |
-    +----------------+----------------------------------------------------------------------------------+
-    |Event type      | Type of the event                                                                |
-    +----------------+----------------------------------------------------------------------------------+
-    |Header          | Contains meta data of TTTR objects                                               |
-    +----------------+----------------------------------------------------------------------------------+
+#%%
+# The four arrays of the first 200 events:
 
-Some manufactures inject special markers that relate to ""events"" into the TTTR
-stream. Some manufacturers use the same routing channel numbers for markers and
-for photon detection channels. To distinguish photons from markers, ``TTTR``
-objects present for every event an additional event type specifier. The event
-types stored in TTTR objects help to distinguish such events from normal photon
-events. Currently the following events are considered.
-
-.. _event-types:
-.. table:: Table of event type identifiers
-    :widths: auto
-
-    +--------------------------+-------------------------+
-    | Event type               | Event type number       |
-    +==========================+=========================+
-    |Photon event              |0                        |
-    +--------------------------+-------------------------+
-    |Special event             |1                        |
-    +--------------------------+-------------------------+
-
-Overflow events that are used in some file formats are implicitly considered
-when reading the files. The precise type of a special event depends often on
-channel number associated to the event. A use case for the decoding of imaging
-data is presented in the :ref:`Imaging:Confocal laser scanning` section.
-
-.. note::
-    The units of the macro time and the micro time *depend* on the specific
-    instrument settings.
-
-
-In some TTTR containers certain record types contain no photon information but
-count for instance the number of overflows since the last TTTR record, the total
-number macro time, micro time, routing channel numbers is usually smaller than
-the number of TTTR records in a file. This can be inspected on the command line
-for a ``tttrlib`` build *debug* mode :ref:`Installation:Compliation` when
-opening the BH-SPC132 file provided in the test folder.
-
-.. code-block:: none
-
-    READING TTTR FILE
-    -- Filename: ./data/bh/bh_spc132.spc
-    -- Container type: 2
-    -- TTTR record type: 7
-    -- Number of records: 299999
-    -- Allocating memory for 299999 TTTR records.
-    -- Resulting number of TTTR entries: 152312
-    -- Used routing channels: 9, 8, 0, 1,
-
-In the example file contains 299999 entries whereas overall only 152312 TTTR
-entries are stored. The example file corresponds to a single-molecule measurement
-where a large fraction of the entries are overflow records.
-
-"""
+fig, axes = plt.subplots(4, 1, figsize=(7, 6), sharex=True)
+for ax, values, name in zip(axes, (macro_time, micro_time, channel, event_type),
+                            ("macro time", "micro time", "channel", "event type")):
+    ax.plot(np.arange(200), values[:200], ".", ms=4)
+    ax.set_ylabel(name)
+axes[-1].set_xlabel("event")
+fig.align_ylabels(axes)
+fig.tight_layout()
+plt.show()

@@ -57,8 +57,8 @@ Diffusion per window is 2.4% of w0 and the kinetics stay continuous-time,
 so nothing in the reconstruction is load-bearing for the recovery.
 
 Method and provenance as in ``plot_fdc_2d.py`` (Ishii & Tahara 2013;
-Kondo et al. 2019). Full runtime 4 to 15 minutes, depending on the computer; the
-numbers above regenerate from the fixed seeds.
+Kondo et al. 2019). The script below uses one seed per point and takes some minutes.
+With all three seeds it gives the numbers above and takes 4 to 15 minutes, depending on the computer.
 """
 
 import matplotlib.pyplot as plt
@@ -78,7 +78,7 @@ D_UM2_S = W0 * W0 / (4 * TAU_DIFF)      # 11.25 um2/s
 TAUS = (3.2, 0.8)             # donor lifetimes of E = 0.2 / 0.8 at tau0 = 4 ns
 POP = (20, 20)                # expected molecules per species in the box
 T_STREAM = 5.0
-SEEDS = (11, 23, 31)
+SEEDS = (11,)             # (11, 23, 31) for the numbers in the table above
 RELAX = [200e-9, 500e-9, 1e-6, 2e-6, 5e-6, 10e-6, 5e-3]
 
 
@@ -178,7 +178,7 @@ for j in range(len(SEEDS)):
     ax.loglog(RELAX[:6], fitted[:6, j], "o", ms=4, alpha=0.4,
               color="tab:blue")
 ax.loglog(RELAX[:6], mean[:6], "o-", color="tab:blue",
-          label="fitted (mean of 3 seeds)")
+          label=f"fitted ({len(SEEDS)} seed(s) per point)")
 ax.loglog([RELAX[6]], [mean[6]], "x", ms=9, color="tab:red",
           label="5 ms relaxation: gated by diffusion")
 ax.axvspan(25e-9 * 3, 75e-9, color="tab:orange", alpha=0.2,

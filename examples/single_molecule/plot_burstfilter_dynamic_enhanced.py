@@ -1,209 +1,81 @@
 """
-Enhanced BurstFilter: Dynamic Parameter Changes Example
-=======================================================
+Changing burst filters
+======================
 
-This example demonstrates the enhanced BurstFilter class with dynamic filtering capabilities.
-Users can now change filter parameters and see previously filtered bursts "reappear".
+Burst filters usually need some trying. This example finds the bursts of a measurement once and then
+applies different filters to them.
 
-Key features demonstrated:
-- Dynamic parameter changes without permanent burst removal
-- Filter state tracking and reapplication
-- Burst reappearance when parameters are relaxed
-- Filter reset and clearing capabilities
+Each filter works on the bursts that are left. A looser filter therefore does not bring removed bursts
+back. Call ``clear_filters`` first, which restores all bursts that were found.
 """
 
-# %%
-# Import required libraries
-import tttrlib
-import numpy as np
+import sys
+from pathlib import Path
 
-# %%
-# Load sample data
-# ----------------
-# For this example, we'll use sample data. In practice, you would load your own TTTR files.
-print("Note: This example requires actual TTTR data to run completely.")
-print("For demonstration purposes, we'll show the enhanced workflow.\n")
-
-# In a real scenario, you would load data like this:
-# data = tttrlib.TTTR('your_file.ptu', 'PTU')
-# burst_filter = tttrlib.BurstFilter(data)
-
-# %%
-# Enhanced BurstFilter Workflow Demonstration
-# ============================================
-
-print("="*70)
-print("ENHANCED BURSTFILTER: Dynamic Filtering Workflow")
-print("="*70)
-
-# Simulate the workflow (would need real data to execute)
-
-workflow_steps = """
-1. INITIAL BURST DETECTION
-   burst_filter = tttrlib.BurstFilter(data)
-   burst_filter.set_burst_parameters(min_photons=30, window_photons=10, window_time_max=1e-3)
-   bursts = burst_filter.find_bursts()  # Stores raw_bursts internally
-   print(f"Found {len(bursts)} raw bursts")
-
-2. APPLY INITIAL FILTERS (tracked automatically)
-   burst_filter.filter_by_size(min_size=50, max_size=1000)      # Size filter
-   burst_filter.filter_by_duration(min_duration=1e-4, max_duration=1e-2)  # Duration filter
-   burst_filter.merge_bursts(max_gap=5)                         # Merge close bursts
-   print(f"After initial filtering: {len(burst_filter.get_bursts())} bursts")
-
-3. DYNAMIC PARAMETER CHANGES - BURSTS CAN "REAPPEAR"
-   # Relax size filter - smaller bursts come back
-   burst_filter.filter_by_size(min_size=25, max_size=1000)
-   print(f"After relaxing size filter: {len(burst_filter.get_bursts())} bursts")
-
-   # Tighten duration filter - more bursts filtered out
-   burst_filter.filter_by_duration(min_duration=5e-4, max_duration=5e-3)
-   print(f"After tightening duration filter: {len(burst_filter.get_bursts())} bursts")
-
-4. FILTER RESET AND REAPPLICATION
-   # Reset to original unfiltered bursts
-   burst_filter.reset_to_raw_bursts()
-   print(f"After reset to raw: {len(burst_filter.get_bursts())} bursts")
-
-   # Reapply all filters with current parameters
-   burst_filter.reapply_filters()
-   print(f"After reapplying filters: {len(burst_filter.get_bursts())} bursts")
-
-5. COMPLETE FILTER CLEARING
-   # Clear all filters and start fresh
-   burst_filter.clear_filters()
-   print(f"After clearing all filters: {len(burst_filter.get_bursts())} bursts")
-"""
-
-print(workflow_steps)
-
-# %%
-# Key Benefits of Enhanced BurstFilter
-# ====================================
-
-benefits = """
-KEY BENEFITS OF ENHANCED BURSTFILTER:
-
-✅ DYNAMIC PARAMETER CHANGES
-   - Change filter parameters without permanent burst loss
-   - Previously filtered bursts can reappear when parameters are relaxed
-   - Interactive exploration of filter effects
-
-✅ FILTER STATE TRACKING
-   - Automatic tracking of applied filters and their parameters
-   - Reproducible filtering pipelines
-   - Easy parameter adjustment and reapplication
-
-✅ IMPROVED USER EXPERIENCE
-   - No need to restart burst search when adjusting filters
-   - Intuitive workflow: find bursts once, filter dynamically
-   - Better control over burst analysis process
-
-✅ BACKWARD COMPATIBILITY
-   - All existing code continues to work unchanged
-   - New methods are additive, not replacing existing functionality
-   - Same performance for static filtering workflows
-
-✅ ADVANCED ANALYSIS CAPABILITIES
-   - Compare different filtering strategies easily
-   - Optimize parameters interactively
-   - Support for complex multi-stage filtering pipelines
-"""
-
-print(benefits)
-
-# %%
-# Code Example for Dynamic Filtering
-# ==================================
-
-code_example = '''
-# Enhanced BurstFilter usage example
+import matplotlib.pyplot as plt
 
 import tttrlib
 
-# Load data
-data = tttrlib.TTTR('experiment.ptu', 'PTU')
-bf = tttrlib.BurstFilter(data)
+# Make the `examples` package importable when this script is run directly,
+# from any working directory.
+sys.path[:0] = [str(_p) for _p in Path(__file__).resolve().parents
+                if (_p / "examples" / "_example_data.py").is_file()][:1]
 
-# Set burst search parameters
-bf.set_burst_parameters(min_photons=30, window_photons=10, window_time_max=1e-3)
+from examples._example_data import get_data_path
 
-# Find bursts (stores raw_bursts internally)
-bursts = bf.find_bursts()
-print(f"Initial bursts: {len(bursts)}")
-
-# Apply filters (tracked automatically)
-bf.filter_by_size(min_size=50)
-bf.filter_by_duration(min_duration=1e-4, max_duration=1e-2)
-print(f"After filtering: {len(bf.get_bursts())}")
-
-# Change parameters - bursts can reappear!
-bf.filter_by_size(min_size=25)  # More permissive
-print(f"After parameter change: {len(bf.get_bursts())}")  # May show more bursts
-
-# Reset and reapply with different strategy
-bf.reset_to_raw_bursts()
-bf.filter_by_size(min_size=100)  # More restrictive
-bf.filter_by_duration(min_duration=1e-3)  # Longer bursts only
-print(f"New filtering strategy: {len(bf.get_bursts())}")
-
-# Clear everything and start over
-bf.clear_filters()
-bursts = bf.find_bursts()  # Fresh start
-'''
-
-print("CODE EXAMPLE:")
-print(code_example)
+data = tttrlib.TTTR(str(get_data_path("bh/bh_spc132.spc")), "SPC-130")
 
 # %%
-# Testing the Enhanced Functionality
-# ==================================
+# Find the bursts
+# ---------------
+burst_filter = tttrlib.BurstFilter(data)
+burst_filter.set_burst_parameters(min_photons=30, window_photons=10, window_time_max=1e-3)
+burst_filter.find_bursts()
+all_bursts = burst_filter.burst_properties
+print(f"bursts found: {len(all_bursts)}")
 
-print("\n" + "="*50)
-print("TESTING ENHANCED FUNCTIONALITY")
-print("="*50)
+# %%
+# Apply filters
+# -------------
+# Sizes are numbers of photons, durations are in seconds.
+burst_filter.filter_by_size(100, 1000)
+print(f"at least 100 photons: {len(burst_filter.get_bursts())}")
 
-try:
-    # Test that enhanced methods exist
-    bf_class = tttrlib.BurstFilter
+burst_filter.filter_by_duration(2e-3, 10e-3)
+strict = burst_filter.burst_properties
+print(f"and 2 to 10 ms long: {len(strict)}")
 
-    enhanced_methods = [
-        'reset_to_raw_bursts',
-        'reapply_filters',
-        'clear_filters'
-    ]
+# %%
+# A looser filter changes nothing, because the smaller bursts are already removed.
+burst_filter.filter_by_size(40, 1000)
+print(f"looser size filter on top: {len(burst_filter.get_bursts())}")
 
-    print("Checking for enhanced methods:")
-    for method in enhanced_methods:
-        if hasattr(bf_class, method):
-            print(f"  ✓ {method}")
-        else:
-            print(f"  ✗ {method} - MISSING")
+# %%
+# Start again with other filters
+# ------------------------------
+# The burst search does not have to be repeated.
+burst_filter.clear_filters()
+print(f"after clear_filters: {len(burst_filter.get_bursts())}")
 
-    # Test Python interface methods
-    python_methods = [
-        'find_bursts_as_list',
-        'filter_by_size_as_list',
-        'reset_to_raw_bursts',
-        'reapply_filters',
-        'clear_filters'
-    ]
+burst_filter.filter_by_size(40, 1000)
+burst_filter.filter_by_duration(2e-3, 10e-3)
+loose = burst_filter.burst_properties
+print(f"at least 40 photons and 2 to 10 ms long: {len(loose)}")
 
-    print("\nChecking Python interface methods:")
-    for method in python_methods:
-        if hasattr(bf_class, method):
-            print(f"  ✓ {method}")
-        else:
-            print(f"  ✗ {method} - MISSING")
-
-    print("\n✅ Enhanced BurstFilter is ready for dynamic filtering!")
-
-except Exception as e:
-    print(f"❌ Error testing enhanced functionality: {e}")
-    print("Make sure tttrlib is properly compiled with the enhancements.")
-
-print("\n" + "="*70)
-print("Enhanced BurstFilter demonstration complete!")
-print("Users can now change filter parameters dynamically,")
-print("and previously filtered bursts will reappear as appropriate.")
-print("="*70)
+# %%
+# Compare the selections
+# ----------------------
+fig, ax = plt.subplots(figsize=(6.5, 4.2))
+for bursts, color, size, label in (
+        (all_bursts, "0.75", 14, "all bursts"),
+        (loose, "tab:orange", 22, "at least 40 photons, 2 to 10 ms"),
+        (strict, "tab:blue", 22, "at least 100 photons, 2 to 10 ms")):
+    ax.scatter(bursts["duration"] * 1e3, bursts["size"], s=size, color=color,
+               label=f"{label} ({len(bursts)})")
+ax.set_xscale("log")
+ax.set_yscale("log")
+ax.set_xlabel("duration (ms)")
+ax.set_ylabel("photons per burst")
+ax.legend(fontsize=8)
+fig.tight_layout()
+plt.show()

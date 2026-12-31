@@ -2,17 +2,13 @@
 BurstFilter with TTTRSelection Example
 ======================================
 
-This example demonstrates how to use TTTRSelection with BurstFilter for advanced
-photon selection and burst analysis.
-
-While BurstFilter currently only accepts TTTR objects directly, this example
-shows how to achieve the same functionality by creating a new TTTR object
-from selected photons using TTTRSelection.
+Search for bursts in a part of a measurement. ``BurstFilter`` takes a ``TTTR`` object, so the photons
+are selected first, with a ``TTTRSelection``, and copied to a new object.
 """
 # %%
 # Import required libraries
 import tttrlib
-import numpy as np
+import matplotlib.pyplot as plt
 
 # %%
 # Load data
@@ -45,10 +41,8 @@ selection = tttrlib.TTTRSelection()
 
 # Set selection criteria (e.g., a specific time range)
 selection.set_range(1000, 50000)  # Select photons from index 1000 to 50000
-selection.set_dense(True)  # Use dense representation
 
 print(f"Selection range: {selection.start} - {selection.stop}")
-print(f"Selection is dense: {selection.is_dense()}")
 
 # %%
 # Export and import selection as JSON
@@ -62,7 +56,6 @@ new_selection = tttrlib.TTTRSelection()
 new_selection.from_json(selection_json)
 
 print(f"New selection range: {new_selection.start} - {new_selection.stop}")
-print(f"New selection is dense: {new_selection.is_dense()}")
 
 # %%
 # Apply selection to create filtered TTTR object
@@ -111,4 +104,12 @@ if len(bursts) > 0:
     print(f"  Size: min={sizes.min():.0f}, max={sizes.max():.0f}, mean={sizes.mean():.1f}")
     print(f"  Duration: min={durations.min()*1e3:.3f}ms, max={durations.max()*1e3:.1f}ms, mean={durations.mean()*1e3:.2f}ms")
 
-print("\nBurstFilter with TTTRSelection example completed successfully!")
+    fig, ax = plt.subplots(figsize=(6, 3.8))
+    ax.scatter(durations * 1e3, sizes, s=14)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlabel("duration (ms)")
+    ax.set_ylabel("photons per burst")
+    ax.set_title(f"{len(bursts)} bursts in the selected photons")
+    fig.tight_layout()
+    plt.show()

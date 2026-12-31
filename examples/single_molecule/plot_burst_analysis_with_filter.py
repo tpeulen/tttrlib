@@ -107,21 +107,15 @@ print("  Merging nearby bursts (gap < 5 photons)...")
 merged_bursts_np = burst_filter.merge_bursts(max_gap=5)
 
 # %%
-# Enhanced: Dynamic Filter Parameter Changes
-# ------------------------------------------
-# Demonstrate the new dynamic filtering capabilities
-print("\n" + "="*60)
-print("ENHANCED: Dynamic Filter Parameter Changes")
-print("="*60)
-
+# Changing the filters
+# --------------------
 print(f"Current burst count after filtering: {len(burst_filter.get_bursts())}")
 
 # %%
-# Change filter parameters and see bursts "reappear"
-# --------------------------------------------------
-print("\nChanging filter parameters to demonstrate burst reappearance:")
+# Each filter works on the bursts that are left. A looser size filter does not bring
+# smaller bursts back; ``clear_filters`` below does.
+print("\nChanging filter parameters:")
 
-# Relax the size filter - should bring back smaller bursts
 print("  Relaxing size filter from min_size=50 to min_size=25...")
 burst_filter.filter_by_size(min_size=25, max_size=1000)
 print(f"  Burst count after size filter change: {len(burst_filter.get_bursts())}")

@@ -404,6 +404,9 @@ Known issues
   ``get_selection_by_channel`` select events, so the markers of a scan come along when they have the
   number of a detector (1, 2 and 4 for PicoQuant). For photons only, keep those with
   ``event_types == 0`` as well.
+* **Full disk with HDF5 1.10.** If a Photon-HDF5 file cannot be written completely, ``write`` reports
+  it. With HDF5 1.10, the version of Ubuntu 24.04, the program then crashes when it ends. HDF5 1.14
+  does not.
 
 Every change is in the
 `changelog <https://github.com/Fluorescence-Tools/tttrlib/blob/dev/CHANGELOG.md>`__.
