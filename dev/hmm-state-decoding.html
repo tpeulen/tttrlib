@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'hmm-state-decoding';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -83,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -695,10 +696,12 @@ regression in the decoders shows up as a quality change, not just a speed one.</
 <li><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code> is <code class="docutils literal notranslate"><span class="pre">float32</span></code>. At 10 M photons and 4 states the array is 160 MB,
 and a probability used for weighting and thresholding does not need more
 precision than that.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">n_underflow</span></code> counts photons where the forward scale underflowed to zero.
-Those rows carry no information and are returned uniform. A non-zero count
-means the model assigns (near-)zero probability to part of the data — treat
-the whole decode with suspicion rather than just those photons.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n_underflow</span></code> counts the photons of bursts to which the model gives
+probability 0, because no state it can be in there emits one of the photons.
+Those rows carry no information and are returned uniform. Such a model cannot
+have produced the data: its log-likelihood is minus infinity, its BIC and ICL
+are infinite, and <code class="xref py py-func docutils literal notranslate"><span class="pre">HMM.ffbs_paths()</span></code> raises an error that names the burst
+and the photon. A fitted model never has such bursts.</p></li>
 <li><p>If fractional weights are acceptable, <strong>weighting by gamma is exact and has
 lower variance than any draw</strong>. Reach for the samplers below only when the
 output has to be one integer per photon.</p></li>
@@ -1113,7 +1116,7 @@ them back and show the per-state decays agree.</p></li>
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1132,6 +1135,11 @@ them back and show the per-state decays agree.</p></li>
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

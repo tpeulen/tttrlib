@@ -23,6 +23,7 @@ This example walks the workflow a photon-counting image goes through:
    constant time, and the histogram shows the value distribution.
 """
 
+import matplotlib.pyplot as plt
 import numpy as np
 
 import tttrlib
@@ -89,3 +90,14 @@ magnitude = np.hypot(gx, gy)
 small = tttrlib.resize(clean, 48, 48, "area")
 print(f"Sobel magnitude peak {magnitude.max():.1f} at the spot rim; "
       f"area-resized frame {small.shape} for a quick look")
+
+fig, axes = plt.subplots(2, 3, figsize=(10, 6.4))
+for ax, image, title in zip(axes.flat, (counts, clean, background, magnitude, small, shifted), (
+        "frame with hot pixels", "median filter", "gaussian blur", "Sobel magnitude",
+        "area resize, 48 x 48", f"drifted frame, found ({dx:.1f}, {dy:.1f}) px")):
+    ax.imshow(image, cmap="magma", vmax=np.percentile(image, 99.8))
+    ax.set_title(title, fontsize=10)
+    ax.set_axis_off()
+axes[0, 1].plot(cx, cy, "+", color="cyan", ms=12)
+fig.tight_layout()
+plt.show()

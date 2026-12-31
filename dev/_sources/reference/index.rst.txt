@@ -27,3 +27,4 @@ with ``tttrlib.registry()`` and ``tttrlib.describe(name)`` (:doc:`../pipelines`)
    streaming
    simulation
    math
+   other

@@ -18,6 +18,11 @@ Functions
 ``can_stream(container_type)``
    True if anything can stream into this container type.
 
+.. _api-close_written:
+
+``close_written(fp, filename)``
+   fclose for a file that was written; throws if anything is missing in it.
+
 .. _api-container_chunks:
 
 ``container_chunks(spec, chunk=1048576, container_type=-1)``
@@ -41,7 +46,7 @@ Functions
 .. _api-hdf5_table_available:
 
 ``hdf5_table_available()``
-   True when tttrlib was built with HDF5 support (``BUILD_PHOTON_HDF``). The functions below all fail cleanly when it is false.
+   True when tttrlib was built with HDF5 support (\`BUILD_PHOTON_HDF\`). The functions below all fail cleanly when it is false.
 
 .. _api-hdf5_table_groups:
 
@@ -51,7 +56,7 @@ Functions
 .. _api-hdf5_table_has:
 
 ``hdf5_table_has(filename, group="/")``
-   Whether one particular group holds a table. Agrees with ``hdf5_table_groups`` for every group, and is silent on any input.
+   Whether one particular group holds a table. Agrees with hdf5_table_groups for every group, and is silent on any input.
 
 .. _api-hdf5_table_remove:
 
@@ -106,7 +111,7 @@ Functions
 .. _api-pto_read_events:
 
 ``pto_read_events(spec, first_event, n_events, out)``
-   Read a range of events out of a photon object, into a ``TTTR``.
+   Read a range of events out of a photon object, into a TTTR.
 
 .. _api-read_csv:
 
@@ -131,7 +136,7 @@ Functions
 .. _api-read_hdf5_table:
 
 ``read_hdf5_table(filename, group="/", with_groups=True)``
-   ``read_hdf5_table_into``. Returns by value, which for a large table means a second copy at the peak -- prefer the in-place form from a binding.
+   See also: read_hdf5_table_into. Returns by value, which for a large table means a second copy at the peak -- prefer the in-place form from a binding.
 
 .. _api-read_hdf5_table_columns:
 
@@ -141,12 +146,12 @@ Functions
 .. _api-read_hdf5_table_into:
 
 ``read_hdf5_table_into(out, filename, group="/", with_groups=True)``
-   Read a columnar HDF5 table into ``out``.
+   See also: read_hdf5_table_into, reading only some columns and some rows.
 
 .. _api-read_set_file:
 
 ``read_set_file(filename)``
-   ``parse_set``, for a sidecar on disk. Empty if the file cannot be read.
+   See also: parse_set, for a sidecar on disk. Empty if the file cannot be read.
 
 .. _api-read_table:
 
@@ -161,7 +166,7 @@ Functions
 .. _api-replace_file:
 
 ``replace_file(_from, to)``
-   Move ``from`` onto ``to``, replacing ``to`` if it is already there.
+   Move \`from\` onto \`to\`, replacing \`to\` if it is already there.
 
 .. _api-table_columns:
 
@@ -181,7 +186,7 @@ Functions
 .. _api-table_groups:
 
 ``table_groups(spec)``
-   Every group path in the table, depth first. Empty for a spec that names no table -- a question, unlike ``read_table``, so it is silent on any input.
+   Every group path in the table, depth first. Empty for a spec that names no table -- a question, unlike read_table, so it is silent on any input.
 
 .. _api-table_has:
 
@@ -221,7 +226,7 @@ Functions
 .. _api-write_csv_string:
 
 ``write_csv_string(store, options=tttrlib::io::CsvWriteOptions())``
-   For a caller that is about to put the text somewhere that is not a filesystem -- a socket, a clipboard, a test. The whole table is in memory twice at the moment it returns, which is exactly why the file path does not go through here.
+   See also: write_csv, into a string rather than a file.
 
 .. _api-write_hdf5:
 
@@ -246,7 +251,7 @@ Functions
 .. _api-zlib_inflate:
 
 ``zlib_inflate(in_data, n_data)``
-   zlib (RFC 1950) decompression of ``n_data`` bytes.
+   zlib (RFC 1950) decompression of \`n_data\` bytes.
 
 Classes
 -------
@@ -257,9 +262,9 @@ Classes
    * - :ref:`BhSetParameter <api-BhSetParameter>`
      - One parameter of a ".set" sidecar, as the file spells it.
    * - :ref:`CsvOptions <api-CsvOptions>`
-     - How a CSV file is read: delimiter, quotes, header, precision, threads.
+     - The options of the CSV reader: how a row is split into values, which ...
    * - :ref:`CsvWriteOptions <api-CsvWriteOptions>`
-     - How a CSV file is written: delimiter, quoting, number format, columns.
+     - The options of the CSV writer: the delimiter and the quotes, the text for ...
    * - :ref:`MatFile <api-MatFile>`
      - A Level-5 MAT-file as a flat tree of arrays.
    * - :ref:`PhotonSink <api-PhotonSink>`
@@ -303,31 +308,31 @@ One parameter of a ".set" sidecar, as the file spells it.
 CsvOptions
 ~~~~~~~~~~
 
-How a CSV file is read: delimiter, quotes, header, precision, threads.
+The options of the CSV reader: how a row is split into values, which values count as missing and how the columns get their types.
 
 .. list-table::
    :widths: 30 70
 
    * - ``block_size``
-     - Target bytes per parallel block. Boundaries move to the next record end.
+     - Largest size of a block that one thread parses (bytes). A block ends at the next end of a row; the reader takes smaller blocks for a small file. Default: 16777216 (16 MiB).
    * - ``comment``
      - Lines beginning with this are not data. ``\0`` (the default) is off.
    * - ``delimiter``
-     -
+     - The character between two values of a row. Default: ','.
    * - ``force_text_columns``
-     - Explicit types by column name, bypassing inference for those columns.
+     - Names of the columns that are kept as text, whatever their values look like. For these columns no type is inferred. Default: none.
    * - ``has_header``
-     -
+     - If true, the first row gives the names of the columns. If false, the first row is data and the columns are named f0, f1,... Default: true.
    * - ``na_values``
-     - Values read as "missing": the row is marked invalid in that column.
+     - Values read as "missing": the row is marked invalid in that column. Default: the empty value, "NA", "N/A", "na", "null", "NULL", "NaN", "nan", "None" and "-".
    * - ``newlines_in_values``
      - Whether a quoted value may contain a raw newline.
    * - ``quote``
-     -
+     - The character that encloses a value which holds the delimiter or the quote itself; inside such a value the quote is written twice. Default: '"'.
    * - ``threads``
-     - 0 to decide, 1 to force serial, or an explicit count.
+     - Number of threads that parse the file. 0: as many as the computer has cores; 1 or a negative number: one thread; a larger number: that many. Default: 0.
    * - ``use_float32``
-     - Store inferred floating-point columns as float32. Half the memory, and more than the precision a plot axis can show.
+     - If true, columns of real numbers are stored as float32 and not as float64: half the memory, and more than the precision a plot axis can show. Default: false.
 
 `C++ page of CsvOptions <../api/structtttrlib_1_1io_1_1CsvOptions.html>`__
 
@@ -336,7 +341,7 @@ How a CSV file is read: delimiter, quotes, header, precision, threads.
 CsvWriteOptions
 ~~~~~~~~~~~~~~~
 
-How a CSV file is written: delimiter, quoting, number format, columns.
+The options of the CSV writer: the delimiter and the quotes, the text for missing values and for numbers, which rows and columns are written, and the threads.
 
 .. list-table::
    :widths: 30 70
@@ -348,23 +353,23 @@ How a CSV file is written: delimiter, quoting, number format, columns.
    * - ``Metadata_Trailing``\ ()
      - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
    * - ``block_rows``
-     - Rows per parallel block. Also the flush granularity.
+     - Number of rows that one thread formats as a block (rows). Blocks are written to the file in order. Default: 16384.
    * - ``columns``
-     - Which columns, by name and in this order. Empty for all of them, in store order. A name that is not a column is an error, not a skip.
+     - Which columns are written, by name and in this order. Empty: all columns, in the order of the store. A name that is not a column is an error, not a skip. Default: empty.
    * - ``comment``
      - The character a metadata line begins with.
    * - ``delimiter``
-     -
+     - The character written between two values of a row. Default: ','.
    * - ``eol``
      - "\\n", or "\\r\\n" for the strict RFC 4180 reading. Both read back.
    * - ``false_string``
-     -
+     - The text written for false in a column of booleans. Default: "false".
    * - ``float_decimals``
      - Digits after the decimal point, as printf's ``%.<n>f``, or -1 to leave the choice to ``float_precision``.
    * - ``float_precision``
      - Significant digits for real columns, or 0 for the shortest text that reads back as the same double.
    * - ``has_header``
-     - Write the column names as the first row.
+     - If true, the names of the columns are written as the first row. Default: true.
    * - ``keep_decimal_point``
      - Write an integral value in a real column with a trailing ".0".
    * - ``metadata``
@@ -374,15 +379,15 @@ How a CSV file is written: delimiter, quoting, number format, columns.
    * - ``null_string``
      - What an invalid (missing) value is written as. Empty is what the reader's default ``na_values`` takes back as missing.
    * - ``quote``
-     -
+     - The character that encloses a quoted value; a quote inside the value is written twice. Default: '"'.
    * - ``quoting``
-     -
+     - Which values are written inside quotes. ``CsvQuoting::Needed``: only values that hold the delimiter, the quote or a line end. ``CsvQuoting::All``: every value, numbers too. ``CsvQuoting::Never``: none, and the write fails when a value needs quotes. In Python the values are CsvQuoting\_Needed, CsvQuoting\_All and CsvQuoting\_Never. Default: Needed.
    * - ``selected_only``
-     - Write only the selected rows, when the store is gated. False writes the whole table and ignores the selection.
+     - If true and the store has a row selection, only the selected rows are written. If false, the whole table is written and the selection is ignored. Default: true.
    * - ``threads``
-     - 0 to decide, 1 to force serial, or an explicit count.
+     - Number of threads that format the rows. 0: as many as the computer has cores; 1 or a negative number: one thread; a larger number: that many. Default: 0.
    * - ``true_string``
-     -
+     - The text written for true in a column of booleans. Default: "true".
 
 `C++ page of CsvWriteOptions <../api/structtttrlib_1_1io_1_1CsvWriteOptions.html>`__
 
@@ -397,13 +402,13 @@ A Level-5 MAT-file as a flat tree of arrays.
    :widths: 30 70
 
    * - ``add_child``\ ()
-     -
+     - Puts one array inside another: appends a node to the children of a cell, struct or object node.
    * - ``add_node``\ ()
-     - Append an array; returns its index. ``real_type`` / ``imag_type`` are miTYPEs (ignored for cells and structs).
+     - Append an array; returns its index. \`real_type\` / \`imag_type\` are miTYPEs (ignored for cells and structs).
    * - ``add_node_field_name``\ ()
-     -
+     - Adds a field to a struct or object node; the fields keep the order of the calls.
    * - ``add_top_level``\ ()
-     -
+     - Makes a node a variable of the file.
    * - ``big_endian``\ ()
      - True when the file was written big-endian ("MI").
    * - ``header_text``\ ()
@@ -411,51 +416,51 @@ A Level-5 MAT-file as a flat tree of arrays.
    * - ``n_nodes``\ ()
      - Number of nodes, top-level and nested.
    * - ``node_children``\ ()
-     -
+     - The arrays inside a cell, a struct or an object, as node indices.
    * - ``node_class``\ ()
-     -
+     - MATLAB class of an array, as a number of MatClass.
    * - ``node_class_name``\ ()
-     -
+     - Name of the MATLAB class of an object (array class 3, MAT_OBJECT).
    * - ``node_complex``\ ()
-     -
+     - Says whether an array has an imaginary part (node_imag).
    * - ``node_dims``\ ()
-     -
+     - Dimensions of an array, as MATLAB counts them (rows, columns, ...).
    * - ``node_error``\ ()
-     - Why an MAT\_UNREADABLE node could not be read.
+     - Why an MAT_UNREADABLE node could not be read.
    * - ``node_field_name``\ ()
-     - Name of field ``k`` (fields are exposed one at a time so no binding needs a string-vector type).
+     - Name of field \`k\` (fields are exposed one at a time so no binding needs a string-vector type).
    * - ``node_global``\ ()
-     -
+     - Says whether a variable is marked as global in the file.
    * - ``node_imag``\ ()
      - Payload bytes of the imaginary part (empty unless complex).
    * - ``node_imag_type``\ ()
-     -
+     - Storage type of the bytes of the imaginary part, as a number of MatDataType.
    * - ``node_logical``\ ()
-     -
+     - Says whether an array is a MATLAB logical array (true/false values).
    * - ``node_n_fields``\ ()
      - Number of struct/object fields.
    * - ``node_name``\ ()
-     -
+     - Name of an array.
    * - ``node_real``\ ()
      - Payload bytes of the real (or only) part.
    * - ``node_real_type``\ ()
-     -
+     - Storage type of the bytes of the real (or only) part, as a number of MatDataType.
    * - ``read``\ ()
-     - Read ``filename``, replacing the current contents.
+     - Read \`filename\`, replacing the current contents.
    * - ``read_buffer``\ ()
      - Parse a whole file already in memory.
    * - ``save``\ ()
-     - Write the file. Each variable becomes one miCOMPRESSED element when ``compress`` is set, a plain miMATRIX otherwise.
+     - Write the file. Each variable becomes one miCOMPRESSED element when \`compress\` is set, a plain miMATRIX otherwise.
    * - ``save_buffer``\ ()
-     - The whole file as bytes, as ``save()`` would write it.
+     - The whole file as bytes, as save() would write it.
    * - ``set_header_text``\ ()
-     -
+     - Sets the descriptive text that save() writes at the start of the file.
    * - ``set_node_class_name``\ ()
-     -
+     - Sets the name of the MATLAB class of an object node (array class 3, MAT_OBJECT).
    * - ``set_node_imag``\ ()
-     -
+     - Sets the bytes of the imaginary part of a complex array.
    * - ``set_node_real``\ ()
-     -
+     - Sets the bytes of the real (or only) part of a numeric or char array.
    * - ``top_level``\ ()
      - The variables, in file order.
    * - ``version``\ ()
@@ -480,9 +485,9 @@ Anything that ingests photons as they arrive.
    * - ``sink_name``\ ()
      - What to call this sink when something goes wrong with it.
    * - ``submit``\ ()
-     - Take ``n`` events. The four arrays are parallel and equal length.
+     - Take \`n\` events. The four arrays are parallel and equal length.
    * - ``submit_events``\ ()
-     - ``submit`` with a length per array, for callers that pass arrays.
+     - submit with a length per array, for callers that pass arrays.
 
 `C++ page of PhotonSink <../api/classtttrlib_1_1io_1_1PhotonSink.html>`__
 
@@ -497,7 +502,7 @@ One photon stream, many consumers.
    :widths: 30 70
 
    * - ``add_sink``\ ()
-     - Attach a consumer. Not owned; it must outlive the hub.
+     - Attach a consumer. Not owned; it must outlive the hub. A consumer that is already attached is not attached a second time.
    * - ``error``\ ()
      - Why the last submit or flush returned false.
    * - ``failed_sinks``\ ()
@@ -507,7 +512,7 @@ One photon stream, many consumers.
    * - ``n_events``\ ()
      - Events handed to this hub.
    * - ``n_sinks``\ ()
-     -
+     - Number of consumers attached to the hub.
    * - ``remove_sink``\ ()
      - Detach a consumer. Safe to call for one that was never attached.
    * - ``set_header``\ ()
@@ -530,21 +535,21 @@ A PTO file, open for reading or for writing, with tttrlib's photon knowledge.
    :widths: 30 70
 
    * - ``add_inspection_data``\ ()
-     -
+     - Stores an intensity trace, a decay histogram and metadata in one call.
    * - ``add_inspection_decay``\ ()
-     -
+     - Stores the decay histogram of one detection channel in the container, for a quick look at a measurement without reading its photons.
    * - ``add_inspection_metadata``\ ()
-     -
+     - Stores the metadata of a measurement as JSON text in the container.
    * - ``add_inspection_trace``\ ()
-     - Embed cheap inspection data (time trace, fluorescence decays, ``TTTR`` metadata) into the PTO container.
+     - Embed cheap inspection data (time trace, fluorescence decays, TTTR metadata) into the PTO container.
    * - ``add_sidecar_file``\ ()
      - Add a measurement that stays in its own file beside the container.
    * - ``build_cues``\ ()
-     - Index a photon payload: where every ``every_n_events`` -th event is.
+     - Index a photon payload: where every \`every_n_events\`-th event is.
    * - ``classify``\ ()
-     - pto\_classify\_path: the sniffers first, then the extension table.
+     - pto_classify_path: the sniffers first, then the extension table.
    * - ``create``\ ()
-     - Create an empty container, replacing anything already at ``filename``.
+     - Create an empty container, replacing anything already at \`filename\`.
 
 `C++ page of PtoFile <../api/classtttrlib_1_1io_1_1PtoFile.html>`__
 
@@ -603,39 +608,39 @@ Photons to a file as they are measured, for any format that can take them.
    * - ``append``\ ()
      - Hand over events. Copies and returns; does no file I/O.
    * - ``auto_checkpoint``\ ()
-     -
+     - Number of waiting events from which the writer makes a batch durable by itself (see set_auto_checkpoint).
    * - ``buffer_limit``\ ()
-     -
+     - Largest number of events that may wait in memory before append() blocks (see set_buffer_limit).
    * - ``checkpoint``\ ()
      - Drain everything appended so far to disk and make it durable.
    * - ``close``\ ()
      - Drain, checkpoint, stop the writer thread, close. Also done by the destructor.
    * - ``create``\ ()
-     - Open ``filename`` and start the writer thread.
+     - Open \`filename\` and start the writer thread.
    * - ``error``\ ()
      - Why the last call returned false.
    * - ``flush``\ ()
      - Finish whatever is pending. A hub calls this on every sink at the end.
    * - ``is_open``\ ()
-     -
+     - Says whether a file is open for writing.
    * - ``n_buffered``\ ()
      - Events handed over but not yet on disk.
    * - ``n_committed``\ ()
      - Events a reader would get from the file right now.
    * - ``n_dropped``\ ()
-     - Photons lost. Always zero, and public so a test can say so.
+     - Photons lost. \*\*Always zero\*\*, and public so a test can say so.
    * - ``n_stalls``\ ()
-     - How often ``append`` had to wait for the disk. The backpressure signal.
+     - How often append had to wait for the disk. The backpressure signal.
    * - ``set_auto_checkpoint``\ ()
      - Write a chunk automatically once this many events are buffered.
    * - ``set_buffer_limit``\ ()
-     - How many events may sit in memory before ``append`` blocks.
+     - How many events may sit in memory before append blocks.
    * - ``sink_name``\ ()
      - What to call this sink when something goes wrong with it.
    * - ``stall_nanoseconds``\ ()
-     - Nanoseconds ``append`` has spent waiting, in total.
+     - Nanoseconds append has spent waiting, in total.
    * - ``submit``\ ()
-     - Take ``n`` events. The four arrays are parallel and equal length.
+     - Take \`n\` events. The four arrays are parallel and equal length.
 
 `C++ page of TTTRStreamWriter <../api/classtttrlib_1_1io_1_1TTTRStreamWriter.html>`__
 

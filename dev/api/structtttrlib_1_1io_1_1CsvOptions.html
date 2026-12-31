@@ -89,32 +89,47 @@ $(function() {
   <div class="headertitle"><div class="title">tttrlib::io::CsvOptions Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>The options of the CSV reader: how a row is split into values, which values count as missing and how the columns get their types.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="io__csv_8h_source.html">io_csv.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a4b94c3cc6ebd088588558cff5b13d416" id="r_a4b94c3cc6ebd088588558cff5b13d416"><td class="memItemLeft" align="right" valign="top"><a id="a4b94c3cc6ebd088588558cff5b13d416" name="a4b94c3cc6ebd088588558cff5b13d416"></a>
 char&#160;</td><td class="memItemRight" valign="bottom"><b>delimiter</b> = ','</td></tr>
-<tr class="memitem:a1da47fa31200572751ed96fe7c918cb9" id="r_a1da47fa31200572751ed96fe7c918cb9"><td class="memItemLeft" align="right" valign="top"><a id="a1da47fa31200572751ed96fe7c918cb9" name="a1da47fa31200572751ed96fe7c918cb9"></a>
-char&#160;</td><td class="memItemRight" valign="bottom"><b>quote</b> = '&quot;'</td></tr>
-<tr class="memitem:a966c72fe80d11c0afdf45a1c566a89f8" id="r_a966c72fe80d11c0afdf45a1c566a89f8"><td class="memItemLeft" align="right" valign="top"><a id="a966c72fe80d11c0afdf45a1c566a89f8" name="a966c72fe80d11c0afdf45a1c566a89f8"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_header</b> = true</td></tr>
+<tr class="memdesc:a4b94c3cc6ebd088588558cff5b13d416"><td class="mdescLeft">&#160;</td><td class="mdescRight">The character between two values of a row. Default: ','. <br /></td></tr>
+<tr class="memitem:a1da47fa31200572751ed96fe7c918cb9" id="r_a1da47fa31200572751ed96fe7c918cb9"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1da47fa31200572751ed96fe7c918cb9">quote</a> = '&quot;'</td></tr>
+<tr class="memitem:a966c72fe80d11c0afdf45a1c566a89f8" id="r_a966c72fe80d11c0afdf45a1c566a89f8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a966c72fe80d11c0afdf45a1c566a89f8">has_header</a> = true</td></tr>
 <tr class="memitem:a3e0d8cd0ab5a986aa768528a9ba941b3" id="r_a3e0d8cd0ab5a986aa768528a9ba941b3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e0d8cd0ab5a986aa768528a9ba941b3">newlines_in_values</a> = false</td></tr>
 <tr class="memitem:a28dc37855a186e2ffac7743f22d6a6d3" id="r_a28dc37855a186e2ffac7743f22d6a6d3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28dc37855a186e2ffac7743f22d6a6d3">use_float32</a> = false</td></tr>
-<tr class="memitem:ad08ff8663d92e0e416cc318e5e805778" id="r_ad08ff8663d92e0e416cc318e5e805778"><td class="memItemLeft" align="right" valign="top"><a id="ad08ff8663d92e0e416cc318e5e805778" name="ad08ff8663d92e0e416cc318e5e805778"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>threads</b> = 0</td></tr>
-<tr class="memdesc:ad08ff8663d92e0e416cc318e5e805778"><td class="mdescLeft">&#160;</td><td class="mdescRight">0 to decide, 1 to force serial, or an explicit count. <br /></td></tr>
-<tr class="memitem:ab93e28bf3bba64e6877de2ce62fb556e" id="r_ab93e28bf3bba64e6877de2ce62fb556e"><td class="memItemLeft" align="right" valign="top"><a id="ab93e28bf3bba64e6877de2ce62fb556e" name="ab93e28bf3bba64e6877de2ce62fb556e"></a>
-std::size_t&#160;</td><td class="memItemRight" valign="bottom"><b>block_size</b> = 16u &lt;&lt; 20</td></tr>
-<tr class="memdesc:ab93e28bf3bba64e6877de2ce62fb556e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Target bytes per parallel block. Boundaries move to the next record end. <br /></td></tr>
+<tr class="memitem:ad08ff8663d92e0e416cc318e5e805778" id="r_ad08ff8663d92e0e416cc318e5e805778"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad08ff8663d92e0e416cc318e5e805778">threads</a> = 0</td></tr>
+<tr class="memitem:ab93e28bf3bba64e6877de2ce62fb556e" id="r_ab93e28bf3bba64e6877de2ce62fb556e"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab93e28bf3bba64e6877de2ce62fb556e">block_size</a> = 16u &lt;&lt; 20</td></tr>
 <tr class="memitem:a3de91b3cb7c35201e5149cee452d1dd2" id="r_a3de91b3cb7c35201e5149cee452d1dd2"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3de91b3cb7c35201e5149cee452d1dd2">na_values</a></td></tr>
-<tr class="memdesc:a3de91b3cb7c35201e5149cee452d1dd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Values read as "missing": the row is marked invalid in that column.  <br /></td></tr>
-<tr class="memitem:a0e8d1aa1afc4635b02b54d8181400fd6" id="r_a0e8d1aa1afc4635b02b54d8181400fd6"><td class="memItemLeft" align="right" valign="top"><a id="a0e8d1aa1afc4635b02b54d8181400fd6" name="a0e8d1aa1afc4635b02b54d8181400fd6"></a>
-std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>force_text_columns</b> = {}</td></tr>
-<tr class="memdesc:a0e8d1aa1afc4635b02b54d8181400fd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit types by column name, bypassing inference for those columns. <br /></td></tr>
+<tr class="memitem:a0e8d1aa1afc4635b02b54d8181400fd6" id="r_a0e8d1aa1afc4635b02b54d8181400fd6"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e8d1aa1afc4635b02b54d8181400fd6">force_text_columns</a> = {}</td></tr>
 <tr class="memitem:a645808f3589205b53b13147422857efc" id="r_a645808f3589205b53b13147422857efc"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a645808f3589205b53b13147422857efc">comment</a> = '\0'</td></tr>
 <tr class="memdesc:a645808f3589205b53b13147422857efc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lines beginning with this are not data. <span class="tt">\0</span> (the default) is off.  <br /></td></tr>
 </table>
-<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>The options of the CSV reader: how a row is split into values, which values count as missing and how the columns get their types. </p>
+<p>Make one with CsvOptions(), set the fields that differ from the defaults and give it to read_csv_into(store, filename, options), infer_csv_columns(filename, options) or read_csv_column_names(filename, options). In Python read_csv(filename, delimiter=",", ...) takes the same settings as keyword arguments, makes the options itself and returns the DataStore. </p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="ab93e28bf3bba64e6877de2ce62fb556e" name="ab93e28bf3bba64e6877de2ce62fb556e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab93e28bf3bba64e6877de2ce62fb556e">&#9670;&#160;</a></span>block_size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t tttrlib::io::CsvOptions::block_size = 16u &lt;&lt; 20</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Largest size of a block that one thread parses (bytes). A block ends at the next end of a row; the reader takes smaller blocks for a small file. Default: 16777216 (16 MiB). </p>
+
+</div>
+</div>
 <a id="a645808f3589205b53b13147422857efc" name="a645808f3589205b53b13147422857efc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a645808f3589205b53b13147422857efc">&#9670;&#160;</a></span>comment</h2>
 
@@ -133,6 +148,36 @@ std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bott
 
 </div>
 </div>
+<a id="a0e8d1aa1afc4635b02b54d8181400fd6" name="a0e8d1aa1afc4635b02b54d8181400fd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e8d1aa1afc4635b02b54d8181400fd6">&#9670;&#160;</a></span>force_text_columns</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::string&gt; tttrlib::io::CsvOptions::force_text_columns = {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Names of the columns that are kept as text, whatever their values look like. For these columns no type is inferred. Default: none. </p>
+
+</div>
+</div>
+<a id="a966c72fe80d11c0afdf45a1c566a89f8" name="a966c72fe80d11c0afdf45a1c566a89f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a966c72fe80d11c0afdf45a1c566a89f8">&#9670;&#160;</a></span>has_header</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::io::CsvOptions::has_header = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>If true, the first row gives the names of the columns. If false, the first row is data and the columns are named f0, f1, ... Default: true. </p>
+
+</div>
+</div>
 <a id="a3de91b3cb7c35201e5149cee452d1dd2" name="a3de91b3cb7c35201e5149cee452d1dd2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3de91b3cb7c35201e5149cee452d1dd2">&#9670;&#160;</a></span>na_values</h2>
 
@@ -146,8 +191,7 @@ std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bott
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">= {<span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;NA&quot;</span>, <span class="stringliteral">&quot;N/A&quot;</span>, <span class="stringliteral">&quot;na&quot;</span>, <span class="stringliteral">&quot;null&quot;</span>, <span class="stringliteral">&quot;NULL&quot;</span>,</div>
 <div class="line">                                          <span class="stringliteral">&quot;NaN&quot;</span>, <span class="stringliteral">&quot;nan&quot;</span>, <span class="stringliteral">&quot;None&quot;</span>, <span class="stringliteral">&quot;-&quot;</span>}</div>
-</div><!-- fragment -->
-<p>Values read as "missing": the row is marked invalid in that column. </p>
+</div><!-- fragment --><p>Values read as "missing": the row is marked invalid in that column. Default: the empty value, "NA", "N/A", "na", "null", "NULL", "NaN", "nan", "None" and "-". </p>
 
 </div>
 </div>
@@ -167,6 +211,36 @@ std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bott
 
 </div>
 </div>
+<a id="a1da47fa31200572751ed96fe7c918cb9" name="a1da47fa31200572751ed96fe7c918cb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1da47fa31200572751ed96fe7c918cb9">&#9670;&#160;</a></span>quote</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char tttrlib::io::CsvOptions::quote = '&quot;'</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The character that encloses a value which holds the delimiter or the quote itself; inside such a value the quote is written twice. Default: '"'. </p>
+
+</div>
+</div>
+<a id="ad08ff8663d92e0e416cc318e5e805778" name="ad08ff8663d92e0e416cc318e5e805778"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad08ff8663d92e0e416cc318e5e805778">&#9670;&#160;</a></span>threads</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::io::CsvOptions::threads = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Number of threads that parse the file. 0: as many as the computer has cores; 1 or a negative number: one thread; a larger number: that many. Default: 0. </p>
+
+</div>
+</div>
 <a id="a28dc37855a186e2ffac7743f22d6a6d3" name="a28dc37855a186e2ffac7743f22d6a6d3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a28dc37855a186e2ffac7743f22d6a6d3">&#9670;&#160;</a></span>use_float32</h2>
 
@@ -178,7 +252,7 @@ std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bott
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Store inferred floating-point columns as float32. Half the memory, and more than the precision a plot axis can show. </p>
+<p>If true, columns of real numbers are stored as float32 and not as float64: half the memory, and more than the precision a plot axis can show. Default: false. </p>
 
 </div>
 </div>

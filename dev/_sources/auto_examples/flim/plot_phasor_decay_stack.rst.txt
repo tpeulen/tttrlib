@@ -55,6 +55,12 @@ lifetime is known.
     rng = np.random.default_rng(7)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 37-43
 
 A simulated FLIM stack
@@ -92,6 +98,18 @@ period is 12.8 ns, so the phasor frequency is ``1 / n_bins`` per bin.
     print("stack:", counts.shape, "decays x bins")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    stack: (18000, 256) decays x bins
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 67-71
 
 The phasors, one call for the whole stack
@@ -111,6 +129,19 @@ these are the *raw* phasors: rotated and shrunk by the IRF's own phasor.
     one = np.array([tttrlib.DecayPhasor.phasor_of_bincounts(counts[i], freq, 1, 1.0, 0.0)
                     for i in range(0, len(counts), 997)])
     print("max |batch - per-decay| =", np.abs(raw[::997] - one).max())
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    raw phasors: (18000, 2)
+    max |batch - per-decay| = 2.220446049250313e-16
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 81-88
@@ -133,6 +164,18 @@ scatterer or of a dye of known lifetime.
     cal = np.asarray(tttrlib.DecayPhasor.compute_phasor_bincounts_batch(
         counts, freq, 1, g_irf, s_irf))
     print(f"IRF phasor: g = {g_irf:.4f}, s = {s_irf:.4f}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    IRF phasor: g = 0.8804, s = 0.4706
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 96-102
@@ -177,6 +220,17 @@ a fit. The expected positions are drawn from the true lifetimes.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_phasor_decay_stack_001.png
+   :alt: raw (with the IRF), IRF-calibrated
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_phasor_decay_stack_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 131-137
 
 Reading lifetimes off the plot
@@ -194,6 +248,25 @@ lifetime would disagree).
         sel = labels == k
         g, s = cal[sel].mean(axis=0)
         print(f"{name:14s}: tau_phi = {s / (omega * g):.2f} ns")
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    1.2 ns        : tau_phi = 1.17 ns
+    3.8 ns        : tau_phi = 3.88 ns
+    50:50 mixture : tau_phi = 1.78 ns
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.526 seconds)
 
 
 .. _sphx_glr_download_auto_examples_flim_plot_phasor_decay_stack.py:

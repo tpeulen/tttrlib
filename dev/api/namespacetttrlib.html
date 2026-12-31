@@ -145,6 +145,7 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The loaded plugins, and the capabilities they contributed.  <a href="classtttrlib_1_1PluginHost.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SimCounterRandom" id="r_SimCounterRandom"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1SimCounterRandom.html">SimCounterRandom</a></td></tr>
 <tr class="memitem:SimDecay" id="r_SimDecay"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1SimDecay.html">SimDecay</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A decay pattern: the probability of each micro time bin, from which the simulation draws the micro times of the photons.  <a href="classtttrlib_1_1SimDecay.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SimState" id="r_SimState"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtttrlib_1_1SimState.html">SimState</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An immutable snapshot of the live simulation (OpenMM-style <span class="tt">State</span>).  <a href="structtttrlib_1_1SimState.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SimEngine" id="r_SimEngine"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1SimEngine.html">SimEngine</a></td></tr>
@@ -174,17 +175,19 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines what is in the simulated volume.  <a href="classtttrlib_1_1SimSystem.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SimThreadPool" id="r_SimThreadPool"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1SimThreadPool.html">SimThreadPool</a></td></tr>
 <tr class="memitem:SimVectorGrid" id="r_SimVectorGrid"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1SimVectorGrid.html">SimVectorGrid</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A velocity field for flow: the velocity (vx, vy, vz) at every place of the sample.  <a href="classtttrlib_1_1SimVectorGrid.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SimXoshiroRandom" id="r_SimXoshiroRandom"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1SimXoshiroRandom.html">SimXoshiroRandom</a></td></tr>
 <tr class="memitem:SimZigguratTables" id="r_SimZigguratTables"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtttrlib_1_1SimZigguratTables.html">SimZigguratTables</a></td></tr>
 <tr class="memitem:BurstFeature" id="r_BurstFeature"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1BurstFeature.html">BurstFeature</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base class for per-burst <em>features</em>.  <a href="classtttrlib_1_1BurstFeature.html#details">More...</a><br /></td></tr>
 <tr class="memitem:BurstFeatureExtractor" id="r_BurstFeatureExtractor"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1BurstFeatureExtractor.html">BurstFeatureExtractor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes the table of the bursts of a <a class="el" href="classtttrlib_1_1BurstFilter.html" title="Burst analysis and filtering class for TTTR data.">BurstFilter</a>: one row per burst with its photons, duration, count rate, counts per channel and FRET efficiency.  <a href="classtttrlib_1_1BurstFeatureExtractor.html#details">More...</a><br /></td></tr>
 <tr class="memitem:BurstFilter" id="r_BurstFilter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1BurstFilter.html">BurstFilter</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Burst analysis and filtering class for <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data.  <a href="classtttrlib_1_1BurstFilter.html#details">More...</a><br /></td></tr>
 <tr class="memitem:BurstMLFitResult" id="r_BurstMLFitResult"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtttrlib_1_1BurstMLFitResult.html">BurstMLFitResult</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit result returned by <a class="el" href="classtttrlib_1_1BurstML.html#a5a6d303d37d52aa927b9d888810ba5de" title="Fit burst data to recover parameters.">BurstML::fit()</a>.  <a href="structtttrlib_1_1BurstMLFitResult.html#details">More...</a><br /></td></tr>
 <tr class="memitem:BurstML" id="r_BurstML"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1BurstML.html">BurstML</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (FRET_burstML, Gopich, Kim &amp; Chung 2023).  <a href="classtttrlib_1_1BurstML.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (Gopich, Kim &amp; Chung 2023).  <a href="classtttrlib_1_1BurstML.html#details">More...</a><br /></td></tr>
 <tr class="memitem:BayesianBlocksBurstSettings" id="r_BayesianBlocksBurstSettings"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtttrlib_1_1BayesianBlocksBurstSettings.html">BayesianBlocksBurstSettings</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parameters of the Bayesian Blocks burst search.  <a href="structtttrlib_1_1BayesianBlocksBurstSettings.html#details">More...</a><br /></td></tr>
 <tr class="memitem:BocpdBurstSettings" id="r_BocpdBurstSettings"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtttrlib_1_1BocpdBurstSettings.html">BocpdBurstSettings</a></td></tr>
@@ -273,7 +276,7 @@ Classes</h2></td></tr>
 <tr class="memitem:StreamingCLSMImage" id="r_StreamingCLSMImage"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1StreamingCLSMImage.html">StreamingCLSMImage</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Live scanned image: the frame being scanned, the last complete frame, or the sum of all frames.  <a href="classtttrlib_1_1StreamingCLSMImage.html#details">More...</a><br /></td></tr>
 <tr class="memitem:StreamingCorrelator" id="r_StreamingCorrelator"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1StreamingCorrelator.html">StreamingCorrelator</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Live multi-tau correlator with the lag axis and the normalisation of the batch <a class="el" href="classCorrelator.html">Correlator</a>.  <a href="classtttrlib_1_1StreamingCorrelator.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Live multi-tau correlator with the lag axis and the normalisation of the batch <a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a>.  <a href="classtttrlib_1_1StreamingCorrelator.html#details">More...</a><br /></td></tr>
 <tr class="memitem:StreamingDecayHistogram" id="r_StreamingDecayHistogram"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1StreamingDecayHistogram.html">StreamingDecayHistogram</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Live micro-time histogram per routing channel.  <a href="classtttrlib_1_1StreamingDecayHistogram.html#details">More...</a><br /></td></tr>
 <tr class="memitem:StreamingPhasor" id="r_StreamingPhasor"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1StreamingPhasor.html">StreamingPhasor</a></td></tr>
@@ -774,6 +777,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>zmatvec</b> (const cd
 <tr class="memitem:ae9febeca73671928437fa01a3a0ad42a" id="r_ae9febeca73671928437fa01a3a0ad42a"><td class="memItemLeft" align="right" valign="top"><a id="ae9febeca73671928437fa01a3a0ad42a" name="ae9febeca73671928437fa01a3a0ad42a"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>kdtree_query_pairs</b> (const <a class="el" href="classtttrlib_1_1KDTree.html">KDTree</a> &amp;tree, double r, double p, long long **out_pairs, int *n_out_pairs)</td></tr>
 <tr class="memdesc:ae9febeca73671928437fa01a3a0ad42a"><td class="mdescLeft">&#160;</td><td class="mdescRight">All pairs <span class="tt">i &lt; j</span> within <span class="tt">r</span>, flat <span class="tt">[i0, j0, i1, j1, ...]</span>, sorted. <br /></td></tr>
+<tr class="memitem:ac42adddce10929f81b97621f2f2478df" id="r_ac42adddce10929f81b97621f2f2478df"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac42adddce10929f81b97621f2f2478df">symmetric_eigen</a> (std::vector&lt; double &gt; &amp;a, int n, std::vector&lt; double &gt; &amp;values)</td></tr>
 <tr class="memitem:ae9780b2fb863203bcd400286c942ab93" id="r_ae9780b2fb863203bcd400286c942ab93"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9780b2fb863203bcd400286c942ab93">watershed</a> (const double *image, int n_rows, int n_cols, const long long *markers, int m_rows, int m_cols, const unsigned char *mask, int k_rows, int k_cols, int connectivity, long long **out_labels, int *out_rows, int *out_cols)</td></tr>
 <tr class="memdesc:ae9780b2fb863203bcd400286c942ab93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flood <span class="tt">image</span> from <span class="tt">markers</span>, assigning every pixel a basin label.  <br /></td></tr>
 <tr class="memitem:a375761afdd673b69fdc33323cd10c925" id="r_a375761afdd673b69fdc33323cd10c925"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a375761afdd673b69fdc33323cd10c925">marching_squares</a> (const double *image, int n_rows, int n_cols, double level, int vertex_connect_high, double **out_segments, int *out_n_segments, int *out_n_cols)</td></tr>
@@ -871,7 +875,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>check_burst_search_on
 <tr class="memitem:a31ee170cceb4149493fdbb2e00e9ee98" id="r_a31ee170cceb4149493fdbb2e00e9ee98"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31ee170cceb4149493fdbb2e00e9ee98">lightpath_correction_factors</a> (double c_gd, double c_rd, double c_ra, double ex_ag, double ex_ar, double gG=1.0, double gR=1.0, double qy_d=1.0, double qy_a=1.0)</td></tr>
 <tr class="memdesc:a31ee170cceb4149493fdbb2e00e9ee98"><td class="mdescLeft">&#160;</td><td class="mdescRight">gamma, alpha and delta predicted by the light path (scalar two-colour form).  <br /></td></tr>
 <tr class="memitem:a7b6743c19c08cee83b8a15a72e55a52a" id="r_a7b6743c19c08cee83b8a15a72e55a52a"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b6743c19c08cee83b8a15a72e55a52a">rcm_from_dye_solutions</a> (const std::vector&lt; double &gt; &amp;donor_sample_rates, const std::vector&lt; double &gt; &amp;acceptor_sample_rates, double absorbance_ratio, const std::vector&lt; std::string &gt; &amp;species, const std::vector&lt; std::string &gt; &amp;polarisation=std::vector&lt; std::string &gt;(), double r_donor=0.0, double r_acceptor=0.0)</td></tr>
-<tr class="memdesc:a7b6743c19c08cee83b8a15a72e55a52a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Routing/detection-correction matrix from donor-only and acceptor-only dye-solution measurements (a port of Fretica's FRCMCalibrationFromDyeSolutions).  <br /></td></tr>
+<tr class="memdesc:a7b6743c19c08cee83b8a15a72e55a52a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Routing/detection-correction matrix from donor-only and acceptor-only dye-solution measurements.  <br /></td></tr>
 <tr class="memitem:af9f54067a13576f2f6df12b6d71fb165" id="r_af9f54067a13576f2f6df12b6d71fb165"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtttrlib_1_1AutoCalibration.html">AutoCalibration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9f54067a13576f2f6df12b6d71fb165">auto_calibrate_start</a> (const std::vector&lt; double &gt; &amp;i_dd, const std::vector&lt; double &gt; &amp;i_da, const std::vector&lt; double &gt; &amp;i_aa, const std::vector&lt; double &gt; &amp;tau_f, const <a class="el" href="structtttrlib_1_1FretFactors.html">FretFactors</a> &amp;factors, const <a class="el" href="structtttrlib_1_1AutoCalibrateOptions.html">AutoCalibrateOptions</a> &amp;options)</td></tr>
 <tr class="memdesc:af9f54067a13576f2f6df12b6d71fb165"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate the bursts, clamp the starting factors and set up a run.  <br /></td></tr>
 <tr class="memitem:abe2ffda4dc3786958399943280efce6f" id="r_abe2ffda4dc3786958399943280efce6f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe2ffda4dc3786958399943280efce6f">auto_calibrate_set_dimensions</a> (<a class="el" href="structtttrlib_1_1AutoCalibration.html">AutoCalibration</a> &amp;state, const std::vector&lt; double &gt; &amp;columns, const std::vector&lt; std::string &gt; &amp;names)</td></tr>
@@ -997,6 +1001,13 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
 <tr class="memitem:a604258198ee29480bcdd1c01e4c01000" id="r_a604258198ee29480bcdd1c01e4c01000"><td class="memItemLeft" align="right" valign="top"><a id="a604258198ee29480bcdd1c01e4c01000" name="a604258198ee29480bcdd1c01e4c01000"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>parallel_for_threads</b> (int n)</td></tr>
 <tr class="memdesc:a604258198ee29480bcdd1c01e4c01000"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of worker threads <a class="el" href="#aaf544231ff9631bdf49548f6a0fbdc66" title="Run body(i) for every i in [0, n), in parallel.">parallel_for()</a> would use for <em class="arg">n</em> items. <br /></td></tr>
+<tr class="memitem:a9f32c768dd3dc4d70fad1808d436358e" id="r_a9f32c768dd3dc4d70fad1808d436358e"><td class="memItemLeft" align="right" valign="top"><a id="a9f32c768dd3dc4d70fad1808d436358e" name="a9f32c768dd3dc4d70fad1808d436358e"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>threads_available</b> ()</td></tr>
+<tr class="memdesc:a9f32c768dd3dc4d70fad1808d436358e"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if this process can start a thread. Found by starting one, once. <br /></td></tr>
+<tr class="memitem:a2c728d8403ed8f3f13a897e5c82984be" id="r_a2c728d8403ed8f3f13a897e5c82984be"><td class="memTemplParams" colspan="2"><a id="a2c728d8403ed8f3f13a897e5c82984be" name="a2c728d8403ed8f3f13a897e5c82984be"></a>
+template&lt;class T&gt; </td></tr>
+<tr class="memitem:a2c728d8403ed8f3f13a897e5c82984be template"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><b>usable_threads</b> (T wanted)</td></tr>
+<tr class="memdesc:a2c728d8403ed8f3f13a897e5c82984be"><td class="mdescLeft">&#160;</td><td class="mdescRight"><em class="arg">wanted</em> workers, or one (the calling thread) where no thread can be started. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -1036,17 +1047,19 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>cholesky_solve</b> (c
 <p>This replaces <span class="tt">Eigen::Array&lt;double, N, 1&gt;</span>, which was the only use of Eigen left in the library and made a header-only third-party package a hard <span class="tt">REQUIRED</span> of the whole build &ndash; CI packages on four platforms, a vcpkg port, a wheel-builder image &ndash; for one struct member in one file. Measured against it in <span class="tt">benchmarks/bench_gradvec.cpp</span>: parity at N=9, 13-16% behind at N=6 and N=12. Not free, and not rounded away; see PERF.md. Two ideas that did <em>not</em> help are recorded there too, so they are not retried: <span class="tt">alignas(32)</span> (slower, it inflates every <a class="el" href="structtttrlib_1_1Dual.html">Dual</a>) and padding N to the SIMD width.</p>
 <p>Nothing here knows about <span class="tt"><a class="el" href="structtttrlib_1_1Dual.html">Dual</a></span>, and <span class="tt"><a class="el" href="structtttrlib_1_1Dual.html">Dual</a></span> needs nothing from here beyond the operators above &ndash; a carrier that provides them works, which is how <span class="tt">benchmarks/bench_gradvec.cpp</span> still measures against Eigen without the library depending on it. <span class="tt">test/cpp/test_ad_gradient.cpp</span> checks both halves, separately and together.</p>
 <p>Header-only Nelder-Mead simplex optimizer.</p>
-<p>A derivative-free minimiser suitable for noisy or non-smooth objective functions. This replaces GSL's <span class="tt">gsl_multimin_fminimizer_nmsimplex2</span> used in the original FRET_burstML MEX code, with no external dependency.</p>
+<p>A derivative-free minimiser suitable for noisy or non-smooth objective functions: J. A. Nelder, R. Mead, Comput. J. 7, 308 (1965), with the usual coefficients and bounds kept by clamping.</p>
 <p>The algorithm maintains a simplex of n+1 points in n dimensions and iteratively replaces the worst vertex via reflection, expansion, and contraction until the simplex collapses below a size threshold.</p>
 <p>Convergence codes (matching the i_lbfgs convention): 0 = aborted (max iterations), 2 = step below tol_x, 3 = simplex size below tol.</p>
 <p>QR-based eigendecomposition for real non-symmetric matrices and complex matrix operations (multiply, inverse, matrix-vector).</p>
-<p>The Faddeev-LeVerrier approach used in <a class="el" href="classtttrlib_1_1GopichSzabo.html" title="Gopich-Szabo photon-by-photon likelihood engine.">GopichSzabo</a> is O(n^4) per call, acceptable for n ~ 2-5 (conformational states) but too slow for the ~100x100 combined diffusion-kinetics matrices in <a class="el" href="classtttrlib_1_1BurstML.html" title="Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (FRET_burs...">BurstML</a>.</p>
-<p>This header implements the standard Francis double-shift QR algorithm (Golub &amp; Van Loan, Algorithm 7.5.2) at O(n^3), plus the complex dense matrix kernels that <a class="el" href="classtttrlib_1_1BurstML.html" title="Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (FRET_burs...">BurstML</a> needs:</p><ul>
+<p>The Faddeev-LeVerrier approach used in <a class="el" href="classtttrlib_1_1GopichSzabo.html" title="Gopich-Szabo photon-by-photon likelihood engine.">GopichSzabo</a> is O(n^4) per call, acceptable for n ~ 2-5 (conformational states) but too slow for the ~100x100 combined diffusion-kinetics matrices in <a class="el" href="classtttrlib_1_1BurstML.html" title="Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (Gopich,...">BurstML</a>.</p>
+<p>This header implements the standard Francis double-shift QR algorithm (Golub &amp; Van Loan, Algorithm 7.5.2) at O(n^3), plus the complex dense matrix kernels that <a class="el" href="classtttrlib_1_1BurstML.html" title="Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (Gopich,...">BurstML</a> needs:</p><ul>
 <li>zmatmul: C = A * B (complex, n*n)</li>
 <li>zmatvec: y = A * x (complex matrix * complex vector)</li>
 <li>zinv: inv = A^{-1} (complex, via LU with partial pivoting)</li>
 </ul>
 <p>All matrices are row-major, matching the rest of tttrlib.</p>
+<p>Eigenvalues and orthonormal eigenvectors of a real symmetric matrix.</p>
+<p>Householder reduction to tridiagonal form, then QR steps with Wilkinson's shift (Golub &amp; Van Loan, Matrix Computations, chapter 8.3). O(n^3). The inverse of the eigenvector matrix is its transpose, so nothing has to be inverted, and equal eigenvalues are no problem.</p>
 <p>The simulator already walks a molecule's state between transitions &ndash; that is what <span class="tt">SimEngine::evolve_spontaneous</span> does outside the focus. But the only way to <em>reach</em> that walk from outside was to build a whole photon simulation around it: dark species, immobile molecules, a focus nobody looks through and a box nothing moves in, run for one window, then read the state log. That works, and it is a lot of scaffolding standing between a caller and a Markov chain.</p>
 <p>A burst analysis needs the chain on its own, repeatedly: how long a molecule spends in each conformational state during an observation window is what a dynamic FRET histogram is made of, and it is a question about kinetics rather than about photons.</p>
 <p>Rates are row-major <b>source to target</b>, matching <span class="tt"><a class="el" href="classtttrlib_1_1SimSystem.html#afac1e7cce085b358d0577b348a2cb3ff" title="N×N transition rate matrices (row-major, i→j). Sizes must be n_species²·.">SimSystem::set_rate_matrices</a></span>, and are per unit of whatever time <span class="tt">window</span> is measured in. The diagonal is ignored.</p>
@@ -3834,7 +3847,7 @@ E_ij = (F_ij / gamma_ij) / (F_ii + sum_k F_ik / gamma_ik)
 <p>Counts are rounded to the nearest non-negative integer; a fractional histogram is not a photon count and silently truncating it would hide that.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">counts</td><td><a class="el" href="classHistogram.html">Histogram</a>, row-major, shape <span class="tt">shape</span>. </td></tr>
+    <tr><td class="paramname">counts</td><td><a class="el" href="classHistogram.html" title="A histogram over one or more axes, counted from a table of values with one row per point.">Histogram</a>, row-major, shape <span class="tt">shape</span>. </td></tr>
     <tr><td class="paramname">shape</td><td>Extent per axis, slowest-varying first. </td></tr>
     <tr><td class="paramname">seed</td><td>Zero takes the library master seed. </td></tr>
   </table>
@@ -4693,7 +4706,7 @@ E_ij = (F_ij / gamma_ij) / (F_ii + sum_k F_ik / gamma_ik)
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>flat array: first M*K entries are the points (row-major), next M entries are the normalized weights </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>flat array of M rows with K + 1 entries: the K coordinates of a point, then its normalized weight </dd></dl>
 
 </div>
 </div>
@@ -6646,7 +6659,7 @@ E_ij = (F_ij / gamma_ij) / (F_ii + sum_k F_ik / gamma_ik)
 </div><div class="memdoc">
 
 <p>Natural log of the regularized lower incomplete gamma \(P(a, x)\). </p>
-<p>Numerical Recipes §6.2: the ascending series converges quickly for \(x &lt; a+1\), the Lentz continued fraction for \(Q = 1 - P\) elsewhere. Both are evaluated so that the huge prefactor \(e^{-x + a\ln x - \ln\Gamma(a)}\) stays in the exponent and never materializes as a number — which is the whole point of returning a log.</p>
+<p>For \(x &lt; a+1\) the power series \(P = e^{-x}x^a/\Gamma(a)\,\sum_n x^n/(a(a+1)\cdots(a+n))\) (DLMF 8.7.1), above it Legendre's continued fraction of \(Q = 1-P\) (DLMF 8.9.2) summed by Steed's method. The factor in front is kept as a logarithm, so that nothing underflows far out in the tail.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">a</td><td>shape, must be &gt; 0. </td></tr>
@@ -7852,7 +7865,7 @@ template&lt;typename ParallelFor&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Routing/detection-correction matrix from donor-only and acceptor-only dye-solution measurements (a port of Fretica's FRCMCalibrationFromDyeSolutions). </p>
+<p>Routing/detection-correction matrix from donor-only and acceptor-only dye-solution measurements. </p>
 <p>From the background-corrected count rate of each channel for a donor-only and an acceptor-only solution and their absorbance ratio A_A/A_D, solves for the matrix that corrects measured channel rates for detection efficiencies and crosstalk. <span class="tt">species[i]</span> is "A" or "D" per channel (equal numbers, one or two each); with two each, <span class="tt">polarisation[i]</span> ("P"/"S") marks a polarising beam splitter, whose anisotropies <span class="tt">r_donor</span> and <span class="tt">r_acceptor</span> enter through (3 r)/(2 + r); otherwise a 50/50 splitter is assumed. The matrix is normalised so its first ordered element is 1, and is the identity on unused channels.</p>
 <dl class="section return"><dt>Returns</dt><dd>row-major (n_channels, n_channels). </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
@@ -9004,6 +9017,49 @@ template&lt;typename T&gt; </div>
       </table>
 </div><div class="memdoc">
 <p>The member part (<span class="tt">/</span>-joined), or empty when the address names the whole file. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#af99a9eb7124e46c82ff3be18a5e257b5" title="The container part of an address – run.pto/m001.spc gives run.pto.">subfile_path</a> </dd></dl>
+
+</div>
+</div>
+<a id="ac42adddce10929f81b97621f2f2478df" name="ac42adddce10929f81b97621f2f2478df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac42adddce10929f81b97621f2f2478df">&#9670;&#160;</a></span>symmetric_eigen()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::symmetric_eigen </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>values</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>n*n symmetric matrix, row-major. On return row k holds the eigenvector of values[k]. </td></tr>
+    <tr><td class="paramname">n</td><td>matrix dimension </td></tr>
+    <tr><td class="paramname">values</td><td>output: the n eigenvalues, in no special order </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false if the matrix is not finite or the steps do not converge </dd></dl>
 
 </div>
 </div>

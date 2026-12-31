@@ -281,7 +281,7 @@ Functions
 .. _api-simd_tier:
 
 ``simd_tier()``
-   The SIMD instruction set the expression engine evaluates with.
+   The SIMD instruction set that expressions and range selectors run in.
 
 .. _api-split_address:
 
@@ -348,7 +348,7 @@ Classes
    * - :ref:`Column <api-Column>`
      - One column.
    * - :ref:`ColumnInfo <api-ColumnInfo>`
-     - What StoreReader::info reports about one column.
+     - What ``StoreReader::info`` reports about one column.
    * - :ref:`DataStore <api-DataStore>`
      - A table of columns, all the same length.
    * - :ref:`DataStoreInfo <api-DataStoreInfo>`
@@ -380,7 +380,7 @@ Classes
    * - :ref:`PtoExtent <api-PtoExtent>`
      - A run of free space inside the file.
    * - :ref:`PtoFileBase <api-PtoFileBase>`
-     - C++ base of ``PtoFile``.
+     - A PTO file, open for reading or for writing.
    * - :ref:`PtoFileType <api-PtoFileType>`
      - What a file on disk would become inside a container.
    * - :ref:`PtoLockedError <api-PtoLockedError>`
@@ -394,7 +394,7 @@ Classes
    * - :ref:`PtoWriteLock <api-PtoWriteLock>`
      - One writer per container, across processes: an advisory ``flock`` (on ...
    * - :ref:`SegmentInfo <api-SegmentInfo>`
-     - One segment of a column's values, as StoreReader::segment reports it.
+     - One segment of a column's values, as ``StoreReader::segment`` reports it.
    * - :ref:`StoreOptions <api-StoreOptions>`
      - How a store is written: which codec, if any, and how hard.
    * - :ref:`StorePath <api-StorePath>`
@@ -453,13 +453,13 @@ One bit per row: which rows of a column hold a value.
    * - ``and_with``\ ()
      -
    * - ``andnot_with``\ ()
-     - Clear every bit that is set in ``o``.
+     - Clear every bit that is set in \`o\`.
    * - ``any``\ ()
      -
    * - ``assign``\ ()
      -
    * - ``assign_words``\ ()
-     - The inverse of ``words`` -- take a mask back from packed words, for a loader that read them out of a file rather than computing them. Keeps the packing an implementation detail on both sides.
+     - The inverse of words -- take a mask back from packed words, for a loader that read them out of a file rather than computing them. Keeps the packing an implementation detail on both sides.
    * - ``clear``\ ()
      -
    * - ``count``\ ()
@@ -500,7 +500,7 @@ One column.
    :widths: 30 70
 
    * - ``add_na_range``\ ()
-     - Record ``[first, last)`` as never measured, with a reason.
+     - Record \`[first, last)\` as never measured, with a reason.
    * - ``append_codes``\ ()
      -
    * - ``append_f32``\ ()
@@ -508,17 +508,17 @@ One column.
    * - ``append_f64``\ ()
      - Append raw values of the column's own type, without an intermediate copy.
    * - ``append_from``\ ()
-     - Append ``src`` 's values to this column.
+     - Append \`src\`'s values to this column.
    * - ``append_i64``\ ()
      -
    * - ``append_missing``\ ()
-     - Extend by ``n`` rows that were never measured.
+     - Extend by \`n\` rows that were never measured.
    * - ``attribute``\ ()
-     - One attribute, or ``""`` when absent, so a caller never has to parse.
+     - One attribute, or \`""\` when absent, so a caller never has to parse.
    * - ``attribute_json``\ ()
-     - One attribute as JSON text, or ``""`` when absent.
+     - One attribute as JSON \*\*text\*\*, or \`""\` when absent.
    * - ``bits``\ ()
-     - The packed bits of a Bool column, for a writer that moves memory rather than values. Empty for every other type, which have ``data_ptr``.
+     - The packed bits of a Bool column, for a writer that moves memory rather than values. Empty for every other type, which have data_ptr.
    * - ``clear_mask``\ ()
      -
    * - ``codes``\ ()
@@ -528,9 +528,9 @@ One column.
    * - ``codes_ptr``\ ()
      -
    * - ``copy_f64``\ ()
-     - Rows ``[first, first + n)`` widened to double, into ``out``.
+     - Rows \`[first, first + n)\` widened to double, into \`out\`.
    * - ``data_ptr``\ ()
-     - The buffer itself, untyped.
+     - See also: data_ptr
    * - ``dictionary``\ ()
      -
    * - ``dtype``
@@ -566,7 +566,7 @@ One column.
    * - ``get_u8_view``\ ()
      -
    * - ``grow``\ ()
-     - Grow to ``n``, KEEPING what is already there.
+     - Grow to \`n\`, KEEPING what is already there.
    * - ``has_mask``\ ()
      - Whether a bit mask is allocated.
    * - ``has_missing``\ ()
@@ -608,7 +608,7 @@ One column.
    * - ``push_string``\ ()
      - Append one string, dictionary-encoded.
    * - ``reserve``\ ()
-     - Room for ``n`` elements of the column's own type, for an appending loader.
+     - Room for \`n\` elements of the column's own type, for an appending loader.
    * - ``resize``\ ()
      - Size the column and hand out its buffer.
    * - ``resize_uninitialized``\ ()
@@ -618,11 +618,11 @@ One column.
    * - ``set_attribute_json``\ ()
      - Set one attribute to a JSON value given as text.
    * - ``set_bits``\ ()
-     - ``bits``. The inverse, for a loader reading packed words off disk -- eight times less to read than a byte per row, and no expansion pass.
+     - See also: bits. The inverse, for a loader reading packed words off disk -- eight times less to read than a byte per row, and no expansion pass.
    * - ``set_bool``\ ()
      -
    * - ``set_codes``\ ()
-     - ``set_dictionary``. Codes must index into it.
+     - See also: set_dictionary. Codes must index into it.
    * - ``set_dictionary``\ ()
      - Install a dictionary and codes wholesale.
    * - ``set_f32``\ ()
@@ -640,11 +640,11 @@ One column.
    * - ``set_mask``\ ()
      -
    * - ``set_mask_bits``\ ()
-     - mask. The inverse, same reason.
+     - See also: mask. The inverse, same reason.
    * - ``set_metadata``\ ()
      - Replace the description.
    * - ``set_name``\ ()
-     - Set the name, and the ``name`` attribute of ``metadata`` with it.
+     - Set the name, and the \`name\` attribute of metadata with it.
    * - ``set_numpy``\ ()
      - Store a numpy array, keeping its dtype where there is a column for it.
    * - ``set_u16``\ ()
@@ -656,7 +656,7 @@ One column.
    * - ``set_u8``\ ()
      -
    * - ``set_units``\ ()
-     - Set the ``units`` attribute.
+     - Set the \`units\` attribute.
    * - ``shrink_to_fit``\ ()
      - Release any capacity beyond what is stored.
    * - ``size``\ ()
@@ -664,9 +664,9 @@ One column.
    * - ``string_at``\ ()
      -
    * - ``take_from``\ ()
-     - Gather rows ``rows[0..n)`` of ``src`` into this column, which is emptied first.
+     - Gather rows \`rows[0..n)\` of \`src\` into this column, which is emptied first.
    * - ``truncate``\ ()
-     - Keep the first ``n`` elements and drop the rest, without reallocating.
+     - Keep the first \`n\` elements and drop the rest, without reallocating.
    * - ``type``\ ()
      -
    * - ``u16_data``\ ()
@@ -686,13 +686,13 @@ One column.
    * - ``u8_ptr``\ ()
      -
    * - ``units``\ ()
-     - The ``units`` attribute -- what this was built for. ``""`` when unsaid.
+     - The \`units\` attribute -- what this was built for. \`""\` when unsaid.
    * - ``valid``\ ()
-     - Whether row ``i`` holds a measurement.
+     - Whether row \`i\` holds a measurement.
    * - ``validity``\ ()
      - Validity as a bit mask, whatever the storage.
    * - ``value_at``\ ()
-     - The value of row ``i`` as a double, whatever the column holds.
+     - The value of row \`i\` as a double, whatever the column holds.
 
 `C++ page of Column <../api/classpto_1_1Column.html>`__
 
@@ -701,7 +701,7 @@ One column.
 ColumnInfo
 ~~~~~~~~~~
 
-What StoreReader::info reports about one column.
+What ``StoreReader::info`` reports about one column.
 
 .. list-table::
    :widths: 30 70
@@ -760,11 +760,11 @@ A table of columns, all the same length.
    * - ``add_column``\ ()
      - Add an empty column and return its index.
    * - ``add_group``\ ()
-     - \`columns\` is an optional ``{name: values}``, so a side table is one call:
+     - Add an empty group as a direct child.
    * - ``append_columns``\ ()
-     - Put ``other`` 's columns beside this store's.
+     - Put \`other\`'s columns beside this store's.
    * - ``append_rows``\ ()
-     - Append ``other`` 's rows to this store.
+     - Append \`other\`'s rows to this store.
    * - ``apply_validity``\ ()
      - Clear the bit of every row a referenced column marks as not measured.
    * - ``clear_expression_cache``\ ()
@@ -784,15 +784,15 @@ A table of columns, all the same length.
    * - ``compact``\ ()
      - A new store holding the rows the selection keeps.
    * - ``compact_into``\ ()
-     - ``take_into``, for the rows the selection currently keeps. What every ``select_*`` was missing: 29 ways to express a gate and not one that yielded a store you could hand on or write back out.
+     - See also: take_into, for the rows the selection currently keeps. What every \`select\_\*\` was missing: 29 ways to express a gate and not one that yielded a store you could hand on or write back out.
    * - ``copy``\ ()
      - An independent copy of this store, tree and all.
    * - ``copy_into``\ ()
-     - Fill ``out`` with an independent copy of this store, tree and all.
+     - Fill \`out\` with an independent copy of this store, tree and all.
    * - ``count_expression``\ ()
      - How many rows an expression selects, without changing the selection or materialising a mask.
    * - ``ensure_group``\ ()
-     - \`columns\` is an optional ``{name: values}``, so a side table is one call:
+     - The group at \`path\`, creating it and any intermediate it needs. Idempotent: calling it twice gives the same group, not two.
    * - ``expression_cache_``
      -
    * - ``expression_mask``\ ()
@@ -802,7 +802,7 @@ A table of columns, all the same length.
    * - ``glob``\ ()
      - This store's own columns whose name matches \`pattern\`, as paths.
    * - ``group``\ ()
-     - The group at ``path``.
+     - The group at \`path\`.
    * - ``group_names``\ ()
      - Direct children, in the order they were added. Not alphabetical: insertion order is what a round trip has to preserve.
    * - ``group_paths``\ ()
@@ -818,7 +818,7 @@ A table of columns, all the same length.
    * - ``id``\ ()
      - Registry identity. Stable for the life of this instance.
    * - ``inconsistent_columns``\ ()
-     - Every column of THIS store that disagrees with n\_rows(), by name.
+     - Every column of THIS store that disagrees with n_rows(), by name.
    * - ``interval``\ ()
      - Narrow the selection by a closed (or half-open) interval on one column.
    * - ``invert_selection``\ ()
@@ -864,29 +864,29 @@ A table of columns, all the same length.
    * - ``select_all_recursive``\ ()
      - Ungate this store and every group under it.
    * - ``select_ellipse``\ ()
-     - Rows inside an ellipse centred at (cx, cy) with semi-axes (rx, ry), rotated by ``angle`` radians.
+     - Rows inside an ellipse centred at (cx, cy) with semi-axes (rx, ry), rotated by \`angle\` radians.
    * - ``select_equal``\ ()
-     - Select the rows whose value in ``col`` equals ``value``. For categories and integer columns, where a range is the wrong question.
+     - Select the rows whose value in \`col\` equals \`value\`. For categories and integer columns, where a range is the wrong question.
    * - ``select_expression``\ ()
      - Select the rows for which a boolean expression is true.
    * - ``select_finite``\ ()
      - Select the rows where every listed column has a finite, valid value.
    * - ``select_interval``\ ()
-     - Select the rows whose value in ``col`` lies in an interval whose endpoints may each be open or closed.
+     - Select the rows whose value in \`col\` lies in an interval whose endpoints may each be open or closed.
    * - ``select_mask_image``\ ()
      - Rows whose (x, y) falls on a set pixel of a painted mask.
    * - ``select_mask_rows``\ ()
-     - ``Combine`` a row-per-byte boolean mask into the selection.
+     - Combine a row-per-byte boolean mask into the selection.
    * - ``select_none``\ ()
      - Nothing selected.
    * - ``select_none_recursive``\ ()
-     - ``select_all_recursive``. Selects nothing, everywhere; keeps the masks.
+     - See also: select_all_recursive. Selects nothing, everywhere; keeps the masks.
    * - ``select_polygon``\ ()
      - Rows inside a polygon, by the crossing-number rule.
    * - ``select_quadratic``\ ()
-     - Rows where a quadratic form about (cx, cy) is at most ``threshold``.
+     - Rows where a quadratic form about (cx, cy) is at most \`threshold\`.
    * - ``select_range``\ ()
-     - Select the rows whose value in column ``col`` lies in [lo, hi).
+     - Select the rows whose value in column \`col\` lies in [lo, hi).
    * - ``select_rectangle``\ ()
      - Rows inside the axis-aligned rectangle [x0, x1) x [y0, y1).
    * - ``select_rows``\ ()
@@ -900,11 +900,11 @@ A table of columns, all the same length.
    * - ``set_row_mask``\ ()
      -
    * - ``set_row_mask_bits``\ ()
-     - ``BitMask::assign_words`` -- for a loader taking the selection back off disk in the form it is held in.
+     - See also: BitMask::assign_words -- for a loader taking the selection back off disk in the form it is held in.
    * - ``take``\ ()
      - A new store holding rows \`rows\`, in that order.
    * - ``take_into``\ ()
-     - Fill ``out`` with rows ``take_rows[0..n)`` of this store.
+     - Fill \`out\` with rows \`take_rows[0..n)\` of this store.
    * - ``tree``\ ()
      - The tree as text, for looking at an unfamiliar file.
    * - ``walk``\ ()
@@ -958,7 +958,7 @@ Every store currently alive in the process.
    * - ``instance``\ ()
      - The one registry in the process.
    * - ``list``\ ()
-     - Snapshot of what is live. Defined after ``DataStore``, which it inspects.
+     - Snapshot of what is live. Defined after DataStore, which it inspects.
    * - ``remove``\ ()
      -
    * - ``size``\ ()
@@ -1052,7 +1052,7 @@ An expression compiled to a block-vectorised program.
    * - ``compute_values``\ ()
      - Evaluate as a curve, writing one double per row.
    * - ``expression``\ ()
-     - The expression as it was handed to ``compile``.
+     - The expression as it was handed to compile.
    * - ``free_variables``\ ()
      - The free names of an already-normalised expression.
    * - ``normalise``\ ()
@@ -1237,7 +1237,7 @@ A run of free space inside the file.
 PtoFileBase
 ~~~~~~~~~~~
 
-C++ base of ``PtoFile``.
+A PTO file, open for reading or for writing.
 
 .. list-table::
    :widths: 30 70
@@ -1249,111 +1249,111 @@ C++ base of ``PtoFile``.
    * - ``Mode_Stream``\ ()
      - Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int_\_(). For floating point numbers, this truncates towards zero.
    * - ``add``\ ()
-     -
+     - Add an object, and return its UID.
    * - ``add_annotation``\ ()
      -
    * - ``add_coded``\ ()
-     -
+     - Add an object compressed with a registered codec.
    * - ``add_file``\ ()
-     -
+     - Add an object whose payload is a file on disk.
    * - ``add_link``\ ()
-     -
+     - Add an object whose payload stays in a file outside the container.
    * - ``add_tag``\ ()
-     -
+     - Append a tag. A tag identical in every field to one already present is not appended again: re-describing an object must not make the container claim the same fact twice (a parent edge re-written on every re-run once accumulated one copy per analysis).
    * - ``add_uri_link``\ ()
-     -
+     - Add a link whose target is a URI (is_link_uri).
    * - ``annotations``\ ()
      -
    * - ``attach``\ ()
-     -
+     - Bundle a file on disk, letting the file say what it is.
    * - ``banner``\ ()
-     -
+     - The banner text near the head of the file, or "" if it has none. compact carries it over; create takes it as a parameter.
    * - ``classify``\ ()
-     -
+     - What a path would become inside this container.
    * - ``clear_annotations``\ ()
      -
    * - ``clear_cues``\ ()
-     -
+     - Drop an object's cues. They are also dropped when the object is removed or its payload replaced, because a cue into bytes that changed is worse than no cue at all.
    * - ``clear_tags``\ ()
-     -
+     - Remove every tag with this \`target\` and \`name\`, any index.
    * - ``close``\ ()
      -
    * - ``commit``\ ()
-     -
+     - Publish the current directory in the alternate generation index.
    * - ``compact``\ ()
-     -
+     - Copy the live objects to a new file, dropping the free space.
    * - ``create``\ ()
-     -
+     - Create an empty container, replacing anything already at \`filename\`.
    * - ``cues``\ ()
-     -
+     - The cue table for an object, ascending by event. Empty when it has none.
    * - ``disassemble``\ ()
-     -
+     - Take the container apart: every object out into a directory.
    * - ``doctype_version``\ ()
-     -
+     - The \`DocTypeVersion\` the EBML header declares. This writer writes 2.
    * - ``ebml_offset``\ ()
-     -
+     - Where the EBML header begins: 0 for a plain container, more for an executable bundle that carries a stub in front of it.
    * - ``elements``\ ()
-     -
+     - Every element in the file, in order, with its depth.
    * - ``error``\ ()
-     -
+     - Why the last call returned false, or empty.
    * - ``external_payload_path``\ ()
-     -
+     - Where an object of size zero keeps its payload, if anywhere.
    * - ``extract``\ ()
-     -
+     - Write an object's payload out as a file of its own.
    * - ``filename``\ ()
      -
    * - ``find``\ ()
-     -
+     - The \*\*most recently written\*\* object with this name, or 0.
    * - ``find_all``\ ()
-     -
+     - Every object with this name, oldest first, empty if none.
    * - ``find_link_candidates``\ ()
-     -
+     - Files under \`root\` that may be a link's moved target.
    * - ``flush``\ ()
-     -
+     - Push buffered writes to the operating system, so a second handle on File::filename sees what this one wrote.
    * - ``free_extents``\ ()
-     -
+     - The free space in the file. For tests, and for deciding whether a file has accumulated enough holes to be worth compacting.
    * - ``generation``\ ()
-     -
+     - Which commit this is. Rises by one each time; 0 for a file never committed.
    * - ``has``\ ()
      -
    * - ``is_link``\ ()
-     -
+     - Whether \`uid\` is a link (kPtoLinkPath).
    * - ``is_open``\ ()
      -
    * - ``is_packed``\ ()
-     -
+     - Whether \`uid\` is a packed link (pack), whose record unpack restores.
    * - ``link``\ ()
-     -
+     - What a link records.
    * - ``mode``\ ()
-     -
+     - How this container is currently open.
    * - ``n_objects``\ ()
      -
    * - ``object``\ ()
-     -
+     - Exceptions ---------- \* \`std::invalid_argument\` : if there is no such object.
    * - ``objects``\ ()
-     -
+     - Every object, \*\*in the order they were written\*\*.
    * - ``open``\ ()
-     -
+     - Open an existing one.
    * - ``open_address``\ ()
-     -
+     - Open the container an address names and find its member.
    * - ``pack``\ ()
-     -
+     - Replace a link by its target's bytes, streamed into the container.
    * - ``pack_all``\ ()
-     -
+     - pack every link. False at the first that fails; see error.
    * - ``read``\ ()
-     -
+     - \`n\` bytes of a payload, starting \`at\` bytes into it.
    * - ``read_stored``\ ()
-     -
+     - The payload exactly as stored, compressed or not.
    * - ``relink``\ ()
-     -
+     - Point a link at a new target -- a moved or renamed original.
    * - ``remove``\ ()
-     -
+     - Drop an object. Tags targeting it are left alone, because an application may want to remember that something was there.
    * - ``resolve_link``\ ()
-     -
+     - The file a link reads, checked by size.
    * - ``set_cues``\ ()
-     -
+     - Replace an object's cue table wholesale.
    * - ``set_tag``\ ()
-     -
+     - State a fact, replacing what was stated before.
    * - ``set_tags``\ ()
      -
    * - ``set_title``\ ()
@@ -1363,21 +1363,21 @@ C++ base of ``PtoFile``.
    * - ``tags``\ ()
      -
    * - ``tags_for``\ ()
-     -
+     - Tags whose target is \`uid\`. Pass 0 for the tags describing the file.
    * - ``title``\ ()
      -
    * - ``unpack``\ ()
-     -
+     - Write a packed object's bytes back out and make it a link again.
    * - ``update``\ ()
-     -
+     - Replace an object's payload, keeping its UID.
    * - ``update_coded``\ ()
-     -
+     - See also: update, for an object added with add_coded: the new payload is compressed with the object's own codec, in place where it fits.
    * - ``uuid``\ ()
-     -
+     - 16 random bytes, identifying this file across copies and renames.
    * - ``verify``\ ()
-     -
+     - Check the file against the format, without trusting this reader.
    * - ``verify_links``\ ()
-     -
+     - Check every link: ok, missing, size changed, hash changed.
    * - ``writing_app``\ ()
      -
 
@@ -1461,9 +1461,9 @@ A ``dstore`` object being written at a container's tail: its header goes down fi
    * - ``file``
      -
    * - ``finish``\ ()
-     - The store took ``n`` bytes; returns the object's uid, or 0.
+     - The store took \`n\` bytes; returns the object's uid, or 0.
    * - ``handle``\ ()
-     - positioned at ``payload``
+     - positioned at payload
    * - ``head_bytes``
      -
    * - ``kind``
@@ -1540,7 +1540,7 @@ One writer per container, across processes: an advisory ``flock`` (on Windows a 
 SegmentInfo
 ~~~~~~~~~~~
 
-One segment of a column's values, as StoreReader::segment reports it.
+One segment of a column's values, as ``StoreReader::segment`` reports it.
 
 .. list-table::
    :widths: 30 70
@@ -1592,7 +1592,7 @@ A path into a \`DataStore\` tree. Composed with ``/``, resolved on use.
    * - ``column``
      - The column this path names; \`TypeError\` when it names a group.
    * - ``exists``\ ()
-     -
+     - Tell whether the path names a column or a group of the store.
    * - ``group``
      - The group this path names; \`TypeError\` when it names a column.
    * - ``histogram``\ ()
@@ -1623,7 +1623,7 @@ Reads a store once and then serves columns from a memory map.
    * - ``columns``\ ()
      -
    * - ``extent``\ ()
-     - The rows of ``level`` that row ``parent_row`` of its parent owns: [first, end).
+     - The rows of \`level\` that row \`parent_row\` of its parent owns: [first, end).
    * - ``format_version``\ ()
      -
    * - ``has_column``\ ()
@@ -1637,21 +1637,21 @@ Reads a store once and then serves columns from a memory map.
    * - ``n_segments``\ ()
      - Segments of a column's values, for streaming.
    * - ``offsets``\ ()
-     - Ragged: offsets ``[first, first + n]`` into the values (``n + 1`` of them).
+     - Ragged: offsets \`[first, first + n]\` into the values (\`n + 1\` of them).
    * - ``parent``\ ()
-     - The parent row that owns row ``row`` of ``level`` (a binary search).
+     - The parent row that owns row \`row\` of \`level\` (a binary search).
    * - ``read``\ ()
-     - Values ``[first, first + n)`` of a column (of a ragged column's values), decoded into ``out``.
+     - Values \`[first, first + n)\` of a column (of a ragged column's values), decoded into \`out\`.
    * - ``row``\ ()
-     - Ragged: row ``row`` 's values, decoded into ``out`` (resized to fit, in bytes).
+     - Ragged: row \`row\`'s values, decoded into \`out\` (resized to fit, in bytes).
    * - ``row_size``\ ()
-     - Ragged: the number of values in row ``row``.
+     - Ragged: the number of values in row \`row\`.
    * - ``row_view``\ ()
-     - Ragged: row ``row`` in place, or null when it is not raw; ``n`` gets its length.
+     - Ragged: row \`row\` in place, or null when it is not raw; \`n\` gets its length.
    * - ``segment``\ ()
      -
    * - ``segment_data``\ ()
-     - Segment ``k`` 's values: in place when raw, else decoded into ``scratch``.
+     - Segment \`k\`'s values: in place when raw, else decoded into \`scratch\`.
    * - ``segments_where``\ ()
      - The data segments that may hold a value in [lo, hi]: by the zone map, or every segment without one.
    * - ``view``\ ()
@@ -1674,13 +1674,13 @@ Writes a store column by column, in memory bounded by one segment per open colum
    * - ``add_column``\ ()
      - A new column; returns its index.
    * - ``add_level``\ ()
-     - A level of rows under the rows of ``parent`` (0: the root); returns its id.
+     - A level of rows under the rows of \`parent\` (0: the root); returns its id.
    * - ``append``\ ()
-     - Append ``n`` values to a fixed-width column.
+     - Append \`n\` values to a fixed-width column.
    * - ``append_children``\ ()
-     - The next row of ``level's`` parent owns the next ``n`` rows of ``level``.
+     - The next row of \`level's\` parent owns the next \`n\` rows of \`level\`.
    * - ``append_row``\ ()
-     - Append one row of ``n`` values to a ragged column.
+     - Append one row of \`n\` values to a ragged column.
    * - ``append_row_against``\ ()
      - Append a row of a referencing column, given its parent's reference row and an alignment to it.
    * - ``close``\ ()
@@ -1690,7 +1690,7 @@ Writes a store column by column, in memory bounded by one segment per open colum
    * - ``n_rows``\ ()
      -
    * - ``set_bit_width``\ ()
-     - Store a UInt8 column's values in ``bits`` bits each (1..7), packed.
+     - Store a UInt8 column's values in \`bits\` bits each (1..7), packed.
    * - ``set_compact_offsets``\ ()
      - Ragged columns' offsets compact (the default) or raw.
    * - ``set_dictionary``\ ()
@@ -1698,15 +1698,15 @@ Writes a store column by column, in memory bounded by one segment per open colum
    * - ``set_huffman``\ ()
      - Huffman-code a UInt8 column's values, segment by segment (format 6).
    * - ``set_literal_frequencies``\ ()
-     - Huffman-code the literals of ``column's`` scripts, by these 256 frequencies (codes of at most 12 bits); set before appending.
+     - Huffman-code the literals of \`column's\` scripts, by these 256 frequencies (codes of at most 12 bits); set before appending.
    * - ``set_metadata``\ ()
-     - The column's description (JSON), as ``Column::set_metadata`` takes it.
+     - The column's description (JSON), as Column::set_metadata takes it.
    * - ``set_reference``\ ()
-     - Store ``column's`` rows against the rows of ``reference`` (format 6).
+     - Store \`column's\` rows against the rows of \`reference\` (format 6).
    * - ``set_zone_map``\ ()
      - Record each data segment's smallest and largest value (format 6).
    * - ``uid``\ ()
-     - The container object written, after ``close``; 0 for a file.
+     - The container object written, after close; 0 for a file.
 
 `C++ page of StoreWriter <../api/classpto_1_1StoreWriter.html>`__
 

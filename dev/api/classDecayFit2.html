@@ -96,14 +96,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae02aca1989834dc095d73df2328c096d" id="r_ae02aca1989834dc095d73df2328c096d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae02aca1989834dc095d73df2328c096d">DecayFit2</a> (const std::string &amp;<a class="el" href="#a096b216b83e66194bdf14c20b1b0047b">name</a>, const std::vector&lt; double &gt; &amp;setup={}, const std::vector&lt; double &gt; &amp;irf={})</td></tr>
 <tr class="memdesc:ae02aca1989834dc095d73df2328c096d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the fit registered under <code class="param">name</code>.  <br /></td></tr>
 <tr class="memitem:a096b216b83e66194bdf14c20b1b0047b" id="r_a096b216b83e66194bdf14c20b1b0047b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a096b216b83e66194bdf14c20b1b0047b">name</a> () const</td></tr>
-<tr class="memitem:ac362b852059f0c86c1dab76da3635f16" id="r_ac362b852059f0c86c1dab76da3635f16"><td class="memItemLeft" align="right" valign="top"><a id="ac362b852059f0c86c1dab76da3635f16" name="ac362b852059f0c86c1dab76da3635f16"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_parameters</b> (const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;problem) const</td></tr>
-<tr class="memitem:a955c3689f59dd8512115cf6778c79a5c" id="r_a955c3689f59dd8512115cf6778c79a5c"><td class="memItemLeft" align="right" valign="top"><a id="a955c3689f59dd8512115cf6778c79a5c" name="a955c3689f59dd8512115cf6778c79a5c"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_results</b> (const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;problem) const</td></tr>
-<tr class="memitem:affc353759adc0c1b1ac9a7c61b0920cf" id="r_affc353759adc0c1b1ac9a7c61b0920cf"><td class="memItemLeft" align="right" valign="top"><a id="affc353759adc0c1b1ac9a7c61b0920cf" name="affc353759adc0c1b1ac9a7c61b0920cf"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>supports_lnprob</b> () const</td></tr>
-<tr class="memitem:a81cd6472b687be800f57e83a88eab3d2" id="r_a81cd6472b687be800f57e83a88eab3d2"><td class="memItemLeft" align="right" valign="top"><a id="a81cd6472b687be800f57e83a88eab3d2" name="a81cd6472b687be800f57e83a88eab3d2"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>supports_gradient</b> () const</td></tr>
+<tr class="memitem:ac362b852059f0c86c1dab76da3635f16" id="r_ac362b852059f0c86c1dab76da3635f16"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac362b852059f0c86c1dab76da3635f16">n_parameters</a> (const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;problem) const</td></tr>
+<tr class="memdesc:ac362b852059f0c86c1dab76da3635f16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the length of the parameter vector of the model for a problem.  <br /></td></tr>
+<tr class="memitem:a955c3689f59dd8512115cf6778c79a5c" id="r_a955c3689f59dd8512115cf6778c79a5c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a955c3689f59dd8512115cf6778c79a5c">n_results</a> (const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;problem) const</td></tr>
+<tr class="memdesc:a955c3689f59dd8512115cf6778c79a5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the length of the result vector of the model for a problem.  <br /></td></tr>
+<tr class="memitem:affc353759adc0c1b1ac9a7c61b0920cf" id="r_affc353759adc0c1b1ac9a7c61b0920cf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affc353759adc0c1b1ac9a7c61b0920cf">supports_lnprob</a> () const</td></tr>
+<tr class="memdesc:affc353759adc0c1b1ac9a7c61b0920cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the model can give the log probability of its parameters.  <br /></td></tr>
+<tr class="memitem:a81cd6472b687be800f57e83a88eab3d2" id="r_a81cd6472b687be800f57e83a88eab3d2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81cd6472b687be800f57e83a88eab3d2">supports_gradient</a> () const</td></tr>
+<tr class="memdesc:a81cd6472b687be800f57e83a88eab3d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the model can give the derivatives of its objective.  <br /></td></tr>
 <tr class="memitem:a5db55e63787736c0ede13c6eaec4929f" id="r_a5db55e63787736c0ede13c6eaec4929f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5db55e63787736c0ede13c6eaec4929f">evaluate</a> (const std::vector&lt; double &gt; &amp;parameters, <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;problem) const</td></tr>
 <tr class="memdesc:a5db55e63787736c0ede13c6eaec4929f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Score <code class="param">parameters</code> without optimising.  <br /></td></tr>
 <tr class="memitem:a9d9992aad0acd4c650edaa757018e7de" id="r_a9d9992aad0acd4c650edaa757018e7de"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d9992aad0acd4c650edaa757018e7de">model_curve</a> (const std::vector&lt; double &gt; &amp;parameters, const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;problem) const</td></tr>
@@ -112,6 +112,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>supports_gradient</b>
 <tr class="memitem:ab77d2f58070acd3b942df1a55f2a33cc" id="r_ab77d2f58070acd3b942df1a55f2a33cc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDecayFitOutcome.html">DecayFitOutcome</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab77d2f58070acd3b942df1a55f2a33cc">fit</a> (const std::vector&lt; double &gt; &amp;parameters, const <a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a> &amp;constraints, <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;problem) const</td></tr>
 <tr class="memdesc:ab77d2f58070acd3b942df1a55f2a33cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optimise from <code class="param">parameters</code>.  <br /></td></tr>
 <tr class="memitem:ad1d453225a141f6a0c3a0b6d9452f975" id="r_ad1d453225a141f6a0c3a0b6d9452f975"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1d453225a141f6a0c3a0b6d9452f975">lnprob</a> (const std::vector&lt; double &gt; &amp;parameters, const <a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a> &amp;constraints, <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;problem) const</td></tr>
+<tr class="memdesc:ad1d453225a141f6a0c3a0b6d9452f975"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log posterior at <code class="param">parameters:</code> log likelihood plus log prior.  <br /></td></tr>
 <tr class="memitem:a2f7c994d180e46428471fc2aa67175f7" id="r_a2f7c994d180e46428471fc2aa67175f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDecayFitLinkedOutcome.html">DecayFitLinkedOutcome</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2f7c994d180e46428471fc2aa67175f7">fit_linked</a> (const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;prototype, const std::vector&lt; double &gt; &amp;data_matrix, std::size_t n_rows, std::size_t n_cols, const std::vector&lt; double &gt; &amp;x0, const <a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a> &amp;constraints, int max_iterations=0) const</td></tr>
 <tr class="memdesc:a2f7c994d180e46428471fc2aa67175f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit every row <b>together</b>, with parameters shared between rows.  <br /></td></tr>
 <tr class="memitem:a8604c268e70cf074d606e09a941350c8" id="r_a8604c268e70cf074d606e09a941350c8"><td class="memItemLeft" align="right" valign="top"><a id="a8604c268e70cf074d606e09a941350c8" name="a8604c268e70cf074d606e09a941350c8"></a>
@@ -239,7 +240,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>supports_gradient</b>
 </div><div class="memdoc">
 
 <p>Optimise from <code class="param">parameters</code>. </p>
-<p><span class="tt">problem.model</span> is left evaluated at the optimum. </p>
+<p>A uniform prior bounds its parameter. With any other prior on a searched parameter the result is the maximum of the posterior (see <a class="el" href="DecayFitModel_8h.html#abc17901c2f2a0760ac713f93086b165c" title="Fit one decay: with a prior on a searched parameter, the maximum of the posterior.">fit_with_priors</a>). <span class="tt">problem.model</span> is left evaluated at the optimum. </p>
 
 </div>
 </div>
@@ -331,7 +332,9 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>supports_gradient</b>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Log posterior at <code class="param">parameters</code> — log likelihood plus log prior. </p>
+
+<p>Log posterior at <code class="param">parameters:</code> log likelihood plus log prior. </p>
+<p>The log likelihood is that of all counts in the fitted channels, not per channel; see <span class="tt"><a class="el" href="classDecayFitModel.html#afd2463f1c03066d6bef529c4084e44b2" title="Log posterior at x: log likelihood plus log prior, for a sampler.">DecayFitModel::lnprob</a></span>. Minus infinity where the prior or the model excludes them. </p>
 
 </div>
 </div>
@@ -373,6 +376,74 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>supports_gradient</b>
 
 </div>
 </div>
+<a id="ac362b852059f0c86c1dab76da3635f16" name="ac362b852059f0c86c1dab76da3635f16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac362b852059f0c86c1dab76da3635f16">&#9670;&#160;</a></span>n_parameters()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int DecayFit2::n_parameters </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>problem</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the length of the parameter vector of the model for a problem. </p>
+<p>The length can depend on the problem: on the number of components that its setup names, or on the number of entries of a batch. The names and the order of the parameters are in the registry entry of the model. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">problem</td><td>the measurement that is fitted </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>number of parameters that <span class="tt"><a class="el" href="#ab77d2f58070acd3b942df1a55f2a33cc" title="Optimise from parameters.">fit</a></span> and <span class="tt"><a class="el" href="#a5db55e63787736c0ede13c6eaec4929f" title="Score parameters without optimising.">evaluate</a></span> take for this problem </dd></dl>
+
+</div>
+</div>
+<a id="a955c3689f59dd8512115cf6778c79a5c" name="a955c3689f59dd8512115cf6778c79a5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a955c3689f59dd8512115cf6778c79a5c">&#9670;&#160;</a></span>n_results()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int DecayFit2::n_results </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>problem</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the length of the result vector of the model for a problem. </p>
+<p>The names and the order of the results are in the registry entry of the model. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">problem</td><td>the measurement that is fitted </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>number of results that a fit of this problem gives </dd></dl>
+
+</div>
+</div>
 <a id="a096b216b83e66194bdf14c20b1b0047b" name="a096b216b83e66194bdf14c20b1b0047b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a096b216b83e66194bdf14c20b1b0047b">&#9670;&#160;</a></span>name()</h2>
 
@@ -396,6 +467,62 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>supports_gradient</b>
 </table>
 </div><div class="memdoc">
 <p>Registry key of the wrapped model. </p>
+
+</div>
+</div>
+<a id="a81cd6472b687be800f57e83a88eab3d2" name="a81cd6472b687be800f57e83a88eab3d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81cd6472b687be800f57e83a88eab3d2">&#9670;&#160;</a></span>supports_gradient()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool DecayFit2::supports_gradient </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells whether the model can give the derivatives of its objective. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if the model has a gradient, else False </dd></dl>
+
+</div>
+</div>
+<a id="affc353759adc0c1b1ac9a7c61b0920cf" name="affc353759adc0c1b1ac9a7c61b0920cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affc353759adc0c1b1ac9a7c61b0920cf">&#9670;&#160;</a></span>supports_lnprob()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool DecayFit2::supports_lnprob </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells whether the model can give the log probability of its parameters. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if <span class="tt"><a class="el" href="#ad1d453225a141f6a0c3a0b6d9452f975" title="Log posterior at parameters: log likelihood plus log prior.">lnprob</a></span> can be called for this model, else False </dd></dl>
 
 </div>
 </div>

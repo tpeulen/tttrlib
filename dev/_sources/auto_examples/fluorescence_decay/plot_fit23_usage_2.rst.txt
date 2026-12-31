@@ -28,6 +28,17 @@ MLE fit23: Usage example 2
 
 .. GENERATED FROM PYTHON SOURCE LINES 11-86
 
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_fit23_usage_2_001.png
+   :alt: plot fit23 usage 2
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_fit23_usage_2_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. code-block:: Python
 
     import tttrlib
@@ -105,6 +116,11 @@ MLE fit23: Usage example 2
     p.plot(data)
     p.plot(irf_np / max(irf_np) * max(data))
     p.show()
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.450 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_fit23_usage_2.py:

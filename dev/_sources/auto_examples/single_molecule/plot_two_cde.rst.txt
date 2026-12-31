@@ -40,11 +40,10 @@ cluster where E is low and acceptor photons where it is high. ALEX-2CDE does
 the same for donor- vs acceptor-excitation streams and flags acceptor blinking.
 
 ``tttrlib.TwoCDE`` computes the KDEs on the *whole* photon stream (no burst-edge
-artefacts) and reduces them per burst; it is a bit-exact port of FRETBursts'
-``kde_laplace`` / ``kde_gaussian`` and 4× faster. This example simulates static
+artefacts) and reduces them per burst. This example simulates static
 and dynamic bursts and shows the dynamic ones lift off the static line.
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-36
+.. GENERATED FROM PYTHON SOURCE LINES 27-35
 
 .. code-block:: Python
 
@@ -57,7 +56,13 @@ and dynamic bursts and shows the dynamic ones lift off the static line.
     RES = 1e-7                       # seconds per macro-time tick
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-42
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 36-41
 
 Simulate bursts as photon streams
 ---------------------------------
@@ -65,7 +70,7 @@ Donor = channel 0, acceptor = channel 1. Each burst is a Poisson stream at
 100 kHz for ~1.5 ms; static bursts keep one E, dynamic bursts switch between
 two E values every ~400 us. Bursts are separated by 10 ms of nothing.
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-71
+.. GENERATED FROM PYTHON SOURCE LINES 41-70
 
 .. code-block:: Python
 
@@ -99,12 +104,24 @@ two E values every ~400 us. Bursts are separated by 10 ms of nothing.
     print(f"{len(kinds)} bursts, {macro.size} photons")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 72-74
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    120 bursts, 17992 photons
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-73
 
 FRET-2CDE with both kernels
 ---------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-91
+.. GENERATED FROM PYTHON SOURCE LINES 73-90
 
 .. code-block:: Python
 
@@ -126,7 +143,20 @@ FRET-2CDE with both kernels
               f"dynamic {np.nanmean(v[is_dyn]):5.1f} +- {np.nanstd(v[is_dyn]):4.1f}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-103
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    FRET-2CDE (Laplace): static  10.6 +-  1.5, dynamic  31.8 +-  5.1
+    FRET-2CDE (Gaussian): static  13.6 +-  1.6, dynamic  36.6 +-  5.6
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 91-102
 
 .. code-block:: Python
 
@@ -142,7 +172,18 @@ FRET-2CDE with both kernels
     fig.tight_layout()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 104-115
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_two_cde_001.png
+   :alt: FRET-2CDE, Laplace kernel, tau = 100 us, FRET-2CDE, Gaussian kernel, tau = 100 us
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_two_cde_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 103-114
 
 ALEX-2CDE: acceptor blinking under alternating excitation
 ----------------------------------------------------------
@@ -156,7 +197,7 @@ delayed window (1) on the acceptor detector; half the bursts blink. The
 streams are separated by excitation (the micro-time windows) -- the engine
 refuses an ALEX-2CDE whose streams are only different detectors.
 
-.. GENERATED FROM PYTHON SOURCE LINES 115-151
+.. GENERATED FROM PYTHON SOURCE LINES 114-150
 
 .. code-block:: Python
 
@@ -196,6 +237,28 @@ refuses an ALEX-2CDE whose streams are only different detectors.
     ax.legend()
     fig.tight_layout()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_two_cde_002.png
+   :alt: plot two cde
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_two_cde_002.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    ALEX-2CDE: steady 3.3, blinking 24.8
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.370 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_two_cde.py:

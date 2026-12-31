@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'fit-guide';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -83,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -603,7 +604,8 @@
 <span id="fit-guide"></span><h1>Fitting fluorescence decays<a class="headerlink" href="#fitting-fluorescence-decays" title="Link to this heading">#</a></h1>
 <p>tttrlib fits decay histograms by maximum likelihood: photon counts are Poisson
 distributed, and the fits use that. Results are therefore right also for decays with few
-photons, where least squares gives a wrong lifetime.</p>
+photons, where least squares gives a wrong lifetime. The formulas are in
+<a class="reference internal" href="#what-the-fits-compute">What the fits compute</a>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 40.0%" />
@@ -618,7 +620,7 @@ photons, where least squares gives a wrong lifetime.</p>
 <tr class="row-even"><td><p>One detector, one or more lifetimes</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">FitNExp</span></code>, <a class="reference internal" href="#one-detector">One detector</a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Parallel and perpendicular detectors</p></td>
+<tr class="row-odd"><td><p>Two detectors behind a polariser, VV and VH</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">DecayFit2</span></code>, <a class="reference internal" href="#two-polarisations">Two polarisations</a></p></td>
 </tr>
 <tr class="row-even"><td><p>Bursts of a single-molecule measurement</p></td>
@@ -659,11 +661,12 @@ fits the decay from channel 60 on and needs no response function.</p>
 <section id="two-polarisations">
 <h2>Two polarisations<a class="headerlink" href="#two-polarisations" title="Link to this heading">#</a></h2>
 <p>A decay measured with polarised light contains the lifetime and the rotation of the dye.
-Put both detectors into one array: parallel first, then perpendicular. The response
-function and the background have the same layout.</p>
+The detector VV sees light that is polarised like the laser, the detector VH light that is
+polarised at a right angle to it. Put both detectors into one array: VV first, then VH. The
+response function and the background have the same layout.</p>
 <ul class="simple">
 <li><p>The response of each detector has the area 1. The sensitivity of the detectors is in
-<code class="docutils literal notranslate"><span class="pre">g_factor</span></code>: parallel divided by perpendicular.</p></li>
+<code class="docutils literal notranslate"><span class="pre">g_factor</span></code>: VV divided by VH.</p></li>
 <li><p>The background sums to 1 over both detectors.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="mi">256</span>
@@ -747,17 +750,386 @@ The library describes its models itself, with units, limits and defaults:</p>
 <p>Always build the setup with <code class="docutils literal notranslate"><span class="pre">setup_vector</span></code>. It fills in the defaults and puts the
 values in the right order.</p>
 </section>
+<section id="only-a-part-of-the-decay">
+<h3>Only a part of the decay<a class="headerlink" href="#only-a-part-of-the-decay" title="Link to this heading">#</a></h3>
+<p>Leave out channels with scattered light, a reflection or a second pulse. <code class="docutils literal notranslate"><span class="pre">fit_start</span></code> is
+the first channel that is compared, <code class="docutils literal notranslate"><span class="pre">fit_stop</span></code> one past the last, both counted in each
+detector:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">setup</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">setup_vector</span><span class="p">(</span><span class="s2">"fit23"</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="n">period</span><span class="p">,</span> <span class="n">fit_start</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">fit_stop</span><span class="o">=</span><span class="mi">220</span><span class="p">)</span>
+<span class="n">fit</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">DecayFit2</span><span class="p">(</span><span class="s2">"fit23"</span><span class="p">,</span> <span class="n">setup</span><span class="p">,</span> <span class="n">irf_2</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">problem.fit_start</span></code> and <code class="docutils literal notranslate"><span class="pre">problem.fit_stop</span></code> do the same for one decay. Hand over the
+whole decay and the whole response: light from before the range still arrives in it.
+<code class="docutils literal notranslate"><span class="pre">gamma</span></code> is then the background fraction inside the range, <span class="math notranslate nohighlight">\(2I^*\)</span> counts the fitted
+channels, and the fitted curve is 0 outside.</p>
+<p>The rotational correlation time follows from the difference between the detectors, which
+is largest right after the pulse. Fix <code class="docutils literal notranslate"><span class="pre">rho</span></code> if the range starts after the rise.
+In <code class="docutils literal notranslate"><span class="pre">fit_nexp</span></code> a <code class="docutils literal notranslate"><span class="pre">fit_start</span></code> above 0 is a tail fit: exponentials from this channel on,
+without the response.</p>
+</section>
 <section id="results">
 <h3>Results<a class="headerlink" href="#results" title="Link to this heading">#</a></h3>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">twoIstar</span></code></dt><dd><p>Goodness of fit (<span class="math notranslate nohighlight">\(2I^*\)</span>, a Poisson deviance per degree of freedom). It is
-close to 1 for a good fit with many photons.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">twoIstar</span></code></dt><dd><p>Goodness of fit, <span class="math notranslate nohighlight">\(2I^*\)</span>: a Poisson deviance per fitted channel
+(<a class="reference internal" href="#what-is-minimised">What is minimised</a>). It is close to 1 for a good fit with many photons.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">converged</span></code>, <code class="docutils literal notranslate"><span class="pre">iterations</span></code></dt><dd><p>Whether the search ended by itself.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">converged</span></code>, <code class="docutils literal notranslate"><span class="pre">iterations</span></code></dt><dd><p>Whether the search ended before its limit of steps, and how often the score was
+computed. <code class="docutils literal notranslate"><span class="pre">fit23</span></code>: also <code class="docutils literal notranslate"><span class="pre">False</span></code> when the search of the lifetime alone ended at a
+limit of the lifetime, 0.001 ns or the period.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">r_scatter</span></code>, <code class="docutils literal notranslate"><span class="pre">r_experimental</span></code></dt><dd><p>Steady-state anisotropy with and without background correction.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">r_scatter</span></code>, <code class="docutils literal notranslate"><span class="pre">r_experimental</span></code></dt><dd><p>Steady-state anisotropy with and without background correction
+(<a class="reference internal" href="#anisotropy-from-the-photon-numbers">Anisotropy from the photon numbers</a>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">selected_index</span></code></dt><dd><p>Only <code class="docutils literal notranslate"><span class="pre">fit25</span></code>: the position of the chosen lifetime, 0 to 3.</p>
 </dd>
 </dl>
+<p><code class="docutils literal notranslate"><span class="pre">tttrlib.results_as_dict(name,</span> <span class="pre">outcome.results)</span></code> gives these values by name.
+<code class="docutils literal notranslate"><span class="pre">outcome.objective</span></code> is <span class="math notranslate nohighlight">\(2I^*\)</span> again, and <code class="docutils literal notranslate"><span class="pre">fit.evaluate(parameters,</span> <span class="pre">problem)</span></code> the
+score <span class="math notranslate nohighlight">\(\Phi\)</span> that the search minimises.</p>
+</section>
+<section id="errors-of-the-parameters">
+<h3>Errors of the parameters<a class="headerlink" href="#errors-of-the-parameters" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">fit.lnprob(parameters,</span> <span class="pre">constraints,</span> <span class="pre">problem)</span></code> is the natural logarithm of the
+probability of all counts in the fitted channels, plus that of the priors. It is not per
+channel, so a sampler can use it as it is. For one free parameter its curvature at the
+optimum gives the standard error:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">outcome</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">fit</span><span class="p">([</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.38</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="n">constraints</span><span class="p">,</span> <span class="n">problem</span><span class="p">)</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">outcome</span><span class="o">.</span><span class="n">parameters</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.02</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="n">below</span><span class="p">,</span> <span class="n">best</span><span class="p">,</span> <span class="n">above</span> <span class="o">=</span> <span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">lnprob</span><span class="p">((</span><span class="n">x</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">constraints</span><span class="p">,</span> <span class="n">problem</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">error_of_tau</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="mi">2</span> <span class="o">*</span> <span class="n">best</span> <span class="o">-</span> <span class="n">below</span> <span class="o">-</span> <span class="n">above</span><span class="p">)</span> <span class="o">/</span> <span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="what-the-fits-compute">
+<h2>What the fits compute<a class="headerlink" href="#what-the-fits-compute" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fit23</span></code> to <code class="docutils literal notranslate"><span class="pre">fit26</span></code> come from the analysis of single-molecule bursts with two
+polarisations <span class="bibtex-citation" id="id1">[<a class="reference internal" href="zreferences.html#id56" title="Jorg Schaffer, Andreas Volkmer, Christian Eggeling, V Subramaniam, G Striker, and Claus AM Seidel. Identification of single molecules in aqueous solution by time-resolved fluorescence anisotropy. The Journal of Physical Chemistry A, 103(3):331–336, 1999. doi:10.1021/jp9833597.">SVE+99</a>]</span>
+(<a class="reference external" href="https://doi.org/10.1021/jp9833597">doi:10.1021/jp9833597</a>) by maximum likelihood
+<span class="bibtex-citation" id="id2">[<a class="reference internal" href="zreferences.html#id55" title="Michael Maus, Mircea Cotlet, Johan Hofkens, Thomas Gensch, Frans C De Schryver, J Schaffer, and CAM Seidel. An experimental comparison of the maximum likelihood estimation and nonlinear least-squares fluorescence lifetime analysis of single molecules. Analytical chemistry, 73(9):2078–2086, 2001.">MCH+01</a>]</span> (<a class="reference external" href="https://doi.org/10.1021/ac000877g">doi:10.1021/ac000877g</a>).
+The formulas below are those the library computes.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 58.0%" />
+<col style="width: 24.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>In the library</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(N\)</span></p></td>
+<td><p>Channels of one detector</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_bins</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(W\)</span></p></td>
+<td><p>Fitted channels of one detector, <code class="docutils literal notranslate"><span class="pre">fit_stop</span> <span class="pre">-</span> <span class="pre">fit_start</span></code>; <span class="math notranslate nohighlight">\(N\)</span> for the whole
+decay</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\Delta t\)</span></p></td>
+<td><p>Width of a channel (ns)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(T\)</span></p></td>
+<td><p>Time between two laser pulses (ns)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">period</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(t_i = i\,\Delta t\)</span></p></td>
+<td><p>Time of channel <span class="math notranslate nohighlight">\(i\)</span> (ns)</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(C_i\)</span></p></td>
+<td><p>Photons counted in channel <span class="math notranslate nohighlight">\(i\)</span> (photons). VV has the channels 0 to
+<span class="math notranslate nohighlight">\(N-1\)</span>, VH the channels <span class="math notranslate nohighlight">\(N\)</span> to <span class="math notranslate nohighlight">\(2N-1\)</span>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">problem.data</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(L_i\)</span></p></td>
+<td><p>Response function, area 1 in each detector</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">problem.irf</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(b_i\)</span></p></td>
+<td><p>Background pattern, sum 1 over both detectors</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">problem.background</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(m_i\)</span>, <span class="math notranslate nohighlight">\(M_i\)</span></p></td>
+<td><p>Model curve with the sum 1, and expected photons (photons)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model_curve</span></code>, <code class="docutils literal notranslate"><span class="pre">problem.model</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(S\)</span>, <span class="math notranslate nohighlight">\(S_{VV}\)</span>, <span class="math notranslate nohighlight">\(S_{VH}\)</span></p></td>
+<td><p>Photons in the fitted channels: of both detectors, of VV, of VH (photons)</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\tau\)</span>, <span class="math notranslate nohighlight">\(\rho\)</span></p></td>
+<td><p>Lifetime (ns) and rotational correlation time (ns)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tau</span></code>, <code class="docutils literal notranslate"><span class="pre">rho</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(r_0\)</span></p></td>
+<td><p>Anisotropy at the time of the pulse (no unit)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">r0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\gamma\)</span></p></td>
+<td><p>Share of the photons that follow the background pattern (no unit)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(g\)</span></p></td>
+<td><p>Sensitivity of VV divided by that of VH (no unit)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_factor</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(l_1\)</span>, <span class="math notranslate nohighlight">\(l_2\)</span></p></td>
+<td><p>Mixing of the two polarisations by the objective (no unit)
+<span class="bibtex-citation" id="id3">[<a class="reference internal" href="zreferences.html#id77" title="Masanori Koshioka, Keiji Sasaki, and Hiroshi Masuhara. Time-dependent fluorescence depolarization analysis in three-dimensional microspectroscopy. Applied Spectroscopy, 49(2):224–228, 1995. doi:10.1366/0003702953963652.">KSM95</a>]</span>
+(<a class="reference external" href="https://doi.org/10.1366/0003702953963652">doi:10.1366/0003702953963652</a>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">l1</span></code>, <code class="docutils literal notranslate"><span class="pre">l2</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All sums over channels run over the fitted channels only.</p>
+<section id="the-decay-behind-the-response">
+<h3>The decay behind the response<a class="headerlink" href="#the-decay-behind-the-response" title="Link to this heading">#</a></h3>
+<p>The laser pulses follow each other with the period <span class="math notranslate nohighlight">\(T\)</span>. A channel therefore holds
+light of the last pulse and of all pulses before it. For one lifetime <span class="math notranslate nohighlight">\(\tau\)</span> and the
+response <span class="math notranslate nohighlight">\(L\)</span> of a detector the library computes</p>
+<div class="math notranslate nohighlight">
+\[\left( L \otimes e^{-t/\tau} \right)_i
+= I_\tau(t_i) + \frac{e^{-t_i/\tau}}{1 - e^{-T/\tau}}\; I_\tau(T) ,
+\qquad
+I_\tau(t) = \int_0^{t} L(t')\, e^{-(t - t')/\tau}\, \mathrm{d}t' .\]</div>
+<p>The first term is the light of the last pulse, the second what the earlier pulses left.
+The integrals are exact for a response recorded in channels: its light is spread evenly over
+each channel, and the decay is collected over each channel. Lifetimes far below the width of
+a channel are therefore no problem of the model. The response is convolved
+over all channels, also with a fit range. A response with light in channel 0 only means
+“no response”: the model is then the decay itself.</p>
+</section>
+<section id="fit23-one-lifetime-with-rotation">
+<h3>fit23: one lifetime with rotation<a class="headerlink" href="#fit23-one-lifetime-with-rotation" title="Link to this heading">#</a></h3>
+<p>The fluorescence decays with <span class="math notranslate nohighlight">\(\tau\)</span>, the anisotropy with <span class="math notranslate nohighlight">\(\rho\)</span>. With
+<span class="math notranslate nohighlight">\(1/\tau_r = 1/\tau + 1/\rho\)</span> the two detectors see</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}D^{VV} &amp;= L^{VV} \otimes \left[ e^{-t/\tau} + (2 - 3 l_1)\, r_0\, e^{-t/\tau_r} \right] \\
+D^{VH} &amp;= \frac{1}{g}\; L^{VH} \otimes \left[ e^{-t/\tau} - (1 - 3 l_2)\, r_0\, e^{-t/\tau_r} \right]\end{split}\]</div>
+<p>and the model curve, which <code class="docutils literal notranslate"><span class="pre">model_curve</span></code> returns, is</p>
+<div class="math notranslate nohighlight">
+\[m_i = (1 - \gamma)\, \frac{D_i}{\sum_j D_j} + \gamma\, b_i , \qquad M_i = S\, m_i .\]</div>
+<p><span class="math notranslate nohighlight">\(D\)</span> is <span class="math notranslate nohighlight">\(D^{VV}\)</span> followed by <span class="math notranslate nohighlight">\(D^{VH}\)</span>. The background pattern is taken as
+it is given: only with the sum 1 does <span class="math notranslate nohighlight">\(m\)</span> sum to 1, and is <span class="math notranslate nohighlight">\(\gamma\)</span> a share of
+the photons. The ratio of the two detectors is part of the model, so a wrong
+<span class="math notranslate nohighlight">\(g\)</span> changes the fitted lifetime.</p>
+</section>
+<section id="fit24-two-lifetimes">
+<h3>fit24: two lifetimes<a class="headerlink" href="#fit24-two-lifetimes" title="Link to this heading">#</a></h3>
+<p>There is no rotation. Both detectors see the same decay, each behind its own response:</p>
+<div class="math notranslate nohighlight">
+\[D = L \otimes \left[ (1 - A_2)\, e^{-t/\tau_1} + A_2\, e^{-t/\tau_2} \right] , \qquad
+m_i = (1 - \gamma)\, \frac{D_i}{\sum_j D_j} + \gamma\, \frac{b_i}{\sum_j b_j} + \frac{c}{W} .\]</div>
+<p><span class="math notranslate nohighlight">\(A_2\)</span> is the amplitude of the second lifetime (no unit). <span class="math notranslate nohighlight">\(c\)</span> is the <code class="docutils literal notranslate"><span class="pre">offset</span></code>
+(no unit): a constant in every fitted channel. This curve sums to <span class="math notranslate nohighlight">\(1 + 2c\)</span>, so
+<span class="math notranslate nohighlight">\(2c\)</span> is the constant light divided by the sum of decay and background. The expected
+photons are scaled in each detector on its own:</p>
+<div class="math notranslate nohighlight">
+\[M_i = S_{VV}\, \frac{m_i}{\sum_{j \in VV} m_j} \quad (i \in VV), \qquad
+M_i = S_{VH}\, \frac{m_i}{\sum_{j \in VH} m_j} \quad (i \in VH) .\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">fit24</span></code> therefore does not use the ratio of the detectors: <span class="math notranslate nohighlight">\(g\)</span>, <span class="math notranslate nohighlight">\(l_1\)</span> and
+<span class="math notranslate nohighlight">\(l_2\)</span> change only the reported anisotropy.</p>
+</section>
+<section id="fit25-the-best-of-four-lifetimes">
+<h3>fit25: the best of four lifetimes<a class="headerlink" href="#fit25-the-best-of-four-lifetimes" title="Link to this heading">#</a></h3>
+<p>For each of the four lifetimes <code class="docutils literal notranslate"><span class="pre">fit25</span></code> takes the curve of <code class="docutils literal notranslate"><span class="pre">fit23</span></code> with this lifetime,
+the given <span class="math notranslate nohighlight">\(r_0\)</span>, and <span class="math notranslate nohighlight">\(\rho\)</span> from the photon numbers (<a class="reference internal" href="#free-parameters">Free parameters</a>). If
+<span class="math notranslate nohighlight">\(\gamma\)</span> is free it is searched for each lifetime. The lifetime with the smallest
+<span class="math notranslate nohighlight">\(2I^*\)</span> is chosen. <code class="docutils literal notranslate"><span class="pre">fit25</span></code> compares the sums VV + 2 VH, also with the objective
+<code class="docutils literal notranslate"><span class="pre">&quot;poisson_mle&quot;</span></code> (<a class="reference internal" href="#what-is-minimised">What is minimised</a>).</p>
+<p>After the fit the first parameter, <code class="docutils literal notranslate"><span class="pre">tau1</span></code>, holds the chosen lifetime, <code class="docutils literal notranslate"><span class="pre">gamma</span></code> its
+background fraction, and <code class="docutils literal notranslate"><span class="pre">selected_index</span></code> its position. <code class="docutils literal notranslate"><span class="pre">fit25</span></code> has no <code class="docutils literal notranslate"><span class="pre">model_curve</span></code>
+for two detectors; <code class="docutils literal notranslate"><span class="pre">problem.model</span></code> holds the curve of the chosen lifetime.</p>
+</section>
+<section id="fit26-two-patterns">
+<h3>fit26: two patterns<a class="headerlink" href="#fit26-two-patterns" title="Link to this heading">#</a></h3>
+<p>The model is a mixture of two measured or computed decays <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> with
+the layout of the data:</p>
+<div class="math notranslate nohighlight">
+\[M_i = S \left[ x_1\, \frac{p_i}{\sum_j p_j} + (1 - x_1)\, \frac{q_i}{\sum_j q_j} \right] .\]</div>
+<p>Pattern 1 is handed over in place of the response (<code class="docutils literal notranslate"><span class="pre">problem.irf</span></code>), pattern 2 in place of
+the background (<code class="docutils literal notranslate"><span class="pre">problem.background</span></code>). Nothing is convolved. <span class="math notranslate nohighlight">\(x_1\)</span> is the share of
+the photons that follow pattern 1 (no unit), searched between 0 and 1.</p>
+</section>
+<section id="fit23-to-fit25-with-one-detector">
+<h3>fit23 to fit25 with one detector<a class="headerlink" href="#fit23-to-fit25-with-one-detector" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">fit23</span></code>, <code class="docutils literal notranslate"><span class="pre">fit24</span></code> and <code class="docutils literal notranslate"><span class="pre">fit25</span></code> also take a problem with one detector,
+<code class="docutils literal notranslate"><span class="pre">DecayFitProblem(1,</span> <span class="pre">n,</span> <span class="pre">dt)</span></code>. The curve is that of the model without rotation:
+<span class="math notranslate nohighlight">\(r_0\)</span> is set to 0 and returned as 0, <span class="math notranslate nohighlight">\(g = 1\)</span> and <span class="math notranslate nohighlight">\(l_1 = l_2 = 0\)</span>. The
+constant of <code class="docutils literal notranslate"><span class="pre">fit24</span></code> is <span class="math notranslate nohighlight">\(2c / W\)</span> in every fitted channel, so the curve sums to
+<span class="math notranslate nohighlight">\(1 + 2c\)</span> as with two detectors. The soft-BIFL term is off, and the two anisotropies
+are <code class="docutils literal notranslate"><span class="pre">nan</span></code>. The reported value is the Poisson deviance per fitted channel,</p>
+<div class="math notranslate nohighlight">
+\[2I^* = \frac{2}{W} \sum_i \left[ M_i - C_i + C_i \ln \frac{C_i}{M_i} \right] ,\]</div>
+<p>A channel without photons adds <span class="math notranslate nohighlight">\(2 M_i / W\)</span>.</p>
+</section>
+<section id="free-parameters">
+<h3>Free parameters<a class="headerlink" href="#free-parameters" title="Link to this heading">#</a></h3>
+<p>A parameter with the code <code class="docutils literal notranslate"><span class="pre">0</span></code> is free. What <code class="docutils literal notranslate"><span class="pre">fit</span></code> and <code class="docutils literal notranslate"><span class="pre">fit_many</span></code> do with it depends
+on the model:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 44.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Searched</p></th>
+<th class="head"><p>Not searched</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit23</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tau</span></code>, then <code class="docutils literal notranslate"><span class="pre">tau</span></code> and <code class="docutils literal notranslate"><span class="pre">gamma</span></code> together</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">r0</span></code> keeps its start value. A free <code class="docutils literal notranslate"><span class="pre">rho</span></code> follows from the photon numbers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit24</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tau1</span></code>, <code class="docutils literal notranslate"><span class="pre">gamma</span></code>, <code class="docutils literal notranslate"><span class="pre">tau2</span></code>, <code class="docutils literal notranslate"><span class="pre">A2</span></code>, <code class="docutils literal notranslate"><span class="pre">offset</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit25</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code></p></td>
+<td><p>The four lifetimes and <code class="docutils literal notranslate"><span class="pre">r0</span></code>. <code class="docutils literal notranslate"><span class="pre">rho</span></code> always follows from the photon numbers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit26</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A free <span class="math notranslate nohighlight">\(\rho\)</span> is not searched. It follows from the lifetime and the steady-state
+anisotropy <span class="math notranslate nohighlight">\(r\)</span> (<code class="docutils literal notranslate"><span class="pre">r_scatter</span></code>, below) by the Perrin equation,</p>
+<div class="math notranslate nohighlight">
+\[\rho = \frac{\tau}{r_0 / r - 1} ,\]</div>
+<p>and is at least <span class="math notranslate nohighlight">\(10^{-4}\)</span> ns. The equation has a solution only for
+<span class="math notranslate nohighlight">\(0 &lt; r &lt; r_0\)</span>; otherwise <span class="math notranslate nohighlight">\(\rho\)</span> is <span class="math notranslate nohighlight">\(10^{-4}\)</span> ns.</p>
+<p>If only the lifetime of <code class="docutils literal notranslate"><span class="pre">fit23</span></code> is free, it is searched between 0.001 ns and the period
+<span class="math notranslate nohighlight">\(T\)</span>. In all other searches the lifetime has no upper limit. <span class="math notranslate nohighlight">\(\gamma\)</span> stays
+between 0 and 0.999.</p>
+<p>A parameter with a group number is held in <code class="docutils literal notranslate"><span class="pre">fit</span></code> and <code class="docutils literal notranslate"><span class="pre">fit_many</span></code>. <code class="docutils literal notranslate"><span class="pre">fit_linked</span></code>
+searches every parameter that is free or has a group number, also <code class="docutils literal notranslate"><span class="pre">r0</span></code> and <code class="docutils literal notranslate"><span class="pre">rho</span></code> of
+<code class="docutils literal notranslate"><span class="pre">fit23</span></code>.</p>
+</section>
+<section id="anisotropy-from-the-photon-numbers">
+<h3>Anisotropy from the photon numbers<a class="headerlink" href="#anisotropy-from-the-photon-numbers" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">r_experimental</span></code> is the steady-state anisotropy of all photons in the fitted channels,
+<code class="docutils literal notranslate"><span class="pre">r_scatter</span></code> that of the photons that are left without the background:</p>
+<div class="math notranslate nohighlight">
+\[r_\mathrm{experimental} = \frac{S_{VV} - g\, S_{VH}}{(1 - 3 l_2)\, S_{VV} + (2 - 3 l_1)\, g\, S_{VH}} ,
+\qquad
+r_\mathrm{scatter} = \frac{F_{VV} - g\, F_{VH}}{(1 - 3 l_2)\, F_{VV} + (2 - 3 l_1)\, g\, F_{VH}} ,\]</div>
+<div class="math notranslate nohighlight">
+\[F_{VV} = \frac{S_{VV} - \gamma\, S\, \beta_{VV}}{1 - \gamma} , \qquad
+\beta_{VV} = \frac{\sum_{i \in VV} b_i}{\max(1, \sum_i b_i)} ,\]</div>
+<p>and the same for VH. <span class="math notranslate nohighlight">\(\beta_{VV}\)</span> is the share of the background pattern in VV (no
+unit). <code class="docutils literal notranslate"><span class="pre">fit24</span></code> reports <span class="math notranslate nohighlight">\(r_\mathrm{experimental}\)</span> under both names.</p>
+</section>
+<section id="what-is-minimised">
+<h3>What is minimised<a class="headerlink" href="#what-is-minimised" title="Link to this heading">#</a></h3>
+<p>The photons in a channel are Poisson distributed. <code class="docutils literal notranslate"><span class="pre">fit23</span></code>, <code class="docutils literal notranslate"><span class="pre">fit24</span></code> and <code class="docutils literal notranslate"><span class="pre">fit26</span></code>
+minimise the score</p>
+<div class="math notranslate nohighlight">
+\[\Phi = -\frac{1}{W} \left[ \sum_i C_i \ln M_i + s \right] ,\]</div>
+<p>which <code class="docutils literal notranslate"><span class="pre">evaluate</span></code> returns (<code class="docutils literal notranslate"><span class="pre">fit26</span></code> divides by <span class="math notranslate nohighlight">\(2W\)</span>). <span class="math notranslate nohighlight">\(s\)</span> is the soft-BIFL
+term below. With a background pattern of the sum 1 the expected photons <span class="math notranslate nohighlight">\(M_i\)</span> sum
+to <span class="math notranslate nohighlight">\(S\)</span> for all parameters. The smallest <span class="math notranslate nohighlight">\(\Phi\)</span> is therefore the largest Poisson
+probability of the counts, and also the largest probability of the multinomial
+distribution of <span class="bibtex-citation" id="id4">[<a class="reference internal" href="zreferences.html#id55" title="Michael Maus, Mircea Cotlet, Johan Hofkens, Thomas Gensch, Frans C De Schryver, J Schaffer, and CAM Seidel. An experimental comparison of the maximum likelihood estimation and nonlinear least-squares fluorescence lifetime analysis of single molecules. Analytical chemistry, 73(9):2078–2086, 2001.">MCH+01</a>]</span>.</p>
+<p>The reported goodness of fit is</p>
+<div class="math notranslate nohighlight">
+\[2I^* = \frac{2}{2W} \sum_{i,\; C_i &gt; 0} C_i \ln \frac{C_i}{M_i} .\]</div>
+<p>It is the <span class="math notranslate nohighlight">\(2I^*\)</span> of <span class="bibtex-citation" id="id5">[<a class="reference internal" href="zreferences.html#id55" title="Michael Maus, Mircea Cotlet, Johan Hofkens, Thomas Gensch, Frans C De Schryver, J Schaffer, and CAM Seidel. An experimental comparison of the maximum likelihood estimation and nonlinear least-squares fluorescence lifetime analysis of single molecules. Analytical chemistry, 73(9):2078–2086, 2001.">MCH+01</a>]</span> divided by the number of fitted
+channels of both detectors, <span class="math notranslate nohighlight">\(2W\)</span>. The number of free parameters is not subtracted.</p>
+<p><code class="docutils literal notranslate"><span class="pre">lnprob</span></code> is the logarithm of the probability itself, not divided by the channels, with
+the logarithm of the priors <span class="math notranslate nohighlight">\(\pi_k\)</span> of the parameters <span class="math notranslate nohighlight">\(x_k\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\ln P = \sum_i \left[ C_i \ln M_i - M_i - \ln C_i! \right] + s + \sum_k \ln \pi_k(x_k) .\]</div>
+<p>The setup value <code class="docutils literal notranslate"><span class="pre">objective</span></code> selects another statistic:</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;p2s_mle&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">fit25</span></code> also with <code class="docutils literal notranslate"><span class="pre">&quot;poisson_mle&quot;</span></code></dt><dd><p>The sum <span class="math notranslate nohighlight">\(Z_i = C_i^{VV} + 2\, C_i^{VH}\)</span> of each channel is compared. It does not
+depend on the rotation for <span class="math notranslate nohighlight">\(g = 1\)</span> and <span class="math notranslate nohighlight">\(l_1 = l_2 = 0\)</span>. In the score,
+<span class="math notranslate nohighlight">\(\sum_i C_i \ln M_i\)</span> is replaced by <span class="math notranslate nohighlight">\(\sum_i w_i\)</span> over the <span class="math notranslate nohighlight">\(W\)</span>
+channels,</p>
+<div class="math notranslate nohighlight">
+\[w_i = \ln \sum_{k=0}^{\lfloor Z_i / 2 \rfloor}
+      \frac{(M_i^{VV})^{Z_i - 2k}\, (M_i^{VH})^{k}}{(Z_i - 2k)!\; k!} ,\]</div>
+<p>the logarithm of the probability of <span class="math notranslate nohighlight">\(Z_i\)</span>, without the constant
+<span class="math notranslate nohighlight">\(-M_i^{VV} - M_i^{VH}\)</span>. Above <span class="math notranslate nohighlight">\(Z_i = 500\)</span> a normal distribution with the
+mean <span class="math notranslate nohighlight">\(M_i^{VV} + 2 M_i^{VH}\)</span> and the variance <span class="math notranslate nohighlight">\(M_i^{VV} + 4 M_i^{VH}\)</span> is
+used. The reported value is <span class="math notranslate nohighlight">\(2I^* = \frac{2}{W} \sum_i (w_i^0 - w_i)\)</span>, where
+<span class="math notranslate nohighlight">\(w_i^0\)</span> is <span class="math notranslate nohighlight">\(w_i\)</span> with the counts in place of the model; with a count of 0,
+<span class="math notranslate nohighlight">\(0^0 = 1\)</span>. <code class="docutils literal notranslate"><span class="pre">lnprob</span></code> is
+<span class="math notranslate nohighlight">\(\sum_i w_i - \sum_i M_i + s\)</span> plus the priors.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;neyman_lsq&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gehrels_lsq&quot;</span></code></dt><dd><p>Least squares, <span class="math notranslate nohighlight">\(\chi^2 = \sum_i (M_i - C_i)^2 / \sigma_i^2\)</span> with
+<span class="math notranslate nohighlight">\(\sigma_i^2 = \max(1, C_i)\)</span> or <span class="math notranslate nohighlight">\(\sigma_i = 1 + \sqrt{C_i + 0.75}\)</span>. The score
+is <span class="math notranslate nohighlight">\(\chi^2 / W\)</span>, the reported value <span class="math notranslate nohighlight">\(\chi^2 / (2W)\)</span>, and <code class="docutils literal notranslate"><span class="pre">lnprob</span></code> is
+<span class="math notranslate nohighlight">\(-\chi^2 / 2\)</span>.</p>
+</dd>
+</dl>
+</section>
+<section id="the-soft-bifl-term">
+<h3>The soft-BIFL term<a class="headerlink" href="#the-soft-bifl-term" title="Link to this heading">#</a></h3>
+<p>With <code class="docutils literal notranslate"><span class="pre">soft_bifl_scatter_flag</span></code> (on by default, except for <code class="docutils literal notranslate"><span class="pre">fit24</span></code>) the number of background photons
+<span class="math notranslate nohighlight">\(\gamma S\)</span> of a decay enters the score:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(s\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit23</span></code> with <code class="docutils literal notranslate"><span class="pre">problem.background_count</span></code> <span class="math notranslate nohighlight">\(= \mu &gt; 0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\ln \mathrm{Poisson}(\gamma S \mid \mu) - \ln \mathrm{Poisson}(\mu \mid \mu)\)</span>:
+<span class="math notranslate nohighlight">\(\mu\)</span> background photons are expected in this decay (rate times duration)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit23</span></code> without</p></td>
+<td><p><span class="math notranslate nohighlight">\(B \ln B - \ln \Gamma(B + 1)\)</span> with <span class="math notranslate nohighlight">\(B = \gamma \max(1, \sum_i b_i)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit25</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\gamma S \ln B - \ln \Gamma(\gamma S + 1)\)</span> with the same <span class="math notranslate nohighlight">\(B\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit24</span></code></p></td>
+<td><p>has no such term: the flag is off by default, and an error when it is set</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit26</span></code></p></td>
+<td><p>0: the flag has no effect</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="math notranslate nohighlight">\(\mathrm{Poisson}(x \mid \mu) = \mu^x e^{-\mu} / \Gamma(x + 1)\)</span>. For a background
+pattern with the sum 1, <span class="math notranslate nohighlight">\(B = \gamma\)</span>. The term of <code class="docutils literal notranslate"><span class="pre">fit23</span></code> without a count then
+lies between -0.26 and 0 for every <span class="math notranslate nohighlight">\(\gamma\)</span> and hardly changes a fit. In the last
+two forms the library approximates <span class="math notranslate nohighlight">\(\ln \Gamma\)</span>; at <span class="math notranslate nohighlight">\(\gamma = 0.05\)</span> the term
+of <code class="docutils literal notranslate"><span class="pre">fit23</span></code> differs by 0.0003 from the exact value.</p>
+</section>
+<section id="known-limits">
+<h3>Known limits<a class="headerlink" href="#known-limits" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Counts are taken as whole numbers: 2.9 counts as 2.</p></li>
+<li><p>A lifetime longer than the period cannot be found when only the lifetime is free: the
+search ends at the period, and <code class="docutils literal notranslate"><span class="pre">converged</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p>If the time axis is longer than the period and no photon lies after the first period,
+the channels after it are left out. The part of the background pattern that is kept
+gets the sum of the whole pattern (<code class="docutils literal notranslate"><span class="pre">fit23</span></code>, <code class="docutils literal notranslate"><span class="pre">fit24</span></code>, <code class="docutils literal notranslate"><span class="pre">fit25</span></code>).</p></li>
+<li><p>The convolution is right only for lifetimes much longer than a channel. Shorter
+lifetimes come out too long: see “Known issues” in <a class="reference internal" href="whats_new/v0.27.0.html"><span class="doc">Version 0.27.0</span></a>.</p></li>
+</ul>
 </section>
 </section>
 <section id="free-fixed-and-linked-parameters">
@@ -776,7 +1148,7 @@ close to 1 for a good fit with many photons.</p>
 <td><p>fixed at the start value</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, …</p></td>
-<td><p>all parameters with the same number have one common value</p></td>
+<td><p>all parameters with the same number have one common value (<code class="docutils literal notranslate"><span class="pre">fit_linked</span></code>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -785,6 +1157,7 @@ close to 1 for a good fit with many photons.</p>
 <span class="n">tttrlib</span><span class="o">.</span><span class="n">default_links</span><span class="p">(</span><span class="s2">"fit23"</span><span class="p">,</span> <span class="n">free</span><span class="o">=</span><span class="p">[</span><span class="s2">"gamma"</span><span class="p">])</span>       <span class="c1"># [0, 0, -1, -1]</span>
 </pre></div>
 </div>
+<p>What a free parameter does depends on the model: <a class="reference internal" href="#free-parameters">Free parameters</a>.</p>
 <p>Start with the defaults. Background and rotation cannot be determined from a short decay
 with a poor response function. The fit then still converges and reports a good
 <span class="math notranslate nohighlight">\(2I^*\)</span>, but the values mean nothing.</p>
@@ -794,6 +1167,9 @@ with a poor response function. The fit then still converges and reports a good
 </div>
 <p>Kinds: <code class="docutils literal notranslate"><span class="pre">uniform</span></code> (limits), <code class="docutils literal notranslate"><span class="pre">normal</span></code>, <code class="docutils literal notranslate"><span class="pre">truncated_normal</span></code>, <code class="docutils literal notranslate"><span class="pre">half_normal</span></code>,
 <code class="docutils literal notranslate"><span class="pre">lognormal</span></code>, <code class="docutils literal notranslate"><span class="pre">exponential</span></code>, <code class="docutils literal notranslate"><span class="pre">gamma</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code> and <code class="docutils literal notranslate"><span class="pre">product</span></code>.</p>
+<p>A prior counts in <code class="docutils literal notranslate"><span class="pre">lnprob</span></code>, <code class="docutils literal notranslate"><span class="pre">fit</span></code>, <code class="docutils literal notranslate"><span class="pre">fit_many</span></code> and <code class="docutils literal notranslate"><span class="pre">fit_linked</span></code>: with a prior on a
+free parameter the fits return the parameters with the largest <code class="docutils literal notranslate"><span class="pre">lnprob</span></code>. A <code class="docutils literal notranslate"><span class="pre">uniform</span></code>
+prior is a pair of limits. A prior on a held parameter changes no result.</p>
 </section>
 <section id="many-decays">
 <h2>Many decays<a class="headerlink" href="#many-decays" title="Link to this heading">#</a></h2>
@@ -856,14 +1232,15 @@ response is so broad that it wraps around the laser period
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">irf</span> <span class="pre">has</span> <span class="pre">N</span> <span class="pre">samples,</span> <span class="pre">expected</span> <span class="pre">2N</span></code></p></td>
-<td><p>The response is given for one detector. Stack parallel and perpendicular.</p></td>
+<td><p>The response is given for one detector. Stack VV and VH.</p></td>
 </tr>
 <tr class="row-odd"><td><p>The lifetime equals the laser period, or is much longer</p></td>
 <td><p>Too few photons, or a wrong response. Compare the lifetime with the period: the
 fit does not warn you.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(2I^*\)</span> is <code class="docutils literal notranslate"><span class="pre">NaN</span></code> and nothing moved</p></td>
-<td><p>The background is zero everywhere. Give a small constant one.</p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(2I^*\)</span> is too high, and a free <span class="math notranslate nohighlight">\(\gamma\)</span> goes to 0</p></td>
+<td><p>The background is zero everywhere. The model then holds fewer photons than the
+decay. Give a pattern with the sum 1, for example a constant one.</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\gamma\)</span> goes to 1</p></td>
 <td><p>The background looks like the decay. Fix <span class="math notranslate nohighlight">\(\gamma\)</span>, or use a measured
@@ -877,7 +1254,7 @@ background.</p></td>
 wrong value.</p></td>
 </tr>
 <tr class="row-even"><td><p>Everything is nonsense</p></td>
-<td><p>The detectors are in the wrong order. Parallel comes first.</p></td>
+<td><p>The detectors are in the wrong order. VV comes first.</p></td>
 </tr>
 </tbody>
 </table>
@@ -949,7 +1326,23 @@ wrong value.</p></td>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-detector">One detector</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-polarisations">Two polarisations</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#models">Models</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#only-a-part-of-the-decay">Only a part of the decay</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#results">Results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#errors-of-the-parameters">Errors of the parameters</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-fits-compute">What the fits compute</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-decay-behind-the-response">The decay behind the response</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fit23-one-lifetime-with-rotation">fit23: one lifetime with rotation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fit24-two-lifetimes">fit24: two lifetimes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fit25-the-best-of-four-lifetimes">fit25: the best of four lifetimes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fit26-two-patterns">fit26: two patterns</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fit23-to-fit25-with-one-detector">fit23 to fit25 with one detector</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#free-parameters">Free parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anisotropy-from-the-photon-numbers">Anisotropy from the photon numbers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-minimised">What is minimised</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-soft-bifl-term">The soft-BIFL term</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#known-limits">Known limits</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#free-fixed-and-linked-parameters">Free, fixed and linked parameters</a></li>
@@ -997,7 +1390,7 @@ wrong value.</p></td>
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1016,6 +1409,11 @@ wrong value.</p></td>
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

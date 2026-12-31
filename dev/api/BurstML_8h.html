@@ -104,7 +104,7 @@ Classes</h2></td></tr>
 <tr class="memitem:tttrlib_3A_3ABurstMLFitResult" id="r_tttrlib_3A_3ABurstMLFitResult"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtttrlib_1_1BurstMLFitResult.html">tttrlib::BurstMLFitResult</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit result returned by <a class="el" href="classtttrlib_1_1BurstML.html#a5a6d303d37d52aa927b9d888810ba5de" title="Fit burst data to recover parameters.">BurstML::fit()</a>.  <a href="structtttrlib_1_1BurstMLFitResult.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tttrlib_3A_3ABurstML" id="r_tttrlib_3A_3ABurstML"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtttrlib_1_1BurstML.html">tttrlib::BurstML</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (FRET_burstML, Gopich, Kim &amp; Chung 2023).  <a href="classtttrlib_1_1BurstML.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (Gopich, Kim &amp; Chung 2023).  <a href="classtttrlib_1_1BurstML.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -113,12 +113,12 @@ Namespaces</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Maximum-likelihood analysis of multi-state FRET bursts with diffusion. </p>
-<p>Ports the FRET_burstML algorithm (burstML, Gopich, Kim &amp; Chung 2023) from MATLAB/MEX (GSL-based) to std-only C++17. The method models burst photon sequences from freely diffusing molecules using a combined diffusion-kinetics-photon observation operator, eigendecomposed once per parameter set.</p>
+<p>The method of Gopich, Kim &amp; Chung (2023), written from the equations of the paper in std-only C++17. It models burst photon sequences from freely diffusing molecules using a combined diffusion-kinetics-photon observation operator, eigendecomposed once per parameter set.</p>
 <p>For an n-state, 2-colour model the (5n) fitting parameters are: 1..n : per-state molecular brightness n0(i) [cnt/ms] n+1..2n : per-state diffusion time tau(i) [ms] 2n+1..3n-1 : relaxation rates k(i) between adjacent states [1/ms] 3n..4n-2 : relative fractions f(i), reparameterised populations 4n-1..5n-2 : per-state FRET efficiency E(i) 5n-1..5n : background rates [acceptor, donor] [cnt/ms]</p>
 <p>The spatial coordinate q (radial distance from optical axis, normalised by the beam waist) is discretised into jmax bins; the 3D Gaussian detection profile enters as exp(-2*q^2). Photon arrival times are in ms.</p>
-<p>The combined evolution operator L = D + K - N (diffusion + kinetics - observation) is eigendecomposed via Francis double-shift QR; the per-photon propagation is then a diagonal scaling in the eigenbasis. The log-likelihood of all bursts is minimised via Nelder-Mead simplex.</p>
+<p>The combined evolution operator L = D + K - N (diffusion + kinetics - observation) is brought to a symmetric form and diagonalised; the per-photon propagation is then a diagonal scaling in the eigenbasis. The log-likelihood of all bursts is minimised via Nelder-Mead simplex.</p>
 <p>Reference: I. V. Gopich, J.-Y. Kim, H. S. Chung, "Analysis of photon
-trajectories from diffusing single molecules", J. Chem. Phys. 159(2) (2023) (burstML); see also Manual_FRET_burstML.pdf. </p>
+trajectories from diffusing single molecules", J. Chem. Phys. 159(2) (2023). </p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

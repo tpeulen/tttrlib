@@ -288,7 +288,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clear_mask</b> ()</td
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>One column. </p>
-<p>Exactly one of the typed vectors is populated, chosen by type. Nothing is promoted on the way in: a float32 column stays float32, because half the memory is the point and the histogram fill is templated on the type anyway.</p>
+<p>Exactly one of the typed vectors is populated, chosen by <span class="tt">type</span>. Nothing is promoted on the way in: a float32 column stays float32, because half the memory is the point and the histogram fill is templated on the type anyway.</p>
 <h1 class="doxsection"><a class="anchor" id="col_string"></a>
 Strings are stored, not binned</h1>
 <p>A text column is dictionary-encoded: the distinct values once, plus an int32 code per row. That is the compression, and it is also what makes such a column usable &ndash; the codes ARE a category axis, so "how many rows per label" needs no separate pass. The strings themselves never reach a histogram. </p>
@@ -501,7 +501,7 @@ Strings are stored, not binned</h1>
 </div><div class="memdoc">
 
 <p>The buffer itself, untyped. </p>
-<p>For a reader or writer that moves a whole column at once and already knows its type &ndash; an HDF5 dataset, a memory-mapped block. Untyped because the alternative is a switch that names all eleven typed accessors at every such call site, and the caller has just read type to decide which one it would name.</p>
+<p>For a reader or writer that moves a whole column at once and already knows its type &ndash; an HDF5 dataset, a memory-mapped block. Untyped because the alternative is a switch that names all eleven typed accessors at every such call site, and the caller has just read <span class="tt">type</span> to decide which one it would name.</p>
 <p>Null for a Bool column, whose values are bit-packed and so do not exist as elements to point at. </p>
 
 </div>
@@ -1100,7 +1100,7 @@ one" false for a reason that has nothing to do with dtypes. </p>
 </div><div class="memdoc">
 
 <p>Validity as a bit mask, whatever the storage. </p>
-<p>Empty when every row is valid, which is the same convention mask uses. Ranges are expanded here rather than kept expanded, so a column that nobody asks pays nothing: the whole point of the range form is that a million rows of one fact do not become a million bits. </p>
+<p>Empty when every row is valid, which is the same convention <span class="tt">mask</span> uses. Ranges are expanded here rather than kept expanded, so a column that nobody asks pays nothing: the whole point of the range form is that a million rows of one fact do not become a million bits. </p>
 
 </div>
 </div>

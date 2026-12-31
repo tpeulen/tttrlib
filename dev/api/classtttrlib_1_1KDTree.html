@@ -95,11 +95,11 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:ad8576b41a8f26817cd891687f7ce4c42" id="r_ad8576b41a8f26817cd891687f7ce4c42"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8576b41a8f26817cd891687f7ce4c42">KDTree</a> (const double *data, int n_samples, int n_features, int leaf_size=32)</td></tr>
-<tr class="memitem:ad638437dae1cddf2ac70bb9394fa3d6a" id="r_ad638437dae1cddf2ac70bb9394fa3d6a"><td class="memItemLeft" align="right" valign="top"><a id="ad638437dae1cddf2ac70bb9394fa3d6a" name="ad638437dae1cddf2ac70bb9394fa3d6a"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_samples</b> () const</td></tr>
-<tr class="memitem:ae1587f05a1f186df1e22e10ce94497be" id="r_ae1587f05a1f186df1e22e10ce94497be"><td class="memItemLeft" align="right" valign="top"><a id="ae1587f05a1f186df1e22e10ce94497be" name="ae1587f05a1f186df1e22e10ce94497be"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_features</b> () const</td></tr>
+<tr class="memitem:ad8576b41a8f26817cd891687f7ce4c42" id="r_ad8576b41a8f26817cd891687f7ce4c42"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8576b41a8f26817cd891687f7ce4c42">KDTree</a> (const double *data, int <a class="el" href="#ad638437dae1cddf2ac70bb9394fa3d6a">n_samples</a>, int <a class="el" href="#ae1587f05a1f186df1e22e10ce94497be">n_features</a>, int leaf_size=32)</td></tr>
+<tr class="memitem:ad638437dae1cddf2ac70bb9394fa3d6a" id="r_ad638437dae1cddf2ac70bb9394fa3d6a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad638437dae1cddf2ac70bb9394fa3d6a">n_samples</a> () const</td></tr>
+<tr class="memdesc:ad638437dae1cddf2ac70bb9394fa3d6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the number of points in the tree.  <br /></td></tr>
+<tr class="memitem:ae1587f05a1f186df1e22e10ce94497be" id="r_ae1587f05a1f186df1e22e10ce94497be"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1587f05a1f186df1e22e10ce94497be">n_features</a> () const</td></tr>
+<tr class="memdesc:ae1587f05a1f186df1e22e10ce94497be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the number of coordinates of every point.  <br /></td></tr>
 <tr class="memitem:a01e3f7faa811639a8154edb62b2d2bae" id="r_a01e3f7faa811639a8154edb62b2d2bae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01e3f7faa811639a8154edb62b2d2bae">query</a> (const double *point, int k, int *out_index, double *out_sq_dist) const</td></tr>
 <tr class="memitem:a772eb5e715f3f282a914590a9a1a205f" id="r_a772eb5e715f3f282a914590a9a1a205f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a772eb5e715f3f282a914590a9a1a205f">core_distances</a> (int k) const</td></tr>
 <tr class="memitem:a63ef2043f0606953cb2540b0b57a352d" id="r_a63ef2043f0606953cb2540b0b57a352d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63ef2043f0606953cb2540b0b57a352d">mutual_reachability_mst</a> (const std::vector&lt; double &gt; &amp;core, double alpha=1.0) const</td></tr>
@@ -109,11 +109,11 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>n_features</b> () cons
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:ab9ceed894a261e28a5afa0ff2556cf97" id="r_ab9ceed894a261e28a5afa0ff2556cf97"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9ceed894a261e28a5afa0ff2556cf97">default_leaf_size</a> (int n_features)</td></tr>
+<tr class="memitem:ab9ceed894a261e28a5afa0ff2556cf97" id="r_ab9ceed894a261e28a5afa0ff2556cf97"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9ceed894a261e28a5afa0ff2556cf97">default_leaf_size</a> (int <a class="el" href="#ae1587f05a1f186df1e22e10ce94497be">n_features</a>)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A static k-d tree over a row-major (n_samples x n_features) table.</p>
-<p>Built once and queried many times. The data is not copied; the caller must keep it alive for the lifetime of the tree. </p>
+<p>Built once and queried many times. The tree keeps its own copy of the data, so the array it was built from can be changed or dropped afterwards. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad8576b41a8f26817cd891687f7ce4c42" name="ad8576b41a8f26817cd891687f7ce4c42"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad8576b41a8f26817cd891687f7ce4c42">&#9670;&#160;</a></span>KDTree()</h2>
@@ -238,6 +238,62 @@ Static Public Member Functions</h2></td></tr>
 <p>Minimum spanning tree of the mutual-reachability graph, as <span class="tt">3 * (n-1)</span> doubles laid out row-major as <span class="tt">[source, target, weight]</span> with <span class="tt">source &lt; target</span>, sorted in the total edge order (<span class="tt"><a class="el" href="namespacetttrlib.html#a9e61f305d0473973ffa00ea1260a81c1">edge_less</a></span>) &ndash; which is what the linkage downstream requires and what makes the result reproducible under ties.</p>
 <p><span class="tt">core</span> must hold one core distance per point (typically from <span class="tt"><a class="el" href="#a772eb5e715f3f282a914590a9a1a205f">core_distances</a></span>); <span class="tt">alpha</span> divides the plain distance before the inflation, so values above one make the hierarchy more conservative.</p>
 <p>Borůvka over the tree, <span class="tt">O(n log n)</span> while the tree prunes. This is the kernel to use; <span class="tt"><a class="el" href="#a6263268ea1673af97c9435b1fc730246">mst_prim</a></span> returns the same tree and exists to check it. </p>
+
+</div>
+</div>
+<a id="ae1587f05a1f186df1e22e10ce94497be" name="ae1587f05a1f186df1e22e10ce94497be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1587f05a1f186df1e22e10ce94497be">&#9670;&#160;</a></span>n_features()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::KDTree::n_features </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the number of coordinates of every point. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of columns of the table the tree was built from; a point given to a query must have as many values </dd></dl>
+
+</div>
+</div>
+<a id="ad638437dae1cddf2ac70bb9394fa3d6a" name="ad638437dae1cddf2ac70bb9394fa3d6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad638437dae1cddf2ac70bb9394fa3d6a">&#9670;&#160;</a></span>n_samples()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::KDTree::n_samples </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the number of points in the tree. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of rows of the table the tree was built from </dd></dl>
 
 </div>
 </div>

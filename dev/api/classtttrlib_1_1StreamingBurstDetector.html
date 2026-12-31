@@ -99,41 +99,126 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:Burst" id="r_Burst"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtttrlib_1_1StreamingBurstDetector_1_1Burst.html">Burst</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One burst: its first and last photon and their macro times.  <a href="structtttrlib_1_1StreamingBurstDetector_1_1Burst.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a4b38cc8f8e51159eed60d9f1bdeabcf4" id="r_a4b38cc8f8e51159eed60d9f1bdeabcf4"><td class="memItemLeft" align="right" valign="top"><a id="a4b38cc8f8e51159eed60d9f1bdeabcf4" name="a4b38cc8f8e51159eed60d9f1bdeabcf4"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>StreamingBurstDetector</b> (int window_photons=10, double window_time=5e-6, double macro_time_resolution=1.0)</td></tr>
+&#160;</td><td class="memItemRight" valign="bottom"><b>StreamingBurstDetector</b> (int <a class="el" href="#a1b83cd211abe602c47d55fa68ed328ed">window_photons</a>=10, double <a class="el" href="#abf52a8436527f7c50ec321f6b31acf4e">window_time</a>=5e-6, double macro_time_resolution=1.0)</td></tr>
 <tr class="memitem:a4c27859699f7ceb147b404c04d8716e0" id="r_a4c27859699f7ceb147b404c04d8716e0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c27859699f7ceb147b404c04d8716e0">push_photon</a> (uint64_t macro_time)</td></tr>
-<tr class="memitem:a541bd091e1f5e6cd517bcfbe3950fbd1" id="r_a541bd091e1f5e6cd517bcfbe3950fbd1"><td class="memItemLeft" align="right" valign="top"><a id="a541bd091e1f5e6cd517bcfbe3950fbd1" name="a541bd091e1f5e6cd517bcfbe3950fbd1"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_photons</b> (const uint64_t *macro_times, int n)</td></tr>
+<tr class="memitem:a541bd091e1f5e6cd517bcfbe3950fbd1" id="r_a541bd091e1f5e6cd517bcfbe3950fbd1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a541bd091e1f5e6cd517bcfbe3950fbd1">push_photons</a> (const uint64_t *macro_times, int n)</td></tr>
+<tr class="memdesc:a541bd091e1f5e6cd517bcfbe3950fbd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Feeds a chunk of photons, one macro time per photon.  <br /></td></tr>
 <tr class="memitem:a546e1f375e8d383f54f8aaf86dc52781" id="r_a546e1f375e8d383f54f8aaf86dc52781"><td class="memItemLeft" align="right" valign="top"><a id="a546e1f375e8d383f54f8aaf86dc52781" name="a546e1f375e8d383f54f8aaf86dc52781"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>flush</b> ()</td></tr>
 <tr class="memdesc:a546e1f375e8d383f54f8aaf86dc52781"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close a burst still open at the end of the stream. <br /></td></tr>
 <tr class="memitem:ad803b7ff61f1204da0c107a7cb893c88" id="r_ad803b7ff61f1204da0c107a7cb893c88"><td class="memItemLeft" align="right" valign="top"><a id="ad803b7ff61f1204da0c107a7cb893c88" name="ad803b7ff61f1204da0c107a7cb893c88"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>clear</b> ()</td></tr>
-<tr class="memitem:a1e28544f9c65d768ade69a3f8c3cb61a" id="r_a1e28544f9c65d768ade69a3f8c3cb61a"><td class="memItemLeft" align="right" valign="top"><a id="a1e28544f9c65d768ade69a3f8c3cb61a" name="a1e28544f9c65d768ade69a3f8c3cb61a"></a>
-const std::vector&lt; <a class="el" href="structtttrlib_1_1StreamingBurstDetector_1_1Burst.html">Burst</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>get_bursts</b> () const</td></tr>
-<tr class="memitem:a987131b93cd0840ffc21d352c7a78ea6" id="r_a987131b93cd0840ffc21d352c7a78ea6"><td class="memItemLeft" align="right" valign="top"><a id="a987131b93cd0840ffc21d352c7a78ea6" name="a987131b93cd0840ffc21d352c7a78ea6"></a>
-std::vector&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_burst_indices</b> () const</td></tr>
+<tr class="memitem:a1e28544f9c65d768ade69a3f8c3cb61a" id="r_a1e28544f9c65d768ade69a3f8c3cb61a"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structtttrlib_1_1StreamingBurstDetector_1_1Burst.html">Burst</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e28544f9c65d768ade69a3f8c3cb61a">get_bursts</a> () const</td></tr>
+<tr class="memdesc:a1e28544f9c65d768ade69a3f8c3cb61a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The recorded bursts, oldest first.  <br /></td></tr>
+<tr class="memitem:a987131b93cd0840ffc21d352c7a78ea6" id="r_a987131b93cd0840ffc21d352c7a78ea6"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a987131b93cd0840ffc21d352c7a78ea6">get_burst_indices</a> () const</td></tr>
+<tr class="memdesc:a987131b93cd0840ffc21d352c7a78ea6"><td class="mdescLeft">&#160;</td><td class="mdescRight">First and last photon index of every recorded burst, in one flat list.  <br /></td></tr>
 <tr class="memitem:a9179bf22c870bd8a681a14f9d99c3f12" id="r_a9179bf22c870bd8a681a14f9d99c3f12"><td class="memItemLeft" align="right" valign="top"><a id="a9179bf22c870bd8a681a14f9d99c3f12" name="a9179bf22c870bd8a681a14f9d99c3f12"></a>
 size_t&#160;</td><td class="memItemRight" valign="bottom"><b>burst_count</b> () const</td></tr>
-<tr class="memitem:abbfd416d52f860ff33bfb28a631134bb" id="r_abbfd416d52f860ff33bfb28a631134bb"><td class="memItemLeft" align="right" valign="top"><a id="abbfd416d52f860ff33bfb28a631134bb" name="abbfd416d52f860ff33bfb28a631134bb"></a>
-size_t&#160;</td><td class="memItemRight" valign="bottom"><b>photon_count</b> () const</td></tr>
-<tr class="memitem:a1b83cd211abe602c47d55fa68ed328ed" id="r_a1b83cd211abe602c47d55fa68ed328ed"><td class="memItemLeft" align="right" valign="top"><a id="a1b83cd211abe602c47d55fa68ed328ed" name="a1b83cd211abe602c47d55fa68ed328ed"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>window_photons</b> () const</td></tr>
-<tr class="memitem:abf52a8436527f7c50ec321f6b31acf4e" id="r_abf52a8436527f7c50ec321f6b31acf4e"><td class="memItemLeft" align="right" valign="top"><a id="abf52a8436527f7c50ec321f6b31acf4e" name="abf52a8436527f7c50ec321f6b31acf4e"></a>
-double&#160;</td><td class="memItemRight" valign="bottom"><b>window_time</b> () const</td></tr>
-<tr class="memitem:a791dcba75097d75e4f986b9e9eaa79e7" id="r_a791dcba75097d75e4f986b9e9eaa79e7"><td class="memItemLeft" align="right" valign="top"><a id="a791dcba75097d75e4f986b9e9eaa79e7" name="a791dcba75097d75e4f986b9e9eaa79e7"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_window_photons</b> (int m)</td></tr>
-<tr class="memitem:a12088e5ce86b8baa101887d23af01ad0" id="r_a12088e5ce86b8baa101887d23af01ad0"><td class="memItemLeft" align="right" valign="top"><a id="a12088e5ce86b8baa101887d23af01ad0" name="a12088e5ce86b8baa101887d23af01ad0"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_window_time</b> (double t)</td></tr>
-<tr class="memitem:af34261ffd344c030f9c32e661bc72c9b" id="r_af34261ffd344c030f9c32e661bc72c9b"><td class="memItemLeft" align="right" valign="top"><a id="af34261ffd344c030f9c32e661bc72c9b" name="af34261ffd344c030f9c32e661bc72c9b"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_min_photons</b> (int n)</td></tr>
+<tr class="memitem:abbfd416d52f860ff33bfb28a631134bb" id="r_abbfd416d52f860ff33bfb28a631134bb"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abbfd416d52f860ff33bfb28a631134bb">photon_count</a> () const</td></tr>
+<tr class="memdesc:abbfd416d52f860ff33bfb28a631134bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of photons pushed since the start, the last clear() or the last <a class="el" href="#a791dcba75097d75e4f986b9e9eaa79e7" title="Sets the number of photons in the sliding window and starts the search anew.">set_window_photons()</a>.  <br /></td></tr>
+<tr class="memitem:a1b83cd211abe602c47d55fa68ed328ed" id="r_a1b83cd211abe602c47d55fa68ed328ed"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b83cd211abe602c47d55fa68ed328ed">window_photons</a> () const</td></tr>
+<tr class="memdesc:a1b83cd211abe602c47d55fa68ed328ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of photons in the sliding window.  <br /></td></tr>
+<tr class="memitem:abf52a8436527f7c50ec321f6b31acf4e" id="r_abf52a8436527f7c50ec321f6b31acf4e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf52a8436527f7c50ec321f6b31acf4e">window_time</a> () const</td></tr>
+<tr class="memdesc:abf52a8436527f7c50ec321f6b31acf4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Longest time the photons of the sliding window may span.  <br /></td></tr>
+<tr class="memitem:a791dcba75097d75e4f986b9e9eaa79e7" id="r_a791dcba75097d75e4f986b9e9eaa79e7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a791dcba75097d75e4f986b9e9eaa79e7">set_window_photons</a> (int m)</td></tr>
+<tr class="memdesc:a791dcba75097d75e4f986b9e9eaa79e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the number of photons in the sliding window and starts the search anew.  <br /></td></tr>
+<tr class="memitem:a12088e5ce86b8baa101887d23af01ad0" id="r_a12088e5ce86b8baa101887d23af01ad0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12088e5ce86b8baa101887d23af01ad0">set_window_time</a> (double t)</td></tr>
+<tr class="memdesc:a12088e5ce86b8baa101887d23af01ad0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the longest time the photons of the sliding window may span.  <br /></td></tr>
+<tr class="memitem:af34261ffd344c030f9c32e661bc72c9b" id="r_af34261ffd344c030f9c32e661bc72c9b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af34261ffd344c030f9c32e661bc72c9b">set_min_photons</a> (int n)</td></tr>
+<tr class="memdesc:af34261ffd344c030f9c32e661bc72c9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the smallest number of photons a burst needs to be recorded.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Live sliding-window burst search; finds the bursts <a class="el" href="classTTTR.html#ae11545c4652f8974118fbd7d5beb9c1b">TTTR::burst_search_sliding_window</a> finds. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a987131b93cd0840ffc21d352c7a78ea6" name="a987131b93cd0840ffc21d352c7a78ea6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a987131b93cd0840ffc21d352c7a78ea6">&#9670;&#160;</a></span>get_burst_indices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; int64_t &gt; tttrlib::StreamingBurstDetector::get_burst_indices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>First and last photon index of every recorded burst, in one flat list. </p>
+<p>Photon indices count the photons pushed, from 0; the last photon belongs to the burst. A burst that is still open is not in the list; <a class="el" href="#a546e1f375e8d383f54f8aaf86dc52781" title="Close a burst still open at the end of the stream.">flush()</a> closes it. In Python the property bursts gives the same list. </p><dl class="section return"><dt>Returns</dt><dd>start0, end0, start1, end1, ... (photon indices), two values per burst </dd></dl>
+
+</div>
+</div>
+<a id="a1e28544f9c65d768ade69a3f8c3cb61a" name="a1e28544f9c65d768ade69a3f8c3cb61a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e28544f9c65d768ade69a3f8c3cb61a">&#9670;&#160;</a></span>get_bursts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="structtttrlib_1_1StreamingBurstDetector_1_1Burst.html">Burst</a> &gt; &amp; tttrlib::StreamingBurstDetector::get_bursts </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The recorded bursts, oldest first. </p>
+<p>Each burst has start_idx and end_idx (photon indices, the end included), start_time and end_time (macro times of its first and last photon, in clock ticks) and count (photons). In Python the bursts are tttrlib.StreamingBurst objects with these five values; <a class="el" href="#a987131b93cd0840ffc21d352c7a78ea6" title="First and last photon index of every recorded burst, in one flat list.">get_burst_indices()</a> and the property bursts give the indices alone. </p><dl class="section return"><dt>Returns</dt><dd>the bursts </dd></dl>
+
+</div>
+</div>
+<a id="abbfd416d52f860ff33bfb28a631134bb" name="abbfd416d52f860ff33bfb28a631134bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbfd416d52f860ff33bfb28a631134bb">&#9670;&#160;</a></span>photon_count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t tttrlib::StreamingBurstDetector::photon_count </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of photons pushed since the start, the last clear() or the last <a class="el" href="#a791dcba75097d75e4f986b9e9eaa79e7" title="Sets the number of photons in the sliding window and starts the search anew.">set_window_photons()</a>. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of photons </dd></dl>
+
+</div>
+</div>
 <a id="a4c27859699f7ceb147b404c04d8716e0" name="a4c27859699f7ceb147b404c04d8716e0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4c27859699f7ceb147b404c04d8716e0">&#9670;&#160;</a></span>push_photon()</h2>
 
@@ -157,6 +242,199 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>set_min_photons</b> (
 </table>
 </div><div class="memdoc">
 <p>Feed a single photon by macro time. </p><dl class="section return"><dt>Returns</dt><dd>true iff this photon closed a burst that was recorded. </dd></dl>
+
+</div>
+</div>
+<a id="a541bd091e1f5e6cd517bcfbe3950fbd1" name="a541bd091e1f5e6cd517bcfbe3950fbd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a541bd091e1f5e6cd517bcfbe3950fbd1">&#9670;&#160;</a></span>push_photons()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingBurstDetector::push_photons </td>
+          <td>(</td>
+          <td class="paramtype">const uint64_t *</td>          <td class="paramname"><span class="paramname"><em>macro_times</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Feeds a chunk of photons, one macro time per photon. </p>
+<p>This is the C++ entry for a chunk. From Python use push_np (any array-like) or push_arrays (numpy array, uint64); both hand the whole chunk over in one call. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">macro_times</td><td>macro times (clock ticks); they must not decrease </td></tr>
+    <tr><td class="paramname">n</td><td>number of photons </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af34261ffd344c030f9c32e661bc72c9b" name="af34261ffd344c030f9c32e661bc72c9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af34261ffd344c030f9c32e661bc72c9b">&#9670;&#160;</a></span>set_min_photons()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingBurstDetector::set_min_photons </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the smallest number of photons a burst needs to be recorded. </p>
+<p>A burst with fewer photons is dropped when it closes. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>number of photons; default 1 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a791dcba75097d75e4f986b9e9eaa79e7" name="a791dcba75097d75e4f986b9e9eaa79e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a791dcba75097d75e4f986b9e9eaa79e7">&#9670;&#160;</a></span>set_window_photons()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingBurstDetector::set_window_photons </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the number of photons in the sliding window and starts the search anew. </p>
+<p>The photon counter goes back to 0 and an open burst is dropped. Bursts that are already recorded stay, with their old indices; the indices of later bursts count from the next photon. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">m</td><td>number of photons, at least 1, else an error is raised and the detector keeps the number it had; default 10 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a12088e5ce86b8baa101887d23af01ad0" name="a12088e5ce86b8baa101887d23af01ad0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12088e5ce86b8baa101887d23af01ad0">&#9670;&#160;</a></span>set_window_time()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingBurstDetector::set_window_time </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the longest time the photons of the sliding window may span. </p>
+<p>It holds from the next photon on. The search compares in whole clock ticks: t / macro time resolution, rounded down. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">t</td><td>time (seconds), larger than 0, else an error is raised and the detector keeps the time it had; default 5e-6 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1b83cd211abe602c47d55fa68ed328ed" name="a1b83cd211abe602c47d55fa68ed328ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b83cd211abe602c47d55fa68ed328ed">&#9670;&#160;</a></span>window_photons()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::StreamingBurstDetector::window_photons </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of photons in the sliding window. </p>
+<p>This many photons in a row that span no more than <a class="el" href="#abf52a8436527f7c50ec321f6b31acf4e" title="Longest time the photons of the sliding window may span.">window_time()</a> are in a burst. </p><dl class="section return"><dt>Returns</dt><dd>number of photons; default 10 </dd></dl>
+
+</div>
+</div>
+<a id="abf52a8436527f7c50ec321f6b31acf4e" name="abf52a8436527f7c50ec321f6b31acf4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf52a8436527f7c50ec321f6b31acf4e">&#9670;&#160;</a></span>window_time()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tttrlib::StreamingBurstDetector::window_time </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Longest time the photons of the sliding window may span. </p>
+<dl class="section return"><dt>Returns</dt><dd>time (seconds); default 5e-6 </dd></dl>
 
 </div>
 </div>

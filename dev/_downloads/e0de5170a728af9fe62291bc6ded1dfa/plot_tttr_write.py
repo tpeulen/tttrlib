@@ -83,12 +83,15 @@ d2.write(fn_stripped)
 d3 = tttrlib.TTTR(fn_stripped)
 clsm_stripped = tttrlib.CLSMImage(d3, fill=True, channels=tttr.used_routing_channels)
 
-# The image can be constructed
-plt.imshow(clsm_stripped.intensity[0])
-plt.show()
-
-# The selection worked.
-plt.hist(clsm_stripped.intensity.flatten(), bins=20, range=(1, 20))
-plt.hist(clsm.intensity.flatten(), bins=20, range=(1, 20))
+# The image of the first frame, and the photons per pixel before and after
+fig, ax = plt.subplots(nrows=1, ncols=2, figsize=(9, 4))
+ax[0].imshow(clsm_stripped.intensity[0])
+ax[0].set_title("First frame of the new file")
+ax[1].hist(clsm.intensity.flatten(), bins=20, range=(1, 21), alpha=0.5, label="original")
+ax[1].hist(clsm_stripped.intensity.flatten(), bins=20, range=(1, 21), alpha=0.5, label="new file")
+ax[1].set_xlabel("photons per pixel")
+ax[1].set_ylabel("pixels")
+ax[1].legend()
+fig.tight_layout()
 plt.show()
 

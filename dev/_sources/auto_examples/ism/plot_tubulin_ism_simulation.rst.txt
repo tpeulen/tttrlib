@@ -62,6 +62,12 @@ below undo that displacement in different ways:
     from simulate import generate_ism_psf
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 42-43
 
 Ground truth: a synthetic microtubule network at 25 nm per pixel.
@@ -74,6 +80,12 @@ Ground truth: a synthetic microtubule network at 25 nm per pixel.
     ground_truth = generate_tubulin_phantom(
         n_filaments=12, size_px=128, pixel_size_nm=pixel_size_nm
     )
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 49-53
@@ -107,6 +119,12 @@ the displacement ISM exists to undo.
 
     rng = np.random.default_rng(1)
     detector_cube = rng.poisson(np.clip(detector_cube * 150.0, 0, None)).astype(np.float64)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 75-77
@@ -145,6 +163,19 @@ record; everything else exploits the per-element displacement.
     )
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    confocal sum: 2212577 photons
+    APR-ISM     : 2228967 photons (+0.74 %)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 104-105
 
 Side by side.
@@ -169,6 +200,22 @@ Side by side.
 
     plt.tight_layout()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/ism/images/sphx_glr_plot_tubulin_ism_simulation_001.png
+   :alt: Ground truth (tubulin phantom), Confocal, open pinhole (channel sum), APR-ISM reassignment, eSRRF map of the confocal image, Focus-ISM: in-focus signal, eSRRF map of the APR-ISM image
+   :srcset: /auto_examples/ism/images/sphx_glr_plot_tubulin_ism_simulation_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 2.672 seconds)
 
 
 .. _sphx_glr_download_auto_examples_ism_plot_tubulin_ism_simulation.py:

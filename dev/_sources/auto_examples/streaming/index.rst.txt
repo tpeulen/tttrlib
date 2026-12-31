@@ -67,23 +67,6 @@ All examples use synthetic data and run without test files.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip=" A live measurement usually has to be both recorded and looked at. Reading the file back to analyse it costs a second pass over data that may be larger than RAM, and cannot show anything until the run ends.">
-
-.. only:: html
-
-  .. image:: /auto_examples/streaming/images/thumb/sphx_glr_stream_to_many_consumers_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/streaming/stream_to_many_consumers`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">One photon stream, one file, and live analysis in a single pass</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="Online FCS correlation of a live photon stream using tttrlib.StreamingCorrelator.">
 
 .. only:: html
@@ -99,23 +82,6 @@ All examples use synthetic data and run without test files.
     </div>
 
 
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip=" The same four calls — create, append, checkpoint, close — against each format, so the differences between them are visible in one place. Run it and you get a table of what round-tripped.">
-
-.. only:: html
-
-  .. image:: /auto_examples/streaming/images/thumb/sphx_glr_stream_to_any_format_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/streaming/stream_to_any_format`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Stream a photon measurement into every container that can take one</div>
-    </div>
-
-
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -128,7 +94,5 @@ All examples use synthetic data and run without test files.
 
    /auto_examples/streaming/plot_streaming_bursts
    /auto_examples/streaming/plot_streaming_flim
-   /auto_examples/streaming/stream_to_many_consumers
    /auto_examples/streaming/plot_streaming_correlation
-   /auto_examples/streaming/stream_to_any_format
 

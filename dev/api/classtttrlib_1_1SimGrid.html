@@ -101,18 +101,18 @@ $(function() {
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa8eb99ec19b7a91a576d970c714d51a6" id="r_aa8eb99ec19b7a91a576d970c714d51a6"><td class="memItemLeft" align="right" valign="top"><a id="aa8eb99ec19b7a91a576d970c714d51a6" name="aa8eb99ec19b7a91a576d970c714d51a6"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>SimGrid</b> (int nx_, int ny_, int nz_, double dx_, double dy_, double dz_, double x0_, double y0_, double z0_)</td></tr>
-<tr class="memitem:aa42b746ff1fc8fb7e157668dc49451ee" id="r_aa42b746ff1fc8fb7e157668dc49451ee"><td class="memItemLeft" align="right" valign="top"><a id="aa42b746ff1fc8fb7e157668dc49451ee" name="aa42b746ff1fc8fb7e157668dc49451ee"></a>
-size_t&#160;</td><td class="memItemRight" valign="bottom"><b>index</b> (int ix, int iy, int iz) const</td></tr>
-<tr class="memitem:a2372a22056842ec81a400aa0692c1f3b" id="r_a2372a22056842ec81a400aa0692c1f3b"><td class="memItemLeft" align="right" valign="top"><a id="a2372a22056842ec81a400aa0692c1f3b" name="a2372a22056842ec81a400aa0692c1f3b"></a>
-double&#160;</td><td class="memItemRight" valign="bottom"><b>at_voxel</b> (int ix, int iy, int iz) const</td></tr>
-<tr class="memitem:a8c1f4c3a22d3e838a87ffc54d467c877" id="r_a8c1f4c3a22d3e838a87ffc54d467c877"><td class="memItemLeft" align="right" valign="top"><a id="a8c1f4c3a22d3e838a87ffc54d467c877" name="a8c1f4c3a22d3e838a87ffc54d467c877"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_voxel</b> (int ix, int iy, int iz, double v)</td></tr>
+<tr class="memitem:aa42b746ff1fc8fb7e157668dc49451ee" id="r_aa42b746ff1fc8fb7e157668dc49451ee"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa42b746ff1fc8fb7e157668dc49451ee">index</a> (int ix, int iy, int iz) const</td></tr>
+<tr class="memdesc:aa42b746ff1fc8fb7e157668dc49451ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position of a voxel in the flat array <span class="tt">data</span>: (iz x ny + iy) x nx + ix.  <br /></td></tr>
+<tr class="memitem:a2372a22056842ec81a400aa0692c1f3b" id="r_a2372a22056842ec81a400aa0692c1f3b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2372a22056842ec81a400aa0692c1f3b">at_voxel</a> (int ix, int iy, int iz) const</td></tr>
+<tr class="memdesc:a2372a22056842ec81a400aa0692c1f3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value stored in one voxel, without interpolation.  <br /></td></tr>
+<tr class="memitem:a8c1f4c3a22d3e838a87ffc54d467c877" id="r_a8c1f4c3a22d3e838a87ffc54d467c877"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c1f4c3a22d3e838a87ffc54d467c877">set_voxel</a> (int ix, int iy, int iz, double v)</td></tr>
+<tr class="memdesc:a8c1f4c3a22d3e838a87ffc54d467c877"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the value of one voxel.  <br /></td></tr>
 <tr class="memitem:a085a1a79280e4c466ac8572837c0ef6f" id="r_a085a1a79280e4c466ac8572837c0ef6f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a085a1a79280e4c466ac8572837c0ef6f">build_bbox</a> (double threshold_frac)</td></tr>
 <tr class="memitem:a109a01bbadc71acb291ed16845a62138" id="r_a109a01bbadc71acb291ed16845a62138"><td class="memItemLeft" align="right" valign="top"><a id="a109a01bbadc71acb291ed16845a62138" name="a109a01bbadc71acb291ed16845a62138"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>clear_bbox</b> ()</td></tr>
 <tr class="memdesc:a109a01bbadc71acb291ed16845a62138"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disable the two-step reject (restore exact <span class="tt"><a class="el" href="#aedbf3c35730b517f4d06bc972eb925e1">at()</a></span>). <br /></td></tr>
-<tr class="memitem:a27a6c6aab51036140fefde43062b3e70" id="r_a27a6c6aab51036140fefde43062b3e70"><td class="memItemLeft" align="right" valign="top"><a id="a27a6c6aab51036140fefde43062b3e70" name="a27a6c6aab51036140fefde43062b3e70"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_bbox</b> () const</td></tr>
+<tr class="memitem:a27a6c6aab51036140fefde43062b3e70" id="r_a27a6c6aab51036140fefde43062b3e70"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27a6c6aab51036140fefde43062b3e70">has_bbox</a> () const</td></tr>
+<tr class="memdesc:a27a6c6aab51036140fefde43062b3e70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Says whether a reject box is in use (build_bbox).  <br /></td></tr>
 <tr class="memitem:af9e6f67379e868250714592b9ef16e23" id="r_af9e6f67379e868250714592b9ef16e23"><td class="memItemLeft" align="right" valign="top"><a id="af9e6f67379e868250714592b9ef16e23" name="af9e6f67379e868250714592b9ef16e23"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>radial_extent</b> (double &amp;r_max, double &amp;z_max) const</td></tr>
 <tr class="memdesc:af9e6f67379e868250714592b9ef16e23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Physical half-extents of the radial table (rho_max, |z|max); false when not radial. <br /></td></tr>
@@ -133,8 +133,8 @@ template&lt;class F&gt; </td></tr>
 <tr class="memdesc:aba8c4a9f44e96dd5fb839b305a3e1739"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill a 3D grid from a radially-symmetric numeric/measured PSF sampled on the half-plane <span class="tt">(r, z)</span> with <span class="tt">r = <a class="el" href="namespacetttrlib.html#ac968284f106ebfef31351a43abb8d39b" title="d/dx sqrt(x) = 1 / (2 sqrt(x)).">sqrt</a>(x²+y²) ≥ 0</span> (PyBroMo <span class="tt">NumericPSF</span> convention).  <br /></td></tr>
 <tr class="memitem:a32cda3bac5447195b512a99c3eb59368" id="r_a32cda3bac5447195b512a99c3eb59368"><td class="memItemLeft" align="right" valign="top">static SimGrid&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32cda3bac5447195b512a99c3eb59368">gaussian3d_radial</a> (double w0, double <a class="el" href="#a9346c76fd5502c83da1e145e58f36835">z0</a>, double extent_xy, double extent_z, double spacing, double amplitude=1.0)</td></tr>
 <tr class="memdesc:a32cda3bac5447195b512a99c3eb59368"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cylindrically symmetric variants: store the field on a <span class="tt">(rho, z)</span> table.  <br /></td></tr>
-<tr class="memitem:aa553a7c19e9105fefb0bac5783e9b71d" id="r_aa553a7c19e9105fefb0bac5783e9b71d"><td class="memItemLeft" align="right" valign="top"><a id="aa553a7c19e9105fefb0bac5783e9b71d" name="aa553a7c19e9105fefb0bac5783e9b71d"></a>
-static SimGrid&#160;</td><td class="memItemRight" valign="bottom"><b>gaussian_lorentzian_radial</b> (double w0, double zR, double extent_xy, double extent_z, double spacing, double amplitude=1.0)</td></tr>
+<tr class="memitem:aa553a7c19e9105fefb0bac5783e9b71d" id="r_aa553a7c19e9105fefb0bac5783e9b71d"><td class="memItemLeft" align="right" valign="top">static SimGrid&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa553a7c19e9105fefb0bac5783e9b71d">gaussian_lorentzian_radial</a> (double w0, double zR, double extent_xy, double extent_z, double spacing, double amplitude=1.0)</td></tr>
+<tr class="memdesc:aa553a7c19e9105fefb0bac5783e9b71d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes the Gaussian-Lorentzian focus of <a class="el" href="#a2939b2b381efd92e36047000e3e89541" title="Fill a grid from the Gaussian–Lorentzian confocal MDF.">gaussian_lorentzian()</a> as a table over the distance from the optical axis and z.  <br /></td></tr>
 <tr class="memitem:aad9a4d310bf20709b1557cdabd02800c" id="r_aad9a4d310bf20709b1557cdabd02800c"><td class="memItemLeft" align="right" valign="top">static SimGrid&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad9a4d310bf20709b1557cdabd02800c">from_radial_table</a> (const std::vector&lt; double &gt; &amp;rz, int nr, int nz, double r_step, double z_step, double extent_xy, double extent_z, double spacing, double amplitude=1.0)</td></tr>
 <tr class="memitem:a0de2bbfa1b65992d9bdcbba39281e4b4" id="r_a0de2bbfa1b65992d9bdcbba39281e4b4"><td class="memItemLeft" align="right" valign="top"><a id="a0de2bbfa1b65992d9bdcbba39281e4b4" name="a0de2bbfa1b65992d9bdcbba39281e4b4"></a>
 static SimGrid&#160;</td><td class="memItemRight" valign="bottom"><b>uniform</b> (double value, double extent_xy, double extent_z, double spacing)</td></tr>
@@ -265,6 +265,51 @@ double&#160;</td><td class="memItemRight" valign="bottom"><b>an_cz_</b> = 0.0</t
       </table>
 </div><div class="memdoc">
 <p>Trilinearly interpolated value at physical position (x,y,z); 0 outside the grid (or the analytic Gaussian value when in analytic mode). </p>
+
+</div>
+</div>
+<a id="a2372a22056842ec81a400aa0692c1f3b" name="a2372a22056842ec81a400aa0692c1f3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2372a22056842ec81a400aa0692c1f3b">&#9670;&#160;</a></span>at_voxel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tttrlib::SimGrid::at_voxel </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ix</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iz</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Value stored in one voxel, without interpolation. </p>
+<p>The indices are not checked: an index outside the grid reads outside the data. Use <a class="el" href="#aedbf3c35730b517f4d06bc972eb925e1">at()</a> for the value at a position in µm. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ix</td><td>voxel index along x, 0 to nx - 1 </td></tr>
+    <tr><td class="paramname">iy</td><td>voxel index along y, 0 to ny - 1 </td></tr>
+    <tr><td class="paramname">iz</td><td>voxel index along z, 0 to nz - 1 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the stored value (in the unit of the field) </dd></dl>
 
 </div>
 </div>
@@ -572,6 +617,192 @@ double&#160;</td><td class="memItemRight" valign="bottom"><b>an_cz_</b> = 0.0</t
 
 <p>Fill a grid from the Gaussian–Lorentzian confocal MDF. </p>
 <p>The lateral profile is Gaussian with a beam waist that expands along z as <span class="tt">w(z) = w0·sqrt(1 + (z/zR)²)</span> (Rayleigh range <span class="tt">zR</span>), giving the standard FCS molecule-detection function <span class="tt">A·(w0/w(z))²·exp(-2·(x²+y²)/w(z)²)</span>. This is the physically-motivated confocal focus (vs. the separable 3D Gaussian above); for <span class="tt">zR → ∞</span> it reduces to a cylinder, and near the focus it matches <span class="tt"><a class="el" href="#aa0b1485d7aa17b93e3795f29e9d9c536" title="Fill a grid from a 3D-Gaussian intensity A·exp(-2((x²+y²)/w0² + z²/z0²)).">gaussian3d</a></span>. </p>
+
+</div>
+</div>
+<a id="aa553a7c19e9105fefb0bac5783e9b71d" name="aa553a7c19e9105fefb0bac5783e9b71d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa553a7c19e9105fefb0bac5783e9b71d">&#9670;&#160;</a></span>gaussian_lorentzian_radial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">SimGrid tttrlib::SimGrid::gaussian_lorentzian_radial </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>w0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>zR</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>extent_xy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>extent_z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>spacing</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>amplitude</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Makes the Gaussian-Lorentzian focus of <a class="el" href="#a2939b2b381efd92e36047000e3e89541" title="Fill a grid from the Gaussian–Lorentzian confocal MDF.">gaussian_lorentzian()</a> as a table over the distance from the optical axis and z. </p>
+<p>The value at (x, y, z) is amplitude x (w0/w(z))^2 x exp(-2 (x^2 + y^2) / w(z)^2) with w(z)^2 = w0^2 (1 + (z/zR)^2). The table runs from 0 to extent_xy in the distance from the axis and from -extent_z to +extent_z in z; <a class="el" href="#aedbf3c35730b517f4d06bc972eb925e1">at()</a> interpolates in it and gives 0 outside. The grid has no voxels: nx, ny, nz are 0 and <span class="tt">data</span> is empty. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">w0</td><td>beam waist in the focal plane, the 1/e^2 radius (µm) </td></tr>
+    <tr><td class="paramname">zR</td><td>Rayleigh range (µm); 0 or less gives a beam of the same width at every z </td></tr>
+    <tr><td class="paramname">extent_xy</td><td>largest distance from the optical axis in the table (µm) </td></tr>
+    <tr><td class="paramname">extent_z</td><td>half length of the table along z (µm) </td></tr>
+    <tr><td class="paramname">spacing</td><td>step of the table in both directions (µm) </td></tr>
+    <tr><td class="paramname">amplitude</td><td>value at the centre of the focus; default 1.0 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the grid, for use as an excitation or detection field </dd></dl>
+
+</div>
+</div>
+<a id="a27a6c6aab51036140fefde43062b3e70" name="a27a6c6aab51036140fefde43062b3e70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27a6c6aab51036140fefde43062b3e70">&#9670;&#160;</a></span>has_bbox()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::SimGrid::has_bbox </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Says whether a reject box is in use (build_bbox). </p>
+<p>With a box, <a class="el" href="#aedbf3c35730b517f4d06bc972eb925e1">at()</a> gives 0 for every position outside the box without looking at the voxels. </p><dl class="section return"><dt>Returns</dt><dd>true after <a class="el" href="#a085a1a79280e4c466ac8572837c0ef6f">build_bbox()</a> found voxels above its threshold; false at the start, after <a class="el" href="#a109a01bbadc71acb291ed16845a62138" title="Disable the two-step reject (restore exact at()).">clear_bbox()</a> and always for a grid without voxels (radial or analytic) </dd></dl>
+
+</div>
+</div>
+<a id="aa42b746ff1fc8fb7e157668dc49451ee" name="aa42b746ff1fc8fb7e157668dc49451ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa42b746ff1fc8fb7e157668dc49451ee">&#9670;&#160;</a></span>index()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t tttrlib::SimGrid::index </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ix</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iz</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Position of a voxel in the flat array <span class="tt">data</span>: (iz x ny + iy) x nx + ix. </p>
+<p>The indices are not checked. A grid made by a radial builder or by analytic_gaussian3d has no voxels (nx, ny and nz are 0), so there is nothing to index. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ix</td><td>voxel index along x, 0 to nx - 1 </td></tr>
+    <tr><td class="paramname">iy</td><td>voxel index along y, 0 to ny - 1 </td></tr>
+    <tr><td class="paramname">iz</td><td>voxel index along z, 0 to nz - 1 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>index into <span class="tt">data</span> </dd></dl>
+
+</div>
+</div>
+<a id="a8c1f4c3a22d3e838a87ffc54d467c877" name="a8c1f4c3a22d3e838a87ffc54d467c877"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c1f4c3a22d3e838a87ffc54d467c877">&#9670;&#160;</a></span>set_voxel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::SimGrid::set_voxel </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ix</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the value of one voxel. </p>
+<p>The indices are not checked: an index outside the grid writes outside the data. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ix</td><td>voxel index along x, 0 to nx - 1 </td></tr>
+    <tr><td class="paramname">iy</td><td>voxel index along y, 0 to ny - 1 </td></tr>
+    <tr><td class="paramname">iz</td><td>voxel index along z, 0 to nz - 1 </td></tr>
+    <tr><td class="paramname">v</td><td>the value to store (in the unit of the field) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

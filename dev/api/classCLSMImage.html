@@ -90,6 +90,11 @@ $(function() {
   <div class="headertitle"><div class="title">CLSMImage Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>An image of a laser scanning microscope made from <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data: frames of lines of pixels, every pixel with the indices of its photons.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="CLSMImage_8h_source.html">CLSMImage.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -113,18 +118,18 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_non_uniform_durat
 <tr class="memdesc:a277e31f910181112f844cceda240c394"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the sorted <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> indices of all photons contained in the image.  <br /></td></tr>
 <tr class="memitem:a60d67cba58bf9769e67c0c74e1c718db" id="r_a60d67cba58bf9769e67c0c74e1c718db"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60d67cba58bf9769e67c0c74e1c718db">get_photon_positions</a> (<a class="el" href="classTTTR.html">TTTR</a> *<a class="el" href="#a5e11cce3f2026c951bbbe27f5286d3d0">tttr</a>, int **out_frame, int **out_line, double **out_x_exact, double **out_y_line, int **out_event_idx, int *n_photons)</td></tr>
 <tr class="memdesc:a60d67cba58bf9769e67c0c74e1c718db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get per-photon positions with exact fractional x coordinates.  <br /></td></tr>
-<tr class="memitem:a21e5466e32962b0c2a97003e22a5618f" id="r_a21e5466e32962b0c2a97003e22a5618f"><td class="memItemLeft" align="right" valign="top"><a id="a21e5466e32962b0c2a97003e22a5618f" name="a21e5466e32962b0c2a97003e22a5618f"></a>
-std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_tttr</b> ()</td></tr>
-<tr class="memitem:abb6fadef94513903ee08081de4677d69" id="r_abb6fadef94513903ee08081de4677d69"><td class="memItemLeft" align="right" valign="top"><a id="abb6fadef94513903ee08081de4677d69" name="abb6fadef94513903ee08081de4677d69"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_tttr</b> (std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; v)</td></tr>
-<tr class="memitem:acd0dfa241edb61d2bdee3a978580e689" id="r_acd0dfa241edb61d2bdee3a978580e689"><td class="memItemLeft" align="right" valign="top"><a id="acd0dfa241edb61d2bdee3a978580e689" name="acd0dfa241edb61d2bdee3a978580e689"></a>
-const <a class="el" href="classCLSMSettings.html">CLSMSettings</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>get_settings</b> ()</td></tr>
+<tr class="memitem:a21e5466e32962b0c2a97003e22a5618f" id="r_a21e5466e32962b0c2a97003e22a5618f"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21e5466e32962b0c2a97003e22a5618f">get_tttr</a> ()</td></tr>
+<tr class="memdesc:a21e5466e32962b0c2a97003e22a5618f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object that the image keeps.  <br /></td></tr>
+<tr class="memitem:abb6fadef94513903ee08081de4677d69" id="r_abb6fadef94513903ee08081de4677d69"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb6fadef94513903ee08081de4677d69">set_tttr</a> (std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; v)</td></tr>
+<tr class="memdesc:abb6fadef94513903ee08081de4677d69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object that the image keeps.  <br /></td></tr>
+<tr class="memitem:acd0dfa241edb61d2bdee3a978580e689" id="r_acd0dfa241edb61d2bdee3a978580e689"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classCLSMSettings.html">CLSMSettings</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd0dfa241edb61d2bdee3a978580e689">get_settings</a> ()</td></tr>
+<tr class="memdesc:acd0dfa241edb61d2bdee3a978580e689"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the scan settings the image was made with.  <br /></td></tr>
 <tr class="memitem:a8e293b7cb4e3bf8ade52dc237e93c611" id="r_a8e293b7cb4e3bf8ade52dc237e93c611"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structCLSMImageInfo.html">CLSMImageInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e293b7cb4e3bf8ade52dc237e93c611">get_image_info</a> () const</td></tr>
 <tr class="memitem:ac9dcf7efbe351b549a8f046f774aff33" id="r_ac9dcf7efbe351b549a8f046f774aff33"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac9dcf7efbe351b549a8f046f774aff33">get_record_kinds</a> (signed char **output, int *n_output)</td></tr>
 <tr class="memdesc:ac9dcf7efbe351b549a8f046f774aff33"><td class="mdescLeft">&#160;</td><td class="mdescRight">The kind of every record of this image's <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data (CLSMRecordKind).  <br /></td></tr>
 <tr class="memitem:a8bcc3d44500d28770f310bfe93104aef" id="r_a8bcc3d44500d28770f310bfe93104aef"><td class="memItemLeft" align="right" valign="top"><a id="a8bcc3d44500d28770f310bfe93104aef" name="a8bcc3d44500d28770f310bfe93104aef"></a>
 size_t&#160;</td><td class="memItemRight" valign="bottom"><b>size</b> ()</td></tr>
-<tr class="memdesc:a8bcc3d44500d28770f310bfe93104aef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of frames in the <a class="el" href="classCLSMImage.html">CLSMImage</a>. <br /></td></tr>
+<tr class="memdesc:a8bcc3d44500d28770f310bfe93104aef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of frames in the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. <br /></td></tr>
 <tr class="memitem:aadb56603dc802a6a4c00f397fb9931cd" id="r_aadb56603dc802a6a4c00f397fb9931cd"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aadb56603dc802a6a4c00f397fb9931cd">split_frames_by_channel</a> (const std::vector&lt; int &gt; &amp;channels, std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; tttr_data=nullptr)</td></tr>
 <tr class="memdesc:aadb56603dc802a6a4c00f397fb9931cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Split frames by routing channel.  <br /></td></tr>
 <tr class="memitem:a57b00691f589186a310f84581980ac3c" id="r_a57b00691f589186a310f84581980ac3c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57b00691f589186a310f84581980ac3c">fill</a> (std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; tttr_data=nullptr, std::vector&lt; int &gt; channels=std::vector&lt; int &gt;(), bool <a class="el" href="#aa79595ef58812ba583756504bbbf29b3">clear</a>=true, const std::vector&lt; std::pair&lt; int, int &gt; &gt; &amp;micro_time_ranges=std::vector&lt; std::pair&lt; int, int &gt; &gt;(), bool *micro_time_bitmap=nullptr, int n_micro_time_bitmap=0)</td></tr>
@@ -141,7 +146,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clear</b> ()</td></tr
 <tr class="memitem:aa1ed5b19f8af62239de17cc6175e91cb" id="r_aa1ed5b19f8af62239de17cc6175e91cb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1ed5b19f8af62239de17cc6175e91cb">get_fcs_image</a> (float **output, int *dim1, int *dim2, int *dim3, int *dim4, std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; <a class="el" href="#a5e11cce3f2026c951bbbe27f5286d3d0">tttr</a>, <a class="el" href="classCLSMImage.html">CLSMImage</a> *clsm_other=nullptr, std::string correlation_method=&quot;default&quot;, int n_bins=50, int n_casc=1, bool <a class="el" href="#af7ceab540ef751e581407ee4f812f484">stack_frames</a>=false, bool normalized_correlation=false, int min_photons=2)</td></tr>
 <tr class="memdesc:aa1ed5b19f8af62239de17cc6175e91cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes an image where pixels represent correlation curves.  <br /></td></tr>
 <tr class="memitem:ac60a72b65cc1844168cefcfc7cc7d31c" id="r_ac60a72b65cc1844168cefcfc7cc7d31c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classCLSMFrame.html">CLSMFrame</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac60a72b65cc1844168cefcfc7cc7d31c">get_frames</a> ()</td></tr>
-<tr class="memdesc:ac60a72b65cc1844168cefcfc7cc7d31c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the frames stored in the <a class="el" href="classCLSMImage.html">CLSMImage</a>.  <br /></td></tr>
+<tr class="memdesc:ac60a72b65cc1844168cefcfc7cc7d31c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the frames stored in the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.  <br /></td></tr>
 <tr class="memitem:a3eb516e4553071e05336d3d5d9e5816d" id="r_a3eb516e4553071e05336d3d5d9e5816d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3eb516e4553071e05336d3d5d9e5816d">get_intensity</a> (unsigned short **output, int *dim1, int *dim2, int *dim3)</td></tr>
 <tr class="memdesc:a3eb516e4553071e05336d3d5d9e5816d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes an intensity image.  <br /></td></tr>
 <tr class="memitem:add70e9a0529a8695a417e60830881c2c" id="r_add70e9a0529a8695a417e60830881c2c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add70e9a0529a8695a417e60830881c2c">get_intensity_u32</a> (unsigned int **output, int *dim1, int *dim2, int *dim3)</td></tr>
@@ -165,53 +170,53 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clear</b> ()</td></tr
 <tr class="memitem:a108fa6ae087db367b0660669db81f623" id="r_a108fa6ae087db367b0660669db81f623"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a108fa6ae087db367b0660669db81f623">to3D</a> (int idx)</td></tr>
 <tr class="memdesc:a108fa6ae087db367b0660669db81f623"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a one-dimensional index to three-dimensional coordinates (frame, line, pixel).  <br /></td></tr>
 <tr class="memitem:aa99ec128af306ad18b9d93b0efa47e1d" id="r_aa99ec128af306ad18b9d93b0efa47e1d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classCLSMPixel.html">CLSMPixel</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa99ec128af306ad18b9d93b0efa47e1d">getPixel</a> (unsigned int idx)</td></tr>
-<tr class="memdesc:aa99ec128af306ad18b9d93b0efa47e1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a pointer to a <a class="el" href="classCLSMPixel.html">CLSMPixel</a> object based on a one-dimensional index.  <br /></td></tr>
+<tr class="memdesc:aa99ec128af306ad18b9d93b0efa47e1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a pointer to a <a class="el" href="classCLSMPixel.html" title="One pixel of a CLSMLine: the sorted list of the indices of its photons in the TTTR data.">CLSMPixel</a> object based on a one-dimensional index.  <br /></td></tr>
 <tr class="memitem:a2c68cb2184fca70b02f01e308572db4e" id="r_a2c68cb2184fca70b02f01e308572db4e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c68cb2184fca70b02f01e308572db4e">get_n_frames</a> () const</td></tr>
 <tr class="memdesc:a2c68cb2184fca70b02f01e308572db4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of frames in the CLSM image.  <br /></td></tr>
 <tr class="memitem:a4003b0f2484fa2930ac884f265f91b7e" id="r_a4003b0f2484fa2930ac884f265f91b7e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4003b0f2484fa2930ac884f265f91b7e">get_n_lines</a> () const</td></tr>
-<tr class="memdesc:a4003b0f2484fa2930ac884f265f91b7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of lines per frame in the <a class="el" href="classCLSMImage.html">CLSMImage</a>.  <br /></td></tr>
+<tr class="memdesc:a4003b0f2484fa2930ac884f265f91b7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of lines per frame in the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.  <br /></td></tr>
 <tr class="memitem:a72f1ee48986a202467651717c6ffb359" id="r_a72f1ee48986a202467651717c6ffb359"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72f1ee48986a202467651717c6ffb359">get_n_pixel</a> () const</td></tr>
-<tr class="memdesc:a72f1ee48986a202467651717c6ffb359"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of pixels per line in a frame of the <a class="el" href="classCLSMImage.html">CLSMImage</a>.  <br /></td></tr>
+<tr class="memdesc:a72f1ee48986a202467651717c6ffb359"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of pixels per line in a frame of the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.  <br /></td></tr>
 <tr class="memitem:a1c59f53cea5e914c342884e76c2ad7f9" id="r_a1c59f53cea5e914c342884e76c2ad7f9"><td class="memItemLeft" align="right" valign="top"><a id="a1c59f53cea5e914c342884e76c2ad7f9" name="a1c59f53cea5e914c342884e76c2ad7f9"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>get_n_channels</b> () const</td></tr>
-<tr class="memitem:afedb49c58cdda83d9d9f4ed463272e2b" id="r_afedb49c58cdda83d9d9f4ed463272e2b"><td class="memItemLeft" align="right" valign="top"><a id="afedb49c58cdda83d9d9f4ed463272e2b" name="afedb49c58cdda83d9d9f4ed463272e2b"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>get_channel_frame_count</b> (int ch) const</td></tr>
+<tr class="memitem:afedb49c58cdda83d9d9f4ed463272e2b" id="r_afedb49c58cdda83d9d9f4ed463272e2b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afedb49c58cdda83d9d9f4ed463272e2b">get_channel_frame_count</a> (int ch) const</td></tr>
+<tr class="memdesc:afedb49c58cdda83d9d9f4ed463272e2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the number of frames of one channel block.  <br /></td></tr>
 <tr class="memitem:a99b26eda9959f24c98a8a54525bd04c8" id="r_a99b26eda9959f24c98a8a54525bd04c8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a99b26eda9959f24c98a8a54525bd04c8">get_channel_of_frame</a> (int frame) const</td></tr>
 <tr class="memitem:aba6ccf8ed292cf2d65428935b266d057" id="r_aba6ccf8ed292cf2d65428935b266d057"><td class="memItemLeft" align="right" valign="top"><a id="aba6ccf8ed292cf2d65428935b266d057" name="aba6ccf8ed292cf2d65428935b266d057"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>get_channel_frame_offset</b> (int ch) const</td></tr>
 <tr class="memdesc:aba6ccf8ed292cf2d65428935b266d057"><td class="mdescLeft">&#160;</td><td class="mdescRight">First flat frame index of a channel (see get_channel_of_frame). <br /></td></tr>
 <tr class="memitem:ab5714d02996875d8c691c611e0d0d4a7" id="r_ab5714d02996875d8c691c611e0d0d4a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classCLSMFrame.html">CLSMFrame</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5714d02996875d8c691c611e0d0d4a7">frame_at</a> (int i_frame)</td></tr>
-<tr class="memitem:a5410c9b5dd95dfa2d3a9279308a6dda6" id="r_a5410c9b5dd95dfa2d3a9279308a6dda6"><td class="memItemLeft" align="right" valign="top"><a id="a5410c9b5dd95dfa2d3a9279308a6dda6" name="a5410c9b5dd95dfa2d3a9279308a6dda6"></a>
-<a class="el" href="classCLSMFrame.html">CLSMFrame</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>get_frame_for_channel</b> (int ch, int frame)</td></tr>
+<tr class="memitem:a5410c9b5dd95dfa2d3a9279308a6dda6" id="r_a5410c9b5dd95dfa2d3a9279308a6dda6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classCLSMFrame.html">CLSMFrame</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5410c9b5dd95dfa2d3a9279308a6dda6">get_frame_for_channel</a> (int ch, int frame)</td></tr>
+<tr class="memdesc:a5410c9b5dd95dfa2d3a9279308a6dda6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives one frame of one channel block.  <br /></td></tr>
 <tr class="memitem:a4f9aee753be9ee7cec1082ab3a2d1590" id="r_a4f9aee753be9ee7cec1082ab3a2d1590"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f9aee753be9ee7cec1082ab3a2d1590">copy</a> (const <a class="el" href="classCLSMImage.html">CLSMImage</a> &amp;p2, bool <a class="el" href="#a57b00691f589186a310f84581980ac3c">fill</a>=false)</td></tr>
-<tr class="memdesc:a4f9aee753be9ee7cec1082ab3a2d1590"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy information from another <a class="el" href="classCLSMImage.html">CLSMImage</a> object.  <br /></td></tr>
+<tr class="memdesc:a4f9aee753be9ee7cec1082ab3a2d1590"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy information from another <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> object.  <br /></td></tr>
 <tr class="memitem:ae3808dc0b1194defe3dc09db29f4508f" id="r_ae3808dc0b1194defe3dc09db29f4508f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3808dc0b1194defe3dc09db29f4508f">append</a> (<a class="el" href="classCLSMFrame.html">CLSMFrame</a> *frame)</td></tr>
-<tr class="memdesc:ae3808dc0b1194defe3dc09db29f4508f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a <a class="el" href="classCLSMFrame.html">CLSMFrame</a> to the CLSM image.  <br /></td></tr>
+<tr class="memdesc:ae3808dc0b1194defe3dc09db29f4508f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> to the CLSM image.  <br /></td></tr>
 <tr class="memitem:a8f9c83a3d73642e66d5f6b4079b292cf" id="r_a8f9c83a3d73642e66d5f6b4079b292cf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f9c83a3d73642e66d5f6b4079b292cf">transform</a> (unsigned int *input, int n_input)</td></tr>
 <tr class="memdesc:a8f9c83a3d73642e66d5f6b4079b292cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the content of the Pixels based on source and target pixel indices.  <br /></td></tr>
 <tr class="memitem:afd49280df36971cb5f75759d03b06d3e" id="r_afd49280df36971cb5f75759d03b06d3e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd49280df36971cb5f75759d03b06d3e">rebin</a> (int bin_line, int bin_pixel)</td></tr>
-<tr class="memdesc:afd49280df36971cb5f75759d03b06d3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rebin a <a class="el" href="classCLSMImage.html">CLSMImage</a>.  <br /></td></tr>
+<tr class="memdesc:afd49280df36971cb5f75759d03b06d3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rebin a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.  <br /></td></tr>
 <tr class="memitem:a8a6f532d7e45c044d2f7991495bc1b1b" id="r_a8a6f532d7e45c044d2f7991495bc1b1b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a6f532d7e45c044d2f7991495bc1b1b">crop</a> (int frame_start, int frame_stop, int line_start, int line_stop, int pixel_start, int pixel_stop)</td></tr>
-<tr class="memdesc:a8a6f532d7e45c044d2f7991495bc1b1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crop the <a class="el" href="classCLSMImage.html">CLSMImage</a>.  <br /></td></tr>
+<tr class="memdesc:a8a6f532d7e45c044d2f7991495bc1b1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crop the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.  <br /></td></tr>
 <tr class="memitem:a8d4d50244560cf1f3e56786c5799c4c9" id="r_a8d4d50244560cf1f3e56786c5799c4c9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d4d50244560cf1f3e56786c5799c4c9">reshape</a> (int new_n_frames, int new_n_lines, int new_n_pixel)</td></tr>
 <tr class="memitem:af7ceab540ef751e581407ee4f812f484" id="r_af7ceab540ef751e581407ee4f812f484"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7ceab540ef751e581407ee4f812f484">stack_frames</a> ()</td></tr>
-<tr class="memdesc:af7ceab540ef751e581407ee4f812f484"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stack frames in the <a class="el" href="classCLSMImage.html">CLSMImage</a>.  <br /></td></tr>
+<tr class="memdesc:af7ceab540ef751e581407ee4f812f484"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stack frames in the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.  <br /></td></tr>
 <tr class="memitem:aa0e48828083f9c2f125277235b47b445" id="r_aa0e48828083f9c2f125277235b47b445"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0e48828083f9c2f125277235b47b445">CLSMImage</a> (const <a class="el" href="classCLSMImage.html">CLSMImage</a> &amp;p2, bool <a class="el" href="#a57b00691f589186a310f84581980ac3c">fill</a>=false)</td></tr>
-<tr class="memdesc:aa0e48828083f9c2f125277235b47b445"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor for <a class="el" href="classCLSMImage.html">CLSMImage</a>.  <br /></td></tr>
+<tr class="memdesc:aa0e48828083f9c2f125277235b47b445"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor for <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.  <br /></td></tr>
 <tr class="memitem:a14915b9f085d5750104eec1a206f97f6" id="r_a14915b9f085d5750104eec1a206f97f6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14915b9f085d5750104eec1a206f97f6">CLSMImage</a> (std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; tttr_data=nullptr, <a class="el" href="classCLSMSettings.html">CLSMSettings</a> settings=<a class="el" href="classCLSMSettings.html">CLSMSettings</a>(), <a class="el" href="classCLSMImage.html">CLSMImage</a> *source=nullptr, bool <a class="el" href="#a57b00691f589186a310f84581980ac3c">fill</a>=true, std::vector&lt; int &gt; channels=std::vector&lt; int &gt;(), std::vector&lt; std::pair&lt; int, int &gt; &gt; micro_time_ranges=std::vector&lt; std::pair&lt; int, int &gt; &gt;())</td></tr>
-<tr class="memdesc:a14915b9f085d5750104eec1a206f97f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classCLSMImage.html">CLSMImage</a> object from <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data.  <br /></td></tr>
+<tr class="memdesc:a14915b9f085d5750104eec1a206f97f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> object from <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data.  <br /></td></tr>
 <tr class="memitem:adfba589506942021d372671fa42158e9" id="r_adfba589506942021d372671fa42158e9"><td class="memItemLeft" align="right" valign="top"><a id="adfba589506942021d372671fa42158e9" name="adfba589506942021d372671fa42158e9"></a>
 <a class="el" href="classCLSMImage.html">CLSMImage</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="classCLSMImage.html">CLSMImage</a> &amp;other)</td></tr>
 <tr class="memitem:a470915ece9a7ea1aca0d112564cf2901" id="r_a470915ece9a7ea1aca0d112564cf2901"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classCLSMFrame.html">CLSMFrame</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a470915ece9a7ea1aca0d112564cf2901">operator[]</a> (unsigned int i_frame)</td></tr>
-<tr class="memdesc:a470915ece9a7ea1aca0d112564cf2901"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accessor for <a class="el" href="classCLSMFrame.html">CLSMFrame</a> at the specified index in <a class="el" href="classCLSMImage.html">CLSMImage</a>.  <br /></td></tr>
+<tr class="memdesc:a470915ece9a7ea1aca0d112564cf2901"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accessor for <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> at the specified index in <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.  <br /></td></tr>
 <tr class="memitem:aaa47dd5649e4711c89ac4bc09bcd8c4e" id="r_aaa47dd5649e4711c89ac4bc09bcd8c4e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa47dd5649e4711c89ac4bc09bcd8c4e">get_line_duration</a> (int frame=0, int line=0)</td></tr>
 <tr class="memdesc:aaa47dd5649e4711c89ac4bc09bcd8c4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtains the duration of a line (in milliseconds) for a specified frame and line.  <br /></td></tr>
 <tr class="memitem:ab7906086d296f5115a0220d99868d750" id="r_ab7906086d296f5115a0220d99868d750"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7906086d296f5115a0220d99868d750">get_pixel_duration</a> (int frame=0, int line=0)</td></tr>
 <tr class="memdesc:ab7906086d296f5115a0220d99868d750"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtains the duration of a pixel (in milliseconds) for a specified frame and line.  <br /></td></tr>
 <tr class="memitem:a347d9f06c8b3057f337addafb49001e7" id="r_a347d9f06c8b3057f337addafb49001e7"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a347d9f06c8b3057f337addafb49001e7">get_memory_usage_bytes</a> () const</td></tr>
-<tr class="memdesc:a347d9f06c8b3057f337addafb49001e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the total memory usage of the <a class="el" href="classCLSMImage.html">CLSMImage</a> in bytes.  <br /></td></tr>
+<tr class="memdesc:a347d9f06c8b3057f337addafb49001e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the total memory usage of the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> in bytes.  <br /></td></tr>
 <tr class="memitem:a86b45fb97a9471ae2ff52edcc63f163a" id="r_a86b45fb97a9471ae2ff52edcc63f163a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86b45fb97a9471ae2ff52edcc63f163a">get_memory_usage_detailed</a> (size_t *overhead, size_t *indices, size_t *ranges) const</td></tr>
-<tr class="memdesc:a86b45fb97a9471ae2ff52edcc63f163a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get detailed memory usage statistics for the <a class="el" href="classCLSMImage.html">CLSMImage</a>.  <br /></td></tr>
+<tr class="memdesc:a86b45fb97a9471ae2ff52edcc63f163a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get detailed memory usage statistics for the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -269,7 +274,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>compute_channel_layou
 Protected Attributes</h2></td></tr>
 <tr class="memitem:aa79f038dbcea67c750c18a3189251af7" id="r_aa79f038dbcea67c750c18a3189251af7"><td class="memItemLeft" align="right" valign="top"><a id="aa79f038dbcea67c750c18a3189251af7" name="aa79f038dbcea67c750c18a3189251af7"></a>
 size_t&#160;</td><td class="memItemRight" valign="bottom"><b>n_frames</b> = 0</td></tr>
-<tr class="memdesc:aa79f038dbcea67c750c18a3189251af7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of frames in an <a class="el" href="classCLSMImage.html">CLSMImage</a>. <br /></td></tr>
+<tr class="memdesc:aa79f038dbcea67c750c18a3189251af7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of frames in an <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. <br /></td></tr>
 <tr class="memitem:ae20252da2f829eaf726001a7e9a2673a" id="r_ae20252da2f829eaf726001a7e9a2673a"><td class="memItemLeft" align="right" valign="top"><a id="ae20252da2f829eaf726001a7e9a2673a" name="ae20252da2f829eaf726001a7e9a2673a"></a>
 size_t&#160;</td><td class="memItemRight" valign="bottom"><b>n_lines</b> = 0</td></tr>
 <tr class="memdesc:ae20252da2f829eaf726001a7e9a2673a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of lines per frames. <br /></td></tr>
@@ -289,7 +294,11 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMLine</b></td></t
 <tr class="memitem:af61ab9da82abc16d009c7cdbb5cabccd" id="r_af61ab9da82abc16d009c7cdbb5cabccd"><td class="memItemLeft" align="right" valign="top"><a id="af61ab9da82abc16d009c7cdbb5cabccd" name="af61ab9da82abc16d009c7cdbb5cabccd"></a>
 class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>An image of a laser scanning microscope made from <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data: frames of lines of pixels, every pixel with the indices of its photons. </p>
+<p><span class="tt">image = tttrlib.CLSMImage(<a class="el" href="#a5e11cce3f2026c951bbbe27f5286d3d0" title="Pointer to tttr data that used to construct the Image.">tttr</a>, channels=[0, 1])</span> takes the scan settings (markers, pixels per line) from the header of the file, builds frames and lines from the markers and puts the photons of the routing channels into the pixels; without <span class="tt">channels</span> all used channels are taken. <span class="tt">micro_time_ranges=[(start, stop)]</span> keeps the photons with start &lt;= micro time &lt;= stop (micro time channels; both ends belong to the range). <span class="tt">split_by_channel=True</span> makes one block of frames per channel.</p>
+<p>First calls: <span class="tt">image.intensity</span> (counts; frames x lines x pixels), <span class="tt">image.shape</span>, <span class="tt">image.get_mean_lifetime(tttr)</span>, <span class="tt">image.get_phasor(tttr)</span>, <span class="tt">image.get_fluorescence_decay(tttr)</span>. <span class="tt">image[i]</span> is a <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aa0e48828083f9c2f125277235b47b445" name="aa0e48828083f9c2f125277235b47b445"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa0e48828083f9c2f125277235b47b445">&#9670;&#160;</a></span>CLSMImage() <span class="overload">[1/2]</span></h2>
 
@@ -309,11 +318,11 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></
       </table>
 </div><div class="memdoc">
 
-<p>Copy constructor for <a class="el" href="classCLSMImage.html">CLSMImage</a>. </p>
-<p>Constructs a new <a class="el" href="classCLSMImage.html">CLSMImage</a> by copying the content of another <a class="el" href="classCLSMImage.html">CLSMImage</a>.</p>
+<p>Copy constructor for <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. </p>
+<p>Constructs a new <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> by copying the content of another <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">p2</td><td>The <a class="el" href="classCLSMImage.html">CLSMImage</a> object from which the content is copied. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p2</td><td>The <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> object from which the content is copied. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">fill</td><td>If set to true (default is false), the time-tagged time-resolved indices of the pixels are copied. </td></tr>
   </table>
   </dd>
@@ -368,20 +377,20 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></
 </table>
 </div><div class="memdoc">
 
-<p>Constructs a <a class="el" href="classCLSMImage.html">CLSMImage</a> object from <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data. </p>
-<p>Constructs a <a class="el" href="classCLSMImage.html">CLSMImage</a> object from Time-Tagged Time-Resolved (<a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a>) data, using specified markers, settings, and optional source <a class="el" href="classCLSMImage.html">CLSMImage</a>.</p>
+<p>Constructs a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> object from <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data. </p>
+<p>Constructs a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> object from Time-Tagged Time-Resolved (<a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a>) data, using specified markers, settings, and optional source <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">tttr_data</td><td>Pointer to <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object containing the raw data. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td><a class="el" href="classCLSMSettings.html">CLSMSettings</a> object specifying parameters for image construction. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">source</td><td>A <a class="el" href="classCLSMImage.html">CLSMImage</a> object used as a template. All frames and lines are copied, and empty pixels are created. If fill is set to true (default), the content of the pixels is copied. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">fill</td><td>If set to true (default), the lines are filled with pixels containing either the photons of the specified channels or the photons from the source <a class="el" href="classCLSMImage.html">CLSMImage</a> instance. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td><a class="el" href="classCLSMSettings.html" title="The settings that tell a CLSMImage where frames, lines and pixels are in the records of a TTTR object...">CLSMSettings</a> object specifying parameters for image construction. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">source</td><td>A <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> object used as a template. All frames and lines are copied, and empty pixels are created. If fill is set to true (default), the pixels get the photons of the channels and micro time ranges. Without channels and ranges, the content of the pixels is copied. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">fill</td><td>If set to true (default), the lines are filled with pixels containing either the photons of the specified channels or the photons from the source <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> instance. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">channels</td><td>The channel number of the events used to fill the pixels. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">micro_time_ranges</td><td>Vector of pairs specifying the micro time ranges. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="classCLSMSettings.html">CLSMSettings</a> for more details on available settings. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classCLSMSettings.html" title="The settings that tell a CLSMImage where frames, lines and pixels are in the records of a TTTR object...">CLSMSettings</a> for more details on available settings. </dd></dl>
 
 </div>
 </div>
@@ -401,11 +410,11 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></
       </table>
 </div><div class="memdoc">
 
-<p>Append a <a class="el" href="classCLSMFrame.html">CLSMFrame</a> to the CLSM image. </p>
-<p>Appends a <a class="el" href="classCLSMFrame.html">CLSMFrame</a> to the CLSM image.</p>
+<p>Append a <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> to the CLSM image. </p>
+<p>Appends a <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> to the CLSM image.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">frame</td><td>The <a class="el" href="classCLSMFrame.html">CLSMFrame</a> to be appended. </td></tr>
+    <tr><td class="paramname">frame</td><td>The <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> to be appended. </td></tr>
   </table>
   </dd>
 </dl>
@@ -450,7 +459,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></
 </div><div class="memdoc">
 
 <p>Classify every record of a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object as photon or marker kind. </p>
-<p>A record whose event type is RECORD_PHOTON is a photon. A marker is a frame, line-start, line-stop or pixel marker when it matches the corresponding setting the way the frame/line/pixel edge search matches it (routing channel; micro-time bits on channel marker_event_type for CLSM_SP8), and an "other" marker otherwise. Pass the settings of a <a class="el" href="classCLSMImage.html">CLSMImage</a> built on the same data (CLSMImage::get_settings) to classify by the conventions the file header implies.</p>
+<p>A record whose event type is RECORD_PHOTON is a photon. A marker is a frame, line-start, line-stop or pixel marker when it matches the corresponding setting the way the frame/line/pixel edge search matches it (routing channel; micro-time bits on channel marker_event_type for CLSM_SP8), and an "other" marker otherwise. Pass the settings of a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> built on the same data (<a class="el" href="#acd0dfa241edb61d2bdee3a978580e689" title="Gives the scan settings the image was made with.">CLSMImage::get_settings</a>) to classify by the conventions the file header implies.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">output</td><td>Per-record kinds (CLSMRecordKind). </td></tr>
@@ -667,7 +676,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></
 </div><div class="memdoc">
 
 <p>Performs an image correlation spectroscopy analysis via FFTs for a set of frames. </p>
-<p>This function computes the image correlation for a set of frames, either specified by an array or a <a class="el" href="classCLSMImage.html">CLSMImage</a> object. It can compute image cross-correlation and image auto-correlations based on the type of correlation specified by a vector of pairs.</p>
+<p>This function computes the image correlation for a set of frames, either specified by an array or a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> object. It can compute image cross-correlation and image auto-correlations based on the type of correlation specified by a vector of pairs.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[out]</td><td class="paramname">output</td><td>Array that will contain the Image Correlation Spectrscopy analysis (ICS). </td></tr>
@@ -675,7 +684,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></
     <tr><td class="paramdir">[out]</td><td class="paramname">dim2</td><td>Number of lines (line shifts) in the ICS. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">dim3</td><td>Number of pixels (pixel shifts) in the ICS. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">tttr_data</td><td>Pointer to <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object containing the raw data (optional). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">clsm</td><td>Optional pointer to a <a class="el" href="classCLSMImage.html">CLSMImage</a> object. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">clsm</td><td>Optional pointer to a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> object. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">images</td><td>Optional pointer to an image array. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">input_frames</td><td>Number of frames in the image array. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">input_lines</td><td>Number of lines in the image array. </td></tr>
@@ -713,11 +722,11 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></
       </table>
 </div><div class="memdoc">
 
-<p>Copy information from another <a class="el" href="classCLSMImage.html">CLSMImage</a> object. </p>
-<p>Copies the information from another <a class="el" href="classCLSMImage.html">CLSMImage</a> object, including pixel indices, if the <span class="tt"><a class="el" href="#a57b00691f589186a310f84581980ac3c" title="Fills the time-tagged time-resolved (TTTR) indices of the pixels with the indices of the photons that...">fill</a></span> parameter is set to true (default is false).</p>
+<p>Copy information from another <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> object. </p>
+<p>Copies the information from another <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> object, including pixel indices, if the <span class="tt"><a class="el" href="#a57b00691f589186a310f84581980ac3c" title="Fills the time-tagged time-resolved (TTTR) indices of the pixels with the indices of the photons that...">fill</a></span> parameter is set to true (default is false).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">p2</td><td>The <a class="el" href="classCLSMImage.html">CLSMImage</a> object from which information is copied. </td></tr>
+    <tr><td class="paramname">p2</td><td>The <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> object from which information is copied. </td></tr>
     <tr><td class="paramname">fill</td><td>If set to true (default is false), the time-tagged time-resolved indices of the pixels are copied. </td></tr>
   </table>
   </dd>
@@ -764,7 +773,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></
       </table>
 </div><div class="memdoc">
 
-<p>Crop the <a class="el" href="classCLSMImage.html">CLSMImage</a>. </p>
+<p>Crop the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. </p>
 <p>Crop the image by specifying the range of frames, lines, and pixels to keep.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -974,6 +983,40 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></
 
 </div>
 </div>
+<a id="afedb49c58cdda83d9d9f4ed463272e2b" name="afedb49c58cdda83d9d9f4ed463272e2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afedb49c58cdda83d9d9f4ed463272e2b">&#9670;&#160;</a></span>get_channel_frame_count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int CLSMImage::get_channel_frame_count </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ch</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the number of frames of one channel block. </p>
+<p>An image that is split by channel holds one block of frames per channel, in the order of the channels given to the constructor. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ch</td><td>number of the block, counted from 0 (not the routing channel number) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>number of frames of the block; 0 if there is no such block. For an image that is not split: the number of all frames, for every ch </dd></dl>
+
+</div>
+</div>
 <a id="a99b26eda9959f24c98a8a54525bd04c8" name="a99b26eda9959f24c98a8a54525bd04c8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a99b26eda9959f24c98a8a54525bd04c8">&#9670;&#160;</a></span>get_channel_of_frame()</h2>
 
@@ -1042,7 +1085,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></
 </div><div class="memdoc">
 
 <p>Estimate the instrument-response (IRF) offset from the decay rise. </p>
-<p>Returns the position of the maximum (the rise) of the aggregate micro-time decay histogram, converted to a time via microtime_resolution. Subtracting this offset from a mean-arrival-time image yields an IRF-referenced FastLifetime image.</p>
+<p>Returns the position of the rising edge of the micro time histogram of all photons: the first channel after channel 0 that holds at least half of the counts of the fullest channel, times microtime_resolution. Subtracting this offset from a mean-arrival-time image yields an IRF-referenced FastLifetime image.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">tttr_data</td><td><a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> stream (uses the stored one when nullptr). </td></tr>
@@ -1222,7 +1265,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></
     <tr><td class="paramname">dim3</td><td>Number of pixels per line in the correlation image. </td></tr>
     <tr><td class="paramname">dim4</td><td>Number of cascades in the correlation image. </td></tr>
     <tr><td class="paramname">tttr</td><td>Shared pointer to the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object containing the data. </td></tr>
-    <tr><td class="paramname">clsm_other</td><td>Pointer to another <a class="el" href="classCLSMImage.html">CLSMImage</a> object (default is nullptr). </td></tr>
+    <tr><td class="paramname">clsm_other</td><td>Pointer to another <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> object (default is nullptr). </td></tr>
     <tr><td class="paramname">correlation_method</td><td>Method used for correlation computation (default is "default"). </td></tr>
     <tr><td class="paramname">n_bins</td><td>Number of bins used for correlation computation (default is 50). </td></tr>
     <tr><td class="paramname">n_casc</td><td>Number of cascades in the correlation image (default is 1). </td></tr>
@@ -1479,6 +1522,45 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></
 
 </div>
 </div>
+<a id="a5410c9b5dd95dfa2d3a9279308a6dda6" name="a5410c9b5dd95dfa2d3a9279308a6dda6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5410c9b5dd95dfa2d3a9279308a6dda6">&#9670;&#160;</a></span>get_frame_for_channel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classCLSMFrame.html">CLSMFrame</a> * CLSMImage::get_frame_for_channel </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ch</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>frame</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives one frame of one channel block. </p>
+<p>For an image that is not split by channel, ch is not used and frame counts over all frames. The frame belongs to the image. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ch</td><td>number of the channel block, counted from 0 (not the routing channel number) </td></tr>
+    <tr><td class="paramname">frame</td><td>number of the frame in the block, counted from 0; negative numbers do not count from the end </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>; None if ch or frame is out of range </dd></dl>
+
+</div>
+</div>
 <a id="ac60a72b65cc1844168cefcfc7cc7d31c" name="ac60a72b65cc1844168cefcfc7cc7d31c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac60a72b65cc1844168cefcfc7cc7d31c">&#9670;&#160;</a></span>get_frames()</h2>
 
@@ -1502,8 +1584,8 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b></td></
 </table>
 </div><div class="memdoc">
 
-<p>Retrieves the frames stored in the <a class="el" href="classCLSMImage.html">CLSMImage</a>. </p>
-<dl class="section return"><dt>Returns</dt><dd>Vector of <a class="el" href="classCLSMFrame.html">CLSMFrame</a> pointers representing the frames in the <a class="el" href="classCLSMImage.html">CLSMImage</a>. </dd></dl>
+<p>Retrieves the frames stored in the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. </p>
+<dl class="section return"><dt>Returns</dt><dd>Vector of <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> pointers representing the frames in the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. </dd></dl>
 
 </div>
 </div>
@@ -1998,7 +2080,7 @@ template&lt;typename T&gt; </div>
     <tr><td class="paramname">background</td><td>Vector of background values (optional, default is an empty vector). </td></tr>
     <tr><td class="paramname">m0_bg</td><td>The zero moment of the background (optional, default is 0.0). </td></tr>
     <tr><td class="paramname">m1_bg</td><td>The first moment of the background (optional, default is 0.0). </td></tr>
-    <tr><td class="paramname">background_fraction</td><td>Background fraction used for discrimination (default is -1.0, which disables discrimination). </td></tr>
+    <tr><td class="paramname">background_fraction</td><td>Fraction of the photons that is background. It needs <span class="tt">background</span>, a histogram over the laser period, or its moments. (default is -1.0, which disables discrimination). </td></tr>
   </table>
   </dd>
 </dl>
@@ -2092,8 +2174,8 @@ template&lt;typename T&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Get the total memory usage of the <a class="el" href="classCLSMImage.html">CLSMImage</a> in bytes. </p>
-<p>This function calculates the total memory used by the <a class="el" href="classCLSMImage.html">CLSMImage</a>, including:</p><ul>
+<p>Get the total memory usage of the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> in bytes. </p>
+<p>This function calculates the total memory used by the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>, including:</p><ul>
 <li>Frame, line, and pixel container overhead</li>
 <li><a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> indices stored in pixels</li>
 <li>Range markers (start/stop) for frames, lines, and pixels</li>
@@ -2126,7 +2208,7 @@ template&lt;typename T&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Get detailed memory usage statistics for the <a class="el" href="classCLSMImage.html">CLSMImage</a>. </p>
+<p>Get detailed memory usage statistics for the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. </p>
 <p>This function provides a breakdown of memory usage by component:</p><ul>
 <li>overhead: Container and object overhead</li>
 <li>indices: <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> photon indices storage</li>
@@ -2195,9 +2277,9 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Get the number of lines per frame in the <a class="el" href="classCLSMImage.html">CLSMImage</a>. </p>
-<p>This member function returns the number of lines per frame in the <a class="el" href="classCLSMImage.html">CLSMImage</a>.</p>
-<dl class="section return"><dt>Returns</dt><dd>The number of lines per frame in the <a class="el" href="classCLSMImage.html">CLSMImage</a>. </dd></dl>
+<p>Get the number of lines per frame in the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. </p>
+<p>This member function returns the number of lines per frame in the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.</p>
+<dl class="section return"><dt>Returns</dt><dd>The number of lines per frame in the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. </dd></dl>
 
 </div>
 </div>
@@ -2224,9 +2306,9 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Get the number of pixels per line in a frame of the <a class="el" href="classCLSMImage.html">CLSMImage</a>. </p>
-<p>This member function returns the number of pixels per line in a frame of the <a class="el" href="classCLSMImage.html">CLSMImage</a>.</p>
-<dl class="section return"><dt>Returns</dt><dd>The number of pixels per line in a frame of the <a class="el" href="classCLSMImage.html">CLSMImage</a>. </dd></dl>
+<p>Get the number of pixels per line in a frame of the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. </p>
+<p>This member function returns the number of pixels per line in a frame of the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.</p>
+<dl class="section return"><dt>Returns</dt><dd>The number of pixels per line in a frame of the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. </dd></dl>
 
 </div>
 </div>
@@ -2305,9 +2387,10 @@ template&lt;typename T&gt; </div>
     <tr><td class="paramname">dim4</td><td>Returns 2 (first is the g phasor value (cos), second the s phasor (sin)). </td></tr>
     <tr><td class="paramname">tttr_data</td><td>Pointer to a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object. </td></tr>
     <tr><td class="paramname">tttr_irf</td><td>Pointer to a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object representing the Instrument Response Function (IRF) (default is nullptr). </td></tr>
-    <tr><td class="paramname">frequency</td><td>Modulation frequency for phasor computation (default is -1, which means it will be obtained from the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object). </td></tr>
-    <tr><td class="paramname">minimum_number_of_photons</td><td>The minimum number of photons in a micro time (only used if frames are not stacked, default is 2). </td></tr>
-    <tr><td class="paramname">stack_frames</td><td>If true, the frames are stacked (default is false). If stack frames is set to true, the mean arrival time is computed using the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> indices of all pixels (corresponding to the photon-weighted mean arrival time). </td></tr>
+    <tr><td class="paramname">frequency</td><td>Frequency of the phasor in cycles per micro time channel (default is -1: the micro time resolution divided by the macro time resolution of the header). </td></tr>
+    <tr><td class="paramname">minimum_number_of_photons</td><td>A pixel needs more photons than this number, with and without stacked frames (default is 2). </td></tr>
+    <tr><td class="paramname">stack_frames</td><td>If true, the photons of all frames are added and one frame is returned (default is false). </td></tr>
+    <tr><td class="paramname">correct_irf_offset</td><td>If true and tttr_irf is nullptr, the phasor is turned back by the phase of the rising edge of the decay of all photons (get_decay_irf_offset). </td></tr>
   </table>
   </dd>
 </dl>
@@ -2576,7 +2659,7 @@ template&lt;typename T&gt; </div>
     <tr><td class="paramname">dim1</td><td>Number of frames in the output ROI. </td></tr>
     <tr><td class="paramname">dim2</td><td>Number of lines per frame in the output ROI. </td></tr>
     <tr><td class="paramname">dim3</td><td>Number of pixels per line in the output ROI. </td></tr>
-    <tr><td class="paramname">clsm</td><td>Pointer to a <a class="el" href="classCLSMImage.html">CLSMImage</a> object (default is nullptr). </td></tr>
+    <tr><td class="paramname">clsm</td><td>Pointer to a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> object (default is nullptr). </td></tr>
     <tr><td class="paramname">x_range</td><td>Range (selection) of pixels for the ROI. </td></tr>
     <tr><td class="paramname">y_range</td><td>Range (selection) of lines for the ROI. </td></tr>
     <tr><td class="paramname">subtract_average</td><td>If set to "stack," the mean image of the ROIs computed by averaging over all frames is subtracted from each frame, and the mean intensity of all frames and pixels is added to the pixels. If set to "frame," the average of each frame is subtracted from that frame. Default is no correction. </td></tr>
@@ -2596,6 +2679,62 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="acd0dfa241edb61d2bdee3a978580e689" name="acd0dfa241edb61d2bdee3a978580e689"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd0dfa241edb61d2bdee3a978580e689">&#9670;&#160;</a></span>get_settings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classCLSMSettings.html">CLSMSettings</a> * CLSMImage::get_settings </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the scan settings the image was made with. </p>
+<p>They hold the reading routine, the marker numbers of frame start, line start and line stop, the number of pixels per line and the switches given to the constructor, as the image resolved them from the header and the arguments. </p><dl class="section return"><dt>Returns</dt><dd>the <a class="el" href="classCLSMSettings.html" title="The settings that tell a CLSMImage where frames, lines and pixels are in the records of a TTTR object...">CLSMSettings</a> of the image (read only; it belongs to the image) </dd></dl>
+
+</div>
+</div>
+<a id="a21e5466e32962b0c2a97003e22a5618f" name="a21e5466e32962b0c2a97003e22a5618f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21e5466e32962b0c2a97003e22a5618f">&#9670;&#160;</a></span>get_tttr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; CLSMImage::get_tttr </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object that the image keeps. </p>
+<p>It is the object the image was made from, or the one given to <span class="tt"><a class="el" href="#abb6fadef94513903ee08081de4677d69" title="Sets the TTTR object that the image keeps.">set_tttr</a></span>. <span class="tt"><a class="el" href="#a57b00691f589186a310f84581980ac3c" title="Fills the time-tagged time-resolved (TTTR) indices of the pixels with the indices of the photons that...">fill</a></span> and <span class="tt"><a class="el" href="#a96d338cd55273f969c9c77c699c5304c" title="Compute an intensity image directly from a per-event acceptance bitmask on the TTTR stream,...">get_intensity_masked</a></span> use it when they get no <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object. </p><dl class="section return"><dt>Returns</dt><dd>the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object; None if the image has none </dd></dl>
 
 </div>
 </div>
@@ -2646,15 +2785,15 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Get a pointer to a <a class="el" href="classCLSMPixel.html">CLSMPixel</a> object based on a one-dimensional index. </p>
-<p>This member function calculates the three-dimensional coordinates (frame, line, pixel) corresponding to a given one-dimensional index and returns a pointer to the corresponding <a class="el" href="classCLSMPixel.html">CLSMPixel</a> object.</p>
+<p>Get a pointer to a <a class="el" href="classCLSMPixel.html" title="One pixel of a CLSMLine: the sorted list of the indices of its photons in the TTTR data.">CLSMPixel</a> object based on a one-dimensional index. </p>
+<p>This member function calculates the three-dimensional coordinates (frame, line, pixel) corresponding to a given one-dimensional index and returns a pointer to the corresponding <a class="el" href="classCLSMPixel.html" title="One pixel of a CLSMLine: the sorted list of the indices of its photons in the TTTR data.">CLSMPixel</a> object.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">idx</td><td>One-dimensional index to determine the <a class="el" href="classCLSMPixel.html">CLSMPixel</a>. </td></tr>
+    <tr><td class="paramname">idx</td><td>One-dimensional index to determine the <a class="el" href="classCLSMPixel.html" title="One pixel of a CLSMLine: the sorted list of the indices of its photons in the TTTR data.">CLSMPixel</a>. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="classCLSMPixel.html">CLSMPixel</a> object. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="classCLSMPixel.html" title="One pixel of a CLSMLine: the sorted list of the indices of its photons in the TTTR data.">CLSMPixel</a> object. </dd></dl>
 
 </div>
 </div>
@@ -2681,15 +2820,15 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Accessor for <a class="el" href="classCLSMFrame.html">CLSMFrame</a> at the specified index in <a class="el" href="classCLSMImage.html">CLSMImage</a>. </p>
-<p>Returns a pointer to the <a class="el" href="classCLSMFrame.html">CLSMFrame</a> located at the given index in the frames vector.</p>
+<p>Accessor for <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> at the specified index in <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. </p>
+<p>Returns a pointer to the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> located at the given index in the frames vector.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">i_frame</td><td>Index of the desired <a class="el" href="classCLSMFrame.html">CLSMFrame</a>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">i_frame</td><td>Index of the desired <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="classCLSMFrame.html">CLSMFrame</a> at the specified index. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> at the specified index. </dd></dl>
 
 </div>
 </div>
@@ -2712,7 +2851,7 @@ template&lt;typename T&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Rebin a <a class="el" href="classCLSMImage.html">CLSMImage</a>. </p>
+<p>Rebin a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. </p>
 <p>Rebinning redistributes photons and macro times in pixels.</p>
 <p>Note: Rebinning may alter the distribution of photons and macro times in the image.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -2808,6 +2947,39 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
+<a id="abb6fadef94513903ee08081de4677d69" name="abb6fadef94513903ee08081de4677d69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb6fadef94513903ee08081de4677d69">&#9670;&#160;</a></span>set_tttr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void CLSMImage::set_tttr </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object that the image keeps. </p>
+<p>Frames, lines and the photons in the pixels stay as they are; call <span class="tt"><a class="el" href="#a57b00691f589186a310f84581980ac3c" title="Fills the time-tagged time-resolved (TTTR) indices of the pixels with the indices of the photons that...">fill</a></span> to put the photons of the given object into the pixels. The photon indices of the image are only right for data with the same events in the same order. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td><a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object that the image uses from this call on </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="aadb56603dc802a6a4c00f397fb9931cd" name="aadb56603dc802a6a4c00f397fb9931cd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aadb56603dc802a6a4c00f397fb9931cd">&#9670;&#160;</a></span>split_frames_by_channel()</h2>
 
@@ -2869,8 +3041,8 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Stack frames in the <a class="el" href="classCLSMImage.html">CLSMImage</a>. </p>
-<p>This function stacks the frames in the <a class="el" href="classCLSMImage.html">CLSMImage</a> by summing the pixel values of each corresponding pixel in all frames. </p>
+<p>Stack frames in the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. </p>
+<p>This function stacks the frames in the <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> by summing the pixel values of each corresponding pixel in all frames. </p>
 
 </div>
 </div>

@@ -26,6 +26,28 @@ Photon distribution analysis as described in https://pubs.acs.org/doi/abs/10.102
 
 .. GENERATED FROM PYTHON SOURCE LINES 10-231
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_single_molecule_pda_2_001.png
+   :alt: Experimental S1S2, 1D Histograms, Model S1S2
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_single_molecule_pda_2_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    /home/runner/work/tttrlib/tttrlib/examples/single_molecule/plot_single_molecule_pda_2.py:209: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+      ax[1, 0].legend()
+
+
+
+
+
+
+|
+
 .. code-block:: Python
 
     import sys
@@ -249,6 +271,11 @@ Photon distribution analysis as described in https://pubs.acs.org/doi/abs/10.102
     plt.tight_layout()
     plt.show()
 
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.650 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_single_molecule_pda_2.py:

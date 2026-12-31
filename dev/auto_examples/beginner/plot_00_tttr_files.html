@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/beginner/plot_00_tttr_files';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -76,11 +76,12 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="author" title="About these documents" href="../../about.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Basic Example 6: photons and scanner markers in one record stream" href="plot_06_record_kinds.html" />
-    <link rel="prev" title="Beginner Examples for tttrlib" href="index.html" />
+    <link rel="next" title="Basic Example 5: Zeiss LSM 980 CLSM walkthrough" href="plot_05_microscopy.html" />
+    <link rel="prev" title="Basic Example 6: photons and scanner markers in one record stream" href="plot_06_record_kinds.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -461,9 +462,9 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Beginner Examples for tttrlib</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_06_record_kinds.html">Basic Example 6: photons and scanner markers in one record stream</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Basic operations with TTTR files</a></li>
 
-<li class="toctree-l2"><a class="reference internal" href="plot_06_record_kinds.html">Basic Example 6: photons and scanner markers in one record stream</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_05_microscopy.html">Basic Example 5: Zeiss LSM 980 CLSM walkthrough</a></li>
 
 
@@ -475,8 +476,8 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../correlation/index.html">Fluorescence correlation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_estimate_noise.html">Estimating the noise of the correlation curves</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_sliced_correlation.html">Correlation of sliced TTTR objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_estimate_noise.html">Estimating the noise of the correlation curves</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_gated_correlation.html">Micro time gated correlation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_full_correlation.html">Full correlation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation.html">Confocor3 two channel cross-correlation</a></li>
@@ -495,14 +496,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_crop.html">Image cropping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_rebin.html">Image rebinning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_marker.html">Marker in Scanning microscopy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments.html">Mean lifetime images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_transform.html">Image transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flim/plot_mean_lifetime.html">Mean lifetime images</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments_bg.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments.html">Mean lifetime images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_pixel_masks.html">Using Pixel masks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_read_clsm_data.html">Reading of CLSM data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor.html">Phasor analysis of images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor_decay_stack.html">Phasors of a stack of decays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments_bg.html">Mean lifetime images with much background</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_tutorial_python.html">Tutorial: Image construction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_mle_lifetime.html">Lifetime and anisotropy of all pixels</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_export_flim_tiff.html">Exporting FLIM images to TIFF (no ImageJ)</a></li>
@@ -537,28 +537,23 @@
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_2D.html">Make a 2D Histogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_1D.html">Make a 1D Histogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_watershed_marching_squares.html">Region segmentation: watershed and iso-contours</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_image_kernels.html">Image kernels: filter, find, and measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_richardson_lucy_deconvolution.html">Richardson-Lucy deconvolution of an image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_image_kernels.html">Image kernels: filter, find, and measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_benchmark.html">Benchmark of histogram routines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_registry_composition.html">The registry: discover algorithms and compose a pipeline</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../release_highlights/index.html">Release Highlights</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_24_0.html">Release Highlights for tttrlib 0.24</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_20_0.html">Release Highlights for tttrlib 0.23</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../single_molecule/index.html">Single-molecule</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_mcs.html">Intensity traces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_pda_synthetic.html">PDA from a synthetic photon distribution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_variance.html">Burst variance: is a photon ratio constant inside a burst?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstfilter_dynamic_enhanced.html">Changing burst filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_burst_selection.html">Burst selection routines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_lattice_two_state.html">The HMM lattice on a two-state intensity trace</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_minimal.html">Minimal Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_background_rate.html">Estimating the background count rate from inter-photon times</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstfilter_with_selection.html">BurstFilter with TTTRSelection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_minimal.html">Minimal Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_feature_clustering.html">Clustering burst features: k-means and HDBSCAN</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_example_fixed.html">Microtime Range Selection Example (Fixed Version)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_reference_decay_linearization.html">TAC linearization from a reference-dye decay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_variational_bayes.html">Variational Bayes for the photon-stream HMM: posterior and ELBO</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_clsm_superres_esrrf.html">CLSM Super-Resolution (eSRRF) Photon Reassignment Example</a></li>
@@ -568,20 +563,15 @@
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_analysis_json.html">Burst Analysis with JSON Parameter Support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstml_two_state.html">BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_two_cde.html">2CDE: within-burst dynamics without a kinetic model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_clsm_superres_resolution_curve.html">CLSM Super-Resolution (eSRRF) Resolution Curve Demonstration (Unverified Toy Model)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_burst_pipeline.html">A full burst pipeline: simulate, search, select, resolve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_fret_burst_analysis.html">FRET Burst Analysis with BurstFilter Class</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_lifetime_posterior.html">Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstfilter_dynamic_enhanced.html">Enhanced BurstFilter: Dynamic Parameter Changes Example</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_example.html">Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_analysis_with_filter.html">Burst Analysis with BurstFilter Class and Photon Masking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_lifetime_posterior.html">Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_example.html">Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_analysis.html">Photon-by-photon HMM (H2MM) of smFRET dynamics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_distance_refinement.html">Refining distances and kinetics together (3-state)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_bootstrap.html">Error bars on a maximum-likelihood fit, by resampling bursts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_01_burst_analysis.html">Burst Analysis Example with BurstFilter</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_linearization.html">Microtime Linearization</a></li>
 
 
@@ -590,7 +580,6 @@
 
 
 
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_01_burst_analysis.html">Burst Analysis Example with BurstFilter</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_pda_2.html">Photon distribution analysis - 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_state_channels.html">HMM state decoding: faithful distributions and how to store them</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_phasor_diagnostic.html">A phasor check on a converged fit</a></li>
@@ -604,29 +593,23 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tttr/index.html">Working with TTTR objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_transcode.html">TTTR writing / Transcode</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_header.html">TTTR-Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_files.html">Working with TTTR files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_microtime_histogram.html">Micro time histograms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_header.html">TTTR-Header</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_read_benchmark.html">Time to read TTTR files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_write.html">TTTR writing / Modify CLSM files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_pto_bundle_files.html">Bundling a measurement’s files into a .pto</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_file_conversion.html">TTTR file conversion between formats</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_spcqc.html">Becker &amp; Hickl SPC-QC files and conversion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_write_read_roundtrip_simulated.html">Write a simulated photon stream, read it back</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/t2_t3_conversion.html">Convert PicoQuant T2 &lt;-&gt; T3 record modes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_files.html">Working with TTTR files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/compression_example.html">TTTR compression examples</a></li>
 </ul>
 </details></li>
 </ul>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../microtime_linearization_example.html">Microtime linearization with channel-specific LUTs and shifts</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../clsm_memory_usage_example.html">CLSM image memory usage reporting</a></li>
-</ul>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Beginner Examples for tttrlib</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_06_record_kinds.html">Basic Example 6: photons and scanner markers in one record stream</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Basic operations with TTTR files</a></li>
 
-<li class="toctree-l2"><a class="reference internal" href="plot_06_record_kinds.html">Basic Example 6: photons and scanner markers in one record stream</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_05_microscopy.html">Basic Example 5: Zeiss LSM 980 CLSM walkthrough</a></li>
 
 
@@ -638,8 +621,8 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../correlation/index.html">Fluorescence correlation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_estimate_noise.html">Estimating the noise of the correlation curves</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_sliced_correlation.html">Correlation of sliced TTTR objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_estimate_noise.html">Estimating the noise of the correlation curves</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_gated_correlation.html">Micro time gated correlation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_full_correlation.html">Full correlation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation.html">Confocor3 two channel cross-correlation</a></li>
@@ -658,14 +641,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_crop.html">Image cropping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_rebin.html">Image rebinning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_marker.html">Marker in Scanning microscopy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments.html">Mean lifetime images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_transform.html">Image transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flim/plot_mean_lifetime.html">Mean lifetime images</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments_bg.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments.html">Mean lifetime images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_pixel_masks.html">Using Pixel masks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_read_clsm_data.html">Reading of CLSM data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor.html">Phasor analysis of images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor_decay_stack.html">Phasors of a stack of decays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments_bg.html">Mean lifetime images with much background</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_tutorial_python.html">Tutorial: Image construction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_mle_lifetime.html">Lifetime and anisotropy of all pixels</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_export_flim_tiff.html">Exporting FLIM images to TIFF (no ImageJ)</a></li>
@@ -702,7 +684,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../ism/plot_sofism_simulation.html">SOFISM on a sample simulated with tttrlib’s photon simulator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ism/plot_ism_esrrf_comparison.html">ISM, SOFISM and eSRRF side by side on a resolution target</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ism/plot_line_pattern_ism_simulation.html">ISM &amp; eSRRF Rayleigh Resolution Benchmark: 2D Diagonal Line Chirp</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../ism/ism_reconstruction.html">ISM reconstruction of a PTU file</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../microscopy_localization/index.html">Image Localization Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -713,28 +694,23 @@
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_2D.html">Make a 2D Histogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_1D.html">Make a 1D Histogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_watershed_marching_squares.html">Region segmentation: watershed and iso-contours</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_image_kernels.html">Image kernels: filter, find, and measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_richardson_lucy_deconvolution.html">Richardson-Lucy deconvolution of an image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_image_kernels.html">Image kernels: filter, find, and measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_benchmark.html">Benchmark of histogram routines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_registry_composition.html">The registry: discover algorithms and compose a pipeline</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../release_highlights/index.html">Release Highlights</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_24_0.html">Release Highlights for tttrlib 0.24</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_20_0.html">Release Highlights for tttrlib 0.23</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../single_molecule/index.html">Single-molecule</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_mcs.html">Intensity traces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_pda_synthetic.html">PDA from a synthetic photon distribution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_variance.html">Burst variance: is a photon ratio constant inside a burst?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstfilter_dynamic_enhanced.html">Changing burst filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_burst_selection.html">Burst selection routines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_lattice_two_state.html">The HMM lattice on a two-state intensity trace</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_minimal.html">Minimal Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_background_rate.html">Estimating the background count rate from inter-photon times</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstfilter_with_selection.html">BurstFilter with TTTRSelection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_minimal.html">Minimal Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_feature_clustering.html">Clustering burst features: k-means and HDBSCAN</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_example_fixed.html">Microtime Range Selection Example (Fixed Version)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_reference_decay_linearization.html">TAC linearization from a reference-dye decay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_variational_bayes.html">Variational Bayes for the photon-stream HMM: posterior and ELBO</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_clsm_superres_esrrf.html">CLSM Super-Resolution (eSRRF) Photon Reassignment Example</a></li>
@@ -744,20 +720,15 @@
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_analysis_json.html">Burst Analysis with JSON Parameter Support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstml_two_state.html">BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_two_cde.html">2CDE: within-burst dynamics without a kinetic model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_clsm_superres_resolution_curve.html">CLSM Super-Resolution (eSRRF) Resolution Curve Demonstration (Unverified Toy Model)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_burst_pipeline.html">A full burst pipeline: simulate, search, select, resolve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_fret_burst_analysis.html">FRET Burst Analysis with BurstFilter Class</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_lifetime_posterior.html">Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burstfilter_dynamic_enhanced.html">Enhanced BurstFilter: Dynamic Parameter Changes Example</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_example.html">Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_burst_analysis_with_filter.html">Burst Analysis with BurstFilter Class and Photon Masking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_lifetime_posterior.html">Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_selection_example.html">Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_analysis.html">Photon-by-photon HMM (H2MM) of smFRET dynamics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_distance_refinement.html">Refining distances and kinetics together (3-state)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_bootstrap.html">Error bars on a maximum-likelihood fit, by resampling bursts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_01_burst_analysis.html">Burst Analysis Example with BurstFilter</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_microtime_linearization.html">Microtime Linearization</a></li>
 
 
@@ -766,7 +737,6 @@
 
 
 
-<li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_01_burst_analysis.html">Burst Analysis Example with BurstFilter</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_single_molecule_pda_2.html">Photon distribution analysis - 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_state_channels.html">HMM state decoding: faithful distributions and how to store them</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single_molecule/plot_hmm_phasor_diagnostic.html">A phasor check on a converged fit</a></li>
@@ -781,24 +751,20 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../streaming/index.html">Streaming / Real-Time Analysis Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../streaming/plot_streaming_bursts.html">Streaming Burst Detection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../streaming/plot_streaming_flim.html">Streaming FLIM Phasor and Decay</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../streaming/stream_to_many_consumers.html">One photon stream, one file, and live analysis in a single pass</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../streaming/plot_streaming_correlation.html">Streaming FCS Correlation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../streaming/stream_to_any_format.html">Stream a photon measurement into every container that can take one</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tttr/index.html">Working with TTTR objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_transcode.html">TTTR writing / Transcode</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_header.html">TTTR-Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_files.html">Working with TTTR files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_microtime_histogram.html">Micro time histograms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_header.html">TTTR-Header</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_read_benchmark.html">Time to read TTTR files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_write.html">TTTR writing / Modify CLSM files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_pto_bundle_files.html">Bundling a measurement’s files into a .pto</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_file_conversion.html">TTTR file conversion between formats</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_spcqc.html">Becker &amp; Hickl SPC-QC files and conversion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_write_read_roundtrip_simulated.html">Write a simulated photon stream, read it back</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/t2_t3_conversion.html">Convert PicoQuant T2 &lt;-&gt; T3 record modes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_files.html">Working with TTTR files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/compression_example.html">TTTR compression examples</a></li>
 </ul>
 </details></li>
 </ul>
@@ -924,33 +890,54 @@ pip install .</p>
 </dl>
 <p>Note: Replace the file paths with your own data.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="pathlib.Path"><span class="n">Path</span></a><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">tttrlib</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="pathlib.Path"><span class="n">Path</span></a><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">tttrlib</span><span class="w">
 </span><span class="c1"># Make the `examples` package importable when this script is run directly,</span><span class="w">
 </span><span class="c1"># from any working directory.</span><span class="w">
-</span><a class="sphx-glr-backref-module-sys sphx-glr-backref-type-py-data reference external" href="https://docs.python.org/3/library/sys.html#sys.path" title="sys.path"><span class="n">sys</span><span class="o">.</span><span class="n">path</span></a><span class="p">[</span><span class="p">:</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">_p</span><span class="p">)</span> <span class="k">for</span> <span class="n">_p</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="pathlib.Path"><span class="n">Path</span></a><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">parents</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">sys</span><span class="o">.</span><span class="n">path</span></a><span class="p">[</span><span class="p">:</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">_p</span><span class="p">)</span> <span class="k">for</span> <span class="n">_p</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="pathlib.Path"><span class="n">Path</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="vm">__file__</span></a><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">parents</span><span class="w">
 </span>                <span class="k">if</span> <span class="p">(</span><span class="n">_p</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">examples</span><span class="s2">&quot;</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">_example_data.py</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="mi">1</span><span class="p">]</span><span class="w">
 </span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">examples</span><span class="nn">.</span><span class="nn">_example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_data_path</span><span class="w">
 </span><span class="w">
 </span><span class="c1"># Read a TTTR file</span><span class="w">
-</span><span class="n">filename</span> <span class="o">=</span> <span class="n">get_data_path</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">bh/bh_spc132.spc</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">filename</span></a> <span class="o">=</span> <span class="n">get_data_path</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">bh/bh_spc132.spc</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="c1"># Use type inference (recommended):</span><span class="w">
-</span><span class="n">data</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">TTTR</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">data</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">TTTR</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">filename</span></a><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Number of events:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">First 5 macro times:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">macro_times</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">First 5 micro times:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">micro_times</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">First 5 routing channels:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">routing_channels</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Number of events: 183657
+First 5 macro times: [ 56916  92675 341107 371130 405608]
+First 5 micro times: [1440  864  820  801  799]
+First 5 routing channels: [9 8 8 0 0]
+</pre></div>
+</div>
 <section id="slicing-tttr-data">
 <h2>Slicing TTTR data<a class="headerlink" href="#slicing-tttr-data" title="Link to this heading">#</a></h2>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Select the first 100 events</span><span class="w">
 </span><span class="n">first_100</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">100</span><span class="p">]</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">First 100 events, macro times:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">first_100</span><span class="o">.</span><span class="n">macro_times</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>First 100 events, macro times: [  56916   92675  341107  371130  405608  414113  496582  525446  548846
+  549311  582482  609692  674056  703706  824511  856686  940376  999018
+ 1063654 1080832 1153928 1194462 1226929 1227672 1241794 1252347 1300591
+ 1401975 1502423 1624863 1678582 1745977 1758083 1813724 1822885 1880791
+ 1915233 1916101 1920759 1939285 1967987 2002866 2008356 2023536 2032200
+ 2059964 2061663 2096699 2105552 2117348 2136709 2171991 2179425 2264049
+ 2274732 2315715 2335246 2381355 2393744 2399737 2405791 2410939 2415837
+ 2426600 2464535 2570823 2593032 2602529 2661192 2673922 2693131 2749995
+ 2764188 2778713 2822993 2888021 2888853 2935600 2949631 2968107 3017816
+ 3053828 3053865 3066682 3118375 3131145 3200199 3203065 3233762 3258276
+ 3321620 3322027 3364099 3386351 3387002 3429974 3432296 3438080 3445233
+ 3514160]
+</pre></div>
+</div>
 </section>
 <section id="joining-tttr-objects">
 <h2>Joining TTTR objects<a class="headerlink" href="#joining-tttr-objects" title="Link to this heading">#</a></h2>
@@ -963,23 +950,57 @@ pip install .</p>
 </span><span class="n">joined</span> <span class="o">=</span> <span class="n">data</span> <span class="o">+</span> <span class="n">data2</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Joined event count:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">joined</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Joined event count: 183757
+</pre></div>
+</div>
 </section>
 <section id="selecting-by-channel">
 <h2>Selecting by channel<a class="headerlink" href="#selecting-by-channel" title="Link to this heading">#</a></h2>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Select events from channel 0</span><span class="w">
-</span><span class="n">indices_ch0</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get_selection_by_channel</span><span class="p">(</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><span class="n">data_ch0</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">indices_ch0</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">indices_ch0</span></a> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get_selection_by_channel</span><span class="p">(</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">data_ch0</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">indices_ch0</span></a><span class="p">]</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Number of events in channel 0:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data_ch0</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Number of events in channel 0: 56499
+</pre></div>
+</div>
 </section>
 <section id="selecting-by-count-rate">
 <h2>Selecting by count rate<a class="headerlink" href="#selecting-by-count-rate" title="Link to this heading">#</a></h2>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Select events where the local count rate is below a threshold</span><span class="w">
 </span><span class="c1"># We use a window of 1 ms and a maximum of 10 photons per window</span><span class="w">
-</span><span class="n">indices_low_cr</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get_selection_by_count_rate</span><span class="p">(</span><span class="mf">1e-3</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="w">
-</span><span class="n">data_low_cr</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">indices_low_cr</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">indices_low_cr</span></a> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get_selection_by_count_rate</span><span class="p">(</span><span class="mf">1e-3</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="w">
+</span><span class="n">data_low_cr</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">indices_low_cr</span></a><span class="p">]</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Number of events with low count rate:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data_low_cr</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Number of events with low count rate: 136290
+</pre></div>
+</div>
+</section>
+<section id="plotting-the-photons">
+<h2>Plotting the photons<a class="headerlink" href="#plotting-the-photons" title="Link to this heading">#</a></h2>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># The number of photons per 10 ms shows single molecules as peaks. The micro times of all photons</span><span class="w">
+</span><span class="c1"># together are the fluorescence decay.</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">time</span></a> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">macro_times</span> <span class="o">*</span> <span class="n">data</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">macro_time_resolution</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">micro_ns</span></a> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">micro_time_resolution</span> <span class="o">*</span> <span class="mf">1e9</span><span class="w">
+</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax_trace</span><span class="p">,</span> <span class="n">ax_decay</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">counts</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">edges</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.histogram.html#numpy.histogram" title="numpy.histogram"><span class="n">np</span><span class="o">.</span><span class="n">histogram</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">time</span></a><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange" title="numpy.arange"><span class="n">np</span><span class="o">.</span><span class="n">arange</span></a><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">time</span></a><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">ax_trace</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">edges</span></a><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">counts</span></a><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span><span class="w">
+</span><span class="n">ax_trace</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">time (s)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax_trace</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">photons per 10 ms</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.int8" title="numpy.int8"><span class="n">channel</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">data</span><span class="o">.</span><span class="n">used_routing_channels</span></a><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">micro</span></a> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">data</span><span class="o">.</span><span class="n">get_selection_by_channel</span><span class="p">(</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.int8" title="numpy.int8"><span class="n">channel</span></a><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="o">.</span><span class="n">micro_times</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">decay</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.bincount.html#numpy.bincount" title="numpy.bincount"><span class="n">np</span><span class="o">.</span><span class="n">bincount</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">micro</span></a> <span class="o">/</span><span class="o">/</span> <span class="mi">16</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax_decay</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange" title="numpy.arange"><span class="n">np</span><span class="o">.</span><span class="n">arange</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">decay</span><span class="o">.</span><span class="n">size</span></a><span class="p">)</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">micro_ns</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">maximum</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">decay</span></a><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span><span class="w">
+</span>                      <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">channel </span><span class="si">{</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.int8" title="numpy.int8"><span class="n">channel</span></a><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax_decay</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">micro time (ns)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax_decay</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">photons</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax_decay</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_00_tttr_files_001.png" srcset="../../_images/sphx_glr_plot_00_tttr_files_001.png" alt="plot 00 tttr files" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.330 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-beginner-plot-00-tttr-files-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/668291f029c596eefe10ac1f2200bcbc/plot_00_tttr_files.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_00_tttr_files.ipynb</span></code></a></p>
@@ -1006,20 +1027,20 @@ pip install .</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="index.html"
+       href="plot_06_record_kinds.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Beginner Examples for tttrlib</p>
+        <p class="prev-next-title">Basic Example 6: photons and scanner markers in one record stream</p>
       </div>
     </a>
     <a class="right-next"
-       href="plot_06_record_kinds.html"
+       href="plot_05_microscopy.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Basic Example 6: photons and scanner markers in one record stream</p>
+        <p class="prev-next-title">Basic Example 5: Zeiss LSM 980 CLSM walkthrough</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1048,6 +1069,7 @@ pip install .</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#joining-tttr-objects">Joining TTTR objects</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-by-channel">Selecting by channel</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-by-count-rate">Selecting by count rate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-the-photons">Plotting the photons</a></li>
 </ul>
 </li>
 </ul>
@@ -1088,7 +1110,7 @@ pip install .</p>
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1107,6 +1129,11 @@ pip install .</p>
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

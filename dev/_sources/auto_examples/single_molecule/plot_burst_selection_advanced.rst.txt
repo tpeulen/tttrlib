@@ -48,7 +48,94 @@ Key Methods Demonstrated
 - ``scipy.stats.norm`` - Manual Gaussian fitting
 - Advanced burst filtering and gap filling techniques
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-628
+.. GENERATED FROM PYTHON SOURCE LINES 32-625
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_burst_selection_advanced_001.png
+   :alt: Intensity Trace with Detected Bursts, Proximity Ratio vs Total Photons, Proximity Ratio Distribution with Classifications, Burst Count Rate Distribution, Burst Duration Distribution, Photons per Burst Distribution
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_burst_selection_advanced_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    ================================================================================
+    ADVANCED BURST SELECTION ANALYSIS
+    Combining GMM and Manual Gaussian Approaches
+    ================================================================================
+    Loading data from: /home/runner/work/tttrlib/tttrlib/tttr-data/bh/bh_spc132_sm_dna/m000.spc
+    Loaded 174438 photons from m000.spc
+    Acquisition time: 69.24 seconds
+
+    ================================================================================
+    STEP 1: NATIVE BURST DETECTION
+    ================================================================================
+
+    ======================================================================
+    Sliding Window Burst Detection
+    ======================================================================
+    Found 124 bursts using sliding window method
+
+    ======================================================================
+    CUSUM/SPRT Burst Detection
+    ======================================================================
+    Found 110 bursts using CUSUM/SPRT method
+
+    ================================================================================
+    STEP 2: EXTRACTING BURST PROPERTIES
+    ================================================================================
+    Extracted properties for 124 bursts
+       burst_id  start_index  ...  red_count_rate_khz  proximity_ratio
+    0         0         1995  ...            4.859228         0.062500
+    1         1         6382  ...           30.424729         0.514286
+    2         2         6417  ...           31.901453         0.500000
+    3         3         8862  ...           22.151848         0.433333
+    4         4         8989  ...           31.950044         0.353488
+
+    [5 rows x 11 columns]
+
+    ================================================================================
+    STEP 3: GMM CLASSIFICATION
+    ================================================================================
+
+    Applying GMM classification with 3 components...
+    GMM classification completed. Cluster distribution:
+    gmm_cluster
+    0    69
+    1    16
+    2    39
+    Name: count, dtype: int64
+
+    ================================================================================
+    STEP 4: MANUAL GAUSSIAN FITTING
+    ================================================================================
+
+    Performing manual Gaussian fit on proximity_ratio with 3 components...
+
+    ================================================================================
+    STEP 5: VISUALIZATION
+    ================================================================================
+
+    ================================================================================
+    STEP 6: EXPORTING RESULTS
+    ================================================================================
+    Exported burst properties to: /tmp/tmpb6sspsis/burst_analysis_20261231_080636.csv
+    Exported burst properties to: /tmp/tmpb6sspsis/burst_analysis_20261231_080636.json
+    Exported ChiSurf-compatible .bur file to: /tmp/tmpb6sspsis/burst_analysis_20261231_080636.bur
+
+    ================================================================================
+    ANALYSIS COMPLETED SUCCESSFULLY
+    ================================================================================
+
+
+
+
+
+
+|
 
 .. code-block:: Python
 
@@ -67,10 +154,7 @@ Key Methods Demonstrated
     import matplotlib.pyplot as plt
     from matplotlib import cm, colors
     import tttrlib
-    try:
-        from sklearn.mixture import GaussianMixture
-    except ImportError:
-        GaussianMixture = None
+    from sklearn.mixture import GaussianMixture
     from scipy.optimize import least_squares
     from scipy.stats import norm
 
@@ -649,6 +733,11 @@ Key Methods Demonstrated
 
     if __name__ == "__main__":
         main()
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 2.022 seconds)
+
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_burst_selection_advanced.py:
 

@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'burst-analysis';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -83,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -617,7 +618,7 @@ of photons. The burst search finds them.</p>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">/</span> <span class="pre">T</span></code> is the count rate a burst must exceed, here 20 kHz. Set it to a few times the
 background rate and well below the rate of a molecule in the focus. <code class="docutils literal notranslate"><span class="pre">L</span></code> sets the smallest
-burst.</p>
+burst. The exact rule of every search is in <a class="reference internal" href="#burst-what-is-computed"><span class="std std-ref">What the searches compute</span></a>.</p>
 <p>What to do next:</p>
 <ul class="simple">
 <li><p>a table with photon counts, rates and lifetimes per detector: <a class="reference internal" href="burst-pipeline.html"><span class="doc">Burst tables: the pipeline and the photon-wise fit</span></a></p></li>
@@ -772,14 +773,43 @@ the case here. Li &amp; Ma (1983), <em>ApJ</em> <strong>272</strong>, 317, eq. 1
 </tbody>
 </table>
 </div>
-<p>With the default <code class="docutils literal notranslate"><span class="pre">delta</span></code>, the choice matters more for <code class="docutils literal notranslate"><span class="pre">maxtree</span></code> than it used
-to: Li &amp; Ma reaches purity 0.994 against the Gaussian form’s 0.964 on the
-simulated benchmark, for about 0.02 less completeness.</p>
+<p>With the default <code class="docutils literal notranslate"><span class="pre">delta</span></code> the choice matters for <code class="docutils literal notranslate"><span class="pre">maxtree</span></code>: Li &amp; Ma reaches
+purity 0.994 against the Gaussian form’s 0.964 on the simulated benchmark, for
+about 0.02 less completeness.</p>
+<p>With <span class="math notranslate nohighlight">\(k\)</span> photons in the candidate and <span class="math notranslate nohighlight">\(\mu\)</span> photons expected from the
+background in the same time, the three statistics are:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">0</span></code>: <span class="math notranslate nohighlight">\(S = (k - \mu) / \sqrt{\mu}\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span></code>: the probability <span class="math notranslate nohighlight">\(p = \sum_{j \ge k} e^{-\mu} \mu^j / j!\)</span> of
+<span class="math notranslate nohighlight">\(k\)</span> or more background photons, given as the <span class="math notranslate nohighlight">\(S\)</span> of a normal
+distribution with the same one-sided tail, <span class="math notranslate nohighlight">\(p = \tfrac{1}{2}\,
+\mathrm{erfc}(S / \sqrt{2})\)</span>. For <span class="math notranslate nohighlight">\(k \le \mu\)</span> it is the value of <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">2</span></code>: equation 17 of Li &amp; Ma (1983),</p>
+<div class="math notranslate nohighlight">
+\[S = \sqrt{2} \left\{ N_\mathrm{on} \ln\left[ \frac{1 + \alpha}{\alpha}
+    \frac{N_\mathrm{on}}{N_\mathrm{on} + N_\mathrm{off}} \right]
+    + N_\mathrm{off} \ln\left[ (1 + \alpha)
+    \frac{N_\mathrm{off}}{N_\mathrm{on} + N_\mathrm{off}} \right] \right\}^{1/2} ,\]</div>
+<p>with <span class="math notranslate nohighlight">\(N_\mathrm{on} = k\)</span>, the <span class="math notranslate nohighlight">\(N_\mathrm{off}\)</span> background photons of a
+time <span class="math notranslate nohighlight">\(t_\mathrm{off}\)</span> (s) and <span class="math notranslate nohighlight">\(\alpha = t_\mathrm{on} / t_\mathrm{off}\)</span>,
+where <span class="math notranslate nohighlight">\(t_\mathrm{on}\)</span> is the duration of the candidate (s). <span class="math notranslate nohighlight">\(S\)</span> is
+negative when <span class="math notranslate nohighlight">\(N_\mathrm{on} &lt; \alpha N_\mathrm{off}\)</span>. <code class="docutils literal notranslate"><span class="pre">bayesian_blocks</span></code>
+counts <span class="math notranslate nohighlight">\(N_\mathrm{off}\)</span> and <span class="math notranslate nohighlight">\(t_\mathrm{off}\)</span> in the two blocks that
+flank the region. <code class="docutils literal notranslate"><span class="pre">maxtree</span></code> has no counted background: it sets
+<span class="math notranslate nohighlight">\(t_\mathrm{off}\)</span> to <code class="docutils literal notranslate"><span class="pre">background_window</span></code> (or to <code class="docutils literal notranslate"><span class="pre">background_off_ratio</span></code>
+times <span class="math notranslate nohighlight">\(t_\mathrm{on}\)</span> when that is set) and <span class="math notranslate nohighlight">\(N_\mathrm{off}\)</span> to the
+background rate times <span class="math notranslate nohighlight">\(t_\mathrm{off}\)</span>.</p>
+</li>
+</ul>
 <p>Both searches also accept <code class="docutils literal notranslate"><span class="pre">max_false_alarm_rate</span></code>, which replaces the sigma
 threshold with a post-trials one expressed in expected spurious bursts per
 second. Unlike a bare sigma, one such setting means the same thing on a 10 s and
 a 1 h acquisition. The trials correction is approximate — verify it against a
 background-only measurement before relying on the absolute number.</p>
+<p>For a rate <span class="math notranslate nohighlight">\(f\)</span> (1/s), a measurement of <span class="math notranslate nohighlight">\(T_\mathrm{acq}\)</span> (s) and
+<span class="math notranslate nohighlight">\(N\)</span> photons the threshold is the <span class="math notranslate nohighlight">\(S\)</span> with the tail probability
+<span class="math notranslate nohighlight">\(p = f \, T_\mathrm{acq} \, m / N\)</span>: the stream counts as <span class="math notranslate nohighlight">\(N / m\)</span>
+independent trials.</p>
 </section>
 <section id="cost">
 <h3>Cost<a class="headerlink" href="#cost" title="Link to this heading">#</a></h3>
@@ -842,6 +872,233 @@ on so much background that, once regions are padded and merged, the segmentation
 covers essentially the whole stream and the trigger stops filtering anything.</p>
 </section>
 </section>
+<section id="what-the-searches-compute">
+<span id="burst-what-is-computed"></span><h2>What the searches compute<a class="headerlink" href="#what-the-searches-compute" title="Link to this heading">#</a></h2>
+<p><span class="math notranslate nohighlight">\(t_i\)</span> is the macro time of photon <span class="math notranslate nohighlight">\(i\)</span> (clock ticks) and <span class="math notranslate nohighlight">\(\delta\)</span> the
+macro-time resolution (s). Every search returns pairs <code class="docutils literal notranslate"><span class="pre">[first,</span> <span class="pre">last]</span></code> of photon
+indices, both inclusive.</p>
+<p><code class="docutils literal notranslate"><span class="pre">burst_search(L,</span> <span class="pre">m,</span> <span class="pre">T,</span> <span class="pre">mode,</span> <span class="pre">alpha,</span> <span class="pre">beta)</span></code> has five numbers for all searches, so each
+search reads them in its own way. <code class="docutils literal notranslate"><span class="pre">burst_search_by_name</span></code> and the methods
+<code class="docutils literal notranslate"><span class="pre">burst_search_&lt;mode&gt;</span></code> take every parameter by its name, and
+<code class="docutils literal notranslate"><span class="pre">burst_search_defaults(mode)</span></code> returns the defaults.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 78.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></th>
+<th class="head"><p>What <code class="docutils literal notranslate"><span class="pre">burst_search</span></code> passes on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sliding_window</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">L</span></code>, <code class="docutils literal notranslate"><span class="pre">m</span></code>, <code class="docutils literal notranslate"><span class="pre">T</span></code> (s)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lee</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">L</span></code>, <code class="docutils literal notranslate"><span class="pre">m</span></code>, <code class="docutils literal notranslate"><span class="pre">T</span></code> as <code class="docutils literal notranslate"><span class="pre">threshold</span></code> (s), <code class="docutils literal notranslate"><span class="pre">alpha</span></code> as <code class="docutils literal notranslate"><span class="pre">s0</span></code> (s), <code class="docutils literal notranslate"><span class="pre">beta</span></code> as
+<code class="docutils literal notranslate"><span class="pre">plus_minus</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cusum_sprt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">L</span></code> as <code class="docutils literal notranslate"><span class="pre">min_photons</span></code>, <code class="docutils literal notranslate"><span class="pre">m</span></code> as <code class="docutils literal notranslate"><span class="pre">background_cps</span></code> (Hz), <code class="docutils literal notranslate"><span class="pre">T</span></code> as
+<code class="docutils literal notranslate"><span class="pre">signal_to_background_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kalman</span></code>, <code class="docutils literal notranslate"><span class="pre">bocpd</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">L</span></code>, and <code class="docutils literal notranslate"><span class="pre">T</span></code> as the bin width <code class="docutils literal notranslate"><span class="pre">dt</span></code> (s) when it is positive</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">maxtree</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">L</span></code>, <code class="docutils literal notranslate"><span class="pre">m</span></code>, and <code class="docutils literal notranslate"><span class="pre">T</span></code> as <code class="docutils literal notranslate"><span class="pre">background_window</span></code> (s) when it is positive</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bayesian_blocks</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">L</span></code>, <code class="docutils literal notranslate"><span class="pre">m</span></code>, and <code class="docutils literal notranslate"><span class="pre">T</span></code> as <code class="docutils literal notranslate"><span class="pre">p0</span></code> when it is positive</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coincident</span></code></p></td>
+<td><p>Raises an error: call <code class="docutils literal notranslate"><span class="pre">burst_search_coincident</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Where <code class="docutils literal notranslate"><span class="pre">T</span></code> is not positive, and for every parameter that <code class="docutils literal notranslate"><span class="pre">burst_search</span></code> cannot pass,
+the default holds. A <code class="docutils literal notranslate"><span class="pre">mode</span></code> that is not in the list runs <code class="docutils literal notranslate"><span class="pre">sliding_window</span></code>.</p>
+<section id="sliding-window">
+<h3><code class="docutils literal notranslate"><span class="pre">sliding_window</span></code><a class="headerlink" href="#sliding-window" title="Link to this heading">#</a></h3>
+<p>Window <span class="math notranslate nohighlight">\(i\)</span> is the <span class="math notranslate nohighlight">\(m\)</span> photons <span class="math notranslate nohighlight">\(i \ldots i + m - 1\)</span>. It fires when</p>
+<div class="math notranslate nohighlight">
+\[t_{i+m-1} - t_i \le \lfloor T / \delta \rfloor .\]</div>
+<p>A run of firing windows <span class="math notranslate nohighlight">\(a \ldots b\)</span> gives the burst <code class="docutils literal notranslate"><span class="pre">[a,</span> <span class="pre">b</span> <span class="pre">+</span> <span class="pre">m</span> <span class="pre">-</span> <span class="pre">1]</span></code>. It is kept
+when it has at least <span class="math notranslate nohighlight">\(L\)</span> photons.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">t</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">macro_times</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">m</span><span class="p">,</span> <span class="n">L</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span>
+<span class="n">ticks</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">0.5e-3</span> <span class="o">/</span> <span class="n">data</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">macro_time_resolution</span><span class="p">)</span>
+<span class="n">fires</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">-</span> <span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">ticks</span>        <span class="c1"># window i: photons i .. i+m-1</span>
+<span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(([</span><span class="mi">0</span><span class="p">],</span> <span class="n">fires</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">]))))</span>
+<span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">edges</span><span class="p">[</span><span class="mi">0</span><span class="p">::</span><span class="mi">2</span><span class="p">],</span> <span class="n">edges</span><span class="p">[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">1</span>     <span class="c1"># runs of firing windows</span>
+<span class="n">keep</span> <span class="o">=</span> <span class="n">last</span> <span class="o">-</span> <span class="n">first</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&gt;=</span> <span class="n">L</span>
+<span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">first</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span> <span class="n">last</span><span class="p">[</span><span class="n">keep</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">bursts</span><span class="p">))</span>    <span class="c1"># True</span>
+</pre></div>
+</div>
+<p>The <span class="math notranslate nohighlight">\(m\)</span> photons of a window have <span class="math notranslate nohighlight">\(m - 1\)</span> gaps. So between the first and the
+last photon of a firing window the mean rate is at least <span class="math notranslate nohighlight">\((m - 1) / T\)</span>, 18 kHz
+in the example. <span class="math notranslate nohighlight">\(m / T\)</span> counts <span class="math notranslate nohighlight">\(m\)</span> photons in the time <span class="math notranslate nohighlight">\(T\)</span>.</p>
+<p>This is the search of Eggeling et al. (1998) and Fries et al. (1998) in the form of
+FRETBursts (Ingargiola et al. 2016): <span class="math notranslate nohighlight">\(m\)</span> consecutive photons within <span class="math notranslate nohighlight">\(T\)</span>, the
+threshold named <span class="math notranslate nohighlight">\(m / T\)</span>, and bursts below <span class="math notranslate nohighlight">\(L\)</span> photons discarded. Bursts are
+not fused. When one window between two firing windows fails, two bursts follow each
+other and share up to <span class="math notranslate nohighlight">\(m - 2\)</span> photons; 15 pairs of the 142 bursts of the example
+do. <code class="docutils literal notranslate"><span class="pre">BurstFilter.merge_bursts</span></code> joins them.</p>
+</section>
+<section id="lee">
+<h3><code class="docutils literal notranslate"><span class="pre">lee</span></code><a class="headerlink" href="#lee" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(\Delta_i = (t_{i+1} - t_i)\,\delta\)</span> is the time between the photons <span class="math notranslate nohighlight">\(i\)</span> and
+<span class="math notranslate nohighlight">\(i + 1\)</span> (s). <span class="math notranslate nohighlight">\(\mu_i\)</span> and <span class="math notranslate nohighlight">\(\sigma_i^2\)</span> are the mean and the variance of
+the <span class="math notranslate nohighlight">\(2m + 1\)</span> values <span class="math notranslate nohighlight">\(\Delta_{i-m} \ldots \Delta_{i+m}\)</span>; beyond the ends of the
+stream the first or the last value is repeated. The filter of Lee (1980) gives</p>
+<div class="math notranslate nohighlight">
+\[f_i = \mu_i + \frac{\sigma_i^2}{\sigma_i^2 + s_0^2} \, (\Delta_i - \mu_i) .\]</div>
+<p>A run <span class="math notranslate nohighlight">\(f_a \ldots f_{b-1}\)</span> below <code class="docutils literal notranslate"><span class="pre">threshold</span></code> (s) is the photons <span class="math notranslate nohighlight">\(a \ldots b\)</span>.
+It is kept when it has at least <span class="math notranslate nohighlight">\(L\)</span> photons. With <span class="math notranslate nohighlight">\(p\)</span> = <code class="docutils literal notranslate"><span class="pre">plus_minus</span></code> the
+search returns <code class="docutils literal notranslate"><span class="pre">[a</span> <span class="pre">-</span> <span class="pre">p,</span> <span class="pre">b</span> <span class="pre">+</span> <span class="pre">p]</span></code>, limited to the stream.</p>
+</section>
+<section id="cusum-sprt">
+<h3><code class="docutils literal notranslate"><span class="pre">cusum_sprt</span></code><a class="headerlink" href="#cusum-sprt" title="Link to this heading">#</a></h3>
+<p>Two rates are compared: the background <span class="math notranslate nohighlight">\(I_B\)</span> (<code class="docutils literal notranslate"><span class="pre">background_cps</span></code>, Hz) and the burst
+<span class="math notranslate nohighlight">\(I_1 = \rho\, I_B\)</span>, with <span class="math notranslate nohighlight">\(\rho\)</span> = <code class="docutils literal notranslate"><span class="pre">signal_to_background_ratio</span></code>. With
+<code class="docutils literal notranslate"><span class="pre">background_cps=0</span></code> <span class="math notranslate nohighlight">\(I_B\)</span> is the median rate of consecutive groups of 100 photons.
+With <code class="docutils literal notranslate"><span class="pre">signal_to_background_ratio=0</span></code> the burst rate is <span class="math notranslate nohighlight">\(I_1 = I_0 / e^2 + I_B\)</span>,
+where <span class="math notranslate nohighlight">\(I_0\)</span> is the highest rate of consecutive groups of 30 photons.
+<span class="math notranslate nohighlight">\(\Delta_j\)</span> is the time before photon <span class="math notranslate nohighlight">\(j\)</span> (s).</p>
+<p>A burst starts where the cumulative sum of Page (1954) reaches <span class="math notranslate nohighlight">\(h\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[S_j = \max\left(0,\; S_{j-1} + \ln\frac{I_1}{I_B} - (I_1 - I_B)\,\Delta_j\right) \ge h,
+\qquad
+h = -\ln\left[\frac{\alpha}{3}\,\frac{\ln(1/\alpha)}{(D + 1)^2}\right],
+\quad D = \ln\frac{I_1}{I_B} - \frac{I_1 - I_B}{I_1} .\]</div>
+<p>From there the sequential test of Wald (1945) adds up the times of <span class="math notranslate nohighlight">\(n\)</span> photons.
+It decides for the burst, and starts again, when</p>
+<div class="math notranslate nohighlight">
+\[\sum \Delta_j \le \frac{n \ln(I_1 / I_B) - \ln A}{I_1 - I_B},
+\qquad A = \frac{1 - \beta}{\alpha},\]</div>
+<p>and for the background when</p>
+<div class="math notranslate nohighlight">
+\[\sum \Delta_j &gt; \frac{n \ln(I_1 / I_B) - \ln B}{I_1 - I_B},
+\qquad B = \frac{\beta}{1 - \alpha} .\]</div>
+<p><span class="math notranslate nohighlight">\(\alpha\)</span> is the probability to take background for a burst and <span class="math notranslate nohighlight">\(\beta\)</span> the
+probability to take a burst for background. After the decision for the background the
+cumulative sum runs on to the start of the next burst. The end of the burst is where a
+cumulative sum that runs backwards from <span class="math notranslate nohighlight">\(\mathrm{round}(\ln(1/\alpha) / D)\)</span> photons
+before that start reaches <span class="math notranslate nohighlight">\(h\)</span>. The burst is kept when it has at least
+<code class="docutils literal notranslate"><span class="pre">min_photons</span></code> photons.</p>
+<p>The last burst has no next one: there the sum runs backwards from the last photon of the
+stream. The method follows Zhang &amp; Yang (2005).</p>
+</section>
+<section id="kalman">
+<h3><code class="docutils literal notranslate"><span class="pre">kalman</span></code><a class="headerlink" href="#kalman" title="Link to this heading">#</a></h3>
+<p>The photons are counted in bins of the width <code class="docutils literal notranslate"><span class="pre">dt</span></code> (s), <span class="math notranslate nohighlight">\(c_b\)</span> in bin <span class="math notranslate nohighlight">\(b\)</span>.
+The filter of Kalman (1960) follows the count rate <span class="math notranslate nohighlight">\(x\)</span> (Hz) and its variance
+<span class="math notranslate nohighlight">\(P\)</span> (Hz²). For every bin:</p>
+<div class="math notranslate nohighlight">
+\[P^- = P + q, \qquad \nu = \frac{c_b}{dt} - x, \qquad
+S = P^- + r_\mathrm{scale}\,\frac{x}{dt}, \qquad z_b = \frac{|\nu|}{\sqrt{S}},\]</div>
+<div class="math notranslate nohighlight">
+\[K = \frac{P^-}{S}, \qquad x \leftarrow x + K \nu, \qquad P \leftarrow (1 - K)\,P^- .\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">q</span></code> (Hz²) is the variance that the rate may gain from one bin to the next.
+<span class="math notranslate nohighlight">\(x / dt\)</span> is the variance of <span class="math notranslate nohighlight">\(c_b / dt\)</span> for a Poisson count, so
+<code class="docutils literal notranslate"><span class="pre">r_scale=1</span></code> is shot noise. The filter starts with <span class="math notranslate nohighlight">\(x = 0\)</span> and
+<span class="math notranslate nohighlight">\(P = 10^6\)</span> Hz². Bins with <span class="math notranslate nohighlight">\(z_b\)</span> above <code class="docutils literal notranslate"><span class="pre">z_thresh</span></code> are marked, for a rise
+and for a drop of the rate. At least <code class="docutils literal notranslate"><span class="pre">min_len</span></code> marked bins in a row count, and rows
+with at most <code class="docutils literal notranslate"><span class="pre">merge_gap</span></code> bins between them are joined. The burst is all photons of
+these bins, kept when it has at least <span class="math notranslate nohighlight">\(L\)</span> photons. With <code class="docutils literal notranslate"><span class="pre">per_channel=True</span></code> and
+up to 8 detectors <span class="math notranslate nohighlight">\(x\)</span> is a vector with one rate per detector, and
+<span class="math notranslate nohighlight">\(z_b^2 = \nu^\mathsf{T} S^{-1} \nu\)</span>.</p>
+<p>Choose <code class="docutils literal notranslate"><span class="pre">dt</span></code> so that a bin of background holds several photons. The example file has
+2.5 kHz. With the defaults (<code class="docutils literal notranslate"><span class="pre">dt</span></code> 0.1 ms, <code class="docutils literal notranslate"><span class="pre">r_scale</span></code> 0.1) a bin with one photon
+already has <span class="math notranslate nohighlight">\(z_b\)</span> near 10; the search then returns 625 bursts with 33 % of all
+photons and a median rate of 2.5 kHz, which is the background. With <code class="docutils literal notranslate"><span class="pre">dt=1e-3</span></code> and
+<code class="docutils literal notranslate"><span class="pre">r_scale=1</span></code> it returns 252 bursts with a median rate of 12 kHz.</p>
+</section>
+<section id="bocpd">
+<h3><code class="docutils literal notranslate"><span class="pre">bocpd</span></code><a class="headerlink" href="#bocpd" title="Link to this heading">#</a></h3>
+<p>The photons are counted in bins of the width <code class="docutils literal notranslate"><span class="pre">dt</span></code> (s). For every run length
+<span class="math notranslate nohighlight">\(r\)</span>, the number of bins since the last change of the rate, the rate has a Gamma
+distribution with the parameters <span class="math notranslate nohighlight">\(a_r\)</span> and <span class="math notranslate nohighlight">\(b_r\)</span>. A run starts with
+<span class="math notranslate nohighlight">\(a\)</span> = <code class="docutils literal notranslate"><span class="pre">prior_count</span></code> and <span class="math notranslate nohighlight">\(b\)</span> = <code class="docutils literal notranslate"><span class="pre">prior_duration</span></code> (bins); every bin adds
+its count <span class="math notranslate nohighlight">\(c\)</span> to <span class="math notranslate nohighlight">\(a\)</span> and 1 to <span class="math notranslate nohighlight">\(b\)</span>. The probabilities <span class="math notranslate nohighlight">\(R(r)\)</span> of
+the run lengths follow Adams &amp; MacKay (2007), with <span class="math notranslate nohighlight">\(H\)</span> = <code class="docutils literal notranslate"><span class="pre">changepoint_prob</span></code>:</p>
+<div class="math notranslate nohighlight">
+\[R(r + 1) \propto R_\mathrm{prev}(r)\,\pi_r\,(1 - H), \qquad
+R(0) \propto H \sum_r R_\mathrm{prev}(r)\,\pi_r, \qquad
+\pi_r = \frac{\lambda_r^{c}\, e^{-\lambda_r}}{c!}, \quad \lambda_r = \frac{a_r}{b_r} .\]</div>
+<p>A bin is a changepoint when <span class="math notranslate nohighlight">\(r = 0\)</span> is the most probable run length. Three things
+differ from the paper. <span class="math notranslate nohighlight">\(\pi_r\)</span> is the Poisson probability at the mean rate, where
+the paper integrates over the rate. Run lengths above <code class="docutils literal notranslate"><span class="pre">max_run</span></code> are dropped. And the
+paper gives <span class="math notranslate nohighlight">\(R(r)\)</span> but no rule for a changepoint.</p>
+<p>The search returns every stretch between two changepoints that has at least <span class="math notranslate nohighlight">\(L\)</span>
+photons. These are stretches of constant rate, of background as well as of bursts: in
+the example file the defaults return 1345 stretches with 69 % of all photons and a
+median rate of 2.5 kHz. Select the bursts among them by their count rate.</p>
+</section>
+<section id="maxtree">
+<h3><code class="docutils literal notranslate"><span class="pre">maxtree</span></code><a class="headerlink" href="#maxtree" title="Link to this heading">#</a></h3>
+<p>The rate signal is <span class="math notranslate nohighlight">\(s_j = \log_2[(m - 1) / \Delta_j]\)</span> with
+<span class="math notranslate nohighlight">\(\Delta_j = (t_{j+m-1} - t_j)\,\delta\)</span> (s), placed at photon
+<span class="math notranslate nohighlight">\(j + \lfloor (m - 1)/2 \rfloor\)</span>. The baseline is the running minimum of <span class="math notranslate nohighlight">\(s\)</span>
+over <code class="docutils literal notranslate"><span class="pre">background_window</span></code> (s) followed by the running maximum over the same window
+(Sternberg 1983). The search works on the difference, the base-2 logarithm of rate
+over background, in <code class="docutils literal notranslate"><span class="pre">n_levels</span></code> steps. A node of the max-tree (Salembier et al. 1998)
+is a row of photons whose signal is at or above one level. A node with <span class="math notranslate nohighlight">\(n\)</span>
+photons at the level <span class="math notranslate nohighlight">\(\ell\)</span> is a candidate when</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(n \ge L\)</span>,</p></li>
+<li><p><span class="math notranslate nohighlight">\(2^\ell\)</span>, its rate over the baseline, is at least <code class="docutils literal notranslate"><span class="pre">min_contrast</span></code>,</p></li>
+<li><p>its statistic <span class="math notranslate nohighlight">\(S\)</span> for <span class="math notranslate nohighlight">\(k = n\)</span> and <span class="math notranslate nohighlight">\(\mu\)</span> = background rate times
+duration is at least <code class="docutils literal notranslate"><span class="pre">min_significance</span></code>. The background rate is the baseline,
+raised by one factor for the whole stream so that its median is the median rate,</p></li>
+<li><p>its variation <span class="math notranslate nohighlight">\(q = (n' - n) / n\)</span> is at most <code class="docutils literal notranslate"><span class="pre">max_variation</span></code>, where
+<span class="math notranslate nohighlight">\(n'\)</span> is the size of the node that encloses it <code class="docutils literal notranslate"><span class="pre">delta</span></code> below <span class="math notranslate nohighlight">\(\ell\)</span>.</p></li>
+</ul>
+<p>Candidates are taken from the smallest <span class="math notranslate nohighlight">\(q\)</span> on, and a candidate that overlaps an
+accepted one is dropped. <span class="math notranslate nohighlight">\(q\)</span> follows the stability of Matas et al. (2004), here
+as the growth towards lower levels only and with a fixed limit.</p>
+</section>
+<section id="bayesian-blocks">
+<h3><code class="docutils literal notranslate"><span class="pre">bayesian_blocks</span></code><a class="headerlink" href="#bayesian-blocks" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>The background rate <span class="math notranslate nohighlight">\(r_B\)</span> (Hz) is the median rate of consecutive groups of
+100 photons.</p></li>
+<li><p>A sliding window marks <span class="math notranslate nohighlight">\(m\)</span> photons within <span class="math notranslate nohighlight">\(m / (c\, r_B)\)</span> seconds, with
+<span class="math notranslate nohighlight">\(c\)</span> = <code class="docutils literal notranslate"><span class="pre">trigger_contrast</span></code>. Each marked run gets <code class="docutils literal notranslate"><span class="pre">pad_photons</span></code> photons more
+on both sides, and runs that touch are joined. A region with more than
+<code class="docutils literal notranslate"><span class="pre">max_region_photons</span></code> photons is split at a wide gap.</p></li>
+<li><p>Each of these regions, with <span class="math notranslate nohighlight">\(n\)</span> photons, is cut into the blocks that maximise
+the fitness of Scargle et al. (2013, equations 19 and 21),</p>
+<div class="math notranslate nohighlight">
+\[\sum_k \left[ N_k \ln\frac{N_k}{T_k} - 4 + \ln\left(73.53\; p_0\; n^{-0.478}\right) \right] ,\]</div>
+<p>where block <span class="math notranslate nohighlight">\(k\)</span> has <span class="math notranslate nohighlight">\(N_k\)</span> photons and the length <span class="math notranslate nohighlight">\(T_k\)</span>. The
+length of a block is the sum of the intervals of its photons, and the interval of
+a photon reaches half way to each neighbour. The pruning of Killick et al. (2012)
+keeps the search fast and exact.</p>
+</li>
+<li><p>The first and the last block of a region give the local background. A block
+between them with <span class="math notranslate nohighlight">\(k\)</span> photons is tested against it with the statistic
+<span class="math notranslate nohighlight">\(S\)</span> and kept at <code class="docutils literal notranslate"><span class="pre">min_significance</span></code> or above. Kept blocks that touch are
+joined, and the burst is returned when it has at least <span class="math notranslate nohighlight">\(L\)</span> photons. A region
+with fewer than three blocks gives no burst.</p></li>
+</ol>
+</section>
+<section id="coincident">
+<h3><code class="docutils literal notranslate"><span class="pre">coincident</span></code><a class="headerlink" href="#coincident" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">burst_search_coincident(channel_groups,</span> <span class="pre">algorithm,</span> <span class="pre">min_groups,</span> <span class="pre">L,</span> <span class="pre">parameters)</span></code> runs
+the search <code class="docutils literal notranslate"><span class="pre">algorithm</span></code> on the photons of each group of detectors. A burst found in
+one group marks all photons of the whole stream between its first and its last photon.
+Photons with at least <code class="docutils literal notranslate"><span class="pre">min_groups</span></code> marks are coincident (<code class="docutils literal notranslate"><span class="pre">min_groups=0</span></code>: as many
+marks as there are groups with photons). Rows of coincident photons with at least
+<span class="math notranslate nohighlight">\(L\)</span> photons are returned. With two groups this is the dual-channel burst search
+of Nir et al. (2006). A group gives a photon one mark, also where two of its bursts
+overlap.</p>
+</section>
+</section>
 <section id="filter-and-merge">
 <h2>Filter and merge<a class="headerlink" href="#filter-and-merge" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">BurstFilter</span></code> keeps the photon stream and its bursts together:</p>
@@ -872,7 +1129,7 @@ means that the threshold is close to the background.</p></li>
 <li><p><a class="reference internal" href="auto_examples/single_molecule/plot_01_burst_analysis.html"><span class="doc">Burst Analysis Example with BurstFilter</span></a></p></li>
 <li><p><a class="reference internal" href="auto_examples/single_molecule/plot_burst_analysis_json.html"><span class="doc">Burst Analysis with JSON Parameter Support</span></a></p></li>
 <li><p><a class="reference internal" href="auto_examples/single_molecule/plot_burst_analysis_with_filter.html"><span class="doc">Burst Analysis with BurstFilter Class and Photon Masking</span></a></p></li>
-<li><p><a class="reference internal" href="auto_examples/single_molecule/plot_burstfilter_dynamic_enhanced.html"><span class="doc">Enhanced BurstFilter: Dynamic Parameter Changes Example</span></a></p></li>
+<li><p><a class="reference internal" href="auto_examples/single_molecule/plot_burstfilter_dynamic_enhanced.html"><span class="doc">Changing burst filters</span></a></p></li>
 <li><p><a class="reference internal" href="auto_examples/single_molecule/plot_fret_burst_analysis.html"><span class="doc">FRET Burst Analysis with BurstFilter Class</span></a></p></li>
 <li><p><a class="reference internal" href="auto_examples/single_molecule/plot_complete_burst_analysis_pipeline.html"><span class="doc">Complete Burst Analysis Pipeline</span></a></p></li>
 </ul>
@@ -886,6 +1143,21 @@ means that the threshold is close to the background.</p></li>
 Quantitative identification of different single molecules by selective
 time-resolved confocal fluorescence spectroscopy. <em>J. Phys. Chem. A</em> <strong>102</strong>,
 6601–6613. <a class="extlink-doi reference external" href="https://doi.org/10.1021/jp980965t">doi:10.1021/jp980965t</a></p></li>
+<li><p>Eggeling, C., Fries, J. R., Brand, L., Günther, R. &amp; Seidel, C. A. M. (1998).
+Monitoring conformational dynamics of a single molecule by selective
+fluorescence spectroscopy. <em>Proc. Natl. Acad. Sci. USA</em> <strong>95</strong>, 1556–1561.
+<a class="extlink-doi reference external" href="https://doi.org/10.1073/pnas.95.4.1556">doi:10.1073/pnas.95.4.1556</a></p></li>
+<li><p>Ingargiola, A., Lerner, E., Chung, S., Weiss, S. &amp; Michalet, X. (2016).
+FRETBursts: an open source toolkit for analysis of freely-diffusing
+single-molecule FRET. <em>PLoS ONE</em> <strong>11</strong>, e0160716.
+<a class="extlink-doi reference external" href="https://doi.org/10.1371/journal.pone.0160716">doi:10.1371/journal.pone.0160716</a></p></li>
+<li><p>Nir, E., Michalet, X., Hamadani, K. M., Laurence, T. A., Neuhauser, D.,
+Kovchegov, Y. &amp; Weiss, S. (2006). Shot-noise limited single-molecule FRET
+histograms: comparison between theory and experiments. <em>J. Phys. Chem. B</em>
+<strong>110</strong>, 22103–22124. <a class="extlink-doi reference external" href="https://doi.org/10.1021/jp063483n">doi:10.1021/jp063483n</a></p></li>
+<li><p>Lee, J.-S. (1980). Digital image enhancement and noise filtering by use of
+local statistics. <em>IEEE Trans. Pattern Anal. Mach. Intell.</em> <strong>PAMI-2</strong>,
+165–168. <a class="extlink-doi reference external" href="https://doi.org/10.1109/TPAMI.1980.4766994">doi:10.1109/TPAMI.1980.4766994</a></p></li>
 <li><p>Page, E. S. (1954). Continuous inspection schemes. <em>Biometrika</em> <strong>41</strong>,
 100–115. <a class="extlink-doi reference external" href="https://doi.org/10.1093/biomet/41.1-2.100">doi:10.1093/biomet/41.1-2.100</a></p></li>
 <li><p>Wald, A. (1945). Sequential tests of statistical hypotheses.
@@ -898,6 +1170,8 @@ time-resolved single-molecule measurements. <em>J. Phys. Chem. B</em> <strong>10
 617–628. <a class="extlink-doi reference external" href="https://doi.org/10.1021/jp0467548">doi:10.1021/jp0467548</a></p></li>
 <li><p>Kalman, R. E. (1960). A new approach to linear filtering and prediction
 problems. <em>J. Basic Eng.</em> <strong>82</strong>, 35–45. <a class="extlink-doi reference external" href="https://doi.org/10.1115/1.3662552">doi:10.1115/1.3662552</a></p></li>
+<li><p>Adams, R. P. &amp; MacKay, D. J. C. (2007). Bayesian online changepoint detection.
+<a class="extlink-arxiv reference external" href="https://arxiv.org/abs/0710.3742">arXiv:0710.3742</a></p></li>
 <li><p>Salembier, P., Oliveras, A. &amp; Garrido, L. (1998). Anti-extensive connected
 operators for image and sequence processing. <em>IEEE Trans. Image Process.</em>
 <strong>7</strong>, 555–570. <a class="extlink-doi reference external" href="https://doi.org/10.1109/83.663500">doi:10.1109/83.663500</a></p></li>
@@ -988,6 +1262,17 @@ with burst variance analysis. <em>Biophys. J.</em> <strong>100</strong>, 1568–
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cost">Cost</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-searches-compute">What the searches compute</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sliding-window"><code class="docutils literal notranslate"><span class="pre">sliding_window</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lee"><code class="docutils literal notranslate"><span class="pre">lee</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cusum-sprt"><code class="docutils literal notranslate"><span class="pre">cusum_sprt</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kalman"><code class="docutils literal notranslate"><span class="pre">kalman</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bocpd"><code class="docutils literal notranslate"><span class="pre">bocpd</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#maxtree"><code class="docutils literal notranslate"><span class="pre">maxtree</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bayesian-blocks"><code class="docutils literal notranslate"><span class="pre">bayesian_blocks</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#coincident"><code class="docutils literal notranslate"><span class="pre">coincident</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#filter-and-merge">Filter and merge</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-it">Check it</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
@@ -1029,7 +1314,7 @@ with burst variance analysis. <em>Biophys. J.</em> <strong>100</strong>, 1568–
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1048,6 +1333,11 @@ with burst variance analysis. <em>Biophys. J.</em> <strong>100</strong>, 1568–
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

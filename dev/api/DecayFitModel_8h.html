@@ -147,6 +147,8 @@ Functions</h2></td></tr>
 <tr class="memitem:ab68a93d1e87eb9f41b9b226790bca6bd" id="r_ab68a93d1e87eb9f41b9b226790bca6bd"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab68a93d1e87eb9f41b9b226790bca6bd">decay_fit_result_names</a> (const std::string &amp;name, int n=0)</td></tr>
 <tr class="memitem:aa8305746107de315fb7c98a00f814c0b" id="r_aa8305746107de315fb7c98a00f814c0b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8305746107de315fb7c98a00f814c0b">decay_fit_default_links</a> (const std::string &amp;name, int n=0)</td></tr>
 <tr class="memdesc:aa8305746107de315fb7c98a00f814c0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Link vector holding every parameter the registry marks <span class="tt">fixed_default</span>.  <br /></td></tr>
+<tr class="memitem:abc17901c2f2a0760ac713f93086b165c" id="r_abc17901c2f2a0760ac713f93086b165c"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc17901c2f2a0760ac713f93086b165c">fit_with_priors</a> (const <a class="el" href="classDecayFitModel.html">DecayFitModel</a> &amp;model, double *x, const <a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a> &amp;constraints, <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;problem, double *results)</td></tr>
+<tr class="memdesc:abc17901c2f2a0760ac713f93086b165c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit one decay: with a prior on a searched parameter, the maximum of the posterior.  <br /></td></tr>
 <tr class="memitem:aac558cdcd7b21404feaa20ba6f9e4d25" id="r_aac558cdcd7b21404feaa20ba6f9e4d25"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac558cdcd7b21404feaa20ba6f9e4d25">fit_batch</a> (const <a class="el" href="classDecayFitModel.html">DecayFitModel</a> &amp;model, const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;prototype, const std::vector&lt; double &gt; &amp;data_matrix, std::size_t n_rows, std::size_t n_cols, const std::vector&lt; double &gt; &amp;x0, const <a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a> &amp;constraints, std::vector&lt; double &gt; &amp;x_out, std::vector&lt; double &gt; &amp;results_out)</td></tr>
 <tr class="memdesc:aac558cdcd7b21404feaa20ba6f9e4d25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit many measurements with one model.  <br /></td></tr>
 <tr class="memitem:a8b25ff98a5059b849552154919e69013" id="r_a8b25ff98a5059b849552154919e69013"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDecayFitLinkedOutcome.html">DecayFitLinkedOutcome</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b25ff98a5059b849552154919e69013">fit_linked</a> (const <a class="el" href="classDecayFitModel.html">DecayFitModel</a> &amp;model, const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;prototype, const std::vector&lt; double &gt; &amp;data_matrix, std::size_t n_rows, std::size_t n_cols, const std::vector&lt; double &gt; &amp;x0, const <a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a> &amp;constraints, int max_iterations=0)</td></tr>
@@ -487,6 +489,53 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>Every entry is the same model. Mixed models in one linked fit are rejected rather than silently mishandled; the parameter layout is already general enough to lift that later. </dd></dl>
+
+</div>
+</div>
+<a id="abc17901c2f2a0760ac713f93086b165c" name="abc17901c2f2a0760ac713f93086b165c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc17901c2f2a0760ac713f93086b165c">&#9670;&#160;</a></span>fit_with_priors()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double fit_with_priors </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classDecayFitModel.html">DecayFitModel</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>model</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>constraints</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>problem</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>results</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fit one decay: with a prior on a searched parameter, the maximum of the posterior. </p>
+<p>A uniform prior is a bound, and <span class="tt"><a class="el" href="classDecayFitModel.html#a89537f996b92ca1b77e71f110c856ec1" title="Optimise x subject to constraints.">DecayFitModel::fit</a></span> keeps the search inside it. Any other prior on a parameter that is searched has a density that changes with the value, so the best parameters are those where log likelihood plus log prior is largest: the search continues from the result of <span class="tt"><a class="el" href="classDecayFitModel.html#a89537f996b92ca1b77e71f110c856ec1" title="Optimise x subject to constraints.">DecayFitModel::fit</a></span> with the objective of <span class="tt"><a class="el" href="#a8b25ff98a5059b849552154919e69013" title="Fit many measurements together, with parameters shared between them.">fit_linked</a></span> for one row. Without such a prior this is <span class="tt">model.fit</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>start values in, fitted parameters out, <span class="tt">n_parameters</span> long. </td></tr>
+    <tr><td class="paramname">results</td><td><span class="tt">n_results</span> long, or null. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the objective of the model at the parameters returned (without the prior). </dd></dl>
 
 </div>
 </div>

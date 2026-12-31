@@ -140,7 +140,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_channel_map</b> =
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A decoded per-photon state assignment, persisted as a msgpack sidecar. </p>
-<p>Path B of persisting a decoded assignment: the source file is left untouched and the assignment travels beside it. What is stored is the per-photon state <b>array</b>, not N masks — an assignment is a partition, so one <span class="tt">uint8</span> per photon holds everything N bitmasks would. <span class="tt"><a class="el" href="#ad815a1d7bd86d4f41852772c0339c43f" title="Mask selecting exactly the photons in state.">mask_for_state</a></span> materialises a <span class="tt"><a class="el" href="classTTTRMask.html">TTTRMask</a></span> on demand to feed the existing selection machinery.</p>
+<p>Path B of persisting a decoded assignment: the source file is left untouched and the assignment travels beside it. What is stored is the per-photon state <b>array</b>, not N masks — an assignment is a partition, so one <span class="tt">uint8</span> per photon holds everything N bitmasks would. <span class="tt"><a class="el" href="#ad815a1d7bd86d4f41852772c0339c43f" title="Mask selecting exactly the photons in state.">mask_for_state</a></span> materialises a <span class="tt"><a class="el" href="classTTTRMask.html" title="A mask over the events of a TTTR object: one entry per event, 1 for masked (left out),...">TTTRMask</a></span> on demand to feed the existing selection machinery.</p>
 <p>The payload is msgpack rather than JSON because the arrays are one entry per photon: nlohmann's <span class="tt">json::binary</span> values survive the msgpack round trip as a native <span class="tt">bin</span> field, so a 10 M-photon assignment is 10 MB of bytes instead of ~20 MB of decimal text. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="ad815a1d7bd86d4f41852772c0339c43f" name="ad815a1d7bd86d4f41852772c0339c43f"></a>
@@ -159,7 +159,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_channel_map</b> =
 </div><div class="memdoc">
 
 <p>Mask selecting exactly the photons in <span class="tt">state</span>. </p>
-<p><span class="tt"><a class="el" href="classTTTRMask.html">TTTRMask</a></span> bits mark <b>excluded</b> events, so every photon outside <span class="tt">state</span> is masked and <span class="tt">get_indices(true)</span> returns the state's photons. </p>
+<p><span class="tt"><a class="el" href="classTTTRMask.html" title="A mask over the events of a TTTR object: one entry per event, 1 for masked (left out),...">TTTRMask</a></span> bits mark <b>excluded</b> events, so every photon outside <span class="tt">state</span> is masked and <span class="tt">get_indices(true)</span> returns the state's photons. </p>
 
 </div>
 </div>

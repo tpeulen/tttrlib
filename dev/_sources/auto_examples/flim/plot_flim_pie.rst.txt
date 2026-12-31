@@ -72,6 +72,12 @@ Import all required libraries
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 52-59
 
 Loading data
@@ -102,6 +108,12 @@ from any working directory.
     green_ch = [0, 1]
     red_ch = [4, 5]
     sum_all = green_ch + red_ch
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 77-82
@@ -147,6 +159,17 @@ The two excitation pulses define two micro time detection windows for the prompt
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_flim_pie_001.png
+   :alt: Green detection, Red detection
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_flim_pie_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 113-115
 
 Create a mask to select photons in certain channel and in micro time range to
@@ -179,6 +202,17 @@ split the photons in prompt and delay.
     fig.show()
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_flim_pie_002.png
+   :alt: plot flim pie
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_flim_pie_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 138-143
 
 Intensity imaging
@@ -194,6 +228,12 @@ the sample.
     clsm_green.fill(tttr_data, channels=green_ch)  # green channels
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 146-148
 
 If not specified the red channel includes the photons in the prompt and the delay.
@@ -204,6 +244,12 @@ Red intensity is total intensity, ie, prompt + delayed excitation
 .. code-block:: Python
 
     clsm_red.fill(tttr_data, channels=red_ch)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 151-152
@@ -235,6 +281,17 @@ To separate the photons by the micro time specify the micro time range.
         nrows=2, ncols=2, sharex=True, sharey=True
     )
     fig.show()
+
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_flim_pie_003.png
+   :alt: Integrated intensity (green), Integrated intensity (red), Integrated intensity (red, prompt), Integrated intensity (red, delay)
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_flim_pie_003.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 175-177
@@ -278,6 +335,22 @@ Intensity imaging
         nrows=1, ncols=3, sharex=True, sharey=True
     )
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_flim_pie_004.png
+   :alt: tau (green), tau (red, prompt), tau (red, delay)
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_flim_pie_004.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 13.751 seconds)
 
 
 .. _sphx_glr_download_auto_examples_flim_plot_flim_pie.py:

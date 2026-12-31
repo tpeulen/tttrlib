@@ -43,6 +43,12 @@ marker conventions of the common microscopes.
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 25-32
 
 The scanner writes markers into the photon stream: one at the start of a frame, one at
@@ -116,6 +122,12 @@ left out. The number of pixels in a line is free; here the image is square.
     m = events.get_micro_times()
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 91-94
 
 In this file the frame marker is 4, the line start 1 and the line stop 2. They depend on
@@ -147,6 +159,12 @@ lines per frame. The last frame is often incomplete and is left out.
     )
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 115-117
 
 The sum over all micro times is the intensity image; the micro times of one pixel column
@@ -161,6 +179,22 @@ show the fluorescence decay.
     ax[0].imshow(image.sum(axis=(0, 3)), cmap='inferno')
     ax[1].semilogy(image.sum(axis=(0, 1))[128])
     p.show()
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_tutorial_python_001.png
+   :alt: plot tutorial python
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_tutorial_python_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 2.861 seconds)
 
 
 .. _sphx_glr_download_auto_examples_flim_plot_tutorial_python.py:

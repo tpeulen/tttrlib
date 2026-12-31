@@ -22,7 +22,18 @@
 Fluorescence decay analysis - 3
 ===============================
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-80
+.. GENERATED FROM PYTHON SOURCE LINES 7-82
+
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_decay_fit_irf_bg_001.png
+   :alt: plot decay fit irf bg
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_decay_fit_irf_bg_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 .. code-block:: Python
 
@@ -91,14 +102,21 @@ Fluorescence decay analysis - 3
     irf_bg = fit.x
 
 
-    fig, ax = p.subplots(nrows=2, ncols=1, sharex=True, sharey=False)
-    ax[1].semilogy(time_axis, irf, label="IRF")
-    ax[1].semilogy(
-        time_axis[x_min:x_max],
+    fig, ax = p.subplots()
+    ax.semilogy(time_axis * 1e9, irf, label="IRF")
+    ax.semilogy(
+        time_axis[x_min:x_max] * 1e9,
         np.ones_like(time_axis)[x_min:x_max] * irf_bg, label="IRF Bg"
     )
-    ax[1].legend()
+    ax.set_xlabel("time / ns")
+    ax.set_ylabel("photons")
+    ax.legend()
     p.show()
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.486 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_decay_fit_irf_bg.py:

@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'pda-guide';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -83,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -604,6 +605,64 @@
 <p>A histogram of proximity ratios is broad for two reasons: the few photons per molecule
 (shot noise), and real differences between the molecules. PDA calculates the shot noise
 exactly, so what remains is real. The theory is in <a class="reference internal" href="modules/pda.html"><span class="doc">Photon distribution analysis</span></a>.</p>
+<section id="what-is-calculated">
+<h2>What is calculated<a class="headerlink" href="#what-is-calculated" title="Link to this heading">#</a></h2>
+<p>A time window holds <span class="math notranslate nohighlight">\(S_1\)</span> photons in channel 1 and <span class="math notranslate nohighlight">\(S_2\)</span> photons in channel 2.
+Each number is fluorescence plus background. <code class="docutils literal notranslate"><span class="pre">Pda</span></code> calculates the probability of every
+pair <span class="math notranslate nohighlight">\((S_1, S_2)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[P(S_1, S_2) = \sum_{F_1 = 0}^{S_1} \sum_{F_2 = 0}^{S_2}
+    P(F_1 + F_2) \left[ \sum_j a_j \binom{F_1 + F_2}{F_1}\, p_j^{F_1} (1 - p_j)^{F_2} \right]
+    \mathrm{Pois}(S_1 - F_1; \langle B_1 \rangle)\,
+    \mathrm{Pois}(S_2 - F_2; \langle B_2 \rangle)\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 72.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(F_1\)</span>, <span class="math notranslate nohighlight">\(F_2\)</span> (photons)</p></td>
+<td><p>Fluorescence photons in channel 1 and 2. The rest, <span class="math notranslate nohighlight">\(S_1 - F_1\)</span> and
+<span class="math notranslate nohighlight">\(S_2 - F_2\)</span>, is background.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(P(F)\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pF</span></code>: distribution of the number of fluorescence photons <span class="math notranslate nohighlight">\(F = F_1 + F_2\)</span>
+in a time window</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(a_j\)</span>, <span class="math notranslate nohighlight">\(p_j\)</span></p></td>
+<td><p>Species <span class="math notranslate nohighlight">\(j\)</span>: its amplitude, and the probability that one of its fluorescence
+photons is registered in channel 1</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\langle B_1 \rangle\)</span>, <span class="math notranslate nohighlight">\(\langle B_2 \rangle\)</span> (photons)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">background_ch1</span></code>, <code class="docutils literal notranslate"><span class="pre">background_ch2</span></code>: mean number of background photons in a time
+window</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\mathrm{Pois}(k; \lambda)\)</span></p></td>
+<td><p>Poisson distribution, <span class="math notranslate nohighlight">\(\lambda^k e^{-\lambda} / k!\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The term in square brackets is a binomial distribution: every fluorescence photon of
+species <span class="math notranslate nohighlight">\(j\)</span> goes to channel 1 with the probability <span class="math notranslate nohighlight">\(p_j\)</span>. All species have the
+same <span class="math notranslate nohighlight">\(P(F)\)</span>. In a FRET experiment <span class="math notranslate nohighlight">\(p_j\)</span> follows from the FRET efficiency
+(<a class="reference internal" href="modules/pda.html"><span class="doc">Photon distribution analysis</span></a>); the library takes <span class="math notranslate nohighlight">\(p_j\)</span> as it is given.</p>
+<p>The histogram that is compared with the measurement is a projection. Bin <span class="math notranslate nohighlight">\(k\)</span> is the
+sum of all elements whose value <span class="math notranslate nohighlight">\(f(S_1, S_2)\)</span>, for example the proximity ratio,
+falls into the bin:</p>
+<div class="math notranslate nohighlight">
+\[y_k = \sum_{f(S_1, S_2)\, \in\, \mathrm{bin}\ k} P(S_1, S_2),
+\qquad N_{min} \le S_1 + S_2 \le N_{max}\]</div>
+<p><span class="math notranslate nohighlight">\(N_{min}\)</span> and <span class="math notranslate nohighlight">\(N_{max}\)</span> (photons) are <code class="docutils literal notranslate"><span class="pre">hist2d_nmin</span></code> and <code class="docutils literal notranslate"><span class="pre">hist2d_nmax</span></code>.
+Elements with more than <span class="math notranslate nohighlight">\(N_{max}\)</span> photons are 0. The library normalises neither
+the matrix nor the histogram: both have the unit of <code class="docutils literal notranslate"><span class="pre">pF</span></code>.</p>
+<p>The method is from Antonik et al. <span class="bibtex-citation" id="id1">[<a class="reference internal" href="zreferences.html#id25" title="Matthew Antonik, Suren Felekyan, Alexander Gaiduk, and Claus AM Seidel. Separating structural heterogeneities from stochastic variations in fluorescence resonance energy transfer distributions via photon distribution analysis. The Journal of Physical Chemistry B, 110(13):6970–6978, 2006.">AFGS06b</a>]</span>
+(<a class="reference external" href="https://doi.org/10.1021/jp057257+">doi:10.1021/jp057257+</a>) and Kalinin et al.
+<span class="bibtex-citation" id="id2">[<a class="reference internal" href="zreferences.html#id24" title="Stanislav Kalinin, Suren Felekyan, Matthew Antonik, and Claus AM Seidel. Probability distribution analysis of single-molecule fluorescence anisotropy and resonance energy transfer. The Journal of Physical Chemistry B, 111(34):10253–10262, 2007.">KFAS07b</a>]</span>
+(<a class="reference external" href="https://doi.org/10.1021/jp072293p">doi:10.1021/jp072293p</a>).
+<a class="reference internal" href="modules/pda.html#pda-what-is-computed"><span class="std std-ref">What tttrlib computes</span></a> gives the bins, the time windows, the likelihood of single
+bursts and the differences from the publications.</p>
+</section>
 <section id="the-model">
 <h2>The model<a class="headerlink" href="#the-model" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -657,12 +716,23 @@ well, with <span class="math notranslate nohighlight">\(1 - p\)</span> instead o
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">s1s2</span></code></dt><dd><p>Number of windows with <code class="docutils literal notranslate"><span class="pre">n1</span></code> photons in channel 1 and <code class="docutils literal notranslate"><span class="pre">n2</span></code> in channel 2.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">p_s</span></code></dt><dd><p>Histogram of the total photon number: normalized, a start for <code class="docutils literal notranslate"><span class="pre">pF</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">p_s</span></code></dt><dd><p>Number of windows with <code class="docutils literal notranslate"><span class="pre">n</span></code> photons in both channels together, for <code class="docutils literal notranslate"><span class="pre">n</span></code> from 0 to
+<code class="docutils literal notranslate"><span class="pre">maximum_number_of_photons</span></code>. Divided by its sum it is a start for <code class="docutils literal notranslate"><span class="pre">pF</span></code>.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">windows</span></code></dt><dd><p>Start and stop index of the windows used, one after the other. The photons of window
 <code class="docutils literal notranslate"><span class="pre">w</span></code> are <code class="docutils literal notranslate"><span class="pre">data[windows[2</span> <span class="pre">*</span> <span class="pre">w]:windows[2</span> <span class="pre">*</span> <span class="pre">w</span> <span class="pre">+</span> <span class="pre">1]]</span></code>.</p>
 </dd>
 </dl>
+<p>A window starts at an event and ends before the first event that is at least
+<code class="docutils literal notranslate"><span class="pre">minimum_time_window_length</span></code> (seconds) later. The next window starts there, so the
+windows are not on a fixed time grid.</p>
+<p><code class="docutils literal notranslate"><span class="pre">s1s2</span></code> and <code class="docutils literal notranslate"><span class="pre">measured</span></code> are numbers of windows, the model is in the unit of <code class="docutils literal notranslate"><span class="pre">pF</span></code>.
+Scale the model before you compare the two:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">y</span> <span class="o">*</span> <span class="n">measured</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">y</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">skip_zero_photon=True</span></code> (the default of <code class="docutils literal notranslate"><span class="pre">get_1dhistogram</span></code>) windows without a
+photon in one of the two channels are left out, in the model and in the measurement.</p>
 <p>For pulsed interleaved excitation, select the photons after donor excitation first
 (<a class="reference internal" href="detector-setup.html"><span class="doc">Detectors and excitation windows</span></a>).</p>
 </section>
@@ -697,8 +767,15 @@ histogram, for any number of detection channels:</p>
 <span class="n">likelihood</span><span class="o">.</span><span class="n">total_log_likelihood</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>        <span class="c1"># one value per row, summed over the bursts</span>
 </pre></div>
 </div>
+<p>The likelihood of a burst is a sum over all numbers of background photons in the
+channels: a Poisson distribution for the background of each channel, times a multinomial
+distribution for the fluorescence photons (formula: <a class="reference internal" href="modules/pda.html#pda-what-is-computed"><span class="std std-ref">What tttrlib computes</span></a>). The mean
+background is one value per channel for all bursts, so use bursts or time windows of
+similar length.</p>
 <p>The probabilities of the channels come from your model. With three dyes the transfer
-paths compete, so they are not three independent pairs.</p>
+paths compete, so they are not three independent pairs.
+<code class="docutils literal notranslate"><span class="pre">tttrlib.transfer_matrix_3c</span></code> and <code class="docutils literal notranslate"><span class="pre">tttrlib.channel_probabilities_3c</span></code> calculate them
+from distances (<a class="reference internal" href="modules/pda.html#pda-what-is-computed"><span class="std std-ref">What tttrlib computes</span></a>).</p>
 </section>
 <section id="speed">
 <h2>Speed<a class="headerlink" href="#speed" title="Link to this heading">#</a></h2>
@@ -706,8 +783,7 @@ paths compete, so they are not three independent pairs.</p>
 <li><p>Keep <code class="docutils literal notranslate"><span class="pre">hist2d_nmax</span></code> as small as the data allow; the time grows with its square.</p></li>
 <li><p>Use one <code class="docutils literal notranslate"><span class="pre">Pda</span></code> object for all steps of a fit.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">implementation=tttrlib.PDA_OPTIMIZED</span></code> calculates several species in parallel. It
-gives the same result, except when <code class="docutils literal notranslate"><span class="pre">pF[0]</span></code> is practically zero: then it also accounts
-for several molecules at a time. Compare with <code class="docutils literal notranslate"><span class="pre">PDA_DEFAULT</span></code> once.</p></li>
+gives the same matrix as <code class="docutils literal notranslate"><span class="pre">PDA_DEFAULT</span></code>.</p></li>
 </ul>
 </section>
 <section id="report">
@@ -775,6 +851,7 @@ whether the probability is a proximity ratio or a corrected efficiency
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-calculated">What is calculated</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model">The model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-experiment">The experiment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit">Fit</a></li>
@@ -819,7 +896,7 @@ whether the probability is a proximity ratio or a corrected efficiency
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -838,6 +915,11 @@ whether the probability is a proximity ratio or a corrected efficiency
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

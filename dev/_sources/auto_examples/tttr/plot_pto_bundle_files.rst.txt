@@ -51,6 +51,12 @@ out of it, and takes the folder apart again.
     from examples._example_data import get_data_path, get_output_path
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 33-38
 
 A measurement as it arrives: a folder
@@ -76,6 +82,21 @@ wrong one, which is why these two must never be separated.
     for path in sorted(folder.rglob("*")):
         if path.is_file():
             print(f"{path.relative_to(folder)!s:32s} {path.stat().st_size:>9,} bytes")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    notes/bursts.csv                        30 bytes
+    notes/protocol.txt                      30 bytes
+    raw/bh_spcqc004.set                 33,687 bytes
+    raw/bh_spcqc004.spc              2,097,156 bytes
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 53-61
@@ -105,6 +126,21 @@ before it leaves the container exactly as it was.
         print(f"{o.name:32s} {o.kind:11s} {o.encoding:8s} {o.media_type}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    notes/bursts.csv                 table       csv      text/csv
+    notes/protocol.txt               attachment  text     text/plain
+    raw/bh_spcqc004.set              attachment  set      text/plain
+    raw/bh_spcqc004.spc              photons     spc-qc   
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 73-79
 
 What the container worked out for itself
@@ -121,6 +157,20 @@ tell the four different formats claiming ``.spc`` apart:
     for name in ("bh/bh_spcqc004.spc", "pq/ptu/pq_ptu_hh_t3.ptu", "hdf/1a_1b_Mix.hdf5"):
         guess = tttrlib.pto_classify_path(str(get_data_path(name)))
         print(f"{name:30s} -> {guess.kind:10s} {guess.encoding}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    bh/bh_spcqc004.spc             -> photons    spc-qc
+    pq/ptu/pq_ptu_hh_t3.ptu        -> photons    ptu
+    hdf/1a_1b_Mix.hdf5             -> photons    photon-hdf5
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 84-90
@@ -144,6 +194,19 @@ gigabytes. The ``.set`` was tied to the ``.spc`` when they were bundled
     assert np.array_equal(data.macro_times, direct.macro_times)
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    32,644 events read out of the container
+    32,644 events read from the file on its own
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 98-102
 
 ...and the folder back again
@@ -160,6 +223,21 @@ bundled with, directories included, for a tool that reads only ``.spc`` files.
     opened.open(str(container))
     for written in opened.disassemble(str(unpacked)):
         print(Path(written).relative_to(unpacked))
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    notes/bursts.csv
+    notes/protocol.txt
+    raw/bh_spcqc004.set
+    raw/bh_spcqc004.spc
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 109-113
@@ -192,6 +270,17 @@ what each object costs inside it.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/tttr/images/sphx_glr_plot_pto_bundle_files_001.png
+   :alt: read from inside measurement.pto, 2.1 MB in one file
+   :srcset: /auto_examples/tttr/images/sphx_glr_plot_pto_bundle_files_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 132-147
 
 The same thing from the command line
@@ -209,6 +298,11 @@ The same thing from the command line
    can be deleted. Objects can also be added, replaced and removed in place
    afterwards — recomputing a burst table beside an 8 GiB photon stream
    rewrites the burst table, not the file. See :doc:`/formats/pto`.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.344 seconds)
 
 
 .. _sphx_glr_download_auto_examples_tttr_plot_pto_bundle_files.py:

@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'validation';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -81,6 +81,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -466,6 +467,7 @@
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Validation against reference implementations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="conformance.html">Cross-language conformance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="performance_guide.html">Performance Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="zreferences.html">References</a></li>
 </ul>
 </div>
@@ -573,17 +575,9 @@ benchmark set.</p></li>
 <td><p>VicidominiLab <code class="docutils literal notranslate"><span class="pre">birfi</span></code></p></td>
 <td><p>IRFs correlate &gt;= 0.99 (birfi’s Adam fit not converged; tttrlib solves the model)</p></td>
 </tr>
-<tr class="row-odd"><td><p>ISM pixel reassignment / shift vectors</p></td>
-<td><p>BrightEyes-ISM <code class="docutils literal notranslate"><span class="pre">APR_lib</span></code></p></td>
-<td><p>bit-identical / 3e-16</p></td>
-</tr>
-<tr class="row-even"><td><p>Focus-ISM</p></td>
-<td><p>BrightEyes-ISM <code class="docutils literal notranslate"><span class="pre">FocusISM_lib</span></code></p></td>
-<td><p>same background-fraction map to within noise</p></td>
-</tr>
-<tr class="row-odd"><td><p>s2ISM</p></td>
-<td><p>VicidominiLab <code class="docutils literal notranslate"><span class="pre">s2ISM</span></code> (torch)</p></td>
-<td><p>identical (2e-9)</p></td>
+<tr class="row-odd"><td><p>ISM pixel reassignment, focus-ISM, s2ISM, FRC</p></td>
+<td><p>simulated data with known answers (<code class="docutils literal notranslate"><span class="pre">test_ism_known_answers.py</span></code>)</p></td>
+<td><p>see the test</p></td>
 </tr>
 <tr class="row-even"><td><p>Watershed, marching squares</p></td>
 <td><p>scikit-image (&gt;= 0.25.1)</p></td>
@@ -618,8 +612,8 @@ benchmark set.</p></li>
 <td><p>identical (2e-18)</p></td>
 </tr>
 <tr class="row-even"><td><p>BurstML</p></td>
-<td><p>original FRET_burstML MEX (compiled natively)</p></td>
-<td><p>identical (3e-13)</p></td>
+<td><p>plain matrix exponentials (<code class="docutils literal notranslate"><span class="pre">scipy.linalg.expm</span></code>)</p></td>
+<td><p>1e-9 (relative)</p></td>
 </tr>
 <tr class="row-odd"><td><p>2CDE, burst search, crosstalk correction</p></td>
 <td><p>FRETBursts</p></td>
@@ -779,7 +773,7 @@ python<span class="w"> </span>bench_tttrlib.py<span class="w">    </span><span c
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -798,6 +792,11 @@ python<span class="w"> </span>bench_tttrlib.py<span class="w">    </span><span c
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

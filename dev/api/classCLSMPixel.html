@@ -86,6 +86,11 @@ $(function() {
   <div class="headertitle"><div class="title">CLSMPixel Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>One pixel of a <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a>: the sorted list of the indices of its photons in the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="CLSMPixel_8h_source.html">CLSMPixel.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for CLSMPixel:</div>
 <div class="dyncontent">
@@ -102,10 +107,10 @@ Public Member Functions</h2></td></tr>
 &#160;</td><td class="memItemRight" valign="bottom"><b>CLSMPixel</b> (const <a class="el" href="classCLSMPixel.html">CLSMPixel</a> &amp;p2)</td></tr>
 <tr class="memitem:ad0db48ead0e30f5863789d3123ca36dd" id="r_ad0db48ead0e30f5863789d3123ca36dd"><td class="memItemLeft" align="right" valign="top"><a id="ad0db48ead0e30f5863789d3123ca36dd" name="ad0db48ead0e30f5863789d3123ca36dd"></a>
 <a class="el" href="classCLSMPixel.html">CLSMPixel</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="classCLSMPixel.html">CLSMPixel</a> &amp;other)=default</td></tr>
-<tr class="memitem:a924f7401e259dd8221be82a02c78b868" id="r_a924f7401e259dd8221be82a02c78b868"><td class="memItemLeft" align="right" valign="top"><a id="a924f7401e259dd8221be82a02c78b868" name="a924f7401e259dd8221be82a02c78b868"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_dense</b> () const</td></tr>
-<tr class="memitem:af4653669dcb682cc00a950449898cde2" id="r_af4653669dcb682cc00a950449898cde2"><td class="memItemLeft" align="right" valign="top"><a id="af4653669dcb682cc00a950449898cde2" name="af4653669dcb682cc00a950449898cde2"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_inverted</b> () const</td></tr>
+<tr class="memitem:a924f7401e259dd8221be82a02c78b868" id="r_a924f7401e259dd8221be82a02c78b868"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a924f7401e259dd8221be82a02c78b868">is_dense</a> () const</td></tr>
+<tr class="memdesc:a924f7401e259dd8221be82a02c78b868"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells that a pixel stores a list of photon indices and not a range.  <br /></td></tr>
+<tr class="memitem:af4653669dcb682cc00a950449898cde2" id="r_af4653669dcb682cc00a950449898cde2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4653669dcb682cc00a950449898cde2">is_inverted</a> () const</td></tr>
+<tr class="memdesc:af4653669dcb682cc00a950449898cde2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells that the list of a pixel is the photons of the pixel and not their complement.  <br /></td></tr>
 <tr class="memitem:af208b3606dbd71756e11b3c0974480e9" id="r_af208b3606dbd71756e11b3c0974480e9"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af208b3606dbd71756e11b3c0974480e9">get_memory_usage_bytes</a> () const</td></tr>
 <tr class="memdesc:af208b3606dbd71756e11b3c0974480e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the memory usage of this pixel in bytes.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classTTTRRange"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classTTTRRange')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classTTTRRange.html">TTTRRange</a></td></tr>
@@ -196,7 +201,10 @@ const std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb5569
 std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b02c6b985a40bfd">indices_set</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>get_indices_ptr</b> ()</td></tr>
 <tr class="memdesc:a588ee54eac56534c3fbdad4a40ddc306 inherit pro_methods_classTTTRRange"><td class="mdescLeft">&#160;</td><td class="mdescRight">Protected accessor for derived classes. <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One pixel of a <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a>: the sorted list of the indices of its photons in the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data. </p>
+<p>A pixel comes from an image: <span class="tt">pixel = image[frame_number][line_number][pixel_number]</span>. <span class="tt">pixel.tttr_indices</span> (also <span class="tt"><a class="el" href="classTTTRRange.html#a3f33954244e792addb1949c320ca55eb" title="Gets the vector of TTTR indices assigned to the range.">get_tttr_indices()</a></span>) gives the photon indices as a numpy array and <span class="tt">pixel.size()</span> the number of photons. <span class="tt">get_mean_microtime(tttr)</span>, <span class="tt">get_microtime_histogram(tttr, ...)</span> and <span class="tt">get_mean_lifetime(tttr)</span> work on these photons. The list is empty before the image is filled. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="af208b3606dbd71756e11b3c0974480e9" name="af208b3606dbd71756e11b3c0974480e9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af208b3606dbd71756e11b3c0974480e9">&#9670;&#160;</a></span>get_memory_usage_bytes()</h2>
 
@@ -222,6 +230,62 @@ std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b0
 
 <p>Get the memory usage of this pixel in bytes. </p>
 <dl class="section return"><dt>Returns</dt><dd>Total memory usage in bytes. </dd></dl>
+
+</div>
+</div>
+<a id="a924f7401e259dd8221be82a02c78b868" name="a924f7401e259dd8221be82a02c78b868"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a924f7401e259dd8221be82a02c78b868">&#9670;&#160;</a></span>is_dense()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CLSMPixel::is_dense </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells that a pixel stores a list of photon indices and not a range. </p>
+<dl class="section return"><dt>Returns</dt><dd>always True </dd></dl>
+
+</div>
+</div>
+<a id="af4653669dcb682cc00a950449898cde2" name="af4653669dcb682cc00a950449898cde2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4653669dcb682cc00a950449898cde2">&#9670;&#160;</a></span>is_inverted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CLSMPixel::is_inverted </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells that the list of a pixel is the photons of the pixel and not their complement. </p>
+<dl class="section return"><dt>Returns</dt><dd>always False </dd></dl>
 
 </div>
 </div>

@@ -11,12 +11,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="install.html" />
 <meta property="og:site_name" content="tttrlib" />
-<meta property="og:description" content=",,, Platform, pip (Python 3.9 to 3.13), conda / mamba,,, Linux, x86-64, glibc 2.28 or newer ( manylinux_2_28), x86-64 and ARM64 from bioconda,, macOS, Intel and Apple Silicon, macOS 26 or newer, In..." />
+<meta property="og:description" content=",,, Platform, pip (Python 3.9 to 3.13), conda / mamba,,, Linux, x86-64, glibc 2.28 or newer ( manylinux_2_28), x86-64 and ARM64 from bioconda(Python 3.10 to 3.13),, macOS, Intel and Apple Silicon, ..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_install_9133e6dc.png" />
-<meta property="og:image:alt" content=",,, Platform, pip (Python 3.9 to 3.13), conda / mamba,,, Linux, x86-64, glibc 2.28 or newer ( manylinux_2_28), x86-64 and ARM64 from bioconda,, macOS, Intel and Apple Silicon, macOS 26 or newer, In..." />
-<meta name="description" content=",,, Platform, pip (Python 3.9 to 3.13), conda / mamba,,, Linux, x86-64, glibc 2.28 or newer ( manylinux_2_28), x86-64 and ARM64 from bioconda,, macOS, Intel and Apple Silicon, macOS 26 or newer, In..." />
+<meta property="og:image" content="_images/social_previews/summary_install_b78a2a27.png" />
+<meta property="og:image:alt" content=",,, Platform, pip (Python 3.9 to 3.13), conda / mamba,,, Linux, x86-64, glibc 2.28 or newer ( manylinux_2_28), x86-64 and ARM64 from bioconda(Python 3.10 to 3.13),, macOS, Intel and Apple Silicon, ..." />
+<meta name="description" content=",,, Platform, pip (Python 3.9 to 3.13), conda / mamba,,, Linux, x86-64, glibc 2.28 or newer ( manylinux_2_28), x86-64 and ARM64 from bioconda(Python 3.10 to 3.13),, macOS, Intel and Apple Silicon, ..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Installation &#8212; tttrlib v0.27.0a1</title>
@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'install';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -81,6 +81,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -540,20 +541,27 @@
 <tbody>
 <tr class="row-even"><td><p>Linux</p></td>
 <td><p>x86-64, glibc 2.28 or newer (<code class="docutils literal notranslate"><span class="pre">manylinux_2_28</span></code>)</p></td>
-<td><p>x86-64 and ARM64 from <code class="docutils literal notranslate"><span class="pre">bioconda</span></code></p></td>
+<td><p>x86-64 and ARM64 from <code class="docutils literal notranslate"><span class="pre">bioconda</span></code> (Python 3.10 to 3.13)</p></td>
 </tr>
 <tr class="row-odd"><td><p>macOS</p></td>
 <td><p>Intel and Apple Silicon, macOS 26 or newer</p></td>
-<td><p>Intel and Apple Silicon from <code class="docutils literal notranslate"><span class="pre">bioconda</span></code></p></td>
+<td><p>Intel and Apple Silicon from <code class="docutils literal notranslate"><span class="pre">bioconda</span></code> (Python 3.10 to 3.13)</p></td>
 </tr>
 <tr class="row-even"><td><p>Windows</p></td>
 <td><p>x86-64</p></td>
-<td><p>x86-64 from <code class="docutils literal notranslate"><span class="pre">tpeulen</span></code></p></td>
+<td><p>x86-64 from <code class="docutils literal notranslate"><span class="pre">tpeulen</span></code> (Python 3.9 to 3.13)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Browser</p></td>
+<td><p>Pyodide (Python 3.13, WebAssembly)</p></td>
+<td><p>none</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>32-bit systems are not supported. Older macOS versions: use conda.</p>
+<p>32-bit systems are not supported. Older macOS versions and Linux on ARM64: use conda, or
+build from source.</p>
+<p>The conda channels hold releases only; the last one is 0.26.2. The pre-release
+<code class="docutils literal notranslate"><span class="pre">0.27.0a1</span></code> is on PyPI. Inside a conda environment, install it with pip.</p>
 <section id="pip">
 <h2>pip<a class="headerlink" href="#pip" title="Link to this heading">#</a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>tttrlib
@@ -579,6 +587,25 @@ mamba<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </
 mamba<span class="w"> </span>activate<span class="w"> </span>tttr
 </pre></div>
 </div>
+<p>On Windows the pre-release is also a conda package, under the label <code class="docutils literal notranslate"><span class="pre">rc</span></code> of the channel:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mamba<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>tttr<span class="w"> </span>-c<span class="w"> </span>tpeulen/label/rc<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>tttrlib
+</pre></div>
+</div>
+</section>
+<section id="in-the-browser">
+<h2>In the browser<a class="headerlink" href="#in-the-browser" title="Link to this heading">#</a></h2>
+<p>There is a WebAssembly build for <a class="reference external" href="https://pyodide.org">Pyodide</a> with Python 3.13. It is
+one wheel under two names:</p>
+<ul class="simple">
+<li><p>on PyPI with the platform tag <code class="docutils literal notranslate"><span class="pre">pyemscripten_2025_0_wasm32</span></code>, beside the other wheels of
+a release;</p></li>
+<li><p>in the release <a class="reference external" href="https://github.com/Fluorescence-Tools/tttrlib/releases/tag/pyodide-dev">pyodide-dev</a> on GitHub
+with the tag <code class="docutils literal notranslate"><span class="pre">pyodide_2025_0_wasm32</span></code>, built from the development branch. This is the
+name that <code class="docutils literal notranslate"><span class="pre">micropip</span></code> of Pyodide 0.28 installs: pass the address of the wheel to
+<code class="docutils literal notranslate"><span class="pre">micropip.install</span></code>.</p></li>
+</ul>
+<p>This build has no HDF5 and no threads: Photon-HDF5 files and tables in HDF5 raise an
+error, and everything runs on one core.</p>
 </section>
 <section id="check-the-installation">
 <h2>Check the installation<a class="headerlink" href="#check-the-installation" title="Link to this heading">#</a></h2>
@@ -588,6 +615,12 @@ mamba<span class="w"> </span>activate<span class="w"> </span>tttr
 <span class="nb">print</span><span class="p">(</span><span class="n">tttrlib</span><span class="o">.</span><span class="n">TTTR</span><span class="o">.</span><span class="n">get_supported_container_names</span><span class="p">())</span>
 </pre></div>
 </div>
+</section>
+<section id="the-program-tttr">
+<h2>The program <code class="docutils literal notranslate"><span class="pre">tttr</span></code><a class="headerlink" href="#the-program-tttr" title="Link to this heading">#</a></h2>
+<p>The command line program <code class="docutils literal notranslate"><span class="pre">tttr</span></code> comes with the bioconda package of a release, from
+0.27.0 on. The pip wheels and the conda package for Windows hold the Python library
+only; there, build the program from source with <code class="docutils literal notranslate"><span class="pre">-DBUILD_LIBRARY=ON</span></code>.</p>
 </section>
 <section id="r-java-imagej-and-javascript">
 <h2>R, Java, ImageJ and JavaScript<a class="headerlink" href="#r-java-imagej-and-javascript" title="Link to this heading">#</a></h2>
@@ -606,13 +639,12 @@ sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w
 
 <span class="c1"># macOS</span>
 brew<span class="w"> </span>install<span class="w"> </span>cmake<span class="w"> </span>hdf5
-
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"swig&gt;=4.1"</span>
 </pre></div>
 </div>
-<p>SWIG from the Linux distribution is often too old; the one from PyPI is current.
-Then:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/fluorescence-tools/tttrlib.git
+<p>pip installs SWIG and the other build tools by itself. On Windows you need Visual Studio
+2022 with the C++ workload and HDF5, for example from vcpkg
+(<code class="docutils literal notranslate"><span class="pre">vcpkg</span> <span class="pre">install</span> <span class="pre">hdf5:x64-windows</span></code>). Then:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/fluorescence-tools/tttrlib.git
 <span class="nb">cd</span><span class="w"> </span>tttrlib
 pip<span class="w"> </span>install<span class="w"> </span>.
 </pre></div>
@@ -634,8 +666,8 @@ or you asked for a pre-release without <code class="docutils literal notranslate
 <dt><code class="docutils literal notranslate"><span class="pre">ImportError</span></code> after an update from source</dt><dd><p>An older build is still in the environment: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">uninstall</span> <span class="pre">tttrlib</span></code> until pip
 finds none, then install again.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">Unknown</span> <span class="pre">engine</span></code> or SWIG errors during the build</dt><dd><p><code class="docutils literal notranslate"><span class="pre">swig</span> <span class="pre">-version</span></code> reports less than 4.1. Install the PyPI package and make sure
-that <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">swig</span></code> finds that one.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">Unknown</span> <span class="pre">engine</span></code> or SWIG errors during a build with CMake</dt><dd><p><code class="docutils literal notranslate"><span class="pre">swig</span> <span class="pre">-version</span></code> reports less than 4.1. SWIG from the Linux distribution is often
+too old: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;swig&gt;=4.1&quot;</span></code> and make sure that <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">swig</span></code> finds that one.</p>
 </dd>
 <dt>HDF5 not found during the build</dt><dd><p>Set <code class="docutils literal notranslate"><span class="pre">HDF5_ROOT</span></code> to the folder that contains <code class="docutils literal notranslate"><span class="pre">include</span></code> and <code class="docutils literal notranslate"><span class="pre">lib</span></code>.</p>
 </dd>
@@ -694,7 +726,9 @@ that <code class="docutils literal notranslate"><span class="pre">which</span> <
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pip">pip</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conda-or-mamba">conda or mamba</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-the-browser">In the browser</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-installation">Check the installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-program-tttr">The program <code class="docutils literal notranslate"><span class="pre">tttr</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#r-java-imagej-and-javascript">R, Java, ImageJ and JavaScript</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-source">From source</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#if-something-fails">If something fails</a></li>
@@ -735,7 +769,7 @@ that <code class="docutils literal notranslate"><span class="pre">which</span> <
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -754,6 +788,11 @@ that <code class="docutils literal notranslate"><span class="pre">which</span> <
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

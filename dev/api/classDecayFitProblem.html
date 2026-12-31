@@ -112,8 +112,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a20a57f071972f7b4adf58b09df035dbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the data with a new decay of the same shape.  <br /></td></tr>
 <tr class="memitem:a323991fb079227f87f21e4a602d11c44" id="r_a323991fb079227f87f21e4a602d11c44"><td class="memItemLeft" align="right" valign="top">json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a323991fb079227f87f21e4a602d11c44">to_json</a> () const</td></tr>
 <tr class="memitem:a1f4c590667e469861c6fd698afc5126d" id="r_a1f4c590667e469861c6fd698afc5126d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f4c590667e469861c6fd698afc5126d">from_json</a> (const json &amp;j)</td></tr>
-<tr class="memitem:a324a55a522a26459044eb0d0fa983a26" id="r_a324a55a522a26459044eb0d0fa983a26"><td class="memItemLeft" align="right" valign="top"><a id="a324a55a522a26459044eb0d0fa983a26" name="a324a55a522a26459044eb0d0fa983a26"></a>
-std::string&#160;</td><td class="memItemRight" valign="bottom"><b>str</b> () const</td></tr>
+<tr class="memitem:a324a55a522a26459044eb0d0fa983a26" id="r_a324a55a522a26459044eb0d0fa983a26"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a324a55a522a26459044eb0d0fa983a26">str</a> () const</td></tr>
+<tr class="memdesc:a324a55a522a26459044eb0d0fa983a26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives one line of text that describes the problem.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -435,6 +435,34 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a324a55a522a26459044eb0d0fa983a26" name="a324a55a522a26459044eb0d0fa983a26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a324a55a522a26459044eb0d0fa983a26">&#9670;&#160;</a></span>str()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string DecayFitProblem::str </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives one line of text that describes the problem. </p>
+<dl class="section return"><dt>Returns</dt><dd>for example "DecayFitProblem: 2 x 16 bins, dt = 0.5, fit [0, 16), 0 pattern(s)": channels x bins, bin width, first bin of the fit range and the bin after its last one, number of patterns </dd></dl>
+
+</div>
+</div>
 <a id="a323991fb079227f87f21e4a602d11c44" name="a323991fb079227f87f21e4a602d11c44"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a323991fb079227f87f21e4a602d11c44">&#9670;&#160;</a></span>to_json()</h2>
 
@@ -580,7 +608,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>First bin of each channel included in the objective.</p>
+<p>First bin of each channel that is compared with the data (<a class="el" href="FitRange_8h.html" title="The channels a decay fit compares with the data, and the setup slots that hold them.">FitRange.h</a>).</p>
+<p>The setup of a model has the same two fields; the narrower range holds. Counts, signal and background are those of the range, the response is still convolved over all bins, and <span class="tt"><a class="el" href="#a7d56380a9b440bc663cf7e445a71b017">model</a></span> is zero outside.</p>
 <p>One concept replacing three that meant almost the same thing: fit23's <span class="tt">convolution_stop</span> buried in <span class="tt">corrections</span>, <span class="tt"><a class="el" href="classDecayFitNExp.html">DecayFitNExp</a></span>'s <span class="tt">tail_start</span>, and the time-range selection a Fourier-domain model applies before comparing to data. A tail fit is <span class="tt"><a class="el" href="#ab827d21eefc210a2f63039b9ffd69bca">fit_start</a> &gt; 0</span>. </p>
 
 </div>
@@ -596,7 +625,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>One past the last bin of each channel included in the objective; negative means "to the end of the channel". </p>
+<p>One past the last bin of each channel that is compared with the data; negative means "to the end of the channel". </p>
 
 </div>
 </div>

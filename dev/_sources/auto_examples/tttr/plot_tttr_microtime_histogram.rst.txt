@@ -50,6 +50,12 @@ instead, so the call is always safe.
          if (p / "tttr-data").is_dir()), ".")).resolve()
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 30-34
 
 Effect of micro time coarsening
@@ -69,6 +75,17 @@ resolution for counts per bin.
     p.ylabel("Counts")
     p.legend()
     p.show()
+
+
+
+
+.. image-sg:: /auto_examples/tttr/images/sphx_glr_plot_tttr_microtime_histogram_001.png
+   :alt: plot tttr microtime histogram
+   :srcset: /auto_examples/tttr/images/sphx_glr_plot_tttr_microtime_histogram_001.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 44-48
@@ -106,6 +123,31 @@ period. ``minlength=-2`` drops the empty/noise tail beyond ``1 / rep_rate``.
     p.ylabel("Counts")
     p.legend()
     p.show()
+
+
+
+.. image-sg:: /auto_examples/tttr/images/sphx_glr_plot_tttr_microtime_histogram_002.png
+   :alt: plot tttr microtime histogram
+   :srcset: /auto_examples/tttr/images/sphx_glr_plot_tttr_microtime_histogram_002.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    TAC channels (full)          : 32768
+    Effective channels (rep rate): 3125
+    Full histogram bins          : 4096
+    Clipped histogram bins       : 390
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.324 seconds)
 
 
 .. _sphx_glr_download_auto_examples_tttr_plot_tttr_microtime_histogram.py:

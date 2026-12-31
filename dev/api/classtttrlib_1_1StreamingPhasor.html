@@ -99,24 +99,243 @@ $(function() {
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a96da7169b579d502337bdcfc4f243196" id="r_a96da7169b579d502337bdcfc4f243196"><td class="memItemLeft" align="right" valign="top"><a id="a96da7169b579d502337bdcfc4f243196" name="a96da7169b579d502337bdcfc4f243196"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>StreamingPhasor</b> (double frequency_MHz, int n_microtime_bins, double microtime_resolution)</td></tr>
-<tr class="memitem:a836864efe6bc8e7201173f56effb9535" id="r_a836864efe6bc8e7201173f56effb9535"><td class="memItemLeft" align="right" valign="top"><a id="a836864efe6bc8e7201173f56effb9535" name="a836864efe6bc8e7201173f56effb9535"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_photon</b> (uint16_t microtime, double weight=1.0)</td></tr>
-<tr class="memitem:a82a4d30ce8abf8e4349fbda9f305390e" id="r_a82a4d30ce8abf8e4349fbda9f305390e"><td class="memItemLeft" align="right" valign="top"><a id="a82a4d30ce8abf8e4349fbda9f305390e" name="a82a4d30ce8abf8e4349fbda9f305390e"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_photons</b> (const uint16_t *microtimes, int n)</td></tr>
+<tr class="memitem:a836864efe6bc8e7201173f56effb9535" id="r_a836864efe6bc8e7201173f56effb9535"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a836864efe6bc8e7201173f56effb9535">push_photon</a> (uint16_t microtime, double weight=1.0)</td></tr>
+<tr class="memdesc:a836864efe6bc8e7201173f56effb9535"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds one photon to the phasor.  <br /></td></tr>
+<tr class="memitem:a82a4d30ce8abf8e4349fbda9f305390e" id="r_a82a4d30ce8abf8e4349fbda9f305390e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82a4d30ce8abf8e4349fbda9f305390e">push_photons</a> (const uint16_t *microtimes, int n)</td></tr>
+<tr class="memdesc:a82a4d30ce8abf8e4349fbda9f305390e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a chunk of photons, each with the weight 1.  <br /></td></tr>
 <tr class="memitem:abe1e70a625fcf82a4927aaa6172bf74f" id="r_abe1e70a625fcf82a4927aaa6172bf74f"><td class="memItemLeft" align="right" valign="top"><a id="abe1e70a625fcf82a4927aaa6172bf74f" name="abe1e70a625fcf82a4927aaa6172bf74f"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>clear</b> ()</td></tr>
-<tr class="memitem:a9d3e4ab351d37dd99cf4b0ec24eee772" id="r_a9d3e4ab351d37dd99cf4b0ec24eee772"><td class="memItemLeft" align="right" valign="top"><a id="a9d3e4ab351d37dd99cf4b0ec24eee772" name="a9d3e4ab351d37dd99cf4b0ec24eee772"></a>
-std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_phasor</b> () const</td></tr>
-<tr class="memitem:a12a3bd261e9a80e3bb62e4a00b336f3a" id="r_a12a3bd261e9a80e3bb62e4a00b336f3a"><td class="memItemLeft" align="right" valign="top"><a id="a12a3bd261e9a80e3bb62e4a00b336f3a" name="a12a3bd261e9a80e3bb62e4a00b336f3a"></a>
-double&#160;</td><td class="memItemRight" valign="bottom"><b>g</b> () const</td></tr>
-<tr class="memitem:a82b4c8ca0aeb7045ddaf9cdc7cd67786" id="r_a82b4c8ca0aeb7045ddaf9cdc7cd67786"><td class="memItemLeft" align="right" valign="top"><a id="a82b4c8ca0aeb7045ddaf9cdc7cd67786" name="a82b4c8ca0aeb7045ddaf9cdc7cd67786"></a>
-double&#160;</td><td class="memItemRight" valign="bottom"><b>s</b> () const</td></tr>
-<tr class="memitem:a2c70673118c5b24c10370303cef07af0" id="r_a2c70673118c5b24c10370303cef07af0"><td class="memItemLeft" align="right" valign="top"><a id="a2c70673118c5b24c10370303cef07af0" name="a2c70673118c5b24c10370303cef07af0"></a>
-long long&#160;</td><td class="memItemRight" valign="bottom"><b>count</b> () const</td></tr>
+<tr class="memitem:a9d3e4ab351d37dd99cf4b0ec24eee772" id="r_a9d3e4ab351d37dd99cf4b0ec24eee772"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d3e4ab351d37dd99cf4b0ec24eee772">get_phasor</a> () const</td></tr>
+<tr class="memdesc:a9d3e4ab351d37dd99cf4b0ec24eee772"><td class="mdescLeft">&#160;</td><td class="mdescRight">The phasor and the number of photons behind it.  <br /></td></tr>
+<tr class="memitem:a12a3bd261e9a80e3bb62e4a00b336f3a" id="r_a12a3bd261e9a80e3bb62e4a00b336f3a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12a3bd261e9a80e3bb62e4a00b336f3a">g</a> () const</td></tr>
+<tr class="memdesc:a12a3bd261e9a80e3bb62e4a00b336f3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The g coordinate of the phasor: the sum of weight x cos(phase) over the sum of the weights.  <br /></td></tr>
+<tr class="memitem:a82b4c8ca0aeb7045ddaf9cdc7cd67786" id="r_a82b4c8ca0aeb7045ddaf9cdc7cd67786"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82b4c8ca0aeb7045ddaf9cdc7cd67786">s</a> () const</td></tr>
+<tr class="memdesc:a82b4c8ca0aeb7045ddaf9cdc7cd67786"><td class="mdescLeft">&#160;</td><td class="mdescRight">The s coordinate of the phasor: the sum of weight x sin(phase) over the sum of the weights.  <br /></td></tr>
+<tr class="memitem:a2c70673118c5b24c10370303cef07af0" id="r_a2c70673118c5b24c10370303cef07af0"><td class="memItemLeft" align="right" valign="top">long long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c70673118c5b24c10370303cef07af0">count</a> () const</td></tr>
+<tr class="memdesc:a2c70673118c5b24c10370303cef07af0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of photons in the phasor; photons outside the micro time axis are not counted.  <br /></td></tr>
+<tr class="memitem:a1f2ddc2695a62686a652fb8cb3f85963" id="r_a1f2ddc2695a62686a652fb8cb3f85963"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f2ddc2695a62686a652fb8cb3f85963">n_bins</a> () const</td></tr>
+<tr class="memdesc:a1f2ddc2695a62686a652fb8cb3f85963"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of channels of the micro time axis, as given to the constructor.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Live phasor (g, s) of the micro times for one modulation frequency. </p>
-</div><hr/>The documentation for this class was generated from the following file:<ul>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a2c70673118c5b24c10370303cef07af0" name="a2c70673118c5b24c10370303cef07af0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c70673118c5b24c10370303cef07af0">&#9670;&#160;</a></span>count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">long long tttrlib::StreamingPhasor::count </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of photons in the phasor; photons outside the micro time axis are not counted. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of photons </dd></dl>
+
+</div>
+</div>
+<a id="a12a3bd261e9a80e3bb62e4a00b336f3a" name="a12a3bd261e9a80e3bb62e4a00b336f3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12a3bd261e9a80e3bb62e4a00b336f3a">&#9670;&#160;</a></span>g()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tttrlib::StreamingPhasor::g </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The g coordinate of the phasor: the sum of weight x cos(phase) over the sum of the weights. </p>
+<dl class="section return"><dt>Returns</dt><dd>g (no unit); 0 before the first photon and when the weights add up to 0 </dd></dl>
+
+</div>
+</div>
+<a id="a9d3e4ab351d37dd99cf4b0ec24eee772" name="a9d3e4ab351d37dd99cf4b0ec24eee772"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d3e4ab351d37dd99cf4b0ec24eee772">&#9670;&#160;</a></span>get_phasor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; double &gt; tttrlib::StreamingPhasor::get_phasor </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The phasor and the number of photons behind it. </p>
+<p>g is the weighted mean of cos(phase) and s the weighted mean of sin(phase) over the photons pushed. In Python the property phasor gives the same values. </p><dl class="section return"><dt>Returns</dt><dd>three values: g, s and the number of photons; g and s are 0 before the first photon and when the weights add up to 0 </dd></dl>
+
+</div>
+</div>
+<a id="a1f2ddc2695a62686a652fb8cb3f85963" name="a1f2ddc2695a62686a652fb8cb3f85963"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f2ddc2695a62686a652fb8cb3f85963">&#9670;&#160;</a></span>n_bins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::StreamingPhasor::n_bins </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of channels of the micro time axis, as given to the constructor. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of channels </dd></dl>
+
+</div>
+</div>
+<a id="a836864efe6bc8e7201173f56effb9535" name="a836864efe6bc8e7201173f56effb9535"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a836864efe6bc8e7201173f56effb9535">&#9670;&#160;</a></span>push_photon()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingPhasor::push_photon </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>microtime</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>weight</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds one photon to the phasor. </p>
+<p>The phase of a photon is 2 pi x f x t. f is the frequency of the constructor (given in MHz) and t the micro time x the micro time resolution of the constructor (seconds per micro time channel). The photon adds weight x cos(phase) to g and weight x sin(phase) to s. In Python the weight may be left out. A photon with a micro time of <a class="el" href="#a1f2ddc2695a62686a652fb8cb3f85963" title="Number of channels of the micro time axis, as given to the constructor.">n_bins()</a> or more lies outside the micro time axis: it is ignored and not counted, as in <a class="el" href="classtttrlib_1_1StreamingDecayHistogram.html" title="Live micro-time histogram per routing channel.">StreamingDecayHistogram</a>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">microtime</td><td>micro time of the photon (micro time channels) </td></tr>
+    <tr><td class="paramname">weight</td><td>weight of the photon; default 1.0. g and s are divided by the sum of the weights </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a82a4d30ce8abf8e4349fbda9f305390e" name="a82a4d30ce8abf8e4349fbda9f305390e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82a4d30ce8abf8e4349fbda9f305390e">&#9670;&#160;</a></span>push_photons()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingPhasor::push_photons </td>
+          <td>(</td>
+          <td class="paramtype">const uint16_t *</td>          <td class="paramname"><span class="paramname"><em>microtimes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds a chunk of photons, each with the weight 1. </p>
+<p>This is the C++ entry for a chunk. From Python use push_np (any array-like) or push_arrays (numpy array, uint16); both hand the whole chunk over in one call. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">microtimes</td><td>micro times of the photons (micro time channels) </td></tr>
+    <tr><td class="paramname">n</td><td>number of photons </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a82b4c8ca0aeb7045ddaf9cdc7cd67786" name="a82b4c8ca0aeb7045ddaf9cdc7cd67786"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82b4c8ca0aeb7045ddaf9cdc7cd67786">&#9670;&#160;</a></span>s()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tttrlib::StreamingPhasor::s </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The s coordinate of the phasor: the sum of weight x sin(phase) over the sum of the weights. </p>
+<dl class="section return"><dt>Returns</dt><dd>s (no unit); 0 before the first photon and when the weights add up to 0 </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
 <li>/home/runner/work/tttrlib/tttrlib/modules/streaming/include/<a class="el" href="StreamingDecayHistogram_8h_source.html">StreamingDecayHistogram.h</a></li>
 </ul>
 </div><!-- contents -->

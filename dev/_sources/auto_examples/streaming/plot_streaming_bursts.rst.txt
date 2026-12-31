@@ -40,6 +40,12 @@ Photons are accepted one at a time — no need to buffer the full record.
     import tttrlib
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 20-23
 
 Generate a bursty photon stream
@@ -70,6 +76,18 @@ Create a synthetic trace with 3 bursts embedded in a low background.
     print(f"Generated {len(times)} photons over {times[-1]} macro-time units")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Generated 50000 photons over 2494507 macro-time units
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 43-46
 
 Run streaming burst detection
@@ -91,6 +109,18 @@ m = 10 photons per window, T = 100 macro-time units (threshold rate = 0.1)
     burst_indices = detector.bursts
     n_bursts = len(burst_indices) // 2
     print(f"Detected {n_bursts} bursts out of {detector.photon_count()} photons")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Detected 15 bursts out of 50000 photons
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 59-61
@@ -124,6 +154,17 @@ Visualize bursts
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/streaming/images/sphx_glr_plot_streaming_bursts_001.png
+   :alt: Streaming burst detection — 15 bursts
+   :srcset: /auto_examples/streaming/images/sphx_glr_plot_streaming_bursts_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 83-85
 
 Burst statistics
@@ -138,6 +179,24 @@ Burst statistics
         durations = [times[burst_indices[2*i+1]] - times[burst_indices[2*i]] for i in range(n_bursts)]
         print(f"Burst sizes:     min={min(sizes)}, max={max(sizes)}, mean={np.mean(sizes):.1f}")
         print(f"Burst durations: min={min(durations)}, max={max(durations)}, mean={np.mean(durations):.1f}")
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Burst sizes:     min=40, max=5466, mean=1724.6
+    Burst durations: min=147, max=14032, mean=4437.1
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.244 seconds)
 
 
 .. _sphx_glr_download_auto_examples_streaming_plot_streaming_bursts.py:

@@ -57,6 +57,32 @@ created is already considered. The time window length are in units of milli seco
 
 .. GENERATED FROM PYTHON SOURCE LINES 41-88
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_single_molecule_mcs_001.png
+   :alt: plot single molecule mcs
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_single_molecule_mcs_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    /home/runner/work/tttrlib/tttrlib/examples/single_molecule/plot_single_molecule_mcs.py:69: RuntimeWarning: divide by zero encountered in divide
+      SgSr_ratio = (green_trace[:m] / red_trace[:m])
+    /home/runner/work/tttrlib/tttrlib/examples/single_molecule/plot_single_molecule_mcs.py:69: RuntimeWarning: invalid value encountered in divide
+      SgSr_ratio = (green_trace[:m] / red_trace[:m])
+    /home/runner/work/tttrlib/tttrlib/examples/single_molecule/plot_single_molecule_mcs.py:70: RuntimeWarning: invalid value encountered in multiply
+      SgSr_ratio[np.where((green_trace[:m] + red_trace[:m]) < 2)] *= 0
+
+
+
+
+
+
+|
+
 .. code-block:: Python
 
     import os
@@ -106,6 +132,11 @@ created is already considered. The time window length are in units of milli seco
     )
     p.show()
     #
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.175 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_single_molecule_mcs.py:

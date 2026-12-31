@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'hmm-bva';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -83,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -626,7 +627,7 @@ compose with the rest of the tttrlib burst pipeline.</p>
 every slice the proximity ratio <span class="math notranslate nohighlight">\(n_A / (n_A + n_D)\)</span> is computed from the acceptor
 and donor photons. The standard deviation over the slices of a burst is compared with
 the shot noise <span class="math notranslate nohighlight">\(\sqrt{p(1-p)/n}\)</span> of a molecule that does not change
-<span class="bibtex-citation" id="id1">[<a class="reference internal" href="zreferences.html#id71" title="Joseph P Torella, Seamus J Holden, Yusdi Santoso, Johannes Hohlbein, and Achillefs N Kapanidis. Identifying molecular dynamics in single-molecule FRET experiments with burst variance analysis. Biophysical Journal, 100(6):1568–1577, 2011. doi:10.1016/j.bpj.2011.01.066.">THS+11</a>]</span>. A burst above it changed its FRET efficiency on the way.</p>
+<span class="bibtex-citation" id="id1">[<a class="reference internal" href="zreferences.html#id78" title="Joseph P Torella, Seamus J Holden, Yusdi Santoso, Johannes Hohlbein, and Achillefs N Kapanidis. Identifying molecular dynamics in single-molecule FRET experiments with burst variance analysis. Biophysical Journal, 100(6):1568–1577, 2011. doi:10.1016/j.bpj.2011.01.066.">THS+11</a>]</span>. A burst above it changed its FRET efficiency on the way.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tttrlib</span>
 
@@ -657,10 +658,117 @@ the shot noise <span class="math notranslate nohighlight">\(\sqrt{p(1-p)/n}\)</s
 donor excitation as stream A and those after acceptor excitation as stream B, the same
 class tests the stoichiometry: that finds bleaching, blinking and two molecules in one
 burst. <code class="docutils literal notranslate"><span class="pre">set_statistic(bva.ANISOTROPY,</span> <span class="pre">...)</span></code> tests the anisotropy.</p>
+<section id="what-is-computed">
+<h3>What is computed<a class="headerlink" href="#what-is-computed" title="Link to this heading">#</a></h3>
+<p>Only photons of stream A or stream B count. A burst is cut into slices
+<span class="math notranslate nohighlight">\(j = 1 \ldots k\)</span>. Slice <span class="math notranslate nohighlight">\(j\)</span> has <span class="math notranslate nohighlight">\(N_j\)</span> photons, <span class="math notranslate nohighlight">\(n_{A,j}\)</span> of them
+in stream A.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">bva.PHOTONS</span></code></dt><dd><p>Slices of <code class="docutils literal notranslate"><span class="pre">photons_per_slice</span></code> photons, one after the other, so <span class="math notranslate nohighlight">\(N_j\)</span> is the
+same in every slice. The photons after the last full slice are left out.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">bva.TIME</span></code></dt><dd><p>Windows of <code class="docutils literal notranslate"><span class="pre">window_ticks</span></code> (macro-time ticks), one after the other. The first window
+starts at the first photon of the burst. The time after the last full window is left
+out. With <code class="docutils literal notranslate"><span class="pre">align_ticks</span></code> the windows start at the first multiple of <code class="docutils literal notranslate"><span class="pre">align_ticks</span></code>
+after the first photon and end at the last multiple before the last photon. With the
+alternation period of µs-ALEX as <code class="docutils literal notranslate"><span class="pre">align_ticks</span></code>, every window holds whole periods.</p>
+</dd>
+</dl>
+<p>A slice counts if it has at least <code class="docutils literal notranslate"><span class="pre">min_photons</span></code> photons (default 1). A burst is tested
+if at least <code class="docutils literal notranslate"><span class="pre">min_slices</span></code> slices count (default 2). For a tested burst:</p>
+<div class="math notranslate nohighlight">
+\[r_j = \frac{n_{A,j}}{N_j}, \qquad
+\bar r = \frac{1}{k} \sum_{j=1}^{k} r_j, \qquad
+s = \sqrt{\frac{1}{k - d} \sum_{j=1}^{k} \left(r_j - \bar r\right)^2}\]</div>
+<div class="math notranslate nohighlight">
+\[p = \frac{\sum_j n_{A,j}}{\sum_j N_j}, \qquad
+\chi^2 = \sum_{j=1}^{k} \frac{\left(n_{A,j} - N_j\, p\right)^2}{N_j\, p\, (1 - p)}\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Value (all without unit)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bva.mean</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\bar r\)</span>, the mean of the slice ratios</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bva.sd</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(s\)</span>, the standard deviation of the slice ratios. <span class="math notranslate nohighlight">\(d\)</span> is <code class="docutils literal notranslate"><span class="pre">ddof</span></code> of
+<code class="docutils literal notranslate"><span class="pre">compute</span></code> (default 1).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bva.ratio</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(p\)</span>, the ratio of all counted photons of the burst</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bva.chi2</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\chi^2\)</span> with <span class="math notranslate nohighlight">\(k - 1\)</span> degrees of freedom; <code class="docutils literal notranslate"><span class="pre">NaN</span></code> if <span class="math notranslate nohighlight">\(p\)</span> is 0 or 1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bva.n_slices</span></code>, <code class="docutils literal notranslate"><span class="pre">bva.mean_slice_photons</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(k\)</span> and the mean of <span class="math notranslate nohighlight">\(N_j\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Shot noise.</strong> If each of <span class="math notranslate nohighlight">\(n\)</span> photons is in stream A with the same probability
+<span class="math notranslate nohighlight">\(p\)</span>, the ratio <span class="math notranslate nohighlight">\(n_A / n\)</span> has the standard deviation</p>
+<div class="math notranslate nohighlight">
+\[\sigma(p, n) = \sqrt{\frac{\phi\, p\, (1 - p)}{n}}\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">BurstVariance.shot_noise_sd(ratio,</span> <span class="pre">photons,</span> <span class="pre">dispersion=1.0)</span></code> returns it.
+<span class="math notranslate nohighlight">\(\phi\)</span> is <code class="docutils literal notranslate"><span class="pre">dispersion</span></code>; 1 is the binomial distribution.</p>
+<p><strong>The limit of a burst.</strong> <code class="docutils literal notranslate"><span class="pre">static_bound(quantile=0.95,</span> <span class="pre">n_mc=300,</span> <span class="pre">seed=11,</span>
+<span class="pre">dispersion=1.0,</span> <span class="pre">ddof=1)</span></code> simulates every tested burst <code class="docutils literal notranslate"><span class="pre">n_mc</span></code> times as a molecule that
+does not change. One simulation draws for every slice a number <span class="math notranslate nohighlight">\(a_j\)</span> from the
+binomial distribution with <span class="math notranslate nohighlight">\(N_j\)</span> photons and the probability <span class="math notranslate nohighlight">\(p\)</span> of the
+burst, and takes the standard deviation <span class="math notranslate nohighlight">\(s^*\)</span> of <span class="math notranslate nohighlight">\(a_j / N_j\)</span> by the formula
+above. The limit is the <code class="docutils literal notranslate"><span class="pre">quantile</span></code> of the <code class="docutils literal notranslate"><span class="pre">n_mc</span></code> values of <span class="math notranslate nohighlight">\(s^*\)</span>, times
+<span class="math notranslate nohighlight">\(\sqrt{\phi}\)</span>. Between two sorted values it is interpolated linearly, as
+<code class="docutils literal notranslate"><span class="pre">numpy.quantile</span></code> does. Give <code class="docutils literal notranslate"><span class="pre">static_bound</span></code> the <code class="docutils literal notranslate"><span class="pre">ddof</span></code> of <code class="docutils literal notranslate"><span class="pre">compute</span></code>. The same
+<code class="docutils literal notranslate"><span class="pre">seed</span></code> gives the same limits with any number of threads.</p>
+<p><code class="docutils literal notranslate"><span class="pre">BurstVariance.classify(sd,</span> <span class="pre">bound)</span></code> is 1 where <span class="math notranslate nohighlight">\(s\)</span> is at most the limit, 0 where
+it is above, and -1 where one of the two is <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. In simulated static bursts with
+slices of 5 photons, 5.3 to 5.4 % of the bursts were above the 0.95 limit for ratios
+between 0.4 and 0.6, and 3.9 to 4.1 % for ratios between 0.05 and 0.95 (6, 20 and 100
+slices per burst, five sets of 4000 bursts each).</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">background_a</span></code> and <code class="docutils literal notranslate"><span class="pre">background_b</span></code> (background photons of A and B per tick),
+slice <span class="math notranslate nohighlight">\(j\)</span> of duration <span class="math notranslate nohighlight">\(T_j\)</span> (ticks) is simulated with its own probability
+<span class="math notranslate nohighlight">\(p_j\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[f_j = \frac{(b_A + b_B)\, T_j}{N_j}, \qquad
+q = \frac{b_A}{b_A + b_B}, \qquad
+p_s = \frac{p \sum_j N_j - q \sum_j f_j N_j}{\sum_j N_j - \sum_j f_j N_j}, \qquad
+p_j = f_j\, q + (1 - f_j)\, p_s\]</div>
+<p><span class="math notranslate nohighlight">\(f_j\)</span> is the background fraction of the slice and <span class="math notranslate nohighlight">\(p_s\)</span> the ratio of the
+molecule alone; both are limited to the range 0 to 1. <span class="math notranslate nohighlight">\(T_j\)</span> is <code class="docutils literal notranslate"><span class="pre">window_ticks</span></code>
+for a window. For a slice of <span class="math notranslate nohighlight">\(N_j\)</span> photons it is the time from the first to the
+last photon, times <span class="math notranslate nohighlight">\(N_j / (N_j - 1)\)</span>.</p>
+<p><strong>Anisotropy.</strong> <code class="docutils literal notranslate"><span class="pre">set_statistic(bva.ANISOTROPY,</span> <span class="pre">g_factor,</span> <span class="pre">l1,</span> <span class="pre">l2)</span></code> replaces
+<span class="math notranslate nohighlight">\(r_j\)</span> by the anisotropy of the slice. Stream A is the detector VV, stream B the
+detector VH:</p>
+<div class="math notranslate nohighlight">
+\[r_j = \frac{n_{A,j} - G\, n_{B,j}}{(1 - 3 l_2)\, n_{A,j} + (2 - 3 l_1)\, G\, n_{B,j}}\]</div>
+<p><span class="math notranslate nohighlight">\(G\)</span> is the sensitivity of VV divided by that of VH. <span class="math notranslate nohighlight">\(l_1\)</span> and <span class="math notranslate nohighlight">\(l_2\)</span>
+describe how the objective mixes the polarisations
+<span class="bibtex-citation" id="id2">[<a class="reference internal" href="zreferences.html#id77" title="Masanori Koshioka, Keiji Sasaki, and Hiroshi Masuhara. Time-dependent fluorescence depolarization analysis in three-dimensional microspectroscopy. Applied Spectroscopy, 49(2):224–228, 1995. doi:10.1366/0003702953963652.">KSM95</a>]</span>. <code class="docutils literal notranslate"><span class="pre">bva.ratio</span></code> stays <span class="math notranslate nohighlight">\(p\)</span>; <code class="docutils literal notranslate"><span class="pre">bva.pooled</span></code> is
+the anisotropy of all counted photons of the burst. <code class="docutils literal notranslate"><span class="pre">static_bound</span></code> simulates the same
+binomial slices and converts them.</p>
+<p><strong>Differences from the published method.</strong> Torella et al.
+<span class="bibtex-citation" id="id3">[<a class="reference internal" href="zreferences.html#id78" title="Joseph P Torella, Seamus J Holden, Yusdi Santoso, Johannes Hohlbein, and Achillefs N Kapanidis. Identifying molecular dynamics in single-molecule FRET experiments with burst variance analysis. Biophysical Journal, 100(6):1568–1577, 2011. doi:10.1016/j.bpj.2011.01.066.">THS+11</a>]</span> cut the bursts into slices of a fixed number of photons
+and compare the standard deviation with <span class="math notranslate nohighlight">\(\sqrt{p(1-p)/n}\)</span>, as here. They also sort
+the bursts into bins of the proximity ratio, pool the slices of a bin and test each bin
+against a confidence limit from simulations. Here every burst is tested on its own,
+against the limit of its own slices, at the <code class="docutils literal notranslate"><span class="pre">quantile</span></code> you give. Nothing corrects for
+the number of bursts: with 0.95, about one static burst in twenty is called dynamic.
+The default <code class="docutils literal notranslate"><span class="pre">ddof=1</span></code> divides by <span class="math notranslate nohighlight">\(k - 1\)</span>. <code class="docutils literal notranslate"><span class="pre">ddof=0</span></code> divides by <span class="math notranslate nohighlight">\(k\)</span>, as the
+published method and FRETBursts <span class="bibtex-citation" id="id4">[<a class="reference internal" href="zreferences.html#id85" title="Antonino Ingargiola, Eitan Lerner, SangYoon Chung, Shimon Weiss, and Xavier Michalet. FRETBursts: an open source toolkit for analysis of freely-diffusing single-molecule FRET. PLoS ONE, 11(8):e0160716, 2016. doi:10.1371/journal.pone.0160716.">ILC+16</a>]</span> do.</p>
+</section>
 </section>
 <section id="photon-by-photon-hmm-h2mm">
 <h2>Photon-by-photon HMM (H2MM)<a class="headerlink" href="#photon-by-photon-hmm-h2mm" title="Link to this heading">#</a></h2>
-<p>H2MM (Pirchi <em>et al.</em>, J. Phys. Chem. B 2016) models the photon stream as a
+<p>H2MM (Pirchi <em>et al.</em>, J. Phys. Chem. B 2016 <span class="bibtex-citation" id="id5">[<a class="reference internal" href="zreferences.html#id79" title="Menahem Pirchi, Roman Tsukanov, Rashid Khamis, Toma E Tomov, Yaron Berger, Dinesh C Khara, Hadas Volkov, Gilad Haran, and Eyal Nir. Photon-by-photon hidden Markov model analysis for microsecond single-molecule FRET kinetics. The Journal of Physical Chemistry B, 120(51):13065–13075, 2016. doi:10.1021/acs.jpcb.6b10726.">PTK+16</a>]</span>) models the photon stream as a
 hidden Markov chain observed one photon at a time. The model
 <span class="math notranslate nohighlight">\(\lambda = \{\pi, A, B\}\)</span> has an initial-state vector <span class="math notranslate nohighlight">\(\pi\)</span>, a
 one-tick transition matrix <span class="math notranslate nohighlight">\(A\)</span>, and an emission matrix <span class="math notranslate nohighlight">\(B\)</span>
@@ -680,11 +788,190 @@ arrive at irregular macro-times, propagating the chain across a gap of
 <span class="nb">print</span><span class="p">(</span><span class="n">best</span><span class="o">.</span><span class="n">n_states</span><span class="p">(),</span> <span class="n">best</span><span class="o">.</span><span class="n">obs_np</span><span class="p">)</span>     <span class="c1"># emission (FRET) per state</span>
 
 <span class="n">path</span><span class="p">,</span> <span class="n">icl</span> <span class="o">=</span> <span class="n">eng</span><span class="o">.</span><span class="n">viterbi_path</span><span class="p">(</span><span class="n">best</span><span class="p">)</span>      <span class="c1"># most-likely state per photon</span>
+<span class="n">eng</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">best</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>                      <span class="c1"># photons the model makes impossible: must be 0</span>
 </pre></div>
 </div>
 <p>The engine also provides <code class="xref py py-func docutils literal notranslate"><span class="pre">HMM.factory_model()</span></code> and
 <code class="xref py py-func docutils literal notranslate"><span class="pre">HMM.simulate_bursts()</span></code> for generating test data, and
 <code class="xref py py-func docutils literal notranslate"><span class="pre">HMM.set_bursts()</span></code> to load pre-extracted per-burst photon streams directly.</p>
+<section id="the-model-and-its-likelihood">
+<h3>The model and its likelihood<a class="headerlink" href="#the-model-and-its-likelihood" title="Link to this heading">#</a></h3>
+<p>A burst has the photons <span class="math notranslate nohighlight">\(m = 1 \ldots M\)</span>. Photon <span class="math notranslate nohighlight">\(m\)</span> has the arrival time
+<span class="math notranslate nohighlight">\(t_m\)</span> (ticks) and the symbol <span class="math notranslate nohighlight">\(y_m\)</span>. A tick is the macro-time clock period
+times <code class="docutils literal notranslate"><span class="pre">time_scale</span></code> (s): <code class="docutils literal notranslate"><span class="pre">set_bursts_from_filter</span></code> and <code class="docutils literal notranslate"><span class="pre">set_bursts_from_tttr</span></code> divide
+the macro time by <code class="docutils literal notranslate"><span class="pre">time_scale</span></code> and drop the remainder. The symbol is the number of the
+stream (0, 1, …), or with micro-time bins
+<code class="docutils literal notranslate"><span class="pre">stream</span> <span class="pre">*</span> <span class="pre">n_micro_bins</span> <span class="pre">+</span> <span class="pre">micro_bin</span></code> (<a class="reference internal" href="#hmm-micro-alphabet"><span class="std std-ref">Adding the lifetime axis</span></a>). The gap before photon
+<span class="math notranslate nohighlight">\(m\)</span> is <span class="math notranslate nohighlight">\(\Delta_m = t_m - t_{m-1}\)</span> (ticks).</p>
+<p>A model with <span class="math notranslate nohighlight">\(n\)</span> states and <span class="math notranslate nohighlight">\(p\)</span> symbols has</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\pi_i\)</span>: the probability that a burst starts in state <span class="math notranslate nohighlight">\(i\)</span>
+(<code class="docutils literal notranslate"><span class="pre">model.prior_np</span></code>),</p></li>
+<li><p><span class="math notranslate nohighlight">\(A_{ij}\)</span>: the probability to go from state <span class="math notranslate nohighlight">\(i\)</span> to state <span class="math notranslate nohighlight">\(j\)</span> within
+one tick (<code class="docutils literal notranslate"><span class="pre">model.trans_np</span></code>),</p></li>
+<li><p><span class="math notranslate nohighlight">\(B_{iy}\)</span>: the probability that a photon from state <span class="math notranslate nohighlight">\(i\)</span> has the symbol
+<span class="math notranslate nohighlight">\(y\)</span> (<code class="docutils literal notranslate"><span class="pre">model.obs_np</span></code>).</p></li>
+</ul>
+<p>The likelihood of a burst is the sum over all sequences of states
+<span class="math notranslate nohighlight">\(s_1 \ldots s_M\)</span> at its photons, and the log-likelihood of the data the sum over
+the bursts <span class="math notranslate nohighlight">\(b\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[L_b = \sum_{s_1 \ldots s_M} \pi_{s_1} B_{s_1 y_1}
+      \prod_{m=2}^{M} \left(A^{\Delta_m}\right)_{s_{m-1} s_m} B_{s_m y_m},
+\qquad
+\ln L = \sum_b \ln L_b\]</div>
+<p>The arrival times enter only through the gaps <span class="math notranslate nohighlight">\(\Delta_m\)</span> in the power of
+<span class="math notranslate nohighlight">\(A\)</span>. Neither the photon rate nor the number of photons of a burst has a term
+(<a class="reference internal" href="#hmm-rate-blind"><span class="std std-ref">Photon rate is ignored, and that is deliberate</span></a>).</p>
+<p>The sum is computed with the scaled forward recursion <span class="bibtex-citation" id="id6">[<a class="reference internal" href="zreferences.html#id84" title="L R Rabiner. A tutorial on hidden Markov models and selected applications in speech recognition. Proceedings of the IEEE, 77(2):257–286, 1989. doi:10.1109/5.18626.">Rab89</a>]</span>:</p>
+<div class="math notranslate nohighlight">
+\[\tilde\alpha_1(i) = \pi_i B_{i y_1}, \qquad
+\tilde\alpha_m(j) = B_{j y_m} \sum_i \alpha_{m-1}(i) \left(A^{\Delta_m}\right)_{ij},
+\qquad
+c_m = \sum_i \tilde\alpha_m(i), \qquad
+\alpha_m(i) = \frac{\tilde\alpha_m(i)}{c_m}, \qquad
+\ln L_b = \sum_{m=1}^{M} \ln c_m\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">HmmModel.loglik</span></code> and <code class="docutils literal notranslate"><span class="pre">HMM.evaluate(model).loglik</span></code> are <span class="math notranslate nohighlight">\(\ln L\)</span> (natural
+logarithm, no unit). If the model makes a photon impossible (<span class="math notranslate nohighlight">\(c_m = 0\)</span>), this
+photon and all later photons of the burst add nothing to the sum, and <span class="math notranslate nohighlight">\(\ln L\)</span> is
+too high. <code class="docutils literal notranslate"><span class="pre">HMM.gamma(model)[1]</span></code> counts the photons of such bursts and must be 0
+(<a class="reference internal" href="whats_new/v0.27.0.html"><span class="doc">Version 0.27.0</span></a>, known issues).</p>
+</section>
+<section id="the-transition-matrix-of-a-gap">
+<h3>The transition matrix of a gap<a class="headerlink" href="#the-transition-matrix-of-a-gap" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(A^{\Delta}\)</span> is built by repeated squaring: about <span class="math notranslate nohighlight">\(\log_2 \Delta\)</span> matrix
+products, not <span class="math notranslate nohighlight">\(\Delta\)</span>. After every product each row is divided by its sum. For a
+matrix whose rows sum to 1 this only removes rounding errors. Two photons with the same
+time (<span class="math notranslate nohighlight">\(\Delta = 0\)</span>) get the unit matrix, so they have the same state. The powers
+are built once for every different gap of the data (<code class="docutils literal notranslate"><span class="pre">HMM.get_unique_dt()</span></code>), not for
+every photon. A <code class="docutils literal notranslate"><span class="pre">time_scale</span></code> above 1 makes the ticks longer and the different gaps
+fewer: 4060 with <code class="docutils literal notranslate"><span class="pre">time_scale=1</span></code> and 1230 with <code class="docutils literal notranslate"><span class="pre">time_scale=7</span></code> for the bursts of the
+example. Photons that fall into the same tick then have the same state.</p>
+<p><span class="math notranslate nohighlight">\(A\)</span> belongs to one tick. For a tick of <span class="math notranslate nohighlight">\(\delta\)</span> (s) and transition
+probabilities much smaller than 1, <span class="math notranslate nohighlight">\(A_{ij} / \delta\)</span> (1/s) is the rate constant
+from state <span class="math notranslate nohighlight">\(i\)</span> to state <span class="math notranslate nohighlight">\(j\)</span>. The library returns <span class="math notranslate nohighlight">\(A\)</span> and does not
+convert it.</p>
+</section>
+<section id="the-fit">
+<h3>The fit<a class="headerlink" href="#the-fit" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">HMM.optimize</span></code> and <code class="docutils literal notranslate"><span class="pre">HMM.fit</span></code> maximise <span class="math notranslate nohighlight">\(\ln L\)</span> with the Baum-Welch algorithm
+(expectation maximisation), as H2MM does <span class="bibtex-citation" id="id7">[<a class="reference internal" href="zreferences.html#id79" title="Menahem Pirchi, Roman Tsukanov, Rashid Khamis, Toma E Tomov, Yaron Berger, Dinesh C Khara, Hadas Volkov, Gilad Haran, and Eyal Nir. Photon-by-photon hidden Markov model analysis for microsecond single-molecule FRET kinetics. The Journal of Physical Chemistry B, 120(51):13065–13075, 2016. doi:10.1021/acs.jpcb.6b10726.">PTK+16</a>]</span>. One step first
+computes the backward recursion and the probability <span class="math notranslate nohighlight">\(\gamma_m(i)\)</span> that the molecule
+was in state <span class="math notranslate nohighlight">\(i\)</span> at photon <span class="math notranslate nohighlight">\(m\)</span>, given all photons of the burst:</p>
+<div class="math notranslate nohighlight">
+\[\beta_M(i) = 1, \qquad
+\beta_m(i) = \frac{1}{c_{m+1}} \sum_j \left(A^{\Delta_{m+1}}\right)_{ij}
+             B_{j y_{m+1}}\, \beta_{m+1}(j), \qquad
+\gamma_m(i) = \alpha_m(i)\, \beta_m(i)\]</div>
+<p>From these it sums three tables of expected counts over all bursts:</p>
+<div class="math notranslate nohighlight">
+\[N^{\pi}_i = \sum_b \gamma_1(i), \qquad
+G_{iy} = \sum_b \sum_{m:\, y_m = y} \gamma_m(i), \qquad
+\xi_{ij} = \sum_b \sum_{m \ge 2,\ \Delta_m &gt; 0}\ \sum_{u,v}
+           \frac{\alpha_{m-1}(u)\, B_{v y_m}\, \beta_m(v)}{c_m}\,
+           \rho^{(\Delta_m)}_{uv,ij}\]</div>
+<div class="math notranslate nohighlight">
+\[\rho^{(\Delta)}_{uv,ij} = \sum_{q=0}^{\Delta - 1}
+    \left(A^{q}\right)_{ui} A_{ij} \left(A^{\Delta - 1 - q}\right)_{jv}\]</div>
+<p><span class="math notranslate nohighlight">\(N^{\pi}_i\)</span> is the expected number of bursts that start in state <span class="math notranslate nohighlight">\(i\)</span>,
+<span class="math notranslate nohighlight">\(G_{iy}\)</span> the expected number of photons with symbol <span class="math notranslate nohighlight">\(y\)</span> from state
+<span class="math notranslate nohighlight">\(i\)</span>, and <span class="math notranslate nohighlight">\(\xi_{ij}\)</span> the expected number of ticks in which the molecule went
+from <span class="math notranslate nohighlight">\(i\)</span> to <span class="math notranslate nohighlight">\(j\)</span> (for <span class="math notranslate nohighlight">\(i = j\)</span>: stayed). The sum of all <span class="math notranslate nohighlight">\(\xi_{ij}\)</span>
+is the number of ticks in all gaps. <span class="math notranslate nohighlight">\(\rho^{(\Delta)}\)</span> counts the steps from
+<span class="math notranslate nohighlight">\(i\)</span> to <span class="math notranslate nohighlight">\(j\)</span> inside a gap that starts in state <span class="math notranslate nohighlight">\(u\)</span> and ends in state
+<span class="math notranslate nohighlight">\(v\)</span>; it is built by the same repeated squaring as <span class="math notranslate nohighlight">\(A^{\Delta}\)</span>.
+<code class="docutils literal notranslate"><span class="pre">HMM.evaluate(model)</span></code> returns the three tables as <code class="docutils literal notranslate"><span class="pre">prior_counts</span></code>, <code class="docutils literal notranslate"><span class="pre">gamma_obs</span></code> and
+<code class="docutils literal notranslate"><span class="pre">xi</span></code>.</p>
+<p>The step ends with the new model:</p>
+<div class="math notranslate nohighlight">
+\[\pi_i \leftarrow \frac{N^{\pi}_i}{\sum_j N^{\pi}_j}, \qquad
+A_{ij} \leftarrow \frac{\xi_{ij}}{\sum_{j'} \xi_{ij'}}, \qquad
+B_{iy} \leftarrow \frac{G_{iy}}{\sum_{y'} G_{iy'}}\]</div>
+<p>Every <span class="math notranslate nohighlight">\(A_{ij}\)</span> with <span class="math notranslate nohighlight">\(i \ne j\)</span> below <code class="docutils literal notranslate"><span class="pre">min_trans</span></code> (default 1e-12) is set to
+<code class="docutils literal notranslate"><span class="pre">min_trans</span></code>, and the rows of <span class="math notranslate nohighlight">\(A\)</span> are divided by their sums again.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">accelerate=False</span></code> the steps are repeated until <span class="math notranslate nohighlight">\(\ln L\)</span> rises by less than
+<code class="docutils literal notranslate"><span class="pre">tol</span></code> (default 1e-7) from one step to the next, or until <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> steps (default
+500). <code class="docutils literal notranslate"><span class="pre">model.converged</span></code> says which of the two ended the fit.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">accelerate=True</span></code> (the default) the fit uses SQUAREM
+<span class="bibtex-citation" id="id8">[<a class="reference internal" href="zreferences.html#id81" title="Ravi Varadhan and Christophe Roland. Simple and globally convergent methods for accelerating the convergence of any EM algorithm. Scandinavian Journal of Statistics, 35(2):335–353, 2008. doi:10.1111/j.1467-9469.2007.00585.x.">VR08</a>]</span>. <span class="math notranslate nohighlight">\(\theta\)</span> stands for all entries of <span class="math notranslate nohighlight">\(\pi\)</span>,
+<span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>, and <span class="math notranslate nohighlight">\(F(\theta)\)</span> for one step. Every cycle makes two plain
+steps and tries a longer one, with <span class="math notranslate nohighlight">\(s &gt; 1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\theta_1 = F(\theta_0), \quad
+\theta_2 = F(\theta_1), \quad
+r = \theta_1 - \theta_0, \quad
+v = \theta_2 - 2 \theta_1 + \theta_0, \quad
+s = \frac{\lVert r \rVert}{\lVert v \rVert}, \quad
+\theta' = \theta_0 + 2 s\, r + s^2 v\]</div>
+<p><span class="math notranslate nohighlight">\(s = 1\)</span> is <span class="math notranslate nohighlight">\(\theta_2\)</span>. While an entry of <span class="math notranslate nohighlight">\(\theta'\)</span> is 0 or less (for
+<span class="math notranslate nohighlight">\(A_{ij}\)</span> with <span class="math notranslate nohighlight">\(i \ne j\)</span>: <code class="docutils literal notranslate"><span class="pre">min_trans</span></code> or less), <span class="math notranslate nohighlight">\(s\)</span> goes half of the way
+back to 1. An entry must not become 0, because a step never leaves a 0. The next cycle
+starts from <span class="math notranslate nohighlight">\(\theta'\)</span> if <span class="math notranslate nohighlight">\(\ln L(\theta') \ge \ln L(\theta_2)\)</span>, otherwise from
+<span class="math notranslate nohighlight">\(\theta_2\)</span>. So <span class="math notranslate nohighlight">\(\ln L\)</span> never falls. The fit stops as with
+<code class="docutils literal notranslate"><span class="pre">accelerate=False</span></code>: when a plain step raises <span class="math notranslate nohighlight">\(\ln L\)</span> by less than <code class="docutils literal notranslate"><span class="pre">tol</span></code>, or after
+<code class="docutils literal notranslate"><span class="pre">max_iter</span></code> steps. <code class="docutils literal notranslate"><span class="pre">model.n_iter</span></code> counts the steps, three per cycle.</p>
+<p>Three things to know about the result:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">model.loglik</span></code> is <span class="math notranslate nohighlight">\(\ln L\)</span> of the model before the last step, and
+<code class="docutils literal notranslate"><span class="pre">model.prior</span></code>, <code class="docutils literal notranslate"><span class="pre">model.trans</span></code> and <code class="docutils literal notranslate"><span class="pre">model.obs</span></code> are the model after it.
+<code class="docutils literal notranslate"><span class="pre">HMM.evaluate(model).loglik</span></code> is <span class="math notranslate nohighlight">\(\ln L\)</span> of the returned model.</p></li>
+<li><p>The stop rule looks at the rise of <span class="math notranslate nohighlight">\(\ln L\)</span>, not at the distance to the maximum.</p></li>
+<li><p>The accelerated and the plain fit can end at different models: at another local maximum,
+or on a flat stretch where one step gains less than <code class="docutils literal notranslate"><span class="pre">tol</span></code>. In 380 simulated sets with 2
+to 4 states <span class="math notranslate nohighlight">\(\ln L\)</span> of the accelerated fit was lower in 9, by 1.3 at most, and
+higher in 11, by up to 7.8; it took 131 000 steps where the plain fit took 751 000.
+Several start models (<code class="docutils literal notranslate"><span class="pre">n_restarts</span></code>) help against the first, a smaller <code class="docutils literal notranslate"><span class="pre">tol</span></code> against
+the second.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">HMM.fit(n_states,</span> <span class="pre">n_restarts)</span></code> runs <code class="docutils literal notranslate"><span class="pre">optimize</span></code> from <code class="docutils literal notranslate"><span class="pre">n_restarts</span></code> start models and
+returns the fit with the largest <code class="docutils literal notranslate"><span class="pre">loglik</span></code>. Start model <span class="math notranslate nohighlight">\(r\)</span> is
+<code class="docutils literal notranslate"><span class="pre">HMM.factory_model(n_states,</span> <span class="pre">n_symbols,</span> <span class="pre">1e-4,</span> <span class="pre">seed</span> <span class="pre">+</span> <span class="pre">r)</span></code>: <span class="math notranslate nohighlight">\(\pi_i = 1/n\)</span>,
+<span class="math notranslate nohighlight">\(A_{ij} = 10^{-4}\)</span> for <span class="math notranslate nohighlight">\(i \ne j\)</span>, and rows of <span class="math notranslate nohighlight">\(B\)</span> that go in a
+straight line from <span class="math notranslate nohighlight">\(1 - g_i\)</span> at the first symbol to <span class="math notranslate nohighlight">\(g_i\)</span> at the last, with
+<span class="math notranslate nohighlight">\(g_i = (i + 1)/(n + 1)\)</span> for the states <span class="math notranslate nohighlight">\(i = 0 \ldots n - 1\)</span>, plus normal
+noise with a standard deviation of 0.05, then divided by the row sum. With one state
+every entry of <span class="math notranslate nohighlight">\(B\)</span> is <span class="math notranslate nohighlight">\(1/p\)</span>.</p>
+<p>With an <code class="docutils literal notranslate"><span class="pre">HmmRestraints</span></code> object, <code class="docutils literal notranslate"><span class="pre">optimize</span></code> compares
+<span class="math notranslate nohighlight">\(\ln L + \sum (\kappa - 1) \ln \theta\)</span> in its stop rule (<code class="docutils literal notranslate"><span class="pre">model.logpost</span></code>). The
+sum runs over all entries <span class="math notranslate nohighlight">\(\theta\)</span> of <span class="math notranslate nohighlight">\(\pi\)</span>, <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> with
+their concentrations <span class="math notranslate nohighlight">\(\kappa\)</span>. The step adds <span class="math notranslate nohighlight">\(\kappa - 1\)</span> to
+<span class="math notranslate nohighlight">\(N^{\pi}_i\)</span>, <span class="math notranslate nohighlight">\(\xi_{ij}\)</span> and <span class="math notranslate nohighlight">\(G_{iy}\)</span> before it divides by the row sums; a
+sum below 0 is set to 0.</p>
+</section>
+<section id="number-of-states-bic-and-icl">
+<h3>Number of states: BIC and ICL<a class="headerlink" href="#number-of-states-bic-and-icl" title="Link to this heading">#</a></h3>
+<p>The largest <span class="math notranslate nohighlight">\(\ln L\)</span> does not fall when a state is added. Two criteria add a price
+for the <span class="math notranslate nohighlight">\(K\)</span> free numbers of the model; the smaller value is the better model:</p>
+<div class="math notranslate nohighlight">
+\[K = n^2 + (p - 1)\, n - 1, \qquad
+\mathrm{BIC} = -2 \ln L + K \ln N, \qquad
+\mathrm{ICL} = -2 \ln \hat L + K \ln N\]</div>
+<div class="math notranslate nohighlight">
+\[\ln \hat L = \sum_b \max_{s_1 \ldots s_M} \left[ \ln \pi_{s_1} + \ln B_{s_1 y_1}
+    + \sum_{m=2}^{M} \left( \ln \left(A^{\Delta_m}\right)_{s_{m-1} s_m}
+    + \ln B_{s_m y_m} \right) \right]\]</div>
+<p><span class="math notranslate nohighlight">\(N\)</span> is the number of photons of all loaded bursts (<code class="docutils literal notranslate"><span class="pre">HMM.get_n_photons()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">model.n_phot</span></code>). <span class="math notranslate nohighlight">\(K\)</span> counts <span class="math notranslate nohighlight">\(n - 1\)</span> numbers of <span class="math notranslate nohighlight">\(\pi\)</span>,
+<span class="math notranslate nohighlight">\(n (n - 1)\)</span> of <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(n (p - 1)\)</span> of <span class="math notranslate nohighlight">\(B\)</span> (<code class="docutils literal notranslate"><span class="pre">model.n_free()</span></code>).
+<code class="docutils literal notranslate"><span class="pre">model.bic()</span></code> is the BIC <span class="bibtex-citation" id="id9">[<a class="reference internal" href="zreferences.html#id82" title="Gideon Schwarz. Estimating the dimension of a model. The Annals of Statistics, 6(2):461–464, 1978. doi:10.1214/aos/1176344136.">Sch78</a>]</span> with <code class="docutils literal notranslate"><span class="pre">model.loglik</span></code>.
+<code class="docutils literal notranslate"><span class="pre">HMM.viterbi_path(model)</span></code> returns the ICL <span class="bibtex-citation" id="id10">[<a class="reference internal" href="zreferences.html#id83" title="C Biernacki, G Celeux, and G Govaert. Assessing a mixture model for clustering with the integrated completed likelihood. IEEE Transactions on Pattern Analysis and Machine Intelligence, 22(7):719–725, 2000. doi:10.1109/34.865189.">BCG00</a>]</span> as its second
+value; <span class="math notranslate nohighlight">\(\ln \hat L\)</span> is the logarithm of the probability of the most likely state
+sequence together with the photons. <span class="math notranslate nohighlight">\(K\)</span> and the ICL are those of Harris et al.
+(equations 1 and 2 of <span class="bibtex-citation" id="id11">[<a class="reference internal" href="zreferences.html#id80" title="Paul David Harris, Alessandra Narducci, Christian Gebhardt, Thorben Cordes, Shimon Weiss, and Eitan Lerner. Multi-parameter photon-by-photon hidden Markov modeling. Nature Communications, 13(1):1000, 2022. doi:10.1038/s41467-022-28632-x.">HNG+22</a>]</span>). The modified criterion BIC’ used in
+that work is not computed.</p>
+<p><span class="math notranslate nohighlight">\(K\)</span> counts every column of <span class="math notranslate nohighlight">\(B\)</span>. For a fit with an <code class="docutils literal notranslate"><span class="pre">HmmEmissionSpec</span></code>
+(below), which has far fewer free numbers, <span class="math notranslate nohighlight">\(K\)</span> is too large and both criteria are
+too high.</p>
+</section>
+<section id="the-states-of-the-photons">
+<h3>The states of the photons<a class="headerlink" href="#the-states-of-the-photons" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">HMM.viterbi_path(model)</span></code> returns for every photon the state of the sequence that
+maximises the bracket above (the Viterbi algorithm <span class="bibtex-citation" id="id12">[<a class="reference internal" href="zreferences.html#id84" title="L R Rabiner. A tutorial on hidden Markov models and selected applications in speech recognition. Proceedings of the IEEE, 77(2):257–286, 1989. doi:10.1109/5.18626.">Rab89</a>]</span>). It
+works with logarithms; a probability of 0 is replaced by the smallest positive number,
+2.2e-308. <code class="docutils literal notranslate"><span class="pre">HMM.gamma(model)</span></code> returns <span class="math notranslate nohighlight">\(\gamma_m(i) / \sum_j \gamma_m(j)\)</span> for
+every photon and state, as 32-bit numbers. <a class="reference internal" href="hmm-state-decoding.html"><span class="doc">HMM state decoding: distributions, not winner-takes-all</span></a> shows which of the
+two answers which question, and how to draw states.</p>
+</section>
 </section>
 <section id="one-molecule-per-burst-the-assumption-that-matters-most">
 <span id="hmm-one-molecule"></span><h2>One molecule per burst — the assumption that matters most<a class="headerlink" href="#one-molecule-per-burst-the-assumption-that-matters-most" title="Link to this heading">#</a></h2>
@@ -742,7 +1029,7 @@ produces, the burst contains a genuine change-point that is simply not a
 conformational one.</p>
 <p><strong>Coincident bursts cannot be recognised one by one.</strong> Three statistics that could
 show a second molecule, tested against the ground truth of
-<a class="reference internal" href="simulator-guide.html#tttrlib.SimEngine" title="tttrlib.SimEngine"><code class="xref py py-class docutils literal notranslate"><span class="pre">tttrlib.SimEngine</span></code></a> — molecules diffusing through a focus, with
+<code class="xref py py-class docutils literal notranslate"><span class="pre">tttrlib.SimEngine</span></code> — molecules diffusing through a focus, with
 <code class="docutils literal notranslate"><span class="pre">emitting_molecule()</span></code> naming the emitter of every photon — and replicated over
 independent seeds:</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -1008,6 +1295,13 @@ is exactly what sampling with replacement means:</p>
 </tbody>
 </table>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">HmmEval.posterior_sd_analytic(n_states,</span> <span class="pre">alpha=1.0)</span></code> reads every row of the three
+tables of expected counts (<code class="docutils literal notranslate"><span class="pre">prior_counts</span></code>, <code class="docutils literal notranslate"><span class="pre">xi</span></code>, <code class="docutils literal notranslate"><span class="pre">gamma_obs</span></code>) as a Dirichlet
+distribution with the parameters <span class="math notranslate nohighlight">\(a_i\)</span> = count + <code class="docutils literal notranslate"><span class="pre">alpha</span></code> and returns its
+standard deviations:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{sd}_i = \sqrt{\frac{a_i\, (a_0 - a_i)}{a_0^2\, (a_0 + 1)}}, \qquad
+a_0 = \sum_i a_i\]</div>
 <p>The analytic gap is not a defect — it is what that function’s own
 documentation says. Conditioning on the state path drops
 <span class="math notranslate nohighlight">\(\mathrm{Var}(E[\theta \mid y, \text{path}])\)</span>, so it is a <em>lower bound</em>
@@ -1195,10 +1489,12 @@ exact, background is <em>correctable</em> once <span class="math notranslate noh
 pattern are for. On a micro-time alphabet the pattern matters as well as the
 fraction: scatter follows the IRF, while “dirt” carries a long lifetime, and the
 two dilute different parts of the decay.</p>
-<p>Per-state <strong>brightness</strong> can still be read out <em>after</em> decoding, since state and
-position are independent and the unknown envelope cancels in a ratio. That is a
-post-hoc measurement, not a likelihood term, and it is only trustworthy while
-switching is slow compared with the burst transit.</p>
+<p>The table <code class="docutils literal notranslate"><span class="pre">spec.build()</span></code> returns contains the background, so <code class="docutils literal notranslate"><span class="pre">viterbi_path</span></code>,
+<code class="docutils literal notranslate"><span class="pre">gamma</span></code> and <code class="docutils literal notranslate"><span class="pre">evaluate</span></code> are right for a model with a known background. The fit of
+lifetimes with <code class="docutils literal notranslate"><span class="pre">optimize(...,</span> <span class="pre">emission)</span></code> is not: see
+<a class="reference internal" href="#fitting-with-a-parameterised-emission">Fitting with a parameterised emission</a>.</p>
+<p>The brightness of a state is not a result of this analysis, also not after decoding:
+see <a class="reference internal" href="#why-there-is-no-per-state-brightness-read-out">Why there is no per-state brightness read-out</a>.</p>
 </section>
 <section id="adding-the-lifetime-axis">
 <span id="hmm-micro-alphabet"></span><h2>Adding the lifetime axis<a class="headerlink" href="#adding-the-lifetime-axis" title="Link to this heading">#</a></h2>
@@ -1212,6 +1508,13 @@ switching is slow compared with the burst transit.</p>
 <span class="n">eng</span><span class="o">.</span><span class="n">get_n_symbols</span><span class="p">()</span>        <span class="c1"># 2 * 32</span>
 </pre></div>
 </div>
+<p>The bin <span class="math notranslate nohighlight">\(b\)</span> of a photon follows from its micro-time channel <span class="math notranslate nohighlight">\(c\)</span> and the
+number of micro-time channels of the file <span class="math notranslate nohighlight">\(n_c\)</span>
+(<code class="docutils literal notranslate"><span class="pre">data.get_number_of_micro_time_channels()</span></code>):</p>
+<div class="math notranslate nohighlight">
+\[b = \left\lfloor \frac{c\; n_\mathrm{bins}}{n_c} \right\rfloor\]</div>
+<p>The bins cover the whole micro-time range of the file, also when the streams use only a
+part of it. One bin is <code class="docutils literal notranslate"><span class="pre">eng.get_micro_time_bin_width_ns()</span></code> wide (ns).</p>
 <p>This costs the recursions nothing. They read <code class="docutils literal notranslate"><span class="pre">obs[i*p</span> <span class="pre">+</span> <span class="pre">y]</span></code> with <code class="docutils literal notranslate"><span class="pre">p</span></code> a
 runtime integer and never ask what <code class="docutils literal notranslate"><span class="pre">y</span></code> means, so the micro-time axis is a
 wider emission table rather than a second code path — and <code class="docutils literal notranslate"><span class="pre">n_micro_bins</span> <span class="pre">==</span> <span class="pre">1</span></code>
@@ -1318,7 +1621,8 @@ is not needed merely because the instrument offers 4096 channels.</p>
 <p><code class="xref py py-class docutils literal notranslate"><span class="pre">HmmEmissionSpec</span></code> generates the table from a per-state, per-stream
 lifetime spectrum instead of leaving all <code class="docutils literal notranslate"><span class="pre">n_streams</span> <span class="pre">*</span> <span class="pre">n_micro_bins</span></code> columns
 free:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spec</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">HmmEmissionSpec</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">tau</span><span class="o">=</span><span class="mf">4.0</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dt</span> <span class="o">=</span> <span class="n">eng</span><span class="o">.</span><span class="n">get_micro_time_bin_width_ns</span><span class="p">()</span>     <span class="c1"># the bin width of the loaded data, ns</span>
+<span class="n">spec</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">HmmEmissionSpec</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">tau</span><span class="o">=</span><span class="mf">4.0</span><span class="p">)</span>
 <span class="n">spec</span><span class="o">.</span><span class="n">set_spectrum</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">HmmLifetimeSpectrum</span><span class="p">(</span><span class="mf">4.0</span><span class="p">))</span>       <span class="c1"># donor, dark acceptor</span>
 <span class="n">spec</span><span class="o">.</span><span class="n">set_spectrum</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">HmmLifetimeSpectrum</span><span class="p">(</span><span class="mf">2.0</span><span class="p">))</span>       <span class="c1"># donor, E = 0.5</span>
 <span class="n">spec</span><span class="o">.</span><span class="n">irf_center</span><span class="p">,</span> <span class="n">spec</span><span class="o">.</span><span class="n">irf_fwhm</span> <span class="o">=</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">0.09</span>    <span class="c1"># analytic Gaussian IRF, ns</span>
@@ -1329,6 +1633,41 @@ free:</p>
 <span class="n">spec</span><span class="o">.</span><span class="n">set_model</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">dt</span></code> must be the bin width of the data in the engine. With another value the table is
+built on another time axis than the photons, and a fitted lifetime is scaled by the
+ratio of the two widths.</p>
+<p><code class="docutils literal notranslate"><span class="pre">spec.build()</span></code> returns the table. <span class="math notranslate nohighlight">\(p_{ik}\)</span> is the probability of stream
+<span class="math notranslate nohighlight">\(k\)</span> in state <span class="math notranslate nohighlight">\(i\)</span> (<code class="docutils literal notranslate"><span class="pre">stream_probability</span></code>), <span class="math notranslate nohighlight">\(f_{ik}(b)\)</span> the decay of
+this state and stream in micro-time bin <span class="math notranslate nohighlight">\(b\)</span> with <span class="math notranslate nohighlight">\(\sum_b f_{ik}(b) = 1\)</span>,
+<span class="math notranslate nohighlight">\(g(k, b)\)</span> the shape of the background and <span class="math notranslate nohighlight">\(f_\mathrm{bg}\)</span> its fraction
+(<code class="docutils literal notranslate"><span class="pre">background_fraction</span></code>):</p>
+<div class="math notranslate nohighlight">
+\[B_{i,(k,b)} = (1 - f_\mathrm{bg})\, \frac{p_{ik}}{\sum_{k'} p_{ik'}}\, f_{ik}(b)
+              + f_\mathrm{bg}\, g(k, b)\]</div>
+<p><span class="math notranslate nohighlight">\(g\)</span> is <code class="docutils literal notranslate"><span class="pre">background</span></code> divided by its sum over all streams and bins. Without
+<code class="docutils literal notranslate"><span class="pre">background</span></code> it is the same for every symbol. The decay is the sum over the components
+<span class="math notranslate nohighlight">\(c\)</span> of the spectrum, with the amplitudes <span class="math notranslate nohighlight">\(a_c\)</span> and the lifetimes
+<span class="math notranslate nohighlight">\(\tau_c\)</span> (ns):</p>
+<div class="math notranslate nohighlight">
+\[f_{ik}(b) = \frac{\sum_c a_c\, h(b; \tau_c)}{\sum_{b'} \sum_c a_c\, h(b'; \tau_c)}\]</div>
+<p><span class="math notranslate nohighlight">\(h(b; \tau)\)</span> is the integral of <span class="math notranslate nohighlight">\(e^{-t/\tau}\)</span> over bin <span class="math notranslate nohighlight">\(b\)</span>. The bin
+starts at <span class="math notranslate nohighlight">\(t_b = t_0 + b\, \Delta\)</span> and has the width <span class="math notranslate nohighlight">\(\Delta\)</span> (<code class="docutils literal notranslate"><span class="pre">t0</span></code> and
+<code class="docutils literal notranslate"><span class="pre">dt</span></code>, ns). Without a response function, and for <span class="math notranslate nohighlight">\(t_b \ge 0\)</span> (else 0):</p>
+<div class="math notranslate nohighlight">
+\[h(b; \tau) = \tau \left(1 - e^{-\Delta/\tau}\right) e^{-t_b/\tau}\]</div>
+<p>With a Gaussian response of centre <span class="math notranslate nohighlight">\(\mu\)</span> (<code class="docutils literal notranslate"><span class="pre">irf_center</span></code>, ns) and standard
+deviation <span class="math notranslate nohighlight">\(\sigma\)</span> = <code class="docutils literal notranslate"><span class="pre">irf_fwhm</span></code> / 2.3548 (ns), and <span class="math notranslate nohighlight">\(\Phi\)</span> the distribution
+function of the standard normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[h(b; \tau) = \tau \left[ F(t_b + \Delta) - F(t_b) \right], \qquad
+F(x) = \Phi(u) - \tfrac{1}{2} \exp\!\left(\tfrac{v^2}{2} - u v\right)
+       \operatorname{erfc}\!\left(\frac{v - u}{\sqrt 2}\right), \qquad
+u = \frac{x - \mu}{\sigma}, \quad v = \frac{\sigma}{\tau}\]</div>
+<p>With a measured response <span class="math notranslate nohighlight">\(R\)</span> (<code class="docutils literal notranslate"><span class="pre">set_irf</span></code>), the sum <span class="math notranslate nohighlight">\(\sum_c a_c\, h(b; \tau_c)\)</span>
+of the first form is replaced by <span class="math notranslate nohighlight">\(\sum_{q=0}^{b} R(q) \sum_c a_c\, h(b - q; \tau_c)\)</span>.</p>
+<p>In all three cases the decay ends at the last bin and its sum over the bins is set
+to 1. Light that arrives after the end of the axis, or from an earlier laser pulse, is
+not in the table. Choose an axis that covers the decay.</p>
 <p>The parameter count is the point. A free categorical over a 4-stream,
 1024-bin alphabet carries 4095 numbers per state and EM does not find its good
 optimum; a spectrum carries a handful whatever the binning, and does. The
@@ -1355,7 +1694,9 @@ photon count <span class="math notranslate nohighlight">\(N\)</span>, a Poisson 
 <div class="math notranslate nohighlight">
 \[P(\{n_k\}) = \underbrace{\mathrm{Poisson}(N)}_{\text{photon rate}}
              \times \underbrace{N!\textstyle\prod_k f_k^{n_k}/n_k!}_{\text{what this engine scores}}\]</div>
-<p>so the counting statistics <em>are</em> handled exactly. Binning resolution is a
+<p>so the counting statistics <em>are</em> handled exactly. The engine scores
+<span class="math notranslate nohighlight">\(\prod_k f_k^{n_k}\)</span>; the factor <span class="math notranslate nohighlight">\(N!/\prod_k n_k!\)</span> does not depend on the
+model and is left out of <span class="math notranslate nohighlight">\(\ln L\)</span>. Binning resolution is a
 scoring-accuracy knob with no statistical cost. The one piece genuinely omitted is the information in <span class="math notranslate nohighlight">\(N\)</span>
 itself: H2MM’s macro-times only propagate the chain, so a state’s <strong>brightness</strong>
 carries no likelihood weight. Making it count needs a state-dependent
@@ -1427,7 +1768,8 @@ count to retreat to — the family itself is wrong.</p>
 <h3>Fitting with a parameterised emission<a class="headerlink" href="#fitting-with-a-parameterised-emission" title="Link to this heading">#</a></h3>
 <p>Pass the spec to <code class="xref py py-func docutils literal notranslate"><span class="pre">HMM.optimize()</span></code> and the M-step re-fits <em>its</em> parameters
 instead of the <code class="docutils literal notranslate"><span class="pre">n_streams</span> <span class="pre">*</span> <span class="pre">n_micro_bins</span></code> free columns:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spec</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">HmmEmissionSpec</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">0.0625</span><span class="p">,</span> <span class="n">tau</span><span class="o">=</span><span class="mf">3.0</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dt</span> <span class="o">=</span> <span class="n">eng</span><span class="o">.</span><span class="n">get_micro_time_bin_width_ns</span><span class="p">()</span>     <span class="c1"># the bin width of the loaded data, ns</span>
+<span class="n">spec</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">HmmEmissionSpec</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">tau</span><span class="o">=</span><span class="mf">3.0</span><span class="p">)</span>
 <span class="n">init</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">HmmModel</span><span class="p">(</span><span class="n">prior</span><span class="p">,</span> <span class="n">trans</span><span class="p">,</span> <span class="n">spec</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
 <span class="n">init</span><span class="o">.</span><span class="n">n_micro_bins</span> <span class="o">=</span> <span class="mi">256</span>
 
@@ -1435,13 +1777,21 @@ instead of the <code class="docutils literal notranslate"><span class="pre">n_st
 <span class="n">spec</span><span class="o">.</span><span class="n">spectrum</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">lifetimes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>      <span class="c1"># the fitted lifetime, read back out</span>
 </pre></div>
 </div>
-<p>The M-step factorises exactly, so this costs almost nothing: with
+<p>Without background the M-step factorises exactly, so this costs almost nothing: with
 <code class="docutils literal notranslate"><span class="pre">obs[i][k,b]</span> <span class="pre">=</span> <span class="pre">p_ik</span> <span class="pre">·</span> <span class="pre">f_ik(b)</span></code>,</p>
 <div class="math notranslate nohighlight">
 \[Q = \underbrace{\sum_{i,k} \Big(\sum_b g_{i,k,b}\Big) \log p_{ik}}_{\text{closed form}}
   + \underbrace{\sum_{i,k} \sum_b g_{i,k,b} \log f_{ik}(b)}_{\text{1-D search per } (i,k)}\]</div>
 <p>The stream split keeps the categorical M-step’s closed form; only the lifetime
-needs a bounded golden-section search, one scalar per (state, stream).</p>
+needs a bounded golden-section search, one scalar per (state, stream).
+<span class="math notranslate nohighlight">\(g_{i,k,b}\)</span> is the table <span class="math notranslate nohighlight">\(G\)</span> of expected counts of the fit, split into state
+<span class="math notranslate nohighlight">\(i\)</span>, stream <span class="math notranslate nohighlight">\(k\)</span> and bin <span class="math notranslate nohighlight">\(b\)</span>. The search runs between <code class="docutils literal notranslate"><span class="pre">tau_min</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tau_max</span></code> (0.05 and 20 ns) and ends at an interval of 1e-6 ns.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">background_fraction</span></code> above 0 the sum over <span class="math notranslate nohighlight">\(\log(p_{ik} f_{ik}(b))\)</span> is no longer
+the whole of it. The step then divides every count <span class="math notranslate nohighlight">\(g_{i,k,b}\)</span> between the state and
+the background, in the ratio of the two terms of <span class="math notranslate nohighlight">\(B_{i,(k,b)}\)</span>, fits the splits and the
+lifetimes to the part of the state, and repeats this until neither changes. The fraction and
+the shape of the background stay as you gave them.</p>
 <p>On the configuration where free EM falls from 0.775 to 0.509, this reaches
 <strong>0.776 starting from a deliberately wrong seed</strong> (8.0 / 0.8 ns against a truth
 of 4.0 / 2.0), and the fitted table has no interior holes by construction.</p>
@@ -1451,7 +1801,7 @@ of 4.0 / 2.0), and the fitted table has no interior holes by construction.</p>
 itself the constraint, and a far stronger one. A prior on a <em>lifetime</em>
 belongs on the lifetime, not on the table it generates. SQUAREM is also
 disabled, because an extrapolated table need not be reachable from any
-parameters. Currently only mono-exponential components are re-fitted; a
+parameters. Only spectra with one lifetime are re-fitted; a
 spectrum with several components keeps its shape and contributes through the
 stream split.</p>
 </div>
@@ -1646,7 +1996,7 @@ decoded assignment.</p>
 <section id="why-the-tttrlib-h2mm-engine-is-fast">
 <span id="hmm-performance"></span><h2>Why the tttrlib H2MM engine is fast<a class="headerlink" href="#why-the-tttrlib-h2mm-engine-is-fast" title="Link to this heading">#</a></h2>
 <p>The reference implementation of H2MM is Harris’s <code class="docutils literal notranslate"><span class="pre">H2MM_C</span></code> (a pthreads C
-library). The tttrlib engine implements the same Baum-Welch EM and Viterbi
+library, <span class="bibtex-citation" id="id13">[<a class="reference internal" href="zreferences.html#id80" title="Paul David Harris, Alessandra Narducci, Christian Gebhardt, Thorben Cordes, Shimon Weiss, and Eitan Lerner. Multi-parameter photon-by-photon hidden Markov modeling. Nature Communications, 13(1):1000, 2022. doi:10.1038/s41467-022-28632-x.">HNG+22</a>]</span>). The tttrlib engine implements the same Baum-Welch EM and Viterbi
 decoding but reaches the <strong>identical</strong> optimum several-fold faster. On a
 simulated 3-state, 200k-photon dataset (macOS, Apple silicon, CPU only):</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -1701,10 +2051,12 @@ Mathematically identical, but the per-photon work drops from <span class="math n
 <span class="math notranslate nohighlight">\(n^2\)</span> and the <span class="math notranslate nohighlight">\(\rho\)</span> cache is read only <span class="math notranslate nohighlight">\(n_{slots}\)</span> times.</p>
 </dd>
 <dt><strong>3. SQUAREM acceleration.</strong></dt><dd><p>Plain Baum-Welch converges linearly. tttrlib wraps the EM map in SQUAREM
-(Varadhan &amp; Roland 2008, scheme S3), a squared-extrapolation accelerator with
-a monotonicity safeguard. It reaches the <em>same</em> EM fixed point in far fewer
-maps — 54 vs. 172 on the benchmark above — which is the difference between
-the 345 ms and 103 ms rows. <code class="docutils literal notranslate"><span class="pre">H2MM_C</span></code> has no equivalent.</p>
+(Varadhan &amp; Roland 2008, scheme S3 <span class="bibtex-citation" id="id14">[<a class="reference internal" href="zreferences.html#id81" title="Ravi Varadhan and Christophe Roland. Simple and globally convergent methods for accelerating the convergence of any EM algorithm. Scandinavian Journal of Statistics, 35(2):335–353, 2008. doi:10.1111/j.1467-9469.2007.00585.x.">VR08</a>]</span>), a
+squared-extrapolation accelerator with a monotonicity safeguard. On the
+benchmark above it reached the <em>same</em> maximum in far fewer
+maps — 47 vs. 176 — which is the difference between
+the 345 ms and 103 ms rows. This does not hold for every data set: see
+<a class="reference internal" href="#the-fit">The fit</a>. <code class="docutils literal notranslate"><span class="pre">H2MM_C</span></code> has no equivalent.</p>
 </dd>
 <dt><strong>4. Allocation-free, persistently-threaded kernels.</strong></dt><dd><p>The <span class="math notranslate nohighlight">\(A^{\Delta t}\)</span> / <span class="math notranslate nohighlight">\(\rho\)</span> caches are rebuilt every EM map, so
 the pair-power (binary-exponentiation) build reuses per-thread scratch
@@ -1791,8 +2143,18 @@ engine’s isolated environment:</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#burst-variance-analysis">Burst Variance Analysis</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#photon-by-photon-hmm-h2mm">Photon-by-photon HMM (H2MM)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#burst-variance-analysis">Burst Variance Analysis</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-computed">What is computed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#photon-by-photon-hmm-h2mm">Photon-by-photon HMM (H2MM)</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model-and-its-likelihood">The model and its likelihood</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-transition-matrix-of-a-gap">The transition matrix of a gap</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-fit">The fit</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#number-of-states-bic-and-icl">Number of states: BIC and ICL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-states-of-the-photons">The states of the photons</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-molecule-per-burst-the-assumption-that-matters-most">One molecule per burst — the assumption that matters most</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-there-is-no-per-state-brightness-read-out">Why there is no per-state brightness read-out</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-a-converged-fit-with-phasors">Checking a converged fit with phasors</a></li>
@@ -1848,7 +2210,7 @@ engine’s isolated environment:</p>
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1867,6 +2229,11 @@ engine’s isolated environment:</p>
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

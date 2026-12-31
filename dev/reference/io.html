@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/io';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -81,6 +81,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -473,6 +474,7 @@
 <li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">Other names</a></li>
 </ul>
 </div>
 </nav></div>
@@ -554,6 +556,10 @@
 <dt><code class="docutils literal notranslate"><span class="pre">can_stream(container_type)</span></code></dt><dd><p>True if anything can stream into this container type.</p>
 </dd>
 </dl>
+<dl class="simple" id="api-close-written">
+<dt><code class="docutils literal notranslate"><span class="pre">close_written(fp,</span> <span class="pre">filename)</span></code></dt><dd><p>fclose for a file that was written; throws if anything is missing in it.</p>
+</dd>
+</dl>
 <dl class="simple" id="api-container-chunks">
 <dt><code class="docutils literal notranslate"><span class="pre">container_chunks(spec,</span> <span class="pre">chunk=1048576,</span> <span class="pre">container_type=-1)</span></code></dt><dd><p>Read a container’s records in pieces, decoding each into one TTTR.</p>
 </dd>
@@ -571,7 +577,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-hdf5-table-available">
-<dt><code class="docutils literal notranslate"><span class="pre">hdf5_table_available()</span></code></dt><dd><p>True when tttrlib was built with HDF5 support (<code class="docutils literal notranslate"><span class="pre">BUILD_PHOTON_HDF</span></code>). The functions below all fail cleanly when it is false.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">hdf5_table_available()</span></code></dt><dd><p>True when tttrlib was built with HDF5 support (`BUILD_PHOTON_HDF`). The functions below all fail cleanly when it is false.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-hdf5-table-groups">
@@ -579,7 +585,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-hdf5-table-has">
-<dt><code class="docutils literal notranslate"><span class="pre">hdf5_table_has(filename,</span> <span class="pre">group=&quot;/&quot;)</span></code></dt><dd><p>Whether one particular group holds a table. Agrees with <code class="docutils literal notranslate"><span class="pre">hdf5_table_groups</span></code> for every group, and is silent on any input.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">hdf5_table_has(filename,</span> <span class="pre">group=&quot;/&quot;)</span></code></dt><dd><p>Whether one particular group holds a table. Agrees with hdf5_table_groups for every group, and is silent on any input.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-hdf5-table-remove">
@@ -623,7 +629,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-pto-read-events">
-<dt><code class="docutils literal notranslate"><span class="pre">pto_read_events(spec,</span> <span class="pre">first_event,</span> <span class="pre">n_events,</span> <span class="pre">out)</span></code></dt><dd><p>Read a range of events out of a photon object, into a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">pto_read_events(spec,</span> <span class="pre">first_event,</span> <span class="pre">n_events,</span> <span class="pre">out)</span></code></dt><dd><p>Read a range of events out of a photon object, into a TTTR.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-read-csv">
@@ -643,7 +649,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-read-hdf5-table">
-<dt><code class="docutils literal notranslate"><span class="pre">read_hdf5_table(filename,</span> <span class="pre">group=&quot;/&quot;,</span> <span class="pre">with_groups=True)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">read_hdf5_table_into</span></code>. Returns by value, which for a large table means a second copy at the peak – prefer the in-place form from a binding.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">read_hdf5_table(filename,</span> <span class="pre">group=&quot;/&quot;,</span> <span class="pre">with_groups=True)</span></code></dt><dd><p>See also: read_hdf5_table_into. Returns by value, which for a large table means a second copy at the peak – prefer the in-place form from a binding.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-read-hdf5-table-columns">
@@ -651,11 +657,11 @@
 </dd>
 </dl>
 <dl class="simple" id="api-read-hdf5-table-into">
-<dt><code class="docutils literal notranslate"><span class="pre">read_hdf5_table_into(out,</span> <span class="pre">filename,</span> <span class="pre">group=&quot;/&quot;,</span> <span class="pre">with_groups=True)</span></code></dt><dd><p>Read a columnar HDF5 table into <code class="docutils literal notranslate"><span class="pre">out</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">read_hdf5_table_into(out,</span> <span class="pre">filename,</span> <span class="pre">group=&quot;/&quot;,</span> <span class="pre">with_groups=True)</span></code></dt><dd><p>See also: read_hdf5_table_into, reading only some columns and some rows.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-read-set-file">
-<dt><code class="docutils literal notranslate"><span class="pre">read_set_file(filename)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">parse_set</span></code>, for a sidecar on disk. Empty if the file cannot be read.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">read_set_file(filename)</span></code></dt><dd><p>See also: parse_set, for a sidecar on disk. Empty if the file cannot be read.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-read-table">
@@ -667,7 +673,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-replace-file">
-<dt><code class="docutils literal notranslate"><span class="pre">replace_file(_from,</span> <span class="pre">to)</span></code></dt><dd><p>Move <code class="docutils literal notranslate"><span class="pre">from</span></code> onto <code class="docutils literal notranslate"><span class="pre">to</span></code>, replacing <code class="docutils literal notranslate"><span class="pre">to</span></code> if it is already there.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">replace_file(_from,</span> <span class="pre">to)</span></code></dt><dd><p>Move `from` onto `to`, replacing `to` if it is already there.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-table-columns">
@@ -683,7 +689,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-table-groups">
-<dt><code class="docutils literal notranslate"><span class="pre">table_groups(spec)</span></code></dt><dd><p>Every group path in the table, depth first. Empty for a spec that names no table – a question, unlike <code class="docutils literal notranslate"><span class="pre">read_table</span></code>, so it is silent on any input.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">table_groups(spec)</span></code></dt><dd><p>Every group path in the table, depth first. Empty for a spec that names no table – a question, unlike read_table, so it is silent on any input.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-table-has">
@@ -715,7 +721,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-write-csv-string">
-<dt><code class="docutils literal notranslate"><span class="pre">write_csv_string(store,</span> <span class="pre">options=tttrlib::io::CsvWriteOptions())</span></code></dt><dd><p>For a caller that is about to put the text somewhere that is not a filesystem – a socket, a clipboard, a test. The whole table is in memory twice at the moment it returns, which is exactly why the file path does not go through here.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">write_csv_string(store,</span> <span class="pre">options=tttrlib::io::CsvWriteOptions())</span></code></dt><dd><p>See also: write_csv, into a string rather than a file.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-write-hdf5">
@@ -735,7 +741,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-zlib-inflate">
-<dt><code class="docutils literal notranslate"><span class="pre">zlib_inflate(in_data,</span> <span class="pre">n_data)</span></code></dt><dd><p>zlib (RFC 1950) decompression of <code class="docutils literal notranslate"><span class="pre">n_data</span></code> bytes.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">zlib_inflate(in_data,</span> <span class="pre">n_data)</span></code></dt><dd><p>zlib (RFC 1950) decompression of `n_data` bytes.</p>
 </dd>
 </dl>
 </section>
@@ -751,10 +757,10 @@
 <td><p>One parameter of a “.set” sidecar, as the file spells it.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#api-csvoptions"><span class="std std-ref">CsvOptions</span></a></p></td>
-<td><p>How a CSV file is read: delimiter, quotes, header, precision, threads.</p></td>
+<td><p>The options of the CSV reader: how a row is split into values, which …</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-csvwriteoptions"><span class="std std-ref">CsvWriteOptions</span></a></p></td>
-<td><p>How a CSV file is written: delimiter, quoting, number format, columns.</p></td>
+<td><p>The options of the CSV writer: the delimiter and the quotes, the text for …</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#api-matfile"><span class="std std-ref">MatFile</span></a></p></td>
 <td><p>A Level-5 MAT-file as a flat tree of arrays.</p></td>
@@ -811,7 +817,7 @@
 </section>
 <section id="csvoptions">
 <span id="api-csvoptions"></span><h3>CsvOptions<a class="headerlink" href="#csvoptions" title="Link to this heading">#</a></h3>
-<p>How a CSV file is read: delimiter, quotes, header, precision, threads.</p>
+<p>The options of the CSV reader: how a row is split into values, which values count as missing and how the columns get their types.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -819,34 +825,34 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">block_size</span></code></p></td>
-<td><p>Target bytes per parallel block. Boundaries move to the next record end.</p></td>
+<td><p>Largest size of a block that one thread parses (bytes). A block ends at the next end of a row; the reader takes smaller blocks for a small file. Default: 16777216 (16 MiB).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comment</span></code></p></td>
 <td><p>Lines beginning with this are not data. <code class="docutils literal notranslate"><span class="pre">\0</span></code> (the default) is off.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delimiter</span></code></p></td>
-<td></td>
+<td><p>The character between two values of a row. Default: ‘,’.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">force_text_columns</span></code></p></td>
-<td><p>Explicit types by column name, bypassing inference for those columns.</p></td>
+<td><p>Names of the columns that are kept as text, whatever their values look like. For these columns no type is inferred. Default: none.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_header</span></code></p></td>
-<td></td>
+<td><p>If true, the first row gives the names of the columns. If false, the first row is data and the columns are named f0, f1,… Default: true.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">na_values</span></code></p></td>
-<td><p>Values read as “missing”: the row is marked invalid in that column.</p></td>
+<td><p>Values read as “missing”: the row is marked invalid in that column. Default: the empty value, “NA”, “N/A”, “na”, “null”, “NULL”, “NaN”, “nan”, “None” and “-“.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">newlines_in_values</span></code></p></td>
 <td><p>Whether a quoted value may contain a raw newline.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quote</span></code></p></td>
-<td></td>
+<td><p>The character that encloses a value which holds the delimiter or the quote itself; inside such a value the quote is written twice. Default: ‘”’.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">threads</span></code></p></td>
-<td><p>0 to decide, 1 to force serial, or an explicit count.</p></td>
+<td><p>Number of threads that parse the file. 0: as many as the computer has cores; 1 or a negative number: one thread; a larger number: that many. Default: 0.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_float32</span></code></p></td>
-<td><p>Store inferred floating-point columns as float32. Half the memory, and more than the precision a plot axis can show.</p></td>
+<td><p>If true, columns of real numbers are stored as float32 and not as float64: half the memory, and more than the precision a plot axis can show. Default: false.</p></td>
 </tr>
 </tbody>
 </table>
@@ -855,7 +861,7 @@
 </section>
 <section id="csvwriteoptions">
 <span id="api-csvwriteoptions"></span><h3>CsvWriteOptions<a class="headerlink" href="#csvwriteoptions" title="Link to this heading">#</a></h3>
-<p>How a CSV file is written: delimiter, quoting, number format, columns.</p>
+<p>The options of the CSV writer: the delimiter and the quotes, the text for missing values and for numbers, which rows and columns are written, and the threads.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -872,22 +878,22 @@
 <td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">block_rows</span></code></p></td>
-<td><p>Rows per parallel block. Also the flush granularity.</p></td>
+<td><p>Number of rows that one thread formats as a block (rows). Blocks are written to the file in order. Default: 16384.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">columns</span></code></p></td>
-<td><p>Which columns, by name and in this order. Empty for all of them, in store order. A name that is not a column is an error, not a skip.</p></td>
+<td><p>Which columns are written, by name and in this order. Empty: all columns, in the order of the store. A name that is not a column is an error, not a skip. Default: empty.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comment</span></code></p></td>
 <td><p>The character a metadata line begins with.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delimiter</span></code></p></td>
-<td></td>
+<td><p>The character written between two values of a row. Default: ‘,’.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eol</span></code></p></td>
 <td><p>“\n”, or “\r\n” for the strict RFC 4180 reading. Both read back.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">false_string</span></code></p></td>
-<td></td>
+<td><p>The text written for false in a column of booleans. Default: “false”.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float_decimals</span></code></p></td>
 <td><p>Digits after the decimal point, as printf’s <code class="docutils literal notranslate"><span class="pre">%.&lt;n&gt;f</span></code>, or -1 to leave the choice to <code class="docutils literal notranslate"><span class="pre">float_precision</span></code>.</p></td>
@@ -896,7 +902,7 @@
 <td><p>Significant digits for real columns, or 0 for the shortest text that reads back as the same double.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_header</span></code></p></td>
-<td><p>Write the column names as the first row.</p></td>
+<td><p>If true, the names of the columns are written as the first row. Default: true.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">keep_decimal_point</span></code></p></td>
 <td><p>Write an integral value in a real column with a trailing “.0”.</p></td>
@@ -911,19 +917,19 @@
 <td><p>What an invalid (missing) value is written as. Empty is what the reader’s default <code class="docutils literal notranslate"><span class="pre">na_values</span></code> takes back as missing.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quote</span></code></p></td>
-<td></td>
+<td><p>The character that encloses a quoted value; a quote inside the value is written twice. Default: ‘”’.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quoting</span></code></p></td>
-<td></td>
+<td><p>Which values are written inside quotes. <code class="docutils literal notranslate"><span class="pre">CsvQuoting::Needed</span></code>: only values that hold the delimiter, the quote or a line end. <code class="docutils literal notranslate"><span class="pre">CsvQuoting::All</span></code>: every value, numbers too. <code class="docutils literal notranslate"><span class="pre">CsvQuoting::Never</span></code>: none, and the write fails when a value needs quotes. In Python the values are CsvQuoting_Needed, CsvQuoting_All and CsvQuoting_Never. Default: Needed.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selected_only</span></code></p></td>
-<td><p>Write only the selected rows, when the store is gated. False writes the whole table and ignores the selection.</p></td>
+<td><p>If true and the store has a row selection, only the selected rows are written. If false, the whole table is written and the selection is ignored. Default: true.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">threads</span></code></p></td>
-<td><p>0 to decide, 1 to force serial, or an explicit count.</p></td>
+<td><p>Number of threads that format the rows. 0: as many as the computer has cores; 1 or a negative number: one thread; a larger number: that many. Default: 0.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">true_string</span></code></p></td>
-<td></td>
+<td><p>The text written for true in a column of booleans. Default: “true”.</p></td>
 </tr>
 </tbody>
 </table>
@@ -940,16 +946,16 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_child</span></code>()</p></td>
-<td></td>
+<td><p>Puts one array inside another: appends a node to the children of a cell, struct or object node.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_node</span></code>()</p></td>
-<td><p>Append an array; returns its index. <code class="docutils literal notranslate"><span class="pre">real_type</span></code> / <code class="docutils literal notranslate"><span class="pre">imag_type</span></code> are miTYPEs (ignored for cells and structs).</p></td>
+<td><p>Append an array; returns its index. `real_type` / `imag_type` are miTYPEs (ignored for cells and structs).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_node_field_name</span></code>()</p></td>
-<td></td>
+<td><p>Adds a field to a struct or object node; the fields keep the order of the calls.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_top_level</span></code>()</p></td>
-<td></td>
+<td><p>Makes a node a variable of the file.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">big_endian</span></code>()</p></td>
 <td><p>True when the file was written big-endian (“MI”).</p></td>
@@ -961,73 +967,73 @@
 <td><p>Number of nodes, top-level and nested.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_children</span></code>()</p></td>
-<td></td>
+<td><p>The arrays inside a cell, a struct or an object, as node indices.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_class</span></code>()</p></td>
-<td></td>
+<td><p>MATLAB class of an array, as a number of MatClass.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_class_name</span></code>()</p></td>
-<td></td>
+<td><p>Name of the MATLAB class of an object (array class 3, MAT_OBJECT).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_complex</span></code>()</p></td>
-<td></td>
+<td><p>Says whether an array has an imaginary part (node_imag).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_dims</span></code>()</p></td>
-<td></td>
+<td><p>Dimensions of an array, as MATLAB counts them (rows, columns, …).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_error</span></code>()</p></td>
 <td><p>Why an MAT_UNREADABLE node could not be read.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_field_name</span></code>()</p></td>
-<td><p>Name of field <code class="docutils literal notranslate"><span class="pre">k</span></code> (fields are exposed one at a time so no binding needs a string-vector type).</p></td>
+<td><p>Name of field `k` (fields are exposed one at a time so no binding needs a string-vector type).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_global</span></code>()</p></td>
-<td></td>
+<td><p>Says whether a variable is marked as global in the file.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_imag</span></code>()</p></td>
 <td><p>Payload bytes of the imaginary part (empty unless complex).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_imag_type</span></code>()</p></td>
-<td></td>
+<td><p>Storage type of the bytes of the imaginary part, as a number of MatDataType.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_logical</span></code>()</p></td>
-<td></td>
+<td><p>Says whether an array is a MATLAB logical array (true/false values).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_n_fields</span></code>()</p></td>
 <td><p>Number of struct/object fields.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_name</span></code>()</p></td>
-<td></td>
+<td><p>Name of an array.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_real</span></code>()</p></td>
 <td><p>Payload bytes of the real (or only) part.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_real_type</span></code>()</p></td>
-<td></td>
+<td><p>Storage type of the bytes of the real (or only) part, as a number of MatDataType.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read</span></code>()</p></td>
-<td><p>Read <code class="docutils literal notranslate"><span class="pre">filename</span></code>, replacing the current contents.</p></td>
+<td><p>Read `filename`, replacing the current contents.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_buffer</span></code>()</p></td>
 <td><p>Parse a whole file already in memory.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">save</span></code>()</p></td>
-<td><p>Write the file. Each variable becomes one miCOMPRESSED element when <code class="docutils literal notranslate"><span class="pre">compress</span></code> is set, a plain miMATRIX otherwise.</p></td>
+<td><p>Write the file. Each variable becomes one miCOMPRESSED element when `compress` is set, a plain miMATRIX otherwise.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">save_buffer</span></code>()</p></td>
-<td><p>The whole file as bytes, as <code class="docutils literal notranslate"><span class="pre">save()</span></code> would write it.</p></td>
+<td><p>The whole file as bytes, as save() would write it.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_header_text</span></code>()</p></td>
-<td></td>
+<td><p>Sets the descriptive text that save() writes at the start of the file.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_node_class_name</span></code>()</p></td>
-<td></td>
+<td><p>Sets the name of the MATLAB class of an object node (array class 3, MAT_OBJECT).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_node_imag</span></code>()</p></td>
-<td></td>
+<td><p>Sets the bytes of the imaginary part of a complex array.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_node_real</span></code>()</p></td>
-<td></td>
+<td><p>Sets the bytes of the real (or only) part of a numeric or char array.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">top_level</span></code>()</p></td>
 <td><p>The variables, in file order.</p></td>
@@ -1059,10 +1065,10 @@
 <td><p>What to call this sink when something goes wrong with it.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">submit</span></code>()</p></td>
-<td><p>Take <code class="docutils literal notranslate"><span class="pre">n</span></code> events. The four arrays are parallel and equal length.</p></td>
+<td><p>Take `n` events. The four arrays are parallel and equal length.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">submit_events</span></code>()</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">submit</span></code> with a length per array, for callers that pass arrays.</p></td>
+<td><p>submit with a length per array, for callers that pass arrays.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1079,7 +1085,7 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_sink</span></code>()</p></td>
-<td><p>Attach a consumer. Not owned; it must outlive the hub.</p></td>
+<td><p>Attach a consumer. Not owned; it must outlive the hub. A consumer that is already attached is not attached a second time.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">error</span></code>()</p></td>
 <td><p>Why the last submit or flush returned false.</p></td>
@@ -1094,7 +1100,7 @@
 <td><p>Events handed to this hub.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_sinks</span></code>()</p></td>
-<td></td>
+<td><p>Number of consumers attached to the hub.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">remove_sink</span></code>()</p></td>
 <td><p>Detach a consumer. Safe to call for one that was never attached.</p></td>
@@ -1123,28 +1129,28 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_inspection_data</span></code>()</p></td>
-<td></td>
+<td><p>Stores an intensity trace, a decay histogram and metadata in one call.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_inspection_decay</span></code>()</p></td>
-<td></td>
+<td><p>Stores the decay histogram of one detection channel in the container, for a quick look at a measurement without reading its photons.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_inspection_metadata</span></code>()</p></td>
-<td></td>
+<td><p>Stores the metadata of a measurement as JSON text in the container.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_inspection_trace</span></code>()</p></td>
-<td><p>Embed cheap inspection data (time trace, fluorescence decays, <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> metadata) into the PTO container.</p></td>
+<td><p>Embed cheap inspection data (time trace, fluorescence decays, TTTR metadata) into the PTO container.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_sidecar_file</span></code>()</p></td>
 <td><p>Add a measurement that stays in its own file beside the container.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">build_cues</span></code>()</p></td>
-<td><p>Index a photon payload: where every <code class="docutils literal notranslate"><span class="pre">every_n_events</span></code> -th event is.</p></td>
+<td><p>Index a photon payload: where every `every_n_events`-th event is.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">classify</span></code>()</p></td>
 <td><p>pto_classify_path: the sniffers first, then the extension table.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">create</span></code>()</p></td>
-<td><p>Create an empty container, replacing anything already at <code class="docutils literal notranslate"><span class="pre">filename</span></code>.</p></td>
+<td><p>Create an empty container, replacing anything already at `filename`.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1216,10 +1222,10 @@
 <td><p>Hand over events. Copies and returns; does no file I/O.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">auto_checkpoint</span></code>()</p></td>
-<td></td>
+<td><p>Number of waiting events from which the writer makes a batch durable by itself (see set_auto_checkpoint).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">buffer_limit</span></code>()</p></td>
-<td></td>
+<td><p>Largest number of events that may wait in memory before append() blocks (see set_buffer_limit).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">checkpoint</span></code>()</p></td>
 <td><p>Drain everything appended so far to disk and make it durable.</p></td>
@@ -1228,7 +1234,7 @@
 <td><p>Drain, checkpoint, stop the writer thread, close. Also done by the destructor.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">create</span></code>()</p></td>
-<td><p>Open <code class="docutils literal notranslate"><span class="pre">filename</span></code> and start the writer thread.</p></td>
+<td><p>Open `filename` and start the writer thread.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">error</span></code>()</p></td>
 <td><p>Why the last call returned false.</p></td>
@@ -1237,7 +1243,7 @@
 <td><p>Finish whatever is pending. A hub calls this on every sink at the end.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_open</span></code>()</p></td>
-<td></td>
+<td><p>Says whether a file is open for writing.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_buffered</span></code>()</p></td>
 <td><p>Events handed over but not yet on disk.</p></td>
@@ -1246,25 +1252,25 @@
 <td><p>Events a reader would get from the file right now.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_dropped</span></code>()</p></td>
-<td><p>Photons lost. Always zero, and public so a test can say so.</p></td>
+<td><p>Photons lost. **Always zero**, and public so a test can say so.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_stalls</span></code>()</p></td>
-<td><p>How often <code class="docutils literal notranslate"><span class="pre">append</span></code> had to wait for the disk. The backpressure signal.</p></td>
+<td><p>How often append had to wait for the disk. The backpressure signal.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_auto_checkpoint</span></code>()</p></td>
 <td><p>Write a chunk automatically once this many events are buffered.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_buffer_limit</span></code>()</p></td>
-<td><p>How many events may sit in memory before <code class="docutils literal notranslate"><span class="pre">append</span></code> blocks.</p></td>
+<td><p>How many events may sit in memory before append blocks.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sink_name</span></code>()</p></td>
 <td><p>What to call this sink when something goes wrong with it.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stall_nanoseconds</span></code>()</p></td>
-<td><p>Nanoseconds <code class="docutils literal notranslate"><span class="pre">append</span></code> has spent waiting, in total.</p></td>
+<td><p>Nanoseconds append has spent waiting, in total.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">submit</span></code>()</p></td>
-<td><p>Take <code class="docutils literal notranslate"><span class="pre">n</span></code> events. The four arrays are parallel and equal length.</p></td>
+<td><p>Take `n` events. The four arrays are parallel and equal length.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1377,7 +1383,7 @@
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1396,6 +1402,11 @@
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

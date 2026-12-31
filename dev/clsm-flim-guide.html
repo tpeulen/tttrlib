@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'clsm-flim-guide';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -83,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -655,7 +656,7 @@ which channels occur as events that are not photons
 as a lifetime. The mean lifetime subtracts the response function:
 <span class="math notranslate nohighlight">\(\tau = M_1(\mathrm{decay}) / M_0(\mathrm{decay}) - M_1(\mathrm{IRF}) / M_0(\mathrm{IRF})\)</span>,
 where <span class="math notranslate nohighlight">\(M_0\)</span> is the number of photons and <span class="math notranslate nohighlight">\(M_1\)</span> the sum of their micro times
-<span class="bibtex-citation" id="id1">[<a class="reference internal" href="zreferences.html#id47" title="Irvin Isenberg, Robert D. Dyson, and Richard Hanson. Studies on the Analysis of Fluorescence Decay Data by the Method of Moments. Biophysical Journal, 13(10):1090–1115, October 1973. URL: https://linkinghub.elsevier.com/retrieve/pii/S0006349573860473 (visited on 2020-04-30), doi:10.1016/S0006-3495(73)86047-3.">IDH73</a>]</span>. <code class="docutils literal notranslate"><span class="pre">background_fraction</span></code> with <code class="docutils literal notranslate"><span class="pre">background</span></code> subtracts a
+<span class="bibtex-citation" id="id1">[<a class="reference internal" href="zreferences.html#id53" title="Irvin Isenberg, Robert D. Dyson, and Richard Hanson. Studies on the Analysis of Fluorescence Decay Data by the Method of Moments. Biophysical Journal, 13(10):1090–1115, October 1973. URL: https://linkinghub.elsevier.com/retrieve/pii/S0006349573860473 (visited on 2020-04-30), doi:10.1016/S0006-3495(73)86047-3.">IDH73</a>]</span>. <code class="docutils literal notranslate"><span class="pre">background_fraction</span></code> with <code class="docutils literal notranslate"><span class="pre">background</span></code> subtracts a
 background pattern first.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -675,6 +676,62 @@ the half circle, mixtures inside it.</p>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">frequency=-1</span></code> (the default) takes the repetition rate of the laser from the header.
 <a class="reference internal" href="auto_examples/flim/plot_phasor.html"><span class="doc">Phasor analysis of images</span></a> shows the plot.</p>
+<section id="what-is-computed">
+<h3>What is computed<a class="headerlink" href="#what-is-computed" title="Link to this heading">#</a></h3>
+<p>A pixel has <span class="math notranslate nohighlight">\(N\)</span> photons with the micro-time channels <span class="math notranslate nohighlight">\(c_k\)</span>, whole numbers
+from 0. Its phasor is</p>
+<div class="math notranslate nohighlight">
+\[g_\mathrm{exp} = \frac{1}{N} \sum_{k=1}^{N} \cos(2\pi f c_k), \qquad
+s_\mathrm{exp} = \frac{1}{N} \sum_{k=1}^{N} \sin(2\pi f c_k) .\]</div>
+<p>This is the first Fourier component of the decay of the pixel: the phasor of Digman et
+al. <span class="bibtex-citation" id="id2">[<a class="reference internal" href="zreferences.html#id40" title="Michelle A. Digman, Valeria R. Caiolfa, Moreno Zamai, and Enrico Gratton. The phasor approach to fluorescence lifetime imaging analysis. Biophysical Journal, 94(2):L14-L16, 2008. URL: https://www.sciencedirect.com/science/article/pii/S0006349508707112, doi:https://doi.org/10.1529/biophysj.107.120154.">DCZG08</a>]</span> and the polar plot of Redford and Clegg
+<span class="bibtex-citation" id="id3">[<a class="reference internal" href="zreferences.html#id41" title="Glen I Redford and Robert M Clegg. Polar plot representation for frequency-domain analysis of fluorescence lifetimes. Journal of Fluorescence, 15(5):805–815, 2005. doi:10.1007/s10895-005-2990-8.">RC05</a>]</span>, as a sum over the photons instead of an integral over the
+decay.</p>
+<p><code class="docutils literal notranslate"><span class="pre">frequency</span></code> is <span class="math notranslate nohighlight">\(f\)</span> in cycles per micro-time channel, not in Hz. The default is
+the micro-time resolution divided by the macro-time resolution. In a file whose macro
+time counts laser pulses this is one cycle per laser period. In the example
+<span class="math notranslate nohighlight">\(f = 2.0 \cdot 10^{-4}\)</span>: one period of 50 ns has 5000 channels of 10 ps. There is
+no argument for the harmonic; pass <code class="docutils literal notranslate"><span class="pre">frequency=2</span> <span class="pre">*</span> <span class="pre">f</span></code> for the second harmonic.</p>
+<p>A decay <span class="math notranslate nohighlight">\(e^{-t/\tau}\)</span> with the lifetime <span class="math notranslate nohighlight">\(\tau\)</span> (s), recorded over a whole
+period, lies on the half circle <span class="math notranslate nohighlight">\((g - \tfrac{1}{2})^2 + s^2 = \tfrac{1}{4}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[g = \frac{1}{1 + \omega^2 \tau^2}, \qquad
+s = \frac{\omega \tau}{1 + \omega^2 \tau^2}, \qquad
+\omega = \frac{2\pi f}{\text{micro-time resolution}} .\]</div>
+<p>The response function turns and shortens all phasors by the same complex factor,
+because the phasor of a convolution is the product of the phasors. With <code class="docutils literal notranslate"><span class="pre">tttr_irf</span></code>
+the phasor <span class="math notranslate nohighlight">\((g_\mathrm{irf}, s_\mathrm{irf})\)</span> of all photons of that measurement is
+computed with the same sums and divided out:</p>
+<div class="math notranslate nohighlight">
+\[g + i s = \frac{g_\mathrm{exp} + i s_\mathrm{exp}}{g_\mathrm{irf} + i s_\mathrm{irf}} ,
+\qquad
+g = \frac{g_\mathrm{exp}\, g_\mathrm{irf} + s_\mathrm{exp}\, s_\mathrm{irf}}
+         {g_\mathrm{irf}^2 + s_\mathrm{irf}^2}, \quad
+s = \frac{s_\mathrm{exp}\, g_\mathrm{irf} - g_\mathrm{exp}\, s_\mathrm{irf}}
+         {g_\mathrm{irf}^2 + s_\mathrm{irf}^2} .\]</div>
+<p>An IRF measurement with fewer than two photons raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. Without
+<code class="docutils literal notranslate"><span class="pre">tttr_irf</span></code> the result is <span class="math notranslate nohighlight">\((g_\mathrm{exp}, s_\mathrm{exp})\)</span>. With
+<code class="docutils literal notranslate"><span class="pre">correct_irf_offset=True</span></code> and no <code class="docutils literal notranslate"><span class="pre">tttr_irf</span></code> only the position of the pulse is
+divided out: <span class="math notranslate nohighlight">\(g_\mathrm{irf} + i s_\mathrm{irf} = e^{2\pi i f c_r}\)</span>, where
+<span class="math notranslate nohighlight">\(c_r\)</span> is the first channel in which the decay of all photons reaches half of its
+maximum.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">micro_time_resolution</span> <span class="o">/</span> <span class="n">data</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">macro_time_resolution</span>
+<span class="n">line</span><span class="p">,</span> <span class="n">pixel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">intensity</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">photons</span> <span class="o">=</span> <span class="p">[]</span>                                <span class="c1"># of this pixel in all frames</span>
+<span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">n_frames</span><span class="p">):</span>
+    <span class="n">photons</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">image</span><span class="p">[</span><span class="n">frame</span><span class="p">][</span><span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="p">)][</span><span class="nb">int</span><span class="p">(</span><span class="n">pixel</span><span class="p">)]</span><span class="o">.</span><span class="n">get_tttr_indices</span><span class="p">())</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">micro_times</span><span class="p">[</span><span class="n">photons</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f</span> <span class="o">*</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f</span> <span class="o">*</span> <span class="n">irf</span><span class="o">.</span><span class="n">micro_times</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">([</span><span class="n">z</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">z</span><span class="o">.</span><span class="n">imag</span><span class="p">],</span> <span class="n">phasor</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">pixel</span><span class="p">],</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">))</span>      <span class="c1"># True</span>
+</pre></div>
+</div>
+<p>A pixel gets a phasor when it has more than <code class="docutils literal notranslate"><span class="pre">minimum_number_of_photons</span></code> photons: with
+30, it needs 31. Every other pixel is <span class="math notranslate nohighlight">\((-1, -1)\)</span>, a point that no decay has. The
+array is <code class="docutils literal notranslate"><span class="pre">float32</span></code> with the shape (frames, lines, pixels, 2). <code class="docutils literal notranslate"><span class="pre">stack_frames=True</span></code>
+gives one frame from the photons of all frames.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tttrlib.DecayPhasor.compute_phasor(micro_times,</span> <span class="pre">frequency=f)</span></code> computes the same
+sums for any array of micro times and returns <span class="math notranslate nohighlight">\((g, s)\)</span>.</p>
+</section>
 </section>
 <section id="decays">
 <h2>Decays<a class="headerlink" href="#decays" title="Link to this heading">#</a></h2>
@@ -777,7 +834,10 @@ one pixel overflow. Use <code class="docutils literal notranslate"><span class="
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mean-arrival-time-and-mean-lifetime">Mean arrival time and mean lifetime</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phasor">Phasor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phasor">Phasor</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-computed">What is computed</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decays">Decays</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#image-correlation">Image correlation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-trust-an-image">Before you trust an image</a></li>
@@ -819,7 +879,7 @@ one pixel overflow. Use <code class="docutils literal notranslate"><span class="
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -838,6 +898,11 @@ one pixel overflow. Use <code class="docutils literal notranslate"><span class="
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

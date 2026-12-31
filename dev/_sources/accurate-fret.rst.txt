@@ -174,6 +174,11 @@ Check it
 * Plot :math:`E` against the donor lifetime. Static molecules lie on the static FRET
   line. A constant offset points to a wrong :math:`\gamma`; bursts to the right of the
   line are dynamic (:doc:`hmm-bva`).
+* Select the bursts by all their photons, those after acceptor excitation included. A
+  minimum number of photons after donor excitation keeps the bursts that have by chance many
+  of them: in a simulation with at least 30 such photons per burst :math:`\gamma` came out
+  1.4 % and :math:`\beta` 7.5 % off; the acceptor-only bursts are lost, and with them
+  :math:`\delta`.
 * Molecules that change between states must not enter the calibration of :math:`\gamma`.
 * Take the background from a measurement of the buffer, or from the photons between the
   bursts.

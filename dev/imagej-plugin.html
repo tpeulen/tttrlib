@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'imagej-plugin';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -81,6 +81,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -698,11 +699,11 @@ chisurf. Multiply by <code class="docutils literal notranslate"><span class="pre
 <code class="docutils literal notranslate"><span class="pre">true</span></code>, editable in <em>Detector Definition…</em>) decides whether there is a VV/VH
 split at all:</p>
 <ul class="simple">
-<li><p><strong>resolved</strong> — a detector’s <code class="docutils literal notranslate"><span class="pre">chs</span></code> list is read as interleaved
-parallel/perpendicular: <strong>even positions in the list</strong> are parallel, odd are
-perpendicular. Explicit <code class="docutils literal notranslate"><span class="pre">ch_p</span></code> / <code class="docutils literal notranslate"><span class="pre">ch_s</span></code> lists override the interleaving.</p></li>
+<li><p><strong>resolved</strong> — a detector’s <code class="docutils literal notranslate"><span class="pre">chs</span></code> list is read as VV and VH in turn:
+<strong>even positions in the list</strong> are VV, odd are VH. Explicit <code class="docutils literal notranslate"><span class="pre">ch_p</span></code> / <code class="docutils literal notranslate"><span class="pre">ch_s</span></code>
+lists override the interleaving.</p></li>
 <li><p><strong>not resolved</strong> — the channels are a single unpolarised stream; there is no
-perpendicular set, and a leftover <code class="docutils literal notranslate"><span class="pre">ch_p</span></code>/<code class="docutils literal notranslate"><span class="pre">ch_s</span></code> does not resurrect one.</p></li>
+VH set, and a leftover <code class="docutils literal notranslate"><span class="pre">ch_p</span></code>/<code class="docutils literal notranslate"><span class="pre">ch_s</span></code> does not resurrect one.</p></li>
 </ul>
 <p>Tick <em>Split parallel / perpendicular</em> to get separate <code class="docutils literal notranslate"><span class="pre">…_p</span></code> and <code class="docutils literal notranslate"><span class="pre">…_s</span></code> image
 channels. <code class="docutils literal notranslate"><span class="pre">g_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">l1</span></code> and <code class="docutils literal notranslate"><span class="pre">l2</span></code> are carried through for downstream
@@ -961,7 +962,7 @@ Python and R (<code class="docutils literal notranslate"><span class="pre">test/
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -980,6 +981,11 @@ Python and R (<code class="docutils literal notranslate"><span class="pre">test/
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

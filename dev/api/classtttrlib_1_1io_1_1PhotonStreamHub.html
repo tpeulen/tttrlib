@@ -111,15 +111,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a984db4f1f83375838e6b9cf9819718a9" id="r_a984db4f1f83375838e6b9cf9819718a9"><td class="memItemLeft" align="right" valign="top"><a id="a984db4f1f83375838e6b9cf9819718a9" name="a984db4f1f83375838e6b9cf9819718a9"></a>
 PhotonStreamHub &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const PhotonStreamHub &amp;)=delete</td></tr>
 <tr class="memitem:aa9f841940b3520f1f6e9d97b21214791" id="r_aa9f841940b3520f1f6e9d97b21214791"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9f841940b3520f1f6e9d97b21214791">add_sink</a> (<a class="el" href="classtttrlib_1_1io_1_1PhotonSink.html">PhotonSink</a> *sink)</td></tr>
-<tr class="memdesc:aa9f841940b3520f1f6e9d97b21214791"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attach a consumer. Not owned; it must outlive the hub.  <br /></td></tr>
+<tr class="memdesc:aa9f841940b3520f1f6e9d97b21214791"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attach a consumer. Not owned; it must outlive the hub. A consumer that is already attached is not attached a second time.  <br /></td></tr>
 <tr class="memitem:a7ab7674a0d3feaa1f1aff57154350a29" id="r_a7ab7674a0d3feaa1f1aff57154350a29"><td class="memItemLeft" align="right" valign="top"><a id="a7ab7674a0d3feaa1f1aff57154350a29" name="a7ab7674a0d3feaa1f1aff57154350a29"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>add_owned_sink</b> (std::unique_ptr&lt; <a class="el" href="classtttrlib_1_1io_1_1PhotonSink.html">PhotonSink</a> &gt; sink)</td></tr>
 <tr class="memdesc:a7ab7674a0d3feaa1f1aff57154350a29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attach a consumer and take ownership of it. <br /></td></tr>
 <tr class="memitem:acc7b0eb7c138051405290d30336ecb3a" id="r_acc7b0eb7c138051405290d30336ecb3a"><td class="memItemLeft" align="right" valign="top"><a id="acc7b0eb7c138051405290d30336ecb3a" name="acc7b0eb7c138051405290d30336ecb3a"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>remove_sink</b> (<a class="el" href="classtttrlib_1_1io_1_1PhotonSink.html">PhotonSink</a> *sink)</td></tr>
 <tr class="memdesc:acc7b0eb7c138051405290d30336ecb3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detach a consumer. Safe to call for one that was never attached. <br /></td></tr>
-<tr class="memitem:adda83f958baaa92c0e1e3353c7b5f396" id="r_adda83f958baaa92c0e1e3353c7b5f396"><td class="memItemLeft" align="right" valign="top"><a id="adda83f958baaa92c0e1e3353c7b5f396" name="adda83f958baaa92c0e1e3353c7b5f396"></a>
-std::size_t&#160;</td><td class="memItemRight" valign="bottom"><b>n_sinks</b> () const</td></tr>
+<tr class="memitem:adda83f958baaa92c0e1e3353c7b5f396" id="r_adda83f958baaa92c0e1e3353c7b5f396"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adda83f958baaa92c0e1e3353c7b5f396">n_sinks</a> () const</td></tr>
+<tr class="memdesc:adda83f958baaa92c0e1e3353c7b5f396"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of consumers attached to the hub.  <br /></td></tr>
 <tr class="memitem:a1fed5fa72ed168e3ffbf3bb866767349" id="r_a1fed5fa72ed168e3ffbf3bb866767349"><td class="memItemLeft" align="right" valign="top"><a id="a1fed5fa72ed168e3ffbf3bb866767349" name="a1fed5fa72ed168e3ffbf3bb866767349"></a>
 std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>n_events</b> () const</td></tr>
 <tr class="memdesc:a1fed5fa72ed168e3ffbf3bb866767349"><td class="mdescLeft">&#160;</td><td class="mdescRight">Events handed to this hub. <br /></td></tr>
@@ -162,7 +162,7 @@ std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bott
       </table>
 </div><div class="memdoc">
 
-<p>Attach a consumer. Not owned; it must outlive the hub. </p>
+<p>Attach a consumer. Not owned; it must outlive the hub. A consumer that is already attached is not attached a second time. </p>
 <p>Borrowed rather than owned so a caller can keep a typed handle to its correlator and read the result out of it — which is the whole point of attaching one. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a7ab7674a0d3feaa1f1aff57154350a29" title="Attach a consumer and take ownership of it.">add_owned_sink</a> </dd></dl>
 
 </div>
@@ -193,6 +193,26 @@ std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bott
 <p>Finish whatever is pending. A hub calls this on every sink at the end. </p>
 
 <p>Reimplemented from <a class="el" href="classtttrlib_1_1io_1_1PhotonSink.html#a8628b4d6f96682c039068db478de90b9">tttrlib::io::PhotonSink</a>.</p>
+
+</div>
+</div>
+<a id="adda83f958baaa92c0e1e3353c7b5f396" name="adda83f958baaa92c0e1e3353c7b5f396"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adda83f958baaa92c0e1e3353c7b5f396">&#9670;&#160;</a></span>n_sinks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t tttrlib::io::PhotonStreamHub::n_sinks </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Number of consumers attached to the hub. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of sinks; a sink that is handed to <a class="el" href="#aa9f841940b3520f1f6e9d97b21214791" title="Attach a consumer. Not owned; it must outlive the hub. A consumer that is already attached is not att...">add_sink()</a> a second time is not added again </dd></dl>
 
 </div>
 </div>

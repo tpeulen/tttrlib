@@ -24,23 +24,6 @@ including gated, sliced, and normalized correlation variants.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Introduction ============">
-
-.. only:: html
-
-  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_estimate_noise_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/correlation/plot_estimate_noise`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Estimating the noise of the correlation curves</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="Introduction ------------ Fluorescence Correlation Spectroscopy (FCS) in cells often suffers from artifacts caused by bright aggregates or vesicles, depletion of fluorophores or bleaching of a fluorescent background. A common practice is to record multiple FCS curves and reject manually FCS curves. When recording TTTR data that is later correlated the processing of the data, i.e., the computation of FCS curves and the sorting based on certain criteria Ries2010 can be automated to greatly simplify and accelerate the data analysis.">
 
 .. only:: html
@@ -53,6 +36,23 @@ including gated, sliced, and normalized correlation variants.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Correlation of sliced TTTR objects</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Introduction ============">
+
+.. only:: html
+
+  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_estimate_noise_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/correlation/plot_estimate_noise`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Estimating the noise of the correlation curves</div>
     </div>
 
 
@@ -253,8 +253,8 @@ including gated, sliced, and normalized correlation variants.
 .. toctree::
    :hidden:
 
-   /auto_examples/correlation/plot_estimate_noise
    /auto_examples/correlation/plot_sliced_correlation
+   /auto_examples/correlation/plot_estimate_noise
    /auto_examples/correlation/plot_gated_correlation
    /auto_examples/correlation/plot_full_correlation
    /auto_examples/correlation/plot_confocor3_two_ch_correlation

@@ -42,7 +42,7 @@ fluorescence data from DNA samples labeled with fluorescent dyes.
 
 Import required libraries
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-49
+.. GENERATED FROM PYTHON SOURCE LINES 24-47
 
 .. code-block:: Python
 
@@ -61,23 +61,27 @@ Import required libraries
         """
         data_root = os.environ.get('TTTRLIB_DATA')
         if not data_root:
-            print("TTTRLIB_DATA is not set. Please set it to the root of your tttr-data repository.")
-            raise SystemExit(0)
+            raise FileNotFoundError("TTTRLIB_DATA is not set. Please set it to the root of your tttr-data repository.")
 
         sm_dna_folder = os.path.join(data_root, "bh", "bh_spc132_sm_dna")
         spc_files = sorted(Path(sm_dna_folder).glob("*.spc"))
         if not spc_files:
-            print(f"No SPC files found in {sm_dna_folder}")
-            raise SystemExit(0)
+            raise FileNotFoundError(f"No SPC files found in {sm_dna_folder}")
         return [str(f) for f in spc_files]
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-52
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 48-50
 
 Load data
 ---------
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-79
+.. GENERATED FROM PYTHON SOURCE LINES 50-77
 
 .. code-block:: Python
 
@@ -109,25 +113,51 @@ Load data
     print(f"Acquisition time: {combined_data.acquisition_time:.2f} seconds")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-82
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Found 1 SPC files:
+       1. m000.spc
+
+    Loading and concatenating data...
+    Loading m000.spc...
+      Events: 174,438
+
+    Total events: 174,438
+    Acquisition time: 69.24 seconds
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 78-80
 
 Create BurstFilter instance
 ---------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-84
+.. GENERATED FROM PYTHON SOURCE LINES 80-82
 
 .. code-block:: Python
 
     burst_filter = tttrlib.BurstFilter(combined_data.Get())
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-88
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 83-86
 
 Configure burst analysis parameters using Python dictionaries
 -------------------------------------------------------------
 Define burst analysis parameters as a Python dictionary
 
-.. GENERATED FROM PYTHON SOURCE LINES 88-108
+.. GENERATED FROM PYTHON SOURCE LINES 86-106
 
 .. code-block:: Python
 
@@ -152,13 +182,37 @@ Define burst analysis parameters as a Python dictionary
     print(json.dumps(burst_config, indent=2))
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 109-112
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Applied burst analysis parameters:
+    {
+      "burst_parameters": {
+        "min_photons_per_burst": 20,
+        "window_photons": 10,
+        "window_time": 0.001
+      },
+      "background_parameters": {
+        "background_time_window": 10.0,
+        "background_threshold": 0.0
+      }
+    }
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 107-110
 
 Save parameters to JSON file using string methods
 -------------------------------------------------
 Convert parameters to JSON string
 
-.. GENERATED FROM PYTHON SOURCE LINES 112-121
+.. GENERATED FROM PYTHON SOURCE LINES 110-119
 
 .. code-block:: Python
 
@@ -172,13 +226,27 @@ Convert parameters to JSON string
     print(f"\nBurst parameters saved to {config_file}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 122-125
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Burst parameters as JSON string: {"background_parameters":{"background_threshold":0.0,"background_time_window":10.0},"burst_parameters":{"min_photons_per_burst":20,"window_size":10,"window_time":0.001}}
+
+    Burst parameters saved to burst_analysis_config.json
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 120-123
 
 Load parameters from JSON file using string methods
 ---------------------------------------------------
 Create a new BurstFilter instance and load parameters
 
-.. GENERATED FROM PYTHON SOURCE LINES 125-133
+.. GENERATED FROM PYTHON SOURCE LINES 123-131
 
 .. code-block:: Python
 
@@ -191,12 +259,24 @@ Create a new BurstFilter instance and load parameters
     print("Burst parameters loaded from JSON string")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 134-136
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Burst parameters loaded from JSON string
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 132-134
 
 Perform burst search
 ---------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 136-140
+.. GENERATED FROM PYTHON SOURCE LINES 134-138
 
 .. code-block:: Python
 
@@ -205,12 +285,26 @@ Perform burst search
     print(f"Found {len(bursts)} bursts")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 141-143
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Performing burst search...
+    Found 300 bursts
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 139-141
 
 Estimate background rates
 -------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 143-148
+.. GENERATED FROM PYTHON SOURCE LINES 141-146
 
 .. code-block:: Python
 
@@ -220,12 +314,25 @@ Estimate background rates
         print(f"Average background rate: {np.mean(background_rates):.2f} photons/second")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 149-151
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Estimated background rates in 6 time periods
+    Average background rate: 2519.21 photons/second
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 147-149
 
 Apply burst filters
 -------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 151-168
+.. GENERATED FROM PYTHON SOURCE LINES 149-166
 
 .. code-block:: Python
 
@@ -247,12 +354,28 @@ Apply burst filters
     filtered_bursts = size_filtered
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 169-171
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Applying burst filters...
+    Filtered to 300 bursts by size (15-1000 photons)
+    Filtered to 293 bursts by duration (0.05-10ms)
+    Filtered to 199 bursts by background ratio (≤10.0)
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 167-169
 
 Merge bursts with short gaps
 ----------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 171-175
+.. GENERATED FROM PYTHON SOURCE LINES 169-173
 
 .. code-block:: Python
 
@@ -261,12 +384,26 @@ Merge bursts with short gaps
     print(f"Merged to {len(merged_bursts)} bursts")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 176-178
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Merging bursts with short gaps...
+    Merged to 167 bursts
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 174-176
 
 Get burst properties
 --------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 178-321
+.. GENERATED FROM PYTHON SOURCE LINES 176-319
 
 .. code-block:: Python
 
@@ -413,6 +550,49 @@ Get burst properties
         }
 
     print("\nBurst analysis pipeline completed successfully!")
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_complete_burst_analysis_pipeline_001.png
+   :alt: Single-Molecule DNA Burst Analysis Results, Burst size distribution (N=167), Burst duration distribution, Burst size vs duration, Background rates (N=6 periods)
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_complete_burst_analysis_pipeline_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Computing burst properties...
+    Burst statistics:
+      Size: min=20, max=174, mean=46.3
+      Duration: min=1.130ms, max=10.7ms, mean=3.03ms
+
+    Extracting photons from bursts...
+    Extracted 7735 photons from 167 bursts
+
+    Burst analysis results saved to burst_analysis_results.json
+
+    === Burst Analysis Summary ===
+    Data files: 1 SPC files
+    Total photons: 174,438
+    Acquisition time: 69.2 seconds
+    Initial bursts detected: 300
+    Final bursts after filtering: 167
+    Burst rate: 2.41 bursts/second
+    Average burst size: 46.3 photons
+    Average burst duration: 3.03 ms
+
+    Burst analysis pipeline completed successfully!
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.501 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_complete_burst_analysis_pipeline.py:

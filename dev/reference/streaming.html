@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/streaming';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -81,6 +81,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -473,6 +474,7 @@
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Live analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">Other names</a></li>
 </ul>
 </div>
 </nav></div>
@@ -595,13 +597,13 @@
 <td><p>Steady-state anisotropy (DecayFit::r / rs): r = (Fp - g Fs) / (Fp (1 - 3 l2) + (2 - 3 l1) g Fs), 0 where the denominator is 0.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_corrected_fret</span></code>()</p></td>
-<td><p>Accurate FRET (Hellenkamp 2018), <code class="docutils literal notranslate"><span class="pre">corrected_es</span></code> with a per-burst background (rate x duration): E into <code class="docutils literal notranslate"><span class="pre">name_e</span></code>, S into <code class="docutils literal notranslate"><span class="pre">name_s</span></code> (S only when <code class="docutils literal notranslate"><span class="pre">aa</span></code> is given).</p></td>
+<td><p>Accurate FRET (Hellenkamp 2018), `corrected_es` with a per-burst background (rate x duration): E into `name_e`, S into `name_s` (S only when `aa` is given).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_detector</span></code>()</p></td>
-<td></td>
+<td><p>Declares a detector: a name, its routing channels and, if wanted, the micro times it accepts.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_histogram</span></code>()</p></td>
-<td><p>A histogram of table column <code class="docutils literal notranslate"><span class="pre">x</span></code> (1-D) or of <code class="docutils literal notranslate"><span class="pre">x</span></code> against <code class="docutils literal notranslate"><span class="pre">y</span></code> (2-D, <code class="docutils literal notranslate"><span class="pre">y</span></code> non-empty), half-open bins. Returns its index.</p></td>
+<td><p>A histogram of table column `x` (1-D) or of `x` against `y` (2-D, `y` non- empty), half-open bins. Returns its index.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_mean_microtime</span></code>()</p></td>
 <td><p>Mean micro time of a stream’s burst photons, in ns (sentinel -1 for none).</p></td>
@@ -622,13 +624,13 @@
 <td><p>Live (or fixed) background rate of a stream, counts / s.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">burst_count</span></code>()</p></td>
-<td></td>
+<td><p>Number of bursts recorded so far (the rows of the burst table).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">burst_decay</span></code>()</p></td>
 <td><p>The decay of one recorded burst in one stream (needs per_burst decays).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">burst_rate_hz</span></code>()</p></td>
-<td></td>
+<td><p>Recorded bursts per second of the stream: burst_count() / elapsed_seconds().</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear</span></code>()</p></td>
 <td><p>Forget every photon and burst; the setup is kept (and reopens for edits).</p></td>
@@ -637,13 +639,13 @@
 <td><p>Micro-time decay of a stream: every photon, or burst photons only.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decay_bins</span></code>()</p></td>
-<td></td>
+<td><p>Number of bins of the decays, as given to set_decays().</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decay_range</span></code>()</p></td>
-<td></td>
+<td><p>Micro time range that the decays cover, as given to set_decays().</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">elapsed_seconds</span></code>()</p></td>
-<td></td>
+<td><p>Time from the first to the last photon taken in.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flush</span></code>()</p></td>
 <td><p>Close a burst still open at the end of the stream (block search: search the photons that still wait for theirs).</p></td>
@@ -652,55 +654,55 @@
 <td><p>An analyzer configured from a ChiSurf/CMC channel definition.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_block_search</span></code>()</p></td>
-<td></td>
+<td><p>Says whether a block search is used in place of the sliding window.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">histogram</span></code>()</p></td>
 <td><p>Row-major (nx, ny) for a 2-D histogram, length nx for a 1-D one.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">histogram_count</span></code>()</p></td>
-<td></td>
+<td><p>Number of histograms added with add_histogram().</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">histogram_nx</span></code>()</p></td>
-<td></td>
+<td><p>Number of bins along x of a histogram.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">histogram_ny</span></code>()</p></td>
-<td></td>
+<td><p>Number of bins along y of a histogram.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">histogram_x</span></code>()</p></td>
-<td></td>
+<td><p>Name of the table column on the x axis of a histogram.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">histogram_x_edges</span></code>()</p></td>
-<td></td>
+<td><p>Bin edges along x of a histogram.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">histogram_y</span></code>()</p></td>
-<td></td>
+<td><p>Name of the table column on the y axis of a histogram.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">histogram_y_edges</span></code>()</p></td>
-<td></td>
+<td><p>Bin edges along y of a histogram.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">histograms</span></code>()</p></td>
 <td><p>{name: {“counts”, “x”, “x_edges”[, “y”, “y_edges”]}}; the name is <code class="docutils literal notranslate"><span class="pre">x</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;x</span> <span class="pre">vs</span> <span class="pre">y&quot;</span></code>, counts are (nx,) or (nx, ny).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">last_table_value</span></code>()</p></td>
-<td></td>
+<td><p>Value of one table column for the burst that was recorded last.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">macro_time_resolution</span></code>()</p></td>
-<td></td>
+<td><p>Length of one clock tick of the macro time, as given to the constructor.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">micro_time_resolution</span></code>()</p></td>
-<td></td>
+<td><p>Width of one micro time channel, as given to the constructor.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_photons</span></code>()</p></td>
-<td></td>
+<td><p>Smallest number of search photons a burst needs to be recorded, as given to set_search().</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon_count</span></code>()</p></td>
-<td></td>
+<td><p>Number of photons taken in so far.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">photon_mle_count</span></code>()</p></td>
-<td></td>
+<td><p>Number of detectors with a photon-by-photon lifetime fit (add_photon_mle).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_arrays</span></code>()</p></td>
-<td></td>
+<td><p>Feeds a chunk of photons in one call.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_np</span></code>()</p></td>
 <td><p>Push a whole chunk of photons in one call into C++.</p></td>
@@ -709,10 +711,10 @@
 <td><p>Feed one photon. Macro times must not decrease.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_photons</span></code>()</p></td>
-<td><p>Feed a chunk; <code class="docutils literal notranslate"><span class="pre">micro_times</span></code> and <code class="docutils literal notranslate"><span class="pre">channels</span></code> may be null (0 / channel 0).</p></td>
+<td><p>Feed a chunk; `micro_times` and `channels` may be null (0 / channel 0).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">revision</span></code>()</p></td>
-<td></td>
+<td><p>Counter that goes up whenever the results change.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_background_rate</span></code>()</p></td>
 <td><p>Fix a stream’s background rate (counts / s) instead of the live estimate; a negative rate returns to the live estimate.</p></td>
@@ -721,13 +723,13 @@
 <td><p>Search the stream in blocks of `block` seconds with a registered search.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_block_search_named</span></code>()</p></td>
-<td></td>
+<td><p>Searches the stream in blocks with a registered burst search, in place of the sliding window.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_decays</span></code>()</p></td>
-<td><p>Per-stream micro-time decays of <code class="docutils literal notranslate"><span class="pre">n_bins</span></code> bins over micro times [0, micro_range): of all photons, of burst photons, and, with <code class="docutils literal notranslate"><span class="pre">per_burst</span></code>, one decay per burst and stream (the lifetime hook).</p></td>
+<td><p>Per-stream micro-time decays of `n_bins` bins over micro times [0, micro_range): of all photons, of burst photons, and, with `per_burst`, one decay per burst and stream (the lifetime hook).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_search</span></code>()</p></td>
-<td><p>The burst rule: at least <code class="docutils literal notranslate"><span class="pre">min_photons</span></code> photons; m photons within T [s].</p></td>
+<td><p>The burst rule: at least `min_photons` photons; m photons within T [s].</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_search_channels</span></code>()</p></td>
 <td><p>The routing channels the search runs on. Default (empty): every detector channel, or every photon when no detector is declared.</p></td>
@@ -736,7 +738,7 @@
 <td><p>“all_photons” (the default) or “dcbs” (not implemented yet: raises).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_trace</span></code>()</p></td>
-<td><p>A per-stream count-rate trace: bins of <code class="docutils literal notranslate"><span class="pre">bin_width</span></code> [s], aligned to macro time 0, the newest <code class="docutils literal notranslate"><span class="pre">max_bins</span></code> kept.</p></td>
+<td><p>A per-stream count-rate trace: bins of `bin_width` [s], aligned to macro time 0, the newest `max_bins` kept. A bin is a whole number of clock ticks; trace_bin_width() gives the width that is used.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">snapshot</span></code>()</p></td>
 <td><p>Everything a live view draws (no photon is rescanned): counters, per-stream background (cps), histograms, and traces/decays when set.</p></td>
@@ -751,25 +753,25 @@
 <td><p>The burst table as {column: numpy array}, in the batch table’s names and order; photon indices and counts are int64.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">table_column</span></code>()</p></td>
-<td></td>
+<td><p>One column of the burst table: one value for every recorded burst, oldest burst first.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table_names</span></code>()</p></td>
-<td></td>
+<td><p>Names of the columns of the burst table, in the order of the table.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trace</span></code>()</p></td>
-<td></td>
+<td><p>Count trace of a stream: the photons per bin in the bins that are kept, oldest first.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trace_bin_width</span></code>()</p></td>
-<td></td>
+<td><p>True bin width of the count trace.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trace_first_bin</span></code>()</p></td>
 <td><p>Absolute index (macro time 0 = bin 0) of the first retained trace bin.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">window_photons</span></code>()</p></td>
-<td></td>
+<td><p>Number of photons in the sliding window, as given to set_search().</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">window_time</span></code>()</p></td>
-<td></td>
+<td><p>Longest time the photons of the sliding window may span, as given to set_search().</p></td>
 </tr>
 </tbody>
 </table>
@@ -798,40 +800,40 @@
 <td><p>Close a burst still open at the end of the stream.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_indices</span></code>()</p></td>
-<td></td>
+<td><p>First and last photon index of every recorded burst, in one flat list.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_bursts</span></code>()</p></td>
-<td></td>
+<td><p>The recorded bursts, oldest first.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon_count</span></code>()</p></td>
-<td></td>
+<td><p>Number of photons pushed since the start, the last clear() or the last set_window_photons().</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_arrays</span></code>()</p></td>
-<td></td>
+<td><p>Feeds a chunk of photons in one call.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_np</span></code>()</p></td>
-<td></td>
+<td><p>Feeds a chunk of photons in one call.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_photon</span></code>()</p></td>
 <td><p>Feed a single photon by macro time.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_photons</span></code>()</p></td>
-<td></td>
+<td><p>Feeds a chunk of photons, one macro time per photon.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_min_photons</span></code>()</p></td>
-<td></td>
+<td><p>Sets the smallest number of photons a burst needs to be recorded.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_window_photons</span></code>()</p></td>
-<td></td>
+<td><p>Sets the number of photons in the sliding window and starts the search anew.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_window_time</span></code>()</p></td>
-<td></td>
+<td><p>Sets the longest time the photons of the sliding window may span.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">window_photons</span></code>()</p></td>
-<td></td>
+<td><p>Number of photons in the sliding window.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">window_time</span></code>()</p></td>
-<td></td>
+<td><p>Longest time the photons of the sliding window may span.</p></td>
 </tr>
 </tbody>
 </table>
@@ -863,7 +865,7 @@
 <td><p>Close the frame still being filled. The last frame of an acquisition has no following frame marker, so without this it is never reconstructed.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frames_completed</span></code>()</p></td>
-<td></td>
+<td><p>Number of frames that were completed and added to the sum since the start or the last clear().</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_current_frame</span></code>()</p></td>
 <td><p>The frame currently being scanned, partially filled. This is what a live viewer draws between frame markers; it falls back to the last completed frame when no events have arrived for a new one yet.</p></td>
@@ -878,25 +880,25 @@
 <td><p>The most recently completed frame, whatever the mode.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_mode</span></code>()</p></td>
-<td></td>
+<td><p>The mode that decides which image get_intensity() gives.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_lines</span></code>()</p></td>
-<td></td>
+<td><p>Number of lines of the image, taken from the first completed frame.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_pixel</span></code>()</p></td>
-<td></td>
+<td><p>Number of pixels in a line of the image, taken from the first completed frame.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_event</span></code>()</p></td>
-<td></td>
+<td><p>Feeds one event of the stream: a photon or a marker.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_events</span></code>()</p></td>
-<td></td>
+<td><p>Feeds a chunk of events; the four arrays hold one value per event.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_tttr</span></code>()</p></td>
-<td><p>Feed every event of a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> chunk, as an acquisition would deliver it.</p></td>
+<td><p>Feed every event of a TTTR chunk, as an acquisition would deliver it.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_mode</span></code>()</p></td>
-<td></td>
+<td><p>Chooses which image get_intensity() gives; allowed at any time, also between chunks.</p></td>
 </tr>
 </tbody>
 </table>
@@ -928,34 +930,34 @@
 <td><p>Unnormalised pair sums, one per lag on the axis above.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_correlation_normalized</span></code>()</p></td>
-<td><p>Normalised correlation, matching <code class="docutils literal notranslate"><span class="pre">Correlator::normalize_ccf_wahl</span></code>: divide by the coarse bin width, the two count rates, and the overlap T - tau.</p></td>
+<td><p>Normalised correlation, matching `Correlator::normalize_ccf_wahl`: divide by the coarse bin width, the two count rates, and the overlap T - tau.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_x_axis</span></code>()</p></td>
-<td></td>
+<td><p>Lag times of the correlation curve, the axis of the batch Correlator.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bins</span></code>()</p></td>
-<td></td>
+<td><p>Number of lag times in each cascade, as given to the constructor.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_casc</span></code>()</p></td>
-<td></td>
+<td><p>Number of cascades, as given to the constructor.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_corr</span></code>()</p></td>
 <td><p>Number of correlation channels: n_casc * n_bins + 1, as in the batch correlator (index 0 is lag zero and is never filled).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon_count</span></code>()</p></td>
-<td></td>
+<td><p>Number of photons pushed since the start or the last clear().</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_arrays</span></code>()</p></td>
-<td></td>
+<td><p>Feeds a chunk of photons in one call.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_np</span></code>()</p></td>
 <td><p>Push a whole chunk of photons in one call.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_photon</span></code>()</p></td>
-<td><p>Feed one photon to both channels — the autocorrelation.</p></td>
+<td><p>Feed one photon to a single channel. The lag runs 0 -&gt; 1. A photon older than the one before, on either channel, raises an error and is not counted.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_photons</span></code>()</p></td>
-<td></td>
+<td><p>Feeds a chunk of photons, each to one of the two channels: the cross- correlation.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x_axis</span></code></p></td>
 <td></td>
@@ -978,37 +980,37 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_channel</span></code>()</p></td>
-<td></td>
+<td><p>Pointer to the histogram of one channel, without a copy (for C++).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_count</span></code>()</p></td>
-<td></td>
+<td><p>Number of photons that were added to one channel.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_histogram</span></code>()</p></td>
-<td></td>
+<td><p>The histogram of one channel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">histogram</span></code></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bins</span></code>()</p></td>
-<td></td>
+<td><p>Number of micro time bins of each histogram, as given to the constructor.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_channels</span></code>()</p></td>
-<td></td>
+<td><p>Number of channels, each with its own histogram, as given to the constructor.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_arrays</span></code>()</p></td>
-<td></td>
+<td><p>Adds a chunk of photons in one call, each with the weight 1.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_np</span></code>()</p></td>
-<td></td>
+<td><p>Adds a chunk of photons in one call, each with the weight 1.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_photon</span></code>()</p></td>
-<td></td>
+<td><p>Adds one photon to the histogram of its channel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_photons</span></code>()</p></td>
-<td></td>
+<td><p>Adds a chunk of photons, each with the weight 1.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">total_count</span></code>()</p></td>
-<td></td>
+<td><p>Number of photons that were added to all channels together.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1043,28 +1045,28 @@
 <td><p>Bin-start times of the retained bins, in seconds.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_bins</span></code>()</p></td>
-<td></td>
+<td><p>Largest number of bins that are kept, as set with set_max_bins().</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bins</span></code>()</p></td>
 <td><p>Number of bins currently retained.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon_count</span></code>()</p></td>
-<td></td>
+<td><p>Number of photons pushed since the start or the last clear().</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_arrays</span></code>()</p></td>
-<td></td>
+<td><p>Adds a chunk of photons to the trace in one call.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_np</span></code>()</p></td>
-<td></td>
+<td><p>Adds a chunk of photons to the trace in one call.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_photon</span></code>()</p></td>
-<td></td>
+<td><p>Adds one photon to the bin of its macro time.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_photons</span></code>()</p></td>
-<td></td>
+<td><p>Adds a chunk of photons, each with its own weight.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_max_bins</span></code>()</p></td>
-<td><p>Keep at most <code class="docutils literal notranslate"><span class="pre">m</span></code> bins, dropping the oldest. 0 = unbounded.</p></td>
+<td><p>Keep at most `m` bins, dropping the oldest. 0 = unbounded.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
 <td><p>Bin-start times of the retained bins, in seconds.</p></td>
@@ -1090,31 +1092,34 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">count</span></code>()</p></td>
-<td></td>
+<td><p>Number of photons in the phasor; photons outside the micro time axis are not counted.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">g</span></code>()</p></td>
-<td></td>
+<td><p>The g coordinate of the phasor: the sum of weight x cos(phase) over the sum of the weights.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_phasor</span></code>()</p></td>
+<td><p>The phasor and the number of photons behind it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_bins</span></code>()</p></td>
+<td><p>Number of channels of the micro time axis, as given to the constructor.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">phasor</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">phasor</span></code></p></td>
-<td></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_arrays</span></code>()</p></td>
+<td><p>Adds a chunk of photons to the phasor in one call, each with the weight 1.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_arrays</span></code>()</p></td>
-<td></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_np</span></code>()</p></td>
+<td><p>Adds a chunk of photons to the phasor in one call, each with the weight 1.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_np</span></code>()</p></td>
-<td></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_photon</span></code>()</p></td>
+<td><p>Adds one photon to the phasor.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_photon</span></code>()</p></td>
-<td></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">push_photons</span></code>()</p></td>
+<td><p>Adds a chunk of photons, each with the weight 1.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">push_photons</span></code>()</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">s</span></code>()</p></td>
-<td></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">s</span></code>()</p></td>
+<td><p>The s coordinate of the phasor: the sum of weight x sin(phase) over the sum of the weights.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1218,7 +1223,7 @@
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1237,6 +1242,11 @@
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

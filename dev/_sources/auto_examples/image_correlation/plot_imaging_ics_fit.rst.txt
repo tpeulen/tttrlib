@@ -24,6 +24,36 @@ Fitting ICS data by a RICS model
 
 .. GENERATED FROM PYTHON SOURCE LINES 7-239
 
+
+
+.. image-sg:: /auto_examples/image_correlation/images/sphx_glr_plot_imaging_ics_fit_001.png
+   :alt: Mean intensity / ROI, ICS Data, D, ICS Model, M, (M - D) / SD
+   :srcset: /auto_examples/image_correlation/images/sphx_glr_plot_imaging_ics_fit_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    /home/runner/work/tttrlib/tttrlib/examples/image_correlation/plot_imaging_ics_fit.py:59: RuntimeWarning: divide by zero encountered in scalar divide
+      return offset + 2. ** (-3 / 2) / n * \
+    /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/scipy/optimize/_numdiff.py:596: RuntimeWarning: invalid value encountered in subtract
+      df = fun(x1) - f0
+    /home/runner/work/tttrlib/tttrlib/examples/image_correlation/plot_imaging_ics_fit.py:226: RuntimeWarning: divide by zero encountered in log
+      ax2.imshow(np.log(ics_mean_select), cmap='gray')
+    /home/runner/work/tttrlib/tttrlib/examples/image_correlation/plot_imaging_ics_fit.py:230: RuntimeWarning: divide by zero encountered in log
+      ax3.imshow(np.log(model), cmap='gray')
+    /home/runner/work/tttrlib/tttrlib/examples/image_correlation/plot_imaging_ics_fit.py:234: RuntimeWarning: divide by zero encountered in log
+      ax4.imshow(np.log(abs(model - ics_mean_select) / ics_std_select), cmap='gray')
+
+
+
+
+
+
+|
+
 .. code-block:: Python
 
     import sys
@@ -258,6 +288,11 @@ Fitting ICS data by a RICS model
 
     # ax2.get_shared_x_axes().join(ax2, ax3)
     plt.show()
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.191 seconds)
 
 
 .. _sphx_glr_download_auto_examples_image_correlation_plot_imaging_ics_fit.py:

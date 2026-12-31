@@ -104,6 +104,7 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:tttrlib_3A_3Aio_3A_3ACsvOptions" id="r_tttrlib_3A_3Aio_3A_3ACsvOptions"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtttrlib_1_1io_1_1CsvOptions.html">tttrlib::io::CsvOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The options of the CSV reader: how a row is split into values, which values count as missing and how the columns get their types.  <a href="structtttrlib_1_1io_1_1CsvOptions.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -137,7 +138,7 @@ std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bott
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A threaded CSV reader that fills a <a class="el" href="classtttrlib_1_1data_1_1DataStore.html">tttrlib::data::DataStore</a> directly. </p>
-<p>Written after studying Apache Arrow's CSV reader (cpp/src/arrow/csv), whose design this follows: split the file into blocks on record boundaries, parse them in parallel, and infer each column's type by a loosening ladder. The implementation is independent &ndash; Arrow is Apache-2.0 and tttrlib is BSD-3-Clause, and copying source would encumber the license of a library that does not otherwise carry that obligation.</p>
+<p>Written after studying Apache Arrow's CSV reader (cpp/src/arrow/csv), whose design this follows: split the file into blocks on record boundaries, parse them in parallel, and infer each column's type by a loosening ladder. The implementation is independent &ndash; Arrow is Apache-2.0 and tttrlib is MIT, and copying source would encumber the license of a library that does not otherwise carry that obligation.</p>
 <h1 class="doxsection"><a class="anchor" id="csv_direct"></a>
 Why it builds the store itself</h1>
 <p>The point is to have no intermediate representation. A reader that produced arrays which were then copied into columns would touch every value twice and hold both copies at the peak &ndash; and for the data this is for, where a table can be most of the memory in the process, the peak is what decides whether it opens at all. Each block parses straight into the typed buffers that become the columns.</p>

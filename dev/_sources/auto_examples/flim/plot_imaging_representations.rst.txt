@@ -71,6 +71,12 @@ an acceptor, A, fluorophore. Using the data contained in the TTTR file, we:
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 53-55
 
 Make the `examples` package importable when this script is run directly,
@@ -120,6 +126,18 @@ from any working directory.
             "channels": [5]
         }
     }
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Used routing channels:  [4 5 0 1 2]
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 97-112
@@ -185,6 +203,12 @@ and F(R|G).
             irfs[ex][ch] = irf_sel
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 153-155
 
 Next, we plot the IRFs for the different combinations of
@@ -209,6 +233,17 @@ excitation pulses and detectors.
 
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_imaging_representations_001.png
+   :alt: plot imaging representations
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_imaging_representations_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 170-171
 
 Create image
@@ -218,6 +253,12 @@ Create image
 .. code-block:: Python
 
     image = tttrlib.CLSMImage(data)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 174-177
@@ -255,6 +296,18 @@ more details (in case it does not work without providing markers)
     # this is equivalent to 
     image_intensity_green = image.get_intensity()
     image_intensity_green_sum = image_intensity_green.sum(axis=0)
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Fill settings:{'channels': [0, 1], 'micro_time_ranges': [(0, 12000)]}
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 204-206
@@ -313,6 +366,37 @@ Intensity images
     )
 
 
+
+
+.. rst-class:: sphx-glr-horizontal
+
+
+    *
+
+      .. image-sg:: /auto_examples/flim/images/sphx_glr_plot_imaging_representations_002.png
+         :alt: Intensity of a single frame ch:{'channels': [0, 1]}, Intensity of integrated frames ch:{'channels': [0, 1]}
+         :srcset: /auto_examples/flim/images/sphx_glr_plot_imaging_representations_002.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /auto_examples/flim/images/sphx_glr_plot_imaging_representations_003.png
+         :alt: Mean average time of single frame (ns), ch:{'channels': [0, 1]}, Mean lifetime (ns), ch:{'channels': [0, 1]}
+         :srcset: /auto_examples/flim/images/sphx_glr_plot_imaging_representations_003.png
+         :class: sphx-glr-multi-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    (<Figure size 640x480 with 4 Axes>, array([<Axes: title={'center': "Mean average time of single frame (ns), ch:{'channels': [0, 1]}"}>,
+           <Axes: title={'center': "Mean lifetime (ns), ch:{'channels': [0, 1]}"}>],
+          dtype=object))
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 253-255
 
 Frames, lines, pixel, micro time channel
@@ -324,6 +408,12 @@ Coarsening micro time resolution / 256
 
     image_decay_green = image.get_fluorescence_decay(data, 256)
     image_decay_green_sum = image_decay_green.sum(axis=0)
+
+
+
+
+
+
 
 
 
@@ -386,6 +476,29 @@ Show how to use intensity images and lifetimes
     plt.hexbin(tau_mean, r_s, extent=(tau_min, tau_max, r_min, r_max))
     plt.show()
 
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_imaging_representations_004.png
+   :alt: plot imaging representations
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_imaging_representations_004.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    /home/runner/work/tttrlib/tttrlib/examples/flim/plot_imaging_representations.py:288: RuntimeWarning: invalid value encountered in divide
+      image_r = (int_p_s - g * int_s_s) / (int_p_s + 2 * g * int_s_s)
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 16.517 seconds)
 
 
 .. _sphx_glr_download_auto_examples_flim_plot_imaging_representations.py:

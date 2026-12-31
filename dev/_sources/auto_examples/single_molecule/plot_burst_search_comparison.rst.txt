@@ -76,6 +76,78 @@ through the PSF rather than assumed pulse shapes.
 
 .. GENERATED FROM PYTHON SOURCE LINES 58-758
 
+
+
+.. rst-class:: sphx-glr-horizontal
+
+
+    *
+
+      .. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_burst_search_comparison_001.png
+         :alt: Burst search comparison against a simulated ground truth, Crowding: overall accuracy, Crowding: transits merged into one burst, Heterogeneous brightness: overall accuracy, Heterogeneous brightness: transits found, Segmentation of a crowded stretch (4x base concentration)
+         :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_burst_search_comparison_001.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_burst_search_comparison_002.png
+         :alt: Injection-recovery: completeness and purity vs. burst brightness and duration, sliding_window, cusum_sprt, maxtree, maxtree (Li&Ma), bayesian_blocks, sliding_window, cusum_sprt, maxtree, maxtree (Li&Ma), bayesian_blocks, Detection efficiency vs. burst brightness, Detection limit
+         :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_burst_search_comparison_002.png
+         :class: sphx-glr-multi-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    concentration sweep
+      concentration x0.5
+      concentration x1.0
+      concentration x2.0
+      concentration x4.0
+      concentration x8.0
+    brightness sweep
+      brightness ratio 1:1
+      brightness ratio 1:2
+      brightness ratio 1:4
+      brightness ratio 1:8
+      brightness ratio 1:16
+    example trace
+
+    throughput and accuracy at the base condition
+    method            recall    prec      F1   split   merge    Mph/s
+    -----------------------------------------------------------------
+    sliding_window       0.842   0.689   0.758   0.171   0.015   360.20
+    cusum_sprt           0.925   1.000   0.961   0.000   0.135    68.82
+    maxtree              1.000   0.975   0.988   0.000   0.129     9.31
+    maxtree (Li&Ma)      1.000   0.997   0.998   0.000   0.135    10.64
+    bayesian_blocks      0.963   0.925   0.943   0.048   0.065     3.40
+
+    injection-recovery sweep
+      condition 1/5: 200000 photons, 496 transits
+      condition 2/5: 200000 photons, 540 transits
+      condition 3/5: 200000 photons, 557 transits
+      condition 4/5: 200000 photons, 572 transits
+      condition 5/5: 200000 photons, 523 transits
+
+    pooled over 2688 transits
+    method              50% compl.   overall   purity  dim half bright half
+    -----------------------------------------------------------------------
+    sliding_window            22.7     0.513    0.680     0.161       0.869
+    cusum_sprt                21.6     0.619    0.997     0.245       0.997
+    maxtree                   11.4     0.799    0.964     0.600       1.000
+    maxtree (Li&Ma)           12.5     0.775    0.994     0.552       1.000
+    bayesian_blocks           18.6     0.661    0.894     0.345       0.981
+
+    (dim/bright split at the median transit, 28 photons)
+
+
+
+
+
+
+|
+
 .. code-block:: Python
 
     import json
@@ -778,6 +850,11 @@ through the PSF rather than assumed pulse shapes.
 
     if __name__ == "__main__":
         main()
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 23.060 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_burst_search_comparison.py:

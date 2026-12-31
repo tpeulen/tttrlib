@@ -97,6 +97,7 @@ double&#160;</td><td class="memItemRight" valign="bottom"><b>period</b> = 0.0</t
 <tr class="memitem:a9f90c07f4e936ab5254bd0fea7222462" id="r_a9f90c07f4e936ab5254bd0fea7222462"><td class="memItemLeft" align="right" valign="top"><a id="a9f90c07f4e936ab5254bd0fea7222462" name="a9f90c07f4e936ab5254bd0fea7222462"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>convolution_stop</b> = -1</td></tr>
 <tr class="memitem:ae08fe6c8a734720e4ae4cc10af8bd5d2" id="r_ae08fe6c8a734720e4ae4cc10af8bd5d2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae08fe6c8a734720e4ae4cc10af8bd5d2">tail_start</a> = -1</td></tr>
+<tr class="memitem:a7f08b22088138636ad6b4b15c583c3ab" id="r_a7f08b22088138636ad6b4b15c583c3ab"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f08b22088138636ad6b4b15c583c3ab">fit_stop</a> = -1</td></tr>
 <tr class="memitem:abb58910b082544c5ff6bad1ed7efc4ca" id="r_abb58910b082544c5ff6bad1ed7efc4ca"><td class="memItemLeft" align="right" valign="top"><a id="abb58910b082544c5ff6bad1ed7efc4ca" name="abb58910b082544c5ff6bad1ed7efc4ca"></a>
 double&#160;</td><td class="memItemRight" valign="bottom"><b>tau_min</b> = 1.0e-3</td></tr>
 <tr class="memitem:a5aa381a06f69279f900f7f3cee73f52e" id="r_a5aa381a06f69279f900f7f3cee73f52e"><td class="memItemLeft" align="right" valign="top"><a id="a5aa381a06f69279f900f7f3cee73f52e" name="a5aa381a06f69279f900f7f3cee73f52e"></a>
@@ -119,7 +120,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>include_model</b> = t
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Controls the bounded multi-exponential Poisson reconvolution fit.</p>
-<p>Lifetimes use the same time unit as dt and period. A non-positive period selects one histogram span (number of bins * dt). The exponential amplitudes and the optional background amplitude are constrained to the probability simplex by the EM variable-projection step. </p>
+<p>Lifetimes use the same time unit as dt and period. A non-positive period selects one histogram span (number of bins * dt). A histogram may be longer than the period: when no photon was counted after the first period, as in files timed from pulse to pulse, the bins there are left out of the fit and the model is zero in them. The exponential amplitudes and the optional background amplitude are constrained to the probability simplex by the EM variable-projection step. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="aeb3bb8bfcf5279c4adf0824cc6671825" name="aeb3bb8bfcf5279c4adf0824cc6671825"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aeb3bb8bfcf5279c4adf0824cc6671825">&#9670;&#160;</a></span>coordinate_grid_intervals</h2>
@@ -133,6 +134,21 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>include_model</b> = t
       </table>
 </div><div class="memdoc">
 <p>Number of log-spaced starting points for the per-lifetime global search. Higher is more robust against local minima but linearly slower; each visible basin is still Brent-refined. 24 is the robust default; a well-conditioned 1-2 exponential fit with a decent initial guess is typically fine at 8 (about 1.7x faster). </p>
+
+</div>
+</div>
+<a id="a7f08b22088138636ad6b4b15c583c3ab" name="a7f08b22088138636ad6b4b15c583c3ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f08b22088138636ad6b4b15c583c3ab">&#9670;&#160;</a></span>fit_stop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int DecayFitNExpOptions::fit_stop = -1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>One past the last channel that is compared with the data; negative, or beyond the last channel, means all. The response is convolved over the whole axis; decays and background are normalised over the channels that are left, and the model is zero outside them. </p>
 
 </div>
 </div>

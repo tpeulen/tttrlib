@@ -16,7 +16,7 @@ Functions
 .. _api-detector_grid:
 
 ``detector_grid(n_side: 'int', geometry: 'str' = 'rect') -> 'np.ndarray'``
-   Normalized coordinates of the detector element centres.
+   Positions of the elements of an array detector, in units of their pitch.
 
 .. _api-jones_vector:
 
@@ -40,17 +40,17 @@ Classes
    :widths: 30 70
 
    * - :ref:`CLSMFrame <api-CLSMFrame>`
-     - C++ includes: CLSMFrame.h
+     - One frame of a ``CLSMImage``: a list of scanned lines, and the range of events of the frame in the ``TTTR`` data.
    * - :ref:`CLSMImage <api-CLSMImage>`
-     - C++ includes: CLSMImage.h
+     - An image of a laser scanning microscope made from ``TTTR`` data: frames of lines of pixels, every pixel with the indices of its photons.
    * - :ref:`CLSMImageInfo <api-CLSMImageInfo>`
      - Container-agnostic CLSM imaging metadata parsed from a ``TTTR`` header.
    * - :ref:`CLSMLine <api-CLSMLine>`
-     - C++ includes: CLSMLine.h
+     - One scanned line of a ``CLSMFrame``: its pixels, and the range of events of the line in the ``TTTR`` data.
    * - :ref:`CLSMPixel <api-CLSMPixel>`
-     - C++ includes: CLSMPixel.h
+     - One pixel of a ``CLSMLine``: the sorted list of the indices of its photons in the ``TTTR`` data.
    * - :ref:`CLSMSettings <api-CLSMSettings>`
-     - C++ includes: CLSMImage.h
+     - The settings that tell a ``CLSMImage`` where frames, lines and pixels are in the records of a ``TTTR`` object.
    * - :ref:`CLSMSuperRes <api-CLSMSuperRes>`
      - Super-resolution reconstructions for CLSM data.
    * - :ref:`DecayPhasor <api-DecayPhasor>`
@@ -62,7 +62,7 @@ Classes
    * - :ref:`ImageLocalizer <api-ImageLocalizer>`
      - High level helper exposing numpy friendly localisation methods.
    * - :ref:`localization <api-localization>`
-     - Gaussian fit of a spot; use ``ImageLocalizer``.
+     - Functions that fit one, two or three 2D Gaussians to a small image of a ...
    * - :ref:`OptsCluster <api-OptsCluster>`
      - Settings of the spot search: background, shape, number of peaks.
    * - :ref:`ResultsCluster <api-ResultsCluster>`
@@ -79,27 +79,27 @@ Classes
 CLSMFrame
 ~~~~~~~~~
 
-C++ includes: CLSMFrame.h
+One frame of a ``CLSMImage``: a list of scanned lines, and the range of events of the frame in the ``TTTR`` data.
 
 .. list-table::
    :widths: 30 70
 
    * - ``append``\ ()
-     - CLSMFrame::append Append a line to the current frame
+     - Append a CLSMLine to the current CLSMFrame.
    * - ``copy``\ ()
      -
    * - ``crop``\ ()
-     - CLSMFrame::crop Crops a frame
+     - Crop the CLSMFrame by selecting a region of lines and pixels.
    * - ``get_intensity``\ ()
      - Get the intensity array for this frame.
    * - ``get_intensity_u32``\ ()
      - Get the intensity array for this frame with 32-bit counters.
    * - ``get_lines``\ ()
-     - CLSMFrame::get_lines
+     - Get a vector containing pointers to the CLSMLines in the CLSMFrame.
    * - ``get_memory_usage_bytes``\ ()
      - Get the memory usage of this frame in bytes.
    * - ``get_tttr``\ ()
-     - TTTRSelection::get_tttr
+     - Gives the TTTR object of the frame.
    * - ``intensity``
      - Get the intensity array for this frame.
    * - ``n_lines``
@@ -107,7 +107,7 @@ C++ includes: CLSMFrame.h
    * - ``np``\ ()
      - NumPy =====
    * - ``set_tttr``\ ()
-     - TTTRSelection::set_tttr
+     - Sets the TTTR object of the frame and of all its lines.
    * - ``shape``
      - Return the shape of the frame.
    * - ``tttr_indices``
@@ -120,111 +120,111 @@ C++ includes: CLSMFrame.h
 CLSMImage
 ~~~~~~~~~
 
-C++ includes: CLSMImage.h
+An image of a laser scanning microscope made from ``TTTR`` data: frames of lines of pixels, every pixel with the indices of its photons.
 
 .. list-table::
    :widths: 30 70
 
    * - ``append``\ ()
-     - CLSMImage::append Append a frame to the CLSM image.
+     - Append a CLSMFrame to the CLSM image.
    * - ``classify_records``\ ()
-     - Classify every record of a ``TTTR`` object as photon or marker kind.
+     - Classify every record of a TTTR object as photon or marker kind.
    * - ``classify_records_events``\ ()
-     - classify\_records on raw record arrays (the ``*_events`` form).
+     - classify_records on raw record arrays (the \`\*_events\` form).
    * - ``clear``\ ()
-     - CLSMImage::clear Clear tttr_indices stored in the pixels
+     - Clears the time-tagged time-resolved (TTTR) indices stored in the pixels.
    * - ``clear_pixels``\ ()
-     - CLSMImage::clear_pixels
+     - Clears the time-tagged time-resolved (TTTR) indices stored in the pixels.
    * - ``compute_frc``\ ()
      - Compute the Fourier Ring Correlation (FRC) between two 2-D images.
    * - ``compute_ics``\ ()
-     - CLSMImage::compute_ics Computes an image correlation via FFTs for a set of frames
+     - Performs an image correlation spectroscopy analysis via FFTs for a set of frames.
    * - ``copy``\ ()
-     - CLSMImage::copy Copy the information from another CLSMImage object
+     - Copy information from another CLSMImage object.
    * - ``crop``\ ()
-     - CLSMImage::crop Crop the image
+     - Crop the CLSMImage.
    * - ``detect_bh_frame1_extra_line``\ ()
      - Detect if BH SPC-130 Frame 1 has an extra initialization line.
    * - ``fill``\ ()
-     - CLSMImage::fill Fill the tttr_indices of the pixels with the indices of the channels that are within a pixel
+     - Fills the time-tagged time-resolved (TTTR) indices of the pixels with the indices of the photons that fall within each pixel.
    * - ``fill_pixels``\ ()
-     - CLSMImage::fill_pixels
+     - Fills the time-tagged time-resolved (TTTR) indices of the pixels with the indices of the channels that fall within each pixel.
    * - ``frame_at``\ ()
-     - The frame at a flat index over all channels; negative counts from the end. Throws std::out\_of\_range beyond the frames.
+     - The frame at a flat index over all channels; negative counts from the end. Throws std::out_of_range beyond the frames.
    * - ``getPixel``\ ()
-     - CLSMImage::getPixel
+     - Get a pointer to a CLSMPixel object based on a one-dimensional index.
    * - ``get_channel_frame_count``\ ()
-     -
+     - Gives the number of frames of one channel block.
    * - ``get_channel_frame_offset``\ ()
-     - First flat frame index of a channel (see get\_channel\_of\_frame).
+     - First flat frame index of a channel (see get_channel_of_frame).
    * - ``get_channel_of_frame``\ ()
-     - Channel a flat frame index belongs to. Frames of one channel are stored as a contiguous block, so this is the inverse of get\_frame\_for\_channel. Returns 0 for an unsplit image and -1 for an out-of-range index.
+     - Channel a flat frame index belongs to. Frames of one channel are stored as a contiguous block, so this is the inverse of get_frame_for_channel. Returns 0 for an unsplit image and -1 for an out-of-range index.
    * - ``get_cumulative_durations``\ ()
-     - Cumulative dwell times of one line (empty when out of range or unset). The durations apply to all frames; frame\_idx only needs to be >= 0.
+     - Cumulative dwell times of one line (empty when out of range or unset). The durations apply to all frames; frame_idx only needs to be >= 0.
    * - ``get_decay_irf_offset``\ ()
      - Estimate the instrument-response (IRF) offset from the decay rise.
    * - ``get_decay_of_pixels``\ ()
-     - CLSMImage::get_decay_of_pixels Computes micro time histograms for the stacks of images and a selection of pixels. Photons in pixels that are selected by the selection array contribute to the returned array of micro time histograms.
+     - Computes micro time histograms for the stacks of images and a selection of pixels. Photons in pixels that are selected by the selection array contribute to the returned array of micro time histograms.
    * - ``get_decay_of_pixels_v``\ ()
-     -
+     - Gives the micro time histogram of the photons in the pixels that a mask selects, as one flat sequence of counts.
    * - ``get_fcs_image``\ ()
-     - CLSMImage::get_fcs_image Computes the an image where pixels are correlation curves
+     - Computes an image where pixels represent correlation curves.
    * - ``get_fluorescence_decay``\ ()
-     - CLSMImage::get_fluorescence_decay Computes an image stack where the value of each pixel corresponds to a histogram of micro times in each pixel. The micro times can be coarsened by integer numbers.
+     - Computes an image stack where the value of each pixel corresponds to a histogram of micro times in each pixel. The micro times can be coarsened by integer numbers.
    * - ``get_fluorescence_decay_v``\ ()
-     -
+     - Gives the micro time histogram of every pixel as one flat sequence of counts.
    * - ``get_frame_edges``\ ()
-     - CLSMImage::get_frame_edges Get the tttr indices of frame markers for a SP8
+     - Retrieves frame boundaries with an explicit closing line marker.
    * - ``get_frame_for_channel``\ ()
-     -
+     - Gives one frame of one channel block.
    * - ``get_frames``\ ()
-     - CLSMImage::get_frames Get the frames in the CLSMImage.
+     - Retrieves the frames stored in the CLSMImage.
    * - ``get_frc``\ ()
-     -
+     - Gives the Fourier ring correlation (FRC) of two images made from the frames.
    * - ``get_image_info``\ ()
      - Get formatted image information from metadata.
    * - ``get_intensity``\ ()
-     - CLSMImage::get_intensity Intensity image.
+     - Computes an intensity image.
    * - ``get_intensity_masked``\ ()
-     - Compute an intensity image directly from a per-event acceptance bitmask on the ``TTTR`` stream, without filling pixels ("virtual fill").
+     - Compute an intensity image directly from a per-event acceptance bitmask on the TTTR stream, without filling pixels ("virtual fill").
    * - ``get_intensity_u32``\ ()
      - Computes an intensity image with 32-bit photon counters.
    * - ``get_line_duration``\ ()
-     - CLSMImage::get_line_duration Obtain line duration (in milliseconds)
+     - Obtains the duration of a line (in milliseconds) for a specified frame and line.
    * - ``get_line_edges``\ ()
-     - CLSMImage::get_line_edges Read start stop marker to identify line edges.
+     - Identifies line edges by reading start and stop markers in a time-tagged time- resolved (TTTR) dataset.
    * - ``get_line_edges_by_duration``\ ()
-     - CLSMImage::get_line_edges_by_duration Read start marker and use line duration as stop.
+     - Identifies line edges by reading a start marker and using line duration as the stop criterion in a time-tagged time-resolved (TTTR) dataset.
    * - ``get_mean_lifetime``\ ()
-     - CLSMImage::get_mean_lifetime Computes an image of average lifetimes
+     - Computes an image of average lifetimes.
    * - ``get_mean_micro_time``\ ()
-     - CLSMImage::get_mean_micro_time Calculates an image stack where the value of each pixel corresponds to the mean micro time (in units of the micro channel resolution).
+     - Calculates an image stack where the value of each pixel corresponds to the mean micro time (in units of the micro channel resolution).
    * - ``get_memory_usage_bytes``\ ()
-     - Get the total memory usage of the ``CLSMImage`` in bytes.
+     - Get the total memory usage of the CLSMImage in bytes.
    * - ``get_memory_usage_detailed``\ ()
-     - Get detailed memory usage statistics for the ``CLSMImage``.
+     - Get detailed memory usage statistics for the CLSMImage.
    * - ``get_metadata``\ ()
      - Extract all image-related metadata from TTTR header.
    * - ``get_phasor``\ ()
-     - CLSMImage::get_phasor Computes the phasor values for every pixel
+     - Computes the phasor values for every pixel.
    * - ``get_phasor_v``\ ()
-     -
+     - Gives the phasor of every pixel as one flat sequence of numbers.
    * - ``get_photon_positions``\ ()
      - Get per-photon positions with exact fractional x coordinates.
    * - ``get_pixel_duration``\ ()
-     - CLSMImage::get_pixel_duration Obtain pixel duration in milliseconds.
+     - Obtains the duration of a pixel (in milliseconds) for a specified frame and line.
    * - ``get_pixel_duration_matrix``\ ()
-     - Get the per-pixel dwell times as a newly allocated flat row-major 2D array (nx lines, ny pixels per line). Outputs nullptr / 0 when no matrix is set. The caller owns the array.
+     - Per-pixel dwell time matrix (lines x pixels); empty when uniform.
    * - ``get_record_kinds``\ ()
-     - The kind of every record of this image's ``TTTR`` data (CLSMRecordKind).
+     - The kind of every record of this image's TTTR data (CLSMRecordKind).
    * - ``get_roi``\ ()
-     - CLSMImage::get_roi Copies a region of interest (ROI) into a new image and does some background correction.
+     - Copies a region of interest (ROI) from the input images, performs background correction, and stores the result in a new array.
    * - ``get_settings``\ ()
-     - CLSMImage::get_settings
+     - Gives the scan settings the image was made with.
    * - ``get_tttr``\ ()
-     - CLSMImage::get_tttr
+     - Gives the TTTR object that the image keeps.
    * - ``get_tttr_indices``\ ()
-     - Get the sorted ``TTTR`` indices of all photons contained in the image.
+     - Get the sorted TTTR indices of all photons contained in the image.
    * - ``has_non_uniform_durations``\ ()
      - True when a per-pixel dwell time matrix is set.
    * - ``intensity``
@@ -252,17 +252,17 @@ C++ includes: CLSMImage.h
    * - ``reading_routine``
      -
    * - ``rebin``\ ()
-     - CLSMImage::rebin Rebin a CLSMImage
+     - Rebin a CLSMImage.
    * - ``reshape``\ ()
-     - Reshape the image from (n\_frames × n\_lines × n\_pixel) into (new\_n\_frames × new\_n\_lines × new\_n\_pixel). The total number of pixels must remain constant. After calling reshape, pixel (f, l, p) in the old layout moves to the new position in row‐major order.
+     - Reshape the image from (n_frames × n_lines × n_pixel) into (new_n_frames × new_n_lines × new_n_pixel). The total number of pixels must remain constant. After calling reshape, pixel (f, l, p) in the old layout moves to the new position in row‐major order.
    * - ``set_pixel_duration_matrix``\ ()
-     - Set per-pixel dwell times used by ``fill()`` to assign photons to pixels.
+     - Set per-pixel dwell times from a flat row-major 2D array.
    * - ``set_tttr``\ ()
-     - CLSMImage::set_tttr
+     - Sets the TTTR object that the image keeps.
    * - ``shape``
      - Return the shape of the CLSM image.
    * - ``size``\ ()
-     - CLSMImage::size Get the number of frames in the CLSMImage.
+     - Get the number of frames in the CLSMImage.
    * - ``skip_after_last_frame_marker``
      -
    * - ``skip_before_first_frame_marker``
@@ -270,15 +270,15 @@ C++ includes: CLSMImage.h
    * - ``split_frames_by_channel``\ ()
      - Split frames by routing channel.
    * - ``stack_frames``\ ()
-     - CLSMImage::stack_frames
+     - Stack frames in the CLSMImage.
    * - ``strip``\ ()
-     - CLSMImage::strip Strips tttr_indices from all pixels in Image assumes that each tttr index is only once in an image
+     - Strips time-tagged time-resolved (TTTR) indices from all pixels in the image.
    * - ``to1D``\ ()
-     - CLSMImage::to1D Convert frame, line, and pixel to 1D index.
+     - Convert three-dimensional coordinates (frame, line, pixel) to a one-dimensional index.
    * - ``to3D``\ ()
-     - CLSMImage::to3D Convert 1D index to frame, line, and pixel.
+     - Convert a one-dimensional index to three-dimensional coordinates (frame, line, pixel).
    * - ``transform``\ ()
-     - CLSMImage::transform Moves the content of the Pixels
+     - Move the content of the Pixels based on source and target pixel indices.
    * - ``tttr_indices``
      - Zero-copy access to TTTR indices as numpy array.
 
@@ -303,7 +303,7 @@ Container-agnostic CLSM imaging metadata parsed from a ``TTTR`` header.
    * - ``dimensions``
      - Raster dimensionality (ImgHdr\_Dimensions, typically 2 or 3).
    * - ``from_header``\ ()
-     - Parse CLSM imaging metadata from a ``TTTR`` header. Handles the marker encoding differences between containers (PTU 2^idx vs HT3 raw) and the geometry/calibration tags common to imaging acquisitions.
+     - Parse CLSM imaging metadata from a TTTR header. Handles the marker encoding differences between containers (PTU 2^idx vs HT3 raw) and the geometry/calibration tags common to imaging acquisitions.
    * - ``has_line_markers``
      - Whether the header actually carried line-marker tags.
    * - ``ident``
@@ -311,7 +311,7 @@ Container-agnostic CLSM imaging metadata parsed from a ``TTTR`` header.
    * - ``is_valid``\ ()
      - True when geometry could be read from the header.
    * - ``line_duration_macro``\ ()
-     - Line duration in macro-time units (pixel\_duration \* n\_pixel).
+     - Line duration in macro-time units (pixel_duration \* n_pixel).
    * - ``line_frequency_hz``
      - Nominal line scan frequency in Hz (ImgHdr\_LineFrequency).
    * - ``macro_time_resolution_s``
@@ -337,7 +337,7 @@ Container-agnostic CLSM imaging metadata parsed from a ``TTTR`` header.
    * - ``n_pixel``
      - Number of pixels per line (ImgHdr\_PixX).
    * - ``pixel_duration_macro``\ ()
-     - Dwell time per magnified pixel in macro-time units (rounds time\_per\_pixel\_s / macro\_time\_resolution\_s).
+     - Dwell time per magnified pixel in macro-time units (rounds time_per_pixel_s / macro_time_resolution_s).
    * - ``pixel_resolution_um``
      - Physical pixel size in microns (ImgHdr\_PixResol).
    * - ``reading_routine``
@@ -364,39 +364,39 @@ Container-agnostic CLSM imaging metadata parsed from a ``TTTR`` header.
 CLSMLine
 ~~~~~~~~
 
-C++ includes: CLSMLine.h
+One scanned line of a ``CLSMFrame``: its pixels, and the range of events of the line in the ``TTTR`` data.
 
 .. list-table::
    :widths: 30 70
 
    * - ``append``\ ()
-     - CLSMLine::append
-   * - ``crop``\ ()
-     - CLSMLine::crop
-   * - ``get_cumulative_durations``\ ()
      -
+   * - ``crop``\ ()
+     - Cuts the line down to a range of its pixels.
+   * - ``get_cumulative_durations``\ ()
+     - Gives the running sum of the list of pixel durations.
    * - ``get_memory_usage_bytes``\ ()
      - Get the memory usage of this line in bytes.
    * - ``get_pixel_duration_for``\ ()
-     - Like get\_pixel\_duration() but derives the per-pixel dwell time from an externally supplied pixel count (the image's n\_pixel) instead of this line's materialized pixel vector ``size()``. Identical to get\_pixel\_duration() once pixels are built (then ``size()`` == n\_pixel), but also correct when the pixels were never allocated (the "virtual fill" intensity path).
+     - Like get_pixel_duration() but derives the per-pixel dwell time from an externally supplied pixel count (the image's n_pixel) instead of this line's materialized pixel vector size(). Identical to get_pixel_duration() once pixels are built (then size() == n_pixel), but also correct when the pixels were never allocated (the "virtual fill" intensity path).
    * - ``get_pixel_durations``\ ()
-     -
+     - Gives the list of pixel durations stored with \`set_pixel_durations\`.
    * - ``get_pixels``\ ()
-     - CLSMLine::get_pixels
+     - Gives the pixels of the line, in the order of the scan.
    * - ``get_tttr``\ ()
-     - TTTRSelection::get_tttr
+     - Gives the TTTR object of the line.
    * - ``has_non_uniform_durations``\ ()
-     -
+     - Tells whether the line has a list of pixel durations.
    * - ``n_pixel``
      -
    * - ``pixel_duration``
      -
    * - ``set_pixel_duration``\ ()
-     - CLSMLine::set_pixel_duration
+     - Sets one duration for all pixels of the line.
    * - ``set_pixel_durations``\ ()
-     -
+     - Stores a list of pixel durations in the line.
    * - ``set_tttr``\ ()
-     - TTTRSelection::set_tttr
+     - Sets the TTTR object of the line.
    * - ``tttr_indices``
      - Zero-copy access to TTTR indices as numpy array.
 
@@ -407,7 +407,7 @@ C++ includes: CLSMLine.h
 CLSMPixel
 ~~~~~~~~~
 
-C++ includes: CLSMPixel.h
+One pixel of a ``CLSMLine``: the sorted list of the indices of its photons in the ``TTTR`` data.
 
 .. list-table::
    :widths: 30 70
@@ -415,9 +415,9 @@ C++ includes: CLSMPixel.h
    * - ``get_memory_usage_bytes``\ ()
      - Get the memory usage of this pixel in bytes.
    * - ``is_dense``\ ()
-     -
+     - Tells that a pixel stores a list of photon indices and not a range.
    * - ``is_inverted``\ ()
-     -
+     - Tells that the list of a pixel is the photons of the pixel and not their complement.
    * - ``tttr_indices``
      - Zero-copy access to TTTR indices as numpy array.
 
@@ -428,39 +428,39 @@ C++ includes: CLSMPixel.h
 CLSMSettings
 ~~~~~~~~~~~~
 
-C++ includes: CLSMImage.h
+The settings that tell a ``CLSMImage`` where frames, lines and pixels are in the records of a ``TTTR`` object.
 
 .. list-table::
    :widths: 30 70
 
    * - ``bidirectional_scan``
-     - If true, every odd‐indexed line was scanned in reverse direction. After filling pixels, call CLSMImage::handleBidirectionalScanning() to flip them.
+     - If true, every second line (line 1, 3, 5,... counted from 0) was scanned backwards: filling the image puts the photons of these lines into the pixels in reverse order. When the image size comes from the file header, the header also sets this field. Default: false.
    * - ``build_pixels``
-     - If false, skip eager allocation of the per-pixel photon-index containers during construction. The frame/line structure is still built, so the single-pass "virtual fill" intensity path (get\_intensity\_masked) works and is faster, but fill()/pixel access is not available until pixels are materialized. Default true keeps the classic behaviour.
+     - If true, the image makes its pixels (the containers for the photons of each pixel) when it is built. If false, only frames and lines are made: get\_intensity\_masked works and is faster, but fill() and access to pixels need the pixels first. Default: true.
    * - ``marker_event_type``
-     - The event type to interpret as a “marker” for frame/line.
+     - Event type of the marker records. With CLSM\_SP8 it is the routing channel that carries the markers (15). Default: 1.
    * - ``marker_frame_start``
-     - Vector of ``TTTR`` indices that mark the start of each frame.
+     - Marker numbers that start a frame: routing channels of marker records (with CLSM\_SP8 their micro times). With an empty list all records form one frame. Default: [1].
    * - ``marker_line_start``
-     - Marker for a line start (routing channel or micro‐time channel).
+     - Marker number of a line start: the routing channel of the marker record (with CLSM\_SP8 its micro time). Default: 3.
    * - ``marker_line_stop``
-     - Marker for a line stop (routing channel or micro‐time channel).
+     - Marker number of a line stop: the routing channel of the marker record (with CLSM\_SP8 its micro time). With 255 (CLSM\_MARKER\_NO\_STOP) or the number of the line start, a line ends where the next line starts. With a negative number, a line ends after the line duration of the file header. Default: 2.
    * - ``marker_pixel``
-     - The routing channel of the pixel markers (Becker & Hickl mode).
+     - Routing channel of the pixel marker records; used when use\_pixel\_markers is true. Default: 1.
    * - ``n_lines``
-     - Number of lines per frame. If -1, auto‐detect based on first frame.
+     - Number of lines in a frame (lines). 0 or a negative number means: use the line count that most frames have. When the image size is taken from the file header (n\_pixel\_per\_line is 0), the header sets this field too. Frames with another line count are left out; if no frame has the count, the frames with the most lines stay. Default: -1.
    * - ``n_pixel_per_line``
-     - Number of pixels per line. If 0, it will be auto‐determined from the first frame.
+     - Number of pixels in a line (pixels). 0 means: take the image size from the file header (with CLSM\_BH\_SPC130 else from the pixel markers of the first line). If nothing gives it, the lines have no pixels. Default: 0.
    * - ``reading_routine``
-     - Which reading routine to use (e.g. CLSM\_SP5, CLSM\_SP8, or CLSM\_DEFAULT).
+     - The reading routine of the microscope: CLSM\_DEFAULT (0), CLSM\_SP5 (1, Leica SP5), CLSM\_SP8 (2, Leica SP8) or CLSM\_BH\_SPC130 (3, Becker & Hickl SPC-130). With CLSM\_SP5, CLSM\_SP8 and CLSM\_BH\_SPC130 the image sets the marker fields itself and does not use the values given here. Default: CLSM\_DEFAULT.
    * - ``skip_after_last_frame_marker``
-     - Skip events after the last frame marker?
+     - If true, the records after the last frame marker belong to no frame. If false, they form the last frame, which stays in the image only when it has the full number of lines. Default: false.
    * - ``skip_before_first_frame_marker``
-     - Skip events before the first frame marker?
+     - If true, the records before the first frame marker belong to no frame. If false, they form a frame, which stays in the image only when it has the full number of lines. Default: false.
    * - ``split_by_channel``
-     - When true, split frames into separate channel groups using channel-flip markers. When false (default), keep a flat single-channel view regardless of flips.
+     - If true, filling the image with more than one routing channel repeats the frames once per channel, and each block of frames holds the photons of one channel. If false, the photons of all chosen channels go into the same frames. Default: false.
    * - ``use_pixel_markers``
-     - If true, use markers to determine pixel edges (Becker & Hickl mode).
+     - If true, pixel marker records set the pixel edges in a line (Becker & Hickl pixel clock). If false, a line is cut into pixels of equal duration. Default: false.
 
 `C++ page of CLSMSettings <../api/classCLSMSettings.html>`__
 
@@ -479,17 +479,17 @@ Super-resolution reconstructions for CLSM data.
    * - ``apr_reconstruction``\ ()
      - Adaptive pixel reassignment of an array-detector cube; returns (1, ny, nx).
    * - ``detector_grid``\ ()
-     - Normalized coordinates of the detector element centres.
+     - Positions of the elements of an array detector, in units of their pitch.
    * - ``focus_reconstruction``\ ()
      - Focus-ISM: returns (3, ny, nx) = in-focus signal, background, APR sum.
    * - ``fourier_reweight``\ ()
      - Wiener-type Fourier reweighting of a SOFISM image: multiply the spectrum by W(k) = 1 / (OTF(k)^2 + epsilon). (Sroda et al., Optica 7, 1308, use another filter: 1 / (MTF(k) + epsilon k / k_max), cut off at k_max.)
    * - ``frc_curve``\ ()
-     - Fourier ring correlation of two images that differ only in their noise.
+     - Fourier ring correlation of two images of the same object.
    * - ``frc_resolution``\ ()
-     - Resolution from the FRC curve of two independent images.
+     - Resolution of an image from the Fourier ring correlation of two of its copies.
    * - ``get_photon_positions``\ ()
-     - Get per-photon positions from a ``CLSMImage`` (exact fractional x).
+     - Get per-photon positions from a CLSMImage (exact fractional x).
    * - ``jones_vector``\ ()
      - Jones vector of the light entering the objective pupil.
    * - ``psf_volume``\ ()
@@ -511,7 +511,7 @@ Super-resolution reconstructions for CLSM data.
    * - ``vectorial_psf``\ ()
      - Vectorial (polarization-aware) PSF from the Richards-Wolf integral.
    * - ``write``\ ()
-     - Write reassigned photons to a ``TTTR`` file with magnified raster.
+     - Write reassigned photons to a TTTR file with magnified raster.
 
 `C++ page of CLSMSuperRes <../api/classCLSMSuperRes.html>`__
 
@@ -526,19 +526,19 @@ Utility class for computing phasor values in decay analysis.
    :widths: 30 70
 
    * - ``compute_phasor``\ ()
-     - DecayPhasor::compute_phasor Compute the phasor (g,s) for a selection of micro times
+     - Compute the phasor (g, s) for a selection of microtimes.
    * - ``compute_phasor_bincounts``\ ()
-     - DecayPhasor::compute_phasor_bincounts Compute the phasor (g,s) for a histogram / bincounts
+     - Compute the phasor (g, s) for a histogram/bincounts of microtimes.
    * - ``compute_phasor_bincounts_batch``\ ()
-     - The phasor of every row of a (n\_decays x n\_bins) histogram stack in one call -- ``compute_phasor_bincounts`` for each row, with the cos/sin table shared and the rows in parallel.
+     - The phasor of every row of a (n_decays x n_bins) histogram stack in one call -- \`compute_phasor_bincounts\` for each row, with the cos/sin table shared and the rows in parallel.
    * - ``compute_phasor_selection``\ ()
-     -
+     - Gives the phasor (g, s) of selected photons from their micro times.
    * - ``g``\ ()
-     - DecayPhasor::g https://journals.plos.org/plosone/article/file?type=supplementary&id=info:doi/10.1371/journal.pone.0194578.s001
+     - Calculate g-value for a given set of phasor parameters.
    * - ``phasor_of_bincounts``\ ()
-     -
+     - Gives the phasor (g, s) of one decay histogram given as a numpy array.
    * - ``s``\ ()
-     - DecayPhasor::s https://journals.plos.org/plosone/article/file?type=supplementary&id=info:doi/10.1371/journal.pone.0194578.s001
+     - Calculate s-value for a given set of phasor parameters.
 
 `C++ page of DecayPhasor <../api/classDecayPhasor.html>`__
 
@@ -588,7 +588,7 @@ Container describing the outcome of a Gaussian localisation fit.
    * - ``sigma``
      -
    * - ``success``
-     - Return ``True`` when the fit converged successfully.
+     - Return ``True`` when the minimiser converged.
    * - ``to_global``\ ()
      - Return the fitted centre in global coordinates.
 
@@ -614,7 +614,7 @@ High level helper exposing numpy friendly localisation methods.
 localization
 ~~~~~~~~~~~~
 
-Gaussian fit of a spot; use ``ImageLocalizer``.
+Functions that fit one, two or three 2D Gaussians to a small image of a spot and give its position, width, amplitude and background.
 
 .. list-table::
    :widths: 30 70
@@ -622,13 +622,13 @@ Gaussian fit of a spot; use ``ImageLocalizer``.
    * - ``fit2DGaussian``\ ()
      - fit2DGaussian initializes optimisation routine
    * - ``fit2DGaussian_array``\ ()
-     -
+     - Fits one, two or three 2D Gaussians to an image given as a list of lists.
    * - ``fit2DGaussian_numpy``\ ()
-     -
+     - Fits one, two or three 2D Gaussians to an image given as a numpy array.
    * - ``model2DGaussian_array``\ ()
-     -
+     - Gives the image of one 2D Gaussian on a constant background as a list of lists.
    * - ``model2DGaussian_numpy``\ ()
-     -
+     - Gives the image of one 2D Gaussian on a constant background as a numpy array.
 
 `C++ page of localization <../api/classlocalization.html>`__
 

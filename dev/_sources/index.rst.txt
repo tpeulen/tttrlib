@@ -3,7 +3,8 @@
 tttrlib
 #######
 
-Fast, open-source analysis of time-tagged time-resolved (TTTR) photon data.
+Fast analysis of time-tagged time-resolved (TTTR) photon data. Free software under the
+:doc:`MIT license <license>`.
 
 tttrlib reads photon streams from PicoQuant, Becker & Hickl, Photon-HDF5 and other
 files (:doc:`file-formats`) through one interface, analyses them, and writes them
@@ -34,6 +35,8 @@ in an **ImageJ/Fiji plugin**.
      - `GitHub issues <https://github.com/Fluorescence-Tools/tttrlib/issues>`__
    * - Cite tttrlib
      - `Bioinformatics 41, btaf025 (2025) <https://doi.org/10.1093/bioinformatics/btaf025>`__
+   * - License
+     - :doc:`MIT <license>`
 
 What it does
 ------------

@@ -66,6 +66,12 @@ decided by the physics**, not by the script.
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 46-51
 
 Simulate diffusing molecules at a chosen occupancy
@@ -186,6 +192,24 @@ the box, which is what sets how often two of them are seen at once.
         print(f"{p:>10}   {m:>6.2%} +- {se:.2%}   {rate:>17.1f}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    6 seeds per occupancy, equal acquisition time
+
+    population   coincident        bursts / 1e6 ticks
+         0.125    2.48% +- 0.92%                60.3
+          0.25    5.32% +- 1.07%               115.2
+           0.5    9.32% +- 1.24%               239.2
+           1.0   17.74% +- 0.76%               529.6
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 159-163
 
 The damage: static molecules that appear to switch
@@ -213,6 +237,23 @@ fit reports is manufactured by coincidence alone.
         coinc, _ = over_seeds([r["label"].mean() for r in runs[p]])
         print(f"  population {p:<6} coincident {coinc:>5.1%}"
               f"   apparent switching {m:.2e} +- {se:.0e} / tick")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    apparent switching from data with NO dynamics at all:
+      population 0.125  coincident  2.5%   apparent switching 5.78e-04 +- 2e-04 / tick
+      population 0.25   coincident  5.3%   apparent switching 7.78e-04 +- 3e-04 / tick
+      population 0.5    coincident  9.3%   apparent switching 8.57e-04 +- 3e-04 / tick
+      population 1.0    coincident 17.7%   apparent switching 1.86e-03 +- 2e-04 / tick
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 181-188
@@ -250,6 +291,27 @@ detector by luck alone.
                   f"   (single runs ranged {np.min(per_seed):.2f}-{np.max(per_seed):.2f})")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    detection AUC (0.5 = chance), mean +- s.e. over seeds:
+      at 5.3% coincidence:
+        duration    0.536 +- 0.039   (single runs ranged 0.42-0.64)
+        n_photons   0.535 +- 0.037   (single runs ranged 0.43-0.63)
+        peak_rate   0.501 +- 0.037   (single runs ranged 0.39-0.63)
+      at 17.7% coincidence:
+        duration    0.542 +- 0.005   (single runs ranged 0.52-0.55)
+        n_photons   0.548 +- 0.005   (single runs ranged 0.52-0.56)
+        peak_rate   0.531 +- 0.008   (single runs ranged 0.51-0.56)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 209-213
 
 What selection buys, against what concentration buys
@@ -279,6 +341,21 @@ acquisition time given up.
         if q in (0.8, 0.5):
             print(f"  keep shortest {q:>4.0%} -> residual {residual[-1]:>6.2%}, "
                   f"{np.mean(ratio):>4.1f} clean bursts lost per coincident one removed")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    selection at population 0.25:
+      keep shortest  80% -> residual  4.81%, 25.4 clean bursts lost per coincident one removed
+      keep shortest  50% -> residual  4.82%, 24.3 clean bursts lost per coincident one removed
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 233-239
@@ -347,6 +424,17 @@ collected per unit acquisition time.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_coincidence_001.png
+   :alt: Detection does not work solid: sparse sample   dotted: crowded, Two levers, one cost axis neither is cheap
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_coincidence_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 292-339
 
 What this shows
@@ -396,6 +484,11 @@ FCS diffusion time.
 Where ALEX is available, stoichiometry filtering is the independent route: it
 catches a donor-only and an acceptor-only molecule overlapping through their
 combined :math:`S`, which none of the brightness statistics above can see.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 20.872 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_hmm_coincidence.py:

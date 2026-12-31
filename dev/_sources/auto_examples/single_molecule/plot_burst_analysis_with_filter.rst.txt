@@ -40,44 +40,54 @@ Import required libraries
     import matplotlib.pyplot as plt
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 18-21
 
 Load data
 ---------
-Find a sample file using TTTRLIB_DATA
+One file of a measurement of DNA with single molecules.
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-40
+.. GENERATED FROM PYTHON SOURCE LINES 21-31
 
 .. code-block:: Python
 
-    import os
     from pathlib import Path
+    import sys
+    sys.path[:0] = [str(p) for p in Path(__file__).resolve().parents if (p / "_example_data.py").is_file()]
+    from _example_data import get_data_path
 
-    data_root = os.environ.get('TTTRLIB_DATA')
-    if not data_root:
-        print("TTTRLIB_DATA is not set. Please set it to the root of your tttr-data repository.")
-        raise SystemExit(0)
-
-    sm_dna_folder = Path(data_root) / 'bh' / 'bh_spc132_sm_dna'
-    spc_files = sorted(sm_dna_folder.glob('*.spc'))
-    if not spc_files:
-        print(f"No SPC files found in {sm_dna_folder}")
-        raise SystemExit(0)
-
-    file_path = str(spc_files[0])
+    file_path = str(get_data_path("bh/bh_spc132_sm_dna/m000.spc"))
     print(f"Loading file: {Path(file_path).name}")
     data = tttrlib.TTTR(file_path, "SPC-130")
     print(f"Total events: {len(data)}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-45
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Loading file: m000.spc
+    Total events: 174438
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 32-36
 
 Create photon mask for pre-filtering
 ------------------------------------
 Create a TTTRMask to filter photons by microtime ranges
 This allows selecting only photons within specific time windows
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-55
+.. GENERATED FROM PYTHON SOURCE LINES 36-46
 
 .. code-block:: Python
 
@@ -92,13 +102,25 @@ This allows selecting only photons within specific time windows
     print(f"Photon mask created with {len(selected_indices)} selected photons")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-59
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Photon mask created with 150461 selected photons
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 47-50
 
 Create filtered TTTR data
 -------------------------
 Create a new TTTR object containing only the selected photons
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-62
+.. GENERATED FROM PYTHON SOURCE LINES 50-53
 
 .. code-block:: Python
 
@@ -106,26 +128,44 @@ Create a new TTTR object containing only the selected photons
     print(f"Filtered TTTR data contains {len(filtered_data)} events")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-66
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Filtered TTTR data contains 150461 events
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 54-57
 
 Create BurstFilter instance with filtered data
 -----------------------------------------------
 Create a BurstFilter instance using the pre-filtered photons
 
-.. GENERATED FROM PYTHON SOURCE LINES 66-68
+.. GENERATED FROM PYTHON SOURCE LINES 57-59
 
 .. code-block:: Python
 
     burst_filter = tttrlib.BurstFilter(filtered_data.Get())
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-72
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 60-63
 
 Set burst search parameters
 ---------------------------
 Configure burst search parameters similar to FRETBursts
 
-.. GENERATED FROM PYTHON SOURCE LINES 72-78
+.. GENERATED FROM PYTHON SOURCE LINES 63-69
 
 .. code-block:: Python
 
@@ -136,13 +176,19 @@ Configure burst search parameters similar to FRETBursts
     )
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-82
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 70-73
 
 Perform burst search on masked photons
 --------------------------------------
 Find bursts in the data using only the masked (selected) photons
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-85
+.. GENERATED FROM PYTHON SOURCE LINES 73-76
 
 .. code-block:: Python
 
@@ -150,13 +196,25 @@ Find bursts in the data using only the masked (selected) photons
     print(f"Burst search completed on masked data: {len(bursts_np)} bursts")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 86-89
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Burst search completed on masked data: 103 bursts
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 77-80
 
 Estimate background rates
 -------------------------
 Estimate background rates for filtering
 
-.. GENERATED FROM PYTHON SOURCE LINES 89-92
+.. GENERATED FROM PYTHON SOURCE LINES 80-83
 
 .. code-block:: Python
 
@@ -164,13 +222,25 @@ Estimate background rates for filtering
     print(f"Estimated background rates in {len(background_rates)} time periods")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 93-96
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Estimated background rates in 6 time periods
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 84-87
 
 Get burst properties
 --------------------
 Extract properties of all bursts
 
-.. GENERATED FROM PYTHON SOURCE LINES 96-109
+.. GENERATED FROM PYTHON SOURCE LINES 87-100
 
 .. code-block:: Python
 
@@ -188,35 +258,58 @@ Extract properties of all bursts
     merged_bursts_np = burst_filter.merge_bursts(max_gap=5)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 110-113
 
-Enhanced: Dynamic Filter Parameter Changes
-------------------------------------------
-Demonstrate the new dynamic filtering capabilities
 
-.. GENERATED FROM PYTHON SOURCE LINES 113-119
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Burst filtering and analysis:
+      Filtering by size (50-1000 photons)...
+      Filtering by duration (0.1-5 ms)...
+      Filtering by background ratio (max 5.0)...
+      Merging nearby bursts (gap < 5 photons)...
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 101-103
+
+Changing the filters
+--------------------
+
+.. GENERATED FROM PYTHON SOURCE LINES 103-105
 
 .. code-block:: Python
-
-    print("\n" + "="*60)
-    print("ENHANCED: Dynamic Filter Parameter Changes")
-    print("="*60)
 
     print(f"Current burst count after filtering: {len(burst_filter.get_bursts())}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 120-122
 
-Change filter parameters and see bursts "reappear"
---------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 122-134
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Current burst count after filtering: 0
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 106-108
+
+Each filter works on the bursts that are left. A looser size filter does not bring
+smaller bursts back; ``clear_filters`` below does.
+
+.. GENERATED FROM PYTHON SOURCE LINES 108-119
 
 .. code-block:: Python
 
-    print("\nChanging filter parameters to demonstrate burst reappearance:")
+    print("\nChanging filter parameters:")
 
-    # Relax the size filter - should bring back smaller bursts
     print("  Relaxing size filter from min_size=50 to min_size=25...")
     burst_filter.filter_by_size(min_size=25, max_size=1000)
     print(f"  Burst count after size filter change: {len(burst_filter.get_bursts())}")
@@ -227,12 +320,29 @@ Change filter parameters and see bursts "reappear"
     print(f"  Burst count after duration filter change: {len(burst_filter.get_bursts())}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 135-137
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Changing filter parameters:
+      Relaxing size filter from min_size=50 to min_size=25...
+      Burst count after size filter change: 0
+      Tightening duration filter to 0.5-2 ms...
+      Burst count after duration filter change: 0
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 120-122
 
 Reapply entire filtering pipeline with different parameters
 -----------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 137-149
+.. GENERATED FROM PYTHON SOURCE LINES 122-134
 
 .. code-block:: Python
 
@@ -249,12 +359,29 @@ Reapply entire filtering pipeline with different parameters
     print(f"  Final burst count after merge change: {len(burst_filter.get_bursts())}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 150-152
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Reapplying entire filter pipeline with updated parameters:
+      Making background filter more permissive (max ratio: 10.0 instead of 5.0)...
+      Burst count after background filter change: 0
+      Increasing merge gap to 10 photons...
+      Final burst count after merge change: 0
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 135-137
 
 Demonstrate filter reset and reapplication
 ------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 152-171
+.. GENERATED FROM PYTHON SOURCE LINES 137-156
 
 .. code-block:: Python
 
@@ -278,13 +405,33 @@ Demonstrate filter reset and reapplication
     print(f"  Burst count after clearing all filters: {len(burst_filter.get_bursts())}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 172-175
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Demonstrating filter reset and reapplication:
+      Current burst count: 0
+      Resetting to raw (unfiltered) bursts...
+      Burst count after reset: 103
+      Reapplying all filters with current parameters...
+      Burst count after reapplying filters: 0
+      Clearing all filters...
+      Burst count after clearing all filters: 103
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 157-160
 
 Get burst properties
 --------------------
 Extract properties of all bursts as a structured NumPy array
 
-.. GENERATED FROM PYTHON SOURCE LINES 175-201
+.. GENERATED FROM PYTHON SOURCE LINES 160-186
 
 .. code-block:: Python
 
@@ -315,13 +462,24 @@ Extract properties of all bursts as a structured NumPy array
         plt.show()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 202-205
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_burst_analysis_with_filter_001.png
+   :alt: Burst size distribution, Burst duration distribution
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_burst_analysis_with_filter_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 187-190
 
 Compare with unfiltered burst analysis
 ----------------------------------------
 For comparison, perform burst analysis on the full data without masking
 
-.. GENERATED FROM PYTHON SOURCE LINES 205-216
+.. GENERATED FROM PYTHON SOURCE LINES 190-201
 
 .. code-block:: Python
 
@@ -337,13 +495,28 @@ For comparison, perform burst analysis on the full data without masking
     print(f"  Photon reduction: {(1 - len(filtered_data)/len(data))*100:.1f}%")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 217-220
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Comparison:
+      Burst search completed on full data: 142 bursts
+      Photon reduction: 13.7%
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 202-205
 
 Extract burst photons
 ---------------------
 Create a TTTR object containing only photons from selected bursts
 
-.. GENERATED FROM PYTHON SOURCE LINES 220-225
+.. GENERATED FROM PYTHON SOURCE LINES 205-210
 
 .. code-block:: Python
 
@@ -352,6 +525,23 @@ Create a TTTR object containing only photons from selected bursts
         print(f"Extracted {len(burst_photons)} photons from {len(merged_bursts_np)} bursts")
     else:
         print("No bursts available for photon extraction after filtering/merging.")
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    No bursts available for photon extraction after filtering/merging.
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.186 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_burst_analysis_with_filter.py:

@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'accurate-fret';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -83,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -774,6 +775,11 @@ the linkers, for example the accessible volumes of IMP.bff.</p>
 <li><p>Plot <span class="math notranslate nohighlight">\(E\)</span> against the donor lifetime. Static molecules lie on the static FRET
 line. A constant offset points to a wrong <span class="math notranslate nohighlight">\(\gamma\)</span>; bursts to the right of the
 line are dynamic (<a class="reference internal" href="hmm-bva.html"><span class="doc">Dynamic FRET: HMM and BVA</span></a>).</p></li>
+<li><p>Select the bursts by all their photons, those after acceptor excitation included. A
+minimum number of photons after donor excitation keeps the bursts that have by chance many
+of them: in a simulation with at least 30 such photons per burst <span class="math notranslate nohighlight">\(\gamma\)</span> came out
+1.4 % and <span class="math notranslate nohighlight">\(\beta\)</span> 7.5 % off; the acceptor-only bursts are lost, and with them
+<span class="math notranslate nohighlight">\(\delta\)</span>.</p></li>
 <li><p>Molecules that change between states must not enter the calibration of <span class="math notranslate nohighlight">\(\gamma\)</span>.</p></li>
 <li><p>Take the background from a measurement of the buffer, or from the photons between the
 bursts.</p></li>
@@ -882,7 +888,7 @@ measurements – a multi-laboratory benchmark study</em>, Nat. Methods <strong>1
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -901,6 +907,11 @@ measurements – a multi-laboratory benchmark study</em>, Nat. Methods <strong>1
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

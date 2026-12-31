@@ -16,7 +16,7 @@ Functions
 .. _api-dirichlet:
 
 ``dirichlet(alpha, n, out, key, counter)``
-   Dirichlet draw in place: ``out[i] ~ Dir(alpha)``, normalised.
+   Dirichlet draw in place: \`out[i] ~ Dir(alpha)\`, normalised.
 
 .. _api-dirichlet_kl:
 
@@ -46,7 +46,7 @@ Functions
 .. _api-gamma_variate:
 
 ``gamma_variate(shape, key, counter)``
-   Gamma(shape, 1) variate, Marsaglia-Tsang.
+   Shapes below 1 are handled by the standard boost $G_a = G\_{a+1}U^{1/a}$ rather than by rejection from a bounding density, because the Dirichlet concentrations that matter here — a sparsity-inducing $\\alpha/M$ — sit exactly in that range, where naive samplers are slowest and least accurate.
 
 .. _api-gamma_variates:
 
@@ -125,19 +125,19 @@ Gopich-Szabo photon-by-photon likelihood engine.
    :widths: 30 70
 
    * - ``is_valid``\ ()
-     -
+     - Tells whether the object holds a scheme that can score bursts.
    * - ``log_likelihood``\ ()
-     - Total log-likelihood of all bursts.
+     - \`log_likelihood\` over borrowed buffers.
    * - ``n_colors``\ ()
-     -
+     - Gives the number of colours (detection channels) of the kinetic scheme.
    * - ``n_states``\ ()
-     -
+     - Gives the number of states of the kinetic scheme.
    * - ``relaxation_times``\ ()
      - Relaxation times: -1/Re(lambda) for non-zero eigenvalues.
    * - ``set_scheme``\ ()
-     - Set the kinetic scheme. rate\_matrix is column-major (n\*n), emission is row-major (n\_states \* n\_colors). Returns false if the rate matrix is too degenerate to diagonalise.
+     - Set the kinetic scheme. rate_matrix is column-major (n\*n), emission is row-major (n_states \* n_colors). Returns false if the rate matrix is too degenerate to diagonalise.
    * - ``viterbi``\ ()
-     - Viterbi decoding of a single burst.
+     - \`viterbi\` over borrowed buffers, allocating the path with malloc.
 
 `C++ page of GopichSzabo <../api/classtttrlib_1_1GopichSzabo.html>`__
 
@@ -160,31 +160,31 @@ Photon-by-photon Hidden Markov Model engine.
    * - ``ffbs_paths``\ ()
      - Draw whole trajectories from P(path \| data) (forward filtering, backward sampling).
    * - ``fit``\ ()
-     - Fit an ``n_states`` model, keeping the best of ``n_restarts`` runs.
+     - Fit an \`n_states\` model, keeping the best of \`n_restarts\` runs.
    * - ``gamma``\ ()
      - Per-photon posterior state probabilities.
    * - ``get_gap_slot``\ ()
-     - Per-photon slot of :math:`\Delta t` to the next photon; ``-1`` at each burst end.
+     - Per-photon slot of $\\Delta t$ to the next photon; \`-1\` at each burst end.
    * - ``get_micro_time_bin_width_ns``\ ()
      - Width of one micro-time bin in ns, or 0 when it was never supplied.
    * - ``get_n_bursts``\ ()
      -
    * - ``get_n_micro_bins``\ ()
-     - Micro-time bins per stream; ``1`` for the stream-only alphabet.
+     - Micro-time bins per stream; \`1\` for the stream-only alphabet.
    * - ``get_n_photons``\ ()
      -
    * - ``get_n_source_photons``\ ()
-     - Number of photons in the source ``TTTR`` (0 when set through ``set_bursts``).
+     - Number of photons in the source TTTR (0 when set through \`set_bursts\`).
    * - ``get_n_streams``\ ()
      -
    * - ``get_n_symbols``\ ()
-     - Alphabet size the emission table must have: ``n_streams * n_micro_bins``.
+     - Alphabet size the emission table must have: \`n_streams \* n_micro_bins\`.
    * - ``get_offsets``\ ()
-     - CSR burst offsets, length ``get_n_bursts() + 1``.
+     - CSR burst offsets, length \`get_n_bursts() + 1\`.
    * - ``get_photon_index``\ ()
-     - Index in the source ``TTTR`` of each photon in the CSR layout.
+     - Index in the source TTTR of each photon in the CSR layout.
    * - ``get_streams``\ ()
-     - Per-photon stream index (CSR values), length ``get_n_photons()``.
+     - Per-photon stream index (CSR values), length \`get_n_photons()\`.
    * - ``get_unique_dt``\ ()
      - Sorted unique inter-photon gaps used to key the caches.
    * - ``jitter_path``\ ()
@@ -192,31 +192,31 @@ Photon-by-photon Hidden Markov Model engine.
    * - ``occupancy``\ ()
      - Fraction of photons in each state.
    * - ``optimize``\ ()
-     - Baum-Welch (EM) optimisation of an ``HMM`` model.
+     - Baum-Welch (EM) optimisation of an HMM model.
    * - ``photon_states``\ ()
      - Spread a CSR-ordered decode over the full source photon range.
    * - ``photon_stream_index``\ ()
-     - Per-photon stream index over the full source photon range. ``HMM_UNASSIGNED`` where no burst/stream claimed the photon.
+     - Per-photon stream index over the full source photon range. \`HMM_UNASSIGNED\` where no burst/stream claimed the photon.
    * - ``posterior``\ ()
-     - Per-photon posterior state probabilities :math:`\gamma`.
+     - Per-photon posterior state probabilities $\\gamma$.
    * - ``sample``\ ()
-     - Blocked Gibbs: draw from the posterior over :math:`(\pi, A, B)`.
+     - Blocked Gibbs: draw from the posterior over $(\\pi, A, B)$.
    * - ``sample_paths``\ ()
-     - Draw whole state trajectories from :math:`P(\text{path} \mid \text{data})` (FFBS).
+     - Draw whole state trajectories from $P(\\text{path} \\mid \\text{data})$ (FFBS).
    * - ``sample_states``\ ()
-     - Draw each photon's state independently from its :math:`\gamma` row.
+     - Draw each photon's state independently from its $\\gamma$ row.
    * - ``set_bursts``\ ()
      - Load per-burst photon streams into the engine's CSR layout.
    * - ``set_bursts_from_filter``\ ()
-     - Convenience: build photon-stream data from a ``BurstFilter``'s bursts.
+     - Convenience: build photon-stream data from a BurstFilter's bursts.
    * - ``set_bursts_from_tttr``\ ()
-     - Build the engine's photon-stream data directly from a ``TTTR`` and a set of bursts, classifying each photon into a stream.
+     - Build the engine's photon-stream data directly from a TTTR and a set of bursts, classifying each photon into a stream.
    * - ``set_bursts_micro``\ ()
-     - Load bursts on the product alphabet: stream × micro-time bin.
+     - Load bursts on the \*\*product alphabet\*\*: stream × micro-time bin.
    * - ``simulate_bursts``\ ()
-     - Monte-Carlo sample photon streams from a model along given time axes. The hidden chain is advanced tick-by-tick with the one-step ``trans`` matrix (exercises the exact :math:`A^{\Delta t}` propagation).
+     - Monte-Carlo sample photon streams from a model along given time axes. The hidden chain is advanced tick-by-tick with the one-step \`trans\` matrix (exercises the exact $ A^{\\Delta t} $ propagation).
    * - ``split_routing_channels``\ ()
-     - Copy ``src`` with each photon's routing channel replaced by the id ``map`` allocated for it.
+     - Copy \`src\` with each photon's routing channel replaced by the id \`map\` allocated for it.
    * - ``state_sidecar``\ ()
      - Bundle a decode into the sidecar object (Path B).
    * - ``viterbi``\ ()
@@ -239,7 +239,7 @@ Routing-channel ids allocated by a state split.
    * - ``allocate``\ ()
      - Build a map from a bare list of source channels.
    * - ``channel_for``\ ()
-     - Allocated id for a (stream, state) pair, or ``-1`` if out of range.
+     - Allocated id for a (stream, state) pair, or \`-1\` if out of range.
    * - ``channels``
      - Allocated id per (stream, state), row-major ``[stream * n_states + state]``.
    * - ``channels_np``
@@ -247,11 +247,11 @@ Routing-channel ids allocated by a state split.
    * - ``compressed_channels``
      - Compressed id each ``used_channels`` entry was moved to (``0..k-1``).
    * - ``compressed_for``\ ()
-     - Compressed id for an original source channel, or ``-1`` if unknown.
+     - Compressed id for an original source channel, or \`-1\` if unknown.
    * - ``from_json``\ ()
      -
    * - ``highest_channel``\ ()
-     - Highest id the split will write; ``-1`` for an empty map.
+     - Highest id the split will write; \`-1\` for an empty map.
    * - ``max_channel``
      - Largest id the target container's record field can hold.
    * - ``n_states``
@@ -323,7 +323,7 @@ A per-state, per-stream emission specification over a micro-time axis.
    * - ``background_fraction``
      -
    * - ``build``\ ()
-     - The emission table, ``n_states * (n_streams * n_micro_bins)``.
+     - The emission table, \`n_states \* (n_streams \* n_micro_bins)\`.
    * - ``build_np``\ ()
      - Emission table as (n_states, n_streams, n_micro_bins).
    * - ``dt``
@@ -345,7 +345,7 @@ A per-state, per-stream emission specification over a micro-time axis.
    * - ``pattern``
      - Measured decay patterns, one per (state, stream); empty = unused.
    * - ``sample_counts``\ ()
-     - Gibbs counterpart of ``fit_counts``: draw the parameters, and rebuild.
+     - Gibbs counterpart of \`fit_counts\`: \*draw\* the parameters, and rebuild.
    * - ``set_background``\ ()
      - Set the background shape from any sequence, \`n_streams \* n_micro_bins\`.
    * - ``set_irf``\ ()
@@ -353,7 +353,7 @@ A per-state, per-stream emission specification over a micro-time axis.
    * - ``set_model``\ ()
      - Write this spec's table into \`model.obs\`, tagging its alphabet.
    * - ``set_pattern``\ ()
-     - Use a measured decay pattern for one (state, stream).
+     - Use a measured decay \*\*pattern\*\* for one (state, stream).
    * - ``set_spectrum``\ ()
      - Set one (state, stream) decay; grows nothing, so the spec must be sized.
    * - ``set_stream_probability``\ ()
@@ -434,7 +434,7 @@ An ``HMM`` model (:math:`\lambda = \{\pi, A, B\}`) plus diagnostics.
    :widths: 30 70
 
    * - ``bic``\ ()
-     - Bayesian information criterion :math:`-2\log L + k\ln N_{phot}`.
+     - Bayesian information criterion $ -2\\log L + k\\ln N\_{phot} $.
    * - ``converged``
      -
    * - ``loglik``
@@ -454,15 +454,15 @@ An ``HMM`` model (:math:`\lambda = \{\pi, A, B\}`) plus diagnostics.
    * - ``n_states_``
      -
    * - ``n_streams``\ ()
-     - Detection streams; equals ``n_symbols()`` unless a micro-time axis is set.
+     - Detection streams; equals \`n_symbols()\` unless a micro-time axis is set.
    * - ``n_streams_``
      -
    * - ``n_symbols``\ ()
-     - Alphabet size — the width of ``obs``, i.e. ``n_streams * n_micro_bins``.
+     - Alphabet size — the width of \`obs\`, i.e. \`n_streams \* n_micro_bins\`.
    * - ``n_symbols_``
      -
    * - ``normalize``\ ()
-     - Renormalise ``prior`` and the rows of ``trans`` and ``obs`` in place.
+     - Renormalise \`prior\` and the rows of \`trans\` and \`obs\` in place.
    * - ``obs``
      -
    * - ``obs_micro_np``
@@ -523,9 +523,9 @@ Draws from the posterior over :math:`(\pi, A, B)`, plus diagnostics.
    * - ``n_symbols``
      -
    * - ``quantile``\ ()
-     - Posterior quantile ``q`` in [0,1], after canonical relabelling.
+     - Posterior quantile \`q\` in [0,1], after canonical relabelling.
    * - ``rhat``\ ()
-     - Split- :math:`\hat R` per parameter (relabelled draws; ArviZ ``rhat(method="split")``).
+     - Split- $\\hat R$ per parameter (relabelled draws; ArviZ \`rhat(method="split")\`).
    * - ``sd``\ ()
      - Posterior standard deviation, after canonical relabelling.
    * - ``sd_model``\ ()
@@ -556,13 +556,13 @@ Scored priors for an ``(n_states, p)`` model.
    * - ``alpha_trans_np``
      - Transition-row Dirichlet concentrations as an (n, n) array.
    * - ``decay_log_prior``\ ()
-     - Log-density of the decay priors at ``values`` for one state; 0 when none set.
+     - Log-density of the decay priors at \`values\` for one state; 0 when none set.
    * - ``from_json_string``\ ()
      -
    * - ``is_flat``\ ()
      - True when nothing is restrained; MAP is then identical to MLE, bit for bit.
    * - ``log_prior``\ ()
-     - ``sum (alpha - 1) log theta`` — the parameter-dependent log prior.
+     - \`sum (alpha - 1) log theta\` — the parameter-dependent log prior.
    * - ``n_states``\ ()
      -
    * - ``n_symbols``\ ()
@@ -574,7 +574,7 @@ Scored priors for an ``(n_states, p)`` model.
    * - ``set_alpha_trans``\ ()
      -
    * - ``set_decay_prior``\ ()
-     - Prior on a decay parameter, indexed by ``(state, parameter)``.
+     - Prior on a decay parameter, indexed by \`(state, parameter)\`.
    * - ``sticky``\ ()
      - Diagonal-dominant transition restraint — states persist.
    * - ``to_json_string``\ ()
@@ -595,7 +595,7 @@ A decoded per-photon state assignment, persisted as a msgpack sidecar.
    * - ``channel_map``
      -
    * - ``count_state``\ ()
-     - Number of photons assigned to ``state``.
+     - Number of photons assigned to \`state\`.
    * - ``decoder``
      - ``"viterbi"``, ``"jitter"`` or ``"ffbs"`` — how ``states`` was produced.
    * - ``has_channel_map``
@@ -603,7 +603,7 @@ A decoded per-photon state assignment, persisted as a msgpack sidecar.
    * - ``indices_for_state``\ ()
      - Source photon indices assigned to \`state\`.
    * - ``mask_for_state``\ ()
-     - Mask selecting exactly the photons in ``state``.
+     - Mask selecting exactly the photons in \`state\`.
    * - ``model``
      - Model the decode ran under.
    * - ``n_states``
@@ -615,7 +615,7 @@ A decoded per-photon state assignment, persisted as a msgpack sidecar.
    * - ``seed``
      - Seed of the draw (meaningless for ``"viterbi"``).
    * - ``set_arrays``\ ()
-     - Fill ``states`` and ``streams`` from plain arrays.
+     - Fill \`states\` and \`streams\` from plain arrays.
    * - ``states``
      - Per-photon state over the source photon range; ``HMM_UNASSIGNED`` for photons no burst/stream claimed.
    * - ``states_np``
@@ -664,7 +664,7 @@ A variational posterior over :math:`(\pi, A, B)`.
    * - ``n_micro_bins``
      -
    * - ``std``\ ()
-     - Marginal posterior standard deviations, packed as ``[prior | trans | obs]``.
+     - Marginal posterior standard deviations, packed as \`[prior \| trans \| obs]\`.
 
 `C++ page of HmmVB <../api/structtttrlib_1_1HmmVB.html>`__
 

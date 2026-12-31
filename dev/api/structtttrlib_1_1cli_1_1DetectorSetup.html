@@ -116,7 +116,7 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a81598dfaf2836d46f86985d97cdd131a" id="r_a81598dfaf2836d46f86985d97cdd131a"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81598dfaf2836d46f86985d97cdd131a">parallel_channels</a> (const <a class="el" href="structtttrlib_1_1cli_1_1DetectorDef.html">DetectorDef</a> &amp;d)</td></tr>
 <tr class="memitem:a5deaac6bf251f48d65f927a28bbfaa9e" id="r_a5deaac6bf251f48d65f927a28bbfaa9e"><td class="memItemLeft" align="right" valign="top"><a id="a5deaac6bf251f48d65f927a28bbfaa9e" name="a5deaac6bf251f48d65f927a28bbfaa9e"></a>
 static std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>perpendicular_channels</b> (const <a class="el" href="structtttrlib_1_1cli_1_1DetectorDef.html">DetectorDef</a> &amp;d)</td></tr>
-<tr class="memdesc:a5deaac6bf251f48d65f927a28bbfaa9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">A detector's perpendicular channels — <span class="tt">chs[1::2]</span>. <br /></td></tr>
+<tr class="memdesc:a5deaac6bf251f48d65f927a28bbfaa9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">A detector's VH channels — <span class="tt">chs[1::2]</span>. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -157,7 +157,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>polarization_resolved
   </tr>
 </table>
 </div><div class="memdoc">
-<p>A detector's parallel channels — <span class="tt">chs[::2]</span>, chiSurf's interleave.</p>
+<p>A detector's VV channels — <span class="tt">chs[::2]</span>, chiSurf's interleave.</p>
 <p>Getting this backwards inverts every anisotropy computed from the file without changing a single photon count, so it is written down once here rather than re-derived at each call site. </p>
 
 </div>
@@ -190,7 +190,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>polarization_resolved
       </table>
 </div><div class="memdoc">
 <p>Polarization corrections, as chiSurf keeps them on the setup.</p>
-<p>Instrument constants, so they belong to the file rather than to a flag: <span class="tt">g</span> is the detection-efficiency ratio of the parallel and perpendicular arms, <span class="tt">l1</span>/<span class="tt">l2</span> the objective's depolarisation factors. Defaults are the ideal instrument (g = 1, no mixing), which is also what a setup that does not mention them is claiming. </p>
+<p>Instrument constants, so they belong to the file rather than to a flag: <span class="tt">g</span> is the detection-efficiency ratio of the detectors VV and VH, <span class="tt">l1</span>/<span class="tt">l2</span> the objective's depolarisation factors. Defaults are the ideal instrument (g = 1, no mixing), which is also what a setup that does not mention them is claiming. </p>
 
 </div>
 </div>

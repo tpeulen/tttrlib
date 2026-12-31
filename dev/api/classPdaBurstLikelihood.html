@@ -101,10 +101,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a7c60c366158b482d1b00110ebc093ecb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sum over bursts of log L, for a grid of probability vectors.  <br /></td></tr>
 <tr class="memitem:a3ba64045f450f631dcd38d920f1de1ce" id="r_a3ba64045f450f631dcd38d920f1de1ce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ba64045f450f631dcd38d920f1de1ce">log_likelihood_grid</a> (double *input, int n_input1, int n_input2, double **output, int *n_output1, int *n_output2)</td></tr>
 <tr class="memdesc:a3ba64045f450f631dcd38d920f1de1ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">The full (n_points x n_bursts) grid of log likelihoods.  <br /></td></tr>
-<tr class="memitem:ae0e4efa11087d74809a35542695a7a84" id="r_ae0e4efa11087d74809a35542695a7a84"><td class="memItemLeft" align="right" valign="top"><a id="ae0e4efa11087d74809a35542695a7a84" name="ae0e4efa11087d74809a35542695a7a84"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>get_n_bursts</b> () const</td></tr>
-<tr class="memitem:a82c8e52660dacce5895d31fc790058e1" id="r_a82c8e52660dacce5895d31fc790058e1"><td class="memItemLeft" align="right" valign="top"><a id="a82c8e52660dacce5895d31fc790058e1" name="a82c8e52660dacce5895d31fc790058e1"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>get_n_channels</b> () const</td></tr>
+<tr class="memitem:ae0e4efa11087d74809a35542695a7a84" id="r_ae0e4efa11087d74809a35542695a7a84"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0e4efa11087d74809a35542695a7a84">get_n_bursts</a> () const</td></tr>
+<tr class="memdesc:ae0e4efa11087d74809a35542695a7a84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the number of bursts the object was made with.  <br /></td></tr>
+<tr class="memitem:a82c8e52660dacce5895d31fc790058e1" id="r_a82c8e52660dacce5895d31fc790058e1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82c8e52660dacce5895d31fc790058e1">get_n_channels</a> () const</td></tr>
+<tr class="memdesc:a82c8e52660dacce5895d31fc790058e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the number of detection channels of every burst.  <br /></td></tr>
 <tr class="memitem:a893b766412c821de307b02459b5f8966" id="r_a893b766412c821de307b02459b5f8966"><td class="memItemLeft" align="right" valign="top"><a id="a893b766412c821de307b02459b5f8966" name="a893b766412c821de307b02459b5f8966"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>get_boxes</b> (int **output, int *n_output) const</td></tr>
 <tr class="memdesc:a893b766412c821de307b02459b5f8966"><td class="mdescLeft">&#160;</td><td class="mdescRight">Background box currently in use, one entry per channel. <br /></td></tr>
@@ -183,6 +183,62 @@ Static Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ae0e4efa11087d74809a35542695a7a84" name="ae0e4efa11087d74809a35542695a7a84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0e4efa11087d74809a35542695a7a84">&#9670;&#160;</a></span>get_n_bursts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int PdaBurstLikelihood::get_n_bursts </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the number of bursts the object was made with. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of rows of the count table given to the constructor; the likelihood arrays have one value per burst </dd></dl>
+
+</div>
+</div>
+<a id="a82c8e52660dacce5895d31fc790058e1" name="a82c8e52660dacce5895d31fc790058e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82c8e52660dacce5895d31fc790058e1">&#9670;&#160;</a></span>get_n_channels()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int PdaBurstLikelihood::get_n_channels </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the number of detection channels of every burst. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of columns of the count table given to the constructor; the background and every point of the model must have as many values </dd></dl>
+
+</div>
+</div>
 <a id="a0df3616500d5f7f9a7f9263040deff19" name="a0df3616500d5f7f9a7f9263040deff19"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0df3616500d5f7f9a7f9263040deff19">&#9670;&#160;</a></span>log_background_correction()</h2>
 

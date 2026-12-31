@@ -86,6 +86,11 @@ $(function() {
   <div class="headertitle"><div class="title">TTTRMask Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>A mask over the events of a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object: one entry per event, 1 for masked (left out), 0 for selected.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="TTTRMask_8h_source.html">TTTRMask.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -93,18 +98,18 @@ Public Member Functions</h2></td></tr>
 &#160;</td><td class="memItemRight" valign="bottom"><b>TTTRMask</b> (<a class="el" href="classTTTR.html">TTTR</a> *data)</td></tr>
 <tr class="memitem:a412fd62a36507442c18313d1e57a9fbc" id="r_a412fd62a36507442c18313d1e57a9fbc"><td class="memItemLeft" align="right" valign="top"><a id="a412fd62a36507442c18313d1e57a9fbc" name="a412fd62a36507442c18313d1e57a9fbc"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>size</b> ()</td></tr>
-<tr class="memitem:a5f51524b40eba7fabc884e51bf859e6e" id="r_a5f51524b40eba7fabc884e51bf859e6e"><td class="memItemLeft" align="right" valign="top"><a id="a5f51524b40eba7fabc884e51bf859e6e" name="a5f51524b40eba7fabc884e51bf859e6e"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>flip</b> ()</td></tr>
-<tr class="memitem:af626ec7d084f34b15c1b03cc9b832e3e" id="r_af626ec7d084f34b15c1b03cc9b832e3e"><td class="memItemLeft" align="right" valign="top"><a id="af626ec7d084f34b15c1b03cc9b832e3e" name="af626ec7d084f34b15c1b03cc9b832e3e"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_mask</b> (std::vector&lt; bool &gt; mask)</td></tr>
+<tr class="memitem:a5f51524b40eba7fabc884e51bf859e6e" id="r_a5f51524b40eba7fabc884e51bf859e6e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f51524b40eba7fabc884e51bf859e6e">flip</a> ()</td></tr>
+<tr class="memdesc:a5f51524b40eba7fabc884e51bf859e6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exchanges masked and selected: every masked event becomes selected and every selected event masked.  <br /></td></tr>
+<tr class="memitem:af626ec7d084f34b15c1b03cc9b832e3e" id="r_af626ec7d084f34b15c1b03cc9b832e3e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af626ec7d084f34b15c1b03cc9b832e3e">set_mask</a> (std::vector&lt; bool &gt; mask)</td></tr>
+<tr class="memdesc:af626ec7d084f34b15c1b03cc9b832e3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the mask from a list of booleans, one per event.  <br /></td></tr>
 <tr class="memitem:ae1c30dd3cbc45169567043bcb03761fb" id="r_ae1c30dd3cbc45169567043bcb03761fb"><td class="memItemLeft" align="right" valign="top"><a id="ae1c30dd3cbc45169567043bcb03761fb" name="ae1c30dd3cbc45169567043bcb03761fb"></a>
 std::vector&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_mask_as_vector</b> ()</td></tr>
 <tr class="memitem:a086737a21be3bf164a63cb7b3193b7fe" id="r_a086737a21be3bf164a63cb7b3193b7fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a086737a21be3bf164a63cb7b3193b7fe">get_mask</a> (unsigned char **output, int *n_output)</td></tr>
-<tr class="memdesc:a086737a21be3bf164a63cb7b3193b7fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get mask as byte array.  <br /></td></tr>
+<tr class="memdesc:a086737a21be3bf164a63cb7b3193b7fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the mask as an array, one entry per event (in Python <span class="tt">get_mask_array()</span>, also <span class="tt">mask.mask</span>).  <br /></td></tr>
 <tr class="memitem:a388da2b32218f63e712541b7715d7668" id="r_a388da2b32218f63e712541b7715d7668"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a388da2b32218f63e712541b7715d7668">set_mask</a> (unsigned char *input, int n_input)</td></tr>
-<tr class="memdesc:a388da2b32218f63e712541b7715d7668"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set mask from byte array.  <br /></td></tr>
-<tr class="memitem:abf16bd839f8b0bfdf6bc29ac11be78a4" id="r_abf16bd839f8b0bfdf6bc29ac11be78a4"><td class="memItemLeft" align="right" valign="top"><a id="abf16bd839f8b0bfdf6bc29ac11be78a4" name="abf16bd839f8b0bfdf6bc29ac11be78a4"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_tttr</b> (<a class="el" href="classTTTR.html">TTTR</a> *tttr)</td></tr>
+<tr class="memdesc:a388da2b32218f63e712541b7715d7668"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the mask from an array, one entry per event (in Python <span class="tt">set_mask_array(array)</span>, also <span class="tt">mask.mask = array</span>).  <br /></td></tr>
+<tr class="memitem:abf16bd839f8b0bfdf6bc29ac11be78a4" id="r_abf16bd839f8b0bfdf6bc29ac11be78a4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf16bd839f8b0bfdf6bc29ac11be78a4">set_tttr</a> (<a class="el" href="classTTTR.html">TTTR</a> *tttr)</td></tr>
+<tr class="memdesc:abf16bd839f8b0bfdf6bc29ac11be78a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the mask the length of a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object: one entry per event.  <br /></td></tr>
 <tr class="memitem:aef8c7d699b4878a66c79321b3fca985e" id="r_aef8c7d699b4878a66c79321b3fca985e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef8c7d699b4878a66c79321b3fca985e">select_channels</a> (<a class="el" href="classTTTR.html">TTTR</a> *tttr, signed char *routing_channels, int n_routing_channels, bool mask=false)</td></tr>
 <tr class="memdesc:aef8c7d699b4878a66c79321b3fca985e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects a subset of indices by a list of routing channel numbers.  <br /></td></tr>
 <tr class="memitem:a799a4301a106ddc7d8747ac635d46fb0" id="r_a799a4301a106ddc7d8747ac635d46fb0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a799a4301a106ddc7d8747ac635d46fb0">select_count_rate</a> (<a class="el" href="classTTTR.html">TTTR</a> *tttr, double time_window, int n_ph_max, bool invert)</td></tr>
@@ -113,9 +118,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>set_tttr</b> (<a clas
 <tr class="memitem:a0d203dd1e90ae6dbc8231866a6e9117e" id="r_a0d203dd1e90ae6dbc8231866a6e9117e"><td class="memItemLeft" align="right" valign="top"><a id="a0d203dd1e90ae6dbc8231866a6e9117e" name="a0d203dd1e90ae6dbc8231866a6e9117e"></a>
 std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_selected_ranges</b> ()</td></tr>
 <tr class="memitem:abd31c5e820cba91746d5126a553bbd63" id="r_abd31c5e820cba91746d5126a553bbd63"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd31c5e820cba91746d5126a553bbd63">to_json</a> () const</td></tr>
-<tr class="memdesc:abd31c5e820cba91746d5126a553bbd63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize <a class="el" href="classTTTRMask.html">TTTRMask</a> to JSON string.  <br /></td></tr>
+<tr class="memdesc:abd31c5e820cba91746d5126a553bbd63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize <a class="el" href="classTTTRMask.html" title="A mask over the events of a TTTR object: one entry per event, 1 for masked (left out),...">TTTRMask</a> to JSON string.  <br /></td></tr>
 <tr class="memitem:af45bb48c4cca3a7f8179c95a2c0f8f38" id="r_af45bb48c4cca3a7f8179c95a2c0f8f38"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af45bb48c4cca3a7f8179c95a2c0f8f38">from_json</a> (const std::string &amp;payload)</td></tr>
-<tr class="memdesc:af45bb48c4cca3a7f8179c95a2c0f8f38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load <a class="el" href="classTTTRMask.html">TTTRMask</a> from JSON string.  <br /></td></tr>
+<tr class="memdesc:af45bb48c4cca3a7f8179c95a2c0f8f38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load <a class="el" href="classTTTRMask.html" title="A mask over the events of a TTTR object: one entry per event, 1 for masked (left out),...">TTTRMask</a> from JSON string.  <br /></td></tr>
 <tr class="memitem:a9a1a6da05bc4761db47e261095f0d691" id="r_a9a1a6da05bc4761db47e261095f0d691"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a1a6da05bc4761db47e261095f0d691">to_msgpack</a> (unsigned char **msgpack_out, int *n_msgpack_out) const</td></tr>
 <tr class="memdesc:a9a1a6da05bc4761db47e261095f0d691"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize to msgpack, carrying the bit-packed words verbatim.  <br /></td></tr>
 <tr class="memitem:a31340de7a1a8c026af47b20318b952e0" id="r_a31340de7a1a8c026af47b20318b952e0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31340de7a1a8c026af47b20318b952e0">from_msgpack</a> (unsigned char *input, int n_input)</td></tr>
@@ -134,7 +139,39 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>TTTR</b></td></tr>
 <tr class="memitem:aa0d93056ed9811d2c38b24d5050e367c" id="r_aa0d93056ed9811d2c38b24d5050e367c"><td class="memItemLeft" align="right" valign="top"><a id="aa0d93056ed9811d2c38b24d5050e367c" name="aa0d93056ed9811d2c38b24d5050e367c"></a>
 class&#160;</td><td class="memItemRight" valign="bottom"><b>tttrlib::BurstFilter</b></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A mask over the events of a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object: one entry per event, 1 for masked (left out), 0 for selected. </p>
+<p><span class="tt">mask = tttrlib.TTTRMask(tttr)</span> makes a mask with one entry per event of <span class="tt">tttr</span>, all selected. <span class="tt">select_microtime_ranges(tttr, [(start, stop)])</span> masks the events outside the micro time ranges (micro time channels; start belongs to the range, stop does not). <span class="tt">select_channels(tttr, channels, mask)</span> sets the entries of the events of the given routing channels to <span class="tt">mask</span>. Entries that a call does not set stay as they are, so the calls add up.</p>
+<p><span class="tt"><a class="el" href="#a72dd9d31f0c971d0e7b0983d664bd12c">get_indices()</a></span> gives the indices of the selected events, <span class="tt">mask.mask</span> the entries as a numpy array, <span class="tt"><a class="el" href="#a5f51524b40eba7fabc884e51bf859e6e" title="Exchanges masked and selected: every masked event becomes selected and every selected event masked.">flip()</a></span> exchanges masked and selected, <span class="tt"><a class="el" href="#abd31c5e820cba91746d5126a553bbd63" title="Serialize TTTRMask to JSON string.">to_json()</a></span> stores the mask. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a5f51524b40eba7fabc884e51bf859e6e" name="a5f51524b40eba7fabc884e51bf859e6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f51524b40eba7fabc884e51bf859e6e">&#9670;&#160;</a></span>flip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TTTRMask::flip </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Exchanges masked and selected: every masked event becomes selected and every selected event masked. </p>
+<p>The number of entries stays the same. </p>
+
+</div>
+</div>
 <a id="af45bb48c4cca3a7f8179c95a2c0f8f38" name="af45bb48c4cca3a7f8179c95a2c0f8f38"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af45bb48c4cca3a7f8179c95a2c0f8f38">&#9670;&#160;</a></span>from_json()</h2>
 
@@ -150,10 +187,10 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>tttrlib::BurstFilter
       </table>
 </div><div class="memdoc">
 
-<p>Load <a class="el" href="classTTTRMask.html">TTTRMask</a> from JSON string. </p>
+<p>Load <a class="el" href="classTTTRMask.html" title="A mask over the events of a TTTR object: one entry per event, 1 for masked (left out),...">TTTRMask</a> from JSON string. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">payload</td><td>JSON string containing <a class="el" href="classTTTRMask.html">TTTRMask</a> data </td></tr>
+    <tr><td class="paramname">payload</td><td>JSON string containing <a class="el" href="classTTTRMask.html" title="A mask over the events of a TTTR object: one entry per event, 1 for masked (left out),...">TTTRMask</a> data </td></tr>
   </table>
   </dd>
 </dl>
@@ -241,15 +278,15 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>tttrlib::BurstFilter
 </table>
 </div><div class="memdoc">
 
-<p>Get mask as byte array. </p>
-<p>Returns a pointer to an internally cached unpacked copy of the mask (values 0/1). The buffer stays valid until the next get_mask call or until the mask is modified.</p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Gives the mask as an array, one entry per event (in Python <span class="tt">get_mask_array()</span>, also <span class="tt">mask.mask</span>). </p>
+<p>Python gets the two output arguments as the returned numpy array. The array shows memory of the mask that is written anew by the next call, and it does not follow later changes of the mask. Copy it if you keep it. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">output</td><td>Pointer to unsigned char array (points to internal memory) </td></tr>
-    <tr><td class="paramname">n_output</td><td>Size of the output array </td></tr>
+    <tr><td class="paramname">output</td><td>in Python not given: the returned array </td></tr>
+    <tr><td class="paramname">n_output</td><td>in Python not given: the length of the returned array </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section return"><dt>Returns</dt><dd>in Python a numpy array (uint8) with one entry per event: 1 masked (left out), 0 selected </dd></dl>
 
 </div>
 </div>
@@ -364,8 +401,41 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>tttrlib::BurstFilter
 
 </div>
 </div>
+<a id="af626ec7d084f34b15c1b03cc9b832e3e" name="af626ec7d084f34b15c1b03cc9b832e3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af626ec7d084f34b15c1b03cc9b832e3e">&#9670;&#160;</a></span>set_mask() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TTTRMask::set_mask </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; bool &gt;</td>          <td class="paramname"><span class="paramname"><em>mask</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the mask from a list of booleans, one per event. </p>
+<p>The mask takes the length of the list. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mask</td><td>True masks the event (leaves it out), False selects it </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a388da2b32218f63e712541b7715d7668" name="a388da2b32218f63e712541b7715d7668"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a388da2b32218f63e712541b7715d7668">&#9670;&#160;</a></span>set_mask()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a388da2b32218f63e712541b7715d7668">&#9670;&#160;</a></span>set_mask() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -391,11 +461,36 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>tttrlib::BurstFilter
 </table>
 </div><div class="memdoc">
 
-<p>Set mask from byte array. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Sets the mask from an array, one entry per event (in Python <span class="tt">set_mask_array(array)</span>, also <span class="tt">mask.mask = array</span>). </p>
+<p>The mask takes the length of the array; entries from before are dropped. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">input</td><td>Unsigned char array (nonzero values select) </td></tr>
-    <tr><td class="paramname">n_input</td><td>Size of input array </td></tr>
+    <tr><td class="paramname">input</td><td>array (uint8 or bool) with one entry per event: a value other than 0 masks the event (leaves it out), 0 selects it </td></tr>
+    <tr><td class="paramname">n_input</td><td>in Python not given: the length of the array </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="abf16bd839f8b0bfdf6bc29ac11be78a4" name="abf16bd839f8b0bfdf6bc29ac11be78a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf16bd839f8b0bfdf6bc29ac11be78a4">&#9670;&#160;</a></span>set_tttr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TTTRMask::set_tttr </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classTTTR.html">TTTR</a> *</td>          <td class="paramname"><span class="paramname"><em>tttr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gives the mask the length of a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object: one entry per event. </p>
+<p>Only the number of events is taken; the mask keeps no link to the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object. Entries that are there stay as they are, added entries are 0 (selected), and entries beyond the number of events are dropped. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">tttr</td><td><a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object whose number of events sets the length of the mask </td></tr>
   </table>
   </dd>
 </dl>
@@ -417,9 +512,9 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>tttrlib::BurstFilter
       </table>
 </div><div class="memdoc">
 
-<p>Serialize <a class="el" href="classTTTRMask.html">TTTRMask</a> to JSON string. </p>
+<p>Serialize <a class="el" href="classTTTRMask.html" title="A mask over the events of a TTTR object: one entry per event, 1 for masked (left out),...">TTTRMask</a> to JSON string. </p>
 <dl class="section warning"><dt>Warning</dt><dd>One JSON integer <b>per event</b>: a 10 M-photon mask is ~20 MB of decimal text. Use <span class="tt"><a class="el" href="#a9a1a6da05bc4761db47e261095f0d691" title="Serialize to msgpack, carrying the bit-packed words verbatim.">to_msgpack</a></span> for anything at photon scale; this stays for small masks and for compatibility with existing payloads.</dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>JSON string containing <a class="el" href="classTTTRMask.html">TTTRMask</a> data </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>JSON string containing <a class="el" href="classTTTRMask.html" title="A mask over the events of a TTTR object: one entry per event, 1 for masked (left out),...">TTTRMask</a> data </dd></dl>
 
 </div>
 </div>

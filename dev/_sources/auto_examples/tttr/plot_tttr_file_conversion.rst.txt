@@ -63,6 +63,18 @@ The conversions below are also covered by the unit tests in
 
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Source: 3,506,476 events (HydraHarp T3 PTU)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 45-61
 
 Choosing the output format
@@ -100,6 +112,12 @@ so it can also select the record encoding (e.g. T2 vs T3) within a container.
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 75-77
 
 PTU (T3) → Photon-HDF5 — the open interchange format; lossless
@@ -114,6 +132,18 @@ PTU (T3) → Photon-HDF5 — the open interchange format; lossless
     assert np.array_equal(data.micro_times, as_hdf5.micro_times)
     assert np.array_equal(data.routing_channels, as_hdf5.routing_channels)
     print("→ Photon-HDF5: macro, micro and channels preserved exactly")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    → Photon-HDF5: macro, micro and channels preserved exactly
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 84-86
@@ -134,6 +164,18 @@ PTU (T3) → Becker & Hickl SPC-130 — micro times clip to 12 bit
     print("→ SPC-130: micro times clipped to 12 bit, macro times preserved")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    → SPC-130: micro times clipped to 12 bit, macro times preserved
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 95-97
 
 PTU (T3) → HT3 — the legacy HydraHarp container
@@ -149,6 +191,18 @@ PTU (T3) → HT3 — the legacy HydraHarp container
     print("→ HT3: lossless for HydraHarp T3 payloads")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    → HT3: lossless for HydraHarp T3 payloads
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 103-105
 
 PTU T3 → PTU T2 — drops the micro times
@@ -162,6 +216,18 @@ PTU T3 → PTU T2 — drops the micro times
     assert np.array_equal(data.macro_times, as_t2.macro_times)
     assert as_t2.micro_times.max(initial=0) == 0
     print("→ PTU T2: micro times dropped, time tags and channels preserved")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    → PTU T2: micro times dropped, time tags and channels preserved
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 111-121
@@ -187,6 +253,18 @@ instrument.
     print("→ SPC-QC: macro times and channels preserved, micro times clipped to 12 bit")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    → SPC-QC: macro times and channels preserved, micro times clipped to 12 bit
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 127-129
 
 PTU (T3) → SM — macro times and channels only
@@ -200,6 +278,18 @@ PTU (T3) → SM — macro times and channels only
     assert np.array_equal(data.macro_times, as_sm.macro_times)
     assert np.array_equal(data.routing_channels, as_sm.routing_channels)
     print("→ SM: macro times and channels preserved, micro times dropped")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    → SM: macro times and channels preserved, micro times dropped
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 135-137
@@ -221,6 +311,22 @@ Visual check: the micro time histogram survives the SPC-130 trip
     ax[1].set_xlabel("micro time channel")
     plt.tight_layout()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/tttr/images/sphx_glr_plot_tttr_file_conversion_001.png
+   :alt: Source PTU (T3), After PTU → SPC-130 → read back
+   :srcset: /auto_examples/tttr/images/sphx_glr_plot_tttr_file_conversion_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 1.125 seconds)
 
 
 .. _sphx_glr_download_auto_examples_tttr_plot_tttr_file_conversion.py:

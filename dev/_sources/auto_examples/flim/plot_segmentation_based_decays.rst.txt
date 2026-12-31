@@ -82,6 +82,12 @@ structures.
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 65-67
 
 Make the `examples` package importable when this script is run directly,
@@ -108,6 +114,18 @@ from any working directory.
     sum_all = green_ch + red_ch
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Used routing channels: [4 5 0 1 2]
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 84-88
 
 3. Pulsed interleaved excitation
@@ -130,6 +148,12 @@ For a more detailed description see plot_pie_flim.py
     delay_range = 11000, 25000
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 99-101
 
 2. Create CLSM image container
@@ -144,6 +168,12 @@ For a more detailed description see plot_pie_flim.py
     clsm_green = tttrlib.CLSMImage(tttr_data=tttr_data, channels=green_ch)
     clsm_red_prompt = tttrlib.CLSMImage(tttr_data=tttr_data, channels=red_ch, micro_time_ranges=[prompt_range])
     clsm_red_delay = tttrlib.CLSMImage(tttr_data=tttr_data, channels=red_ch, micro_time_ranges=[delay_range])
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 108-119
@@ -181,6 +211,17 @@ results in generating the t-projection
 
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_segmentation_based_decays_001.png
+   :alt: Integrated intensity (green), Integrated intensity (red, prompt), Integrated intensity (red, delay)
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_segmentation_based_decays_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 136-138
 
 Lifetime analysis
@@ -207,6 +248,17 @@ Lifetime analysis
 
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_segmentation_based_decays_002.png
+   :alt: Mean donor lifetime
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_segmentation_based_decays_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 155-157
 
 7. Image segmentation
@@ -222,6 +274,12 @@ Lifetime analysis
     # separate the three regions of interest: cytoplasm, vesicles and nucleus.
     # At the end these segmentations represent binary masks, which are filled with "1/TRUE" in
     # the region of interest and "0/FALSE" outside.
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 165-171
@@ -260,6 +318,12 @@ Finally, objects with a size smaller than 5 pixels are removed.
     vesicle_mask = (np.array(binary_img_vesicles, dtype=np.ubyte))
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 194-204
 
 7.2 Segmentation of the cytoplasm
@@ -295,6 +359,12 @@ Here, a minimal size threshold of 10'000 pixel is applied.
         final_segmentation = remove_small(bool_img, minimal_size)
         binary_img_cytoplasm.append(final_segmentation)
     cytoplasm_mask = (np.array(binary_img_cytoplasm, dtype=np.ubyte))
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 224-239
@@ -357,6 +427,12 @@ summing over all 400 frames and threshold this projection using the method of Ot
     nucleus_mask_avg = remove_small(thresholded_img, minimal_nucleus_size)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 277-281
 
 In the next two steps, we clean up the cytoplasm and vesicles masks.
@@ -401,6 +477,12 @@ the value 1 is given, stay 1.
     mask_cytoplasm = (np.array(cytoplasm_wo_nucleus_vesicles, dtype=np.ubyte))
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 313-318
 
 7.5 Remove vesicles in nucleus regions and outside cell of interest
@@ -439,6 +521,17 @@ main cell by multiplying with inverted masks.
     im = ax[2].imshow(nucleus_mask_avg)
     ax[2].set_title('Nucleus mask (avg over all frames)')
     plt.show()
+
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_segmentation_based_decays_003.png
+   :alt: Cytoplasm mask (frame 0), Vesicle mask (frame 0), Nucleus mask (avg over all frames)
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_segmentation_based_decays_003.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 346-357
@@ -523,6 +616,22 @@ generated.
                  title='Donor fluorescence intensity decay')
     plt.show()
 
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_segmentation_based_decays_004.png
+   :alt: Donor fluorescence intensity decay
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_segmentation_based_decays_004.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 22.263 seconds)
 
 
 .. _sphx_glr_download_auto_examples_flim_plot_segmentation_based_decays.py:

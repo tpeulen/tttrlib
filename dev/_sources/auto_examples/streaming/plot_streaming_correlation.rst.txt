@@ -39,6 +39,12 @@ The resulting G(τ) shows a characteristic diffusion decay.
     import tttrlib
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 19-24
 
 Simulate 3D diffusion through a confocal volume
@@ -101,6 +107,19 @@ proportional to the local intensity, detected with Poisson statistics.
           f"({len(photon_macro_times)/n_steps/dt/1e3:.1f} kHz)")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    τ_D = 15.62 ms, dt = 312.5 µs, N = 4 particles
+    Generated 6191 photons over 300000 steps (0.1 kHz)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 74-76
 
 Stream photons one at a time
@@ -128,6 +147,18 @@ Stream photons one at a time
             ))
 
     print(f"Streaming correlator: {corr.photon_count()} photons")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Streaming correlator: 6191 photons
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 96-98
@@ -180,6 +211,17 @@ Plot the streaming FCS curve
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/streaming/images/sphx_glr_plot_streaming_correlation_001.png
+   :alt: Streaming FCS: building up, Streaming FCS: final curve
+   :srcset: /auto_examples/streaming/images/sphx_glr_plot_streaming_correlation_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 139-142
 
 Compare streaming vs batch correlator
@@ -214,6 +256,22 @@ Same data, batch Wahl correlator for validation.
     ax.set_ylim(bottom=0)
     plt.tight_layout()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/streaming/images/sphx_glr_plot_streaming_correlation_002.png
+   :alt: Streaming vs batch correlation
+   :srcset: /auto_examples/streaming/images/sphx_glr_plot_streaming_correlation_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 4.246 seconds)
 
 
 .. _sphx_glr_download_auto_examples_streaming_plot_streaming_correlation.py:

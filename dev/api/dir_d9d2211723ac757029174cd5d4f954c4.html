@@ -102,20 +102,8 @@ Contents</h1>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
 Validation and speed against the upstream code</h1>
-<p>The ISM kernels are A/B-tested against the VicidominiLab packages themselves (<span class="tt">test/python/clsm/test_clsm_superres_ism_arrays.py</span>, <span class="tt">test_clsm_superres_s2ism.py</span>, run live from the <span class="tt">../chisurf/junk</span> checkouts) and benchmarked against them in the <span class="tt">vicidomini</span> venv (<span class="tt">benchmarks/bench_vicidomini.py</span>, <span class="tt">competitors/bench_vicidomini.py</span>, <span class="tt">check_vicidomini.py</span>; numbers in <span class="tt">PERF.md</span>):</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Kernel  </th><th class="markdownTableHeadNone">Reference  </th><th class="markdownTableHeadNone">Output  </th><th class="markdownTableHeadRight">Speed (2026-08-17)  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">shift_vectors</span>  </td><td class="markdownTableBodyNone"><span class="tt">APR_lib.ShiftVectors</span>  </td><td class="markdownTableBodyNone">bit-identical  </td><td class="markdownTableBodyRight">—  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">apr_reconstruction</span>  </td><td class="markdownTableBodyNone"><span class="tt">APR_lib.APR(mode='fourier')</span>  </td><td class="markdownTableBodyNone">identical (3e-16)  </td><td class="markdownTableBodyRight">3.8× (5.0× vs the default <span class="tt">interp</span>)  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">focus_reconstruction</span>  </td><td class="markdownTableBodyNone"><span class="tt">FocusISM_lib.focusISM</span>  </td><td class="markdownTableBodyNone">same background-fraction map to within noise (0.084 vs 0.083 error against the truth)  </td><td class="markdownTableBodyRight">291×  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">s2ism_reconstruction</span>  </td><td class="markdownTableBodyNone"><span class="tt">s2ISM.max_likelihood_reconstruction</span>  </td><td class="markdownTableBodyNone">identical (2e-9; the reference is float32)  </td><td class="markdownTableBodyRight">3.6×  </td></tr>
-</table>
-<p>Two reference conventions are pinned in the tests rather than copied: s2ISM's <span class="tt">max_iter=n</span> performs n+1 updates (tttrlib's <span class="tt">max_iter</span> is the number of updates), and it crops even-sized inputs. <span class="tt">apr_reconstruction</span> registers with the reference's circular Fourier shift (until 2026-08-17 it used a canvas zero-padded to twice the frame — 4× the FFT work, and a different answer where content reached an edge); focus-ISM keeps a zero-padded margin of a few times the shift (<span class="tt">focusISM</span> reassigns with the zero-filled <span class="tt">interp</span> mode), and the half-frame padded <span class="tt">subpixel_shift</span> remains for the eSRRF/SOFISM paths, where wrapped tails would be read as structure. Per-element work runs in OpenMP.</p>
+<p>The ISM kernels are written from the papers: pixel reassignment (Sheppard et al. 2013; Castello et al. 2019), focus-ISM (Tortarolo et al. 2022), s2ISM (Zunino et al. 2025) and the Fourier ring correlation (van Heel, Schatz 2005). <span class="tt">test/python/clsm/test_ism_known_answers.py</span> tests them on data with known answers.</p>
+<p><span class="tt">max_iter</span> of s2ISM is the number of updates. <span class="tt">apr_reconstruction</span> shifts the images periodically; focus-ISM keeps a zero-padded margin of a few times the shift, and the half-frame padded <span class="tt">subpixel_shift</span> remains for the eSRRF/SOFISM paths, where wrapped tails would be read as structure. Per-element work runs in OpenMP.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
 Dependencies</h1>
 <ul>

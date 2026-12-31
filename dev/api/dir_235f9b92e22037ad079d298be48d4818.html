@@ -92,16 +92,16 @@ Directories</h2></td></tr>
 <tr class="memitem:include" id="r_include"><td class="memItemLeft" align="right" valign="top"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_9c97d964e639de2bd45fb5197827d21a.html">include</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md193"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md198"></a>
 `spectroscopy/kinetics` — CTMC Kinetics and Gopich-Szabo Likelihood</h1>
 <p>Continuous-time Markov chain (CTMC) analysis for single-molecule FRET.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md194"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md199"></a>
 Contents</h1>
 <ul>
 <li><b><span class="tt"><a class="el" href="CtmcKinetics_8h.html" title="Continuous-time Markov chain (CTMC) rate-matrix utilities.">CtmcKinetics.h</a></span></b>: Rate-matrix utilities — generator construction, equilibrium populations, flat-rate conversion.</li>
 <li><b><span class="tt"><a class="el" href="GopichSzabo_8h.html" title="Photon-by-photon maximum likelihood for continuous-time Markov chains.">GopichSzabo.h</a></span> / <span class="tt">GopichSzabo.cpp</span></b>: Photon-by-photon maximum likelihood for interconverting FRET states.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md195"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md200"></a>
 GopichSzabo</h1>
 <p>The Gopich-Szabo likelihood evaluates how probable a kinetic scheme is given a burst of photons with their individual arrival times and colours. Unlike a discrete-time HMM, this is continuous-time: the rate matrix K is the free parameter, propagated as <span class="tt">exp(K*dt)</span> for the exact gap between photons.</p>
 <p>The algorithm diagonalises K once, then each per-photon propagation is an elementwise <span class="tt">exp(lambda * dt)</span>. The alternating product of emission and propagation matrices is renormalised at each photon to avoid underflow.</p>
@@ -111,7 +111,7 @@ GopichSzabo</h1>
 <li>OpenMP parallel over bursts</li>
 <li>Viterbi state decoding</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md196"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md201"></a>
 Dependencies</h1>
 <ul>
 <li><span class="tt">core</span>, <span class="tt">util</span>, <span class="tt">math</span> </li>

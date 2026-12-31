@@ -56,6 +56,12 @@ example instead.
     RECURSIVE, SPECTRAL = 0, 1
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 38-45
 
 A decay and an instrument to measure it with
@@ -96,6 +102,17 @@ period, which is what a real one looks like.
     plt.tight_layout()
 
 
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_convolution_methods_001.png
+   :alt: plot convolution methods
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_convolution_methods_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 71-72
 
 The curves are not merely close — they agree to machine precision.
@@ -109,35 +126,27 @@ The curves are not merely close — they agree to machine precision.
     print("largest relative difference: %.2e" % agreement)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 77-92
-
-That is a stronger statement than it looks, and it did not come for free.
-
-The recursion applies the trapezoid rule to the convolution integral. Work out
-which kernel that leaves and it is ``exp(-k L)`` at every lag ``L``, except at
-``L = 0`` where it leaves *one half* — the trapezoid rule evaluated across the
-exponential's jump from 0 to 1. Halving one sample of a kernel is subtracting
-half a delta, and a delta has a flat spectrum, so the entire difference between
-the two methods is a constant ``1/2`` subtracted from the periodic spectrum.
-
-Skip that correction and the two differ by ``(1 + exp(-k)) / 2``. That factor
-depends on the **rate**, so it does not divide out of a rate spectrum — it
-reweights it, by 0.5% at ``k = 0.01`` and 5% at ``k = 0.1``. In a model whose
-whole purpose is to measure the *relative* weights of a FRET-rate
-distribution, that would be an error in the answer rather than in the last
-digit.
-
-.. GENERATED FROM PYTHON SOURCE LINES 92-97
-
-.. code-block:: Python
 
 
-    for k in (0.005, 0.01, 0.05, 0.1, 0.3):
-        print("k = %5.3f per bin -> uncorrected discrepancy would be %5.2f%%"
-              % (k, 100.0 * (1.0 - (1.0 + np.exp(-k)) / 2.0)))
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    largest relative difference: 5.45e-16
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 98-103
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 77-82
+
+Both methods use the same kernel. The response is a histogram: its light is spread evenly
+over each channel. The decay is collected over each channel, too. With ``k`` the rate per
+channel, the integral over both leaves ``(k - 1 + exp(-k)) / k**2`` of the light in its own
+channel and ``((1 - exp(-k)) / k)**2 * exp(-k (L - 1))`` in the channel ``L`` later. It is exact
+for every rate, so the weights in a spectrum of rates keep their ratio.
+
+.. GENERATED FROM PYTHON SOURCE LINES 84-89
 
 Which is faster?
 ----------------
@@ -145,7 +154,7 @@ Which is faster?
 Time both across a range of rate counts. The interesting quantity is not the
 absolute time — that is hardware — but how the ratio moves.
 
-.. GENERATED FROM PYTHON SOURCE LINES 103-135
+.. GENERATED FROM PYTHON SOURCE LINES 89-121
 
 .. code-block:: Python
 
@@ -179,30 +188,54 @@ absolute time — that is hardware — but how the ratio moves.
 
     speedup = np.asarray(t_spec) / np.asarray(t_rec)
     for n, s in zip(counts, speedup):
-        print("%3d rates: spectral is %.1fx slower" % (n, s))
+        print("%3d rates: the spectral method takes %.1f times as long" % (n, s))
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 136-153
 
-The recursion wins everywhere, and the gap *widens* with the rate count. That
-is exactly the regime a donor ⊗ FRET ⊗ anisotropy model lives in — its rate
-spectrum is an outer product, so tens of rates is normal — which means the
-frequency domain is at its worst precisely where such a model would want it.
 
-**Use the recursion.** It is the default, so this is also the "do nothing"
-answer.
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_convolution_methods_002.png
+   :alt: plot convolution methods
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_convolution_methods_002.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+      1 rates: the spectral method takes 3.7 times as long
+      2 rates: the spectral method takes 2.8 times as long
+      4 rates: the spectral method takes 4.3 times as long
+      8 rates: the spectral method takes 6.8 times as long
+     16 rates: the spectral method takes 11.8 times as long
+     32 rates: the spectral method takes 14.4 times as long
+     64 rates: the spectral method takes 16.8 times as long
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 122-140
+
+The recursion is faster. How much depends on the computer and the compiler; only
+for one to four rates can the two be equally fast, as on Windows. Models with
+FRET and anisotropy combine the rates of all parts and easily have tens of them.
+
+**Use the recursion.** It is the default.
 
 When you do need the transform
 ------------------------------
 
-There are three, and they are about capability rather than speed.
+There are two, and they are about capability rather than speed.
 
-**1. A response that wraps.** The recursion starts at bin 0 as though nothing
-preceded it, so it cannot see a response whose tail has wrapped around the
-period boundary. With a compact pulse that never happens; with a broad one only
-the spectral path is right.
+**1. An arbitrary measured pattern.** An autofluorescence or scatter reference
+is not a sum of exponentials, so there is no recursion to run — only the
+transform can convolve it.
 
-.. GENERATED FROM PYTHON SOURCE LINES 153-173
+**2. An independent check.** Two different algorithms computing the same
+physics is a real test; the agreement printed above is what makes it one. It holds for a
+broad response, too, whose tail wraps around the period:
+
+.. GENERATED FROM PYTHON SOURCE LINES 140-150
 
 .. code-block:: Python
 
@@ -216,25 +249,20 @@ the spectral path is right.
     print("compact response: %.1e   broad (wrapping) response: %.1e"
           % (agreement, wrapped_gap))
 
-    plt.figure(figsize=(7, 4))
-    plt.plot(a, label="recursive — loses the wrapped photons")
-    plt.plot(b, "--", label="spectral — keeps them")
-    plt.plot(broad / broad.sum() * a.max() / (broad / broad.sum()).max(),
-             color="0.8", label="the broad response (scaled)")
-    plt.xlabel("bin")
-    plt.ylabel("intensity")
-    plt.legend()
-    plt.tight_layout()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 174-189
 
-**2. An arbitrary measured pattern.** An autofluorescence or scatter reference
-is not a sum of exponentials, so there is no recursion to run — only the
-transform can convolve it.
 
-**3. An independent check.** Two different algorithms computing the same
-physics is a real test; the agreement printed above is what makes it one.
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    compact response: 5.4e-16   broad (wrapping) response: 1.9e-15
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 151-159
 
 A sub-bin timeshift is *not* on the list
 ----------------------------------------
@@ -245,7 +273,7 @@ not force you onto the spectral path: pass a fractional ``shift_bins`` and the
 recursion borrows a single transform of the *response*, at a cost that does not
 grow with the number of rates.
 
-.. GENERATED FROM PYTHON SOURCE LINES 189-206
+.. GENERATED FROM PYTHON SOURCE LINES 159-176
 
 .. code-block:: Python
 
@@ -267,7 +295,18 @@ grow with the number of rates.
     plt.tight_layout()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 207-225
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_convolution_methods_003.png
+   :alt: plot convolution methods
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_convolution_methods_003.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 177-195
 
 The half-bin curve tracks between its neighbours, and — the part that matters —
 it stays **positive**.
@@ -288,7 +327,7 @@ goes negative — and a Poisson likelihood cannot take the logarithm of a
 negative model. The instrument response is a compact pulse near zero at both
 ends, so it shifts cleanly.
 
-.. GENERATED FROM PYTHON SOURCE LINES 225-237
+.. GENERATED FROM PYTHON SOURCE LINES 195-207
 
 .. code-block:: Python
 
@@ -305,17 +344,41 @@ ends, so it shifts cleanly.
           % (overshoot / unshifted.max()))
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 238-240
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    stays positive: True   interpolates between neighbours: True
+    overshoot beyond the neighbours: 2.2e-04 of the peak
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 208-210
 
 Convolution is commutative, so the fitted model is the same either way. Only
 the numerics differ — and only one of the two is usable.
 
-.. GENERATED FROM PYTHON SOURCE LINES 240-242
+.. GENERATED FROM PYTHON SOURCE LINES 210-212
 
 .. code-block:: Python
 
 
     plt.show()
+
+
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.662 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_convolution_methods.py:

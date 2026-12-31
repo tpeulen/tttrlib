@@ -89,6 +89,11 @@ $(function() {
   <div class="headertitle"><div class="title">TTTRHeader Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>The header of a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> file: a list of tags (name, index, value, type) with the settings of the measurement.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="TTTRHeader_8h_source.html">TTTRHeader.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -108,12 +113,10 @@ const nlohmann::json &amp;&#160;</td><td class="memItemRight" valign="bottom"><b
 <tr class="memitem:afcebe3f0743b68f640ff3195a2c74c08" id="r_afcebe3f0743b68f640ff3195a2c74c08"><td class="memItemLeft" align="right" valign="top"><a id="afcebe3f0743b68f640ff3195a2c74c08" name="afcebe3f0743b68f640ff3195a2c74c08"></a>
 double&#160;</td><td class="memItemRight" valign="bottom"><b>get_macro_time_resolution</b> ()</td></tr>
 <tr class="memdesc:afcebe3f0743b68f640ff3195a2c74c08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolution for the macro time in seconds (e.g. 2.5e-8 for a 40 MHz sync). <br /></td></tr>
-<tr class="memitem:a3f51e69a3fac2c11a603fb0e5c7a66ce" id="r_a3f51e69a3fac2c11a603fb0e5c7a66ce"><td class="memItemLeft" align="right" valign="top"><a id="a3f51e69a3fac2c11a603fb0e5c7a66ce" name="a3f51e69a3fac2c11a603fb0e5c7a66ce"></a>
-double&#160;</td><td class="memItemRight" valign="bottom"><b>get_micro_time_resolution</b> ()</td></tr>
-<tr class="memdesc:a3f51e69a3fac2c11a603fb0e5c7a66ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolution for the micro time in nanoseconds. <br /></td></tr>
+<tr class="memitem:a3f51e69a3fac2c11a603fb0e5c7a66ce" id="r_a3f51e69a3fac2c11a603fb0e5c7a66ce"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f51e69a3fac2c11a603fb0e5c7a66ce">get_micro_time_resolution</a> ()</td></tr>
 <tr class="memitem:a0b6d57102a445f25f0056f75b4219029" id="r_a0b6d57102a445f25f0056f75b4219029"><td class="memItemLeft" align="right" valign="top"><a id="a0b6d57102a445f25f0056f75b4219029" name="a0b6d57102a445f25f0056f75b4219029"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_micro_time_resolution</b> (double resolution)</td></tr>
-<tr class="memdesc:a0b6d57102a445f25f0056f75b4219029"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the microtime resolution in nanoseconds. <br /></td></tr>
+<tr class="memdesc:a0b6d57102a445f25f0056f75b4219029"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the micro time resolution in seconds (the value of the tag MeasDesc_Resolution). <br /></td></tr>
 <tr class="memitem:a56cd8a554c4d99fb7d89e119adb1dabf" id="r_a56cd8a554c4d99fb7d89e119adb1dabf"><td class="memItemLeft" align="right" valign="top"><a id="a56cd8a554c4d99fb7d89e119adb1dabf" name="a56cd8a554c4d99fb7d89e119adb1dabf"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_macro_time_resolution</b> (double resolution)</td></tr>
 <tr class="memdesc:a56cd8a554c4d99fb7d89e119adb1dabf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the macro (global) time resolution in seconds. <br /></td></tr>
@@ -150,8 +153,8 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>get_line_duration</b> 
 <tr class="memitem:a4835d2293e21ef604ec8248f9eb4fd53" id="r_a4835d2293e21ef604ec8248f9eb4fd53"><td class="memItemLeft" align="right" valign="top"><a id="a4835d2293e21ef604ec8248f9eb4fd53" name="a4835d2293e21ef604ec8248f9eb4fd53"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>~TTTRHeader</b> ()</td></tr>
 <tr class="memdesc:a4835d2293e21ef604ec8248f9eb4fd53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Out of line: <span class="tt"><a class="el" href="#af96c1970e915d75e4cb62ac975553c94">json_data_</a></span> points at an incomplete type here. <br /></td></tr>
-<tr class="memitem:aaeb1fdad079f4c4f37971e61e0d13f94" id="r_aaeb1fdad079f4c4f37971e61e0d13f94"><td class="memItemLeft" align="right" valign="top"><a id="aaeb1fdad079f4c4f37971e61e0d13f94" name="aaeb1fdad079f4c4f37971e61e0d13f94"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>read_photon_hdf5_setup</b> (const char *fn)</td></tr>
+<tr class="memitem:aaeb1fdad079f4c4f37971e61e0d13f94" id="r_aaeb1fdad079f4c4f37971e61e0d13f94"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaeb1fdad079f4c4f37971e61e0d13f94">read_photon_hdf5_setup</a> (const char *fn)</td></tr>
+<tr class="memdesc:aaeb1fdad079f4c4f37971e61e0d13f94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the description of the measurement of a Photon-HDF5 file into the tags of this header.  <br /></td></tr>
 <tr class="memitem:a960f256e9617f2a4e2826dba44fff54f" id="r_a960f256e9617f2a4e2826dba44fff54f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a960f256e9617f2a4e2826dba44fff54f">read_bh_set_file</a> (const std::string &amp;filename)</td></tr>
 <tr class="memdesc:a960f256e9617f2a4e2826dba44fff54f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a Becker &amp; Hickl .set file and extracts imaging parameters.  <br /></td></tr>
 <tr class="memitem:a4389e85b3c66a44a5744b2a5a4a50ae5" id="r_a4389e85b3c66a44a5744b2a5a4a50ae5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4389e85b3c66a44a5744b2a5a4a50ae5">parse_bh_set</a> (const std::string &amp;content)</td></tr>
@@ -209,7 +212,11 @@ Friends</h2></td></tr>
 <tr class="memitem:a63fe252ec60a5c4825c10f6eb1f08b39" id="r_a63fe252ec60a5c4825c10f6eb1f08b39"><td class="memItemLeft" align="right" valign="top"><a id="a63fe252ec60a5c4825c10f6eb1f08b39" name="a63fe252ec60a5c4825c10f6eb1f08b39"></a>
 class&#160;</td><td class="memItemRight" valign="bottom"><b>TTTR</b></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>The header of a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> file: a list of tags (name, index, value, type) with the settings of the measurement. </p>
+<p>Every <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object has one: <span class="tt">header = tttrlib.TTTR("measurement.ptu").header</span>. <span class="tt">tttrlib.TTTRHeader(filename, container_type)</span> reads the header of a file alone (the container type is a number, 0 for PTU) and <span class="tt">tttrlib.TTTRHeader()</span> makes an empty header.</p>
+<p>First calls: <span class="tt">header.macro_time_resolution</span> and <span class="tt">header.micro_time_resolution</span> (seconds, for every file format), <span class="tt">header.number_of_micro_time_channels</span>, <span class="tt">header.tag(name)</span> for one tag, <span class="tt">header.tags</span> for all tags and <span class="tt">header.json</span> for the whole header as a JSON string. <span class="tt"><a class="el" href="#affcce634456b41d639ee2ef979417be0" title="Set an arbitrary floating-point metadata tag by name.">set_float_tag</a></span>, <span class="tt"><a class="el" href="#ac5e111ca30abc622ffb67c9cc9d89106" title="Set an arbitrary integer metadata tag by name.">set_int_tag</a></span>, <span class="tt"><a class="el" href="#ad84d406efc56c0d67f2a32a25d35e2a8" title="Set an arbitrary ANSI-string metadata tag by name.">set_string_tag</a></span> and <span class="tt">set_tag</span> change a tag. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="abc0f09e088605c4c5a19a954bde49833" name="abc0f09e088605c4c5a19a954bde49833"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abc0f09e088605c4c5a19a954bde49833">&#9670;&#160;</a></span>TTTRHeader() <span class="overload">[1/2]</span></h2>
 
@@ -482,16 +489,34 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>TTTR</b></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Get a representation of the <a class="el" href="classTTTRHeader.html">TTTRHeader</a> meta data as a JSON string</p>
+<p>Get a representation of the <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> meta data as a JSON string</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">tag_name</td><td>name of requested tag (if no name is provided) the entire information in the <a class="el" href="classTTTRHeader.html">TTTRHeader</a> is returned </td></tr>
+    <tr><td class="paramname">tag_name</td><td>name of requested tag (if no name is provided) the entire information in the <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> is returned </td></tr>
     <tr><td class="paramname">idx</td><td>index of the tag </td></tr>
     <tr><td class="paramname">indent</td><td>an integer that controls the indent in the returned JSON string </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd></dd></dl>
+
+</div>
+</div>
+<a id="a3f51e69a3fac2c11a603fb0e5c7a66ce" name="a3f51e69a3fac2c11a603fb0e5c7a66ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f51e69a3fac2c11a603fb0e5c7a66ce">&#9670;&#160;</a></span>get_micro_time_resolution()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double TTTRHeader::get_micro_time_resolution </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Resolution for the micro time in seconds (the value of the tag MeasDesc_Resolution); -1 if the header has no such tag </p>
 
 </div>
 </div>
@@ -844,6 +869,32 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>TTTR</b></td></tr>
 
 </div>
 </div>
+<a id="aaeb1fdad079f4c4f37971e61e0d13f94" name="aaeb1fdad079f4c4f37971e61e0d13f94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaeb1fdad079f4c4f37971e61e0d13f94">&#9670;&#160;</a></span>read_photon_hdf5_setup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int TTTRHeader::read_photon_hdf5_setup </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>fn</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads the description of the measurement of a Photon-HDF5 file into the tags of this header. </p>
+<p>Every number and text of the file, but not the photon arrays, becomes a tag with the name "group.name": group is the group that holds the value, and a value at the root of the file has its name alone. Every element of a short array is a tag of its own with its position as index. Three values also set what the library works with: <span class="tt">timestamps_specs.timestamps_unit</span> the macro time resolution (seconds), <span class="tt">nanotimes_specs.tcspc_unit</span> the micro time resolution (seconds) and <span class="tt">nanotimes_specs.tcspc_num_bins</span> the number of micro time channels. The container type of the header becomes Photon-HDF5. A file that cannot be opened adds no tags; a message goes to the error output. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fn</td><td>path of the Photon-HDF5 file </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 when done, -1 when the library was built without Photon-HDF5 support </dd></dl>
+
+</div>
+</div>
 <a id="a83a6bd72e37517be123417e991a4d0c4" name="a83a6bd72e37517be123417e991a4d0c4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a83a6bd72e37517be123417e991a4d0c4">&#9670;&#160;</a></span>read_ptu_header()</h2>
 
@@ -973,7 +1024,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>TTTR</b></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Set / update the <a class="el" href="classTTTRHeader.html">TTTRHeader</a> meta data using a JSON string</p>
+<p>Set / update the <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> meta data using a JSON string</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">json_string</td><td></td></tr>
@@ -1128,7 +1179,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>TTTR</b></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fn</td><td>filename </td></tr>
-    <tr><td class="paramname">header</td><td>pointer to the <a class="el" href="classTTTRHeader.html">TTTRHeader</a> object that is written to the file </td></tr>
+    <tr><td class="paramname">header</td><td>pointer to the <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> object that is written to the file </td></tr>
     <tr><td class="paramname">modes</td><td>the writing modes (default 'wb') </td></tr>
   </table>
   </dd>
@@ -1172,7 +1223,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>TTTR</b></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fn</td><td>filename </td></tr>
-    <tr><td class="paramname">header</td><td>pointer to the <a class="el" href="classTTTRHeader.html">TTTRHeader</a> object that is written to the file </td></tr>
+    <tr><td class="paramname">header</td><td>pointer to the <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> object that is written to the file </td></tr>
     <tr><td class="paramname">modes</td><td>the writing modes (default 'wb') </td></tr>
   </table>
   </dd>
@@ -1216,7 +1267,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>TTTR</b></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fn</td><td>filename </td></tr>
-    <tr><td class="paramname">header</td><td>pointer to the <a class="el" href="classTTTRHeader.html">TTTRHeader</a> object that is written to the file </td></tr>
+    <tr><td class="paramname">header</td><td>pointer to the <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> object that is written to the file </td></tr>
     <tr><td class="paramname">modes</td><td>the writing modes (default 'wb') </td></tr>
   </table>
   </dd>
@@ -1260,7 +1311,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>TTTR</b></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fn</td><td>filename </td></tr>
-    <tr><td class="paramname">header</td><td>pointer to the <a class="el" href="classTTTRHeader.html">TTTRHeader</a> object that is written to the file </td></tr>
+    <tr><td class="paramname">header</td><td>pointer to the <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> object that is written to the file </td></tr>
     <tr><td class="paramname">modes</td><td>the writing modes (default 'wb') </td></tr>
   </table>
   </dd>
@@ -1304,7 +1355,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>TTTR</b></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fn</td><td>filename </td></tr>
-    <tr><td class="paramname">header</td><td>pointer to the <a class="el" href="classTTTRHeader.html">TTTRHeader</a> object that is written to the file </td></tr>
+    <tr><td class="paramname">header</td><td>pointer to the <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> object that is written to the file </td></tr>
     <tr><td class="paramname">modes</td><td>the writing modes (default 'w+b') </td></tr>
   </table>
   </dd>
@@ -1348,7 +1399,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>TTTR</b></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fn</td><td>filename </td></tr>
-    <tr><td class="paramname">header</td><td>pointer to the <a class="el" href="classTTTRHeader.html">TTTRHeader</a> object that is written to the file </td></tr>
+    <tr><td class="paramname">header</td><td>pointer to the <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> object that is written to the file </td></tr>
     <tr><td class="paramname">modes</td><td>the writing modes (default 'w+b') </td></tr>
   </table>
   </dd>

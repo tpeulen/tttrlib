@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/burst';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -83,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -475,6 +476,7 @@
 <li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">Other names</a></li>
 </ul>
 </div>
 </nav></div>
@@ -569,7 +571,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-max-tree-1d">
-<dt><code class="docutils literal notranslate"><span class="pre">max_tree_1d(levels)</span></code></dt><dd><p>Component tree of a signal, one row <code class="docutils literal notranslate"><span class="pre">[level,</span> <span class="pre">lo,</span> <span class="pre">hi,</span> <span class="pre">parent]</span></code> per node.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">max_tree_1d(levels)</span></code></dt><dd><p>Build the max-tree of a signal of whole numbers: all its peaks, and how they lie inside each other.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-pair-statistics">
@@ -609,7 +611,7 @@
 <td><p>Base class for per-burst features.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#api-burstfeatureextractor"><span class="std std-ref">BurstFeatureExtractor</span></a></p></td>
-<td><p>Size, duration, rate and photons per channel of the bursts of a …</p></td>
+<td><p>Makes the table of the bursts of a <code class="docutils literal notranslate"><span class="pre">BurstFilter</span></code>: one row per burst with its photons, duration, count rate, counts per channel and FRET efficiency.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-burstfilter"><span class="std std-ref">BurstFilter</span></a></p></td>
 <td><p>Burst analysis and filtering class for <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data.</p></td>
@@ -672,7 +674,7 @@
 <td><p>Primary per-burst feature result (one value per burst; NaN where undefined).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">TTTR</span></code> photon stream the burst indices refer to.</p></td>
+<td><p>TTTR photon stream the burst indices refer to.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">result</span></code></p></td>
 <td><p>Per-burst feature result as a NumPy array (NaN where undefined).</p></td>
@@ -693,7 +695,7 @@
 </section>
 <section id="burstfeatureextractor">
 <span id="api-burstfeatureextractor"></span><h3>BurstFeatureExtractor<a class="headerlink" href="#burstfeatureextractor" title="Link to this heading">#</a></h3>
-<p>Size, duration, rate and photons per channel of the bursts of a <code class="docutils literal notranslate"><span class="pre">BurstFilter</span></code>.</p>
+<p>Makes the table of the bursts of a <code class="docutils literal notranslate"><span class="pre">BurstFilter</span></code>: one row per burst with its photons, duration, count rate, counts per channel and FRET efficiency.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -713,16 +715,16 @@
 <td><p>Return FRET efficiencies as a NumPy array of shape (n_bursts,).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_channel_indices</span></code>()</p></td>
-<td></td>
+<td><p>Gives the indices of the photons of every burst in every named channel of the BurstFilter.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_channel_photons</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of photons of every burst in every named channel of the BurstFilter.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_properties</span></code>()</p></td>
-<td></td>
+<td><p>Gives five numbers for every burst (in Python `burst_properties` gives them as a numpy array with named fields).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_fret_efficiencies</span></code>()</p></td>
-<td></td>
+<td><p>Gives the uncorrected FRET efficiency of every burst (in Python also `fret_efficiencies`, a numpy array).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">json</span></code></p></td>
 <td></td>
@@ -731,7 +733,7 @@
 <td><p>Return BurstFeatureExtractor data as a Python dict parsed from JSON string. This keeps the interop boundary to C++ as JSON strings while giving convenient Python access to the content.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json_string</span></code>()</p></td>
-<td></td>
+<td><p>Gives the whole burst table as JSON text (in Python also the property json; to_dict() gives it as a dict).</p></td>
 </tr>
 </tbody>
 </table>
@@ -754,7 +756,7 @@
 <td><p>Add a channel from a dictionary specification</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply_mask</span></code>()</p></td>
-<td><p>Apply a <code class="docutils literal notranslate"><span class="pre">TTTRMask</span></code> to filter bursts.</p></td>
+<td><p>Apply a TTTRMask to filter bursts.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">burst_properties</span></code></p></td>
 <td><p>Get all burst properties as a structured NumPy array.</p></td>
@@ -796,7 +798,7 @@
 <td><p>Load burst parameters from JSON.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_json_string</span></code>()</p></td>
-<td></td>
+<td><p>Sets the search and background settings of the filter from JSON text as to_json_string gives it.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_all_burst_properties</span></code>()</p></td>
 <td><p>Get all burst properties as a matrix.</p></td>
@@ -817,13 +819,13 @@
 <td><p>Get the number of detected bursts.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_indices</span></code>()</p></td>
-<td><p>Get the current (filtered) bursts as an interleaved index vector <code class="docutils literal notranslate"><span class="pre">[s0,e0,s1,e1,...]</span></code> for use by BVA / <code class="docutils literal notranslate"><span class="pre">HMM</span></code> and other C++ callers.</p></td>
+<td><p>Get the current (filtered) bursts as an interleaved index vector `[s0,e0,s1,e1,…]` for use by BVA / HMM and other C++ callers.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_mask</span></code>()</p></td>
 <td><p>Get the current burst mask.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_photons</span></code>()</p></td>
-<td><p>Create <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object containing only photons from selected bursts.</p></td>
+<td><p>Create TTTR object containing only photons from selected bursts.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_burst_properties</span></code>()</p></td>
 <td><p>Get burst properties (size, duration, count rate, etc.).</p></td>
@@ -847,7 +849,7 @@
 <td><p>Get the current photon mask.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
-<td><p>Get the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data the bursts refer to.</p></td>
+<td><p>Get the TTTR data the bursts refer to.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_photon_mask</span></code>()</p></td>
 <td><p>Check if photon mask is set.</p></td>
@@ -901,7 +903,7 @@
 <td><p>Serialize burst parameters to JSON.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json_string</span></code>()</p></td>
-<td></td>
+<td><p>Gives the search and background settings of the filter as JSON text (in Python also the property json; to_dict() gives a dict).</p></td>
 </tr>
 </tbody>
 </table>
@@ -910,7 +912,7 @@
 </section>
 <section id="burstml">
 <span id="api-burstml"></span><h3>BurstML<a class="headerlink" href="#burstml" title="Link to this heading">#</a></h3>
-<p>Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (FRET_burstML, Gopich, Kim &amp; Chung 2023).</p>
+<p>Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (Gopich, Kim &amp; Chung 2023).</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -924,22 +926,22 @@
 <td><p>Fit burst data to recover parameters.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_jmax</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of bins of the radial coordinate q.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_colours</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of detection colours of the model.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_states</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of conformational states of the model.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_th</span></code>()</p></td>
-<td></td>
+<td><p>Gives the smallest number of photons of a burst.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_qmax</span></code>()</p></td>
-<td></td>
+<td><p>Gives the largest radial coordinate q of the model.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_t_th</span></code>()</p></td>
-<td></td>
+<td><p>Gives the time between two photons that ends a burst.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_bursts</span></code>()</p></td>
 <td><p>Number of bursts currently loaded.</p></td>
@@ -957,25 +959,25 @@
 <td><p>Photon data for a set of bursts. All bursts concatenated.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_jmax</span></code>()</p></td>
-<td></td>
+<td><p>Sets the number of bins of the radial coordinate q for `neg_log_likelihood`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_microtime_emissions</span></code>()</p></td>
 <td><p>Attach micro-time emission probabilities to the loaded photons.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_n_colours</span></code>()</p></td>
-<td></td>
+<td><p>Sets the number of detection colours of the model for `neg_log_likelihood`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_n_states</span></code>()</p></td>
-<td></td>
+<td><p>Sets the number of conformational states of the model for `neg_log_likelihood`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_n_th</span></code>()</p></td>
-<td></td>
+<td><p>Sets the smallest number of photons of a burst, for `neg_log_likelihood`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_qmax</span></code>()</p></td>
-<td></td>
+<td><p>Sets the largest radial coordinate q of the model for `neg_log_likelihood`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_t_th</span></code>()</p></td>
-<td></td>
+<td><p>Sets the time between two photons that ends a burst, for `neg_log_likelihood`.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1024,7 +1026,7 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calls</span></code>()</p></td>
-<td><p>Number of calls into this object (<code class="docutils literal notranslate"><span class="pre">run</span></code>, <code class="docutils literal notranslate"><span class="pre">decays</span></code>, <code class="docutils literal notranslate"><span class="pre">fit</span></code>,…), for crossing counts.</p></td>
+<td><p>Number of calls into this object (`run`, `decays`, `fit`, …), for crossing counts.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cancel</span></code>()</p></td>
 <td><p>Ask a running call to stop at the next chunk.</p></td>
@@ -1036,13 +1038,13 @@
 <td><p>The decays of given bursts, without a search.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit</span></code>()</p></td>
-<td><p>Fit the CSR decays of <code class="docutils literal notranslate"><span class="pre">result</span></code> in place and add the fit columns to it.</p></td>
+<td><p>Fit the CSR decays of `result` in place and add the fit columns to it.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">photon_mle</span></code>()</p></td>
-<td><p>Photon-by-photon micro-time ML fits (<code class="docutils literal notranslate"><span class="pre">PhotonMLE</span></code>) of the bursts of <code class="docutils literal notranslate"><span class="pre">result</span></code>.</p></td>
+<td><p>Photon-by-photon micro-time ML fits (`PhotonMLE`) of the bursts of `result`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon_mle_fit23_compatible</span></code>()</p></td>
-<td><p>Whether <code class="docutils literal notranslate"><span class="pre">photon_mle</span></code> supports the exact fit23 compatibility fallback.</p></td>
+<td><p>Whether `photon_mle` supports the exact fit23 compatibility fallback.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">progress_bursts</span></code>()</p></td>
 <td><p>Bursts finished so far.</p></td>
@@ -1057,10 +1059,10 @@
 <td><p>Photons of the measurement the current or last call reads.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run</span></code>()</p></td>
-<td><p>Search, select, summarise and histogram <code class="docutils literal notranslate"><span class="pre">tttr</span></code>; fits too when <code class="docutils literal notranslate"><span class="pre">fits</span></code> is set.</p></td>
+<td><p>Search, select, summarise and histogram `tttr`; fits too when `fits` is set.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_burst_backgrounds</span></code>()</p></td>
-<td><p>One background pattern per burst for fit entry <code class="docutils literal notranslate"><span class="pre">fit_index</span></code>.</p></td>
+<td><p>One background pattern per burst for fit entry `fit_index`.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1077,7 +1079,7 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cancelled</span></code>()</p></td>
-<td><p>True when the run was stopped by <code class="docutils literal notranslate"><span class="pre">BurstPipeline::cancel()</span></code>.</p></td>
+<td><p>True when the run was stopped by `BurstPipeline::cancel()`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">column_names</span></code>()</p></td>
 <td><p>Names of every scalar column, float64 ones first.</p></td>
@@ -1089,16 +1091,16 @@
 <td><p>Every column as <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">view}</span></code>; no data is copied.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decay_group_channels</span></code>()</p></td>
-<td><p>Channels of decay group <code class="docutils literal notranslate"><span class="pre">g</span></code>, in the detector’s order (P at even, S at odd positions).</p></td>
+<td><p>Channels of decay group `g`, in the detector’s order (P at even, S at odd positions).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decay_group_name</span></code>()</p></td>
-<td><p>Name of decay group <code class="docutils literal notranslate"><span class="pre">g:</span></code> the first detector that uses its channel list.</p></td>
+<td><p>Name of decay group `g:` the first detector that uses its channel list.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decay_group_of</span></code>()</p></td>
-<td><p>Index of the decay group of detector <code class="docutils literal notranslate"><span class="pre">name</span></code>, or -1.</p></td>
+<td><p>Index of the decay group of detector `name`, or -1.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decay_n_bins</span></code>()</p></td>
-<td><p>Bins per polarisation of decay group <code class="docutils literal notranslate"><span class="pre">g</span></code>.</p></td>
+<td><p>Bins per polarisation of decay group `g`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decay_sum</span></code>()</p></td>
 <td><p>Summed decay of every burst, <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">n_bins</span></code> int64 (zero-copy).</p></td>
@@ -1116,10 +1118,10 @@
 <td><p>Whether an int64 column of that name exists.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">histogram_channels</span></code>()</p></td>
-<td><p>Routing channels of the rows of <code class="docutils literal notranslate"><span class="pre">outside_histogram</span></code>.</p></td>
+<td><p>Routing channels of the rows of `outside_histogram`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">histogram_length</span></code>()</p></td>
-<td><p>Bins per row of <code class="docutils literal notranslate"><span class="pre">outside_histogram</span></code>.</p></td>
+<td><p>Bins per row of `outside_histogram`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bursts</span></code>()</p></td>
 <td><p>Number of bursts (rows of every burst column).</p></td>
@@ -1172,13 +1174,13 @@
 <td><p>Slice every burst and reduce its slices.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_bursts</span></code>()</p></td>
-<td></td>
+<td><p>Cuts every burst into slices and computes the scatter of the slice ratio.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_chi2</span></code>()</p></td>
 <td><p>Binomial chi-square per burst (NaN: untested, or pooled ratio 0 or 1).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_mean</span></code>()</p></td>
-<td><p>Mean of the slice statistic per burst (NaN: untested); alias of::get_result.</p></td>
+<td><p>Mean of the slice statistic per burst (NaN: untested); alias of ::get_result.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_mean_slice_photons</span></code>()</p></td>
 <td><p>Mean photon number of the counted slices per burst (NaN: untested).</p></td>
@@ -1187,7 +1189,7 @@
 <td><p>Counted slices per burst.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_pooled_statistic</span></code>()</p></td>
-<td><p>The statistic of the pooled counts per burst (the ratio itself for::RATIO; NaN: untested).</p></td>
+<td><p>The statistic of the pooled counts per burst (the ratio itself for ::RATIO; NaN: untested).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_ratio</span></code>()</p></td>
 <td><p>Pooled ratio sum n_A / sum N per burst (NaN: untested).</p></td>
@@ -1196,19 +1198,19 @@
 <td><p>SD of the slice statistic per burst (NaN: untested).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_slice_a</span></code>()</p></td>
-<td><p>Stream-A photon number of every counted slice (aligned with::get_slice_photons).</p></td>
+<td><p>Stream-A photon number of every counted slice (aligned with ::get_slice_photons).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_slice_duration</span></code>()</p></td>
-<td><p>Duration of every counted slice in time-axis units: last minus first photon of a photon slice, the window length of a time window (aligned with::get_slice_photons).</p></td>
+<td><p>Duration of every counted slice in time-axis units: last minus first photon of a photon slice, the window length of a time window (aligned with ::get_slice_photons).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_slice_owner</span></code>()</p></td>
-<td><p>Burst index of every counted slice (aligned with::get_slice_photons).</p></td>
+<td><p>Burst index of every counted slice (aligned with ::get_slice_photons).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_slice_photons</span></code>()</p></td>
 <td><p>Photon number of every counted slice of every tested burst, in burst order.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tested</span></code>()</p></td>
-<td><p>1 where a burst is tested (<code class="docutils literal notranslate"><span class="pre">min_slices</span></code> counted slices), else 0.</p></td>
+<td><p>1 where a burst is tested (`min_slices` counted slices), else 0.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mean</span></code></p></td>
 <td><p>Per-burst mean of the slice ratios (NaN: untested).</p></td>
@@ -1232,7 +1234,7 @@
 <td><p>Per-photon stream membership instead of channel/micro-time streams.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_statistic</span></code>()</p></td>
-<td><p>The slice statistic:::RATIO (default) or::ANISOTROPY of A = parallel and B = perpendicular photons with the G factor and the l1, l2 polarisation mixing.</p></td>
+<td><p>The slice statistic: ::RATIO (default) or ::ANISOTROPY of the photons of the VV detector (A) and of the VH detector (B) with the G factor and the l1, l2 polarisation mixing.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_stream_a</span></code>()</p></td>
 <td><p>The numerator stream A of the ratio n_A / (n_A + n_B).</p></td>
@@ -1282,7 +1284,7 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit23_objective</span></code>()</p></td>
-<td><p>Log-likelihood of one burst at <code class="docutils literal notranslate"><span class="pre">params</span> <span class="pre">=</span> <span class="pre">[tau,</span> <span class="pre">gamma,</span> <span class="pre">r0,</span> <span class="pre">rho,</span> <span class="pre">sigma]</span></code>.</p></td>
+<td><p>Log-likelihood of one burst at `params = [tau, gamma, r0, rho, sigma]`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_csr</span></code>()</p></td>
 <td><p>Fit CSR decay rows; optional burst durations (ms, one per row) for the background count prior.</p></td>
@@ -1291,7 +1293,7 @@
 <td><p>Fit bursts; optional durations are in milliseconds.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_tttr</span></code>()</p></td>
-<td><p>Fit bursts read from a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> in place: burst <code class="docutils literal notranslate"><span class="pre">b</span></code> is photons <code class="docutils literal notranslate"><span class="pre">[first[b],</span> <span class="pre">last[b]]</span></code> (inclusive), classified by <code class="docutils literal notranslate"><span class="pre">channels</span></code>. No copy.</p></td>
+<td><p>Fit bursts read from a TTTR in place: burst `b` is photons `[first[b], last[b]]` (inclusive), classified by `channels`. No copy.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">info</span></code>()</p></td>
 <td><p>The resolved configuration and table geometry, as a dict.</p></td>
@@ -1303,25 +1305,25 @@
 <td><p>The IRF’s full width at half maximum, ns.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code>()</p></td>
-<td></td>
+<td><p>Gives the log likelihood of the photons of one burst for given model parameters.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon_log_prob</span></code>()</p></td>
-<td><p>Per-photon log-probability at <code class="docutils literal notranslate"><span class="pre">params</span></code> (<code class="docutils literal notranslate"><span class="pre">-inf</span></code> -free: a photon outside the windows gets NaN). For combining with a macro-time model (<code class="docutils literal notranslate"><span class="pre">BurstML</span></code>).</p></td>
+<td><p>Per-photon log-probability at `params` (`-inf`-free: a photon outside the windows gets NaN). For combining with a macro-time model (`BurstML`).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">table_bytes</span></code>()</p></td>
 <td><p>Bytes of the table.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table_du</span></code>()</p></td>
-<td><p>Spacing of the <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">k</span></code> grid.</p></td>
+<td><p>Spacing of the `log k` grid.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">table_nodes</span></code>()</p></td>
-<td><p>Nodes of the <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">k</span></code> grid.</p></td>
+<td><p>Nodes of the `log k` grid.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table_seconds</span></code>()</p></td>
 <td><p>Seconds the table took to build.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">table_step</span></code>()</p></td>
-<td><p>IRF bins per table cell (the coarsening <code class="docutils literal notranslate"><span class="pre">m</span></code>).</p></td>
+<td><p>IRF bins per table cell (the coarsening `m`).</p></td>
 </tr>
 </tbody>
 </table>
@@ -1338,7 +1340,7 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">column_names</span></code>()</p></td>
-<td></td>
+<td><p>Gives the names of all columns of the result.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">column_view</span></code>()</p></td>
 <td><p>Zero-copy view of the column *name* (float64 or int64); keeps this result alive.</p></td>
@@ -1347,13 +1349,13 @@
 <td><p>Every column as <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">view}</span></code>; nothing is copied.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_column</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether the result has a float column of this name.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_index_column</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether the result has an integer column of this name.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bursts</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of bursts of the fit (in Python also `len(result)`).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stats_json</span></code>()</p></td>
 <td><p>Wall seconds of the batch, threads used, and table use, as JSON.</p></td>
@@ -1373,16 +1375,16 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">factor</span></code>()</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">(m</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">/</span> <span class="pre">Gamma(m</span> <span class="pre">-</span> <span class="pre">1).quantile(false_alarm)</span></code>: rate to threshold factor.</p></td>
+<td><p>`(m - 1) / Gamma(m - 1).quantile(false_alarm)`: rate to threshold factor.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gap_rate</span></code>()</p></td>
-<td><p>Rate (kHz) from the gaps inside the current selection, or <code class="docutils literal notranslate"><span class="pre">fallback</span></code>.</p></td>
+<td><p>Rate (kHz) from the gaps inside the current selection, or `fallback`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">keep_at</span></code>()</p></td>
-<td><p>The selection at local-rate threshold <code class="docutils literal notranslate"><span class="pre">threshold_khz</span></code> (kHz).</p></td>
+<td><p>The selection at local-rate threshold `threshold_khz` (kHz).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rate_scale_at</span></code>()</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">rate_scale</span></code> of the current selection at <code class="docutils literal notranslate"><span class="pre">rate_khz</span></code>.</p></td>
+<td><p>`rate_scale` of the current selection at `rate_khz`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select</span></code>()</p></td>
 <td><p>Run the iteration; returns the selection it settled on.</p></td>
@@ -1458,28 +1460,28 @@
 <td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute</span></code>()</p></td>
-<td><p>Compute the per-burst 2CDE feature value into::get_result.</p></td>
+<td><p>Compute using the bursts of the source BurstFilter (throws if none).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_bursts</span></code>()</p></td>
-<td></td>
+<td><p>Computes the 2CDE value of every burst of an array of bursts.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">excitation_separated</span></code>()</p></td>
 <td><p>Whether the donor- and acceptor-excitation streams are separated by excitation: both carry micro-time windows (PIE) and none of one overlaps one of the other, or an alternation period is set and both carry macro-phase windows (µs-ALEX) that do not overlap. Detector channels alone do not separate excitation.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_two_cde</span></code>()</p></td>
-<td><p>Per-burst 2CDE value (alias of::get_result).</p></td>
+<td><p>Per-burst 2CDE value (alias of ::get_result).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_acceptor</span></code>()</p></td>
-<td><p>FRET-2CDE acceptor stream: acceptor detector(s) under donor excitation (DexAem). <code class="docutils literal notranslate"><span class="pre">micro_time_ranges</span></code>: inclusive PIE windows; <code class="docutils literal notranslate"><span class="pre">macro_phase_ranges</span></code>: µs-ALEX phase windows [start, stop) in macro ticks (needs::set_alternation).</p></td>
+<td><p>FRET-2CDE acceptor stream: acceptor detector(s) under donor excitation (DexAem). `micro_time_ranges`: inclusive PIE windows; `macro_phase_ranges`: µs-ALEX phase windows [start, stop) in macro ticks (needs ::set_alternation).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_acceptor_excitation</span></code>()</p></td>
-<td><p>ALEX-2CDE acceptor-excitation stream: acceptor detector(s) under acceptor excitation (AexAem). <code class="docutils literal notranslate"><span class="pre">micro_time_ranges</span></code>: inclusive PIE windows; <code class="docutils literal notranslate"><span class="pre">macro_phase_ranges</span></code>: µs-ALEX phase windows [start, stop) in macro ticks (needs::set_alternation).</p></td>
+<td><p>ALEX-2CDE acceptor-excitation stream: acceptor detector(s) under acceptor excitation (AexAem). `micro_time_ranges`: inclusive PIE windows; `macro_phase_ranges`: µs-ALEX phase windows [start, stop) in macro ticks (needs ::set_alternation).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_donor</span></code>()</p></td>
-<td><p>FRET-2CDE donor stream: donor detector(s) under donor excitation (DexDem). <code class="docutils literal notranslate"><span class="pre">micro_time_ranges</span></code>: inclusive PIE windows; <code class="docutils literal notranslate"><span class="pre">macro_phase_ranges</span></code>: µs-ALEX phase windows [start, stop) in macro ticks (needs::set_alternation).</p></td>
+<td><p>FRET-2CDE donor stream: donor detector(s) under donor excitation (DexDem). `micro_time_ranges`: inclusive PIE windows; `macro_phase_ranges`: µs-ALEX phase windows [start, stop) in macro ticks (needs ::set_alternation).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_donor_excitation</span></code>()</p></td>
-<td><p>ALEX-2CDE donor-excitation stream: every detector under donor excitation (DexDem + DexAem). <code class="docutils literal notranslate"><span class="pre">micro_time_ranges</span></code>: inclusive PIE windows; <code class="docutils literal notranslate"><span class="pre">macro_phase_ranges</span></code>: µs-ALEX phase windows [start, stop) in macro ticks (needs::set_alternation).</p></td>
+<td><p>ALEX-2CDE donor-excitation stream: every detector under donor excitation (DexDem + DexAem). `micro_time_ranges`: inclusive PIE windows; `macro_phase_ranges`: µs- ALEX phase windows [start, stop) in macro ticks (needs ::set_alternation).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">two_cde</span></code></p></td>
 <td><p>Per-burst 2CDE value as a NumPy array (NaN where undefined).</p></td>
@@ -1598,7 +1600,7 @@
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1617,6 +1619,11 @@
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

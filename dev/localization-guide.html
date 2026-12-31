@@ -64,10 +64,12 @@
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'localization-guide';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -81,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -623,6 +626,146 @@ microscopy image when applying the workflow:</p>
 <li><p><a class="reference internal" href="auto_examples/microscopy_localization/plot_image_localization.html"><span class="doc">2D Gaussian image localization</span></a></p></li>
 </ul>
 </section>
+<section id="what-is-fitted">
+<h2>What is fitted<a class="headerlink" href="#what-is-fitted" title="Link to this heading">#</a></h2>
+<p>The model is one Gaussian on a constant background. For the pixel in column <span class="math notranslate nohighlight">\(x\)</span>
+and row <span class="math notranslate nohighlight">\(y\)</span> (whole numbers from 0) it is</p>
+<div class="math notranslate nohighlight">
+\[M(x, y) = b + A \exp\left[ -\frac{(x - x_0)^2}{2\sigma^2}
+                           -\frac{(y - y_0)^2}{2\sigma^2\varepsilon^2} \right] .\]</div>
+<p><span class="math notranslate nohighlight">\((x_0, y_0)\)</span> is the centre (pixels), <span class="math notranslate nohighlight">\(A\)</span> the amplitude (counts in the pixel
+at the centre, above the background), <span class="math notranslate nohighlight">\(\sigma\)</span> the width along <span class="math notranslate nohighlight">\(x\)</span>
+(pixels), <span class="math notranslate nohighlight">\(\sigma\varepsilon\)</span> the width along <span class="math notranslate nohighlight">\(y\)</span>, and <span class="math notranslate nohighlight">\(b\)</span> the
+background (counts per pixel). The ellipticity <span class="math notranslate nohighlight">\(\varepsilon\)</span> is 1 unless the
+localizer is made with <code class="docutils literal notranslate"><span class="pre">allow_elliptical=True</span></code>. <code class="docutils literal notranslate"><span class="pre">fit_background=False</span></code> keeps
+<span class="math notranslate nohighlight">\(b\)</span> at its start value.</p>
+<p>The fit minimises, over the <span class="math notranslate nohighlight">\(n\)</span> pixels with the counts <span class="math notranslate nohighlight">\(C_i\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[W = \frac{1}{n} \sum_{i=1}^{n} \left[ M_i - C_i \ln M_i \right] .\]</div>
+<p>Up to a constant this is the negative logarithm of the Poisson likelihood. The result
+is therefore the maximum-likelihood estimate for photon counts, not a least-squares
+fit. This is the fit of a Gaussian plus a constant that Mortensen et al.
+<span class="bibtex-citation" id="id1">[<a class="reference internal" href="zreferences.html#id43" title="Kim I Mortensen, L Stirling Churchman, James A Spudich, and Henrik Flyvbjerg. Optimized localization analysis for single-molecule tracking and super-resolution microscopy. Nature Methods, 7(5):377–381, 2010. doi:10.1038/nmeth.1447.">MCSF10</a>]</span> recommend, and the likelihood of Smith et al.
+<span class="bibtex-citation" id="id2">[<a class="reference internal" href="zreferences.html#id44" title="Carlas S Smith, Nikolai Joseph, Bernd Rieger, and Keith A Lidke. Fast, single-molecule localization that achieves theoretically minimum uncertainty. Nature Methods, 7(5):373–375, 2010. doi:10.1038/nmeth.1449.">SJRL10</a>]</span>. Give the fit photon counts: an offset or a gain of a camera
+changes the result.</p>
+<p>Two things differ from Smith et al. The Gaussian is taken at the centre of each pixel
+and is not integrated over the pixel. For a spot with a true width
+<span class="math notranslate nohighlight">\(\sigma_\mathrm{PSF}\)</span> the fit then returns a <span class="math notranslate nohighlight">\(\sigma^2\)</span> that is larger than
+<span class="math notranslate nohighlight">\(\sigma_\mathrm{PSF}^2\)</span> by about 1/12 pixel², and the centre without a shift.
+And <span class="math notranslate nohighlight">\(\sigma\)</span> is fitted, where Smith et al. keep it fixed.</p>
+<p>The minimiser is L-BFGS <span class="bibtex-citation" id="id3">[<a class="reference internal" href="zreferences.html#id46" title="Dong C Liu and Jorge Nocedal. On the limited memory BFGS method for large scale optimization. Mathematical Programming, 45(1–3):503–528, 1989. doi:10.1007/BF01589116.">LN89</a>]</span> with the exact gradient. <span class="math notranslate nohighlight">\(x_0\)</span>
+stays between 0 and the number of columns, <span class="math notranslate nohighlight">\(y_0\)</span> between 0 and the number of
+rows. <span class="math notranslate nohighlight">\(\sigma\)</span>, <span class="math notranslate nohighlight">\(\varepsilon\)</span> and <span class="math notranslate nohighlight">\(b\)</span> stay positive, and <span class="math notranslate nohighlight">\(A\)</span> is
+free. The minimiser stops after 1000 iterations at the latest.</p>
+<p>Without a <code class="docutils literal notranslate"><span class="pre">guess</span></code> the fit starts at the brightest pixel, with <span class="math notranslate nohighlight">\(A\)</span> = maximum
+minus minimum of the image, <span class="math notranslate nohighlight">\(\sigma\)</span> = a sixth of the shorter side of the image
+(at least 1 pixel) and <span class="math notranslate nohighlight">\(b\)</span> = the minimum. <code class="docutils literal notranslate"><span class="pre">guess</span></code> replaces any of these:
+<code class="docutils literal notranslate"><span class="pre">{&quot;center&quot;:</span> <span class="pre">(x,</span> <span class="pre">y),</span> <span class="pre">&quot;amplitude&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;sigma&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;background&quot;:</span> <span class="pre">...,</span>
+<span class="pre">&quot;ellipticity&quot;:</span> <span class="pre">...}</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tttrlib</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">15</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">15</span><span class="p">]</span>
+<span class="n">expected</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">+</span> <span class="mf">60.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="mf">7.3</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="mf">6.6</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mf">1.4</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span><span class="n">expected</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">ImageLocalizer</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">return_model</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">x0</span><span class="p">,</span> <span class="n">y0</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">center</span>                      <span class="c1"># column, row</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">background</span> <span class="o">+</span> <span class="n">result</span><span class="o">.</span><span class="n">amplitude</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span>
+    <span class="o">-</span><span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">x0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">y0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">result</span><span class="o">.</span><span class="n">sigma</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">model</span><span class="p">))</span>      <span class="c1"># True</span>
+<span class="n">photons</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">result</span><span class="o">.</span><span class="n">amplitude</span> <span class="o">*</span> <span class="n">result</span><span class="o">.</span><span class="n">sigma</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">result</span><span class="o">.</span><span class="n">ellipticity</span>
+</pre></div>
+</div>
+<section id="what-the-result-holds">
+<h3>What the result holds<a class="headerlink" href="#what-the-result-holds" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">center</span></code> is <span class="math notranslate nohighlight">\((x_0, y_0)\)</span> in the fitted region and <code class="docutils literal notranslate"><span class="pre">to_global()</span></code> the same in
+the whole image. <code class="docutils literal notranslate"><span class="pre">amplitude</span></code>, <code class="docutils literal notranslate"><span class="pre">sigma</span></code>, <code class="docutils literal notranslate"><span class="pre">ellipticity</span></code> and <code class="docutils literal notranslate"><span class="pre">background</span></code> are
+<span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(\sigma\)</span>, <span class="math notranslate nohighlight">\(\varepsilon\)</span> and <span class="math notranslate nohighlight">\(b\)</span>. The spot has
+<span class="math notranslate nohighlight">\(N = 2\pi A \sigma^2 \varepsilon\)</span> photons.</p>
+<p><code class="docutils literal notranslate"><span class="pre">status</span></code> is 1 and <code class="docutils literal notranslate"><span class="pre">success</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> when the minimiser converged, else 0 and
+<code class="docutils literal notranslate"><span class="pre">False</span></code>. How it stopped is in <code class="docutils literal notranslate"><span class="pre">parameters[12]</span></code>: 1, 2 and 4 mean that the change of
+<span class="math notranslate nohighlight">\(W\)</span>, the step or the gradient fell below its limit (converged); 5 means that 1000
+iterations were not enough; 0 means that <span class="math notranslate nohighlight">\(W\)</span> was not finite at the start.</p>
+<p><code class="docutils literal notranslate"><span class="pre">chi2</span></code> is the Poisson deviance per pixel (the <span class="math notranslate nohighlight">\(2I^*\)</span> of Laurence and Chromy
+<span class="bibtex-citation" id="id4">[<a class="reference internal" href="zreferences.html#id45" title="Ted A Laurence and Brett A Chromy. Efficient maximum likelihood estimator fitting of histograms. Nature Methods, 7(5):338–339, 2010. doi:10.1038/nmeth0510-338.">LC10</a>]</span>),
+<span class="math notranslate nohighlight">\(\frac{2}{n} \sum_i [M_i - C_i + C_i \ln(C_i / M_i)]\)</span>, where a pixel without a
+count adds <span class="math notranslate nohighlight">\(2 M_i / n\)</span>. It is near 1 when the model describes the image.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ImageLocalizer(model=1)</span></code> and <code class="docutils literal notranslate"><span class="pre">model=2</span></code> fit two and three Gaussians with their own
+centres and amplitudes and one <span class="math notranslate nohighlight">\(\sigma\)</span>, <span class="math notranslate nohighlight">\(\varepsilon\)</span> and <span class="math notranslate nohighlight">\(b\)</span>. Their
+parameters are <code class="docutils literal notranslate"><span class="pre">parameters[6:9]</span></code> and <code class="docutils literal notranslate"><span class="pre">parameters[9:12]</span></code>, each as (x, y, amplitude).
+Without <code class="docutils literal notranslate"><span class="pre">initial</span></code> each further Gaussian starts at the brightest pixel that lies more
+than two widths from the centres before it. The image from <code class="docutils literal notranslate"><span class="pre">return_model=True</span></code> holds
+all Gaussians.</p>
+</section>
+<section id="precision">
+<h3>Precision<a class="headerlink" href="#precision" title="Link to this heading">#</a></h3>
+<p>The fit returns no uncertainty. For this model and Poisson counts no unbiased estimate
+of a parameter <span class="math notranslate nohighlight">\(\theta_a\)</span> has a smaller variance than the Cramér-Rao bound</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{Var}(\theta_a) \ge \left( I^{-1} \right)_{aa}, \qquad
+I_{ab} = \sum_{i=1}^{n} \frac{1}{M_i}
+         \frac{\partial M_i}{\partial \theta_a} \frac{\partial M_i}{\partial \theta_b} ,\]</div>
+<p>which is also what Smith et al. report with each fit. For the centre of a round spot,
+equation 5 of Mortensen et al. gives the bound in closed form. With the pixel as the
+unit of length it reads</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{Var}(x_0) = \frac{\sigma^2}{N}
+    \left[ 1 + \int_0^1 \frac{\ln t}{1 + (A / b)\, t} \, dt \right]^{-1} ,
+\qquad N = 2\pi A \sigma^2 .\]</div>
+<p><span class="math notranslate nohighlight">\(\sigma\)</span> is the fitted width, which already contains the pixel size. Without
+background the bound is <span class="math notranslate nohighlight">\(\sigma^2 / N\)</span>. The fit reaches the bound to within
+2 %. The table has the standard deviation of the fitted centre (pixels, <span class="math notranslate nohighlight">\(x_0\)</span>
+and <span class="math notranslate nohighlight">\(y_0\)</span> together) of 2000 simulated spots of 15 x 15 pixels, for two seeds of
+the random numbers:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 12.0%" />
+<col style="width: 12.0%" />
+<col style="width: 14.0%" />
+<col style="width: 28.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(A\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\sigma\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(b\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(N\)</span></p></th>
+<th class="head"><p>Measured</p></th>
+<th class="head"><p>Bound</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>60</p></td>
+<td><p>1.4</p></td>
+<td><p>2</p></td>
+<td><p>739</p></td>
+<td><p>0.0596, 0.0590</p></td>
+<td><p>0.0593</p></td>
+</tr>
+<tr class="row-odd"><td><p>20</p></td>
+<td><p>1.4</p></td>
+<td><p>2</p></td>
+<td><p>246</p></td>
+<td><p>0.1194, 0.1183</p></td>
+<td><p>0.1171</p></td>
+</tr>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>1.0</p></td>
+<td><p>0.5</p></td>
+<td><p>1257</p></td>
+<td><p>0.0290, 0.0285</p></td>
+<td><p>0.0289</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The older equation of Thompson et al. <span class="bibtex-citation" id="id5">[<a class="reference internal" href="zreferences.html#id42" title="Russell E Thompson, Daniel R Larson, and Watt W Webb. Precise nanometer localization analysis for individual fluorescent probes. Biophysical Journal, 82(5):2775–2783, 2002. doi:10.1016/S0006-3495(02)75618-X.">TLW02</a>]</span> is for least-squares
+fits. Mortensen et al. show that it gives errors that are too small.</p>
+</section>
+</section>
 <section id="practical-checks">
 <h2>Practical Checks<a class="headerlink" href="#practical-checks" title="Link to this heading">#</a></h2>
 <p>Before using fitted positions downstream:</p>
@@ -695,6 +838,11 @@ compatible image objects.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-workflow">Basic Workflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-fitted">What is fitted</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-result-holds">What the result holds</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#precision">Precision</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-checks">Practical Checks</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-surface">API Surface</a></li>
 </ul>
@@ -734,7 +882,7 @@ compatible image objects.</p>
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -753,6 +901,11 @@ compatible image objects.</p>
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

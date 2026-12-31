@@ -79,7 +79,7 @@ $(function() {
   <div class="headertitle"><div class="title">Correlator.h</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// SPDX-License-Identifier: BSD-3-Clause</span></div>
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// SPDX-License-Identifier: MIT</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#ifndef TTTRLIB_CORRELATOR_H</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#define TTTRLIB_CORRELATOR_H</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
@@ -92,7 +92,7 @@ $(function() {
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">//   cross-correlation formed t2 - t1 unsigned (all-zero when the second stream started first);</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">//   `felekyan` was labelled with the wahl axis (spacing 2^k) while counting at 2^(k-1) -- it now</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">//   has its own contiguous axis (CorrelatorCurve::update_axis).</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">//   Also: the `wahl` label is the upper end of its coarse bin by up to one coarse step.</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">//   The `wahl` label of a bin is the lag at which its pairs are counted.</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">//   test/python/correlator/test_ab_correlator_reference.py.</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">//   Register: okf/testing/algorithm-validation.md</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
@@ -119,282 +119,287 @@ $(function() {
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a1adf011e1fce8318dfbffaa42b948391">   41</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespacetttrlib.html#a1adf011e1fce8318dfbffaa42b948391">register_fcs_descriptors</a>();</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>}</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="foldopen" id="foldopen00045" data-start="{" data-end="};">
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classCorrelator.html">   45</a></span><span class="keyword">class </span><a class="code hl_function" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">Correlator</a> {</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keyword">friend</span> <span class="keyword">class </span>CorrelatorCurve;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    std::string correlation_method = <span class="stringliteral">&quot;wahl&quot;</span>;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">bool</span> is_valid = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classCorrelator.html#af5024f68511c1bc5a247094b72118cd1">   73</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#af5024f68511c1bc5a247094b72118cd1">ccf_felekyan</a>(</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *t1,</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *t2,</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> *weights1,</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> *weights2,</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> nc,</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> nb,</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> np1,</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> np2,</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *xdat, <span class="keywordtype">double</span> *corrl</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    );</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classCorrelator.html#ab7c703e680ff897a3cd97d937d974482">   98</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#ab7c703e680ff897a3cd97d937d974482">normalize_ccf_felekyan</a>(</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            std::vector&lt;unsigned long long&gt; &amp;x_axis,</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            std::vector&lt;double&gt; &amp;corr,</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            std::vector&lt;unsigned long long&gt; &amp;x_axis_normalized,</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            std::vector&lt;double&gt; &amp;corr_normalized,</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            <span class="keywordtype">double</span> cr1, <span class="keywordtype">double</span> cr2,</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> n_bins,</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> n_casc,</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> maximum_macro_time</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    );</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="classCorrelator.html#acd863fc87e344fbc8031d07e8cde6df5">  129</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#acd863fc87e344fbc8031d07e8cde6df5">ccf_wahl</a>(</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>            <span class="keywordtype">size_t</span> n_casc, <span class="keywordtype">size_t</span> n_bins,</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            std::vector&lt;unsigned long long&gt; &amp;taus, </div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>            std::vector&lt;double&gt; &amp;corr,</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>            <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p1,</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>            <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p2</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    );</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="classCorrelator.html#a1cae4cff6fb407e5af1828124b776e10">  159</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a1cae4cff6fb407e5af1828124b776e10">normalize_ccf_wahl</a>(</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>            <span class="keywordtype">double</span> np1, uint64_t dt1,</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>            <span class="keywordtype">double</span> np2, uint64_t dt2,</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            std::vector&lt;unsigned long long&gt; &amp;x_axis, </div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>            std::vector&lt;double&gt; &amp;corr,</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>            <span class="keywordtype">size_t</span> n_bins</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    );</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    </div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="classCorrelator.html#a575833da69c049f790c5becb594e0419">  179</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a575833da69c049f790c5becb594e0419">ccf_laurence</a>(</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>            std::vector&lt;unsigned long long&gt; &amp;taus, </div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>            std::vector&lt;double&gt; &amp;corr,</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>            <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p1,</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>            <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p2</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    );</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    </div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno"><a class="line" href="classCorrelator.html#a2407cd0a2861b2d35698cbc617700b87">  196</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a2407cd0a2861b2d35698cbc617700b87">normalize_ccf_laurence</a>(</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>            <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p1,</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>            <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p2,</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>            std::vector&lt;unsigned long long&gt; &amp;x_axis, </div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>            std::vector&lt;double&gt; &amp;corr,</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>            std::vector&lt;double&gt; &amp;corr_normalized</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    );</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span></div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno"><a class="line" href="classCorrelator.html#a8d884de0c4aac82080b425f118d06c8f">  214</a></span>   <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a8d884de0c4aac82080b425f118d06c8f">normalize</a>(<a class="code hl_function" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">Correlator</a>* correlator, CorrelatorCurve &amp;curve);</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span> </div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> p1;</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> p2;</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    CorrelatorCurve curve;</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span></div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno"><a class="line" href="classCorrelator.html#a3b024b88c9c6aa24a7bdefcfed3fe443">  230</a></span>    uint64_t <a class="code hl_function" href="classCorrelator.html#a3b024b88c9c6aa24a7bdefcfed3fe443">dt</a>();</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span></div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno"><a class="line" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">  244</a></span>    <a class="code hl_function" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">Correlator</a>(</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        std::shared_ptr&lt;TTTR&gt; tttr = <span class="keyword">nullptr</span>,</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        std::string method = <span class="stringliteral">&quot;wahl&quot;</span>,</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        <span class="keywordtype">int</span> n_bins = 17,</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        <span class="keywordtype">int</span> n_casc = 25,</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>        <span class="keywordtype">bool</span> make_fine = <span class="keyword">false</span></div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    );</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    <a class="code hl_function" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">~Correlator</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span></div>
-<div class="foldopen" id="foldopen00263" data-start="{" data-end="}">
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno"><a class="line" href="classCorrelator.html#a8e96a0c2d5235e912965632b280da01b">  263</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a8e96a0c2d5235e912965632b280da01b">set_n_casc</a>(<span class="keywordtype">int</span> n_casc) {</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>     curve.set_n_casc(n_casc);</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>     is_valid = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    }</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="};">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classCorrelator.html">   57</a></span><span class="keyword">class </span><a class="code hl_function" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">Correlator</a> {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keyword">friend</span> <span class="keyword">class </span>CorrelatorCurve;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    std::string correlation_method = <span class="stringliteral">&quot;wahl&quot;</span>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">bool</span> is_valid = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classCorrelator.html#af5024f68511c1bc5a247094b72118cd1">   85</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#af5024f68511c1bc5a247094b72118cd1">ccf_felekyan</a>(</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *t1,</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *t2,</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> *weights1,</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> *weights2,</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> nc,</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> nb,</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> np1,</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> np2,</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *xdat, <span class="keywordtype">double</span> *corrl</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    );</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="classCorrelator.html#ab7c703e680ff897a3cd97d937d974482">  110</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#ab7c703e680ff897a3cd97d937d974482">normalize_ccf_felekyan</a>(</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>            std::vector&lt;unsigned long long&gt; &amp;x_axis,</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            std::vector&lt;double&gt; &amp;corr,</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>            std::vector&lt;unsigned long long&gt; &amp;x_axis_normalized,</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>            std::vector&lt;double&gt; &amp;corr_normalized,</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            <span class="keywordtype">double</span> cr1, <span class="keywordtype">double</span> cr2,</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> n_bins,</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> n_casc,</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> maximum_macro_time</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    );</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="classCorrelator.html#acd863fc87e344fbc8031d07e8cde6df5">  141</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#acd863fc87e344fbc8031d07e8cde6df5">ccf_wahl</a>(</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>            <span class="keywordtype">size_t</span> n_casc, <span class="keywordtype">size_t</span> n_bins,</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>            std::vector&lt;unsigned long long&gt; &amp;taus, </div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>            std::vector&lt;double&gt; &amp;corr,</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>            <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p1,</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>            <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p2</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    );</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="classCorrelator.html#a1cae4cff6fb407e5af1828124b776e10">  171</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a1cae4cff6fb407e5af1828124b776e10">normalize_ccf_wahl</a>(</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>            <span class="keywordtype">double</span> np1, uint64_t dt1,</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>            <span class="keywordtype">double</span> np2, uint64_t dt2,</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>            std::vector&lt;unsigned long long&gt; &amp;x_axis, </div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            std::vector&lt;double&gt; &amp;corr,</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            <span class="keywordtype">size_t</span> n_bins</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    );</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    </div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno"><a class="line" href="classCorrelator.html#a575833da69c049f790c5becb594e0419">  191</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a575833da69c049f790c5becb594e0419">ccf_laurence</a>(</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>            std::vector&lt;unsigned long long&gt; &amp;taus, </div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>            std::vector&lt;double&gt; &amp;corr,</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>            <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p1,</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>            <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p2</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    );</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    </div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno"><a class="line" href="classCorrelator.html#a2407cd0a2861b2d35698cbc617700b87">  215</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a2407cd0a2861b2d35698cbc617700b87">normalize_ccf_laurence</a>(</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>            <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p1,</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>            <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p2,</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            std::vector&lt;unsigned long long&gt; &amp;x_axis, </div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>            std::vector&lt;double&gt; &amp;corr,</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>            std::vector&lt;double&gt; &amp;corr_normalized</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    );</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno"><a class="line" href="classCorrelator.html#a8d884de0c4aac82080b425f118d06c8f">  233</a></span>   <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a8d884de0c4aac82080b425f118d06c8f">normalize</a>(<a class="code hl_function" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">Correlator</a>* correlator, CorrelatorCurve &amp;curve);</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span> </div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> p1;</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <a class="code hl_class" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> p2;</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    CorrelatorCurve curve;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span></div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno"><a class="line" href="classCorrelator.html#a3b024b88c9c6aa24a7bdefcfed3fe443">  249</a></span>    uint64_t <a class="code hl_function" href="classCorrelator.html#a3b024b88c9c6aa24a7bdefcfed3fe443">dt</a>();</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span></div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno"><a class="line" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">  263</a></span>    <a class="code hl_function" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">Correlator</a>(</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        std::shared_ptr&lt;TTTR&gt; tttr = <span class="keyword">nullptr</span>,</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        std::string method = <span class="stringliteral">&quot;wahl&quot;</span>,</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        <span class="keywordtype">int</span> n_bins = 17,</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        <span class="keywordtype">int</span> n_casc = 25,</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        <span class="keywordtype">bool</span> make_fine = <span class="keyword">false</span></div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    );</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span> </div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span> </div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <a class="code hl_function" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">~Correlator</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span></div>
+<div class="foldopen" id="foldopen00282" data-start="{" data-end="}">
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno"><a class="line" href="classCorrelator.html#a8e96a0c2d5235e912965632b280da01b">  282</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a8e96a0c2d5235e912965632b280da01b">set_n_casc</a>(<span class="keywordtype">int</span> n_casc) {</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>     curve.set_n_casc(n_casc);</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>     is_valid = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    }</div>
 </div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span> </div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span></div>
-<div class="foldopen" id="foldopen00276" data-start="{" data-end="}">
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno"><a class="line" href="classCorrelator.html#ac5bb039ce2c515b1231e327d0ab7c084">  276</a></span>    CorrelatorCurve *<a class="code hl_function" href="classCorrelator.html#ac5bb039ce2c515b1231e327d0ab7c084">get_curve</a>() {</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>        <span class="keywordflow">if</span> (!is_valid) <a class="code hl_function" href="classCorrelator.html#a5ed562f28f104690743a9c053b4ca1a9">run</a>();</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>        <span class="keywordflow">return</span> &amp;curve;</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>       }</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span> </div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span></div>
+<div class="foldopen" id="foldopen00295" data-start="{" data-end="}">
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno"><a class="line" href="classCorrelator.html#ac5bb039ce2c515b1231e327d0ab7c084">  295</a></span>    CorrelatorCurve *<a class="code hl_function" href="classCorrelator.html#ac5bb039ce2c515b1231e327d0ab7c084">get_curve</a>() {</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        <span class="keywordflow">if</span> (!is_valid) <a class="code hl_function" href="classCorrelator.html#a5ed562f28f104690743a9c053b4ca1a9">run</a>();</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>        <span class="keywordflow">return</span> &amp;curve;</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>       }</div>
 </div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span> </div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span></div>
-<div class="foldopen" id="foldopen00289" data-start="{" data-end="}">
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno"><a class="line" href="classCorrelator.html#ad2e3f58bd2fda3338fd836b152019cac">  289</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classCorrelator.html#ad2e3f58bd2fda3338fd836b152019cac">get_n_casc</a>() {</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        <span class="keywordflow">return</span> curve.get_n_casc();</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>       }</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span> </div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span></div>
+<div class="foldopen" id="foldopen00308" data-start="{" data-end="}">
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno"><a class="line" href="classCorrelator.html#ad2e3f58bd2fda3338fd836b152019cac">  308</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classCorrelator.html#ad2e3f58bd2fda3338fd836b152019cac">get_n_casc</a>() {</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>        <span class="keywordflow">return</span> curve.get_n_casc();</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>       }</div>
 </div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span></div>
-<div class="foldopen" id="foldopen00301" data-start="{" data-end="}">
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno"><a class="line" href="classCorrelator.html#a5de3bf72efdd89ab6c65f264b673f7e4">  301</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a5de3bf72efdd89ab6c65f264b673f7e4">set_n_bins</a>(<span class="keywordtype">int</span> v) {</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>        curve.set_n_bins(v);</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>        is_valid = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>       }</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span></div>
+<div class="foldopen" id="foldopen00320" data-start="{" data-end="}">
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno"><a class="line" href="classCorrelator.html#a5de3bf72efdd89ab6c65f264b673f7e4">  320</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a5de3bf72efdd89ab6c65f264b673f7e4">set_n_bins</a>(<span class="keywordtype">int</span> v) {</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>        curve.set_n_bins(v);</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        is_valid = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>       }</div>
 </div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span></div>
-<div class="foldopen" id="foldopen00313" data-start="{" data-end="}">
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno"><a class="line" href="classCorrelator.html#a85e17b732dd340f2c36b933df92ee032">  313</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classCorrelator.html#a85e17b732dd340f2c36b933df92ee032">get_n_bins</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>        <span class="keywordflow">return</span> curve.settings.n_bins;</div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    }</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span></div>
+<div class="foldopen" id="foldopen00332" data-start="{" data-end="}">
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno"><a class="line" href="classCorrelator.html#a85e17b732dd340f2c36b933df92ee032">  332</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classCorrelator.html#a85e17b732dd340f2c36b933df92ee032">get_n_bins</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>        <span class="keywordflow">return</span> curve.settings.n_bins;</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    }</div>
 </div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span> </div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span></div>
-<div class="foldopen" id="foldopen00333" data-start="{" data-end="}">
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno"><a class="line" href="classCorrelator.html#ac5f0ef93fe28aaed09de9ba460d02866">  333</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#ac5f0ef93fe28aaed09de9ba460d02866">set_correlation_method</a>(std::string cm) {</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        <span class="comment">// &quot;default&quot; and &quot;&quot; mean the default method; anything else must be a</span></div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>        <span class="comment">// registered name -- an unknown method used to warn at run() and hand</span></div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>        <span class="comment">// back an all-zero curve, which is how a misspelt &quot;felekyan&quot; became a</span></div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>        <span class="comment">// published flat correlation once. Refusing here is the cheaper lesson.</span></div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>        <span class="keywordflow">if</span> (cm.empty() || cm == <span class="stringliteral">&quot;default&quot;</span>) cm = <span class="stringliteral">&quot;wahl&quot;</span>;</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>        <span class="keywordflow">if</span> (!<a class="code hl_function" href="classCorrelator.html#aa520d03f839ecd97c029deb96c00ca9f">has_correlation_method</a>(cm))</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>            <span class="keywordflow">throw</span> std::invalid_argument(</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>                <span class="stringliteral">&quot;Correlator: unknown correlation method &#39;&quot;</span> + cm +</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>                <span class="stringliteral">&quot;&#39;; registered: &quot;</span> + joined_correlation_method_names());</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>        is_valid = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>        correlation_method = cm;</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>        <span class="comment">// felekyan has its own lag axis (see CorrelatorCurve::update_axis)</span></div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>        curve.settings.correlation_method = cm;</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>        curve.update_axis();</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    }</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span> </div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span></div>
+<div class="foldopen" id="foldopen00352" data-start="{" data-end="}">
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno"><a class="line" href="classCorrelator.html#ac5f0ef93fe28aaed09de9ba460d02866">  352</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#ac5f0ef93fe28aaed09de9ba460d02866">set_correlation_method</a>(std::string cm) {</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        <span class="comment">// &quot;default&quot; and &quot;&quot; mean the default method; anything else must be a</span></div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>        <span class="comment">// registered name -- an unknown method used to warn at run() and hand</span></div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        <span class="comment">// back an all-zero curve, which is how a misspelt &quot;felekyan&quot; became a</span></div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>        <span class="comment">// published flat correlation once. Refusing here is the cheaper lesson.</span></div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        <span class="keywordflow">if</span> (cm.empty() || cm == <span class="stringliteral">&quot;default&quot;</span>) cm = <span class="stringliteral">&quot;wahl&quot;</span>;</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        <span class="keywordflow">if</span> (!<a class="code hl_function" href="classCorrelator.html#aa520d03f839ecd97c029deb96c00ca9f">has_correlation_method</a>(cm))</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>            <span class="keywordflow">throw</span> std::invalid_argument(</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>                <span class="stringliteral">&quot;Correlator: unknown correlation method &#39;&quot;</span> + cm +</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>                <span class="stringliteral">&quot;&#39;; registered: &quot;</span> + <a class="code hl_function" href="classCorrelator.html#a855c15bc2925b6589d8b004f677b93ed">joined_correlation_method_names</a>());</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        is_valid = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        correlation_method = cm;</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        <span class="comment">// felekyan has its own lag axis (see CorrelatorCurve::update_axis)</span></div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        curve.settings.correlation_method = cm;</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        curve.update_axis();</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>    }</div>
 </div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span></div>
-<div class="foldopen" id="foldopen00361" data-start="{" data-end="};">
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno"><a class="line" href="structCorrelator_1_1CorrelationMethod.html">  361</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structCorrelator_1_1CorrelationMethod.html">CorrelationMethod</a> {</div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        std::function&lt;void(<a class="code hl_function" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">Correlator</a>&amp;, CorrelatorCurve&amp;)&gt; kernel;</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        std::function&lt;void(<a class="code hl_function" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">Correlator</a>&amp;, CorrelatorCurve&amp;)&gt; normalise;</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    };</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span></div>
+<div class="foldopen" id="foldopen00380" data-start="{" data-end="};">
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno"><a class="line" href="structCorrelator_1_1CorrelationMethod.html">  380</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structCorrelator_1_1CorrelationMethod.html">CorrelationMethod</a> {</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>        std::function&lt;void(<a class="code hl_function" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">Correlator</a>&amp;, CorrelatorCurve&amp;)&gt; kernel;</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        std::function&lt;void(<a class="code hl_function" href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">Correlator</a>&amp;, CorrelatorCurve&amp;)&gt; normalise;</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>    };</div>
 </div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span></div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno"><a class="line" href="classCorrelator.html#ad57b73c25493105053a73b37cedbfd56">  366</a></span>    <span class="keyword">static</span> std::map&lt;std::string, CorrelationMethod&gt;&amp; <a class="code hl_function" href="classCorrelator.html#ad57b73c25493105053a73b37cedbfd56">correlation_methods</a>();</div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno"><a class="line" href="classCorrelator.html#ae3e6a0811c7bd395a1dbd093ce8e0188">  368</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#ae3e6a0811c7bd395a1dbd093ce8e0188">register_correlation_method</a>(<span class="keyword">const</span> std::string&amp; name, <a class="code hl_struct" href="structCorrelator_1_1CorrelationMethod.html">CorrelationMethod</a> method);</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno"><a class="line" href="classCorrelator.html#acea184e8018ed5d28ae7ff75129f705d">  371</a></span>    <span class="keyword">static</span> std::vector&lt;std::string&gt; <a class="code hl_function" href="classCorrelator.html#acea184e8018ed5d28ae7ff75129f705d">correlation_method_names</a>();</div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno"><a class="line" href="classCorrelator.html#aa520d03f839ecd97c029deb96c00ca9f">  373</a></span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classCorrelator.html#aa520d03f839ecd97c029deb96c00ca9f">has_correlation_method</a>(<span class="keyword">const</span> std::string&amp; name);</div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    <span class="keyword">static</span> std::string joined_correlation_method_names();</div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span> </div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span></div>
-<div class="foldopen" id="foldopen00384" data-start="{" data-end="}">
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno"><a class="line" href="classCorrelator.html#a4fc6e2ee3f51e0d3b8e5d22fcb532935">  384</a></span>    std::string <a class="code hl_function" href="classCorrelator.html#a4fc6e2ee3f51e0d3b8e5d22fcb532935">get_correlation_method</a>() {</div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>        <span class="keywordflow">return</span> correlation_method;</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>       }</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span></div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno"><a class="line" href="classCorrelator.html#ad57b73c25493105053a73b37cedbfd56">  385</a></span>    <span class="keyword">static</span> std::map&lt;std::string, CorrelationMethod&gt;&amp; <a class="code hl_function" href="classCorrelator.html#ad57b73c25493105053a73b37cedbfd56">correlation_methods</a>();</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno"><a class="line" href="classCorrelator.html#ae3e6a0811c7bd395a1dbd093ce8e0188">  387</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#ae3e6a0811c7bd395a1dbd093ce8e0188">register_correlation_method</a>(<span class="keyword">const</span> std::string&amp; name, <a class="code hl_struct" href="structCorrelator_1_1CorrelationMethod.html">CorrelationMethod</a> method);</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno"><a class="line" href="classCorrelator.html#acea184e8018ed5d28ae7ff75129f705d">  390</a></span>    <span class="keyword">static</span> std::vector&lt;std::string&gt; <a class="code hl_function" href="classCorrelator.html#acea184e8018ed5d28ae7ff75129f705d">correlation_method_names</a>();</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno"><a class="line" href="classCorrelator.html#aa520d03f839ecd97c029deb96c00ca9f">  392</a></span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classCorrelator.html#aa520d03f839ecd97c029deb96c00ca9f">has_correlation_method</a>(<span class="keyword">const</span> std::string&amp; name);</div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno"><a class="line" href="classCorrelator.html#a855c15bc2925b6589d8b004f677b93ed">  398</a></span>    <span class="keyword">static</span> std::string <a class="code hl_function" href="classCorrelator.html#a855c15bc2925b6589d8b004f677b93ed">joined_correlation_method_names</a>();</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span> </div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span></div>
+<div class="foldopen" id="foldopen00408" data-start="{" data-end="}">
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno"><a class="line" href="classCorrelator.html#a4fc6e2ee3f51e0d3b8e5d22fcb532935">  408</a></span>    std::string <a class="code hl_function" href="classCorrelator.html#a4fc6e2ee3f51e0d3b8e5d22fcb532935">get_correlation_method</a>() {</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>        <span class="keywordflow">return</span> correlation_method;</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>       }</div>
 </div>
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span></div>
-<div class="line"><a id="l00399" name="l00399"></a><span class="lineno"><a class="line" href="classCorrelator.html#a6245266e3c515410217e403878e96ead">  399</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a6245266e3c515410217e403878e96ead">set_microtimes</a>(</div>
-<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> *tac_1, <span class="keywordtype">int</span> n_tac_1,</div>
-<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> *tac_2, <span class="keywordtype">int</span> n_tac_2,</div>
-<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> number_of_microtime_channels</div>
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    );</div>
-<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span></div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno"><a class="line" href="classCorrelator.html#a7636445a31c1a987cc59d5c7af067a70">  415</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a7636445a31c1a987cc59d5c7af067a70">set_macrotimes</a>(</div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *t1, <span class="keywordtype">int</span> n_t1,</div>
-<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *t2, <span class="keywordtype">int</span> n_t2</div>
-<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>    );</div>
-<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span></div>
-<div class="foldopen" id="foldopen00427" data-start="{" data-end="}">
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno"><a class="line" href="classCorrelator.html#a0cb7fe7dd2c7a64e2faeea51c22d6121">  427</a></span>     std::pair&lt;std::vector&lt;unsigned long long&gt;, std::vector&lt;unsigned long long&gt;&gt; <a class="code hl_function" href="classCorrelator.html#a0cb7fe7dd2c7a64e2faeea51c22d6121">get_macrotimes</a>() {</div>
-<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>      <span class="keywordflow">return</span> {this-&gt;p1.<a class="code hl_variable" href="classCorrelatorPhotonStream.html#a3b0ac89c1441779d57a654008a0eceba">times</a>, this-&gt;p2.<a class="code hl_variable" href="classCorrelatorPhotonStream.html#a3b0ac89c1441779d57a654008a0eceba">times</a>};</div>
-<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>     }</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span></div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno"><a class="line" href="classCorrelator.html#a6245266e3c515410217e403878e96ead">  423</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a6245266e3c515410217e403878e96ead">set_microtimes</a>(</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> *tac_1, <span class="keywordtype">int</span> n_tac_1,</div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> *tac_2, <span class="keywordtype">int</span> n_tac_2,</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> number_of_microtime_channels</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    );</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span></div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno"><a class="line" href="classCorrelator.html#a7636445a31c1a987cc59d5c7af067a70">  439</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a7636445a31c1a987cc59d5c7af067a70">set_macrotimes</a>(</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *t1, <span class="keywordtype">int</span> n_t1,</div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *t2, <span class="keywordtype">int</span> n_t2</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>    );</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span></div>
+<div class="foldopen" id="foldopen00451" data-start="{" data-end="}">
+<div class="line"><a id="l00451" name="l00451"></a><span class="lineno"><a class="line" href="classCorrelator.html#a0cb7fe7dd2c7a64e2faeea51c22d6121">  451</a></span>     std::pair&lt;std::vector&lt;unsigned long long&gt;, std::vector&lt;unsigned long long&gt;&gt; <a class="code hl_function" href="classCorrelator.html#a0cb7fe7dd2c7a64e2faeea51c22d6121">get_macrotimes</a>() {</div>
+<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>      <span class="keywordflow">return</span> {this-&gt;p1.<a class="code hl_variable" href="classCorrelatorPhotonStream.html#a3b0ac89c1441779d57a654008a0eceba">times</a>, this-&gt;p2.<a class="code hl_variable" href="classCorrelatorPhotonStream.html#a3b0ac89c1441779d57a654008a0eceba">times</a>};</div>
+<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>     }</div>
 </div>
-<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span> </div>
-<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span></div>
-<div class="line"><a id="l00446" name="l00446"></a><span class="lineno"><a class="line" href="classCorrelator.html#a57e67409c1784f6582d80ae72b642e5b">  446</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a57e67409c1784f6582d80ae72b642e5b">set_events</a>(</div>
-<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *t1, <span class="keywordtype">int</span> n_t1,</div>
-<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span>            <span class="keywordtype">double</span> *weight_ch1, <span class="keywordtype">int</span> n_weights_ch1,</div>
-<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *t2, <span class="keywordtype">int</span> n_t2,</div>
-<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>            <span class="keywordtype">double</span> *weight_ch2, <span class="keywordtype">int</span> n_weights_ch2</div>
-<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span>    );</div>
-<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span> </div>
-<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span></div>
-<div class="line"><a id="l00464" name="l00464"></a><span class="lineno"><a class="line" href="classCorrelator.html#a7e8939c1357db2e5613f3ed33ecd75dd">  464</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a7e8939c1357db2e5613f3ed33ecd75dd">set_weights</a>(</div>
-<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span>            <span class="keywordtype">double</span> *weight_ch1, <span class="keywordtype">int</span> n_weights_ch1,</div>
-<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>            <span class="keywordtype">double</span> *weight_ch2, <span class="keywordtype">int</span> n_weights_ch2</div>
-<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>    );</div>
-<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span></div>
-<div class="foldopen" id="foldopen00476" data-start="{" data-end="}">
-<div class="line"><a id="l00476" name="l00476"></a><span class="lineno"><a class="line" href="classCorrelator.html#a4402186d70fff88ed0ff1f6c3ad1d515">  476</a></span>    std::pair&lt;std::vector&lt;double&gt;, std::vector&lt;double&gt;&gt; <a class="code hl_function" href="classCorrelator.html#a4402186d70fff88ed0ff1f6c3ad1d515">get_weights</a>(){</div>
-<div class="line"><a id="l00477" name="l00477"></a><span class="lineno">  477</span>        <span class="keywordflow">return</span> {this-&gt;p1.<a class="code hl_variable" href="classCorrelatorPhotonStream.html#a436387e76114984350480710ccb46410">weights</a>, this-&gt;p2.<a class="code hl_variable" href="classCorrelatorPhotonStream.html#a436387e76114984350480710ccb46410">weights</a>};</div>
-<div class="line"><a id="l00478" name="l00478"></a><span class="lineno">  478</span>    }</div>
+<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span> </div>
+<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span></div>
+<div class="line"><a id="l00470" name="l00470"></a><span class="lineno"><a class="line" href="classCorrelator.html#a57e67409c1784f6582d80ae72b642e5b">  470</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a57e67409c1784f6582d80ae72b642e5b">set_events</a>(</div>
+<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *t1, <span class="keywordtype">int</span> n_t1,</div>
+<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>            <span class="keywordtype">double</span> *weight_ch1, <span class="keywordtype">int</span> n_weights_ch1,</div>
+<div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *t2, <span class="keywordtype">int</span> n_t2,</div>
+<div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span>            <span class="keywordtype">double</span> *weight_ch2, <span class="keywordtype">int</span> n_weights_ch2</div>
+<div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span>    );</div>
+<div class="line"><a id="l00476" name="l00476"></a><span class="lineno">  476</span> </div>
+<div class="line"><a id="l00477" name="l00477"></a><span class="lineno">  477</span></div>
+<div class="line"><a id="l00488" name="l00488"></a><span class="lineno"><a class="line" href="classCorrelator.html#a7e8939c1357db2e5613f3ed33ecd75dd">  488</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a7e8939c1357db2e5613f3ed33ecd75dd">set_weights</a>(</div>
+<div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span>            <span class="keywordtype">double</span> *weight_ch1, <span class="keywordtype">int</span> n_weights_ch1,</div>
+<div class="line"><a id="l00490" name="l00490"></a><span class="lineno">  490</span>            <span class="keywordtype">double</span> *weight_ch2, <span class="keywordtype">int</span> n_weights_ch2</div>
+<div class="line"><a id="l00491" name="l00491"></a><span class="lineno">  491</span>    );</div>
+<div class="line"><a id="l00492" name="l00492"></a><span class="lineno">  492</span></div>
+<div class="foldopen" id="foldopen00500" data-start="{" data-end="}">
+<div class="line"><a id="l00500" name="l00500"></a><span class="lineno"><a class="line" href="classCorrelator.html#a4402186d70fff88ed0ff1f6c3ad1d515">  500</a></span>    std::pair&lt;std::vector&lt;double&gt;, std::vector&lt;double&gt;&gt; <a class="code hl_function" href="classCorrelator.html#a4402186d70fff88ed0ff1f6c3ad1d515">get_weights</a>(){</div>
+<div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>        <span class="keywordflow">return</span> {this-&gt;p1.<a class="code hl_variable" href="classCorrelatorPhotonStream.html#a436387e76114984350480710ccb46410">weights</a>, this-&gt;p2.<a class="code hl_variable" href="classCorrelatorPhotonStream.html#a436387e76114984350480710ccb46410">weights</a>};</div>
+<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>    }</div>
 </div>
-<div class="line"><a id="l00479" name="l00479"></a><span class="lineno">  479</span></div>
-<div class="line"><a id="l00487" name="l00487"></a><span class="lineno"><a class="line" href="classCorrelator.html#a99330717382d04e3dcbde280efda826e">  487</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a99330717382d04e3dcbde280efda826e">get_x_axis</a>(<span class="keywordtype">double</span> **output, <span class="keywordtype">int</span> *n_output);</div>
-<div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span></div>
-<div class="line"><a id="l00495" name="l00495"></a><span class="lineno"><a class="line" href="classCorrelator.html#abb90ad0deed3b39ea78553f3938a867e">  495</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#abb90ad0deed3b39ea78553f3938a867e">get_corr_normalized</a>(<span class="keywordtype">double</span> **output, <span class="keywordtype">int</span> *n_output);</div>
-<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span></div>
-<div class="line"><a id="l00504" name="l00504"></a><span class="lineno"><a class="line" href="classCorrelator.html#a9d43ca6a6c3f24c4c6e4f66b14fed1c3">  504</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a9d43ca6a6c3f24c4c6e4f66b14fed1c3">get_corr</a>(<span class="keywordtype">double</span>** output, <span class="keywordtype">int</span>* n_output);</div>
-<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span></div>
-<div class="line"><a id="l00514" name="l00514"></a><span class="lineno"><a class="line" href="classCorrelator.html#a5ed562f28f104690743a9c053b4ca1a9">  514</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a5ed562f28f104690743a9c053b4ca1a9">run</a>();</div>
-<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span></div>
-<div class="line"><a id="l00530" name="l00530"></a><span class="lineno"><a class="line" href="classCorrelator.html#a669b8c23c4c65e7df0bc95a6d52ebc4a">  530</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a669b8c23c4c65e7df0bc95a6d52ebc4a">set_tttr</a>(</div>
-<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span>            std::shared_ptr&lt;TTTR&gt; tttr_1,</div>
-<div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>            std::shared_ptr&lt;TTTR&gt; tttr_2 = <span class="keyword">nullptr</span> ,</div>
-<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span>            <span class="keywordtype">bool</span> make_fine = <span class="keyword">false</span></div>
-<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>    );</div>
-<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span> </div>
-<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span>    std::pair&lt;std::shared_ptr&lt;TTTR&gt;, std::shared_ptr&lt;TTTR&gt;&gt; get_tttr();</div>
-<div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span></div>
-<div class="line"><a id="l00551" name="l00551"></a><span class="lineno"><a class="line" href="classCorrelator.html#af64cd8704160c799cd97c5e31675d2b2">  551</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#af64cd8704160c799cd97c5e31675d2b2">set_filter</a>(</div>
-<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span>            <span class="keyword">const</span> std::map&lt;<span class="keywordtype">short</span>, std::vector&lt;double&gt;&gt; &amp;filter,</div>
-<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span>            <span class="keyword">const</span> std::vector&lt;unsigned int&gt; &amp;micro_times_1,</div>
-<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span>            <span class="keyword">const</span> std::vector&lt;signed char&gt; &amp;routing_channels_1,</div>
-<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>            <span class="keyword">const</span> std::vector&lt;unsigned int&gt; &amp;micro_times_2,</div>
-<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>            <span class="keyword">const</span> std::vector&lt;signed char&gt; &amp;routing_channels_2</div>
-<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>    );</div>
-<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span></div>
-<div class="line"><a id="l00623" name="l00623"></a><span class="lineno"><a class="line" href="classCorrelator.html#a82ceb47a8259f88663bc455f65a93534">  623</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a82ceb47a8259f88663bc455f65a93534">species_matrix_correlation</a>(</div>
-<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>            <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *macro_times, <span class="keywordtype">int</span> n_photons,</div>
-<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> *weights, <span class="keywordtype">int</span> n_species, <span class="keywordtype">int</span> n_weights_per_species,</div>
-<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>            <span class="keywordtype">int</span> n_bins, <span class="keywordtype">int</span> n_casc, <span class="keyword">const</span> std::string &amp;method,</div>
-<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>            <span class="keywordtype">double</span> **out_x_axis, <span class="keywordtype">int</span> *out_n_lags,</div>
-<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>            <span class="keywordtype">double</span> **out_matrix, <span class="keywordtype">int</span> *out_n_pairs, <span class="keywordtype">int</span> *out_n_matrix_lags</div>
-<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>    );</div>
-<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span> </div>
-<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>};</div>
+<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span></div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno"><a class="line" href="classCorrelator.html#a99330717382d04e3dcbde280efda826e">  511</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a99330717382d04e3dcbde280efda826e">get_x_axis</a>(<span class="keywordtype">double</span> **output, <span class="keywordtype">int</span> *n_output);</div>
+<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span></div>
+<div class="line"><a id="l00525" name="l00525"></a><span class="lineno"><a class="line" href="classCorrelator.html#a031842f6c2c219c75f9b90356b701e63">  525</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a031842f6c2c219c75f9b90356b701e63">set_x_axis</a>(std::vector&lt;unsigned long long&gt; lags);</div>
+<div class="line"><a id="l00526" name="l00526"></a><span class="lineno">  526</span></div>
+<div class="line"><a id="l00533" name="l00533"></a><span class="lineno"><a class="line" href="classCorrelator.html#abb90ad0deed3b39ea78553f3938a867e">  533</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#abb90ad0deed3b39ea78553f3938a867e">get_corr_normalized</a>(<span class="keywordtype">double</span> **output, <span class="keywordtype">int</span> *n_output);</div>
+<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span></div>
+<div class="line"><a id="l00542" name="l00542"></a><span class="lineno"><a class="line" href="classCorrelator.html#a9d43ca6a6c3f24c4c6e4f66b14fed1c3">  542</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a9d43ca6a6c3f24c4c6e4f66b14fed1c3">get_corr</a>(<span class="keywordtype">double</span>** output, <span class="keywordtype">int</span>* n_output);</div>
+<div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span></div>
+<div class="line"><a id="l00552" name="l00552"></a><span class="lineno"><a class="line" href="classCorrelator.html#a5ed562f28f104690743a9c053b4ca1a9">  552</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a5ed562f28f104690743a9c053b4ca1a9">run</a>();</div>
+<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span></div>
+<div class="line"><a id="l00568" name="l00568"></a><span class="lineno"><a class="line" href="classCorrelator.html#a669b8c23c4c65e7df0bc95a6d52ebc4a">  568</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a669b8c23c4c65e7df0bc95a6d52ebc4a">set_tttr</a>(</div>
+<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>            std::shared_ptr&lt;TTTR&gt; tttr_1,</div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>            std::shared_ptr&lt;TTTR&gt; tttr_2 = <span class="keyword">nullptr</span> ,</div>
+<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>            <span class="keywordtype">bool</span> make_fine = <span class="keyword">false</span></div>
+<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>    );</div>
+<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span></div>
+<div class="line"><a id="l00581" name="l00581"></a><span class="lineno"><a class="line" href="classCorrelator.html#aed974ebc00d3ff66e05d5d4a52bde689">  581</a></span>    std::pair&lt;std::shared_ptr&lt;TTTR&gt;, std::shared_ptr&lt;TTTR&gt;&gt; <a class="code hl_function" href="classCorrelator.html#aed974ebc00d3ff66e05d5d4a52bde689">get_tttr</a>();</div>
+<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span></div>
+<div class="line"><a id="l00596" name="l00596"></a><span class="lineno"><a class="line" href="classCorrelator.html#af64cd8704160c799cd97c5e31675d2b2">  596</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#af64cd8704160c799cd97c5e31675d2b2">set_filter</a>(</div>
+<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span>            <span class="keyword">const</span> std::map&lt;<span class="keywordtype">short</span>, std::vector&lt;double&gt;&gt; &amp;filter,</div>
+<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>            <span class="keyword">const</span> std::vector&lt;unsigned int&gt; &amp;micro_times_1,</div>
+<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span>            <span class="keyword">const</span> std::vector&lt;signed char&gt; &amp;routing_channels_1,</div>
+<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>            <span class="keyword">const</span> std::vector&lt;unsigned int&gt; &amp;micro_times_2,</div>
+<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>            <span class="keyword">const</span> std::vector&lt;signed char&gt; &amp;routing_channels_2</div>
+<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>    );</div>
+<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span></div>
+<div class="line"><a id="l00668" name="l00668"></a><span class="lineno"><a class="line" href="classCorrelator.html#a82ceb47a8259f88663bc455f65a93534">  668</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelator.html#a82ceb47a8259f88663bc455f65a93534">species_matrix_correlation</a>(</div>
+<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span>            <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> *macro_times, <span class="keywordtype">int</span> n_photons,</div>
+<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> *weights, <span class="keywordtype">int</span> n_species, <span class="keywordtype">int</span> n_weights_per_species,</div>
+<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>            <span class="keywordtype">int</span> n_bins, <span class="keywordtype">int</span> n_casc, <span class="keyword">const</span> std::string &amp;method,</div>
+<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>            <span class="keywordtype">double</span> **out_x_axis, <span class="keywordtype">int</span> *out_n_lags,</div>
+<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>            <span class="keywordtype">double</span> **out_matrix, <span class="keywordtype">int</span> *out_n_pairs, <span class="keywordtype">int</span> *out_n_matrix_lags</div>
+<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>    );</div>
+<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span> </div>
+<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span>};</div>
 </div>
-<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span> </div>
-<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span><span class="preprocessor">#endif </span><span class="comment">//TTTRLIB_CORRELATOR_H</span></div>
+<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span> </div>
+<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span><span class="preprocessor">#endif </span><span class="comment">//TTTRLIB_CORRELATOR_H</span></div>
 <div class="ttc" id="aclassCorrelatorPhotonStream_html"><div class="ttname"><a href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a></div><div class="ttdoc">CorrelatorPhotonStream class gathers event times and weights.</div><div class="ttdef"><b>Definition</b> CorrelatorPhotonStream.h:21</div></div>
 <div class="ttc" id="aclassCorrelatorPhotonStream_html_a3b0ac89c1441779d57a654008a0eceba"><div class="ttname"><a href="classCorrelatorPhotonStream.html#a3b0ac89c1441779d57a654008a0eceba">CorrelatorPhotonStream::times</a></div><div class="ttdeci">std::vector&lt; unsigned long long &gt; times</div><div class="ttdoc">The array containing the time points of the first correlation channel.</div><div class="ttdef"><b>Definition</b> CorrelatorPhotonStream.h:57</div></div>
 <div class="ttc" id="aclassCorrelatorPhotonStream_html_a436387e76114984350480710ccb46410"><div class="ttname"><a href="classCorrelatorPhotonStream.html#a436387e76114984350480710ccb46410">CorrelatorPhotonStream::weights</a></div><div class="ttdeci">std::vector&lt; double &gt; weights</div><div class="ttdoc">The array containing the weights of the first correlation channel.</div><div class="ttdef"><b>Definition</b> CorrelatorPhotonStream.h:62</div></div>
-<div class="ttc" id="aclassCorrelator_html_a0cb7fe7dd2c7a64e2faeea51c22d6121"><div class="ttname"><a href="classCorrelator.html#a0cb7fe7dd2c7a64e2faeea51c22d6121">Correlator::get_macrotimes</a></div><div class="ttdeci">std::pair&lt; std::vector&lt; unsigned long long &gt;, std::vector&lt; unsigned long long &gt; &gt; get_macrotimes()</div><div class="ttdoc">Get event times of the first and second correlation channel.</div><div class="ttdef"><b>Definition</b> Correlator.h:427</div></div>
+<div class="ttc" id="aclassCorrelator_html_a031842f6c2c219c75f9b90356b701e63"><div class="ttname"><a href="classCorrelator.html#a031842f6c2c219c75f9b90356b701e63">Correlator::set_x_axis</a></div><div class="ttdeci">void set_x_axis(std::vector&lt; unsigned long long &gt; lags)</div><div class="ttdoc">Use lags of your own.</div></div>
+<div class="ttc" id="aclassCorrelator_html_a0cb7fe7dd2c7a64e2faeea51c22d6121"><div class="ttname"><a href="classCorrelator.html#a0cb7fe7dd2c7a64e2faeea51c22d6121">Correlator::get_macrotimes</a></div><div class="ttdeci">std::pair&lt; std::vector&lt; unsigned long long &gt;, std::vector&lt; unsigned long long &gt; &gt; get_macrotimes()</div><div class="ttdoc">Get event times of the first and second correlation channel.</div><div class="ttdef"><b>Definition</b> Correlator.h:451</div></div>
 <div class="ttc" id="aclassCorrelator_html_a1cae4cff6fb407e5af1828124b776e10"><div class="ttname"><a href="classCorrelator.html#a1cae4cff6fb407e5af1828124b776e10">Correlator::normalize_ccf_wahl</a></div><div class="ttdeci">static void normalize_ccf_wahl(double np1, uint64_t dt1, double np2, uint64_t dt2, std::vector&lt; unsigned long long &gt; &amp;x_axis, std::vector&lt; double &gt; &amp;corr, size_t n_bins)</div><div class="ttdoc">Normalize computed correlation.</div></div>
-<div class="ttc" id="aclassCorrelator_html_a2407cd0a2861b2d35698cbc617700b87"><div class="ttname"><a href="classCorrelator.html#a2407cd0a2861b2d35698cbc617700b87">Correlator::normalize_ccf_laurence</a></div><div class="ttdeci">static void normalize_ccf_laurence(CorrelatorPhotonStream &amp;p1, CorrelatorPhotonStream &amp;p2, std::vector&lt; unsigned long long &gt; &amp;x_axis, std::vector&lt; double &gt; &amp;corr, std::vector&lt; double &gt; &amp;corr_normalized)</div><div class="ttdoc">Normalize the correlation.</div></div>
+<div class="ttc" id="aclassCorrelator_html_a2407cd0a2861b2d35698cbc617700b87"><div class="ttname"><a href="classCorrelator.html#a2407cd0a2861b2d35698cbc617700b87">Correlator::normalize_ccf_laurence</a></div><div class="ttdeci">static void normalize_ccf_laurence(CorrelatorPhotonStream &amp;p1, CorrelatorPhotonStream &amp;p2, std::vector&lt; unsigned long long &gt; &amp;x_axis, std::vector&lt; double &gt; &amp;corr, std::vector&lt; double &gt; &amp;corr_normalized)</div><div class="ttdoc">Normalize the pair counts of ccf_laurence.</div></div>
 <div class="ttc" id="aclassCorrelator_html_a3b024b88c9c6aa24a7bdefcfed3fe443"><div class="ttname"><a href="classCorrelator.html#a3b024b88c9c6aa24a7bdefcfed3fe443">Correlator::dt</a></div><div class="ttdeci">uint64_t dt()</div><div class="ttdoc">Compute the time difference in macro time units between the first and the last event.</div></div>
-<div class="ttc" id="aclassCorrelator_html_a4402186d70fff88ed0ff1f6c3ad1d515"><div class="ttname"><a href="classCorrelator.html#a4402186d70fff88ed0ff1f6c3ad1d515">Correlator::get_weights</a></div><div class="ttdeci">std::pair&lt; std::vector&lt; double &gt;, std::vector&lt; double &gt; &gt; get_weights()</div><div class="ttdoc">Get weights used for correlation.</div><div class="ttdef"><b>Definition</b> Correlator.h:476</div></div>
-<div class="ttc" id="aclassCorrelator_html_a4fc6e2ee3f51e0d3b8e5d22fcb532935"><div class="ttname"><a href="classCorrelator.html#a4fc6e2ee3f51e0d3b8e5d22fcb532935">Correlator::get_correlation_method</a></div><div class="ttdeci">std::string get_correlation_method()</div><div class="ttdoc">Get the name of the used correlation method.</div><div class="ttdef"><b>Definition</b> Correlator.h:384</div></div>
+<div class="ttc" id="aclassCorrelator_html_a4402186d70fff88ed0ff1f6c3ad1d515"><div class="ttname"><a href="classCorrelator.html#a4402186d70fff88ed0ff1f6c3ad1d515">Correlator::get_weights</a></div><div class="ttdeci">std::pair&lt; std::vector&lt; double &gt;, std::vector&lt; double &gt; &gt; get_weights()</div><div class="ttdoc">Get weights used for correlation.</div><div class="ttdef"><b>Definition</b> Correlator.h:500</div></div>
+<div class="ttc" id="aclassCorrelator_html_a4fc6e2ee3f51e0d3b8e5d22fcb532935"><div class="ttname"><a href="classCorrelator.html#a4fc6e2ee3f51e0d3b8e5d22fcb532935">Correlator::get_correlation_method</a></div><div class="ttdeci">std::string get_correlation_method()</div><div class="ttdoc">Get the name of the used correlation method.</div><div class="ttdef"><b>Definition</b> Correlator.h:408</div></div>
 <div class="ttc" id="aclassCorrelator_html_a575833da69c049f790c5becb594e0419"><div class="ttname"><a href="classCorrelator.html#a575833da69c049f790c5becb594e0419">Correlator::ccf_laurence</a></div><div class="ttdeci">static void ccf_laurence(std::vector&lt; unsigned long long &gt; &amp;taus, std::vector&lt; double &gt; &amp;corr, CorrelatorPhotonStream &amp;p1, CorrelatorPhotonStream &amp;p2)</div><div class="ttdoc">Compute correlation on arbitray correlation axis.</div></div>
 <div class="ttc" id="aclassCorrelator_html_a57e67409c1784f6582d80ae72b642e5b"><div class="ttname"><a href="classCorrelator.html#a57e67409c1784f6582d80ae72b642e5b">Correlator::set_events</a></div><div class="ttdeci">void set_events(unsigned long long *t1, int n_t1, double *weight_ch1, int n_weights_ch1, unsigned long long *t2, int n_t2, double *weight_ch2, int n_weights_ch2)</div><div class="ttdoc">Set time events and weights for the first and second correlation channels.</div></div>
 <div class="ttc" id="aclassCorrelator_html_a58840b6eea96fecea1715b3015e7231d"><div class="ttname"><a href="classCorrelator.html#a58840b6eea96fecea1715b3015e7231d">Correlator::Correlator</a></div><div class="ttdeci">Correlator(std::shared_ptr&lt; TTTR &gt; tttr=nullptr, std::string method=&quot;wahl&quot;, int n_bins=17, int n_casc=25, bool make_fine=false)</div><div class="ttdoc">Correlator Constructor.</div></div>
-<div class="ttc" id="aclassCorrelator_html_a5de3bf72efdd89ab6c65f264b673f7e4"><div class="ttname"><a href="classCorrelator.html#a5de3bf72efdd89ab6c65f264b673f7e4">Correlator::set_n_bins</a></div><div class="ttdeci">void set_n_bins(int v)</div><div class="ttdoc">Set the number of equally spaced correlation channels per block.</div><div class="ttdef"><b>Definition</b> Correlator.h:301</div></div>
+<div class="ttc" id="aclassCorrelator_html_a5de3bf72efdd89ab6c65f264b673f7e4"><div class="ttname"><a href="classCorrelator.html#a5de3bf72efdd89ab6c65f264b673f7e4">Correlator::set_n_bins</a></div><div class="ttdeci">void set_n_bins(int v)</div><div class="ttdoc">Set the number of equally spaced correlation channels per block.</div><div class="ttdef"><b>Definition</b> Correlator.h:320</div></div>
 <div class="ttc" id="aclassCorrelator_html_a5ed562f28f104690743a9c053b4ca1a9"><div class="ttname"><a href="classCorrelator.html#a5ed562f28f104690743a9c053b4ca1a9">Correlator::run</a></div><div class="ttdeci">void run()</div><div class="ttdoc">compute the correlation</div></div>
 <div class="ttc" id="aclassCorrelator_html_a6245266e3c515410217e403878e96ead"><div class="ttname"><a href="classCorrelator.html#a6245266e3c515410217e403878e96ead">Correlator::set_microtimes</a></div><div class="ttdeci">void set_microtimes(unsigned short *tac_1, int n_tac_1, unsigned short *tac_2, int n_tac_2, unsigned int number_of_microtime_channels)</div><div class="ttdoc">Add microtime information to the event stream.</div></div>
 <div class="ttc" id="aclassCorrelator_html_a669b8c23c4c65e7df0bc95a6d52ebc4a"><div class="ttname"><a href="classCorrelator.html#a669b8c23c4c65e7df0bc95a6d52ebc4a">Correlator::set_tttr</a></div><div class="ttdeci">void set_tttr(std::shared_ptr&lt; TTTR &gt; tttr_1, std::shared_ptr&lt; TTTR &gt; tttr_2=nullptr, bool make_fine=false)</div><div class="ttdoc">Sets the time and the weights using TTTR objects.</div></div>
 <div class="ttc" id="aclassCorrelator_html_a7636445a31c1a987cc59d5c7af067a70"><div class="ttname"><a href="classCorrelator.html#a7636445a31c1a987cc59d5c7af067a70">Correlator::set_macrotimes</a></div><div class="ttdeci">void set_macrotimes(unsigned long long *t1, int n_t1, unsigned long long *t2, int n_t2)</div><div class="ttdoc">Add macrotimes information to the event stream.</div></div>
 <div class="ttc" id="aclassCorrelator_html_a7e8939c1357db2e5613f3ed33ecd75dd"><div class="ttname"><a href="classCorrelator.html#a7e8939c1357db2e5613f3ed33ecd75dd">Correlator::set_weights</a></div><div class="ttdeci">void set_weights(double *weight_ch1, int n_weights_ch1, double *weight_ch2, int n_weights_ch2)</div><div class="ttdoc">Set weights used for correlation.</div></div>
 <div class="ttc" id="aclassCorrelator_html_a82ceb47a8259f88663bc455f65a93534"><div class="ttname"><a href="classCorrelator.html#a82ceb47a8259f88663bc455f65a93534">Correlator::species_matrix_correlation</a></div><div class="ttdeci">static void species_matrix_correlation(const unsigned long long *macro_times, int n_photons, const double *weights, int n_species, int n_weights_per_species, int n_bins, int n_casc, const std::string &amp;method, double **out_x_axis, int *out_n_lags, double **out_matrix, int *out_n_pairs, int *out_n_matrix_lags)</div><div class="ttdoc">Correlate a whole species weight matrix in ONE pass over the photon stream (the batched form of filte...</div></div>
-<div class="ttc" id="aclassCorrelator_html_a85e17b732dd340f2c36b933df92ee032"><div class="ttname"><a href="classCorrelator.html#a85e17b732dd340f2c36b933df92ee032">Correlator::get_n_bins</a></div><div class="ttdeci">unsigned int get_n_bins() const</div><div class="ttdoc">Get the number of equally spaced correlation channels per block.</div><div class="ttdef"><b>Definition</b> Correlator.h:313</div></div>
+<div class="ttc" id="aclassCorrelator_html_a855c15bc2925b6589d8b004f677b93ed"><div class="ttname"><a href="classCorrelator.html#a855c15bc2925b6589d8b004f677b93ed">Correlator::joined_correlation_method_names</a></div><div class="ttdeci">static std::string joined_correlation_method_names()</div><div class="ttdoc">Gives the names of all correlation methods as one text.</div></div>
+<div class="ttc" id="aclassCorrelator_html_a85e17b732dd340f2c36b933df92ee032"><div class="ttname"><a href="classCorrelator.html#a85e17b732dd340f2c36b933df92ee032">Correlator::get_n_bins</a></div><div class="ttdeci">unsigned int get_n_bins() const</div><div class="ttdoc">Get the number of equally spaced correlation channels per block.</div><div class="ttdef"><b>Definition</b> Correlator.h:332</div></div>
 <div class="ttc" id="aclassCorrelator_html_a8d884de0c4aac82080b425f118d06c8f"><div class="ttname"><a href="classCorrelator.html#a8d884de0c4aac82080b425f118d06c8f">Correlator::normalize</a></div><div class="ttdeci">static void normalize(Correlator *correlator, CorrelatorCurve &amp;curve)</div><div class="ttdoc">Normalize the correlation curve.</div></div>
-<div class="ttc" id="aclassCorrelator_html_a8e96a0c2d5235e912965632b280da01b"><div class="ttname"><a href="classCorrelator.html#a8e96a0c2d5235e912965632b280da01b">Correlator::set_n_casc</a></div><div class="ttdeci">void set_n_casc(int n_casc)</div><div class="ttdoc">Set the number of cascades (blocks) of the correlation curve.</div><div class="ttdef"><b>Definition</b> Correlator.h:263</div></div>
+<div class="ttc" id="aclassCorrelator_html_a8e96a0c2d5235e912965632b280da01b"><div class="ttname"><a href="classCorrelator.html#a8e96a0c2d5235e912965632b280da01b">Correlator::set_n_casc</a></div><div class="ttdeci">void set_n_casc(int n_casc)</div><div class="ttdoc">Set the number of cascades (blocks) of the correlation curve.</div><div class="ttdef"><b>Definition</b> Correlator.h:282</div></div>
 <div class="ttc" id="aclassCorrelator_html_a99330717382d04e3dcbde280efda826e"><div class="ttname"><a href="classCorrelator.html#a99330717382d04e3dcbde280efda826e">Correlator::get_x_axis</a></div><div class="ttdeci">void get_x_axis(double **output, int *n_output)</div><div class="ttdoc">Get correlation bins (axis).</div></div>
 <div class="ttc" id="aclassCorrelator_html_a9d43ca6a6c3f24c4c6e4f66b14fed1c3"><div class="ttname"><a href="classCorrelator.html#a9d43ca6a6c3f24c4c6e4f66b14fed1c3">Correlator::get_corr</a></div><div class="ttdeci">void get_corr(double **output, int *n_output)</div><div class="ttdoc">Get the (unnormalized) correlation.</div></div>
 <div class="ttc" id="aclassCorrelator_html_aa520d03f839ecd97c029deb96c00ca9f"><div class="ttname"><a href="classCorrelator.html#aa520d03f839ecd97c029deb96c00ca9f">Correlator::has_correlation_method</a></div><div class="ttdeci">static bool has_correlation_method(const std::string &amp;name)</div><div class="ttdoc">Whether name is a built-in or plugin method.</div></div>
 <div class="ttc" id="aclassCorrelator_html_ab7c703e680ff897a3cd97d937d974482"><div class="ttname"><a href="classCorrelator.html#ab7c703e680ff897a3cd97d937d974482">Correlator::normalize_ccf_felekyan</a></div><div class="ttdeci">static void normalize_ccf_felekyan(std::vector&lt; unsigned long long &gt; &amp;x_axis, std::vector&lt; double &gt; &amp;corr, std::vector&lt; unsigned long long &gt; &amp;x_axis_normalized, std::vector&lt; double &gt; &amp;corr_normalized, double cr1, double cr2, unsigned int n_bins, unsigned int n_casc, unsigned long long maximum_macro_time)</div><div class="ttdoc">Divide the coincidences by the count rates and the overlap time.</div></div>
 <div class="ttc" id="aclassCorrelator_html_abb90ad0deed3b39ea78553f3938a867e"><div class="ttname"><a href="classCorrelator.html#abb90ad0deed3b39ea78553f3938a867e">Correlator::get_corr_normalized</a></div><div class="ttdeci">void get_corr_normalized(double **output, int *n_output)</div><div class="ttdoc">Get the normalized correlation.</div></div>
-<div class="ttc" id="aclassCorrelator_html_ac5bb039ce2c515b1231e327d0ab7c084"><div class="ttname"><a href="classCorrelator.html#ac5bb039ce2c515b1231e327d0ab7c084">Correlator::get_curve</a></div><div class="ttdeci">CorrelatorCurve * get_curve()</div><div class="ttdoc">Get the correlation curve.</div><div class="ttdef"><b>Definition</b> Correlator.h:276</div></div>
-<div class="ttc" id="aclassCorrelator_html_ac5f0ef93fe28aaed09de9ba460d02866"><div class="ttname"><a href="classCorrelator.html#ac5f0ef93fe28aaed09de9ba460d02866">Correlator::set_correlation_method</a></div><div class="ttdeci">void set_correlation_method(std::string cm)</div><div class="ttdoc">Set the correlation method.</div><div class="ttdef"><b>Definition</b> Correlator.h:333</div></div>
+<div class="ttc" id="aclassCorrelator_html_ac5bb039ce2c515b1231e327d0ab7c084"><div class="ttname"><a href="classCorrelator.html#ac5bb039ce2c515b1231e327d0ab7c084">Correlator::get_curve</a></div><div class="ttdeci">CorrelatorCurve * get_curve()</div><div class="ttdoc">Get the correlation curve.</div><div class="ttdef"><b>Definition</b> Correlator.h:295</div></div>
+<div class="ttc" id="aclassCorrelator_html_ac5f0ef93fe28aaed09de9ba460d02866"><div class="ttname"><a href="classCorrelator.html#ac5f0ef93fe28aaed09de9ba460d02866">Correlator::set_correlation_method</a></div><div class="ttdeci">void set_correlation_method(std::string cm)</div><div class="ttdoc">Set the correlation method.</div><div class="ttdef"><b>Definition</b> Correlator.h:352</div></div>
 <div class="ttc" id="aclassCorrelator_html_acd863fc87e344fbc8031d07e8cde6df5"><div class="ttname"><a href="classCorrelator.html#acd863fc87e344fbc8031d07e8cde6df5">Correlator::ccf_wahl</a></div><div class="ttdeci">static void ccf_wahl(size_t n_casc, size_t n_bins, std::vector&lt; unsigned long long &gt; &amp;taus, std::vector&lt; double &gt; &amp;corr, CorrelatorPhotonStream &amp;p1, CorrelatorPhotonStream &amp;p2)</div><div class="ttdoc">Calculates the cross-correlation between two event streams.</div></div>
 <div class="ttc" id="aclassCorrelator_html_acea184e8018ed5d28ae7ff75129f705d"><div class="ttname"><a href="classCorrelator.html#acea184e8018ed5d28ae7ff75129f705d">Correlator::correlation_method_names</a></div><div class="ttdeci">static std::vector&lt; std::string &gt; correlation_method_names()</div></div>
-<div class="ttc" id="aclassCorrelator_html_ad2e3f58bd2fda3338fd836b152019cac"><div class="ttname"><a href="classCorrelator.html#ad2e3f58bd2fda3338fd836b152019cac">Correlator::get_n_casc</a></div><div class="ttdeci">unsigned int get_n_casc()</div><div class="ttdoc">Get the number of correlation blocks.</div><div class="ttdef"><b>Definition</b> Correlator.h:289</div></div>
+<div class="ttc" id="aclassCorrelator_html_ad2e3f58bd2fda3338fd836b152019cac"><div class="ttname"><a href="classCorrelator.html#ad2e3f58bd2fda3338fd836b152019cac">Correlator::get_n_casc</a></div><div class="ttdeci">unsigned int get_n_casc()</div><div class="ttdoc">Get the number of correlation blocks.</div><div class="ttdef"><b>Definition</b> Correlator.h:308</div></div>
 <div class="ttc" id="aclassCorrelator_html_ad57b73c25493105053a73b37cedbfd56"><div class="ttname"><a href="classCorrelator.html#ad57b73c25493105053a73b37cedbfd56">Correlator::correlation_methods</a></div><div class="ttdeci">static std::map&lt; std::string, CorrelationMethod &gt; &amp; correlation_methods()</div><div class="ttdoc">The registered methods by name (built-ins installed on first use).</div></div>
 <div class="ttc" id="aclassCorrelator_html_ae3e6a0811c7bd395a1dbd093ce8e0188"><div class="ttname"><a href="classCorrelator.html#ae3e6a0811c7bd395a1dbd093ce8e0188">Correlator::register_correlation_method</a></div><div class="ttdeci">static void register_correlation_method(const std::string &amp;name, CorrelationMethod method)</div><div class="ttdoc">Add or replace a method. Not thread-safe against concurrent run().</div></div>
+<div class="ttc" id="aclassCorrelator_html_aed974ebc00d3ff66e05d5d4a52bde689"><div class="ttname"><a href="classCorrelator.html#aed974ebc00d3ff66e05d5d4a52bde689">Correlator::get_tttr</a></div><div class="ttdeci">std::pair&lt; std::shared_ptr&lt; TTTR &gt;, std::shared_ptr&lt; TTTR &gt; &gt; get_tttr()</div><div class="ttdoc">Gives the two TTTR objects that are correlated (in Python also correlator.tttr).</div></div>
 <div class="ttc" id="aclassCorrelator_html_af5024f68511c1bc5a247094b72118cd1"><div class="ttname"><a href="classCorrelator.html#af5024f68511c1bc5a247094b72118cd1">Correlator::ccf_felekyan</a></div><div class="ttdeci">static void ccf_felekyan(const unsigned long long *t1, const unsigned long long *t2, const double *weights1, const double *weights2, unsigned int nc, unsigned int nb, unsigned int np1, unsigned int np2, const unsigned long long *xdat, double *corrl)</div></div>
 <div class="ttc" id="aclassCorrelator_html_af64cd8704160c799cd97c5e31675d2b2"><div class="ttname"><a href="classCorrelator.html#af64cd8704160c799cd97c5e31675d2b2">Correlator::set_filter</a></div><div class="ttdeci">void set_filter(const std::map&lt; short, std::vector&lt; double &gt; &gt; &amp;filter, const std::vector&lt; unsigned int &gt; &amp;micro_times_1, const std::vector&lt; signed char &gt; &amp;routing_channels_1, const std::vector&lt; unsigned int &gt; &amp;micro_times_2, const std::vector&lt; signed char &gt; &amp;routing_channels_2)</div><div class="ttdoc">Update weights based on a filter map and event information.</div></div>
 <div class="ttc" id="anamespacetttrlib_html"><div class="ttname"><a href="namespacetttrlib.html">tttrlib</a></div><div class="ttdoc">Continuous-time Markov kinetics, without a photon in sight.</div><div class="ttdef"><b>Definition</b> cli_progress.h:34</div></div>
 <div class="ttc" id="anamespacetttrlib_html_a1adf011e1fce8318dfbffaa42b948391"><div class="ttname"><a href="namespacetttrlib.html#a1adf011e1fce8318dfbffaa42b948391">tttrlib::register_fcs_descriptors</a></div><div class="ttdeci">void register_fcs_descriptors()</div></div>
-<div class="ttc" id="astructCorrelator_1_1CorrelationMethod_html"><div class="ttname"><a href="structCorrelator_1_1CorrelationMethod.html">Correlator::CorrelationMethod</a></div><div class="ttdoc">One correlation method: the kernel that fills curve.correlation from the two photon streams,...</div><div class="ttdef"><b>Definition</b> Correlator.h:361</div></div>
+<div class="ttc" id="astructCorrelator_1_1CorrelationMethod_html"><div class="ttname"><a href="structCorrelator_1_1CorrelationMethod.html">Correlator::CorrelationMethod</a></div><div class="ttdoc">One correlation method: the kernel that fills curve.correlation from the two photon streams,...</div><div class="ttdef"><b>Definition</b> Correlator.h:380</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

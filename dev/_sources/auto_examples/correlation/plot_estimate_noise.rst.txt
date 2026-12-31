@@ -63,6 +63,12 @@ on the macro time calibration.
     data = tttrlib.TTTR(str(DATA_ROOT / 'pq/ptu/pq_ptu_hh_t2.ptu'))
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 43-45
 
 Here, we manually compute the calibration. This may not be
@@ -73,6 +79,12 @@ necessary in many cases.
 .. code-block:: Python
 
     time_calibration = data.header.tag('MeasDesc_GlobalResolution')['value']
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 48-49
@@ -87,19 +99,26 @@ Next, we split the TTTR data into n_chunks subsets of equal size.
     n_ph = int(len(data) / n_chunks)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 53-56
 
 Before correlating the data, we define the number of bins and the number
 of coarsening steps for the multi-tau correlation algorithm and create
 a new correlator instance.
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-78
+.. GENERATED FROM PYTHON SOURCE LINES 56-79
 
 .. code-block:: Python
 
     print("Used routing channels:", data.used_routing_channels)
-    ch1 = [0]
-    ch2 = [2]
+    # The file has photons of the detectors 1 and 3.
+    ch1 = [1]
+    ch2 = [3]
     corr_settings = {
         "n_bins": 5,
         "n_casc": 30
@@ -108,7 +127,7 @@ a new correlator instance.
 
     # use start-stop to create new TTTR objects that are correlated
     correlations = list()
-    for i in range(0, len(data), n_ph):
+    for i in range(0, n_chunks * n_ph, n_ph):
         tttr_slice = data[i: i + n_ph]
         tttr_ch1 = tttr_slice[tttr_slice.get_selection_by_channel(ch1)]
         tttr_ch2 = tttr_slice[tttr_slice.get_selection_by_channel(ch2)]
@@ -120,13 +139,24 @@ a new correlator instance.
     correlations = np.array(correlations)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-82
 
-Finally,
-Plot the all correlations
-plot the unsliced correlation
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-107
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Used routing channels: [1 3]
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 80-82
+
+Finally, we plot the correlation of all photons, and those of the parts with
+their mean and standard deviation.
+
+.. GENERATED FROM PYTHON SOURCE LINES 82-108
 
 .. code-block:: Python
 
@@ -139,14 +169,15 @@ plot the unsliced correlation
     means = correlations.mean(axis=0)
     stds = correlations.std(axis=0)
     x_axis = correlator.x_axis
+    shown = x_axis > 1e-8  # shorter times show the dead time and noise
     fig, ax = plt.subplots(nrows=1, ncols=2, sharey=True, sharex=True)
-    ax[0].semilogx(x_axis, correlator.correlation, label="All photons", color="green")
-    ax[0].semilogx(x_axis, means, label="Mean", color="blue")
-    ax[0].fill_between(x_axis, means-stds, means+stds, alpha=.5)
+    ax[0].semilogx(x_axis[shown], correlator.correlation[shown], label="All photons", color="green")
+    ax[0].semilogx(x_axis[shown], means[shown], label="Mean", color="blue")
+    ax[0].fill_between(x_axis[shown], (means - stds)[shown], (means + stds)[shown], alpha=.5)
     ax[0].set_title('Correlation all data')
     ax[1].set_title('Correlation of slices')
     for y in correlations:
-        ax[1].semilogx(x_axis, y)
+        ax[1].semilogx(x_axis[shown], y[shown])
     ax[0].set_ylim([0.9, 3.5])
     ax[0].set_xlabel(r'corr. time (s) ')
     ax[1].set_xlabel(r'corr. time (s) ')
@@ -156,10 +187,26 @@ plot the unsliced correlation
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 108-110
+
+
+.. image-sg:: /auto_examples/correlation/images/sphx_glr_plot_estimate_noise_001.png
+   :alt: Correlation all data, Correlation of slices
+   :srcset: /auto_examples/correlation/images/sphx_glr_plot_estimate_noise_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 109-111
 
 The standard deviation computed over multiple correlation curves can be
 used as an estimate for the noise.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 2.973 seconds)
 
 
 .. _sphx_glr_download_auto_examples_correlation_plot_estimate_noise.py:

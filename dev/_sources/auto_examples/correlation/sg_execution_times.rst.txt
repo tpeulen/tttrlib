@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.000** total execution time for 13 files **from auto_examples/correlation**:
+**05:32.213** total execution time for 13 files **from auto_examples/correlation**:
 
 .. container::
 
@@ -32,42 +32,42 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_auto_examples_correlation_plot_confocor3_two_ch_correlation.py` (``plot_confocor3_two_ch_correlation.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_correlation_plot_confocor3_two_ch_correlation_merge.py` (``plot_confocor3_two_ch_correlation_merge.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_correlation_plot_correlation_cr_filter.py` (``plot_correlation_cr_filter.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_correlation_plot_estimate_noise.py` (``plot_estimate_noise.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_correlation_plot_fdc_2d.py` (``plot_fdc_2d.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_correlation_plot_fdc_2d_dynamics_resolution.py` (``plot_fdc_2d_dynamics_resolution.py``)
-     - 00:00.000
-     - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_fdc_2d_microsecond_fret.py` (``plot_fdc_2d_microsecond_fret.py``)
-     - 00:00.000
+     - 01:56.452
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_fdc_2d_microsecond_fret_diffusion.py` (``plot_fdc_2d_microsecond_fret_diffusion.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_correlation_plot_full_correlation.py` (``plot_full_correlation.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_correlation_plot_gated_correlation.py` (``plot_gated_correlation.py``)
-     - 00:00.000
+     - 01:51.171
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_lifetime_fcs.py` (``plot_lifetime_fcs.py``)
-     - 00:00.000
+     - 00:51.649
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_correlation_plot_normal_correlation.py` (``plot_normal_correlation.py``)
-     - 00:00.000
+   * - :ref:`sphx_glr_auto_examples_correlation_plot_fdc_2d_dynamics_resolution.py` (``plot_fdc_2d_dynamics_resolution.py``)
+     - 00:29.472
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_correlation_plot_confocor3_two_ch_correlation_merge.py` (``plot_confocor3_two_ch_correlation_merge.py``)
+     - 00:09.259
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_correlation_plot_confocor3_two_ch_correlation.py` (``plot_confocor3_two_ch_correlation.py``)
+     - 00:05.810
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_correlation_plot_estimate_noise.py` (``plot_estimate_noise.py``)
+     - 00:02.973
      - 0.0
    * - :ref:`sphx_glr_auto_examples_correlation_plot_sliced_correlation.py` (``plot_sliced_correlation.py``)
-     - 00:00.000
+     - 00:02.269
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_correlation_plot_fdc_2d.py` (``plot_fdc_2d.py``)
+     - 00:01.695
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_correlation_plot_correlation_cr_filter.py` (``plot_correlation_cr_filter.py``)
+     - 00:00.570
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_correlation_plot_gated_correlation.py` (``plot_gated_correlation.py``)
+     - 00:00.381
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_correlation_plot_full_correlation.py` (``plot_full_correlation.py``)
+     - 00:00.330
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_correlation_plot_normal_correlation.py` (``plot_normal_correlation.py``)
+     - 00:00.181
      - 0.0

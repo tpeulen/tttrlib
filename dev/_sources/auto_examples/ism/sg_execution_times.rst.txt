@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.000** total execution time for 6 files **from auto_examples/ism**:
+**00:13.721** total execution time for 5 files **from auto_examples/ism**:
 
 .. container::
 
@@ -32,21 +32,18 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_auto_examples_ism_ism_reconstruction.py` (``ism_reconstruction.py``)
-     - 00:00.000
+   * - :ref:`sphx_glr_auto_examples_ism_plot_line_pattern_ism_simulation.py` (``plot_line_pattern_ism_simulation.py``)
+     - 00:05.607
      - 0.0
    * - :ref:`sphx_glr_auto_examples_ism_plot_ism_esrrf_comparison.py` (``plot_ism_esrrf_comparison.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_ism_plot_line_pattern_ism_simulation.py` (``plot_line_pattern_ism_simulation.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_ism_plot_s2ism_sectioning.py` (``plot_s2ism_sectioning.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_ism_plot_sofism_simulation.py` (``plot_sofism_simulation.py``)
-     - 00:00.000
+     - 00:04.410
      - 0.0
    * - :ref:`sphx_glr_auto_examples_ism_plot_tubulin_ism_simulation.py` (``plot_tubulin_ism_simulation.py``)
-     - 00:00.000
+     - 00:02.672
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_ism_plot_sofism_simulation.py` (``plot_sofism_simulation.py``)
+     - 00:00.736
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_ism_plot_s2ism_sectioning.py` (``plot_s2ism_sectioning.py``)
+     - 00:00.296
      - 0.0

@@ -140,8 +140,8 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>get_used_memory</b>
 <tr class="memdesc:af80300e1fdd7ba618dbb33853c832a22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deallocates memory used for storing time-tagged records.  <br /></td></tr>
 <tr class="memitem:a9180e849936419d7daa5ad15d4a93d64" id="r_a9180e849936419d7daa5ad15d4a93d64"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9180e849936419d7daa5ad15d4a93d64">read_hdf_file</a> (const char *fn)</td></tr>
 <tr class="memdesc:a9180e849936419d7daa5ad15d4a93d64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the essential content from a Photon HDF file.  <br /></td></tr>
-<tr class="memitem:a91f5c48afb364f33a07bccaa10d1a390" id="r_a91f5c48afb364f33a07bccaa10d1a390"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91f5c48afb364f33a07bccaa10d1a390">read_sm_file</a> (const char *fn)</td></tr>
-<tr class="memdesc:a91f5c48afb364f33a07bccaa10d1a390"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the essential content from a SM file.  <br /></td></tr>
+<tr class="memitem:a83db87af9c56267e0b886b4c2aa89ffa" id="r_a83db87af9c56267e0b886b4c2aa89ffa"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83db87af9c56267e0b886b4c2aa89ffa">read_sm_file</a> (const char *fn, std::uint64_t base=0, std::uint64_t bytes=0)</td></tr>
+<tr class="memdesc:a83db87af9c56267e0b886b4c2aa89ffa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the essential content from a SM file.  <br /></td></tr>
 <tr class="memitem:a25009037504578da7e3a68160227df3b" id="r_a25009037504578da7e3a68160227df3b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25009037504578da7e3a68160227df3b">read_ps_file</a> (const char *fn)</td></tr>
 <tr class="memdesc:a25009037504578da7e3a68160227df3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a Photonscore LINCam ".photons" (D7) file into a flat photon stream.  <br /></td></tr>
 <tr class="memitem:a9e5825ea967c766987bdbfce78c048c8" id="r_a9e5825ea967c766987bdbfce78c048c8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e5825ea967c766987bdbfce78c048c8">read_ttr_file</a> (const char *fn)</td></tr>
@@ -201,18 +201,18 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>get_used_memory</b>
 <tr class="memitem:a67fdacd5578887c23fbcf2144eda7a64" id="r_a67fdacd5578887c23fbcf2144eda7a64"><td class="memItemLeft" align="right" valign="top">std::vector&lt; long long &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67fdacd5578887c23fbcf2144eda7a64">burst_search</a> (int L, int m, double T, const std::string &amp;mode=&quot;sliding_window&quot;, double alpha=0.05, double beta=0.05)</td></tr>
 <tr class="memitem:ae11545c4652f8974118fbd7d5beb9c1b" id="r_ae11545c4652f8974118fbd7d5beb9c1b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; long long &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae11545c4652f8974118fbd7d5beb9c1b">burst_search_sliding_window</a> (int L=20, int m=10, double T=5e-4)</td></tr>
 <tr class="memitem:ac29a9b8715a1bbea8a41b57d456f9611" id="r_ac29a9b8715a1bbea8a41b57d456f9611"><td class="memItemLeft" align="right" valign="top">std::vector&lt; long long &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac29a9b8715a1bbea8a41b57d456f9611">burst_search_lee</a> (int L=60, int m=30, double threshold=1e-4, double s0=1e-2, int plus_minus=7)</td></tr>
-<tr class="memitem:a4fc2d4868f23d53d8c5cf2366250b87b" id="r_a4fc2d4868f23d53d8c5cf2366250b87b"><td class="memItemLeft" align="right" valign="top"><a id="a4fc2d4868f23d53d8c5cf2366250b87b" name="a4fc2d4868f23d53d8c5cf2366250b87b"></a>
-std::vector&lt; long long &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>burst_search_cusum_sprt</b> (int min_photons=20, double background_cps=0.0, double signal_to_background_ratio=4.0, double alpha=0.05, double beta=0.05)</td></tr>
+<tr class="memitem:a4fc2d4868f23d53d8c5cf2366250b87b" id="r_a4fc2d4868f23d53d8c5cf2366250b87b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; long long &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4fc2d4868f23d53d8c5cf2366250b87b">burst_search_cusum_sprt</a> (int min_photons=20, double background_cps=0.0, double signal_to_background_ratio=4.0, double alpha=0.05, double beta=0.05)</td></tr>
+<tr class="memdesc:a4fc2d4868f23d53d8c5cf2366250b87b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds bursts with a cumulative sum test (CUSUM) and a sequential probability ratio test (SPRT).  <br /></td></tr>
 <tr class="memitem:ad953f172eb7a51c764b9428b923eff6f" id="r_ad953f172eb7a51c764b9428b923eff6f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; long long &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad953f172eb7a51c764b9428b923eff6f">burst_search_kalman</a> (int L=20, double dt=1e-4, double q=100.0, double r_scale=0.1, double z_thresh=3.0, int min_len=2, int merge_gap=5, bool per_channel=true, int warmup_bins=0)</td></tr>
 <tr class="memitem:aeb82f1479cf31c9b34bb079a5b1bde5e" id="r_aeb82f1479cf31c9b34bb079a5b1bde5e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; long long &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb82f1479cf31c9b34bb079a5b1bde5e">burst_search_bocpd</a> (int L=20, double dt=1e-3, double prior_count=1.0, double prior_duration=1.0, double changepoint_prob=0.1, int max_run=256, bool per_channel=true)</td></tr>
 <tr class="memitem:a75ae0453d369471b9392cbf729c56d07" id="r_a75ae0453d369471b9392cbf729c56d07"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75ae0453d369471b9392cbf729c56d07">burst_confidence</a> (const std::vector&lt; long long &gt; &amp;bursts, double background_window=0.05, int significance_mode=2)</td></tr>
 <tr class="memitem:a1490f21d438729f20bc8cea55bbd5a4c" id="r_a1490f21d438729f20bc8cea55bbd5a4c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; long long &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1490f21d438729f20bc8cea55bbd5a4c">burst_search_plugin</a> (const std::string &amp;name, const std::string &amp;parameters_json=&quot;&quot;)</td></tr>
 <tr class="memdesc:a1490f21d438729f20bc8cea55bbd5a4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run a burst search a plugin provided.  <br /></td></tr>
-<tr class="memitem:a4c778bb7f5b116e78832a407f10fec43" id="r_a4c778bb7f5b116e78832a407f10fec43"><td class="memItemLeft" align="right" valign="top"><a id="a4c778bb7f5b116e78832a407f10fec43" name="a4c778bb7f5b116e78832a407f10fec43"></a>
-std::vector&lt; long long &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>burst_search_maxtree</b> (int L=20, int m=10, double delta=0.15, double max_variation=0.5, double background_window=0.05, double min_contrast=2.0, double min_duration=0.0, double max_duration=0.0, int n_levels=1024, double min_significance=4.0, int significance_mode=0, double max_false_alarm_rate=0.0, double background_off_ratio=0.0)</td></tr>
+<tr class="memitem:a4c778bb7f5b116e78832a407f10fec43" id="r_a4c778bb7f5b116e78832a407f10fec43"><td class="memItemLeft" align="right" valign="top">std::vector&lt; long long &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c778bb7f5b116e78832a407f10fec43">burst_search_maxtree</a> (int L=20, int m=10, double delta=0.15, double max_variation=0.5, double background_window=0.05, double min_contrast=2.0, double min_duration=0.0, double max_duration=0.0, int n_levels=1024, double min_significance=4.0, int significance_mode=0, double max_false_alarm_rate=0.0, double background_off_ratio=0.0)</td></tr>
+<tr class="memdesc:a4c778bb7f5b116e78832a407f10fec43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds bursts without a count rate threshold, from the tree of all count rate levels (max-tree).  <br /></td></tr>
 <tr class="memitem:acb707465b02ce1ec1d32da991bea1198" id="r_acb707465b02ce1ec1d32da991bea1198"><td class="memItemLeft" align="right" valign="top">std::vector&lt; long long &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb707465b02ce1ec1d32da991bea1198">burst_search_bayesian_blocks</a> (int L=20, int m=10, double p0=0.005, double trigger_contrast=2.5, long long pad_photons=64, long long max_region_photons=4096, double min_significance=4.0, double max_false_alarm_rate=0.0, int significance_mode=2, int trials_model=0)</td></tr>
-<tr class="memitem:ac13afb004e614a948a00ec24011bb225" id="r_ac13afb004e614a948a00ec24011bb225"><td class="memItemLeft" align="right" valign="top"><a id="ac13afb004e614a948a00ec24011bb225" name="ac13afb004e614a948a00ec24011bb225"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>merge</b> (const <a class="el" href="classTTTR.html">TTTR</a> &amp;other, unsigned long long offset_macro_time, int channel_offset, int strategy=0)</td></tr>
+<tr class="memitem:ac13afb004e614a948a00ec24011bb225" id="r_ac13afb004e614a948a00ec24011bb225"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac13afb004e614a948a00ec24011bb225">merge</a> (const <a class="el" href="classTTTR.html">TTTR</a> &amp;other, unsigned long long offset_macro_time, int channel_offset, int strategy=0)</td></tr>
+<tr class="memdesc:ac13afb004e614a948a00ec24011bb225"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the events of another <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object to this one.  <br /></td></tr>
 <tr class="memitem:a9ef5ac82bf7555952597de3df34b77a6" id="r_a9ef5ac82bf7555952597de3df34b77a6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ef5ac82bf7555952597de3df34b77a6">get_used_routing_channels</a> (signed char **output, int *n_output)</td></tr>
 <tr class="memdesc:a9ef5ac82bf7555952597de3df34b77a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the used routing channel numbers from the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data.  <br /></td></tr>
 <tr class="memitem:ae793ebb3cb759e7f88fd9f321f4d4c3e" id="r_ae793ebb3cb759e7f88fd9f321f4d4c3e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae793ebb3cb759e7f88fd9f321f4d4c3e">get_macro_times</a> (unsigned long long **output, int *n_output)</td></tr>
@@ -287,7 +287,7 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>get_container_
 <tr class="memitem:a06ab0603a20ea04e63ef25faf482b29f" id="r_a06ab0603a20ea04e63ef25faf482b29f"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06ab0603a20ea04e63ef25faf482b29f">get_tttr_by_count_rate</a> (double time_window, int n_ph_max, bool invert=false, bool make_mask=false)</td></tr>
 <tr class="memdesc:a06ab0603a20ea04e63ef25faf482b29f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object filtered by count rate criteria.  <br /></td></tr>
 <tr class="memitem:abed0854357ae75b562cdee25b02842a2" id="r_abed0854357ae75b562cdee25b02842a2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abed0854357ae75b562cdee25b02842a2">get_time_window_ranges</a> (int **output, int *n_output, double minimum_window_length, int minimum_number_of_photons_in_time_window, int maximum_number_of_photons_in_time_window=-1, double maximum_window_length=-1.0, double macro_time_calibration=-1, bool invert=false)</td></tr>
-<tr class="memdesc:abed0854357ae75b562cdee25b02842a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get time windows (tw) based on specified criteria.  <br /></td></tr>
+<tr class="memdesc:abed0854357ae75b562cdee25b02842a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cut the photon stream into time windows and give those that pass the limits.  <br /></td></tr>
 <tr class="memitem:ab3d10d2b11370874bfcdf1b966d2456c" id="r_ab3d10d2b11370874bfcdf1b966d2456c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classTTTRHeader.html">TTTRHeader</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3d10d2b11370874bfcdf1b966d2456c">get_header</a> ()</td></tr>
 <tr class="memdesc:ab3d10d2b11370874bfcdf1b966d2456c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the header as a map of strings.  <br /></td></tr>
 <tr class="memitem:a10d89dd42468ae1d16f6790022c0fa29" id="r_a10d89dd42468ae1d16f6790022c0fa29"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10d89dd42468ae1d16f6790022c0fa29">set_header</a> (<a class="el" href="classTTTRHeader.html">TTTRHeader</a> *v)</td></tr>
@@ -421,14 +421,14 @@ template&lt;int RecordType&gt; </td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Time-Tagged Time-Resolved (<a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a>) data class. </p>
 <p>The <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> class represents Time-Tagged Time-Resolved data, which is commonly used in time-correlated single-photon counting (TCSPC) experiments. It inherits from std::enable_shared_from_this to facilitate shared ownership through std::shared_ptr.</p>
-<p>The class includes friend declarations for <a class="el" href="classCLSMImage.html">CLSMImage</a>, <a class="el" href="classTTTRRange.html" title="Represents a range of TTTR indices.">TTTRRange</a>, <a class="el" href="classTTTRMask.html">TTTRMask</a>, and <a class="el" href="classCorrelatorPhotonStream.html" title="CorrelatorPhotonStream class gathers event times and weights.">CorrelatorPhotonStream</a> classes, allowing these classes to access the private and protected members of <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a>.</p>
+<p>The class includes friend declarations for <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>, <a class="el" href="classTTTRRange.html" title="Represents a range of TTTR indices.">TTTRRange</a>, <a class="el" href="classTTTRMask.html" title="A mask over the events of a TTTR object: one entry per event, 1 for masked (left out),...">TTTRMask</a>, and <a class="el" href="classCorrelatorPhotonStream.html" title="CorrelatorPhotonStream class gathers event times and weights.">CorrelatorPhotonStream</a> classes, allowing these classes to access the private and protected members of <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a>.</p>
 <p><a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data typically consists of time-tagged events, and this class provides functionality to work with and analyze such data.</p>
-<dl class="section note"><dt>Note</dt><dd>This class is designed to be used in conjunction with other classes such as <a class="el" href="classCLSMImage.html">CLSMImage</a>, <a class="el" href="classTTTRRange.html" title="Represents a range of TTTR indices.">TTTRRange</a>, <a class="el" href="classTTTRMask.html">TTTRMask</a>, and <a class="el" href="classCorrelatorPhotonStream.html" title="CorrelatorPhotonStream class gathers event times and weights.">CorrelatorPhotonStream</a>.</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="classCLSMImage.html">CLSMImage</a> </dd>
+<dl class="section note"><dt>Note</dt><dd>This class is designed to be used in conjunction with other classes such as <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>, <a class="el" href="classTTTRRange.html" title="Represents a range of TTTR indices.">TTTRRange</a>, <a class="el" href="classTTTRMask.html" title="A mask over the events of a TTTR object: one entry per event, 1 for masked (left out),...">TTTRMask</a>, and <a class="el" href="classCorrelatorPhotonStream.html" title="CorrelatorPhotonStream class gathers event times and weights.">CorrelatorPhotonStream</a>.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> </dd>
 <dd>
 <a class="el" href="classTTTRRange.html" title="Represents a range of TTTR indices.">TTTRRange</a> </dd>
 <dd>
-<a class="el" href="classTTTRMask.html">TTTRMask</a> </dd>
+<a class="el" href="classTTTRMask.html" title="A mask over the events of a TTTR object: one entry per event, 1 for masked (left out),...">TTTRMask</a> </dd>
 <dd>
 <a class="el" href="classCorrelatorPhotonStream.html" title="CorrelatorPhotonStream class gathers event times and weights.">CorrelatorPhotonStream</a> </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -1126,7 +1126,7 @@ template&lt;int RecordType&gt; </td></tr>
 <p>Two of the containers that can be read in pieces do not put the whole routing channel in the record. A Carl Zeiss ConfoCor3 record has no channel field at all &ndash; the header names the single channel the file holds. An SPC-QC record splits the detector across a router signal and a module input, and how wide the router signal actually is, is in the header (see compact_spcqc_routing_channels).</p>
 <p><a class="el" href="#a5d150f203aefdf5597128525bc3b95ac">read_file</a> does this itself. A caller that decoded the records by hand (<a class="el" href="#aad67af9cb9aeb437f72b2d6b3cbfc940">decode_records</a>) has to, or its channels are the raw ones: 0, 16, 32 rather than 0, 1, 2 for a three-input QC measurement, and 0 rather than the ConfoCor3's channel. Every other container puts the channel in the record and this is a no-op for them.</p>
 <p>Call it <b>once, over the whole stream, after the last chunk</b>. The QC width is settled by looking at every photon, and a second call would shift channels that have already been compacted.</p>
-<p>Needs a header for the container &ndash; </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a10d89dd42468ae1d16f6790022c0fa29" title="Set the header for the TTTR object.">set_header</a>, and the <span class="tt"><a class="el" href="classTTTRHeader.html">TTTRHeader(filename, container_type)</a></span> constructor that produces one.</dd></dl>
+<p>Needs a header for the container &ndash; </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a10d89dd42468ae1d16f6790022c0fa29" title="Set the header for the TTTR object.">set_header</a>, and the <span class="tt"><a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader(filename, container_type)</a></span> constructor that produces one.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">container_type</td><td>The container the records came from. </td></tr>
@@ -1238,7 +1238,7 @@ template&lt;int RecordType&gt; </td></tr>
 </div><div class="memdoc">
 <p>Sliding window burst search.</p>
 <p>Finds bursts in the macro time array. A burst starts when the photon rate is above a minimum threshold, and ends when the rate falls below the same threshold. The rate-threshold is defined by the ratio <span class="tt">m</span>/<span class="tt">T</span> (<span class="tt">m</span> photons in a time interval <span class="tt">T</span>). A burst is discarded if it has less than <span class="tt">L</span> photons.</p>
-<p>Arguments: L (int): minimum number of photons in a burst. Bursts with size (or counts) &lt; L are discarded. m (int): number of consecutive photons used to compute the rate. T (double): max time separation of <span class="tt">m</span> photons to be inside a burst (in seconds). mode (string): "sliding_window", "cusum_sprt" or "maxtree" (default: "sliding_window"). For "maxtree", <span class="tt">T</span> is reinterpreted as the background window in seconds; see burst_search_maxtree(). alpha (double): SPRT alpha parameter (default: 0.05) beta (double): SPRT beta parameter (default: 0.05)</p>
+<p>Arguments: L (int): minimum number of photons in a burst. Bursts with size (or counts) &lt; L are discarded. m (int): number of consecutive photons used to compute the rate. T (double): max time separation of <span class="tt">m</span> photons to be inside a burst (in seconds). mode (string): "sliding_window", "cusum_sprt" or "maxtree" (default: "sliding_window"). For "maxtree", <span class="tt">T</span> is reinterpreted as the background window in seconds; see <a class="el" href="#a4c778bb7f5b116e78832a407f10fec43" title="Finds bursts without a count rate threshold, from the tree of all count rate levels (max-tree).">burst_search_maxtree()</a>. alpha (double): SPRT alpha parameter (default: 0.05) beta (double): SPRT beta parameter (default: 0.05)</p>
 <p>Returns: vector&lt;int64_t&gt;: A vector of interleaved start and stop indices. </p>
 
 </div>
@@ -1389,6 +1389,55 @@ template&lt;int RecordType&gt; </td></tr>
 
 </div>
 </div>
+<a id="a4fc2d4868f23d53d8c5cf2366250b87b" name="a4fc2d4868f23d53d8c5cf2366250b87b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fc2d4868f23d53d8c5cf2366250b87b">&#9670;&#160;</a></span>burst_search_cusum_sprt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; long long &gt; TTTR::burst_search_cusum_sprt </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>min_photons</em></span><span class="paramdefsep"> = </span><span class="paramdefval">20</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>background_cps</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>signal_to_background_ratio</em></span><span class="paramdefsep"> = </span><span class="paramdefval">4.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>alpha</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.05</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>beta</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.05</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds bursts with a cumulative sum test (CUSUM) and a sequential probability ratio test (SPRT). </p>
+<p>The search compares two count rates on the times between photons: the background and the rate in a burst (background times the signal to background ratio). A CUSUM finds where a burst starts, the SPRT finds where the rate is back at the background, and a CUSUM that runs backwards from the next start places the last photon. For the last burst it runs backwards from the end of the measurement. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">min_photons</td><td>smallest number of photons of a burst; smaller bursts are dropped (default 20) </td></tr>
+    <tr><td class="paramname">background_cps</td><td>count rate of the background (counts per second). 0 or less (default 0.0): the median count rate of blocks of 100 photons is used </td></tr>
+    <tr><td class="paramname">signal_to_background_ratio</td><td>count rate in a burst divided by the count rate of the background (default 4.0). 0 or less: taken from the highest count rate of blocks of 30 photons </td></tr>
+    <tr><td class="paramname">alpha</td><td>probability to accept a burst where there is none (default 0.05) </td></tr>
+    <tr><td class="paramname">beta</td><td>probability to miss a burst (default 0.05) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>in Python a numpy array (int64) of photon indices [start, stop, start, stop, ...]; the stop photon belongs to the burst. Empty for a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> without events </dd></dl>
+
+</div>
+</div>
 <a id="ad953f172eb7a51c764b9428b923eff6f" name="ad953f172eb7a51c764b9428b923eff6f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad953f172eb7a51c764b9428b923eff6f">&#9670;&#160;</a></span>burst_search_kalman()</h2>
 
@@ -1488,7 +1537,104 @@ template&lt;int RecordType&gt; </td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Lee-filtered inter-photon-time search (the burstwise search of the legacy Seidel-lab "Paris" software). Every inter-photon time is replaced by mu + var / (var + s0^2) * (dt - mu), mu and var over the 2m+1 inter-photon times around it (edge-padded); a burst is a run of filtered times below <span class="tt">threshold</span>, kept when its core holds at least <span class="tt">L</span> photons, then widened by <span class="tt">plus_minus</span> photons on each side. <span class="tt">threshold</span> and <span class="tt">s0</span> in seconds. </p>
+<p>Lee-filtered inter-photon-time search (the burstwise search of the legacy Seidel-lab "Paris" software). Every inter-photon time is replaced by mu + var / (var + s0^2) * (dt - mu), mu and var over the 2m+1 inter-photon times around it (edge-padded); a burst is a run of filtered times below <span class="tt">threshold</span>, kept when its core holds at least <span class="tt">L</span> photons, then widened by <span class="tt">plus_minus</span> photons on each side: the photons a .. b become a - plus_minus .. b + plus_minus, as far as the stream goes. <span class="tt">threshold</span> and <span class="tt">s0</span> in seconds. </p>
+
+</div>
+</div>
+<a id="a4c778bb7f5b116e78832a407f10fec43" name="a4c778bb7f5b116e78832a407f10fec43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c778bb7f5b116e78832a407f10fec43">&#9670;&#160;</a></span>burst_search_maxtree()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; long long &gt; TTTR::burst_search_maxtree </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>L</em></span><span class="paramdefsep"> = </span><span class="paramdefval">20</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>m</em></span><span class="paramdefsep"> = </span><span class="paramdefval">10</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>delta</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.15</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>max_variation</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.5</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>background_window</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.05</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>min_contrast</em></span><span class="paramdefsep"> = </span><span class="paramdefval">2.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>min_duration</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>max_duration</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n_levels</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1024</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>min_significance</em></span><span class="paramdefsep"> = </span><span class="paramdefval">4.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>significance_mode</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>max_false_alarm_rate</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>background_off_ratio</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds bursts without a count rate threshold, from the tree of all count rate levels (max-tree). </p>
+<p>The local count rate is computed from m consecutive photons. Every stretch of photons whose rate stays above a level is a candidate, for every level. A candidate is kept when its extent changes little as the level is lowered, and when its photon count, duration, contrast and significance pass the limits below. Of overlapping candidates the most stable one wins. A dim and a bright burst of the same trace are each found at their own level. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">L</td><td>smallest number of photons of a burst (default 20) </td></tr>
+    <tr><td class="paramname">m</td><td>number of consecutive photons for the local count rate (default 10) </td></tr>
+    <tr><td class="paramname">delta</td><td>step down in level that tests the stability (log2 of the count rate, default 0.15, a rate change by a factor of about 1.11). Smaller accepts more </td></tr>
+    <tr><td class="paramname">max_variation</td><td>largest relative growth of the extent over delta (default 0.5). Larger accepts less sharply bounded bursts </td></tr>
+    <tr><td class="paramname">background_window</td><td>window of the rolling background (seconds, default 0.05); must be much longer than a burst. 0: no rolling background, the contrast is taken against the median count rate </td></tr>
+    <tr><td class="paramname">min_contrast</td><td>smallest ratio of the count rate of a burst to the background (default 2.0). 0 switches the limit off </td></tr>
+    <tr><td class="paramname">min_duration</td><td>shortest burst (seconds, default 0.0). 0 switches the limit off </td></tr>
+    <tr><td class="paramname">max_duration</td><td>longest burst (seconds, default 0.0). 0 switches the limit off </td></tr>
+    <tr><td class="paramname">n_levels</td><td>number of levels of the log count rate (default 1024) </td></tr>
+    <tr><td class="paramname">min_significance</td><td>smallest significance of the photons above the local background (sigma, default 4.0). 0 switches the test off </td></tr>
+    <tr><td class="paramname">significance_mode</td><td>statistic of the significance: 0 Gaussian (k - mu) / sqrt(mu) (default), 1 exact Poisson, 2 Li and Ma, which treats the background as measured </td></tr>
+    <tr><td class="paramname">max_false_alarm_rate</td><td>false bursts expected per second (default 0.0). Above 0 it replaces min_significance by a threshold that counts the number of trials </td></tr>
+    <tr><td class="paramname">background_off_ratio</td><td>time off the burst divided by the time on it, for the Li and Ma test (default 0.0). 0 takes it from background_window </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>in Python a numpy array (int64) of photon indices [start, stop, start, stop, ...], sorted, without overlap; the stop photon belongs to the burst </dd></dl>
 
 </div>
 </div>
@@ -2451,7 +2597,7 @@ template&lt;int RecordType&gt; </td></tr>
 </div><div class="memdoc">
 
 <p>Get the header as a map of strings. </p>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="classTTTRHeader.html">TTTRHeader</a> object representing the header information. If no header is present, returns nullptr. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> object representing the header information. If no header is present, returns nullptr. </dd></dl>
 
 </div>
 </div>
@@ -3274,18 +3420,18 @@ template&lt;int RecordType&gt; </td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Get time windows (tw) based on specified criteria. </p>
-<p>Returns time windows (tw), i.e., the start and stop indices for a minimum tw size, a minimum number of photons in a tw.</p>
+<p>Cut the photon stream into time windows and give those that pass the limits. </p>
+<p>The windows follow one another without a gap. A window starts at a photon and ends before the first photon that comes <span class="tt">minimum_window_length</span> or more later. In Python the method returns one integer array, interleaved (start0, stop0, start1, stop1, ...): the index of the first photon of every selected window and the index one behind its last photon, so that <span class="tt">stop - start</span> is its number of photons.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">output</td><td>Array containing the interleaved start and stop indices of the tws in the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">n_output</td><td>Length of the output array </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">minimum_window_length</td><td>Minimum length of a tw in units of ms (mandatory). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">minimum_number_of_photons_in_time_window</td><td>Minimum number of photons a selected tw contains (optional) in units of seconds </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">maximum_number_of_photons_in_time_window</td><td>Maximum number of photons a selected tw contains (optional) </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">maximum_window_length</td><td>Maximum length of a tw (optional). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">macro_time_calibration</td><td>Macro time calibration in units of seconds. If negative, the macro time resolution from the header is used. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">invert</td><td>If set to true, the selection criteria are inverted. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">output</td><td>The interleaved start and stop indices of the windows. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">n_output</td><td>Length of the output array. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">minimum_window_length</td><td>Minimum length of a window (seconds, when the calibration is the one of the header; in general the unit of <span class="tt">macro_time_calibration</span>). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">minimum_number_of_photons_in_time_window</td><td>Fewest photons a selected window holds (counts). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">maximum_number_of_photons_in_time_window</td><td>Most photons a selected window holds (counts); -1: no limit. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">maximum_window_length</td><td>Maximum length of a window (same unit as the minimum); -1: no limit. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">macro_time_calibration</td><td>Duration of one macro time tick (seconds). Negative: the macro time resolution of the header. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">invert</td><td>If true, the windows that fail the limits are returned. </td></tr>
   </table>
   </dd>
 </dl>
@@ -3596,6 +3742,48 @@ template&lt;int RecordType&gt; </td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Computed mean lifetime. </dd></dl>
+
+</div>
+</div>
+<a id="ac13afb004e614a948a00ec24011bb225" name="ac13afb004e614a948a00ec24011bb225"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac13afb004e614a948a00ec24011bb225">&#9670;&#160;</a></span>merge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TTTR::merge </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classTTTR.html">TTTR</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned long long</td>          <td class="paramname"><span class="paramname"><em>offset_macro_time</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>channel_offset</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>strategy</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds the events of another <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object to this one. </p>
+<p>Macro time, micro time, routing channel and event type of every event of <span class="tt">other</span> are copied. The header of this object stays as it is; the time resolutions of the two objects are not compared. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td><a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object whose events are added; it is not changed </td></tr>
+    <tr><td class="paramname">offset_macro_time</td><td>added to every macro time of <span class="tt">other</span> (macro time clock ticks) </td></tr>
+    <tr><td class="paramname">channel_offset</td><td>added to every routing channel number of <span class="tt">other</span>; the sum is limited to -128 ... 127 </td></tr>
+    <tr><td class="paramname">strategy</td><td>0 (default): the events of <span class="tt">other</span> follow the events of this object, not sorted by time. 1: all events are sorted by macro time; at equal times the events of this object come first. Other values raise an error </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -4002,8 +4190,8 @@ template&lt;int RecordType&gt; </td></tr>
 
 </div>
 </div>
-<a id="a91f5c48afb364f33a07bccaa10d1a390" name="a91f5c48afb364f33a07bccaa10d1a390"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a91f5c48afb364f33a07bccaa10d1a390">&#9670;&#160;</a></span>read_sm_file()</h2>
+<a id="a83db87af9c56267e0b886b4c2aa89ffa" name="a83db87af9c56267e0b886b4c2aa89ffa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83db87af9c56267e0b886b4c2aa89ffa">&#9670;&#160;</a></span>read_sm_file()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -4011,8 +4199,17 @@ template&lt;int RecordType&gt; </td></tr>
         <tr>
           <td class="memname">int TTTR::read_sm_file </td>
           <td>(</td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>fn</em></span></td><td>)</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>fn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>base</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>bytes</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -4021,11 +4218,13 @@ template&lt;int RecordType&gt; </td></tr>
 <p>Reads the macro time, and routing channel number from the specified Photon SM file.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fn</td><td>Filename pointing to the Photon HDF file. </td></tr>
+    <tr><td class="paramname">fn</td><td>Filename pointing to the SM file, or to the container that holds it. </td></tr>
+    <tr><td class="paramname">base</td><td>Offset of the SM file in <span class="tt">fn</span>, 0 for a file of its own. </td></tr>
+    <tr><td class="paramname">bytes</td><td>Size of the SM file in <span class="tt">fn</span>, 0 for "up to the end". </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Returns an integer indicating the success or failure of the file reading operation. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>0 if the photons were read, 1 if not. </dd></dl>
 
 </div>
 </div>
@@ -4331,7 +4530,7 @@ template&lt;int RecordType&gt; </td></tr>
 <p>Set the header for the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">v</td><td>Pointer to the <a class="el" href="classTTTRHeader.html">TTTRHeader</a> object containing the header information. </td></tr>
+    <tr><td class="paramname">v</td><td>Pointer to the <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> object containing the header information. </td></tr>
   </table>
   </dd>
 </dl>
@@ -4664,7 +4863,7 @@ template&lt;int RecordType&gt; </td></tr>
   <table class="params">
     <tr><td class="paramname">filename</td><td>The filename for the new <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> file. </td></tr>
     <tr><td class="paramname">container_type</td><td>Container-type name selecting the output format. </td></tr>
-    <tr><td class="paramname">header</td><td>Optional <a class="el" href="classTTTRHeader.html">TTTRHeader</a> to be written (default is nullptr). </td></tr>
+    <tr><td class="paramname">header</td><td>Optional <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> to be written (default is nullptr). </td></tr>
   </table>
   </dd>
 </dl>
@@ -4707,7 +4906,7 @@ template&lt;int RecordType&gt; </td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">filename</td><td>The filename for the new <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> file. </td></tr>
-    <tr><td class="paramname">header</td><td>Optional <a class="el" href="classTTTRHeader.html">TTTRHeader</a> to be written. If set to nullptr, the object's own header is used (default is nullptr). </td></tr>
+    <tr><td class="paramname">header</td><td>Optional <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> to be written. If set to nullptr, the object's own header is used (default is nullptr). </td></tr>
     <tr><td class="paramname">container_type</td><td>Optional container type to force the output format. Use one of the <span class="tt">*_CONTAINER</span> constants; -1 (default) infers the type from <code class="param">filename</code> / <code class="param">header</code>. </td></tr>
   </table>
   </dd>
@@ -4777,7 +4976,7 @@ template&lt;int RecordType&gt; </td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fn</td><td>The filename of the Photon-HDF5 file. </td></tr>
-    <tr><td class="paramname">header</td><td>Optional <a class="el" href="classTTTRHeader.html">TTTRHeader</a> providing resolutions (default: the header of this <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object). </td></tr>
+    <tr><td class="paramname">header</td><td>Optional <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> providing resolutions (default: the header of this <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object). </td></tr>
   </table>
   </dd>
 </dl>
@@ -4808,7 +5007,7 @@ template&lt;int RecordType&gt; </td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fn</td><td>The filename to write the header to. </td></tr>
-    <tr><td class="paramname">header</td><td>Pointer to the <a class="el" href="classTTTRHeader.html">TTTRHeader</a> object containing header information. </td></tr>
+    <tr><td class="paramname">header</td><td>Pointer to the <a class="el" href="classTTTRHeader.html" title="The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...">TTTRHeader</a> object containing header information. </td></tr>
   </table>
   </dd>
 </dl>

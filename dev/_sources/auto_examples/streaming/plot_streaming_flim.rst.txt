@@ -40,6 +40,12 @@ Suitable for real-time FLIM displays during acquisition.
     import tttrlib
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 20-24
 
 Generate synthetic TCSPC microtime data
@@ -71,6 +77,18 @@ rate with 4096 microtime bins covering one laser period (12.5 ns).
     print(f"Simulated {n_photons} photons, τ = {tau_ns} ns, {frequency_MHz} MHz")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Simulated 50000 photons, τ = 3.0 ns, 80.0 MHz
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 44-46
 
 Streaming decay histogram
@@ -95,6 +113,19 @@ Streaming decay histogram
     print(f"Channel 1: {hist.get_count(1)} photons")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Channel 0: 24937 photons
+    Channel 1: 25063 photons
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 61-63
 
 Plot the streaming decay histogram
@@ -115,6 +146,17 @@ Plot the streaming decay histogram
     ax.set_xlim(0, 12)
     plt.tight_layout()
     plt.show()
+
+
+
+
+.. image-sg:: /auto_examples/streaming/images/sphx_glr_plot_streaming_flim_001.png
+   :alt: Streaming decay histogram
+   :srcset: /auto_examples/streaming/images/sphx_glr_plot_streaming_flim_001.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 76-79
@@ -140,6 +182,18 @@ Compute the FLIM phasor (g, s) incrementally — one photon at a time.
     print(f"Phasor: g = {g:.6f}, s = {s:.6f}, n = {n}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Phasor: g = 0.303526, s = 0.461525, n = 50000.0
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 92-97
 
 Compare to the analytical phasor of a single-exponential decay
@@ -157,6 +211,19 @@ For a single exponential τ at repetition frequency f:
     s_theory = omega / (1.0 + omega**2)
     print(f"Theory:  g = {g_theory:.6f}, s = {s_theory:.6f}")
     print(f"Error:   Δg = {abs(g - g_theory):.2e}, Δs = {abs(s - s_theory):.2e}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Theory:  g = 0.305441, s = 0.460594
+    Error:   Δg = 1.91e-03, Δs = 9.31e-04
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 104-106
@@ -187,6 +254,22 @@ Universal circle plot
     ax.legend()
     plt.tight_layout()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/streaming/images/sphx_glr_plot_streaming_flim_002.png
+   :alt: Streaming FLIM phasor
+   :srcset: /auto_examples/streaming/images/sphx_glr_plot_streaming_flim_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.413 seconds)
 
 
 .. _sphx_glr_download_auto_examples_streaming_plot_streaming_flim.py:

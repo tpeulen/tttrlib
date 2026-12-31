@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['32_20bit_20on_20purpose_0',['Everything 32-bit, on purpose',['../SimSimd_8h.html#autotoc_md136',1,'']]]
+  ['2cde_20streams_0',['Excitation-aware 2CDE streams',['../dir_6611c5793a67076fa2d45a76d0afa788.html#autotoc_md150',1,'']]]
 ];

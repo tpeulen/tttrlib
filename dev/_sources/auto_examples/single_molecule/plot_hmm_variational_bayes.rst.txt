@@ -56,6 +56,12 @@ random ticks), fits K = 1..4 states and compares ELBO with BIC.
     rng = np.random.default_rng(3)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 36-39
 
 Simulate: a tick-level Markov chain observed only where a photon arrives
@@ -96,6 +102,18 @@ Two states with different colour ratios; a photon every ~6 ticks on average.
     eng.set_bursts(times, streams, P)
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    60 bursts, 6770 photons, 39808 ticks
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 69-73
 
 Fit K = 1..4 with VB and with maximum likelihood
@@ -127,6 +145,21 @@ ML fit (``optimize``) supplies BIC for comparison. Flat Dir(1) priors.
               f"(K(K-1)/2 = {K * (K - 1) / 2:.0f})   BIC {ml.bic():10.2f}   VB iters {vb.n_iter}, converged {vb.converged}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    K=1: elbo   -4431.76   elbo_normalised - elbo -0.00 (K(K-1)/2 = 0)   BIC    8863.90   VB iters 2, converged True
+    K=2: elbo   -3807.87   elbo_normalised - elbo  1.00 (K(K-1)/2 = 1)   BIC    7614.01   VB iters 36, converged True
+    K=3: elbo   -3828.25   elbo_normalised - elbo  2.99 (K(K-1)/2 = 3)   BIC    7663.08   VB iters 2000, converged False
+    K=4: elbo   -3850.94   elbo_normalised - elbo  5.95 (K(K-1)/2 = 6)   BIC    7725.94   VB iters 2000, converged False
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 93-95
 
 The posterior for K = 2
@@ -156,6 +189,23 @@ The posterior for K = 2
               "  ".join(f"{B_true[r, c]:.3f}" for c in range(P)))
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    transition matrix (posterior mean +- sd) vs truth:
+       0.9946+-0.0005  0.0054+-0.0005   |   0.9950  0.0050
+       0.0096+-0.0008  0.9904+-0.0008   |   0.0080  0.9920
+    emission table (posterior mean +- sd) vs truth:
+       0.857+-0.005  0.143+-0.005   |   0.850  0.150
+       0.283+-0.009  0.717+-0.009   |   0.300  0.700
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 115-121
 
 ELBO and BIC against the number of states
@@ -180,6 +230,17 @@ moving the bound; ``max_iter`` caps them.)
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_variational_bayes_001.png
+   :alt: VB evidence bound, maximum-likelihood BIC
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_variational_bayes_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 132-141
 
 Notes
@@ -191,6 +252,11 @@ Notes
   variable -- and ``loglik`` / ``loglik_beal`` are the two data terms.
 * Restraints (``HmmRestraints``) supply non-flat Dirichlet priors; pinned
   parameters are not supported in VB (a point mass is not a Dirichlet).
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 3.682 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_hmm_variational_bayes.py:

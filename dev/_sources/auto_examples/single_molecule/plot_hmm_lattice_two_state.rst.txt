@@ -47,6 +47,12 @@ per-bin posteriors and the most probable path.
     rng = np.random.default_rng(11)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 27-29
 
 Simulate the hidden two-state process and its Poisson observations
@@ -68,6 +74,12 @@ Simulate the hidden two-state process and its Poisson observations
     counts = rng.poisson(rates[states])
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 41-43
 
 The caller's emission model: log P(count_t | state k)
@@ -81,6 +93,12 @@ The caller's emission model: log P(count_t | state k)
     K = log_frame.shape[1]
     log_start = np.log(start)
     log_trans = np.log(A)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 49-51
@@ -106,6 +124,19 @@ Forward, fused backward/posteriors/xi, Viterbi
     print(f"Viterbi path agrees with the truth on {np.mean(path == states) * 100:.1f}% of bins")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    log P(observations) = -6605.03   Viterbi log-score = -6607.99
+    Viterbi path agrees with the truth on 99.9% of bins
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 65-67
 
 One M-step from the sufficient statistics the lattice returned: the expected
@@ -117,6 +148,20 @@ transition counts xi_sum re-estimate the transition matrix.
 
     A_hat = xi_sum / xi_sum.sum(axis=1, keepdims=True)
     print("re-estimated transition matrix:\n", np.round(A_hat, 4))
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    re-estimated transition matrix:
+     [[0.9955 0.0045]
+     [0.0097 0.9903]]
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 71-86
@@ -138,6 +183,22 @@ transition counts xi_sum re-estimate the transition matrix.
     ax2.legend(loc="center right")
     fig.tight_layout()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_lattice_two_state_001.png
+   :alt: plot hmm lattice two state
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_lattice_two_state_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.287 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_hmm_lattice_two_state.py:

@@ -87,49 +87,32 @@ $(function() {
   <div class="headertitle"><div class="title">CLSMSettings Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>The settings that tell a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> where frames, lines and pixels are in the records of a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="CLSMImage_8h_source.html">CLSMImage.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a7f6226e5864d1a6fabace2b86146c410" id="r_a7f6226e5864d1a6fabace2b86146c410"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f6226e5864d1a6fabace2b86146c410">CLSMSettings</a> (bool <a class="el" href="#a7a948c71cabc1f1f482247c4b425de6f">skip_before_first_frame_marker</a>=false, bool <a class="el" href="#ab92975640a6840e8088abd9d81fedb89">skip_after_last_frame_marker</a>=false, int <a class="el" href="#a27f4f3e233ab75dd11784ecde0c2cbb4">reading_routine</a>=CLSM_DEFAULT, int <a class="el" href="#a86274d9daa629e5917f48db163d5813b">marker_line_start</a>=3, int <a class="el" href="#a57cc46e202036e014176de72f644c454">marker_line_stop</a>=2, std::vector&lt; int &gt; <a class="el" href="#a4d0799ce657dd1c968d89fc43f892e47">marker_frame_start</a>=std::vector&lt; int &gt;({1}), int <a class="el" href="#a7e7f35ec8010b70780f69bc899162979">marker_event_type</a>=1, int <a class="el" href="#a825e93c0f85a686cecad00d50b02fefd">n_pixel_per_line</a>=0, int <a class="el" href="#aa6dbf8331641713a5bef2e7ffc2286af">n_lines</a>=-1, bool <a class="el" href="#a16a7ff7361d6c25f42c53ed4b5146b64">bidirectional_scan</a>=false, bool <a class="el" href="#af692b2bdcfcd3c9b3a9f346ba0fb241a">split_by_channel</a>=false, bool <a class="el" href="#a0ce145a0c01bdbb26a89fa8d730c14a4">use_pixel_markers</a>=false, int <a class="el" href="#a7f26eb6c6f3ffc785fd78be2aee2694d">marker_pixel</a>=1, bool <a class="el" href="#ad115ca30c42e9b2c686c5452490cbced">build_pixels</a>=true)</td></tr>
-<tr class="memdesc:a7f6226e5864d1a6fabace2b86146c410"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classCLSMSettings.html">CLSMSettings</a> Constructor.  <br /></td></tr>
+<tr class="memdesc:a7f6226e5864d1a6fabace2b86146c410"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classCLSMSettings.html" title="The settings that tell a CLSMImage where frames, lines and pixels are in the records of a TTTR object...">CLSMSettings</a> Constructor.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a7a948c71cabc1f1f482247c4b425de6f" id="r_a7a948c71cabc1f1f482247c4b425de6f"><td class="memItemLeft" align="right" valign="top"><a id="a7a948c71cabc1f1f482247c4b425de6f" name="a7a948c71cabc1f1f482247c4b425de6f"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>skip_before_first_frame_marker</b> = false</td></tr>
-<tr class="memdesc:a7a948c71cabc1f1f482247c4b425de6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Skip events before the first frame marker? <br /></td></tr>
-<tr class="memitem:ab92975640a6840e8088abd9d81fedb89" id="r_ab92975640a6840e8088abd9d81fedb89"><td class="memItemLeft" align="right" valign="top"><a id="ab92975640a6840e8088abd9d81fedb89" name="ab92975640a6840e8088abd9d81fedb89"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>skip_after_last_frame_marker</b> = false</td></tr>
-<tr class="memdesc:ab92975640a6840e8088abd9d81fedb89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Skip events after the last frame marker? <br /></td></tr>
-<tr class="memitem:a27f4f3e233ab75dd11784ecde0c2cbb4" id="r_a27f4f3e233ab75dd11784ecde0c2cbb4"><td class="memItemLeft" align="right" valign="top"><a id="a27f4f3e233ab75dd11784ecde0c2cbb4" name="a27f4f3e233ab75dd11784ecde0c2cbb4"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>reading_routine</b> = CLSM_DEFAULT</td></tr>
-<tr class="memdesc:a27f4f3e233ab75dd11784ecde0c2cbb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which reading routine to use (e.g. CLSM_SP5, CLSM_SP8, or CLSM_DEFAULT). <br /></td></tr>
-<tr class="memitem:a86274d9daa629e5917f48db163d5813b" id="r_a86274d9daa629e5917f48db163d5813b"><td class="memItemLeft" align="right" valign="top"><a id="a86274d9daa629e5917f48db163d5813b" name="a86274d9daa629e5917f48db163d5813b"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>marker_line_start</b> = 0</td></tr>
-<tr class="memdesc:a86274d9daa629e5917f48db163d5813b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marker for a line start (routing channel or micro‐time channel). <br /></td></tr>
-<tr class="memitem:a57cc46e202036e014176de72f644c454" id="r_a57cc46e202036e014176de72f644c454"><td class="memItemLeft" align="right" valign="top"><a id="a57cc46e202036e014176de72f644c454" name="a57cc46e202036e014176de72f644c454"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>marker_line_stop</b> = 0</td></tr>
-<tr class="memdesc:a57cc46e202036e014176de72f644c454"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marker for a line stop (routing channel or micro‐time channel). <br /></td></tr>
-<tr class="memitem:a4d0799ce657dd1c968d89fc43f892e47" id="r_a4d0799ce657dd1c968d89fc43f892e47"><td class="memItemLeft" align="right" valign="top"><a id="a4d0799ce657dd1c968d89fc43f892e47" name="a4d0799ce657dd1c968d89fc43f892e47"></a>
-std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>marker_frame_start</b> = {}</td></tr>
-<tr class="memdesc:a4d0799ce657dd1c968d89fc43f892e47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vector of <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> indices that mark the start of each frame. <br /></td></tr>
-<tr class="memitem:a7e7f35ec8010b70780f69bc899162979" id="r_a7e7f35ec8010b70780f69bc899162979"><td class="memItemLeft" align="right" valign="top"><a id="a7e7f35ec8010b70780f69bc899162979" name="a7e7f35ec8010b70780f69bc899162979"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>marker_event_type</b> = 0</td></tr>
-<tr class="memdesc:a7e7f35ec8010b70780f69bc899162979"><td class="mdescLeft">&#160;</td><td class="mdescRight">The event type to interpret as a “marker” for frame/line. <br /></td></tr>
-<tr class="memitem:a825e93c0f85a686cecad00d50b02fefd" id="r_a825e93c0f85a686cecad00d50b02fefd"><td class="memItemLeft" align="right" valign="top"><a id="a825e93c0f85a686cecad00d50b02fefd" name="a825e93c0f85a686cecad00d50b02fefd"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_pixel_per_line</b> = 0</td></tr>
-<tr class="memdesc:a825e93c0f85a686cecad00d50b02fefd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of pixels per line. If 0, it will be auto‐determined from the first frame. <br /></td></tr>
-<tr class="memitem:aa6dbf8331641713a5bef2e7ffc2286af" id="r_aa6dbf8331641713a5bef2e7ffc2286af"><td class="memItemLeft" align="right" valign="top"><a id="aa6dbf8331641713a5bef2e7ffc2286af" name="aa6dbf8331641713a5bef2e7ffc2286af"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_lines</b> = 0</td></tr>
-<tr class="memdesc:aa6dbf8331641713a5bef2e7ffc2286af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of lines per frame. If -1, auto‐detect based on first frame. <br /></td></tr>
+<tr class="memitem:a7a948c71cabc1f1f482247c4b425de6f" id="r_a7a948c71cabc1f1f482247c4b425de6f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a948c71cabc1f1f482247c4b425de6f">skip_before_first_frame_marker</a> = false</td></tr>
+<tr class="memitem:ab92975640a6840e8088abd9d81fedb89" id="r_ab92975640a6840e8088abd9d81fedb89"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab92975640a6840e8088abd9d81fedb89">skip_after_last_frame_marker</a> = false</td></tr>
+<tr class="memitem:a27f4f3e233ab75dd11784ecde0c2cbb4" id="r_a27f4f3e233ab75dd11784ecde0c2cbb4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27f4f3e233ab75dd11784ecde0c2cbb4">reading_routine</a> = CLSM_DEFAULT</td></tr>
+<tr class="memitem:a86274d9daa629e5917f48db163d5813b" id="r_a86274d9daa629e5917f48db163d5813b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86274d9daa629e5917f48db163d5813b">marker_line_start</a> = 0</td></tr>
+<tr class="memitem:a57cc46e202036e014176de72f644c454" id="r_a57cc46e202036e014176de72f644c454"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57cc46e202036e014176de72f644c454">marker_line_stop</a> = 0</td></tr>
+<tr class="memitem:a4d0799ce657dd1c968d89fc43f892e47" id="r_a4d0799ce657dd1c968d89fc43f892e47"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d0799ce657dd1c968d89fc43f892e47">marker_frame_start</a> = {}</td></tr>
+<tr class="memitem:a7e7f35ec8010b70780f69bc899162979" id="r_a7e7f35ec8010b70780f69bc899162979"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e7f35ec8010b70780f69bc899162979">marker_event_type</a> = 0</td></tr>
+<tr class="memitem:a825e93c0f85a686cecad00d50b02fefd" id="r_a825e93c0f85a686cecad00d50b02fefd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a825e93c0f85a686cecad00d50b02fefd">n_pixel_per_line</a> = 0</td></tr>
+<tr class="memitem:aa6dbf8331641713a5bef2e7ffc2286af" id="r_aa6dbf8331641713a5bef2e7ffc2286af"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6dbf8331641713a5bef2e7ffc2286af">n_lines</a> = 0</td></tr>
 <tr class="memitem:a16a7ff7361d6c25f42c53ed4b5146b64" id="r_a16a7ff7361d6c25f42c53ed4b5146b64"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16a7ff7361d6c25f42c53ed4b5146b64">bidirectional_scan</a> = false</td></tr>
 <tr class="memitem:af692b2bdcfcd3c9b3a9f346ba0fb241a" id="r_af692b2bdcfcd3c9b3a9f346ba0fb241a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af692b2bdcfcd3c9b3a9f346ba0fb241a">split_by_channel</a> = false</td></tr>
-<tr class="memitem:a0ce145a0c01bdbb26a89fa8d730c14a4" id="r_a0ce145a0c01bdbb26a89fa8d730c14a4"><td class="memItemLeft" align="right" valign="top"><a id="a0ce145a0c01bdbb26a89fa8d730c14a4" name="a0ce145a0c01bdbb26a89fa8d730c14a4"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>use_pixel_markers</b> = false</td></tr>
-<tr class="memdesc:a0ce145a0c01bdbb26a89fa8d730c14a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">If true, use markers to determine pixel edges (Becker &amp; Hickl mode). <br /></td></tr>
-<tr class="memitem:a7f26eb6c6f3ffc785fd78be2aee2694d" id="r_a7f26eb6c6f3ffc785fd78be2aee2694d"><td class="memItemLeft" align="right" valign="top"><a id="a7f26eb6c6f3ffc785fd78be2aee2694d" name="a7f26eb6c6f3ffc785fd78be2aee2694d"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>marker_pixel</b> = 1</td></tr>
-<tr class="memdesc:a7f26eb6c6f3ffc785fd78be2aee2694d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The routing channel of the pixel markers (Becker &amp; Hickl mode). <br /></td></tr>
+<tr class="memitem:a0ce145a0c01bdbb26a89fa8d730c14a4" id="r_a0ce145a0c01bdbb26a89fa8d730c14a4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ce145a0c01bdbb26a89fa8d730c14a4">use_pixel_markers</a> = false</td></tr>
+<tr class="memitem:a7f26eb6c6f3ffc785fd78be2aee2694d" id="r_a7f26eb6c6f3ffc785fd78be2aee2694d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f26eb6c6f3ffc785fd78be2aee2694d">marker_pixel</a> = 1</td></tr>
 <tr class="memitem:ad115ca30c42e9b2c686c5452490cbced" id="r_ad115ca30c42e9b2c686c5452490cbced"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad115ca30c42e9b2c686c5452490cbced">build_pixels</a> = true</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
@@ -137,7 +120,10 @@ Friends</h2></td></tr>
 <tr class="memitem:ac6b9ce89b40eddabb8d3d0f7ac26cd95" id="r_ac6b9ce89b40eddabb8d3d0f7ac26cd95"><td class="memItemLeft" align="right" valign="top"><a id="ac6b9ce89b40eddabb8d3d0f7ac26cd95" name="ac6b9ce89b40eddabb8d3d0f7ac26cd95"></a>
 class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMImage</b></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>The settings that tell a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> where frames, lines and pixels are in the records of a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object. </p>
+<p>A scanning microscope writes marker records at the start of a frame and at the start and the stop of a line. The settings name these markers, the size of the image and the reading routine of the microscope. Make one with <a class="el" href="classCLSMSettings.html" title="The settings that tell a CLSMImage where frames, lines and pixels are in the records of a TTTR object...">CLSMSettings</a>(marker_frame_start=[4], marker_line_start=1, marker_line_stop=2, ...); every field can be read and set afterwards. In Python, <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>(tttr, marker_frame_start=..., ...) takes the same names as keyword arguments and makes the settings itself. <a class="el" href="classCLSMImage.html#acd0dfa241edb61d2bdee3a978580e689" title="Gives the scan settings the image was made with.">CLSMImage.get_settings()</a> gives the settings an image works with: what was left open is filled in from the file header, and a reading routine other than CLSM_DEFAULT sets its own markers. CLSMImage.classify_records(tttr, settings) uses the settings to tell photons from markers. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a7f6226e5864d1a6fabace2b86146c410" name="a7f6226e5864d1a6fabace2b86146c410"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7f6226e5864d1a6fabace2b86146c410">&#9670;&#160;</a></span>CLSMSettings()</h2>
 
@@ -225,8 +211,8 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMImage</b></td></
 </table>
 </div><div class="memdoc">
 
-<p><a class="el" href="classCLSMSettings.html">CLSMSettings</a> Constructor. </p>
-<p>Constructs a <a class="el" href="classCLSMSettings.html">CLSMSettings</a> object with the specified parameters.</p>
+<p><a class="el" href="classCLSMSettings.html" title="The settings that tell a CLSMImage where frames, lines and pixels are in the records of a TTTR object...">CLSMSettings</a> Constructor. </p>
+<p>Constructs a <a class="el" href="classCLSMSettings.html" title="The settings that tell a CLSMImage where frames, lines and pixels are in the records of a TTTR object...">CLSMSettings</a> object with the specified parameters.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">skip_before_first_frame_marker</td><td>If true, skip <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> events before the first frame marker (default: false). </td></tr>
@@ -260,7 +246,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMImage</b></td></
         </tr>
       </table>
 </div><div class="memdoc">
-<p>If true, every odd‐indexed line was scanned in reverse direction. After filling pixels, call CLSMImage::handleBidirectionalScanning() to flip them. </p>
+<p>If true, every second line (line 1, 3, 5, ... counted from 0) was scanned backwards: filling the image puts the photons of these lines into the pixels in reverse order. When the image size comes from the file header, the header also sets this field. Default: false. </p>
 
 </div>
 </div>
@@ -275,7 +261,157 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMImage</b></td></
         </tr>
       </table>
 </div><div class="memdoc">
-<p>If false, skip eager allocation of the per-pixel photon-index containers during construction. The frame/line structure is still built, so the single-pass "virtual fill" intensity path (get_intensity_masked) works and is faster, but fill()/pixel access is not available until pixels are materialized. Default true keeps the classic behaviour. </p>
+<p>If true, the image makes its pixels (the containers for the photons of each pixel) when it is built. If false, only frames and lines are made: get_intensity_masked works and is faster, but fill() and access to pixels need the pixels first. Default: true. </p>
+
+</div>
+</div>
+<a id="a7e7f35ec8010b70780f69bc899162979" name="a7e7f35ec8010b70780f69bc899162979"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e7f35ec8010b70780f69bc899162979">&#9670;&#160;</a></span>marker_event_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int CLSMSettings::marker_event_type = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Event type of the marker records. With CLSM_SP8 it is the routing channel that carries the markers (15). Default: 1. </p>
+
+</div>
+</div>
+<a id="a4d0799ce657dd1c968d89fc43f892e47" name="a4d0799ce657dd1c968d89fc43f892e47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d0799ce657dd1c968d89fc43f892e47">&#9670;&#160;</a></span>marker_frame_start</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int&gt; CLSMSettings::marker_frame_start = {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Marker numbers that start a frame: routing channels of marker records (with CLSM_SP8 their micro times). With an empty list all records form one frame. Default: [1]. </p>
+
+</div>
+</div>
+<a id="a86274d9daa629e5917f48db163d5813b" name="a86274d9daa629e5917f48db163d5813b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86274d9daa629e5917f48db163d5813b">&#9670;&#160;</a></span>marker_line_start</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int CLSMSettings::marker_line_start = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Marker number of a line start: the routing channel of the marker record (with CLSM_SP8 its micro time). Default: 3. </p>
+
+</div>
+</div>
+<a id="a57cc46e202036e014176de72f644c454" name="a57cc46e202036e014176de72f644c454"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57cc46e202036e014176de72f644c454">&#9670;&#160;</a></span>marker_line_stop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int CLSMSettings::marker_line_stop = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Marker number of a line stop: the routing channel of the marker record (with CLSM_SP8 its micro time). With 255 (CLSM_MARKER_NO_STOP) or the number of the line start, a line ends where the next line starts. With a negative number, a line ends after the line duration of the file header. Default: 2. </p>
+
+</div>
+</div>
+<a id="a7f26eb6c6f3ffc785fd78be2aee2694d" name="a7f26eb6c6f3ffc785fd78be2aee2694d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f26eb6c6f3ffc785fd78be2aee2694d">&#9670;&#160;</a></span>marker_pixel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int CLSMSettings::marker_pixel = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Routing channel of the pixel marker records; used when use_pixel_markers is true. Default: 1. </p>
+
+</div>
+</div>
+<a id="aa6dbf8331641713a5bef2e7ffc2286af" name="aa6dbf8331641713a5bef2e7ffc2286af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6dbf8331641713a5bef2e7ffc2286af">&#9670;&#160;</a></span>n_lines</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int CLSMSettings::n_lines = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Number of lines in a frame (lines). 0 or a negative number means: use the line count that most frames have. When the image size is taken from the file header (n_pixel_per_line is 0), the header sets this field too. Frames with another line count are left out; if no frame has the count, the frames with the most lines stay. Default: -1. </p>
+
+</div>
+</div>
+<a id="a825e93c0f85a686cecad00d50b02fefd" name="a825e93c0f85a686cecad00d50b02fefd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a825e93c0f85a686cecad00d50b02fefd">&#9670;&#160;</a></span>n_pixel_per_line</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int CLSMSettings::n_pixel_per_line = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Number of pixels in a line (pixels). 0 means: take the image size from the file header (with CLSM_BH_SPC130 else from the pixel markers of the first line). If nothing gives it, the lines have no pixels. Default: 0. </p>
+
+</div>
+</div>
+<a id="a27f4f3e233ab75dd11784ecde0c2cbb4" name="a27f4f3e233ab75dd11784ecde0c2cbb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27f4f3e233ab75dd11784ecde0c2cbb4">&#9670;&#160;</a></span>reading_routine</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int CLSMSettings::reading_routine = CLSM_DEFAULT</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The reading routine of the microscope: CLSM_DEFAULT (0), CLSM_SP5 (1, Leica SP5), CLSM_SP8 (2, Leica SP8) or CLSM_BH_SPC130 (3, Becker &amp; Hickl SPC-130). With CLSM_SP5, CLSM_SP8 and CLSM_BH_SPC130 the image sets the marker fields itself and does not use the values given here. Default: CLSM_DEFAULT. </p>
+
+</div>
+</div>
+<a id="ab92975640a6840e8088abd9d81fedb89" name="ab92975640a6840e8088abd9d81fedb89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab92975640a6840e8088abd9d81fedb89">&#9670;&#160;</a></span>skip_after_last_frame_marker</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CLSMSettings::skip_after_last_frame_marker = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>If true, the records after the last frame marker belong to no frame. If false, they form the last frame, which stays in the image only when it has the full number of lines. Default: false. </p>
+
+</div>
+</div>
+<a id="a7a948c71cabc1f1f482247c4b425de6f" name="a7a948c71cabc1f1f482247c4b425de6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a948c71cabc1f1f482247c4b425de6f">&#9670;&#160;</a></span>skip_before_first_frame_marker</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CLSMSettings::skip_before_first_frame_marker = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>If true, the records before the first frame marker belong to no frame. If false, they form a frame, which stays in the image only when it has the full number of lines. Default: false. </p>
 
 </div>
 </div>
@@ -290,7 +426,22 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CLSMImage</b></td></
         </tr>
       </table>
 </div><div class="memdoc">
-<p>When true, split frames into separate channel groups using channel-flip markers. When false (default), keep a flat single-channel view regardless of flips. </p>
+<p>If true, filling the image with more than one routing channel repeats the frames once per channel, and each block of frames holds the photons of one channel. If false, the photons of all chosen channels go into the same frames. Default: false. </p>
+
+</div>
+</div>
+<a id="a0ce145a0c01bdbb26a89fa8d730c14a4" name="a0ce145a0c01bdbb26a89fa8d730c14a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ce145a0c01bdbb26a89fa8d730c14a4">&#9670;&#160;</a></span>use_pixel_markers</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CLSMSettings::use_pixel_markers = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>If true, pixel marker records set the pixel edges in a line (Becker &amp; Hickl pixel clock). If false, a line is cut into pixels of equal duration. Default: false. </p>
 
 </div>
 </div>

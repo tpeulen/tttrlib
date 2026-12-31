@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/single-molecule';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -83,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -627,7 +628,7 @@ burst durations. To obtain equal averaging the observation times can be unified 
 <p>Due to the low number of photons (60-500 photons per burst) detected per burst it
 is not reasonable to apply complex models to describe the fluorescence intensity
 decays. However, an averaged fluorescence lifetime can be determined for each burst
-using maximum likelihood algorithms <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../zreferences.html#id49" title="Michael Maus, Mircea Cotlet, Johan Hofkens, Thomas Gensch, Frans C De Schryver, J Schaffer, and CAM Seidel. An experimental comparison of the maximum likelihood estimation and nonlinear least-squares fluorescence lifetime analysis of single molecules. Analytical chemistry, 73(9):2078–2086, 2001.">MCH+01</a>]</span>. Note that the determined lifetime
+using maximum likelihood algorithms <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../zreferences.html#id55" title="Michael Maus, Mircea Cotlet, Johan Hofkens, Thomas Gensch, Frans C De Schryver, J Schaffer, and CAM Seidel. An experimental comparison of the maximum likelihood estimation and nonlinear least-squares fluorescence lifetime analysis of single molecules. Analytical chemistry, 73(9):2078–2086, 2001.">MCH+01</a>]</span>. Note that the determined lifetime
 is the fluorescence weighted average lifetime, <span class="math notranslate nohighlight">\(\langle \tau \rangle_F\)</span>, and not the
 species weighted average lifetime, <span class="math notranslate nohighlight">\(\langle \tau \rangle_x\)</span>. Given a mixture of
 fluorescence species with the species fractions <span class="math notranslate nohighlight">\(x^{(i)}\)</span> and corresponding
@@ -641,7 +642,7 @@ Based on these parameter multi-dimensional frequency histograms can be construct
 <section id="pie">
 <h3>PIE<a class="headerlink" href="#pie" title="Link to this heading">#</a></h3>
 <p>An analysis of a MFD-PIE measurement with multidimensional histograms is in
-application <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../zreferences.html#id48" title="Volodymyr Kudryavtsev, Martin Sikor, Stanislav Kalinin, Dejana Mokranjac, Claus AM Seidel, and Don C Lamb. Combining mfd and pie for accurate single-pair förster resonance energy transfer measurements. ChemPhysChem, 13(4):1060–1078, 2012.">KSK+12</a>]</span>. The macro time (in seconds) is
+application <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../zreferences.html#id54" title="Volodymyr Kudryavtsev, Martin Sikor, Stanislav Kalinin, Dejana Mokranjac, Claus AM Seidel, and Don C Lamb. Combining mfd and pie for accurate single-pair förster resonance energy transfer measurements. ChemPhysChem, 13(4):1060–1078, 2012.">KSK+12</a>]</span>. The macro time (in seconds) is
 used to track changes in sample properties (e.g. degradation, adsorption,
 or FRET levels shift) in the course of the measurement. Comparison of burst
 length of two PIE-channels <span class="math notranslate nohighlight">\(T_{G+R|D}-T_{R|A}\)</span>  provides a mean to filter
@@ -649,7 +650,7 @@ bursts exhibiting acceptor dye photobleaching, which may be otherwise confused w
 FRET dynamics. Here <span class="math notranslate nohighlight">\(T_{G+R|D}\)</span> is the mean macro time of the photons detected
 in the donor- or acceptor channel after donor excitation and <span class="math notranslate nohighlight">\(T_{R|A}\)</span> is
 the mean macro time of red photons after direct excitation of the acceptor
-<span class="bibtex-citation" id="id4">[<a class="reference internal" href="../zreferences.html#id48" title="Volodymyr Kudryavtsev, Martin Sikor, Stanislav Kalinin, Dejana Mokranjac, Claus AM Seidel, and Don C Lamb. Combining mfd and pie for accurate single-pair förster resonance energy transfer measurements. ChemPhysChem, 13(4):1060–1078, 2012.">KSK+12</a>]</span>. The PIE stoichiometry, <span class="math notranslate nohighlight">\(S_{PIE}\)</span>, is used to
+<span class="bibtex-citation" id="id4">[<a class="reference internal" href="../zreferences.html#id54" title="Volodymyr Kudryavtsev, Martin Sikor, Stanislav Kalinin, Dejana Mokranjac, Claus AM Seidel, and Don C Lamb. Combining mfd and pie for accurate single-pair förster resonance energy transfer measurements. ChemPhysChem, 13(4):1060–1078, 2012.">KSK+12</a>]</span>. The PIE stoichiometry, <span class="math notranslate nohighlight">\(S_{PIE}\)</span>, is used to
 filter FRET molecules (D,A) from incomplete (D,0) (A,0) or mislabeled molecules (A,A) (D,D).
 The PIE stoichiometry is given by:</p>
 <div class="math notranslate nohighlight">
@@ -768,7 +769,7 @@ donor decay and no conformational dynamics this relation is given by:</p>
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -787,6 +788,11 @@ donor decay and no conformational dynamics this relation is given by:</p>
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

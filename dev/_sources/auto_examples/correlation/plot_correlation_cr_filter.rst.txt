@@ -53,6 +53,12 @@ that decreased the correlation amplitude.
     import tttrlib
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 34-39
 
 Implementation
@@ -69,6 +75,12 @@ Use TTTRLIB_DATA if set, otherwise fall back to repository layout
         (p / "tttr-data" for p in Path(__file__).resolve().parents
          if (p / "tttr-data").is_dir()), ".")).resolve()
     data = tttrlib.TTTR(str(DATA_ROOT / 'bh/bh_spc132.spc'), 'SPC-130')
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 45-50
@@ -90,6 +102,12 @@ If ``make_fine`` is set to false the micro time is not used for correlation.
     }
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 57-60
 
 In the TTTR data the channel number 0 and 8 correspond to the green detectors.
@@ -106,6 +124,12 @@ in channel [8].
         channels=corr_channels_green,
         **settings
     )
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 68-72
@@ -125,6 +149,12 @@ the photons in the channel [1, 9].
         channels=channels_green_red,
         **settings
     )
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 80-87
@@ -148,6 +178,12 @@ illustrated.
     }
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 94-98
 
 A selection can be made using the function ``selection_by_count_rate`` or using
@@ -169,6 +205,12 @@ the ``get_tttr_by_count_rate`` method of a TTTR object.
     tttr_selection = data.get_tttr_by_count_rate(**filter_options)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 108-109
 
 Next, we computed correlations for the green/green and green/red.
@@ -187,6 +229,12 @@ Next, we computed correlations for the green/green and green/red.
         tttr=tttr_selection,
         **settings
     )
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 121-124
@@ -230,6 +278,17 @@ correlations.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/correlation/images/sphx_glr_plot_correlation_cr_filter_001.png
+   :alt: RAW correlations, Count rate filtered correlations
+   :srcset: /auto_examples/correlation/images/sphx_glr_plot_correlation_cr_filter_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 155-165
 
 Count rate threshold
@@ -255,6 +314,12 @@ correlation curve of the unfiltered data.
     x_unfiltered, y_unfiltered = correlator.x_axis, correlator.correlation
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 173-176
 
 Next, we define the filter parameter values. Here, we select for
@@ -271,6 +336,12 @@ time windows (TWs) with at least two photons in time windows of
         'time_window': 10.0,  # 10 seconds
         'invert': True  # set invert to True to select TW with more than 50 ph
     }
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 184-188
@@ -293,6 +364,12 @@ window has at least two photons.
         correlator = tttrlib.Correlator(tttr=tttr, **corr_settings, channels=corr_channels_green)
         correlations.append(correlator.correlation)
     correlations = np.array(correlations)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 199-204
@@ -321,6 +398,22 @@ be used in methods such as Photon Arrival-Time Interval Distribution
     ax[0].set_xlabel(r'corr. time (ms) ')
     ax[0].set_ylabel(r'corr. amplitude')
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/correlation/images/sphx_glr_plot_correlation_cr_filter_002.png
+   :alt: plot correlation cr filter
+   :srcset: /auto_examples/correlation/images/sphx_glr_plot_correlation_cr_filter_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.570 seconds)
 
 
 .. _sphx_glr_download_auto_examples_correlation_plot_correlation_cr_filter.py:

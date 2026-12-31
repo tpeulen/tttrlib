@@ -132,6 +132,12 @@ is a distance and not a lifetime; a lifetime could not represent it.
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 112-116
 
 Simulate a three-state system
@@ -178,6 +184,18 @@ makes the kinetics worth recovering rather than assuming.
     print(f"{eng.get_n_photons()} photons, {eng.get_n_symbols()} symbols, 3 states")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    30000 photons, 128 symbols, 3 states
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 151-157
 
 Refine
@@ -208,6 +226,19 @@ not a heuristic bolted on beside one.
 
     print(f"distances: {R.round(2)}   truth {R_TRUE}")
     print(f"rates k01={A[0, 1]:.5f} k12={A[1, 2]:.5f}   truth {K[0, 1]:.5f} {K[1, 2]:.5f}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    distances: [42.11 52.68 63.95]   truth [42. 52. 64.]
+    rates k01=0.00097 k12=0.00059   truth 0.00080 0.00060
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 176-180
@@ -255,6 +286,17 @@ the refinement trajectory, which starts wrong on purpose.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_distance_refinement_001.png
+   :alt: Recovered distance distributions solid: fitted   dashed: truth, Refinement from a wrong start dashed: truth
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_distance_refinement_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 214-231
 
 What this shows
@@ -274,6 +316,11 @@ state count or the parameter count per state makes the optimum harder to find
 and the answer easier to over-read; :func:`HMM.sample` supplies a posterior
 over the kinetics, and the same external loop can be run over a posterior draw
 rather than a point estimate.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 1.229 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_hmm_distance_refinement.py:

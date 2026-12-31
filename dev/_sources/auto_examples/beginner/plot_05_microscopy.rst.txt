@@ -56,6 +56,12 @@ Notes
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 37-40
 
 Load the Zeiss LSM 980 demo data --------------------------------------------
@@ -71,7 +77,7 @@ the data bundle is not installed an informative error is raised.
             "imaging/zeiss/lsm980_pq/Training_2021-03-04.sptw/Cell_GFP/Cell1_T_0_P_0_Idx_4.ptu"
         )
     except FileNotFoundError as exc:
-        raise SystemExit(
+        raise RuntimeError(
             "Demo CLSM data not found. Set TTTRLIB_DATA to the directory containing "
             "the reference data bundle (see test/test_settings.py)."
         ) from exc
@@ -97,6 +103,20 @@ the data bundle is not installed an informative error is raised.
     print(f"Intensity volume shape (frames, lines, pixels): {intensity.shape}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Using Zeiss file: /home/runner/work/tttrlib/tttrlib/tttr-data/imaging/zeiss/lsm980_pq/Training_2021-03-04.sptw/Cell_GFP/Cell1_T_0_P_0_Idx_4.ptu
+    Total TTTR events: 64,753,297
+    Intensity volume shape (frames, lines, pixels): (86, 512, 512)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 71-75
 
 Frame projection (sum over time) --------------------------------------------
@@ -120,6 +140,17 @@ dynamic range is high.
     fig_proj.tight_layout()
 
 
+
+
+.. image-sg:: /auto_examples/beginner/images/sphx_glr_plot_05_microscopy_001.png
+   :alt: Zeiss LSM 980 CLSM — sum over frames (channel 0)
+   :srcset: /auto_examples/beginner/images/sphx_glr_plot_05_microscopy_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 87-92
 
 Mean micro-time map for the first frame -------------------------------------
@@ -138,7 +169,7 @@ pixels with at least three photons contribute to the estimate.
     )
 
     if mean_micro.size == 0:
-        raise SystemExit("Mean micro-time image is empty; check that the data file contains CLSM frames.")
+        raise RuntimeError("Mean micro-time image is empty; check that the data file contains CLSM frames.")
 
     frame0_micro = mean_micro[0]
     frame0_micro = np.clip(frame0_micro, 0.0, None)
@@ -153,6 +184,17 @@ pixels with at least three photons contribute to the estimate.
     fig_micro.tight_layout()
 
 
+
+
+.. image-sg:: /auto_examples/beginner/images/sphx_glr_plot_05_microscopy_002.png
+   :alt: Zeiss LSM 980 CLSM — frame 0 mean micro time
+   :srcset: /auto_examples/beginner/images/sphx_glr_plot_05_microscopy_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 113-120
 
 Summary
@@ -162,6 +204,11 @@ The Zeiss LSM 980 TTTR file is converted into a CLSM image using the same
 parameters as the unit tests. The intensity volume can be projected to obtain
 a quick overview, while ``get_mean_micro_time`` yields a pseudo-lifetime map
 that highlights regions with different fluorescence decay characteristics.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 3.170 seconds)
 
 
 .. _sphx_glr_download_auto_examples_beginner_plot_05_microscopy.py:

@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/decay';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -83,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -475,6 +476,7 @@
 <li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">Other names</a></li>
 </ul>
 </div>
 </nav></div>
@@ -557,19 +559,19 @@
 </dd>
 </dl>
 <dl class="simple" id="api-blind-irf-estimate-array">
-<dt><code class="docutils literal notranslate"><span class="pre">blind_irf_estimate_array(blind_irf_data,</span> <span class="pre">dt=1.0,</span> <span class="pre">rl_iterations=500,</span> <span class="pre">regularization=3,</span> <span class="pre">sg_window=11,</span> <span class="pre">sg_order=3)</span></code></dt><dd><p>Response function of every channel estimated from the decays alone; one column per channel, same shape out.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">blind_irf_estimate_array(blind_irf_data,</span> <span class="pre">dt=1.0,</span> <span class="pre">rl_iterations=500,</span> <span class="pre">regularization=3,</span> <span class="pre">sg_window=11,</span> <span class="pre">sg_order=3)</span></code></dt><dd><p>Estimate the instrument response function (IRF) from measured fluorescence decays alone, without a scatter measurement.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-decay-fit23-model-curve">
-<dt><code class="docutils literal notranslate"><span class="pre">decay_fit23_model_curve(param,</span> <span class="pre">irf,</span> <span class="pre">bg,</span> <span class="pre">dt,</span> <span class="pre">corrections,</span> <span class="pre">model)</span></code></dt><dd><p>The model of <code class="docutils literal notranslate"><span class="pre">fit23</span></code> for <code class="docutils literal notranslate"><span class="pre">[tau,</span> <span class="pre">gamma,</span> <span class="pre">r0,</span> <span class="pre">rho]</span></code>, parallel then perpendicular.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit23_model_curve(param,</span> <span class="pre">irf,</span> <span class="pre">bg,</span> <span class="pre">dt,</span> <span class="pre">corrections,</span> <span class="pre">model)</span></code></dt><dd><p>Compute the model decay of fit23 for given parameters, without data.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-decay-fit-default-links">
-<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_default_links(name,</span> <span class="pre">n=0)</span></code></dt><dd><p>Link vector holding every parameter the registry marks <code class="docutils literal notranslate"><span class="pre">fixed_default</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_default_links(name,</span> <span class="pre">n=0)</span></code></dt><dd><p>Link vector holding every parameter the registry marks `fixed_default`.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-decay-fit-is-registered">
-<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_is_registered(name)</span></code></dt><dd><p>Whether <code class="docutils literal notranslate"><span class="pre">name</span></code> is already a registered fit, without registering the built-ins first.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_is_registered(name)</span></code></dt><dd><p>Whether `name` is already a registered fit, without registering the built-ins first.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-decay-fit-names">
@@ -577,19 +579,19 @@
 </dd>
 </dl>
 <dl class="simple" id="api-decay-fit-parameter-names">
-<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_parameter_names(name,</span> <span class="pre">n=0)</span></code></dt><dd><p>Parameter-slot names of <code class="docutils literal notranslate"><span class="pre">name</span></code>, in flattened order.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_parameter_names(name,</span> <span class="pre">n=0)</span></code></dt><dd><p>Parameter-slot names of `name`, in flattened order.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-decay-fit-result-names">
-<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_result_names(name,</span> <span class="pre">n=0)</span></code></dt><dd><p>Result-column names of <code class="docutils literal notranslate"><span class="pre">name</span></code>, in flattened order.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_result_names(name,</span> <span class="pre">n=0)</span></code></dt><dd><p>Result-column names of `name`, in flattened order.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-decay-fit-setup-names">
-<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_setup_names(name)</span></code></dt><dd><p>Setup-slot names of <code class="docutils literal notranslate"><span class="pre">name</span></code>, in flattened order.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_setup_names(name)</span></code></dt><dd><p>Setup-slot names of `name`, in flattened order.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-decay-fit-setup-vector">
-<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_setup_vector(name,</span> <span class="pre">values_json=&quot;{}&quot;)</span></code></dt><dd><p>Build <code class="docutils literal notranslate"><span class="pre">name's</span></code> flat setup vector from named values.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">decay_fit_setup_vector(name,</span> <span class="pre">values_json=&quot;{}&quot;)</span></code></dt><dd><p>Build `name’s` flat setup vector from named values.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-decay-pattern-fit">
@@ -601,27 +603,27 @@
 </dd>
 </dl>
 <dl class="simple" id="api-dfa-convolve">
-<dt><code class="docutils literal notranslate"><span class="pre">dfa_convolve(rates,</span> <span class="pre">weights,</span> <span class="pre">irf,</span> <span class="pre">n_bins,</span> <span class="pre">shift_bins,</span> <span class="pre">method)</span></code></dt><dd><p>Periodic decay of a rate spectrum convolved with a response, which may be shifted by a fraction of a bin.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">dfa_convolve(rates,</span> <span class="pre">weights,</span> <span class="pre">irf,</span> <span class="pre">n_bins,</span> <span class="pre">shift_bins,</span> <span class="pre">method)</span></code></dt><dd><p>A sum of exponentials under periodic excitation, convolved with the instrument response.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-dfa-convolved-decay">
-<dt><code class="docutils literal notranslate"><span class="pre">dfa_convolved_decay(rates,</span> <span class="pre">weights,</span> <span class="pre">irf,</span> <span class="pre">n_bins,</span> <span class="pre">shift_bins)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">dfa_convolve</span></code> with the method chosen by the library.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">dfa_convolved_decay(rates,</span> <span class="pre">weights,</span> <span class="pre">irf,</span> <span class="pre">n_bins,</span> <span class="pre">shift_bins)</span></code></dt><dd><p>A sum of exponentials under periodic excitation, convolved with the instrument response by the plain product of the Fourier spectra.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-dfa-periodic-decay">
-<dt><code class="docutils literal notranslate"><span class="pre">dfa_periodic_decay(rates,</span> <span class="pre">weights,</span> <span class="pre">n_bins)</span></code></dt><dd><p>Decay of a rate spectrum under periodic excitation, rates per bin.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">dfa_periodic_decay(rates,</span> <span class="pre">weights,</span> <span class="pre">n_bins)</span></code></dt><dd><p>The decay of a sum of exponentials under periodic excitation, without instrument response.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-dfa-vv-vh-convolved">
-<dt><code class="docutils literal notranslate"><span class="pre">dfa_vv_vh_convolved(kd,</span> <span class="pre">pd,</span> <span class="pre">kf,</span> <span class="pre">pf,</span> <span class="pre">ka,</span> <span class="pre">pa,</span> <span class="pre">r0,</span> <span class="pre">g,</span> <span class="pre">irf,</span> <span class="pre">n_bins,</span> <span class="pre">shift_bins,</span> <span class="pre">method)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">dfa_vv_vh_decay</span></code> convolved with the response function.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">dfa_vv_vh_convolved(kd,</span> <span class="pre">pd,</span> <span class="pre">kf,</span> <span class="pre">pf,</span> <span class="pre">ka,</span> <span class="pre">pa,</span> <span class="pre">r0,</span> <span class="pre">g,</span> <span class="pre">irf,</span> <span class="pre">n_bins,</span> <span class="pre">shift_bins,</span> <span class="pre">method)</span></code></dt><dd><p>The decays that the detectors VV and VH see for a donor with FRET and rotation, convolved with the instrument response.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-dfa-vv-vh-decay">
-<dt><code class="docutils literal notranslate"><span class="pre">dfa_vv_vh_decay(kd,</span> <span class="pre">pd,</span> <span class="pre">kf,</span> <span class="pre">pf,</span> <span class="pre">ka,</span> <span class="pre">pa,</span> <span class="pre">r0,</span> <span class="pre">g,</span> <span class="pre">n_bins)</span></code></dt><dd><p>Parallel and perpendicular decay for spectra of donor, FRET and rotation rates.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">dfa_vv_vh_decay(kd,</span> <span class="pre">pd,</span> <span class="pre">kf,</span> <span class="pre">pf,</span> <span class="pre">ka,</span> <span class="pre">pa,</span> <span class="pre">r0,</span> <span class="pre">g,</span> <span class="pre">n_bins)</span></code></dt><dd><p>The decays that the detectors VV and VH see for a donor with FRET and rotation, under periodic excitation and without instrument response.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-discriminate-small-amplitudes">
-<dt><code class="docutils literal notranslate"><span class="pre">discriminate_small_amplitudes(lifetime_spectrum,</span> <span class="pre">amplitude_threshold)</span></code></dt><dd><p>Threshold the amplitudes</p>
+<dt><code class="docutils literal notranslate"><span class="pre">discriminate_small_amplitudes(lifetime_spectrum,</span> <span class="pre">amplitude_threshold)</span></code></dt><dd><p>Threshold the amplitudes in the interleaved lifetime spectrum.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-fconv">
@@ -629,7 +631,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-fconv-cs-time-axis">
-<dt><code class="docutils literal notranslate"><span class="pre">fconv_cs_time_axis(inplace_output,</span> <span class="pre">time_axis,</span> <span class="pre">instrument_response_function,</span> <span class="pre">lifetime_spectrum,</span> <span class="pre">convolution_start=0,</span> <span class="pre">convolution_stop=-1)</span></code></dt><dd><p>Compute the fluorescence decay for a lifetime spectrum and a instrument response function.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">fconv_cs_time_axis(inplace_output,</span> <span class="pre">time_axis,</span> <span class="pre">instrument_response_function,</span> <span class="pre">lifetime_spectrum,</span> <span class="pre">convolution_start=0,</span> <span class="pre">convolution_stop=-1)</span></code></dt><dd><p>Compute the fluorescence decay for a lifetime spectrum and an instrument response function.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-fconv-per">
@@ -641,7 +643,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-fconv-per-cs-2ch">
-<dt><code class="docutils literal notranslate"><span class="pre">fconv_per_cs_2ch(fit0,</span> <span class="pre">fit1,</span> <span class="pre">x0,</span> <span class="pre">x1,</span> <span class="pre">lamp0,</span> <span class="pre">lamp1,</span> <span class="pre">numexp,</span> <span class="pre">stop,</span> <span class="pre">n_points,</span> <span class="pre">period,</span> <span class="pre">conv_stop,</span> <span class="pre">dt)</span></code></dt><dd><p>Two-channel periodic convolution (as fconv_per_cs) for a pair of detection channels that share the same set of lifetimes (e.g. the parallel and perpendicular channels of a polarisation-resolved decay).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">fconv_per_cs_2ch(fit0,</span> <span class="pre">fit1,</span> <span class="pre">x0,</span> <span class="pre">x1,</span> <span class="pre">lamp0,</span> <span class="pre">lamp1,</span> <span class="pre">numexp,</span> <span class="pre">stop,</span> <span class="pre">n_points,</span> <span class="pre">period,</span> <span class="pre">conv_stop,</span> <span class="pre">dt)</span></code></dt><dd><p>Two-channel periodic convolution (as fconv_per_cs) for a pair of detection channels that share the same set of lifetimes (e.g. the detectors VV and VH of a polarisation-resolved decay).</p>
 </dd>
 </dl>
 <dl class="simple" id="api-fconv-per-cs-jacobian">
@@ -649,7 +651,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-fconv-per-cs-time-axis">
-<dt><code class="docutils literal notranslate"><span class="pre">fconv_per_cs_time_axis(model,</span> <span class="pre">time_axis,</span> <span class="pre">irf,</span> <span class="pre">lifetime_spectrum,</span> <span class="pre">convolution_start=0,</span> <span class="pre">convolution_stop=-1,</span> <span class="pre">period=100.0)</span></code></dt><dd><p>Compute the fluorescence decay for a lifetime spectrum and a instrument response function considering periodic excitation.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">fconv_per_cs_time_axis(model,</span> <span class="pre">time_axis,</span> <span class="pre">irf,</span> <span class="pre">lifetime_spectrum,</span> <span class="pre">convolution_start=0,</span> <span class="pre">convolution_stop=-1,</span> <span class="pre">period=100.0)</span></code></dt><dd><p>Compute the fluorescence decay for a lifetime spectrum and an instrument response function considering periodic excitation.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-fconv-per-simd">
@@ -669,7 +671,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-fit-linked">
-<dt><code class="docutils literal notranslate"><span class="pre">fit_linked(model,</span> <span class="pre">prototype,</span> <span class="pre">data_matrix,</span> <span class="pre">n_rows,</span> <span class="pre">n_cols,</span> <span class="pre">x0,</span> <span class="pre">constraints,</span> <span class="pre">max_iterations=0)</span></code></dt><dd><p>Fit many measurements together, with parameters shared between them.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">fit_linked(model,</span> <span class="pre">prototype,</span> <span class="pre">data_matrix,</span> <span class="pre">n_rows,</span> <span class="pre">n_cols,</span> <span class="pre">x0,</span> <span class="pre">constraints,</span> <span class="pre">max_iterations=0)</span></code></dt><dd><p>Fit many measurements **together**, with parameters shared between them.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-fit-names">
@@ -801,19 +803,19 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
-<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s `kind`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
-<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+<td><p>Log prior density at `x`, or `-inf` outside the support.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
 <td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
-<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+<td><p>Hard `(lower, upper)` support, handed to the optimiser as box bounds. Smooth unbounded priors return `(-inf, +inf)` and act through `residuals` instead.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+<td><p>State dict, `kind` plus the distribution parameters.</p></td>
 </tr>
 </tbody>
 </table>
@@ -830,40 +832,40 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">evaluate</span></code>()</p></td>
-<td><p>Score <code class="docutils literal notranslate"><span class="pre">parameters</span></code> without optimising.</p></td>
+<td><p>Score `parameters` without optimising.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit</span></code>()</p></td>
-<td><p>Optimise from <code class="docutils literal notranslate"><span class="pre">parameters</span></code>.</p></td>
+<td><p>Optimise from `parameters`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit_linked</span></code>()</p></td>
-<td><p>Fit every row together, with parameters shared between rows.</p></td>
+<td><p>Fit every row **together**, with parameters shared between rows.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_many</span></code>()</p></td>
-<td><p>Fit every row of <code class="docutils literal notranslate"><span class="pre">data_matrix</span></code>, each independently.</p></td>
+<td><p>Fit every row of `data_matrix`, each independently.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lnprob</span></code>()</p></td>
-<td><p>Log posterior at <code class="docutils literal notranslate"><span class="pre">parameters</span></code> — log likelihood plus log prior.</p></td>
+<td><p>Log posterior at `parameters:` log likelihood plus log prior.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_curve</span></code>()</p></td>
-<td><p>The model curve at <code class="docutils literal notranslate"><span class="pre">parameters</span></code>, with no reference to the data.</p></td>
+<td><p>The model curve at `parameters`, with no reference to the data.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_parameters</span></code>()</p></td>
-<td></td>
+<td><p>Gives the length of the parameter vector of the model for a problem.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_results</span></code>()</p></td>
-<td></td>
+<td><p>Gives the length of the result vector of the model for a problem.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>()</p></td>
 <td><p>Registry key of the wrapped model.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">supports_gradient</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether the model can give the derivatives of its objective.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">supports_lnprob</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether the model can give the log probability of its parameters.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">supports_model_curve</span></code>()</p></td>
-<td><p>Whether <code class="docutils literal notranslate"><span class="pre">model_curve</span></code> is available for this model.</p></td>
+<td><p>Whether `model_curve` is available for this model.</p></td>
 </tr>
 </tbody>
 </table>
@@ -906,37 +908,37 @@
 <td><p>All parameters free.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">code</span></code>()</p></td>
-<td><p>Link code of slot <code class="docutils literal notranslate"><span class="pre">i</span></code>, treating an absent vector as all-free.</p></td>
+<td><p>Link code of slot `i`, treating an absent vector as all-free.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_fixed_mask</span></code>()</p></td>
 <td><p>Translate a legacy boolean mask (non-zero meaning fixed).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_json</span></code>()</p></td>
-<td></td>
+<td><p>Makes constraints from a JSON object as `to_json` gives it.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_json</span></code>()</p></td>
-<td></td>
+<td><p>Gives the constraints as JSON text: the link vector and the priors.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_fixed</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether a parameter is held at its start value in a fit.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link</span></code></p></td>
 <td><p>One entry per parameter slot; empty means “everything free”.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prior</span></code>()</p></td>
-<td><p>Prior on slot <code class="docutils literal notranslate"><span class="pre">i</span></code>, or null.</p></td>
+<td><p>Prior on slot `i`, or null.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">priors</span></code></p></td>
 <td><p>Optional prior per parameter slot; entries may be null.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_json</span></code>()</p></td>
-<td></td>
+<td><p>Replaces the constraints by those of a JSON text as get_json gives it.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_prior_json</span></code>()</p></td>
-<td></td>
+<td><p>Sets the prior of one parameter from the JSON state of a prior.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td></td>
+<td><p>Gives the constraints as a JSON object: the link vector and the priors.</p></td>
 </tr>
 </tbody>
 </table>
@@ -988,7 +990,7 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit</span></code>()</p></td>
-<td></td>
+<td><p>Fits a sum of exponential decays, convolved with the IRF, to a decay histogram by Poisson maximum likelihood.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_batch_flat</span></code>()</p></td>
 <td><p>Fit a row-major matrix without per-row model allocation in the returned value. n_cols must equal irf.size() or 2*irf.size().</p></td>
@@ -1003,7 +1005,7 @@
 <td><p>Profile amplitudes by EM with every supplied lifetime held fixed. Fixed lifetimes must lie within the configured tau bounds; out-of-range values are rejected rather than silently clamped. This avoids constructing a mask at language-binding call sites and guarantees that no coordinate-search work is performed.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_fixed_lifetimes_buffers</span></code>()</p></td>
-<td><p>numpy-buffer overload of <code class="docutils literal notranslate"><span class="pre">fit_fixed_lifetimes()</span></code>.</p></td>
+<td><p>numpy-buffer overload of fit_fixed_lifetimes().</p></td>
 </tr>
 </tbody>
 </table>
@@ -1031,34 +1033,37 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">em_tolerance</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">include_model</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit_stop</span></code></p></td>
+<td><p>One past the last channel that is compared with the data; negative, or beyond the last channel, means all. The response is convolved over the whole axis; decays and background are normalised over the channels that are left, and the model is zero outside them.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">include_model</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">initial_background_fraction</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">initial_background_fraction</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lifetime_tolerance</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lifetime_tolerance</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">likelihood_tolerance</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">likelihood_tolerance</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_em_iterations</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_em_iterations</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_outer_iterations</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_outer_iterations</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">period</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">period</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tail_start</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tail_start</span></code></p></td>
 <td><p>Tail-fit start channel. When &gt;= 0 the fit is a tail fit: each exponential component is a pure decay <code class="docutils literal notranslate"><span class="pre">exp(-(i</span> <span class="pre">-</span> <span class="pre">tail_start)*dt/tau)</span></code> from <code class="docutils literal notranslate"><span class="pre">tail_start</span></code> (no IRF reconvolution — the IRF argument is ignored for the shape), and channels before <code class="docutils literal notranslate"><span class="pre">tail_start</span></code> are excluded from the likelihood. This is the standard approach for FRET sensitised-emission decays, whose rise/prompt is not a simple instrument response. -1 (the default) keeps the normal reconvolution fit.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tau_max</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tau_max</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tau_min</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tau_min</span></code></p></td>
 <td></td>
 </tr>
 </tbody>
@@ -1140,43 +1145,43 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_json</span></code>()</p></td>
-<td><p>Rebuild a prior from a <code class="docutils literal notranslate"><span class="pre">to_json()</span></code> / Python <code class="docutils literal notranslate"><span class="pre">get_state()</span></code> payload.</p></td>
+<td><p>Rebuild a prior from a `to_json()` / Python `get_state()` payload.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_json_string</span></code>()</p></td>
-<td></td>
+<td><p>Builds a prior from its JSON state, as get_json gives it.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_json</span></code>()</p></td>
-<td></td>
+<td><p>Gives the state of the prior as JSON text.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kOutsideSupportResidual</span></code>()</p></td>
 <td><p>Convert a string or number to a floating point number, if possible.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
-<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s `kind`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kinds</span></code>()</p></td>
-<td></td>
+<td><p>Gives the names of all kinds of prior that `from_json` can build.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kinds_table</span></code>()</p></td>
-<td></td>
+<td><p>Gives the table that maps the name of a kind of prior to the function that builds it.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
-<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+<td><p>Log prior density at `x`, or `-inf` outside the support.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
 <td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">register_kind</span></code>()</p></td>
-<td></td>
+<td><p>Adds a kind of prior, or replaces one with the same name.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">residuals</span></code>()</p></td>
 <td><p>Residual entries appended to the data residuals for MAP fitting.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
-<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+<td><p>Hard `(lower, upper)` support, handed to the optimiser as box bounds. Smooth unbounded priors return `(-inf, +inf)` and act through `residuals` instead.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+<td><p>State dict, `kind` plus the distribution parameters.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1199,7 +1204,7 @@
 <td><p>Expected background photons of this decay (background rate x duration), or 0.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">background_of</span></code>()</p></td>
-<td><p>Start of channel <code class="docutils literal notranslate"><span class="pre">c</span></code> ‘s background, whether shared or per-channel.</p></td>
+<td><p>Start of channel `c`’s background, whether shared or per-channel.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data</span></code></p></td>
 <td><p>Experimental histogram, <code class="docutils literal notranslate"><span class="pre">n_channels</span> <span class="pre">*</span> <span class="pre">n_bins</span></code>, channel-major.</p></td>
@@ -1208,25 +1213,25 @@
 <td><p>Width of one micro-time bin, in the same unit as the model’s lifetimes.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_start</span></code></p></td>
-<td><p>First bin of each channel included in the objective.</p></td>
+<td><p>First bin of each channel that is compared with the data (<code class="docutils literal notranslate"><span class="pre">FitRange.h</span></code>).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit_stop</span></code></p></td>
-<td><p>One past the last bin of each channel included in the objective; negative means “to the end of the channel”.</p></td>
+<td><p>One past the last bin of each channel that is compared with the data; negative means “to the end of the channel”.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_json</span></code>()</p></td>
-<td><p>Restore the scalar fields written by <code class="docutils literal notranslate"><span class="pre">to_json</span></code>.</p></td>
+<td><p>Restore the scalar fields written by `to_json`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_json</span></code>()</p></td>
-<td></td>
+<td><p>Gives the description of the problem as JSON text, without its arrays.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">irf</span></code></p></td>
 <td><p>Instrument response, either <code class="docutils literal notranslate"><span class="pre">n_bins</span></code> (shared by every channel) or <code class="docutils literal notranslate"><span class="pre">n_channels</span> <span class="pre">*</span> <span class="pre">n_bins</span></code> (one per channel). Both are accepted because a polarisation-resolved setup may or may not have measured the two detectors’ responses separately; <code class="docutils literal notranslate"><span class="pre">irf_is_per_channel()</span></code> reports which.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">irf_is_per_channel</span></code>()</p></td>
-<td><p>True when <code class="docutils literal notranslate"><span class="pre">irf</span></code> holds one response per channel rather than one shared.</p></td>
+<td><p>True when `irf` holds one response per channel rather than one shared.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">irf_of</span></code>()</p></td>
-<td><p>Start of channel <code class="docutils literal notranslate"><span class="pre">c</span></code> ‘s IRF, whether shared or per-channel.</p></td>
+<td><p>Start of channel `c`’s IRF, whether shared or per-channel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_valid</span></code>()</p></td>
 <td><p>True when the arrays are sized consistently enough to fit.</p></td>
@@ -1244,16 +1249,16 @@
 <td><p>Additional fixed reference patterns, each sized like <code class="docutils literal notranslate"><span class="pre">irf</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">require_valid</span></code>()</p></td>
-<td><p>Throw <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code> describing the first inconsistency.</p></td>
+<td><p>Throw `std::invalid_argument` describing the first inconsistency.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reset_model</span></code>()</p></td>
-<td><p>Size <code class="docutils literal notranslate"><span class="pre">model</span></code> to <code class="docutils literal notranslate"><span class="pre">data</span></code> and zero it.</p></td>
+<td><p>Size `model` to `data` and zero it.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_data</span></code>()</p></td>
 <td><p>Replace the data with a new decay of the same shape.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_json</span></code>()</p></td>
-<td></td>
+<td><p>Sets the description of the problem from JSON text as get_json gives it.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">setup</span></code></p></td>
 <td><p>Construction/correction inputs, flat, in the order given by the model’s <code class="docutils literal notranslate"><span class="pre">setup</span></code> entry in the registry (<code class="docutils literal notranslate"><span class="pre">fit_setup</span></code> category).</p></td>
@@ -1265,13 +1270,13 @@
 <td><p>One past the last bin included in the objective, clamped into range.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">str</span></code>()</p></td>
-<td></td>
+<td><p>Gives one line of text that describes the problem.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
 <td><p>Describe the problem (not its arrays) as JSON, for provenance records.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">total_size</span></code>()</p></td>
-<td><p>Total number of samples, <code class="docutils literal notranslate"><span class="pre">n_channels</span> <span class="pre">*</span> <span class="pre">n_bins</span></code>.</p></td>
+<td><p>Total number of samples, `n_channels * n_bins`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">validation_error</span></code>()</p></td>
 <td><p>Reason the problem cannot be fitted, or an empty string.</p></td>
@@ -1291,19 +1296,19 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
-<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s `kind`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
-<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+<td><p>Log prior density at `x`, or `-inf` outside the support.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
 <td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
-<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+<td><p>Hard `(lower, upper)` support, handed to the optimiser as box bounds. Smooth unbounded priors return `(-inf, +inf)` and act through `residuals` instead.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+<td><p>State dict, `kind` plus the distribution parameters.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1339,19 +1344,19 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
-<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s `kind`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
-<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+<td><p>Log prior density at `x`, or `-inf` outside the support.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
 <td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
-<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+<td><p>Hard `(lower, upper)` support, handed to the optimiser as box bounds. Smooth unbounded priors return `(-inf, +inf)` and act through `residuals` instead.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+<td><p>State dict, `kind` plus the distribution parameters.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1368,10 +1373,10 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
-<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s `kind`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
-<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+<td><p>Log prior density at `x`, or `-inf` outside the support.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
 <td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
@@ -1380,10 +1385,10 @@
 <td><p>Residual entries appended to the data residuals for MAP fitting.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
-<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+<td><p>Hard `(lower, upper)` support, handed to the optimiser as box bounds. Smooth unbounded priors return `(-inf, +inf)` and act through `residuals` instead.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+<td><p>State dict, `kind` plus the distribution parameters.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1400,10 +1405,10 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
-<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s `kind`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
-<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+<td><p>Log prior density at `x`, or `-inf` outside the support.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
 <td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
@@ -1412,10 +1417,10 @@
 <td><p>Residual entries appended to the data residuals for MAP fitting.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
-<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+<td><p>Hard `(lower, upper)` support, handed to the optimiser as box bounds. Smooth unbounded priors return `(-inf, +inf)` and act through `residuals` instead.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+<td><p>State dict, `kind` plus the distribution parameters.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1432,19 +1437,19 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
-<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s `kind`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
-<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+<td><p>Log prior density at `x`, or `-inf` outside the support.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
 <td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">residuals</span></code>()</p></td>
-<td><p>Exactly <span class="math notranslate nohighlight">\((x-\mu)/\sigma\)</span> — the closed form of the generic deviance.</p></td>
+<td><p>Exactly $(x-\mu)/\sigma$ — the closed form of the generic deviance.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+<td><p>State dict, `kind` plus the distribution parameters.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1484,22 +1489,22 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">components</span></code>()</p></td>
-<td></td>
+<td><p>Gives the priors whose product this prior is.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
-<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s `kind`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
-<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+<td><p>Log prior density at `x`, or `-inf` outside the support.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">residuals</span></code>()</p></td>
 <td><p>Residual entries appended to the data residuals for MAP fitting.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
-<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+<td><p>Hard `(lower, upper)` support, handed to the optimiser as box bounds. Smooth unbounded priors return `(-inf, +inf)` and act through `residuals` instead.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+<td><p>State dict, `kind` plus the distribution parameters.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1516,19 +1521,19 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
-<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s `kind`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
-<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+<td><p>Log prior density at `x`, or `-inf` outside the support.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
 <td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
-<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+<td><p>Hard `(lower, upper)` support, handed to the optimiser as box bounds. Smooth unbounded priors return `(-inf, +inf)` and act through `residuals` instead.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+<td><p>State dict, `kind` plus the distribution parameters.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1545,22 +1550,22 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
-<td><p>Serialisation tag; must match the Python implementation’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></td>
+<td><p>Serialisation tag; must match the Python implementation’s `kind`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lnpdf</span></code>()</p></td>
-<td><p>Log prior density at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> outside the support.</p></td>
+<td><p>Log prior density at `x`, or `-inf` outside the support.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>()</p></td>
 <td><p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">residuals</span></code>()</p></td>
-<td><p>Empty — the box is enforced through <code class="docutils literal notranslate"><span class="pre">support()</span></code>.</p></td>
+<td><p>Empty — the box is enforced through `support()`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">support</span></code>()</p></td>
-<td><p>Hard <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> support, handed to the optimiser as box bounds. Smooth unbounded priors return <code class="docutils literal notranslate"><span class="pre">(-inf,</span> <span class="pre">+inf)</span></code> and act through <code class="docutils literal notranslate"><span class="pre">residuals</span></code> instead.</p></td>
+<td><p>Hard `(lower, upper)` support, handed to the optimiser as box bounds. Smooth unbounded priors return `(-inf, +inf)` and act through `residuals` instead.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td><p>State dict, <code class="docutils literal notranslate"><span class="pre">kind</span></code> plus the distribution parameters.</p></td>
+<td><p>State dict, `kind` plus the distribution parameters.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1689,7 +1694,7 @@
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1708,6 +1713,11 @@
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

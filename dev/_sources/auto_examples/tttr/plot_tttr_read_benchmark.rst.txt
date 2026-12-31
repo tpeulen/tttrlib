@@ -59,6 +59,12 @@ file is therefore read once before the clock starts.
     ]
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 39-41
 
 ``timeit.repeat`` gives several times; the smallest is the one least disturbed by other
@@ -87,6 +93,21 @@ programs.
               f"phconvert {other[-1]:6.2f} ms/MB")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    SPC-132                      1.2 MB   tttrlib   1.30 ms/MB   phconvert    nan ms/MB
+    SPC-630, 256 channels        1.2 MB   tttrlib   1.32 ms/MB   phconvert    nan ms/MB
+    HT3                         71.8 MB   tttrlib   1.24 ms/MB   phconvert   5.70 ms/MB
+    PTU                         18.7 MB   tttrlib   1.68 ms/MB   phconvert   3.82 ms/MB
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 60-70
 
 .. code-block:: Python
@@ -101,6 +122,22 @@ programs.
     ax.set_xlabel("time to read (ms per MB)")
     ax.legend()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/tttr/images/sphx_glr_plot_tttr_read_benchmark_001.png
+   :alt: plot tttr read benchmark
+   :srcset: /auto_examples/tttr/images/sphx_glr_plot_tttr_read_benchmark_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 6.101 seconds)
 
 
 .. _sphx_glr_download_auto_examples_tttr_plot_tttr_read_benchmark.py:

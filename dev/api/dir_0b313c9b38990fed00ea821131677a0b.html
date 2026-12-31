@@ -92,10 +92,10 @@ Directories</h2></td></tr>
 <tr class="memitem:include" id="r_include"><td class="memItemLeft" align="right" valign="top"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_3a0c736e69e97516a2c1bbdb857b886f.html">include</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md212"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md217"></a>
 `util` — Core Plumbing Utilities</h1>
 <p>The <span class="tt">util</span> module provides foundational infrastructure used across <span class="tt"><a class="el" href="namespacetttrlib.html" title="Continuous-time Markov kinetics, without a photon in sight.">tttrlib</a></span>: logging, progress reporting, byte-order conversion, bit manipulation, CPU feature detection, and parallel-loop helpers. It does not depend on any higher-level module and contains no numerical kernels — those live in the <span class="tt">math</span> module.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md213"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md218"></a>
 Contents</h1>
 <ul>
 <li><b><span class="tt"><a class="el" href="Verbose_8h_source.html">Verbose.h</a></span> / <span class="tt">Verbose.cpp</span></b>: Global verbosity level management and debug output formatting.</li>
@@ -104,12 +104,13 @@ Contents</h1>
 <li><b><span class="tt"><a class="el" href="info_8h_source.html">info.h</a></span></b>: CPU feature detection (AVX / FMA / NEON) and runtime dispatch macros.</li>
 <li><b><span class="tt"><a class="el" href="BitOps_8h_source.html">BitOps.h</a></span></b>: Bit manipulation helpers (<span class="tt">ctz64</span>, <span class="tt">popcount64</span>) for packed bitsets.</li>
 <li><b><span class="tt"><a class="el" href="ByteOrder_8h.html" title="Byte-order conversion.">ByteOrder.h</a></span></b>: Byte-order conversion (big-endian / little-endian swap).</li>
+<li><b><span class="tt"><a class="el" href="Threads_8h.html" title="Whether this process can start threads, and how many workers to use.">Threads.h</a></span></b>: Whether the process can start threads (a web page cannot), and the number of workers to use.</li>
 <li><b><span class="tt"><a class="el" href="ParallelFor_8h.html" title="Minimal work-stealing parallel-for over an index range.">ParallelFor.h</a></span></b>: Parallel for-loop abstraction (OpenMP wrapper).</li>
 <li><b><span class="tt"><a class="el" href="bimap_8h_source.html">bimap.h</a></span></b>: Bidirectional map container.</li>
 <li><b><span class="tt"><a class="el" href="string__encoding_8h_source.html">string_encoding.h</a></span></b>: String encoding helpers (native &lt;-&gt; UTF-8), for vendor headers written in a code page.</li>
 <li><b><span class="tt"><a class="el" href="Sha256_8h_source.html">Sha256.h</a></span></b>: SHA-256 of a buffer or a file (<span class="tt">sha256_file_hex</span>) &ndash; the checksum a <span class="tt">.<a class="el" href="namespacepto.html" title="Everything ptolib declares: the DataStore, the .dstore encoding, the PTO container and the expression...">pto</a></span> records for the measurement it was derived from, and what <span class="tt">registry("plugin")</span> reports for a loaded plugin.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md214"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md219"></a>
 Dependencies</h1>
 <ul>
 <li>None (base utility layer). </li>

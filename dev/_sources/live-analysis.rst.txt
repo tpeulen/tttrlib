@@ -73,7 +73,7 @@ for the kind of experiment:
    * - ``alex``
      - the same from the alternation period (``alex_period`` in seconds)
    * - ``mfd``
-     - anisotropy per colour, from parallel and perpendicular detectors
+     - anisotropy per colour, from the detectors VV and VH
    * - ``three_color_pie``
      - three proximity ratios and two stoichiometries
 
@@ -113,6 +113,11 @@ Correlation, trace and decay
 
 ``StreamingPhasor`` does the same for the phasor and ``StreamingCLSMImage`` for images:
 the frame being scanned, or the sum of the finished ones.
+
+``StreamingCorrelator`` needs the photons in the order of their macro times. A chunk with a
+photon older than the one before it raises an error, and nothing of this chunk is added.
+``StreamingPhasor`` and ``StreamingDecayHistogram`` ignore photons with a micro time beyond
+their axis; ``count()`` and ``total_count()`` say how many they hold.
 
 .. note::
 

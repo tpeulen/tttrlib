@@ -85,21 +85,30 @@ $(function() {
   <div class="headertitle"><div class="title">Histogram&lt; T &gt; Class Template Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>A histogram over one or more axes, counted from a table of values with one row per point.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="Histogram_8h_source.html">Histogram.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:ac8b3289abaed2703f66123c349a906aa" id="r_ac8b3289abaed2703f66123c349a906aa"><td class="memItemLeft" align="right" valign="top"><a id="ac8b3289abaed2703f66123c349a906aa" name="ac8b3289abaed2703f66123c349a906aa"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>update</b> (T *data, int n_rows_data, int n_cols_data)</td></tr>
+<tr class="memitem:ac8b3289abaed2703f66123c349a906aa" id="r_ac8b3289abaed2703f66123c349a906aa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8b3289abaed2703f66123c349a906aa">update</a> (T *data, int n_rows_data, int n_cols_data)</td></tr>
+<tr class="memdesc:ac8b3289abaed2703f66123c349a906aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Count the rows of a table into the histogram, starting from zero.  <br /></td></tr>
 <tr class="memitem:a4e11e8ea1638a8c8c2dae3639c59f4ad" id="r_a4e11e8ea1638a8c8c2dae3639c59f4ad"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e11e8ea1638a8c8c2dae3639c59f4ad">get_histogram</a> (T **hist, int *dim)</td></tr>
-<tr class="memdesc:a4e11e8ea1638a8c8c2dae3639c59f4ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the histogram as a raw pointer and size.  <br /></td></tr>
-<tr class="memitem:abda68c5bdff432c352c9b09724a72e92" id="r_abda68c5bdff432c352c9b09724a72e92"><td class="memItemLeft" align="right" valign="top"><a id="abda68c5bdff432c352c9b09724a72e92" name="abda68c5bdff432c352c9b09724a72e92"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_axis</b> (size_t data_column, <a class="el" href="classHistogramAxis.html">HistogramAxis</a>&lt; T &gt; &amp;new_axis)</td></tr>
-<tr class="memitem:a7903ec379b060170a8ca41fd515f9831" id="r_a7903ec379b060170a8ca41fd515f9831"><td class="memItemLeft" align="right" valign="top"><a id="a7903ec379b060170a8ca41fd515f9831" name="a7903ec379b060170a8ca41fd515f9831"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_axis</b> (size_t data_column, std::string name, T begin, T end, int n_bins, std::string axis_type)</td></tr>
+<tr class="memdesc:a4e11e8ea1638a8c8c2dae3639c59f4ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">The counts of the last <a class="el" href="#ac8b3289abaed2703f66123c349a906aa" title="Count the rows of a table into the histogram, starting from zero.">update()</a>.  <br /></td></tr>
+<tr class="memitem:abda68c5bdff432c352c9b09724a72e92" id="r_abda68c5bdff432c352c9b09724a72e92"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abda68c5bdff432c352c9b09724a72e92">set_axis</a> (size_t data_column, <a class="el" href="classHistogramAxis.html">HistogramAxis</a>&lt; T &gt; &amp;new_axis)</td></tr>
+<tr class="memdesc:abda68c5bdff432c352c9b09724a72e92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the axis that bins one column of the table, from an axis object.  <br /></td></tr>
+<tr class="memitem:a7903ec379b060170a8ca41fd515f9831" id="r_a7903ec379b060170a8ca41fd515f9831"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7903ec379b060170a8ca41fd515f9831">set_axis</a> (size_t data_column, std::string name, T begin, T end, int n_bins, std::string axis_type)</td></tr>
+<tr class="memdesc:a7903ec379b060170a8ca41fd515f9831"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the axis that bins one column of the table, from its range and number of bins.  <br /></td></tr>
 <tr class="memitem:a877e5f1974eb09f51de3a0678916d915" id="r_a877e5f1974eb09f51de3a0678916d915"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classHistogramAxis.html">HistogramAxis</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a877e5f1974eb09f51de3a0678916d915">get_axis</a> (size_t axis_index) const</td></tr>
-<tr class="memdesc:a877e5f1974eb09f51de3a0678916d915"><td class="mdescLeft">&#160;</td><td class="mdescRight">The axis on <span class="tt">axis_index</span>, or a default-constructed one if there is none there.  <br /></td></tr>
+<tr class="memdesc:a877e5f1974eb09f51de3a0678916d915"><td class="mdescLeft">&#160;</td><td class="mdescRight">A copy of the axis that bins one column of the table.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;class T&gt;<br />
+class Histogram&lt; T &gt;</div><p>A histogram over one or more axes, counted from a table of values with one row per point. </p>
+<p>In Python the class is doubleHistogram: values and counts are float64. Make one with doubleHistogram(), give every column of the table an axis with set_axis(column, name, begin, end, n_bins, "lin"), count with update(data), where data has the shape (points, axes), and read the counts with <a class="el" href="#a4e11e8ea1638a8c8c2dae3639c59f4ad" title="The counts of the last update().">get_histogram()</a>. Every <a class="el" href="#ac8b3289abaed2703f66123c349a906aa" title="Count the rows of a table into the histogram, starting from zero.">update()</a> starts from zero. A point is counted only when it is inside every axis; a value up to one bin width below the begin of a "lin" axis counts as inside and falls into the first bin. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a877e5f1974eb09f51de3a0678916d915" name="a877e5f1974eb09f51de3a0678916d915"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a877e5f1974eb09f51de3a0678916d915">&#9670;&#160;</a></span>get_axis()</h2>
 
@@ -125,9 +134,14 @@ template&lt;class T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>The axis on <span class="tt">axis_index</span>, or a default-constructed one if there is none there. </p>
-<p><span class="tt">const</span> is the load-bearing part, not the <span class="tt">find</span>. <span class="tt">axes</span> is a <span class="tt">std::map</span>, and this used to be <span class="tt">return axes[axis_index];</span> on a non-const map &ndash; where <span class="tt">operator[]</span> INSERTS a default-constructed axis for a key that is absent. Reading an axis that did not exist therefore created one and left it in the map, and <span class="tt">axes.size()</span> is the axis count that <span class="tt">getAxisDimensions()</span> reports and <span class="tt">update()</span> iterates, so a phantom axis changed the shape of the next histogram (BUGS 2026-08-11).</p>
-<p>A const map has no inserting <span class="tt">operator[]</span>, so the compiler now rejects that line &ndash; and the next one like it, which is the point. </p>
+<p>A copy of the axis that bins one column of the table. </p>
+<p>Reading an axis does not change the histogram. For a column without an axis the call returns an axis that is not set up, and adds none. The method is const on purpose: a lookup with <span class="tt">axes[axis_index]</span> adds an axis for a column that has none, and the next <a class="el" href="#ac8b3289abaed2703f66123c349a906aa" title="Count the rows of a table into the histogram, starting from zero.">update()</a> then counts with one axis more. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">axis_index</td><td>index of the column of the table (starts at 0) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the axis of the column (in Python a doubleAxis); a change of the returned axis does not reach the histogram, give it back with set_axis </dd></dl>
 
 </div>
 </div>
@@ -160,12 +174,162 @@ template&lt;class T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the histogram as a raw pointer and size. </p>
-<p>Allocates a copy of the internal data that Python can safely own and free. The SWIG typemap will call free() on this pointer when the numpy array is garbage collected.</p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>The counts of the last <a class="el" href="#ac8b3289abaed2703f66123c349a906aa" title="Count the rows of a table into the histogram, starting from zero.">update()</a>. </p>
+<p>In Python the call takes no argument and returns a new float64 array with one count per bin: (bins of axis 0) * (bins of axis 1) * ... values. The array is flat and the last axis runs fastest, so reshape(bins of axis 0, bins of axis 1, ...) gives the counts by axis. Before the first <a class="el" href="#ac8b3289abaed2703f66123c349a906aa" title="Count the rows of a table into the histogram, starting from zero.">update()</a> there are no counts, and in Python the call raises an error. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">hist</td><td>Pointer to receive the data pointer (T*) </td></tr>
-    <tr><td class="paramname">dim</td><td>Pointer to receive the number of elements </td></tr>
+    <tr><td class="paramname">hist</td><td>(C++) receives a copy of the counts, made with malloc; the caller frees it. Before the first <a class="el" href="#ac8b3289abaed2703f66123c349a906aa" title="Count the rows of a table into the histogram, starting from zero.">update()</a> it receives a null pointer </td></tr>
+    <tr><td class="paramname">dim</td><td>(C++) receives the number of bins; 0 before the first <a class="el" href="#ac8b3289abaed2703f66123c349a906aa" title="Count the rows of a table into the histogram, starting from zero.">update()</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>in Python: array of counts, one per bin </dd></dl>
+
+</div>
+</div>
+<a id="abda68c5bdff432c352c9b09724a72e92" name="abda68c5bdff432c352c9b09724a72e92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abda68c5bdff432c352c9b09724a72e92">&#9670;&#160;</a></span>set_axis() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classHistogram.html">Histogram</a>&lt; T &gt;::set_axis </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>data_column</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classHistogramAxis.html">HistogramAxis</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>new_axis</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the axis that bins one column of the table, from an axis object. </p>
+<p>The axis replaces the one the column had. The counts change with the next <a class="el" href="#ac8b3289abaed2703f66123c349a906aa" title="Count the rows of a table into the histogram, starting from zero.">update()</a>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data_column</td><td>index of the column of the table (starts at 0) </td></tr>
+    <tr><td class="paramname">new_axis</td><td>the axis; the histogram keeps a copy </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7903ec379b060170a8ca41fd515f9831" name="a7903ec379b060170a8ca41fd515f9831"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7903ec379b060170a8ca41fd515f9831">&#9670;&#160;</a></span>set_axis() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classHistogram.html">Histogram</a>&lt; T &gt;::set_axis </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>data_column</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>begin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>end</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n_bins</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>axis_type</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the axis that bins one column of the table, from its range and number of bins. </p>
+<p>The axis replaces the one the column had. The counts change with the next <a class="el" href="#ac8b3289abaed2703f66123c349a906aa" title="Count the rows of a table into the histogram, starting from zero.">update()</a>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data_column</td><td>index of the column of the table (starts at 0) </td></tr>
+    <tr><td class="paramname">name</td><td>label of the axis </td></tr>
+    <tr><td class="paramname">begin</td><td>lower end of the axis (in the unit of the column); if begin is above end, the two are swapped </td></tr>
+    <tr><td class="paramname">end</td><td>upper end of the axis (in the unit of the column) </td></tr>
+    <tr><td class="paramname">n_bins</td><td>number of bins </td></tr>
+    <tr><td class="paramname">axis_type</td><td>"lin" for bins of equal width, or "log10"; see <a class="el" href="classHistogramAxis.html" title="One axis of a Histogram: a name, a range from begin to end and a number of bins.">HistogramAxis</a> for what "log10" computes </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac8b3289abaed2703f66123c349a906aa" name="ac8b3289abaed2703f66123c349a906aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8b3289abaed2703f66123c349a906aa">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classHistogram.html">Histogram</a>&lt; T &gt;::update </td>
+          <td>(</td>
+          <td class="paramtype">T *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n_rows_data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n_cols_data</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Count the rows of a table into the histogram, starting from zero. </p>
+<p>Each row is one point; the value in a column is binned by the axis set for that column. The table must have exactly one column per axis, and the axes must be set for the columns 0, 1, 2, ...: the value of a point is read at row * (number of axes) + column. The bin edges of all axes are computed again before counting. In Python the call is update(data) with a float64 array of shape (points, axes). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>the table of values, row after row (each column in the unit of its axis) </td></tr>
+    <tr><td class="paramname">n_rows_data</td><td>number of points (rows); in Python taken from the array </td></tr>
+    <tr><td class="paramname">n_cols_data</td><td>number of columns; in Python taken from the array; not used </td></tr>
   </table>
   </dd>
 </dl>

@@ -52,6 +52,12 @@ Notes
     from examples._example_data import get_data_path
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 33-36
 
 Open a TTTR data set ---------------------------------------------------------
@@ -65,12 +71,18 @@ you would read a file instead, e.g. ``tttrlib.TTTR('measurement.ptu')``.
     try:
         data_path = get_data_path("pq/ptu/pq_ptu_hh_t3.ptu")
     except FileNotFoundError as e:
-        raise SystemExit(
+        raise RuntimeError(
             "Demo data not found. Set the environment variable TTTRLIB_DATA to the "
             "directory with the reference data or adjust test/settings.json."
         ) from e
 
     tttr = tttrlib.TTTR(str(data_path), "PTU")
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 47-51
@@ -95,7 +107,21 @@ Routing channels record which detector/input registered the event.
     print(f"First 10 channels: {routing[:10]}")
 
     if num_events == 0:
-        raise SystemExit("The selected TTTR file contains no events.")
+        raise RuntimeError("The selected TTTR file contains no events.")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Number of events: 3506476
+    First 10 macro times: [ 624  875  979 1163 1195 1255 1330 1606 1693 2306]
+    First 10 channels: [0 2 0 2 2 0 0 0 2 2]
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 65-67
@@ -121,6 +147,17 @@ Ensure the example produces plot output so Sphinx-Gallery keeps it.
     fig.tight_layout()
 
 
+
+
+.. image-sg:: /auto_examples/beginner/images/sphx_glr_plot_01_reading_files_001.png
+   :alt: TTTR routing channels
+   :srcset: /auto_examples/beginner/images/sphx_glr_plot_01_reading_files_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 81-84
 
 First 100 micro-times (illustrative) -----------------------------------------
@@ -138,6 +175,17 @@ plot a short slice of the micro-time sequence.
     ax_sample.set_ylabel("Micro time (clock ticks)")
     ax_sample.set_title(f"First {sample_size} micro times")
     fig_sample.tight_layout()
+
+
+
+
+.. image-sg:: /auto_examples/beginner/images/sphx_glr_plot_01_reading_files_002.png
+   :alt: First 100 micro times
+   :srcset: /auto_examples/beginner/images/sphx_glr_plot_01_reading_files_002.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 93-95
@@ -171,6 +219,22 @@ This reveals fluorescence decay characteristics recorded by each detector channe
     axes[-1].set_xlabel("Micro time (clock ticks)")
     axes[0].set_title("Micro-time distributions per channel")
     fig2.tight_layout()
+
+
+
+.. image-sg:: /auto_examples/beginner/images/sphx_glr_plot_01_reading_files_003.png
+   :alt: Micro-time distributions per channel
+   :srcset: /auto_examples/beginner/images/sphx_glr_plot_01_reading_files_003.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.424 seconds)
 
 
 .. _sphx_glr_download_auto_examples_beginner_plot_01_reading_files.py:

@@ -54,6 +54,12 @@ The outcome
     import tttrlib
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 36-41
 
 What can I fit?
@@ -67,6 +73,18 @@ helpers below know what your numbers mean.
 .. code-block:: Python
 
     print("available fits:", tttrlib.fit_names())
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    available fits: ['fit23', 'fit24', 'fit25', 'fit26', 'fit_nexp', 'photonmle']
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 44-55
@@ -103,6 +121,19 @@ the period cannot be measured. Here the period is 32 ns, comfortably above the
     print("setup values:", np.round(setup, 4))
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    setup slots: ['dt', 'period', 'g_factor', 'l1', 'l2', 'convolution_stop', 'soft_bifl_scatter_flag', 'objective', 'fit_start', 'fit_stop']
+    setup values: [ 0.032 32.     1.     0.     0.    -1.     0.     0.     0.    -1.   ]
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 71-74
 
 A narrow, clean instrument response, given twice: parallel then perpendicular.
@@ -118,6 +149,12 @@ the polarisation-resolved models expect.
     irf_half /= irf_half.sum()
     irf = np.concatenate([irf_half, irf_half])
     background = np.zeros(2 * n_bins)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 81-85
@@ -136,6 +173,12 @@ measurement; ``n_channels=2`` says this is polarisation-resolved.
     problem = tttrlib.DecayFitProblem(2, n_bins, dt)
     problem.irf = tttrlib.VectorDouble(irf.tolist())
     problem.background = tttrlib.VectorDouble(background.tolist())
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 92-101
@@ -158,6 +201,12 @@ counts from it.
     expected = curve / curve.sum() * 30000
     data = np.random.default_rng(1).poisson(expected).astype(float)
     problem.data = tttrlib.VectorDouble(data.tolist())
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 107-116
@@ -186,6 +235,20 @@ from a short decay and are marked as held by default.
     print(f"recovered lifetime {outcome.parameters[0]:.3f} ns")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    registry defaults: [0, -1, -1, -1]
+    true lifetime      2.000 ns
+    recovered lifetime 1.993 ns
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 126-130
 
 Reading the answer
@@ -200,6 +263,22 @@ for a value by name instead of counting positions.
     named = tttrlib.results_as_dict("fit23", list(outcome.results))
     for key, value in named.items():
         print(f"{key:>16}: {value}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+            twoIstar: 0.695773577539544
+           converged: True
+          iterations: 0
+           r_scatter: 0.00280137155151162
+      r_experimental: 0.00280137155151162
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 135-144
@@ -242,6 +321,17 @@ Let us look at the fit.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_decay_fit_interface_001.png
+   :alt: fit23: recovered $\tau$ = 1.99 ns (true 2.00 ns), 2I* = 0.70
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_decay_fit_interface_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 167-176
 
 Swapping the model
@@ -281,6 +371,20 @@ registry says which, so you can build the call without reading the source.
           f"{out24.parameters[2]:.2f} ns, 2I* = {out24.objective:.2f}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    fit23: parameters = ['tau', 'gamma', 'r0', 'rho']
+    fit24: parameters = ['tau1', 'gamma', 'tau2', 'A2', 'offset']
+    fit24 lifetimes: 1.99 ns and 2.34 ns, 2I* = 0.69
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 199-210
 
 Choosing the statistic: ``objective``
@@ -311,6 +415,20 @@ where the likelihood fits report 2I*.
         o = f.fit(start, constraints, problem_sparse)
         print(f"{objective:12s}: tau = {o.parameters[0]:.3f} ns  "
               f"({'2I*' if objective.endswith('mle') else 'reduced chi2'} = {o.objective:.2f})")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    poisson_mle : tau = 1.925 ns  (2I* = 1.00)
+    neyman_lsq  : tau = 2.225 ns  (reduced chi2 = 0.92)
+    gehrels_lsq : tau = 2.033 ns  (reduced chi2 = 0.27)
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 224-231
@@ -350,6 +468,18 @@ one call.
     print(f"{n_rows} decays fitted: tau = {taus.mean():.3f} +/- {taus.std():.3f} ns")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    200 decays fitted: tau = 2.003 +/- 0.024 ns
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 253-256
 
 The spread across repeats is the statistical uncertainty of the estimator at
@@ -371,6 +501,22 @@ own error estimate from a single fit.
     ax.legend(frameon=False)
     fig.tight_layout()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_decay_fit_interface_002.png
+   :alt: Estimator spread at 30 000 photons
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_decay_fit_interface_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.597 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_decay_fit_interface.py:

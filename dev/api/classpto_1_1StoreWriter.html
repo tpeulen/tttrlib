@@ -147,11 +147,11 @@ std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>n_rows</b> (
 <tr class="memitem:aad64ffe2f9ebba9649f0531b18cb98c4" id="r_aad64ffe2f9ebba9649f0531b18cb98c4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad64ffe2f9ebba9649f0531b18cb98c4">close</a> ()</td></tr>
 <tr class="memitem:a5593da465870a1fdcf5687008b54ddef" id="r_a5593da465870a1fdcf5687008b54ddef"><td class="memItemLeft" align="right" valign="top"><a id="a5593da465870a1fdcf5687008b54ddef" name="a5593da465870a1fdcf5687008b54ddef"></a>
 std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>uid</b> () const</td></tr>
-<tr class="memdesc:a5593da465870a1fdcf5687008b54ddef"><td class="mdescLeft">&#160;</td><td class="mdescRight">The container object written, after <a class="el" href="#aad64ffe2f9ebba9649f0531b18cb98c4">close</a>; 0 for a file. <br /></td></tr>
+<tr class="memdesc:a5593da465870a1fdcf5687008b54ddef"><td class="mdescLeft">&#160;</td><td class="mdescRight">The container object written, after <span class="tt"><a class="el" href="#aad64ffe2f9ebba9649f0531b18cb98c4">close</a></span>; 0 for a file. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Writes a store column by column, in memory bounded by one segment per open column. </p>
-<p>The large-data counterpart of write_store: the table never exists in memory. Each column buffers up to <span class="tt">segment_bytes</span> and then writes that as one <b>segment</b> &ndash; raw, or transformed and compressed on its own &ndash; so any number of columns can be filled interleaved (residues and their headers, say, one record at a time). The file is format version 5; the directory follows the last segment and the header is completed at <a class="el" href="#aad64ffe2f9ebba9649f0531b18cb98c4">close</a>, which renames a temporary into place, as <a class="el" href="namespacepto.html#a39e28347620dfda2dbe43abd9d39cbd5">write_store</a> does.</p>
+<p>The large-data counterpart of <span class="tt"><a class="el" href="namespacepto.html#a39e28347620dfda2dbe43abd9d39cbd5" title="Write a store, and everything under it, to filename.">write_store</a></span>: the table never exists in memory. Each column buffers up to <span class="tt">segment_bytes</span> and then writes that as one <b>segment</b> &ndash; raw, or transformed and compressed on its own &ndash; so any number of columns can be filled interleaved (residues and their headers, say, one record at a time). The file is format version 5; the directory follows the last segment and the header is completed at <span class="tt"><a class="el" href="#aad64ffe2f9ebba9649f0531b18cb98c4">close</a></span>, which renames a temporary into place, as <span class="tt"><a class="el" href="namespacepto.html#a39e28347620dfda2dbe43abd9d39cbd5" title="Write a store, and everything under it, to filename.">write_store</a></span> does.</p>
 <p>A <b>ragged</b> column holds variable-length rows: <a class="el" href="#a57f7a17c27dc7c7fcd6b4c623285a4dc">append_row</a> adds one row of <span class="tt">n</span> values, and the file stores the values back to back plus <span class="tt">rows + 1</span> u64 offsets. A segment of a ragged column never splits a row (a row larger than a segment gets one of its own), so a reader can stream whole rows segment by segment.</p>
 <p>Columns are root-level; there are no groups, masks or text columns (a text column is a ragged UInt8 one). One thread appends; the file is ptolib's ordinary store, and the <a class="el" href="classpto_1_1DataStore.html" title="A table of columns, all the same length.">DataStore</a> readers read its fixed-width columns. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -190,7 +190,7 @@ std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>uid</b> () c
 </div><div class="memdoc">
 
 <p>Stream the store into an open, writable container, as a new <span class="tt">dstore</span> object of <span class="tt">kind</span> called <span class="tt">name</span>. </p>
-<p>The object is laid down at the container's tail and sized at <a class="el" href="#aad64ffe2f9ebba9649f0531b18cb98c4">close</a>, so the store never exists anywhere else: no temporary, no copy. Until then the container takes no other writes, and it must outlive the writer. <a class="el" href="#a5593da465870a1fdcf5687008b54ddef">uid</a> names the object after <a class="el" href="#aad64ffe2f9ebba9649f0531b18cb98c4">close</a>. </p>
+<p>The object is laid down at the container's tail and sized at <span class="tt"><a class="el" href="#aad64ffe2f9ebba9649f0531b18cb98c4">close</a></span>, so the store never exists anywhere else: no temporary, no copy. Until then the container takes no other writes, and it must outlive the writer. <a class="el" href="#a5593da465870a1fdcf5687008b54ddef">uid</a> names the object after <span class="tt"><a class="el" href="#aad64ffe2f9ebba9649f0531b18cb98c4">close</a></span>. </p>
 
 </div>
 </div>
@@ -237,7 +237,7 @@ std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>uid</b> () c
 <p>A new column; returns its index. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">codec</td><td>"" for the file's <a class="el" href="structpto_1_1StoreOptions.html">StoreOptions</a> codec, "none" for raw, else a codec name </td></tr>
+    <tr><td class="paramname">codec</td><td>"" for the file's <span class="tt"><a class="el" href="structpto_1_1StoreOptions.html" title="How a store is written: which codec, if any, and how hard.">StoreOptions</a></span> codec, "none" for raw, else a codec name </td></tr>
     <tr><td class="paramname">segment_bytes</td><td>this column's segment size; 0 for the writer's. A compressed column read row by row at random wants small ones: a row costs its segment's decode. </td></tr>
   </table>
   </dd>
@@ -374,7 +374,7 @@ std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>uid</b> () c
 </div><div class="memdoc">
 
 <p>Store a UInt8 column's values in <span class="tt">bits</span> bits each (1..7), packed. </p>
-<p>For small alphabets: 21 residue codes take 5 bits, 62.5 % of a byte. The width is fixed, so any range still decodes alone &ndash; a row is read without its segment &ndash; and the column is served decoded (view returns null; read, row and segment_data decode). Set before the first append; a value that does not fit throws. </p>
+<p>For small alphabets: 21 residue codes take 5 bits, 62.5 % of a byte. The width is fixed, so any range still decodes alone &ndash; a row is read without its segment &ndash; and the column is served decoded (<span class="tt">view</span> returns null; <span class="tt">read</span>, <span class="tt">row</span> and <span class="tt">segment_data</span> decode). Set before the first append; a value that does not fit throws. </p>
 
 </div>
 </div>

@@ -197,13 +197,13 @@ Classes
    * - :ref:`EsResult <api-EsResult>`
      - Per-burst efficiency, stoichiometry and sensitised emission.
    * - :ref:`FretDimensionOutliers <api-FretDimensionOutliers>`
-     - Bursts outside the physical range or the robust limits, per dimension.
+     - Per-dimension outliers, found before any scaling.
    * - :ref:`FretFactors <api-FretFactors>`
      - The correction factors, backgrounds and Förster radius of one two-colour ...
    * - :ref:`FretPopulation <api-FretPopulation>`
      - Summary of one population: mean E (nanmean), its standard error (nanstd / ...
    * - :ref:`FretPopulationSplit <api-FretPopulationSplit>`
-     - Bursts sorted into donor only, acceptor only and FRET populations.
+     - Donor-only, acceptor-only and FRET bursts and FRET sub-population labels.
    * - :ref:`LifetimeGamma <api-LifetimeGamma>`
      - Per-population gamma from the donor lifetime and a static FRET line.
    * - :ref:`MixtureNdResult <api-MixtureNdResult>`
@@ -546,7 +546,7 @@ Per-burst efficiency, stoichiometry and sensitised emission.
 FretDimensionOutliers
 ~~~~~~~~~~~~~~~~~~~~~
 
-Bursts outside the physical range or the robust limits, per dimension.
+Per-dimension outliers, found before any scaling.
 
 .. list-table::
    :widths: 30 70
@@ -639,7 +639,7 @@ Summary of one population: mean E (nanmean), its standard error (nanstd / sqrt(n
 FretPopulationSplit
 ~~~~~~~~~~~~~~~~~~~
 
-Bursts sorted into donor only, acceptor only and FRET populations.
+Donor-only, acceptor-only and FRET bursts and FRET sub-population labels.
 
 .. list-table::
    :widths: 30 70

@@ -47,6 +47,12 @@ interleaved excitation experiment.
          if (p / "tttr-data").is_dir()), "."))
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 28-32
 
 First, the TTTR data is read into a new container. The TTTR data
@@ -59,6 +65,12 @@ fluorescence detection.
 .. code-block:: Python
 
     data = tttrlib.TTTR(str(DATA_ROOT / 'bh/bh_spc132.spc'), 'SPC-130')
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 35-39
@@ -74,6 +86,12 @@ numbers of the green parallel and perpendicular detection are 0 and 8.
 
     ch1_indices = data.get_selection_by_channel([0])
     ch2_indices = data.get_selection_by_channel([8])
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 43-47
@@ -92,6 +110,12 @@ significant amount of fluorescence photons are used.
     y_hist_0 = np.bincount(data.micro_times[ch1_indices], minlength=n_micro)
     y_hist_8 = np.bincount(data.micro_times[ch2_indices], minlength=n_micro)
     n_lower = 1200  # n_lower will be used below in the actual correlation calculation
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 54-61
@@ -115,6 +139,12 @@ set of default parameters is used.
     correlator.n_casc = n_casc
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 68-74
 
 The correlator contains a correlation curve that is updated when the correlator
@@ -129,6 +159,12 @@ cases, the resolution is read from the TTTR container.
 .. code-block:: Python
 
     correlator.curve.settings.macro_time_duration = data.header.macro_time_resolution
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 77-81
@@ -153,6 +189,12 @@ no weighting will be used
     y_raw = correlator.correlation
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 92-95
 
 Now, we compute a correlation function where we want to discriminate
@@ -169,6 +211,12 @@ photons with a micro time is smaller than n_lower to zero.
     mt1 = mt[ch1_indices]
     w1 = np.ones_like(t1, dtype=np.float64)
     w1[np.where(mt1 < n_lower)] *= 0.0
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 103-108
@@ -191,6 +239,12 @@ into account for the correlation
     correlator.set_events(t1, w1, t2, w2)
     x_gated = correlator.x_axis
     y_gated = correlator.correlation
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 118-121
@@ -221,6 +275,22 @@ with a larger micro time.
     ax[1].set_title('Correlation functions')
     ax[1].legend()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/correlation/images/sphx_glr_plot_gated_correlation_001.png
+   :alt: Micro time histogram, Correlation functions
+   :srcset: /auto_examples/correlation/images/sphx_glr_plot_gated_correlation_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.381 seconds)
 
 
 .. _sphx_glr_download_auto_examples_correlation_plot_gated_correlation.py:

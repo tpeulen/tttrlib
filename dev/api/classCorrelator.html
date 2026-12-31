@@ -90,6 +90,11 @@ $(function() {
   <div class="headertitle"><div class="title">Correlator Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the cross-correlation of two.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="Correlator_8h_source.html">Correlator.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -101,7 +106,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3b024b88c9c6aa24a7bdefcfed3fe443" id="r_a3b024b88c9c6aa24a7bdefcfed3fe443"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b024b88c9c6aa24a7bdefcfed3fe443">dt</a> ()</td></tr>
 <tr class="memdesc:a3b024b88c9c6aa24a7bdefcfed3fe443"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the time difference in macro time units between the first and the last event.  <br /></td></tr>
 <tr class="memitem:a58840b6eea96fecea1715b3015e7231d" id="r_a58840b6eea96fecea1715b3015e7231d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58840b6eea96fecea1715b3015e7231d">Correlator</a> (std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; tttr=nullptr, std::string method=&quot;wahl&quot;, int n_bins=17, int n_casc=25, bool make_fine=false)</td></tr>
-<tr class="memdesc:a58840b6eea96fecea1715b3015e7231d"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classCorrelator.html">Correlator</a> Constructor.  <br /></td></tr>
+<tr class="memdesc:a58840b6eea96fecea1715b3015e7231d"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a> Constructor.  <br /></td></tr>
 <tr class="memitem:a8e96a0c2d5235e912965632b280da01b" id="r_a8e96a0c2d5235e912965632b280da01b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e96a0c2d5235e912965632b280da01b">set_n_casc</a> (int n_casc)</td></tr>
 <tr class="memdesc:a8e96a0c2d5235e912965632b280da01b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the number of cascades (blocks) of the correlation curve.  <br /></td></tr>
 <tr class="memitem:ac5bb039ce2c515b1231e327d0ab7c084" id="r_ac5bb039ce2c515b1231e327d0ab7c084"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classCorrelatorCurve.html">CorrelatorCurve</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5bb039ce2c515b1231e327d0ab7c084">get_curve</a> ()</td></tr>
@@ -130,6 +135,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a4402186d70fff88ed0ff1f6c3ad1d515"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get weights used for correlation.  <br /></td></tr>
 <tr class="memitem:a99330717382d04e3dcbde280efda826e" id="r_a99330717382d04e3dcbde280efda826e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a99330717382d04e3dcbde280efda826e">get_x_axis</a> (double **output, int *n_output)</td></tr>
 <tr class="memdesc:a99330717382d04e3dcbde280efda826e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get correlation bins (axis).  <br /></td></tr>
+<tr class="memitem:a031842f6c2c219c75f9b90356b701e63" id="r_a031842f6c2c219c75f9b90356b701e63"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a031842f6c2c219c75f9b90356b701e63">set_x_axis</a> (std::vector&lt; unsigned long long &gt; lags)</td></tr>
+<tr class="memdesc:a031842f6c2c219c75f9b90356b701e63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use lags of your own.  <br /></td></tr>
 <tr class="memitem:abb90ad0deed3b39ea78553f3938a867e" id="r_abb90ad0deed3b39ea78553f3938a867e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb90ad0deed3b39ea78553f3938a867e">get_corr_normalized</a> (double **output, int *n_output)</td></tr>
 <tr class="memdesc:abb90ad0deed3b39ea78553f3938a867e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the normalized correlation.  <br /></td></tr>
 <tr class="memitem:a9d43ca6a6c3f24c4c6e4f66b14fed1c3" id="r_a9d43ca6a6c3f24c4c6e4f66b14fed1c3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d43ca6a6c3f24c4c6e4f66b14fed1c3">get_corr</a> (double **output, int *n_output)</td></tr>
@@ -138,8 +145,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a5ed562f28f104690743a9c053b4ca1a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">compute the correlation  <br /></td></tr>
 <tr class="memitem:a669b8c23c4c65e7df0bc95a6d52ebc4a" id="r_a669b8c23c4c65e7df0bc95a6d52ebc4a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a669b8c23c4c65e7df0bc95a6d52ebc4a">set_tttr</a> (std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; tttr_1, std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; tttr_2=nullptr, bool make_fine=false)</td></tr>
 <tr class="memdesc:a669b8c23c4c65e7df0bc95a6d52ebc4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the time and the weights using <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> objects.  <br /></td></tr>
-<tr class="memitem:aed974ebc00d3ff66e05d5d4a52bde689" id="r_aed974ebc00d3ff66e05d5d4a52bde689"><td class="memItemLeft" align="right" valign="top"><a id="aed974ebc00d3ff66e05d5d4a52bde689" name="aed974ebc00d3ff66e05d5d4a52bde689"></a>
-std::pair&lt; std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt;, std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_tttr</b> ()</td></tr>
+<tr class="memitem:aed974ebc00d3ff66e05d5d4a52bde689" id="r_aed974ebc00d3ff66e05d5d4a52bde689"><td class="memItemLeft" align="right" valign="top">std::pair&lt; std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt;, std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed974ebc00d3ff66e05d5d4a52bde689">get_tttr</a> ()</td></tr>
+<tr class="memdesc:aed974ebc00d3ff66e05d5d4a52bde689"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the two <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> objects that are correlated (in Python also <span class="tt">correlator.tttr</span>).  <br /></td></tr>
 <tr class="memitem:af64cd8704160c799cd97c5e31675d2b2" id="r_af64cd8704160c799cd97c5e31675d2b2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af64cd8704160c799cd97c5e31675d2b2">set_filter</a> (const std::map&lt; short, std::vector&lt; double &gt; &gt; &amp;filter, const std::vector&lt; unsigned int &gt; &amp;micro_times_1, const std::vector&lt; signed char &gt; &amp;routing_channels_1, const std::vector&lt; unsigned int &gt; &amp;micro_times_2, const std::vector&lt; signed char &gt; &amp;routing_channels_2)</td></tr>
 <tr class="memdesc:af64cd8704160c799cd97c5e31675d2b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update weights based on a filter map and event information.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -155,8 +162,8 @@ static void&#160;</td><td class="memItemRight" valign="bottom"><b>register_corre
 <tr class="memitem:aa520d03f839ecd97c029deb96c00ca9f" id="r_aa520d03f839ecd97c029deb96c00ca9f"><td class="memItemLeft" align="right" valign="top"><a id="aa520d03f839ecd97c029deb96c00ca9f" name="aa520d03f839ecd97c029deb96c00ca9f"></a>
 static bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_correlation_method</b> (const std::string &amp;name)</td></tr>
 <tr class="memdesc:aa520d03f839ecd97c029deb96c00ca9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">name</span> is a built-in or plugin method. <br /></td></tr>
-<tr class="memitem:a855c15bc2925b6589d8b004f677b93ed" id="r_a855c15bc2925b6589d8b004f677b93ed"><td class="memItemLeft" align="right" valign="top"><a id="a855c15bc2925b6589d8b004f677b93ed" name="a855c15bc2925b6589d8b004f677b93ed"></a>
-static std::string&#160;</td><td class="memItemRight" valign="bottom"><b>joined_correlation_method_names</b> ()</td></tr>
+<tr class="memitem:a855c15bc2925b6589d8b004f677b93ed" id="r_a855c15bc2925b6589d8b004f677b93ed"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a855c15bc2925b6589d8b004f677b93ed">joined_correlation_method_names</a> ()</td></tr>
+<tr class="memdesc:a855c15bc2925b6589d8b004f677b93ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the names of all correlation methods as one text.  <br /></td></tr>
 <tr class="memitem:a82ceb47a8259f88663bc455f65a93534" id="r_a82ceb47a8259f88663bc455f65a93534"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82ceb47a8259f88663bc455f65a93534">species_matrix_correlation</a> (const unsigned long long *macro_times, int n_photons, const double *weights, int n_species, int n_weights_per_species, int n_bins, int n_casc, const std::string &amp;method, double **out_x_axis, int *out_n_lags, double **out_matrix, int *out_n_pairs, int *out_n_matrix_lags)</td></tr>
 <tr class="memdesc:a82ceb47a8259f88663bc455f65a93534"><td class="mdescLeft">&#160;</td><td class="mdescRight">Correlate a whole species weight matrix in ONE pass over the photon stream (the batched form of filtered FCS).  <br /></td></tr>
 </table><table class="memberdecls">
@@ -181,7 +188,7 @@ Static Protected Member Functions</h2></td></tr>
 <tr class="memitem:a575833da69c049f790c5becb594e0419" id="r_a575833da69c049f790c5becb594e0419"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a575833da69c049f790c5becb594e0419">ccf_laurence</a> (std::vector&lt; unsigned long long &gt; &amp;taus, std::vector&lt; double &gt; &amp;corr, <a class="el" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p1, <a class="el" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p2)</td></tr>
 <tr class="memdesc:a575833da69c049f790c5becb594e0419"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute correlation on arbitray correlation axis.  <br /></td></tr>
 <tr class="memitem:a2407cd0a2861b2d35698cbc617700b87" id="r_a2407cd0a2861b2d35698cbc617700b87"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2407cd0a2861b2d35698cbc617700b87">normalize_ccf_laurence</a> (<a class="el" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p1, <a class="el" href="classCorrelatorPhotonStream.html">CorrelatorPhotonStream</a> &amp;p2, std::vector&lt; unsigned long long &gt; &amp;x_axis, std::vector&lt; double &gt; &amp;corr, std::vector&lt; double &gt; &amp;corr_normalized)</td></tr>
-<tr class="memdesc:a2407cd0a2861b2d35698cbc617700b87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Normalize the correlation.  <br /></td></tr>
+<tr class="memdesc:a2407cd0a2861b2d35698cbc617700b87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Normalize the pair counts of ccf_laurence.  <br /></td></tr>
 <tr class="memitem:a8d884de0c4aac82080b425f118d06c8f" id="r_a8d884de0c4aac82080b425f118d06c8f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d884de0c4aac82080b425f118d06c8f">normalize</a> (<a class="el" href="classCorrelator.html">Correlator</a> *correlator, <a class="el" href="classCorrelatorCurve.html">CorrelatorCurve</a> &amp;curve)</td></tr>
 <tr class="memdesc:a8d884de0c4aac82080b425f118d06c8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Normalize the correlation curve.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -190,7 +197,11 @@ Friends</h2></td></tr>
 <tr class="memitem:aa8cc544866630d4e794b695a5da0533b" id="r_aa8cc544866630d4e794b695a5da0533b"><td class="memItemLeft" align="right" valign="top"><a id="aa8cc544866630d4e794b695a5da0533b" name="aa8cc544866630d4e794b695a5da0533b"></a>
 class&#160;</td><td class="memItemRight" valign="bottom"><b>CorrelatorCurve</b></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the cross-correlation of two. </p>
+<p><span class="tt">correlator = tttrlib.Correlator(tttr=data, channels=([0], [2]))</span> correlates the photons of routing channel 0 with those of routing channel 2. <span class="tt">tttr=(tttr_1, tttr_2)</span> takes two <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> objects, and <span class="tt">macro_times=(t1, t2)</span> with <span class="tt">weights=(w1, w2)</span> takes plain arrays. <span class="tt">method</span> is "wahl" (default), "felekyan" or "laurence"; <span class="tt">n_bins</span> (default 17) and <span class="tt">n_casc</span> (default 25) set the lag times; <span class="tt">make_fine=True</span> adds the micro time to the macro time for lag times below one macro time clock tick.</p>
+<p><span class="tt">correlator.x_axis</span> gives the lag times (seconds for <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data) and <span class="tt">correlator.correlation</span> the normalised correlation, both as numpy arrays. The curve is computed when it is first read, and again after a setting or the data changed. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a58840b6eea96fecea1715b3015e7231d" name="a58840b6eea96fecea1715b3015e7231d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a58840b6eea96fecea1715b3015e7231d">&#9670;&#160;</a></span>Correlator()</h2>
 
@@ -225,8 +236,8 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CorrelatorCurve</b><
       </table>
 </div><div class="memdoc">
 
-<p><a class="el" href="classCorrelator.html">Correlator</a> Constructor. </p>
-<p>Constructs a <a class="el" href="classCorrelator.html">Correlator</a> object with the specified parameters.</p>
+<p><a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a> Constructor. </p>
+<p>Constructs a <a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a> object with the specified parameters.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">tttr</td><td>Optional <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object. If provided, the macro and micro time calibration of the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object header calibrate the correlator. </td></tr>
@@ -373,7 +384,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CorrelatorCurve</b><
   </table>
   </dd>
 </dl>
-<p>Based on: Fast, flexible algorithm for calculating photon correlations, Ted A. Laurence, Samantha Fore, Thomas Huser, Optics Express Vol. 31 No. 6, p.829 </p>
+<p>Based on: Fast, flexible algorithm for calculating photon correlations, Ted A. Laurence, Samantha Fore, Thomas Huser, Optics Letters Vol. 31, No. 6, p. 829 </p>
 
 </div>
 </div>
@@ -426,7 +437,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CorrelatorCurve</b><
 
 <p>Calculates the cross-correlation between two event streams. </p>
 <p>Cross-correlates two event stream using an approach that utilizes a linear spacing of the bins within a cascade and a logarithmic spacing of the cascades. The function works inplace. During the correlation the content of the event streams are modified.</p>
-<p>Based on: Fast calculation of fluorescence correlation data with asynchronous time-correlated single-photon counting, Michael Wahl, Ingo Gregor, Matthias Patting, Joerg Enderlein, Optics Express Vol. 11, No. 26, p. 3383</p>
+<p>Based on: Fast calculation of fluorescence correlation data with asynchronous time-correlated single-photon counting, Michael Wahl, Ingo Gregor, Matthias Patting, Joerg Enderlein, Optics Express Vol. 11, No. 26, p. 3583</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">n_casc</td><td>The number of the cascades </td></tr>
@@ -693,6 +704,26 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CorrelatorCurve</b><
 
 </div>
 </div>
+<a id="aed974ebc00d3ff66e05d5d4a52bde689" name="aed974ebc00d3ff66e05d5d4a52bde689"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed974ebc00d3ff66e05d5d4a52bde689">&#9670;&#160;</a></span>get_tttr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt;, std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; &gt; Correlator::get_tttr </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gives the two <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> objects that are correlated (in Python also <span class="tt">correlator.tttr</span>). </p>
+<p>They are the objects given to <span class="tt"><a class="el" href="#a669b8c23c4c65e7df0bc95a6d52ebc4a" title="Sets the time and the weights using TTTR objects.">set_tttr</a></span> or made by the constructor from <span class="tt">tttr</span> and <span class="tt">channels</span>. For an auto-correlation both are the same object. </p><dl class="section return"><dt>Returns</dt><dd>in Python a tuple (<a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> of the first stream, <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> of the second stream); an entry is None when the stream never got a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object, as with data from plain arrays (<span class="tt"><a class="el" href="#a7636445a31c1a987cc59d5c7af067a70" title="Add macrotimes information to the event stream.">set_macrotimes</a></span>) </dd></dl>
+
+</div>
+</div>
 <a id="a4402186d70fff88ed0ff1f6c3ad1d515" name="a4402186d70fff88ed0ff1f6c3ad1d515"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4402186d70fff88ed0ff1f6c3ad1d515">&#9670;&#160;</a></span>get_weights()</h2>
 
@@ -749,6 +780,34 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CorrelatorCurve</b><
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a855c15bc2925b6589d8b004f677b93ed" name="a855c15bc2925b6589d8b004f677b93ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a855c15bc2925b6589d8b004f677b93ed">&#9670;&#160;</a></span>joined_correlation_method_names()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string Correlator::joined_correlation_method_names </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the names of all correlation methods as one text. </p>
+<p>The names are those of <span class="tt"><a class="el" href="#acea184e8018ed5d28ae7ff75129f705d">correlation_method_names</a></span>: the methods of the library and the methods that plugins added, sorted by name. </p><dl class="section return"><dt>Returns</dt><dd>the names joined by a comma and a blank, for example "felekyan, laurence, wahl" </dd></dl>
 
 </div>
 </div>
@@ -913,13 +972,14 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CorrelatorCurve</b><
 </table>
 </div><div class="memdoc">
 
-<p>Normalize the correlation. </p>
+<p>Normalize the pair counts of ccf_laurence. </p>
+<p>Bin k holds the lags x_axis[k] ... x_axis[k+1] - 1. Its count is divided by the count expected without correlation, from the photons and the time that overlap at the mean lag of the bin, x_axis[k] + (x_axis[k+1] - x_axis[k] - 1) / 2. This is also the lag the value belongs to. Uncorrelated light gives 1 up to the end of the measurement; a bin that the end cuts counts with the lags the data can have.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">p1</td><td>first event stream </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">p2</td><td>second event stream </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">x_axis</td><td>correlation bins </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">corr</td><td>correlation </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x_axis</td><td>edges of the lag bins </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">corr</td><td>pair counts </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">corr_normalized</td><td>normalized correlation </td></tr>
   </table>
   </dd>
@@ -981,7 +1041,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CorrelatorCurve</b><
 
 <p>Normalize computed correlation. </p>
 <p>This normalization applied to correlation curves that were calculated using a linear/logrithmic binning.</p>
-<p>Based on: Fast calculation of fluorescence correlation data with asynchronous time-correlated single-photon counting, Michael Wahl, Ingo Gregor, Matthias Patting, Joerg Enderlein, Optics Express Vol. 11, No. 26, p. 3383</p>
+<p>Based on: Fast calculation of fluorescence correlation data with asynchronous time-correlated single-photon counting, Michael Wahl, Ingo Gregor, Matthias Patting, Joerg Enderlein, Optics Express Vol. 11, No. 26, p. 3583</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">np1</td><td>The sum of the weights in the first correlation channel </td></tr>
@@ -1050,7 +1110,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CorrelatorCurve</b><
 </dl>
 <p>References:</p><ul>
 <li>Felekyan, S., et al., 2005. Full correlation from picoseconds to seconds by time-resolved and time-correlated single photon detection. Review of Scientific Instruments, 76(8), p.083104.</li>
-<li>Wahl, M., et al., 2003. Fast calculation of fluorescence correlation data with asynchronous time-correlated single-photon counting, Opt Express Vol. 11, No. 26, p. 3383.</li>
+<li>Wahl, M., et al., 2003. Fast calculation of fluorescence correlation data with asynchronous time-correlated single-photon counting, Opt Express Vol. 11, No. 26, p. 3583.</li>
 <li>Laurence, T.A., et al., 2006. Fast, flexible algorithm for calculating photon correlations, Opt Lett. 15;31(6):829-31. </li>
 </ul>
 
@@ -1413,6 +1473,38 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CorrelatorCurve</b><
 
 </div>
 </div>
+<a id="a031842f6c2c219c75f9b90356b701e63" name="a031842f6c2c219c75f9b90356b701e63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a031842f6c2c219c75f9b90356b701e63">&#9670;&#160;</a></span>set_x_axis()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Correlator::set_x_axis </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; unsigned long long &gt;</td>          <td class="paramname"><span class="paramname"><em>lags</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Use lags of your own. </p>
+<p>Value k of the curve counts the photon pairs with a lag of lags[k] ... lags[k+1] - 1 clock ticks. The last lag only closes the last bin, its own value is 0. Method "laurence" and methods of plugins take any lags; "wahl" and "felekyan" have their own axis. set_n_bins, set_n_casc and set_correlation_method bring back the axis of the method.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">lags</td><td>At least two lags in clock ticks, each larger than the one before. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>if the method has its own axis or the lags do not increase. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a82ceb47a8259f88663bc455f65a93534" name="a82ceb47a8259f88663bc455f65a93534"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a82ceb47a8259f88663bc455f65a93534">&#9670;&#160;</a></span>species_matrix_correlation()</h2>
 
@@ -1496,7 +1588,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CorrelatorCurve</b><
 </div><div class="memdoc">
 
 <p>Correlate a whole species weight matrix in ONE pass over the photon stream (the batched form of filtered FCS). </p>
-<p>Species-filtered FCS (fFCS) applies <span class="tt">n_species</span> per-photon lifetime-filter weight streams to the SAME arrival times and needs every auto- (i,i) and cross- (i,j) correlation among them &ndash; n_species*(n_species+1)/2 curves. Composing that from one <span class="tt"><a class="el" href="classCorrelator.html">Correlator</a></span> per pair walks the identical stream that many times.</p>
+<p>Species-filtered FCS (fFCS) applies <span class="tt">n_species</span> per-photon lifetime-filter weight streams to the SAME arrival times and needs every auto- (i,i) and cross- (i,j) correlation among them &ndash; n_species*(n_species+1)/2 curves. Composing that from one <span class="tt"><a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a></span> per pair walks the identical stream that many times.</p>
 <p>It does not have to. In fFCS every pair shares the arrival times, and both weight-independent halves of the multi-tau kernel &ndash; the coarsening of the time axis and the pointer walk that finds each photon's partners &ndash; can therefore be done once for all pairs. This entry carries the shared time axis with <span class="tt">n_species</span> weight rows attached, coarsens them together, and updates the whole matrix as a rank-1 outer product per photon pair (the accumulator is lag-major, pair-minor, so one pair's contribution is a contiguous n*n block).</p>
 <p>The result is bit-identical to the per-pair composition single-threaded, not merely close. Coarsening merges photons that land in one coarse bin by time alone; the only weight-dependent step is dropping an entry whose merged weight is zero, and here an entry is dropped only when it is zero in <em>every</em> row. That difference cannot change the estimator &ndash; a zero weight contributes zero to every product, and a dropped or retained zero cannot change which survivors merge, because they merge on their own times. (With threads on, the two agree to ~1e-12 relative: the reduction order of the partial sums differs, exactly as it does between two runs of the per-pair path.)</p>
 <p>The single-pass kernel is the multi-tau ("wahl") one. Any other <span class="tt">method</span> &ndash; "felekyan", "laurence", a plugin kernel &ndash; is composed per pair internally instead, so this entry is always correct and is fast where the shared-axis argument holds.</p>
@@ -1510,7 +1602,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>CorrelatorCurve</b><
     <tr><td class="paramdir">[in]</td><td class="paramname">n_bins</td><td>Multi-tau correlation bins per cascade. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">n_casc</td><td>Multi-tau cascades. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">method</td><td>Correlation method name; empty or "default" means "wahl" (the only method with a single-pass kernel, see above). </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">out_x_axis</td><td>Lag axis in macro-time-tick units (identical for every pair; multiply by the macro-time resolution for seconds). Allocated here with <span class="tt">malloc</span>, as every other <span class="tt"><a class="el" href="classCorrelator.html">Correlator</a></span> getter does; the caller (or the binding's typemap) owns and frees it. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out_x_axis</td><td>Lag axis in macro-time-tick units (identical for every pair; multiply by the macro-time resolution for seconds). Allocated here with <span class="tt">malloc</span>, as every other <span class="tt"><a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a></span> getter does; the caller (or the binding's typemap) owns and frees it. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">out_n_lags</td><td>Number of lag points (<span class="tt">n_casc * n_bins + 1</span>). </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">out_matrix</td><td>Row-major <span class="tt">(n_pairs, n_lags)</span> normalized correlation matrix, allocated here with <span class="tt">malloc</span>. Pairs are packed upper-triangular in <span class="tt">(i, j)</span>, <span class="tt">i &lt;= j</span>, row-major: <span class="tt">pair_index(i, j) = i * n_species - i * (i - 1) / 2 + (j - i)</span>, i.e. <span class="tt">(0,0), (0,1), ..., (0,n-1), (1,1), ..., (n-1,n-1)</span>. The auto-correlations are the pairs with <span class="tt">j == i</span>. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">out_n_pairs</td><td>Number of pairs (<span class="tt">n_species*(n_species+1)/2</span>). </td></tr>

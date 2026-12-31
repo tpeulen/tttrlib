@@ -86,13 +86,18 @@ $(function() {
   <div class="headertitle"><div class="title">CLSMFrame Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>One frame of a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>: a list of scanned lines, and the range of events of the frame in the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="CLSMFrame_8h_source.html">CLSMFrame.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for CLSMFrame:</div>
 <div class="dyncontent">
  <div class="center">
   <img src="classCLSMFrame.png" usemap="#CLSMFrame_map" alt=""/>
   <map id="CLSMFrame_map" name="CLSMFrame_map">
-<area href="classTTTRSelection.html" alt="TTTRSelection" shape="rect" coords="0,56,93,80"/>
+<area href="classTTTRSelection.html" title="A set of photon indices of a TTTR object, with five flags." alt="TTTRSelection" shape="rect" coords="0,56,93,80"/>
 <area href="classTTTRRange.html" title="Represents a range of TTTR indices." alt="TTTRRange" shape="rect" coords="0,0,93,24"/>
   </map>
 </div></div>
@@ -100,31 +105,31 @@ Inheritance diagram for CLSMFrame:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ae57df39f9160578dcfb4544eb49ff2af" id="r_ae57df39f9160578dcfb4544eb49ff2af"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classCLSMLine.html">CLSMLine</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae57df39f9160578dcfb4544eb49ff2af">get_lines</a> ()</td></tr>
-<tr class="memdesc:ae57df39f9160578dcfb4544eb49ff2af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a vector containing pointers to the CLSMLines in the <a class="el" href="classCLSMFrame.html">CLSMFrame</a>.  <br /></td></tr>
-<tr class="memitem:aabaa4232e578e00eb548e2bf6aa43cc2" id="r_aabaa4232e578e00eb548e2bf6aa43cc2"><td class="memItemLeft" align="right" valign="top"><a id="aabaa4232e578e00eb548e2bf6aa43cc2" name="aabaa4232e578e00eb548e2bf6aa43cc2"></a>
-std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_tttr</b> ()</td></tr>
-<tr class="memitem:ac2ee0ca8b388e807ac7a356bc7d62cae" id="r_ac2ee0ca8b388e807ac7a356bc7d62cae"><td class="memItemLeft" align="right" valign="top"><a id="ac2ee0ca8b388e807ac7a356bc7d62cae" name="ac2ee0ca8b388e807ac7a356bc7d62cae"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_tttr</b> (std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; tttr)</td></tr>
+<tr class="memdesc:ae57df39f9160578dcfb4544eb49ff2af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a vector containing pointers to the CLSMLines in the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>.  <br /></td></tr>
+<tr class="memitem:aabaa4232e578e00eb548e2bf6aa43cc2" id="r_aabaa4232e578e00eb548e2bf6aa43cc2"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aabaa4232e578e00eb548e2bf6aa43cc2">get_tttr</a> ()</td></tr>
+<tr class="memdesc:aabaa4232e578e00eb548e2bf6aa43cc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object of the frame.  <br /></td></tr>
+<tr class="memitem:ac2ee0ca8b388e807ac7a356bc7d62cae" id="r_ac2ee0ca8b388e807ac7a356bc7d62cae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2ee0ca8b388e807ac7a356bc7d62cae">set_tttr</a> (std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; tttr)</td></tr>
+<tr class="memdesc:ac2ee0ca8b388e807ac7a356bc7d62cae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object of the frame and of all its lines.  <br /></td></tr>
 <tr class="memitem:a78eb6cf3841a43e48486f9fb2aaba494" id="r_a78eb6cf3841a43e48486f9fb2aaba494"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78eb6cf3841a43e48486f9fb2aaba494">size</a> () const override final</td></tr>
-<tr class="memdesc:a78eb6cf3841a43e48486f9fb2aaba494"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of lines in the <a class="el" href="classCLSMFrame.html">CLSMFrame</a>.  <br /></td></tr>
+<tr class="memdesc:a78eb6cf3841a43e48486f9fb2aaba494"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of lines in the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>.  <br /></td></tr>
 <tr class="memitem:a4ce59415ca0cc80b862ebb755093e96f" id="r_a4ce59415ca0cc80b862ebb755093e96f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ce59415ca0cc80b862ebb755093e96f">CLSMFrame</a> ()</td></tr>
-<tr class="memdesc:a4ce59415ca0cc80b862ebb755093e96f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor for <a class="el" href="classCLSMFrame.html">CLSMFrame</a>.  <br /></td></tr>
+<tr class="memdesc:a4ce59415ca0cc80b862ebb755093e96f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor for <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>.  <br /></td></tr>
 <tr class="memitem:a2cfe125f25eeec205177e0cefc4e95ea" id="r_a2cfe125f25eeec205177e0cefc4e95ea"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2cfe125f25eeec205177e0cefc4e95ea">CLSMFrame</a> (const <a class="el" href="classCLSMFrame.html">CLSMFrame</a> &amp;old_frame, bool fill=true)</td></tr>
-<tr class="memdesc:a2cfe125f25eeec205177e0cefc4e95ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor for <a class="el" href="classCLSMFrame.html">CLSMFrame</a>.  <br /></td></tr>
+<tr class="memdesc:a2cfe125f25eeec205177e0cefc4e95ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor for <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>.  <br /></td></tr>
 <tr class="memitem:af3b368be5f5fdbd6aa353bb59339e57c" id="r_af3b368be5f5fdbd6aa353bb59339e57c"><td class="memItemLeft" align="right" valign="top"><a id="af3b368be5f5fdbd6aa353bb59339e57c" name="af3b368be5f5fdbd6aa353bb59339e57c"></a>
 <a class="el" href="classCLSMFrame.html">CLSMFrame</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="classCLSMFrame.html">CLSMFrame</a> &amp;other)</td></tr>
 <tr class="memitem:abc6bf79bd11f1fc4efe4dcd77bda424d" id="r_abc6bf79bd11f1fc4efe4dcd77bda424d"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc6bf79bd11f1fc4efe4dcd77bda424d">~CLSMFrame</a> ()</td></tr>
-<tr class="memdesc:abc6bf79bd11f1fc4efe4dcd77bda424d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor for <a class="el" href="classCLSMFrame.html">CLSMFrame</a>.  <br /></td></tr>
+<tr class="memdesc:abc6bf79bd11f1fc4efe4dcd77bda424d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor for <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>.  <br /></td></tr>
 <tr class="memitem:aab609b6606c8f966eb81ad11e5539d2d" id="r_aab609b6606c8f966eb81ad11e5539d2d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab609b6606c8f966eb81ad11e5539d2d">CLSMFrame</a> (size_t frame_start, size_t frame_stop, std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; tttr)</td></tr>
-<tr class="memdesc:aab609b6606c8f966eb81ad11e5539d2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor for <a class="el" href="classCLSMFrame.html">CLSMFrame</a> with specified frame indices and a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object.  <br /></td></tr>
+<tr class="memdesc:aab609b6606c8f966eb81ad11e5539d2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor for <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> with specified frame indices and a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object.  <br /></td></tr>
 <tr class="memitem:a4988ea792393334c3f49de2cbb588d14" id="r_a4988ea792393334c3f49de2cbb588d14"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4988ea792393334c3f49de2cbb588d14">append</a> (<a class="el" href="classCLSMLine.html">CLSMLine</a> *line)</td></tr>
-<tr class="memdesc:a4988ea792393334c3f49de2cbb588d14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a <a class="el" href="classCLSMLine.html">CLSMLine</a> to the current <a class="el" href="classCLSMFrame.html">CLSMFrame</a>.  <br /></td></tr>
+<tr class="memdesc:a4988ea792393334c3f49de2cbb588d14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a> to the current <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>.  <br /></td></tr>
 <tr class="memitem:ad3c162995caed969a9ec17434dabd858" id="r_ad3c162995caed969a9ec17434dabd858"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classCLSMLine.html">CLSMLine</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3c162995caed969a9ec17434dabd858">operator[]</a> (unsigned int i_line)</td></tr>
-<tr class="memdesc:ad3c162995caed969a9ec17434dabd858"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a pointer to the <a class="el" href="classCLSMLine.html">CLSMLine</a> with the specified line number.  <br /></td></tr>
+<tr class="memdesc:ad3c162995caed969a9ec17434dabd858"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a pointer to the <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a> with the specified line number.  <br /></td></tr>
 <tr class="memitem:ae05e91f6b0a54889f024d6d5c23eef72" id="r_ae05e91f6b0a54889f024d6d5c23eef72"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classCLSMFrame.html">CLSMFrame</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae05e91f6b0a54889f024d6d5c23eef72">operator+=</a> (const <a class="el" href="classCLSMFrame.html">CLSMFrame</a> &amp;rhs)</td></tr>
-<tr class="memdesc:ae05e91f6b0a54889f024d6d5c23eef72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the corresponding CLSMLines of another <a class="el" href="classCLSMFrame.html">CLSMFrame</a> to the current frame.  <br /></td></tr>
+<tr class="memdesc:ae05e91f6b0a54889f024d6d5c23eef72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the corresponding CLSMLines of another <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> to the current frame.  <br /></td></tr>
 <tr class="memitem:ad4a2c26458d0487e853860698b71f84e" id="r_ad4a2c26458d0487e853860698b71f84e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4a2c26458d0487e853860698b71f84e">crop</a> (int line_start, int line_stop, int pixel_start, int pixel_stop)</td></tr>
-<tr class="memdesc:ad4a2c26458d0487e853860698b71f84e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crop the <a class="el" href="classCLSMFrame.html">CLSMFrame</a> by selecting a region of lines and pixels.  <br /></td></tr>
+<tr class="memdesc:ad4a2c26458d0487e853860698b71f84e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crop the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> by selecting a region of lines and pixels.  <br /></td></tr>
 <tr class="memitem:ad314b194a76a5b22a505444196687168" id="r_ad314b194a76a5b22a505444196687168"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad314b194a76a5b22a505444196687168">get_intensity</a> (unsigned short **output, int *dim1, int *dim2)</td></tr>
 <tr class="memdesc:ad314b194a76a5b22a505444196687168"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the intensity array for this frame.  <br /></td></tr>
 <tr class="memitem:a46280ac4bd271dddc979f3fb4db75489" id="r_a46280ac4bd271dddc979f3fb4db75489"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46280ac4bd271dddc979f3fb4db75489">get_intensity_u32</a> (unsigned int **output, int *dim1, int *dim2)</td></tr>
@@ -134,48 +139,48 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>set_tttr</b> (std::sh
 <tr class="memitem:a6235df4a7ce588c9477847fd0fbe00d2" id="r_a6235df4a7ce588c9477847fd0fbe00d2"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6235df4a7ce588c9477847fd0fbe00d2">get_memory_usage_bytes</a> () const</td></tr>
 <tr class="memdesc:a6235df4a7ce588c9477847fd0fbe00d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the memory usage of this frame in bytes.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classTTTRSelection"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classTTTRSelection')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classTTTRSelection.html">TTTRSelection</a></td></tr>
-<tr class="memitem:a0d5adb82f18ab264c3bb315181bec5cc inherit pub_methods_classTTTRSelection" id="r_a0d5adb82f18ab264c3bb315181bec5cc"><td class="memItemLeft" align="right" valign="top">
-uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>get_selection_flags</b> () const</td></tr>
-<tr class="memitem:aaa486427aed8a67a71d0869eddb6da04 inherit pub_methods_classTTTRSelection" id="r_aaa486427aed8a67a71d0869eddb6da04"><td class="memItemLeft" align="right" valign="top">
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_selection_flags</b> (uint8_t flags)</td></tr>
-<tr class="memitem:a4ebd6c11a905c01937f51af6e4eb521a inherit pub_methods_classTTTRSelection" id="r_a4ebd6c11a905c01937f51af6e4eb521a"><td class="memItemLeft" align="right" valign="top">
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_dense</b> () const</td></tr>
-<tr class="memitem:a14bf7a4359aa79fbc2b8acac493e36d9 inherit pub_methods_classTTTRSelection" id="r_a14bf7a4359aa79fbc2b8acac493e36d9"><td class="memItemLeft" align="right" valign="top">
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_sparse</b> () const</td></tr>
-<tr class="memitem:a3936d1e10615b4f0f633368b6248bac6 inherit pub_methods_classTTTRSelection" id="r_a3936d1e10615b4f0f633368b6248bac6"><td class="memItemLeft" align="right" valign="top">
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_dense</b> (bool dense)</td></tr>
-<tr class="memitem:a7e2b1a1f8fa3187346c2906604fe90d6 inherit pub_methods_classTTTRSelection" id="r_a7e2b1a1f8fa3187346c2906604fe90d6"><td class="memItemLeft" align="right" valign="top">
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_inverted</b> () const</td></tr>
-<tr class="memitem:ad7166c43f8aadd2637eaf0b28452caa2 inherit pub_methods_classTTTRSelection" id="r_ad7166c43f8aadd2637eaf0b28452caa2"><td class="memItemLeft" align="right" valign="top">
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_inverted</b> (bool inverted)</td></tr>
-<tr class="memitem:a8bf4b8988f9fab14ea6c34f3290ac220 inherit pub_methods_classTTTRSelection" id="r_a8bf4b8988f9fab14ea6c34f3290ac220"><td class="memItemLeft" align="right" valign="top">
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_channel_flip</b> () const</td></tr>
-<tr class="memitem:ae681cd0f4991da8630e7bcc720fbb68c inherit pub_methods_classTTTRSelection" id="r_ae681cd0f4991da8630e7bcc720fbb68c"><td class="memItemLeft" align="right" valign="top">
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_channel_flip</b> (bool flip)</td></tr>
-<tr class="memitem:a7b577f2e7a9270fb66fc310bbfe0dde1 inherit pub_methods_classTTTRSelection" id="r_a7b577f2e7a9270fb66fc310bbfe0dde1"><td class="memItemLeft" align="right" valign="top">
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_z_stack_frame</b> () const</td></tr>
-<tr class="memitem:ad9dec0f34b0558ae9c5bc272b53c76fd inherit pub_methods_classTTTRSelection" id="r_ad9dec0f34b0558ae9c5bc272b53c76fd"><td class="memItemLeft" align="right" valign="top">
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_z_stack_frame</b> (bool v)</td></tr>
-<tr class="memitem:ad6cdac117bd1e77aae43b2dd45eea1a5 inherit pub_methods_classTTTRSelection" id="r_ad6cdac117bd1e77aae43b2dd45eea1a5"><td class="memItemLeft" align="right" valign="top">
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_time_series_frame</b> () const</td></tr>
-<tr class="memitem:a06c8e393364987d68ccd3092cd1908c1 inherit pub_methods_classTTTRSelection" id="r_a06c8e393364987d68ccd3092cd1908c1"><td class="memItemLeft" align="right" valign="top">
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_time_series_frame</b> (bool v)</td></tr>
-<tr class="memitem:a46f99fa70796f16e2937c26d8e6e7354 inherit pub_methods_classTTTRSelection" id="r_a46f99fa70796f16e2937c26d8e6e7354"><td class="memItemLeft" align="right" valign="top">
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_range_start</b> (int start)</td></tr>
-<tr class="memitem:a3896939a272d5f4e38378de26f301061 inherit pub_methods_classTTTRSelection" id="r_a3896939a272d5f4e38378de26f301061"><td class="memItemLeft" align="right" valign="top">
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_range_stop</b> (int stop)</td></tr>
-<tr class="memitem:a610cbb9a7a7177be33e7f756379ef559 inherit pub_methods_classTTTRSelection" id="r_a610cbb9a7a7177be33e7f756379ef559"><td class="memItemLeft" align="right" valign="top">
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_range</b> (int start, int stop)</td></tr>
-<tr class="memitem:a15093bf0d0fd7dcc97815b59e77e496c inherit pub_methods_classTTTRSelection" id="r_a15093bf0d0fd7dcc97815b59e77e496c"><td class="memItemLeft" align="right" valign="top">
-int&#160;</td><td class="memItemRight" valign="bottom"><b>get_range_start</b> () const</td></tr>
-<tr class="memitem:ac5642f45af560adfc9e7ef007ee75559 inherit pub_methods_classTTTRSelection" id="r_ac5642f45af560adfc9e7ef007ee75559"><td class="memItemLeft" align="right" valign="top">
-int&#160;</td><td class="memItemRight" valign="bottom"><b>get_range_stop</b> () const</td></tr>
+<tr class="memitem:a0d5adb82f18ab264c3bb315181bec5cc inherit pub_methods_classTTTRSelection" id="r_a0d5adb82f18ab264c3bb315181bec5cc"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a0d5adb82f18ab264c3bb315181bec5cc">get_selection_flags</a> () const</td></tr>
+<tr class="memdesc:a0d5adb82f18ab264c3bb315181bec5cc inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the five flags of the selection as one number.  <br /></td></tr>
+<tr class="memitem:aaa486427aed8a67a71d0869eddb6da04 inherit pub_methods_classTTTRSelection" id="r_aaa486427aed8a67a71d0869eddb6da04"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#aaa486427aed8a67a71d0869eddb6da04">set_selection_flags</a> (uint8_t flags)</td></tr>
+<tr class="memdesc:aaa486427aed8a67a71d0869eddb6da04 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the five flags of the selection from one number.  <br /></td></tr>
+<tr class="memitem:a4ebd6c11a905c01937f51af6e4eb521a inherit pub_methods_classTTTRSelection" id="r_a4ebd6c11a905c01937f51af6e4eb521a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a4ebd6c11a905c01937f51af6e4eb521a">is_dense</a> () const</td></tr>
+<tr class="memdesc:a4ebd6c11a905c01937f51af6e4eb521a inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the selection is a list of indices (dense).  <br /></td></tr>
+<tr class="memitem:a14bf7a4359aa79fbc2b8acac493e36d9 inherit pub_methods_classTTTRSelection" id="r_a14bf7a4359aa79fbc2b8acac493e36d9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a14bf7a4359aa79fbc2b8acac493e36d9">is_sparse</a> () const</td></tr>
+<tr class="memdesc:a14bf7a4359aa79fbc2b8acac493e36d9 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the selection is a range from start to stop (sparse).  <br /></td></tr>
+<tr class="memitem:a3936d1e10615b4f0f633368b6248bac6 inherit pub_methods_classTTTRSelection" id="r_a3936d1e10615b4f0f633368b6248bac6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a3936d1e10615b4f0f633368b6248bac6">set_dense</a> (bool dense)</td></tr>
+<tr class="memdesc:a3936d1e10615b4f0f633368b6248bac6 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes the selection a list of indices (dense) or a range (sparse).  <br /></td></tr>
+<tr class="memitem:a7e2b1a1f8fa3187346c2906604fe90d6 inherit pub_methods_classTTTRSelection" id="r_a7e2b1a1f8fa3187346c2906604fe90d6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a7e2b1a1f8fa3187346c2906604fe90d6">is_inverted</a> () const</td></tr>
+<tr class="memdesc:a7e2b1a1f8fa3187346c2906604fe90d6 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the selection stands for the indices that are not in its list.  <br /></td></tr>
+<tr class="memitem:ad7166c43f8aadd2637eaf0b28452caa2 inherit pub_methods_classTTTRSelection" id="r_ad7166c43f8aadd2637eaf0b28452caa2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#ad7166c43f8aadd2637eaf0b28452caa2">set_inverted</a> (bool inverted)</td></tr>
+<tr class="memdesc:ad7166c43f8aadd2637eaf0b28452caa2 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inverts a list: the selection then gives the indices that are not in it.  <br /></td></tr>
+<tr class="memitem:a8bf4b8988f9fab14ea6c34f3290ac220 inherit pub_methods_classTTTRSelection" id="r_a8bf4b8988f9fab14ea6c34f3290ac220"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a8bf4b8988f9fab14ea6c34f3290ac220">has_channel_flip</a> () const</td></tr>
+<tr class="memdesc:a8bf4b8988f9fab14ea6c34f3290ac220 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether a new channel starts at this selection.  <br /></td></tr>
+<tr class="memitem:ae681cd0f4991da8630e7bcc720fbb68c inherit pub_methods_classTTTRSelection" id="r_ae681cd0f4991da8630e7bcc720fbb68c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#ae681cd0f4991da8630e7bcc720fbb68c">set_channel_flip</a> (bool flip)</td></tr>
+<tr class="memdesc:ae681cd0f4991da8630e7bcc720fbb68c inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets or removes the mark that a new channel starts at this selection.  <br /></td></tr>
+<tr class="memitem:a7b577f2e7a9270fb66fc310bbfe0dde1 inherit pub_methods_classTTTRSelection" id="r_a7b577f2e7a9270fb66fc310bbfe0dde1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a7b577f2e7a9270fb66fc310bbfe0dde1">is_z_stack_frame</a> () const</td></tr>
+<tr class="memdesc:a7b577f2e7a9270fb66fc310bbfe0dde1 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the selection is marked as a frame of a z-stack.  <br /></td></tr>
+<tr class="memitem:ad9dec0f34b0558ae9c5bc272b53c76fd inherit pub_methods_classTTTRSelection" id="r_ad9dec0f34b0558ae9c5bc272b53c76fd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#ad9dec0f34b0558ae9c5bc272b53c76fd">set_z_stack_frame</a> (bool v)</td></tr>
+<tr class="memdesc:ad9dec0f34b0558ae9c5bc272b53c76fd inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the selection as a frame of a z-stack, or removes the mark.  <br /></td></tr>
+<tr class="memitem:ad6cdac117bd1e77aae43b2dd45eea1a5 inherit pub_methods_classTTTRSelection" id="r_ad6cdac117bd1e77aae43b2dd45eea1a5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#ad6cdac117bd1e77aae43b2dd45eea1a5">is_time_series_frame</a> () const</td></tr>
+<tr class="memdesc:ad6cdac117bd1e77aae43b2dd45eea1a5 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the selection is marked as a frame of a time series.  <br /></td></tr>
+<tr class="memitem:a06c8e393364987d68ccd3092cd1908c1 inherit pub_methods_classTTTRSelection" id="r_a06c8e393364987d68ccd3092cd1908c1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a06c8e393364987d68ccd3092cd1908c1">set_time_series_frame</a> (bool v)</td></tr>
+<tr class="memdesc:a06c8e393364987d68ccd3092cd1908c1 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the selection as a frame of a time series, or removes the mark.  <br /></td></tr>
+<tr class="memitem:a46f99fa70796f16e2937c26d8e6e7354 inherit pub_methods_classTTTRSelection" id="r_a46f99fa70796f16e2937c26d8e6e7354"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a46f99fa70796f16e2937c26d8e6e7354">set_range_start</a> (int start)</td></tr>
+<tr class="memdesc:a46f99fa70796f16e2937c26d8e6e7354 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the first photon index of a range and keeps its stop.  <br /></td></tr>
+<tr class="memitem:a3896939a272d5f4e38378de26f301061 inherit pub_methods_classTTTRSelection" id="r_a3896939a272d5f4e38378de26f301061"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a3896939a272d5f4e38378de26f301061">set_range_stop</a> (int stop)</td></tr>
+<tr class="memdesc:a3896939a272d5f4e38378de26f301061 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the last photon index of a range and keeps its start.  <br /></td></tr>
+<tr class="memitem:a610cbb9a7a7177be33e7f756379ef559 inherit pub_methods_classTTTRSelection" id="r_a610cbb9a7a7177be33e7f756379ef559"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a610cbb9a7a7177be33e7f756379ef559">set_range</a> (int start, int stop)</td></tr>
+<tr class="memdesc:a610cbb9a7a7177be33e7f756379ef559 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the first and the last photon index of a range.  <br /></td></tr>
+<tr class="memitem:a15093bf0d0fd7dcc97815b59e77e496c inherit pub_methods_classTTTRSelection" id="r_a15093bf0d0fd7dcc97815b59e77e496c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a15093bf0d0fd7dcc97815b59e77e496c">get_range_start</a> () const</td></tr>
+<tr class="memdesc:a15093bf0d0fd7dcc97815b59e77e496c inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the first photon index of the selection.  <br /></td></tr>
+<tr class="memitem:ac5642f45af560adfc9e7ef007ee75559 inherit pub_methods_classTTTRSelection" id="r_ac5642f45af560adfc9e7ef007ee75559"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#ac5642f45af560adfc9e7ef007ee75559">get_range_stop</a> () const</td></tr>
+<tr class="memdesc:ac5642f45af560adfc9e7ef007ee75559 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the last photon index of the selection; it belongs to the selection.  <br /></td></tr>
 <tr class="memitem:aa8db23b49d5173570ed502e27ee112df inherit pub_methods_classTTTRSelection" id="r_aa8db23b49d5173570ed502e27ee112df"><td class="memItemLeft" align="right" valign="top">
 void&#160;</td><td class="memItemRight" valign="bottom"><b>insert</b> (int idx)</td></tr>
 <tr class="memitem:a6e41635e7241d252cd231b9b08910f1a inherit pub_methods_classTTTRSelection" id="r_a6e41635e7241d252cd231b9b08910f1a"><td class="memItemLeft" align="right" valign="top">
 void&#160;</td><td class="memItemRight" valign="bottom"><b>clear</b> ()</td></tr>
-<tr class="memitem:a15379123fc95096af4e25ddf1eb1154d inherit pub_methods_classTTTRSelection" id="r_a15379123fc95096af4e25ddf1eb1154d"><td class="memItemLeft" align="right" valign="top">
-size_t&#160;</td><td class="memItemRight" valign="bottom"><b>get_index_count</b> () const</td></tr>
+<tr class="memitem:a15379123fc95096af4e25ddf1eb1154d inherit pub_methods_classTTTRSelection" id="r_a15379123fc95096af4e25ddf1eb1154d"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a15379123fc95096af4e25ddf1eb1154d">get_index_count</a> () const</td></tr>
+<tr class="memdesc:a15379123fc95096af4e25ddf1eb1154d inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts the photons the selection stands for.  <br /></td></tr>
 <tr class="memitem:a710bc3f4d9aea0d6493afc264a1fe1de inherit pub_methods_classTTTRSelection" id="r_a710bc3f4d9aea0d6493afc264a1fe1de"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a710bc3f4d9aea0d6493afc264a1fe1de">get_tttr_indices</a> () const override</td></tr>
 <tr class="memdesc:a710bc3f4d9aea0d6493afc264a1fe1de inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the vector of <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> indices assigned to the range.  <br /></td></tr>
 <tr class="memitem:a05f84d5bd372d88226f56bb587142c91 inherit pub_methods_classTTTRSelection" id="r_a05f84d5bd372d88226f56bb587142c91"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a05f84d5bd372d88226f56bb587142c91">get_tttr_indices</a> (int **output, int *n_output) const override</td></tr>
@@ -186,9 +191,9 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>get_index_count</b>
 &#160;</td><td class="memItemRight" valign="bottom"><b>TTTRSelection</b> (const <a class="el" href="classTTTRSelection.html">TTTRSelection</a> &amp;p2)</td></tr>
 <tr class="memdesc:a5d26dbf7d9fd917e00f60bcaa271fc87 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor. <br /></td></tr>
 <tr class="memitem:a14dd86936ee873c14a2ec1f1710f1b1b inherit pub_methods_classTTTRSelection" id="r_a14dd86936ee873c14a2ec1f1710f1b1b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a14dd86936ee873c14a2ec1f1710f1b1b">to_json</a> () const</td></tr>
-<tr class="memdesc:a14dd86936ee873c14a2ec1f1710f1b1b inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize <a class="el" href="classTTTRSelection.html">TTTRSelection</a> to JSON string.  <br /></td></tr>
+<tr class="memdesc:a14dd86936ee873c14a2ec1f1710f1b1b inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize <a class="el" href="classTTTRSelection.html" title="A set of photon indices of a TTTR object, with five flags.">TTTRSelection</a> to JSON string.  <br /></td></tr>
 <tr class="memitem:a1805c7baeee9e2eb7c71966ccaa625d3 inherit pub_methods_classTTTRSelection" id="r_a1805c7baeee9e2eb7c71966ccaa625d3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRSelection.html#a1805c7baeee9e2eb7c71966ccaa625d3">from_json</a> (const std::string &amp;payload)</td></tr>
-<tr class="memdesc:a1805c7baeee9e2eb7c71966ccaa625d3 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load <a class="el" href="classTTTRSelection.html">TTTRSelection</a> from JSON string.  <br /></td></tr>
+<tr class="memdesc:a1805c7baeee9e2eb7c71966ccaa625d3 inherit pub_methods_classTTTRSelection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load <a class="el" href="classTTTRSelection.html" title="A set of photon indices of a TTTR object, with five flags.">TTTRSelection</a> from JSON string.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classTTTRRange"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classTTTRRange')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classTTTRRange.html">TTTRRange</a></td></tr>
 <tr class="memitem:a9760eb0be757e1bdd61ba4b6f5027a3f inherit pub_methods_classTTTRRange" id="r_a9760eb0be757e1bdd61ba4b6f5027a3f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRRange.html#a9760eb0be757e1bdd61ba4b6f5027a3f">TTTRRange</a> (int start, int stop)</td></tr>
 <tr class="memdesc:a9760eb0be757e1bdd61ba4b6f5027a3f inherit pub_methods_classTTTRRange"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classTTTRRange.html" title="Represents a range of TTTR indices.">TTTRRange</a> with the specified start and stop indices.  <br /></td></tr>
@@ -282,7 +287,10 @@ std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b0
 <tr class="memitem:a520248b90f194d68b4761c069aedf7c2 inherit pro_attribs_classTTTRSelection" id="r_a520248b90f194d68b4761c069aedf7c2"><td class="memItemLeft" align="right" valign="top">
 <a class="el" href="unionTTTRSelection_1_1SelectionMask.html">SelectionMask</a>&#160;</td><td class="memItemRight" valign="bottom"><b>_selection_mask</b> {}</td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One frame of a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>: a list of scanned lines, and the range of events of the frame in the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data. </p>
+<p>A frame comes from an image: <span class="tt">frame = image[i]</span>. <span class="tt">frame[j]</span> is a <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a>, <span class="tt">len(frame)</span> the number of lines, <span class="tt">frame.intensity</span> the counts per pixel (numpy array lines x pixels) and <span class="tt">frame.shape</span> the pair (lines, pixels). A frame is a <a class="el" href="classTTTRSelection.html" title="A set of photon indices of a TTTR object, with five flags.">TTTRSelection</a>: <span class="tt">frame.start</span> and <span class="tt">frame.stop</span> are its first and its last event. <span class="tt">frame.copy()</span> gives a frame that does not belong to the image. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a4ce59415ca0cc80b862ebb755093e96f" name="a4ce59415ca0cc80b862ebb755093e96f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4ce59415ca0cc80b862ebb755093e96f">&#9670;&#160;</a></span>CLSMFrame() <span class="overload">[1/3]</span></h2>
 
@@ -298,8 +306,8 @@ std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b0
       </table>
 </div><div class="memdoc">
 
-<p>Default constructor for <a class="el" href="classCLSMFrame.html">CLSMFrame</a>. </p>
-<p>This constructor creates an empty <a class="el" href="classCLSMFrame.html">CLSMFrame</a> object. </p>
+<p>Default constructor for <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>. </p>
+<p>This constructor creates an empty <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> object. </p>
 
 </div>
 </div>
@@ -330,10 +338,10 @@ std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b0
 </table>
 </div><div class="memdoc">
 
-<p>Copy constructor for <a class="el" href="classCLSMFrame.html">CLSMFrame</a>. </p>
+<p>Copy constructor for <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">old_frame</td><td>Reference to the existing <a class="el" href="classCLSMFrame.html">CLSMFrame</a> object to be copied. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">old_frame</td><td>Reference to the existing <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> object to be copied. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">fill</td><td>If set to false, the content of the pixels is not copied. </td></tr>
   </table>
   </dd>
@@ -364,8 +372,8 @@ std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b0
 </table>
 </div><div class="memdoc">
 
-<p>Destructor for <a class="el" href="classCLSMFrame.html">CLSMFrame</a>. </p>
-<p>Deletes dynamically allocated <a class="el" href="classCLSMLine.html">CLSMLine</a> objects in the lines vector. </p>
+<p>Destructor for <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>. </p>
+<p>Deletes dynamically allocated <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a> objects in the lines vector. </p>
 
 </div>
 </div>
@@ -401,12 +409,12 @@ std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b0
 </table>
 </div><div class="memdoc">
 
-<p>Constructor for <a class="el" href="classCLSMFrame.html">CLSMFrame</a> with specified frame indices and a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object. </p>
-<p>This constructor initializes a <a class="el" href="classCLSMFrame.html">CLSMFrame</a> object with the specified frame indices (frame_start to frame_stop) using a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> (Time-Tagged Time-Resolved) data object.</p>
+<p>Constructor for <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> with specified frame indices and a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object. </p>
+<p>This constructor initializes a <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> object with the specified frame indices (frame_start to frame_stop) using a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> (Time-Tagged Time-Resolved) data object.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">frame_start</td><td>The starting frame index for the <a class="el" href="classCLSMFrame.html">CLSMFrame</a>. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">frame_stop</td><td>The stopping frame index for the <a class="el" href="classCLSMFrame.html">CLSMFrame</a>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">frame_start</td><td>The starting frame index for the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">frame_stop</td><td>The stopping frame index for the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">tttr</td><td>Pointer to a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object containing time-resolved data. </td></tr>
   </table>
   </dd>
@@ -430,10 +438,10 @@ std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b0
       </table>
 </div><div class="memdoc">
 
-<p>Append a <a class="el" href="classCLSMLine.html">CLSMLine</a> to the current <a class="el" href="classCLSMFrame.html">CLSMFrame</a>. </p>
+<p>Append a <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a> to the current <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">line</td><td>Pointer to the <a class="el" href="classCLSMLine.html">CLSMLine</a> to be appended. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">line</td><td>Pointer to the <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a> to be appended. </td></tr>
   </table>
   </dd>
 </dl>
@@ -469,8 +477,8 @@ std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b0
       </table>
 </div><div class="memdoc">
 
-<p>Crop the <a class="el" href="classCLSMFrame.html">CLSMFrame</a> by selecting a region of lines and pixels. </p>
-<p>This function crops the <a class="el" href="classCLSMFrame.html">CLSMFrame</a> by selecting a specific range of lines (from line_start to line_stop) and pixels (from pixel_start to pixel_stop).</p>
+<p>Crop the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> by selecting a region of lines and pixels. </p>
+<p>This function crops the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> by selecting a specific range of lines (from line_start to line_stop) and pixels (from pixel_start to pixel_stop).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">line_start</td><td>The starting line index for cropping. </td></tr>
@@ -609,9 +617,9 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Get a vector containing pointers to the CLSMLines in the <a class="el" href="classCLSMFrame.html">CLSMFrame</a>. </p>
-<p>This function returns a vector containing pointers to the CLSMLines stored in the <a class="el" href="classCLSMFrame.html">CLSMFrame</a>.</p>
-<dl class="section return"><dt>Returns</dt><dd>A vector of <a class="el" href="classCLSMLine.html">CLSMLine</a> pointers. </dd></dl>
+<p>Get a vector containing pointers to the CLSMLines in the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>. </p>
+<p>This function returns a vector containing pointers to the CLSMLines stored in the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>.</p>
+<dl class="section return"><dt>Returns</dt><dd>A vector of <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a> pointers. </dd></dl>
 
 </div>
 </div>
@@ -632,6 +640,34 @@ template&lt;typename T&gt; </div>
 
 <p>Get the memory usage of this frame in bytes. </p>
 <dl class="section return"><dt>Returns</dt><dd>Total memory usage in bytes. </dd></dl>
+
+</div>
+</div>
+<a id="aabaa4232e578e00eb548e2bf6aa43cc2" name="aabaa4232e578e00eb548e2bf6aa43cc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabaa4232e578e00eb548e2bf6aa43cc2">&#9670;&#160;</a></span>get_tttr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; CLSMFrame::get_tttr </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object of the frame. </p>
+<p>The image sets it when it builds the frame. </p><dl class="section return"><dt>Returns</dt><dd>the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object; None if the frame has none </dd></dl>
 
 </div>
 </div>
@@ -658,15 +694,15 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Add the corresponding CLSMLines of another <a class="el" href="classCLSMFrame.html">CLSMFrame</a> to the current frame. </p>
-<p>This operator performs element-wise addition, adding each <a class="el" href="classCLSMLine.html">CLSMLine</a> of the right-hand side (rhs) <a class="el" href="classCLSMFrame.html">CLSMFrame</a> to the corresponding <a class="el" href="classCLSMLine.html">CLSMLine</a> of the current frame.</p>
+<p>Add the corresponding CLSMLines of another <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> to the current frame. </p>
+<p>This operator performs element-wise addition, adding each <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a> of the right-hand side (rhs) <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> to the corresponding <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a> of the current frame.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">rhs</td><td>The right-hand side <a class="el" href="classCLSMFrame.html">CLSMFrame</a> to be added. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">rhs</td><td>The right-hand side <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> to be added. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>A reference to the modified current <a class="el" href="classCLSMFrame.html">CLSMFrame</a>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>A reference to the modified current <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>. </dd></dl>
 
 </div>
 </div>
@@ -693,14 +729,47 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Retrieve a pointer to the <a class="el" href="classCLSMLine.html">CLSMLine</a> with the specified line number. </p>
+<p>Retrieve a pointer to the <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a> with the specified line number. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">i_line</td><td>The line number. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>A pointer to the <a class="el" href="classCLSMLine.html">CLSMLine</a> with the requested number. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>A pointer to the <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a> with the requested number. </dd></dl>
+
+</div>
+</div>
+<a id="ac2ee0ca8b388e807ac7a356bc7d62cae" name="ac2ee0ca8b388e807ac7a356bc7d62cae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2ee0ca8b388e807ac7a356bc7d62cae">&#9670;&#160;</a></span>set_tttr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void CLSMFrame::set_tttr </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>tttr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object of the frame and of all its lines. </p>
+<p>Lines, pixels and the range of events of the frame stay as they are. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">tttr</td><td><a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object that the frame and its lines use from this call on </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -727,8 +796,8 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Get the number of lines in the <a class="el" href="classCLSMFrame.html">CLSMFrame</a>. </p>
-<dl class="section return"><dt>Returns</dt><dd>The number of lines in the <a class="el" href="classCLSMFrame.html">CLSMFrame</a>. </dd></dl>
+<p>Get the number of lines in the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>. </p>
+<dl class="section return"><dt>Returns</dt><dd>The number of lines in the <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a>. </dd></dl>
 
 <p>Reimplemented from <a class="el" href="classTTTRRange.html#a98e709ae46e91e1a5b7257bce330db69">TTTRRange</a>.</p>
 

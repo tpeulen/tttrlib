@@ -11,12 +11,12 @@ Functions
 .. _api-compress_on_read_enabled:
 
 ``compress_on_read_enabled()``
-   True when macro times are compressed while a file is read (the default).
+   Whether the environment asks to compress the macro times of a file when it is read.
 
 .. _api-configure_openmp:
 
 ``configure_openmp(verbose=False)``
-   Sets the number of threads from the environment; returns the number in use.
+   Set the number of OpenMP threads from the environment variables and tell how many threads are used.
 
 .. _api-convex_hull_2d_flat:
 
@@ -36,7 +36,7 @@ Functions
 .. _api-detect_features:
 
 ``detect_features(has_avx, has_fma)``
-   Which vector instructions the processor has; use ``get_avx_enabled()``.
+   Ask the processor whether it has the AVX and the FMA instructions.
 
 .. _api-edge_less:
 
@@ -81,37 +81,37 @@ Functions
 .. _api-get_avx_compiled:
 
 ``get_avx_compiled()``
-   True when this build contains code for AVX.
+   Whether the AVX code of the library is in this build.
 
 .. _api-get_avx_enabled:
 
 ``get_avx_enabled()``
-   True when AVX is used on this computer.
+   Whether the library uses its AVX code on this computer.
 
 .. _api-get_fma_enabled:
 
 ``get_fma_enabled()``
-   True when FMA is used on this computer.
+   Whether the library uses its FMA code (fused multiply-add) on this computer.
 
 .. _api-get_neon_compiled:
 
 ``get_neon_compiled()``
-   True when this build contains code for NEON.
+   Whether the NEON code of the library is in this build.
 
 .. _api-get_neon_enabled:
 
 ``get_neon_enabled()``
-   True when NEON is used on this computer.
+   Whether the library uses its NEON code on this computer.
 
 .. _api-get_openmp_enabled:
 
 ``get_openmp_enabled()``
-   True when this build uses several threads.
+   Whether the library may run loops on several threads with OpenMP.
 
 .. _api-get_openmp_num_threads:
 
 ``get_openmp_num_threads()``
-   Number of threads.
+   The number of OpenMP threads that the environment variables ask for.
 
 .. _api-hdbscan:
 
@@ -211,7 +211,7 @@ Functions
 .. _api-init_auto_compress_on_read:
 
 ``init_auto_compress_on_read()``
-   Reads the setting for compressed macro times when the library is loaded.
+   The same answer as compress_on_read_enabled(). The library calls it once, when it is loaded, for the start value of TTTR.get_auto_compress_on_read().
 
 .. _api-integral_image_u16:
 
@@ -221,12 +221,12 @@ Functions
 .. _api-is_false_value:
 
 ``is_false_value(value)``
-   True for texts that switch a setting off, such as ``0`` or ``false``.
+   Tell whether a text means "switched off". A helper of the functions of this file.
 
 .. _api-is_feature_enabled_by_env:
 
 ``is_feature_enabled_by_env(env_var_name, default_value)``
-   Value of a setting given as an environment variable.
+   Read an on/off switch from an environment variable. A helper of the functions of this file.
 
 .. _api-jitter_coordinates_2d:
 
@@ -306,12 +306,12 @@ Functions
 .. _api-max_filter_f64:
 
 ``max_filter_f64(src, shape)``
-   ``max_filter`` for images in double precision.
+   Maximum filter (dilation) of an image of float64 pixels.
 
 .. _api-max_filter_u16:
 
 ``max_filter_u16(src, shape)``
-   ``max_filter`` for images in 16-bit integers.
+   Maximum filter (dilation) of an image of uint16 pixels.
 
 .. _api-median_filter:
 
@@ -321,12 +321,12 @@ Functions
 .. _api-median_filter_f64:
 
 ``median_filter_f64(src, shape)``
-   ``median_filter`` for images in double precision.
+   Median filter of an image of float64 pixels.
 
 .. _api-median_filter_u16:
 
 ``median_filter_u16(src, shape)``
-   ``median_filter`` for images in 16-bit integers.
+   Median filter of an image of uint16 pixels.
 
 .. _api-midpoint_filter:
 
@@ -336,12 +336,12 @@ Functions
 .. _api-midpoint_filter_f64:
 
 ``midpoint_filter_f64(src, shape)``
-   ``midpoint_filter`` for images in double precision.
+   Midpoint filter of an image of float64 pixels.
 
 .. _api-midpoint_filter_u16:
 
 ``midpoint_filter_u16(src, shape)``
-   ``midpoint_filter`` for images in 16-bit integers.
+   Midpoint filter of an image of uint16 pixels.
 
 .. _api-min_filter:
 
@@ -351,12 +351,12 @@ Functions
 .. _api-min_filter_f64:
 
 ``min_filter_f64(src, shape)``
-   ``min_filter`` for images in double precision.
+   Minimum filter (erosion) of an image of float64 pixels.
 
 .. _api-min_filter_u16:
 
 ``min_filter_u16(src, shape)``
-   ``min_filter`` for images in 16-bit integers.
+   Minimum filter (erosion) of an image of uint16 pixels.
 
 .. _api-moments:
 
@@ -456,32 +456,32 @@ Functions
 .. _api-resize_area_f64:
 
 ``resize_area_f64(src, drows, dcols)``
-   Resize by averaging over the area of a pixel, image in double precision.
+   Resize an image of float64 pixels by averaging over areas.
 
 .. _api-resize_area_u16:
 
 ``resize_area_u16(src, drows, dcols)``
-   Resize by averaging over the area of a pixel, image in 16-bit integers.
+   Resize an image of uint16 pixels by averaging over areas.
 
 .. _api-resize_bicubic_f64:
 
 ``resize_bicubic_f64(src, drows, dcols)``
-   Resize with cubic interpolation, image in double precision.
+   Resize an image of float64 pixels by cubic interpolation.
 
 .. _api-resize_bicubic_u16:
 
 ``resize_bicubic_u16(src, drows, dcols)``
-   Resize with cubic interpolation, image in 16-bit integers.
+   Resize an image of uint16 pixels by cubic interpolation.
 
 .. _api-resize_bilinear_f64:
 
 ``resize_bilinear_f64(src, drows, dcols)``
-   Resize with linear interpolation, image in double precision.
+   Resize an image of float64 pixels by linear interpolation.
 
 .. _api-resize_bilinear_u16:
 
 ``resize_bilinear_u16(src, drows, dcols)``
-   Resize with linear interpolation, image in 16-bit integers.
+   Resize an image of uint16 pixels by linear interpolation.
 
 .. _api-richardson_lucy_2d:
 
@@ -501,7 +501,7 @@ Functions
 .. _api-safe_getenv:
 
 ``safe_getenv(env_var_name, buffer, buffer_size)``
-   Reads an environment variable.
+   Read an environment variable. A helper of the functions of this file.
 
 .. _api-sample_from_cdf:
 
@@ -678,17 +678,17 @@ A static k-d tree over a row-major (n\_samples x n\_features) table.
    :widths: 30 70
 
    * - ``core_distances``\ ()
-     - Distance to the ``k`` -th nearest neighbour of every point in the tree. ``k`` counts the point itself, so ``k == 1`` gives zeros.
+     - Distance to the \`k\`-th nearest neighbour of every point in the tree. \`k\` counts the point itself, so \`k == 1\` gives zeros.
    * - ``default_leaf_size``\ ()
      - Leaf size to build with when the caller has no opinion.
    * - ``mst_prim``\ ()
-     - The same tree, in the same order, by Prim's algorithm: ``O(n^2 d)``, no tree, no pruning, nothing clever. It is kept because it is obviously correct, which makes it the thing the Borůvka above is checked against — the two must return the same tree edge for edge, and that is what proves the total edge order is doing its job. It was also the faster of the two above about ten dimensions until the tie comparison moved into distance space; that is no longer true at any dimension measured, so nothing dispatches to it.
+     - The same tree, in the same order, by Prim's algorithm: \`O(n^2 d)\`, no tree, no pruning, nothing clever. It is kept because it is \*obviously\* correct, which makes it the thing the Borůvka above is checked against — the two must return the same tree edge for edge, and that is what proves the total edge order is doing its job. It was also the faster of the two above about ten dimensions until the tie comparison moved into distance space; that is no longer true at any dimension measured, so nothing dispatches to it.
    * - ``mutual_reachability_mst``\ ()
-     - Minimum spanning tree of the mutual-reachability graph, as ``3 * (n-1)`` doubles laid out row-major as ``[source, target, weight]`` with ``source < target``, sorted in the total edge order (``edge_less``) -- which is what the linkage downstream requires and what makes the result reproducible under ties.
+     - Minimum spanning tree of the mutual-reachability graph, as \`3 \* (n-1)\` doubles laid out row-major as \`[source, target, weight]\` with \`source < target\`, sorted in the total edge order (\`edge_less\`) -- which is what the linkage downstream requires and what makes the result reproducible under ties.
    * - ``n_features``\ ()
-     -
+     - Gives the number of coordinates of every point.
    * - ``n_samples``\ ()
-     -
+     - Gives the number of points in the tree.
    * - ``query``\ ()
      - Distances and indices of the \`k\` nearest neighbours (scipy cKDTree.query, p=2).
    * - ``query_ball_point``\ ()

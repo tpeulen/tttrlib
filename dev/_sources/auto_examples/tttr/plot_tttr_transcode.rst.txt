@@ -36,11 +36,17 @@ Save the content of a PTU file in an SPC file
     import pylab as plt
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 18-19
 
 Use TTTRLIB_DATA if set, otherwise fall back to repository layout
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-28
+.. GENERATED FROM PYTHON SOURCE LINES 19-31
 
 .. code-block:: Python
 
@@ -53,6 +59,56 @@ Use TTTRLIB_DATA if set, otherwise fall back to repository layout
     # Note: SPC has limited header support.
     filename_spc_1 = str(Path(tempfile.mkdtemp()) / "conv1.spc")
     tttr_ptu.write(filename_spc_1)
+    tttr_spc = tttrlib.TTTR(filename_spc_1, "SPC-130")
+    print(f"{len(tttr_ptu)} events in the PTU file, {len(tttr_spc)} in the SPC file")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    3506476 events in the PTU file, 3506476 in the SPC file
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 32-33
+
+The SPC file has 12 bits for the micro time, the PTU file more. Compare the decays.
+
+.. GENERATED FROM PYTHON SOURCE LINES 33-43
+
+.. code-block:: Python
+
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    for tttr, label in ((tttr_ptu, "PTU"), (tttr_spc, "SPC")):
+        photons = tttr.micro_times[tttr.event_types == 0]
+        decay = np.bincount(photons)
+        ax.semilogy(np.arange(decay.size), np.maximum(decay, 0.5), lw=0.8, label=label)
+    ax.set_xlabel("micro time channel")
+    ax.set_ylabel("photons")
+    ax.legend()
+    fig.tight_layout()
+    plt.show()
+
+
+
+.. image-sg:: /auto_examples/tttr/images/sphx_glr_plot_tttr_transcode_001.png
+   :alt: plot tttr transcode
+   :srcset: /auto_examples/tttr/images/sphx_glr_plot_tttr_transcode_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.557 seconds)
 
 
 .. _sphx_glr_download_auto_examples_tttr_plot_tttr_transcode.py:

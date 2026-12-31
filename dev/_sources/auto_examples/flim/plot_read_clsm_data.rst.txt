@@ -58,6 +58,12 @@ or meta-data contained in the TTTR file is read.
          if (p / "tttr-data").is_dir()), ".")).resolve()
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 41-43
 
 The first step, when constructing a LSM image from TTTR data is to
@@ -68,6 +74,12 @@ read the data contained in a TTTR file into a TTTR container.
 .. code-block:: Python
 
     tttr_data = tttrlib.TTTR(str(DATA_ROOT / 'imaging/pq/ht3/pq_ht3_clsm.ht3'), 'HT3')
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 46-49
@@ -97,6 +109,17 @@ can be filled with photons after construction.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_read_clsm_data_001.png
+   :alt: plot read clsm data
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_read_clsm_data_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 65-66
 
 Alternatively, the images are filled with photons in a single step.
@@ -108,6 +131,17 @@ Alternatively, the images are filled with photons in a single step.
     clsm_image = tttrlib.CLSMImage(tttr_data, fill=True, channels=channels)
     plt.imshow(clsm_image.intensity.sum(axis=0))
     plt.show()
+
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_read_clsm_data_002.png
+   :alt: plot read clsm data
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_read_clsm_data_002.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 71-73
@@ -144,6 +178,17 @@ from any working directory.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_read_clsm_data_003.png
+   :alt: plot read clsm data
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_read_clsm_data_003.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 98-102
 
 Leica instruments
@@ -177,6 +222,22 @@ marker reading routines.
     )
     plt.imshow(clsm_image.intensity.sum(axis=0))
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_read_clsm_data_004.png
+   :alt: plot read clsm data
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_read_clsm_data_004.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 1.548 seconds)
 
 
 .. _sphx_glr_download_auto_examples_flim_plot_read_clsm_data.py:

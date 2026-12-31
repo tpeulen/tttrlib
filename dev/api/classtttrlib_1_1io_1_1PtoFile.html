@@ -111,12 +111,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4cea9fc674bc9ec6b29e56e8035e6eb7" id="r_a4cea9fc674bc9ec6b29e56e8035e6eb7"><td class="memItemLeft" align="right" valign="top"><a id="a4cea9fc674bc9ec6b29e56e8035e6eb7" name="a4cea9fc674bc9ec6b29e56e8035e6eb7"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>add_inspection_trace</b> (const std::vector&lt; std::uint32_t &gt; &amp;counts, double dt_s)</td></tr>
 <tr class="memdesc:a4cea9fc674bc9ec6b29e56e8035e6eb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Embed cheap inspection data (time trace, fluorescence decays, <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> metadata) into the PTO container. <br /></td></tr>
-<tr class="memitem:a4f8b9b565fb569fb9f64ec1491f76135" id="r_a4f8b9b565fb569fb9f64ec1491f76135"><td class="memItemLeft" align="right" valign="top"><a id="a4f8b9b565fb569fb9f64ec1491f76135" name="a4f8b9b565fb569fb9f64ec1491f76135"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>add_inspection_decay</b> (int channel, const std::vector&lt; std::uint32_t &gt; &amp;counts, double microtime_ns)</td></tr>
-<tr class="memitem:a4e7a0335e4fc80942f9b6bc2f6250bf8" id="r_a4e7a0335e4fc80942f9b6bc2f6250bf8"><td class="memItemLeft" align="right" valign="top"><a id="a4e7a0335e4fc80942f9b6bc2f6250bf8" name="a4e7a0335e4fc80942f9b6bc2f6250bf8"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>add_inspection_metadata</b> (const std::string &amp;metadata_json)</td></tr>
-<tr class="memitem:a2e4a7f037df6e15de38cdca60759eb22" id="r_a2e4a7f037df6e15de38cdca60759eb22"><td class="memItemLeft" align="right" valign="top"><a id="a2e4a7f037df6e15de38cdca60759eb22" name="a2e4a7f037df6e15de38cdca60759eb22"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>add_inspection_data</b> (const std::vector&lt; std::uint32_t &gt; &amp;trace_counts, double trace_dt_s, const std::vector&lt; std::uint32_t &gt; &amp;decay_counts, double microtime_ns, const std::string &amp;metadata_json=&quot;&quot;)</td></tr>
+<tr class="memitem:a4f8b9b565fb569fb9f64ec1491f76135" id="r_a4f8b9b565fb569fb9f64ec1491f76135"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f8b9b565fb569fb9f64ec1491f76135">add_inspection_decay</a> (int channel, const std::vector&lt; std::uint32_t &gt; &amp;counts, double microtime_ns)</td></tr>
+<tr class="memdesc:a4f8b9b565fb569fb9f64ec1491f76135"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the decay histogram of one detection channel in the container, for a quick look at a measurement without reading its photons.  <br /></td></tr>
+<tr class="memitem:a4e7a0335e4fc80942f9b6bc2f6250bf8" id="r_a4e7a0335e4fc80942f9b6bc2f6250bf8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e7a0335e4fc80942f9b6bc2f6250bf8">add_inspection_metadata</a> (const std::string &amp;metadata_json)</td></tr>
+<tr class="memdesc:a4e7a0335e4fc80942f9b6bc2f6250bf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the metadata of a measurement as JSON text in the container.  <br /></td></tr>
+<tr class="memitem:a2e4a7f037df6e15de38cdca60759eb22" id="r_a2e4a7f037df6e15de38cdca60759eb22"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e4a7f037df6e15de38cdca60759eb22">add_inspection_data</a> (const std::vector&lt; std::uint32_t &gt; &amp;trace_counts, double trace_dt_s, const std::vector&lt; std::uint32_t &gt; &amp;decay_counts, double microtime_ns, const std::string &amp;metadata_json=&quot;&quot;)</td></tr>
+<tr class="memdesc:a2e4a7f037df6e15de38cdca60759eb22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores an intensity trace, a decay histogram and metadata in one call.  <br /></td></tr>
 <tr class="memitem:ac4a58a65b239579bcda956b9c60f3d06" id="r_ac4a58a65b239579bcda956b9c60f3d06"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac4a58a65b239579bcda956b9c60f3d06">add_sidecar_file</a> (const std::string &amp;kind, const std::string &amp;encoding, const std::string &amp;name, const std::string &amp;file_path)</td></tr>
 <tr class="memdesc:ac4a58a65b239579bcda956b9c60f3d06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a measurement that stays in its own file beside the container.  <br /></td></tr>
 <tr class="memitem:aa356f120b4df6a10843d138d374df0c7" id="r_aa356f120b4df6a10843d138d374df0c7"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa356f120b4df6a10843d138d374df0c7">build_cues</a> (std::uint64_t uid, std::uint64_t every_n_events)</td></tr>
@@ -243,7 +243,7 @@ std::vector&lt; <a class="el" href="structpto_1_1PtoCue.html">PtoCue</a> &gt;&#1
 <tr class="memdesc:ab4b73bb90687ac476dc14e812c295c42 inherit pub_methods_classpto_1_1File"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a link whose target is a URI (<a class="el" href="namespacepto.html#a6bcc953f9bac0d82a023e15db2b800a1">is_link_uri</a>).  <br /></td></tr>
 <tr class="memitem:a75c65fc6e4f4063f809c3d687bc1e56e inherit pub_methods_classpto_1_1File" id="r_a75c65fc6e4f4063f809c3d687bc1e56e"><td class="memItemLeft" align="right" valign="top">
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_link</b> (std::uint64_t uid) const</td></tr>
-<tr class="memdesc:a75c65fc6e4f4063f809c3d687bc1e56e inherit pub_methods_classpto_1_1File"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">uid</span> is a link (kPtoLinkPath). <br /></td></tr>
+<tr class="memdesc:a75c65fc6e4f4063f809c3d687bc1e56e inherit pub_methods_classpto_1_1File"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">uid</span> is a link (<span class="tt">kPtoLinkPath</span>). <br /></td></tr>
 <tr class="memitem:aaeaf0e93405744371d7c5ca14d166cf3 inherit pub_methods_classpto_1_1File" id="r_aaeaf0e93405744371d7c5ca14d166cf3"><td class="memItemLeft" align="right" valign="top">
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_packed</b> (std::uint64_t uid) const</td></tr>
 <tr class="memdesc:aaeaf0e93405744371d7c5ca14d166cf3 inherit pub_methods_classpto_1_1File"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">uid</span> is a packed link (<a class="el" href="classpto_1_1File.html#a669a688a736fb27e4f0c19fc96b0e93b">pack</a>), whose record <a class="el" href="classpto_1_1File.html#ac8c191e434378adc466d150fcce9982a">unpack</a> restores. <br /></td></tr>
@@ -283,6 +283,118 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p>A PTO file, open for reading or for writing, with tttrlib's photon knowledge. </p>
 <p>Everything a container does is inherited from <span class="tt"><a class="el" href="classpto_1_1File.html" title="A PTO file, open for reading or for writing.">pto::File</a></span>; see that class for the contract (commit, update in place, compact, tags, cues, the lock). This class adds the members that need a photon library behind them, and overrides the hook the container leaves open for format knowledge: <a class="el" href="#a9340b338ac41fc721d4650bafac92318">classify</a>, so that <a class="el" href="classpto_1_1File.html#a1b44f12462c9ee3cf300d8cf9946fbb5">attach</a> and <a class="el" href="io__pto_8h.html#a4772b35cce223fe2914c0a22855e1486">pto_bundle_files</a> recognise a photon file by its bytes. External payloads are ptolib file links (<span class="tt"><a class="el" href="classpto_1_1File.html#afeca298e2064f044178bcc398b7ef6ae" title="Add an object whose payload stays in a file outside the container.">pto::File::add_link</a></span>), which the container itself resolves &ndash; including the <span class="tt">_mmfdb_artifact.file_path</span> references of files written before links. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a2e4a7f037df6e15de38cdca60759eb22" name="a2e4a7f037df6e15de38cdca60759eb22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e4a7f037df6e15de38cdca60759eb22">&#9670;&#160;</a></span>add_inspection_data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::io::PtoFile::add_inspection_data </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; std::uint32_t &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>trace_counts</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>trace_dt_s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::uint32_t &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>decay_counts</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>microtime_ns</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>metadata_json</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;&quot;</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Stores an intensity trace, a decay histogram and metadata in one call. </p>
+<p>Calls <a class="el" href="#a4cea9fc674bc9ec6b29e56e8035e6eb7" title="Embed cheap inspection data (time trace, fluorescence decays, TTTR metadata) into the PTO container.">add_inspection_trace()</a>, <a class="el" href="#a4f8b9b565fb569fb9f64ec1491f76135" title="Stores the decay histogram of one detection channel in the container, for a quick look at a measureme...">add_inspection_decay()</a> with channel 0 and <a class="el" href="#a4e7a0335e4fc80942f9b6bc2f6250bf8" title="Stores the metadata of a measurement as JSON text in the container.">add_inspection_metadata()</a>, and leaves out each part that is empty. Call <a class="el" href="classpto_1_1File.html#a8e9057b066ff7df813acf7f178576579" title="Publish the current directory in the alternate generation index.">commit()</a> afterwards: without it the objects are not part of the file. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">trace_counts</td><td>counts per time bin of the intensity trace; in Python a list or a numpy array of uint32 </td></tr>
+    <tr><td class="paramname">trace_dt_s</td><td>width of one time bin of the trace (seconds) </td></tr>
+    <tr><td class="paramname">decay_counts</td><td>counts per micro time bin; stored as the decay of channel 0 </td></tr>
+    <tr><td class="paramname">microtime_ns</td><td>width of one micro time bin (nanoseconds) </td></tr>
+    <tr><td class="paramname">metadata_json</td><td>metadata as JSON text; default empty </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when every part that is not empty was added; false when one of them was not, and when all parts are empty </dd></dl>
+
+</div>
+</div>
+<a id="a4f8b9b565fb569fb9f64ec1491f76135" name="a4f8b9b565fb569fb9f64ec1491f76135"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f8b9b565fb569fb9f64ec1491f76135">&#9670;&#160;</a></span>add_inspection_decay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::io::PtoFile::add_inspection_decay </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>channel</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::uint32_t &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>counts</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>microtime_ns</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Stores the decay histogram of one detection channel in the container, for a quick look at a measurement without reading its photons. </p>
+<p>The counts become an object of the kind "decay" with the encoding "uint32" and the name "decay_ch" followed by the channel number. It carries three tags: decay_channel, decay_bins and microtime_resolution_ns. A second call for the same channel adds a second object with the same name; <a class="el" href="classpto_1_1File.html#a57a2cb6372d8d292bf3ec16345dfb7da" title="The most recently written object with this name, or 0.">find()</a> gives the last one. Call <a class="el" href="classpto_1_1File.html#a8e9057b066ff7df813acf7f178576579" title="Publish the current directory in the alternate generation index.">commit()</a> afterwards: without it the object is not part of the file. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>number of the detection channel, 0 or more </td></tr>
+    <tr><td class="paramname">counts</td><td>counts per micro time bin; in Python a list or a numpy array of uint32 </td></tr>
+    <tr><td class="paramname">microtime_ns</td><td>width of one micro time bin (nanoseconds) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when the object was added; false when the container is not open, is open read-only (see <a class="el" href="classpto_1_1File.html#a370b4e5b9a1f55001d73f6e81b2074b4" title="Why the last call returned false, or empty.">error()</a>), counts is empty or the channel is negative </dd></dl>
+
+</div>
+</div>
+<a id="a4e7a0335e4fc80942f9b6bc2f6250bf8" name="a4e7a0335e4fc80942f9b6bc2f6250bf8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e7a0335e4fc80942f9b6bc2f6250bf8">&#9670;&#160;</a></span>add_inspection_metadata()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::io::PtoFile::add_inspection_metadata </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>metadata_json</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Stores the metadata of a measurement as JSON text in the container. </p>
+<p>The text becomes an object of the kind "metadata" with the encoding "json" and the name "tttr_metadata". It is stored as given and is not checked. Call <a class="el" href="classpto_1_1File.html#a8e9057b066ff7df813acf7f178576579" title="Publish the current directory in the alternate generation index.">commit()</a> afterwards: without it the object is not part of the file. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">metadata_json</td><td>the JSON text </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when the object was added; false when the container is not open, is open read-only (see <a class="el" href="classpto_1_1File.html#a370b4e5b9a1f55001d73f6e81b2074b4" title="Why the last call returned false, or empty.">error()</a>) or the text is empty </dd></dl>
+
+</div>
+</div>
 <a id="ac4a58a65b239579bcda956b9c60f3d06" name="ac4a58a65b239579bcda956b9c60f3d06"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac4a58a65b239579bcda956b9c60f3d06">&#9670;&#160;</a></span>add_sidecar_file()</h2>
 

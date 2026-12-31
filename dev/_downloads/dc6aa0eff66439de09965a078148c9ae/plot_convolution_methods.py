@@ -74,25 +74,11 @@ agreement = np.abs(recursive - spectral).max() / recursive.max()
 print("largest relative difference: %.2e" % agreement)
 
 # %%
-# That is a stronger statement than it looks, and it did not come for free.
-#
-# The recursion applies the trapezoid rule to the convolution integral. Work out
-# which kernel that leaves and it is ``exp(-k L)`` at every lag ``L``, except at
-# ``L = 0`` where it leaves *one half* — the trapezoid rule evaluated across the
-# exponential's jump from 0 to 1. Halving one sample of a kernel is subtracting
-# half a delta, and a delta has a flat spectrum, so the entire difference between
-# the two methods is a constant ``1/2`` subtracted from the periodic spectrum.
-#
-# Skip that correction and the two differ by ``(1 + exp(-k)) / 2``. That factor
-# depends on the **rate**, so it does not divide out of a rate spectrum — it
-# reweights it, by 0.5% at ``k = 0.01`` and 5% at ``k = 0.1``. In a model whose
-# whole purpose is to measure the *relative* weights of a FRET-rate
-# distribution, that would be an error in the answer rather than in the last
-# digit.
-
-for k in (0.005, 0.01, 0.05, 0.1, 0.3):
-    print("k = %5.3f per bin -> uncorrected discrepancy would be %5.2f%%"
-          % (k, 100.0 * (1.0 - (1.0 + np.exp(-k)) / 2.0)))
+# Both methods use the same kernel. The response is a histogram: its light is spread evenly
+# over each channel. The decay is collected over each channel, too. With ``k`` the rate per
+# channel, the integral over both leaves ``(k - 1 + exp(-k)) / k**2`` of the light in its own
+# channel and ``((1 - exp(-k)) / k)**2 * exp(-k (L - 1))`` in the channel ``L`` later. It is exact
+# for every rate, so the weights in a spectrum of rates keep their ratio.
 
 # %%
 # Which is faster?
@@ -130,26 +116,27 @@ plt.tight_layout()
 
 speedup = np.asarray(t_spec) / np.asarray(t_rec)
 for n, s in zip(counts, speedup):
-    print("%3d rates: spectral is %.1fx slower" % (n, s))
+    print("%3d rates: the spectral method takes %.1f times as long" % (n, s))
 
 # %%
-# The recursion wins everywhere, and the gap *widens* with the rate count. That
-# is exactly the regime a donor ⊗ FRET ⊗ anisotropy model lives in — its rate
-# spectrum is an outer product, so tens of rates is normal — which means the
-# frequency domain is at its worst precisely where such a model would want it.
+# The recursion is faster. How much depends on the computer and the compiler; only
+# for one to four rates can the two be equally fast, as on Windows. Models with
+# FRET and anisotropy combine the rates of all parts and easily have tens of them.
 #
-# **Use the recursion.** It is the default, so this is also the "do nothing"
-# answer.
+# **Use the recursion.** It is the default.
 #
 # When you do need the transform
 # ------------------------------
 #
-# There are three, and they are about capability rather than speed.
+# There are two, and they are about capability rather than speed.
 #
-# **1. A response that wraps.** The recursion starts at bin 0 as though nothing
-# preceded it, so it cannot see a response whose tail has wrapped around the
-# period boundary. With a compact pulse that never happens; with a broad one only
-# the spectral path is right.
+# **1. An arbitrary measured pattern.** An autofluorescence or scatter reference
+# is not a sum of exponentials, so there is no recursion to run — only the
+# transform can convolve it.
+#
+# **2. An independent check.** Two different algorithms computing the same
+# physics is a real test; the agreement printed above is what makes it one. It holds for a
+# broad response, too, whose tail wraps around the period:
 
 broad = np.exp(-0.5 * ((i - 100.0) / 300.0) ** 2)
 a = np.asarray(tttrlib.dfa_convolve(rates, weights, broad, n_bins, 0.0,
@@ -160,24 +147,7 @@ wrapped_gap = np.abs(a - b).max() / a.max()
 print("compact response: %.1e   broad (wrapping) response: %.1e"
       % (agreement, wrapped_gap))
 
-plt.figure(figsize=(7, 4))
-plt.plot(a, label="recursive — loses the wrapped photons")
-plt.plot(b, "--", label="spectral — keeps them")
-plt.plot(broad / broad.sum() * a.max() / (broad / broad.sum()).max(),
-         color="0.8", label="the broad response (scaled)")
-plt.xlabel("bin")
-plt.ylabel("intensity")
-plt.legend()
-plt.tight_layout()
-
 # %%
-# **2. An arbitrary measured pattern.** An autofluorescence or scatter reference
-# is not a sum of exponentials, so there is no recursion to run — only the
-# transform can convolve it.
-#
-# **3. An independent check.** Two different algorithms computing the same
-# physics is a real test; the agreement printed above is what makes it one.
-#
 # A sub-bin timeshift is *not* on the list
 # ----------------------------------------
 #

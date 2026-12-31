@@ -98,31 +98,334 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a6a99750bd58f5f0663782f4fd12f3b2d" id="r_a6a99750bd58f5f0663782f4fd12f3b2d"><td class="memItemLeft" align="right" valign="top"><a id="a6a99750bd58f5f0663782f4fd12f3b2d" name="a6a99750bd58f5f0663782f4fd12f3b2d"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>StreamingDecayHistogram</b> (int n_microtime_bins=4096, int n_channels=1)</td></tr>
-<tr class="memitem:a4f1f8665e490fc0fccf8ed2099623b85" id="r_a4f1f8665e490fc0fccf8ed2099623b85"><td class="memItemLeft" align="right" valign="top"><a id="a4f1f8665e490fc0fccf8ed2099623b85" name="a4f1f8665e490fc0fccf8ed2099623b85"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_photon</b> (uint16_t microtime, int channel=0, double weight=1.0)</td></tr>
-<tr class="memitem:a2b39d0ebffb7f9a87bbd96b915a04620" id="r_a2b39d0ebffb7f9a87bbd96b915a04620"><td class="memItemLeft" align="right" valign="top"><a id="a2b39d0ebffb7f9a87bbd96b915a04620" name="a2b39d0ebffb7f9a87bbd96b915a04620"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_photons</b> (const uint16_t *microtimes, const int *channels, int n)</td></tr>
+&#160;</td><td class="memItemRight" valign="bottom"><b>StreamingDecayHistogram</b> (int n_microtime_bins=4096, int <a class="el" href="#a7e08fef7198effd0d67a5aa7f4f0f575">n_channels</a>=1)</td></tr>
+<tr class="memitem:a4f1f8665e490fc0fccf8ed2099623b85" id="r_a4f1f8665e490fc0fccf8ed2099623b85"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f1f8665e490fc0fccf8ed2099623b85">push_photon</a> (uint16_t microtime, int channel=0, double weight=1.0)</td></tr>
+<tr class="memdesc:a4f1f8665e490fc0fccf8ed2099623b85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds one photon to the histogram of its channel.  <br /></td></tr>
+<tr class="memitem:a2b39d0ebffb7f9a87bbd96b915a04620" id="r_a2b39d0ebffb7f9a87bbd96b915a04620"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b39d0ebffb7f9a87bbd96b915a04620">push_photons</a> (const uint16_t *microtimes, const int *channels, int n)</td></tr>
+<tr class="memdesc:a2b39d0ebffb7f9a87bbd96b915a04620"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a chunk of photons, each with the weight 1.  <br /></td></tr>
 <tr class="memitem:ad7c6cac77a4e16fb39a1248af489f309" id="r_ad7c6cac77a4e16fb39a1248af489f309"><td class="memItemLeft" align="right" valign="top"><a id="ad7c6cac77a4e16fb39a1248af489f309" name="ad7c6cac77a4e16fb39a1248af489f309"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>clear</b> ()</td></tr>
-<tr class="memitem:ac8908e419c6464d6045f87107eb28209" id="r_ac8908e419c6464d6045f87107eb28209"><td class="memItemLeft" align="right" valign="top"><a id="ac8908e419c6464d6045f87107eb28209" name="ac8908e419c6464d6045f87107eb28209"></a>
-const double *&#160;</td><td class="memItemRight" valign="bottom"><b>get_channel</b> (int channel) const</td></tr>
-<tr class="memitem:a244044721bf2217eef02a4b7a5dce14a" id="r_a244044721bf2217eef02a4b7a5dce14a"><td class="memItemLeft" align="right" valign="top"><a id="a244044721bf2217eef02a4b7a5dce14a" name="a244044721bf2217eef02a4b7a5dce14a"></a>
-std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_histogram</b> () const</td></tr>
-<tr class="memitem:a6693dc0b05d5b6cd9ce9e4077a0eaf88" id="r_a6693dc0b05d5b6cd9ce9e4077a0eaf88"><td class="memItemLeft" align="right" valign="top"><a id="a6693dc0b05d5b6cd9ce9e4077a0eaf88" name="a6693dc0b05d5b6cd9ce9e4077a0eaf88"></a>
-std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_histogram</b> (int channel) const</td></tr>
-<tr class="memitem:afd640f29826b3e139126947af75aa6a2" id="r_afd640f29826b3e139126947af75aa6a2"><td class="memItemLeft" align="right" valign="top"><a id="afd640f29826b3e139126947af75aa6a2" name="afd640f29826b3e139126947af75aa6a2"></a>
-long long&#160;</td><td class="memItemRight" valign="bottom"><b>get_count</b> (int channel=0) const</td></tr>
-<tr class="memitem:a66e6ae984ed9df09209417345ac92c39" id="r_a66e6ae984ed9df09209417345ac92c39"><td class="memItemLeft" align="right" valign="top"><a id="a66e6ae984ed9df09209417345ac92c39" name="a66e6ae984ed9df09209417345ac92c39"></a>
-long long&#160;</td><td class="memItemRight" valign="bottom"><b>total_count</b> () const</td></tr>
-<tr class="memitem:a3f12c7f0e5a45bd7f2782f40993f0731" id="r_a3f12c7f0e5a45bd7f2782f40993f0731"><td class="memItemLeft" align="right" valign="top"><a id="a3f12c7f0e5a45bd7f2782f40993f0731" name="a3f12c7f0e5a45bd7f2782f40993f0731"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_bins</b> () const</td></tr>
-<tr class="memitem:a7e08fef7198effd0d67a5aa7f4f0f575" id="r_a7e08fef7198effd0d67a5aa7f4f0f575"><td class="memItemLeft" align="right" valign="top"><a id="a7e08fef7198effd0d67a5aa7f4f0f575" name="a7e08fef7198effd0d67a5aa7f4f0f575"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_channels</b> () const</td></tr>
+<tr class="memitem:ac8908e419c6464d6045f87107eb28209" id="r_ac8908e419c6464d6045f87107eb28209"><td class="memItemLeft" align="right" valign="top">const double *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8908e419c6464d6045f87107eb28209">get_channel</a> (int channel) const</td></tr>
+<tr class="memdesc:ac8908e419c6464d6045f87107eb28209"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the histogram of one channel, without a copy (for C++).  <br /></td></tr>
+<tr class="memitem:a244044721bf2217eef02a4b7a5dce14a" id="r_a244044721bf2217eef02a4b7a5dce14a"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a244044721bf2217eef02a4b7a5dce14a">get_histogram</a> () const</td></tr>
+<tr class="memdesc:a244044721bf2217eef02a4b7a5dce14a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The histograms of all channels in one flat list.  <br /></td></tr>
+<tr class="memitem:a6693dc0b05d5b6cd9ce9e4077a0eaf88" id="r_a6693dc0b05d5b6cd9ce9e4077a0eaf88"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6693dc0b05d5b6cd9ce9e4077a0eaf88">get_histogram</a> (int channel) const</td></tr>
+<tr class="memdesc:a6693dc0b05d5b6cd9ce9e4077a0eaf88"><td class="mdescLeft">&#160;</td><td class="mdescRight">The histogram of one channel.  <br /></td></tr>
+<tr class="memitem:afd640f29826b3e139126947af75aa6a2" id="r_afd640f29826b3e139126947af75aa6a2"><td class="memItemLeft" align="right" valign="top">long long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd640f29826b3e139126947af75aa6a2">get_count</a> (int channel=0) const</td></tr>
+<tr class="memdesc:afd640f29826b3e139126947af75aa6a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of photons that were added to one channel.  <br /></td></tr>
+<tr class="memitem:a66e6ae984ed9df09209417345ac92c39" id="r_a66e6ae984ed9df09209417345ac92c39"><td class="memItemLeft" align="right" valign="top">long long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66e6ae984ed9df09209417345ac92c39">total_count</a> () const</td></tr>
+<tr class="memdesc:a66e6ae984ed9df09209417345ac92c39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of photons that were added to all channels together.  <br /></td></tr>
+<tr class="memitem:a3f12c7f0e5a45bd7f2782f40993f0731" id="r_a3f12c7f0e5a45bd7f2782f40993f0731"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f12c7f0e5a45bd7f2782f40993f0731">n_bins</a> () const</td></tr>
+<tr class="memdesc:a3f12c7f0e5a45bd7f2782f40993f0731"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of micro time bins of each histogram, as given to the constructor.  <br /></td></tr>
+<tr class="memitem:a7e08fef7198effd0d67a5aa7f4f0f575" id="r_a7e08fef7198effd0d67a5aa7f4f0f575"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e08fef7198effd0d67a5aa7f4f0f575">n_channels</a> () const</td></tr>
+<tr class="memdesc:a7e08fef7198effd0d67a5aa7f4f0f575"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of channels, each with its own histogram, as given to the constructor.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Live micro-time histogram per routing channel. </p>
-</div><hr/>The documentation for this class was generated from the following file:<ul>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ac8908e419c6464d6045f87107eb28209" name="ac8908e419c6464d6045f87107eb28209"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8908e419c6464d6045f87107eb28209">&#9670;&#160;</a></span>get_channel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const double * tttrlib::StreamingDecayHistogram::get_channel </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>channel</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pointer to the histogram of one channel, without a copy (for C++). </p>
+<p>In Python the result is a bare pointer that cannot be read; use get_histogram(channel) there. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>index of the histogram, 0 to <a class="el" href="#a7e08fef7198effd0d67a5aa7f4f0f575" title="Number of channels, each with its own histogram, as given to the constructor.">n_channels()</a> - 1 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>pointer to <a class="el" href="#a3f12c7f0e5a45bd7f2782f40993f0731" title="Number of micro time bins of each histogram, as given to the constructor.">n_bins()</a> values; a null pointer (None in Python) for a channel out of range </dd></dl>
+
+</div>
+</div>
+<a id="afd640f29826b3e139126947af75aa6a2" name="afd640f29826b3e139126947af75aa6a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd640f29826b3e139126947af75aa6a2">&#9670;&#160;</a></span>get_count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">long long tttrlib::StreamingDecayHistogram::get_count </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>channel</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of photons that were added to one channel. </p>
+<p>Every photon that was added counts 1, whatever its weight. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>index of the histogram, 0 to <a class="el" href="#a7e08fef7198effd0d67a5aa7f4f0f575" title="Number of channels, each with its own histogram, as given to the constructor.">n_channels()</a> - 1; default 0 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>number of photons; 0 for a channel out of range </dd></dl>
+
+</div>
+</div>
+<a id="a244044721bf2217eef02a4b7a5dce14a" name="a244044721bf2217eef02a4b7a5dce14a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a244044721bf2217eef02a4b7a5dce14a">&#9670;&#160;</a></span>get_histogram() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; double &gt; tttrlib::StreamingDecayHistogram::get_histogram </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The histograms of all channels in one flat list. </p>
+<p>The values of channel 0 come first, then those of channel 1 and so on: the value of channel c and bin b is at c x <a class="el" href="#a3f12c7f0e5a45bd7f2782f40993f0731" title="Number of micro time bins of each histogram, as given to the constructor.">n_bins()</a> + b. In Python the property histogram gives the same values as a numpy array of the shape (n_channels, n_bins). </p><dl class="section return"><dt>Returns</dt><dd><a class="el" href="#a7e08fef7198effd0d67a5aa7f4f0f575" title="Number of channels, each with its own histogram, as given to the constructor.">n_channels()</a> x <a class="el" href="#a3f12c7f0e5a45bd7f2782f40993f0731" title="Number of micro time bins of each histogram, as given to the constructor.">n_bins()</a> values: the sum of the weights in each bin (counts for the weight 1) </dd></dl>
+
+</div>
+</div>
+<a id="a6693dc0b05d5b6cd9ce9e4077a0eaf88" name="a6693dc0b05d5b6cd9ce9e4077a0eaf88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6693dc0b05d5b6cd9ce9e4077a0eaf88">&#9670;&#160;</a></span>get_histogram() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; double &gt; tttrlib::StreamingDecayHistogram::get_histogram </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>channel</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The histogram of one channel. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>index of the histogram, 0 to <a class="el" href="#a7e08fef7198effd0d67a5aa7f4f0f575" title="Number of channels, each with its own histogram, as given to the constructor.">n_channels()</a> - 1 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="#a3f12c7f0e5a45bd7f2782f40993f0731" title="Number of micro time bins of each histogram, as given to the constructor.">n_bins()</a> values: the sum of the weights in each bin (counts for the weight 1); empty for a channel out of range </dd></dl>
+
+</div>
+</div>
+<a id="a3f12c7f0e5a45bd7f2782f40993f0731" name="a3f12c7f0e5a45bd7f2782f40993f0731"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f12c7f0e5a45bd7f2782f40993f0731">&#9670;&#160;</a></span>n_bins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::StreamingDecayHistogram::n_bins </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of micro time bins of each histogram, as given to the constructor. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of bins; default 4096 </dd></dl>
+
+</div>
+</div>
+<a id="a7e08fef7198effd0d67a5aa7f4f0f575" name="a7e08fef7198effd0d67a5aa7f4f0f575"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e08fef7198effd0d67a5aa7f4f0f575">&#9670;&#160;</a></span>n_channels()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::StreamingDecayHistogram::n_channels </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of channels, each with its own histogram, as given to the constructor. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of channels; default 1 </dd></dl>
+
+</div>
+</div>
+<a id="a4f1f8665e490fc0fccf8ed2099623b85" name="a4f1f8665e490fc0fccf8ed2099623b85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f1f8665e490fc0fccf8ed2099623b85">&#9670;&#160;</a></span>push_photon()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingDecayHistogram::push_photon </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>microtime</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>channel</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>weight</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds one photon to the histogram of its channel. </p>
+<p>A photon with a channel outside 0 to <a class="el" href="#a7e08fef7198effd0d67a5aa7f4f0f575" title="Number of channels, each with its own histogram, as given to the constructor.">n_channels()</a> - 1, or with a micro time of <a class="el" href="#a3f12c7f0e5a45bd7f2782f40993f0731" title="Number of micro time bins of each histogram, as given to the constructor.">n_bins()</a> or more, is ignored and not counted. In Python the channel and the weight may be left out. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">microtime</td><td>micro time of the photon (micro time channels); it is the index of the bin </td></tr>
+    <tr><td class="paramname">channel</td><td>index of the histogram, 0 to <a class="el" href="#a7e08fef7198effd0d67a5aa7f4f0f575" title="Number of channels, each with its own histogram, as given to the constructor.">n_channels()</a> - 1; default 0 </td></tr>
+    <tr><td class="paramname">weight</td><td>value that is added to the bin; default 1.0 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a2b39d0ebffb7f9a87bbd96b915a04620" name="a2b39d0ebffb7f9a87bbd96b915a04620"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b39d0ebffb7f9a87bbd96b915a04620">&#9670;&#160;</a></span>push_photons()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingDecayHistogram::push_photons </td>
+          <td>(</td>
+          <td class="paramtype">const uint16_t *</td>          <td class="paramname"><span class="paramname"><em>microtimes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *</td>          <td class="paramname"><span class="paramname"><em>channels</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds a chunk of photons, each with the weight 1. </p>
+<p>This is the C++ entry for a chunk. From Python use push_np (any array-like) or push_arrays (numpy arrays); both hand the whole chunk over in one call. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">microtimes</td><td>micro times of the photons (micro time channels) </td></tr>
+    <tr><td class="paramname">channels</td><td>channel of every photon; a null pointer puts every photon in channel 0 </td></tr>
+    <tr><td class="paramname">n</td><td>number of photons </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a66e6ae984ed9df09209417345ac92c39" name="a66e6ae984ed9df09209417345ac92c39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66e6ae984ed9df09209417345ac92c39">&#9670;&#160;</a></span>total_count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">long long tttrlib::StreamingDecayHistogram::total_count </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of photons that were added to all channels together. </p>
+<p>Every photon that was added counts 1, whatever its weight; ignored photons do not count. </p><dl class="section return"><dt>Returns</dt><dd>number of photons </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
 <li>/home/runner/work/tttrlib/tttrlib/modules/streaming/include/<a class="el" href="StreamingDecayHistogram_8h_source.html">StreamingDecayHistogram.h</a></li>
 </ul>
 </div><!-- contents -->

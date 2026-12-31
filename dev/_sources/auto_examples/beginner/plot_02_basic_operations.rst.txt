@@ -35,6 +35,54 @@ What this example covers:
 
 .. GENERATED FROM PYTHON SOURCE LINES 17-138
 
+
+
+.. rst-class:: sphx-glr-horizontal
+
+
+    *
+
+      .. image-sg:: /auto_examples/beginner/images/sphx_glr_plot_02_basic_operations_001.png
+         :alt: Macro times on small slices (visible differences)
+         :srcset: /auto_examples/beginner/images/sphx_glr_plot_02_basic_operations_001.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /auto_examples/beginner/images/sphx_glr_plot_02_basic_operations_002.png
+         :alt: Zoom near join index (shift vs no shift)
+         :srcset: /auto_examples/beginner/images/sphx_glr_plot_02_basic_operations_002.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /auto_examples/beginner/images/sphx_glr_plot_02_basic_operations_003.png
+         :alt: Micro-time distribution (on base slice)
+         :srcset: /auto_examples/beginner/images/sphx_glr_plot_02_basic_operations_003.png
+         :class: sphx-glr-multi-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Number of events: 3506476
+    Header info:
+      Macro-time resolution (s): 1.2500056250253126e-08
+      Micro-time resolution (s): 3.999999984016789e-12
+    Base length: 300
+    First_100 length: 100
+    Joined with '+': 400
+    Appended (shift=True): 400
+    Appended (shift=False): 400
+
+
+
+
+
+
+|
+
 .. code-block:: Python
 
 
@@ -59,7 +107,7 @@ What this example covers:
     n = len(tttr)
     print("Number of events:", n)
     if n == 0:
-        raise SystemExit("The selected TTTR file contains no events.")
+        raise RuntimeError("The selected TTTR file contains no events.")
 
     # ------------------------------------------------------------
     # Header peek (keep it short)
@@ -158,6 +206,11 @@ What this example covers:
     # - Using tiny slices makes the effect of appending immediately visible.
     # - shift=True continues the macro-time timeline; shift=False shows a discontinuity.
     # - Example 1 covers routing/per-channel plots; we avoid repeating them here.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.263 seconds)
 
 
 .. _sphx_glr_download_auto_examples_beginner_plot_02_basic_operations.py:

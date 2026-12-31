@@ -103,6 +103,7 @@ $(function() {
 <code>#include &lt;cstdlib&gt;</code><br />
 <code>#include &lt;cstring&gt;</code><br />
 <code>#include &lt;deque&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
 <code>#include &lt;map&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;mutex&gt;</code><br />
@@ -142,9 +143,9 @@ Classes</h2></td></tr>
 <tr class="memitem:pto_3A_3AStoreOptions" id="r_pto_3A_3AStoreOptions"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpto_1_1StoreOptions.html">pto::StoreOptions</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How a store is written: which codec, if any, and how hard.  <a href="structpto_1_1StoreOptions.html#details">More...</a><br /></td></tr>
 <tr class="memitem:pto_3A_3AColumnInfo" id="r_pto_3A_3AColumnInfo"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpto_1_1ColumnInfo.html">pto::ColumnInfo</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What StoreReader::info reports about one column.  <a href="structpto_1_1ColumnInfo.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What <span class="tt">StoreReader::info</span> reports about one column.  <a href="structpto_1_1ColumnInfo.html#details">More...</a><br /></td></tr>
 <tr class="memitem:pto_3A_3ASegmentInfo" id="r_pto_3A_3ASegmentInfo"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpto_1_1SegmentInfo.html">pto::SegmentInfo</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One segment of a column's values, as StoreReader::segment reports it.  <a href="structpto_1_1SegmentInfo.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One segment of a column's values, as <span class="tt">StoreReader::segment</span> reports it.  <a href="structpto_1_1SegmentInfo.html#details">More...</a><br /></td></tr>
 <tr class="memitem:pto_3A_3AStoreWriter" id="r_pto_3A_3AStoreWriter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpto_1_1StoreWriter.html">pto::StoreWriter</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a store column by column, in memory bounded by one segment per open column.  <a href="classpto_1_1StoreWriter.html#details">More...</a><br /></td></tr>
 <tr class="memitem:pto_3A_3AStoreReader" id="r_pto_3A_3AStoreReader"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpto_1_1StoreReader.html">pto::StoreReader</a></td></tr>
@@ -188,11 +189,11 @@ Macros</h2></td></tr>
 <tr class="memitem:ad03b68a4d329a21a367bd96bd8710846" id="r_ad03b68a4d329a21a367bd96bd8710846"><td class="memItemLeft" align="right" valign="top"><a id="ad03b68a4d329a21a367bd96bd8710846" name="ad03b68a4d329a21a367bd96bd8710846"></a>
 #define&#160;</td><td class="memItemRight" valign="bottom"><b>PTOLIB_VERSION_MAJOR</b>&#160;&#160;&#160;0</td></tr>
 <tr class="memitem:a2e3d43b837bf098a7857dd4bf5534480" id="r_a2e3d43b837bf098a7857dd4bf5534480"><td class="memItemLeft" align="right" valign="top"><a id="a2e3d43b837bf098a7857dd4bf5534480" name="a2e3d43b837bf098a7857dd4bf5534480"></a>
-#define&#160;</td><td class="memItemRight" valign="bottom"><b>PTOLIB_VERSION_MINOR</b>&#160;&#160;&#160;4</td></tr>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>PTOLIB_VERSION_MINOR</b>&#160;&#160;&#160;5</td></tr>
 <tr class="memitem:ae430c08172493162cdd94cd475a5e254" id="r_ae430c08172493162cdd94cd475a5e254"><td class="memItemLeft" align="right" valign="top"><a id="ae430c08172493162cdd94cd475a5e254" name="ae430c08172493162cdd94cd475a5e254"></a>
 #define&#160;</td><td class="memItemRight" valign="bottom"><b>PTOLIB_VERSION_PATCH</b>&#160;&#160;&#160;0</td></tr>
 <tr class="memitem:aa6aad77b8370fe98dd963de57b20a5f4" id="r_aa6aad77b8370fe98dd963de57b20a5f4"><td class="memItemLeft" align="right" valign="top"><a id="aa6aad77b8370fe98dd963de57b20a5f4" name="aa6aad77b8370fe98dd963de57b20a5f4"></a>
-#define&#160;</td><td class="memItemRight" valign="bottom"><b>PTOLIB_VERSION_STRING</b>&#160;&#160;&#160;&quot;0.4.0&quot;</td></tr>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>PTOLIB_VERSION_STRING</b>&#160;&#160;&#160;&quot;0.5.0&quot;</td></tr>
 <tr class="memitem:a7e0ce1683eec65626d322f52729e7371" id="r_a7e0ce1683eec65626d322f52729e7371"><td class="memItemLeft" align="right" valign="top"><a id="a7e0ce1683eec65626d322f52729e7371" name="a7e0ce1683eec65626d322f52729e7371"></a>
 #define&#160;</td><td class="memItemRight" valign="bottom"><b>PTOLIB_API</b></td></tr>
 <tr class="memitem:a7d640123b0522d5d6d1c22ba3f7c5917" id="r_a7d640123b0522d5d6d1c22ba3f7c5917"><td class="memItemLeft" align="right" valign="top"><a id="a7d640123b0522d5d6d1c22ba3f7c5917" name="a7d640123b0522d5d6d1c22ba3f7c5917"></a>
@@ -286,7 +287,7 @@ std::vector&lt; <a class="el" href="structpto_1_1DataStoreInfo.html">DataStoreIn
 std::size_t&#160;</td><td class="memItemRight" valign="bottom"><b>pto::live_data_store_bytes</b> ()</td></tr>
 <tr class="memdesc:a2e5e9bedea2dd18d8077c25a64a28559"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total bytes held by every live store. <br /></td></tr>
 <tr class="memitem:a6ecbea89d58a1aeab694afd17a241784" id="r_a6ecbea89d58a1aeab694afd17a241784"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepto.html#a6ecbea89d58a1aeab694afd17a241784">pto::simd_tier</a> ()</td></tr>
-<tr class="memdesc:a6ecbea89d58a1aeab694afd17a241784"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SIMD instruction set the expression engine evaluates with.  <br /></td></tr>
+<tr class="memdesc:a6ecbea89d58a1aeab694afd17a241784"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SIMD instruction set that expressions and range selectors run in.  <br /></td></tr>
 <tr class="memitem:abc64592d1dc5818e14081c9e5f60b384" id="r_abc64592d1dc5818e14081c9e5f60b384"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepto.html#abc64592d1dc5818e14081c9e5f60b384">pto::set_simd_tier</a> (const char *name)</td></tr>
 <tr class="memdesc:abc64592d1dc5818e14081c9e5f60b384"><td class="mdescLeft">&#160;</td><td class="mdescRight">Choose the tier by name.  <br /></td></tr>
 <tr class="memitem:ad8e306068f60ec3ebda810dfcde3dc16" id="r_ad8e306068f60ec3ebda810dfcde3dc16"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepto.html#ad8e306068f60ec3ebda810dfcde3dc16">pto::register_codec</a> (const <a class="el" href="structpto_1_1Codec.html">Codec</a> &amp;codec)</td></tr>
@@ -389,8 +390,8 @@ File links</h2></td></tr>
 <li><span class="tt">pto.link.mtime</span> (Int): its modification time, seconds since 1970, when known;</li>
 <li><span class="tt">pto.link.uri</span> (Text, optional): where the file came from &ndash; a URI the link falls back to when the local file is gone.</li>
 </ul>
-<p><b>Remote targets.</b> <span class="tt">pto.link.path</span> may itself be a URI (<span class="tt">scheme://...</span>, e.g. <span class="tt">mmfdb://artifact/42</span>). ptolib does not fetch anything: an application registers a resolver per scheme (register_link_resolver) that fetches the object into its own cache and returns the local path; ptolib then checks the recorded size (and SHA-256 when verifying) exactly as for a file. Credentials belong to the resolver, never to the container or the URI. An unregistered scheme or a failing resolver is an error naming the URI.</p>
-<p>File::pack replaces a link by the target's bytes and keeps the record under <span class="tt">pto.packed.*</span> (same four names), so File::unpack can write the file back out and restore the link. </p>
+<p><b>Remote targets.</b> <span class="tt">pto.link.path</span> may itself be a URI (<span class="tt">scheme://...</span>, e.g. <span class="tt">mmfdb://artifact/42</span>). ptolib does not fetch anything: an application registers a resolver per scheme (<span class="tt">register_link_resolver</span>) that fetches the object into its own cache and returns the local path; ptolib then checks the recorded size (and SHA-256 when verifying) exactly as for a file. Credentials belong to the resolver, never to the container or the URI. An unregistered scheme or a failing resolver is an error naming the URI.</p>
+<p><span class="tt">File::pack</span> replaces a link by the target's bytes and keeps the record under <span class="tt">pto.packed.*</span> (same four names), so <span class="tt">File::unpack</span> can write the file back out and restore the link. </p>
 </td></tr>
 <tr class="memitem:a556b1a8fc8efd6dddb5d299a3ae43cb0" id="r_a556b1a8fc8efd6dddb5d299a3ae43cb0"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepto.html#a556b1a8fc8efd6dddb5d299a3ae43cb0">pto::LinkStatus</a> { <a class="el" href="namespacepto.html#a556b1a8fc8efd6dddb5d299a3ae43cb0aa60852f204ed8028c1c58808b746d115">pto::Ok</a> = 0
 , <a class="el" href="namespacepto.html#a556b1a8fc8efd6dddb5d299a3ae43cb0a2aee0be2678ee90fd327cc186826438e">pto::Missing</a> = 1
@@ -430,7 +431,7 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>pto::sha256_he
 <div class="textblock"><p>ptolib: PTO (Portable Tagged Objects), the DataStore and its <span class="tt">.dstore</span> encoding, with separately compiled codec implementations. </p>
 <dl class="section author"><dt>Author</dt><dd>Thomas-Otavio Peulen </dd></dl>
 <dl class="section copyright"><dt>Copyright</dt><dd>MIT License, Thomas-Otavio Peulen </dd></dl>
-<dl class="section version"><dt>Version</dt><dd>0.4.0</dd></dl>
+<dl class="section version"><dt>Version</dt><dd>0.5.0</dd></dl>
 <p>PTO is a self-contained, packed data container: an EBML document (DocType <span class="tt">"<a class="el" href="namespacepto.html" title="Everything ptolib declares: the DataStore, the .dstore encoding, the PTO container and the expression...">pto</a>"</span>) that binds opaque payloads into one file, gives each a UID that survives rewriting, lets typed tags describe them and reference each other, and updates in place with two checksummed generation indexes. In-place edits are not transactions. The DataStore is its natural payload, with a compiled SIMD expression engine for gating it. <a href="https://github.com/tpeulen/ptolib">https://github.com/tpeulen/ptolib</a></p>
 <p>Include this header and link the CMake target ptolib::ptolib. The core is compiled as C++14; codec C sources are compiled separately. Codec provider and decoder-only options belong to the build, not to public includes.</p>
 <p>The optional generated dist/ptolib.h supports PTOLIB_IMPLEMENTATION for consumers that explicitly choose a single-header release artifact. </p>

@@ -43,6 +43,12 @@ bias from about a hundred photons on. ``tttrlib.fit_image`` fits all pixels in C
          if (p / "tttr-data").is_dir()), "."))
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 25-27
 
 The image and the instrument response (a mirror in the same microscope). Channel 1 is
@@ -55,6 +61,12 @@ the parallel detector, channel 0 the perpendicular one.
     data = tttrlib.TTTR(str(DATA_ROOT / 'imaging/pq/ht3/crn_clv_img.ht3'))
     mirror = tttrlib.TTTR(str(DATA_ROOT / 'imaging/pq/ht3/crn_clv_mirror.ht3'))
     channels = [1], [0]
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 32-34
@@ -70,6 +82,12 @@ the time between two laser pulses; only the bins of one period are used.
     bin_width = data.header.micro_time_resolution * 1e9 * binning       # ns
     period = data.header.macro_time_resolution * 1e9                    # ns
     n_bins = int(np.ceil(period / bin_width))
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 40-42
@@ -91,6 +109,19 @@ check the largest value: more than 255 photons in one bin would overflow.
     cube = np.concatenate(decays, axis=-1).astype(float)     # (lines, pixels, parallel | perpendicular)
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    largest count of a bin: 89
+    largest count of a bin: 55
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 52-54
 
 The response of each detector has the area 1, so that the G factor alone holds the
@@ -106,6 +137,12 @@ sensitivity of the detectors.
         h = np.clip(h[:n_bins] - np.median(h[100:n_bins]), 0, None)
         irf.append(h / h.sum())
     irf = np.concatenate(irf)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 62-66
@@ -125,6 +162,18 @@ you need the anisotropy itself.
     background = np.repeat(level, n_bins) / (level.sum() * n_bins)       # sums to 1
     background_fraction = level.sum() * n_bins / total.sum()
     print(f"G = {g_factor:.2f}, background {100 * background_fraction:.0f} %")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    G = 1.66, background 5 %
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 74-77
@@ -157,6 +206,18 @@ anisotropy and rotational correlation time; ``-1`` holds a parameter.
           f"anisotropy {np.nanmedian(r):.2f}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    5311 pixels fitted, median lifetime 2.08 ns, anisotropy 0.11
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 97-98
 
 Pixels with fewer photons are ``nan``, not a number from noise.
@@ -175,6 +236,17 @@ Pixels with fewer photons are ``nan``, not a number from noise.
     ax[2].set_ylabel("anisotropy")
     plt.tight_layout()
     plt.show()
+
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_mle_lifetime_001.png
+   :alt: photons, lifetime (ns)
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_mle_lifetime_001.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 110-111
@@ -200,6 +272,22 @@ Look at the fit of one bright pixel before you trust the image.
     ax.set_title(f"lifetime {single.parameters[0]:.2f} ns, 2I* {single.objective:.2f}")
     ax.legend()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_mle_lifetime_002.png
+   :alt: lifetime 2.34 ns, 2I* 0.90
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_mle_lifetime_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 4.473 seconds)
 
 
 .. _sphx_glr_download_auto_examples_flim_plot_mle_lifetime.py:

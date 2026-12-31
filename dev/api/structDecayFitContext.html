@@ -94,6 +94,8 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a16c299605db55abb22d892de9e8a5907" id="r_a16c299605db55abb22d892de9e8a5907"><td class="memItemLeft" align="right" valign="top"><a id="a16c299605db55abb22d892de9e8a5907" name="a16c299605db55abb22d892de9e8a5907"></a>
+<a class="el" href="structFitRange.html">FitRange</a>&#160;</td><td class="memItemRight" valign="bottom"><b>fitted</b> () const</td></tr>
 <tr class="memitem:afa7eb8232a332b341417d22add2c3208" id="r_afa7eb8232a332b341417d22add2c3208"><td class="memItemLeft" align="right" valign="top"><a id="afa7eb8232a332b341417d22add2c3208" name="afa7eb8232a332b341417d22add2c3208"></a>
 const double *&#160;</td><td class="memItemRight" valign="bottom"><b>irf</b> () const</td></tr>
 <tr class="memitem:a5365ed62c733574161989bbba1bdf06a" id="r_a5365ed62c733574161989bbba1bdf06a"><td class="memItemLeft" align="right" valign="top"><a id="a5365ed62c733574161989bbba1bdf06a" name="a5365ed62c733574161989bbba1bdf06a"></a>
@@ -111,6 +113,8 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a848e336ffb0221ff549cbf05d2ba161f" id="r_a848e336ffb0221ff549cbf05d2ba161f"><td class="memItemLeft" align="right" valign="top">const double *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a848e336ffb0221ff549cbf05d2ba161f">corrections</a> = nullptr</td></tr>
 <tr class="memitem:a29b34d893e0242b2826b33dc13e7c6c2" id="r_a29b34d893e0242b2826b33dc13e7c6c2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29b34d893e0242b2826b33dc13e7c6c2">n_bins</a> = 0</td></tr>
 <tr class="memitem:a65f33f53ca28ef30d3b091e9d716b89a" id="r_a65f33f53ca28ef30d3b091e9d716b89a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65f33f53ca28ef30d3b091e9d716b89a">dt</a> = 1.0</td></tr>
+<tr class="memitem:a7e586e80bce7e9a933b4644361f3f748" id="r_a7e586e80bce7e9a933b4644361f3f748"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structFitRange.html">FitRange</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e586e80bce7e9a933b4644361f3f748">range</a></td></tr>
+<tr class="memdesc:a7e586e80bce7e9a933b4644361f3f748"><td class="mdescLeft">&#160;</td><td class="mdescRight">Channels of each polarisation that are compared; empty means all.  <br /></td></tr>
 <tr class="memitem:a121d91f801a3b3a7274a9a328a9ba818" id="r_a121d91f801a3b3a7274a9a328a9ba818"><td class="memItemLeft" align="right" valign="top">const double *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a121d91f801a3b3a7274a9a328a9ba818">lower</a> = nullptr</td></tr>
 <tr class="memdesc:a121d91f801a3b3a7274a9a328a9ba818"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional hard bounds per parameter, borrowed; may be null.  <br /></td></tr>
 <tr class="memitem:a678c2a85ae26b057659c08d4d5a82265" id="r_a678c2a85ae26b057659c08d4d5a82265"><td class="memItemLeft" align="right" valign="top"><a id="a678c2a85ae26b057659c08d4d5a82265" name="a678c2a85ae26b057659c08d4d5a82265"></a>
@@ -120,6 +124,8 @@ const double *&#160;</td><td class="memItemRight" valign="bottom"><b>upper</b> =
 <tr class="memitem:ac8f739faa365be7bacaea5f4d52888d3" id="r_ac8f739faa365be7bacaea5f4d52888d3"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8f739faa365be7bacaea5f4d52888d3">objective</a> = 0</td></tr>
 <tr class="memdesc:ac8f739faa365be7bacaea5f4d52888d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which statistic the kernel minimises (DecayObjective code: 0 poisson_mle, 1 p2s_mle, 2 neyman_lsq, 3 gehrels_lsq).  <br /></td></tr>
 <tr class="memitem:a10892fd05f4cff440280b1c10d2e3974" id="r_a10892fd05f4cff440280b1c10d2e3974"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10892fd05f4cff440280b1c10d2e3974">info</a> = 0</td></tr>
+<tr class="memitem:a68bd1f839d18b2c07ffc099b07269b6c" id="r_a68bd1f839d18b2c07ffc099b07269b6c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68bd1f839d18b2c07ffc099b07269b6c">at_bound</a> = false</td></tr>
+<tr class="memdesc:a68bd1f839d18b2c07ffc099b07269b6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when a search between two limits ended at one of them.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Borrowed pointers the MLE decay-model objective needs; owns nothing. </p>
@@ -153,6 +159,23 @@ const double *&#160;</td><td class="memItemRight" valign="bottom"><b>upper</b> =
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a68bd1f839d18b2c07ffc099b07269b6c" name="a68bd1f839d18b2c07ffc099b07269b6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68bd1f839d18b2c07ffc099b07269b6c">&#9670;&#160;</a></span>at_bound</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool DecayFitContext::at_bound = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True when a search between two limits ended at one of them. </p>
+<p>The search of the lifetime alone (fit23) looks between a smallest lifetime and the excitation period. A result at a limit is the limit and not a minimum, so the fit is reported as not converged. </p>
+
+</div>
+</div>
 <a id="a848e336ffb0221ff549cbf05d2ba161f" name="a848e336ffb0221ff549cbf05d2ba161f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a848e336ffb0221ff549cbf05d2ba161f">&#9670;&#160;</a></span>corrections</h2>
 
@@ -295,6 +318,23 @@ hard, or give up?" — previously only the multi-exponential fit could say. </p>
       </table>
 </div><div class="memdoc">
 <p>The measurement; <span class="tt">model</span> is written on every evaluation. </p>
+
+</div>
+</div>
+<a id="a7e586e80bce7e9a933b4644361f3f748" name="a7e586e80bce7e9a933b4644361f3f748"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e586e80bce7e9a933b4644361f3f748">&#9670;&#160;</a></span>range</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structFitRange.html">FitRange</a> DecayFitContext::range</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Channels of each polarisation that are compared; empty means all. </p>
+<p>Counts and background are already those of the range (InRange in DecayFitModelMle.cpp); the kernels only have to leave the rest of the convolved signal out before they normalise it. </p>
 
 </div>
 </div>

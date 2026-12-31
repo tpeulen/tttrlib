@@ -344,162 +344,166 @@ $(function() {
 <div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        <span class="keywordflow">if</span> ((s0[k] | s1[k] | s2[k] | s3[k]) == 0u) s0[k] = 1u;   <span class="comment">// all-zero state is fixed</span></div>
 <div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    }</div>
 </div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span> </div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <span class="keyword">inline</span> <span class="keywordtype">void</span> seed(uint32_t base) {</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; <a class="code hl_variable" href="namespacetttrlib.html#a2afeb81ce76820fd740a5280ea37feb7">kSimdLanes</a>; ++k)</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>            <a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#a95127889df8dc9689315f4d64f12483e">seed_lane</a>(k, base + uint32_t(k) * 0x85EBCA6Bu);</div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    }</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span></div>
-<div class="foldopen" id="foldopen00362" data-start="{" data-end="}">
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno"><a class="line" href="structtttrlib_1_1SimRandomV.html#a06fa371df7e5b8962d5e4d4ea947b236">  362</a></span>    <span class="keyword">inline</span> <a class="code hl_struct" href="structtttrlib_1_1simd_1_1u32v.html">simd::u32v</a> <a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#a06fa371df7e5b8962d5e4d4ea947b236">next</a>() {</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        <span class="keyword">using namespace </span>simd;</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        u32v v0 = u_load(s0), v1 = u_load(s1), v2 = u_load(s2), v3 = u_load(s3);</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        <span class="keyword">const</span> u32v result = u_add(v0, v3);</div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        <span class="keyword">const</span> u32v t = u_shl&lt;9&gt;(v1);</div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        v2 = u_xor(v2, v0);</div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>        v3 = u_xor(v3, v1);</div>
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>        v1 = u_xor(v1, v2);</div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        v0 = u_xor(v0, v3);</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>        v2 = u_xor(v2, t);</div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>        v3 = u_rotl&lt;11&gt;(v3);</div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>        u_store(s0, v0); u_store(s1, v1); u_store(s2, v2); u_store(s3, v3);</div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>        <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>    }</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span></div>
+<div class="foldopen" id="foldopen00363" data-start="{" data-end="}">
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno"><a class="line" href="structtttrlib_1_1SimRandomV.html#aba7fd208cc433395def6f9ab5ac260c8">  363</a></span>    <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#aba7fd208cc433395def6f9ab5ac260c8">seed</a>(uint32_t base) {</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; <a class="code hl_variable" href="namespacetttrlib.html#a2afeb81ce76820fd740a5280ea37feb7">kSimdLanes</a>; ++k)</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>            <a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#a95127889df8dc9689315f4d64f12483e">seed_lane</a>(k, base + uint32_t(k) * 0x85EBCA6Bu);</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        has_spare_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>    }</div>
 </div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span></div>
-<div class="foldopen" id="foldopen00378" data-start="{" data-end="}">
-<div class="line"><a id="l00378" name="l00378"></a><span class="lineno"><a class="line" href="structtttrlib_1_1SimRandomV.html#ab0c16029210cc8128f84d2524b22a9ed">  378</a></span>    <span class="keyword">inline</span> uint32_t <a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#ab0c16029210cc8128f84d2524b22a9ed">next_scalar</a>(<span class="keywordtype">int</span> k) {</div>
-<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>        <span class="keyword">const</span> uint32_t result = s0[k] + s3[k];</div>
-<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>        <span class="keyword">const</span> uint32_t t = s1[k] &lt;&lt; 9;</div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>        s2[k] ^= s0[k];</div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        s3[k] ^= s1[k];</div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>        s1[k] ^= s2[k];</div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>        s0[k] ^= s3[k];</div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>        s2[k] ^= t;</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>        s3[k] = (s3[k] &lt;&lt; 11) | (s3[k] &gt;&gt; 21);</div>
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>        <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    }</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span></div>
+<div class="foldopen" id="foldopen00370" data-start="{" data-end="}">
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno"><a class="line" href="structtttrlib_1_1SimRandomV.html#a06fa371df7e5b8962d5e4d4ea947b236">  370</a></span>    <span class="keyword">inline</span> <a class="code hl_struct" href="structtttrlib_1_1simd_1_1u32v.html">simd::u32v</a> <a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#a06fa371df7e5b8962d5e4d4ea947b236">next</a>() {</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>        <span class="keyword">using namespace </span>simd;</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>        u32v v0 = u_load(s0), v1 = u_load(s1), v2 = u_load(s2), v3 = u_load(s3);</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>        <span class="keyword">const</span> u32v result = u_add(v0, v3);</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>        <span class="keyword">const</span> u32v t = u_shl&lt;9&gt;(v1);</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>        v2 = u_xor(v2, v0);</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>        v3 = u_xor(v3, v1);</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        v1 = u_xor(v1, v2);</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        v0 = u_xor(v0, v3);</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>        v2 = u_xor(v2, t);</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>        v3 = u_rotl&lt;11&gt;(v3);</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>        u_store(s0, v0); u_store(s1, v1); u_store(s2, v2); u_store(s3, v3);</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>    }</div>
 </div>
-<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span></div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    <span class="keyword">inline</span> std::vector&lt;double&gt; <a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#a45d8556d8571332d8f45f8163a68dea7">draw</a>();</div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span> </div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno"><a class="line" href="structtttrlib_1_1SimRandomV.html#a81a526e9f05599db365eb8c244c01925">  393</a></span>    <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a> <a class="code hl_variable" href="structtttrlib_1_1SimRandomV.html#a81a526e9f05599db365eb8c244c01925">spare_</a>{};        </div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>    <span class="keywordtype">bool</span> has_spare_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>};</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span></div>
+<div class="foldopen" id="foldopen00386" data-start="{" data-end="}">
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno"><a class="line" href="structtttrlib_1_1SimRandomV.html#ab0c16029210cc8128f84d2524b22a9ed">  386</a></span>    <span class="keyword">inline</span> uint32_t <a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#ab0c16029210cc8128f84d2524b22a9ed">next_scalar</a>(<span class="keywordtype">int</span> k) {</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>        <span class="keyword">const</span> uint32_t result = s0[k] + s3[k];</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>        <span class="keyword">const</span> uint32_t t = s1[k] &lt;&lt; 9;</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>        s2[k] ^= s0[k];</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>        s3[k] ^= s1[k];</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>        s1[k] ^= s2[k];</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>        s0[k] ^= s3[k];</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>        s2[k] ^= t;</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>        s3[k] = (s3[k] &lt;&lt; 11) | (s3[k] &gt;&gt; 21);</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>        <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>    }</div>
 </div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span></div>
-<div class="foldopen" id="foldopen00403" data-start="{" data-end="}">
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a664214ca3683939430eaa4361a0711b0">  403</a></span><span class="keyword">inline</span> <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a> <a class="code hl_function" href="namespacetttrlib.html#a664214ca3683939430eaa4361a0711b0">sim_vlog</a>(<a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a> x) {</div>
-<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    <span class="keyword">using namespace </span>simd;</div>
-<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    <span class="keyword">const</span> u32v xi = u_reinterp(x);</div>
-<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    <span class="keyword">const</span> f32v e = i_to_f(u_sub(u_shr_l(xi, 23), u_set(127u)));          <span class="comment">// exponent</span></div>
-<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    <span class="keyword">const</span> f32v y = f_reinterp(u_add(u_and(xi, u_set(0x007FFFFFu)),</div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>                                    u_set(0x3F800000u)));                <span class="comment">// 1.mantissa, [1,2)</span></div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    <span class="comment">// ln(y) = 2*atanh(f) with f = (y-1)/(y+1). Over [1,2) that is f in [0, 1/3], where the</span></div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    <span class="comment">// series converges quickly. A plain polynomial in (y-1) does not: its error at the top</span></div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    <span class="comment">// of the range reaches +6e-3, which for u just below 1 makes ln(u) POSITIVE, and then</span></div>
-<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    <span class="comment">// sqrt(-2 ln u) is a nan. That produced 8138 nans in 1.6e6 draws while the histogram</span></div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>    <span class="comment">// still looked correct.</span></div>
-<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>    <span class="keyword">const</span> f32v f = f_div(f_sub(y, f_set(1.0f)), f_add(y, f_set(1.0f)));</div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>    <span class="keyword">const</span> f32v f2 = f_mul(f, f);</div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>    f32v poly = f_set(0.0909090909f);                                    <span class="comment">// 1/11</span></div>
-<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>    poly = f_madd(f_set(0.1111111111f), poly, f2);                       <span class="comment">// 1/9</span></div>
-<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>    poly = f_madd(f_set(0.1428571429f), poly, f2);                       <span class="comment">// 1/7</span></div>
-<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>    poly = f_madd(f_set(0.2000000000f), poly, f2);                       <span class="comment">// 1/5</span></div>
-<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    poly = f_madd(f_set(0.3333333333f), poly, f2);                       <span class="comment">// 1/3</span></div>
-<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>    poly = f_madd(f_set(1.0000000000f), poly, f2);</div>
-<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>    <span class="keywordflow">return</span> f_add(f_mul(f_mul(f_set(2.0f), f), poly),</div>
-<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>                 f_mul(e, f_set(0.6931471805599453f)));</div>
-<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>}</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span></div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>    <span class="keyword">inline</span> std::vector&lt;double&gt; <a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#a45d8556d8571332d8f45f8163a68dea7">draw</a>();</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span> </div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno"><a class="line" href="structtttrlib_1_1SimRandomV.html#a81a526e9f05599db365eb8c244c01925">  401</a></span>    <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a> <a class="code hl_variable" href="structtttrlib_1_1SimRandomV.html#a81a526e9f05599db365eb8c244c01925">spare_</a>{};        </div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    <span class="keywordtype">bool</span> has_spare_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>};</div>
 </div>
-<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span> </div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span></div>
-<div class="foldopen" id="foldopen00428" data-start="{" data-end="}">
-<div class="line"><a id="l00428" name="l00428"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#ae95d9b473dc1ab195ff090704377c31c">  428</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacetttrlib.html#ae95d9b473dc1ab195ff090704377c31c">sim_vsincos</a>(<a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a> a, <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a>* s_out, <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a>* c_out) {</div>
-<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>    <span class="keyword">using namespace </span>simd;</div>
-<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    <span class="keyword">const</span> f32v pi = f_set(3.141592653589793f), twopi = f_set(6.283185307179586f);</div>
-<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>    <span class="comment">// a arrives in [0, 2pi); fold the upper half down so the polynomials stay accurate.</span></div>
-<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>    <span class="keyword">const</span> f32v x = f_blend(a, f_sub(a, twopi), f_lt_mask(pi, a));</div>
-<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>    <span class="keyword">const</span> f32v x2 = f_mul(x, x);</div>
-<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>    f32v sn = f_set(2.7557314e-06f);</div>
-<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>    sn = f_madd(f_set(-1.9841270e-04f), sn, x2);</div>
-<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>    sn = f_madd(f_set(8.3333333e-03f), sn, x2);</div>
-<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>    sn = f_madd(f_set(-1.6666667e-01f), sn, x2);</div>
-<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>    sn = f_madd(f_set(1.0f), sn, x2);</div>
-<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>    *s_out = f_mul(sn, x);</div>
-<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>    f32v cs = f_set(2.4801587e-05f);</div>
-<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>    cs = f_madd(f_set(-1.3888889e-03f), cs, x2);</div>
-<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>    cs = f_madd(f_set(4.1666667e-02f), cs, x2);</div>
-<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span>    cs = f_madd(f_set(-5.0000000e-01f), cs, x2);</div>
-<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>    cs = f_madd(f_set(1.0f), cs, x2);</div>
-<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span>    *c_out = cs;</div>
-<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>}</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span></div>
+<div class="foldopen" id="foldopen00411" data-start="{" data-end="}">
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a664214ca3683939430eaa4361a0711b0">  411</a></span><span class="keyword">inline</span> <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a> <a class="code hl_function" href="namespacetttrlib.html#a664214ca3683939430eaa4361a0711b0">sim_vlog</a>(<a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a> x) {</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    <span class="keyword">using namespace </span>simd;</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>    <span class="keyword">const</span> u32v xi = u_reinterp(x);</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>    <span class="keyword">const</span> f32v e = i_to_f(u_sub(u_shr_l(xi, 23), u_set(127u)));          <span class="comment">// exponent</span></div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>    <span class="keyword">const</span> f32v y = f_reinterp(u_add(u_and(xi, u_set(0x007FFFFFu)),</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>                                    u_set(0x3F800000u)));                <span class="comment">// 1.mantissa, [1,2)</span></div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>    <span class="comment">// ln(y) = 2*atanh(f) with f = (y-1)/(y+1). Over [1,2) that is f in [0, 1/3], where the</span></div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>    <span class="comment">// series converges quickly. A plain polynomial in (y-1) does not: its error at the top</span></div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>    <span class="comment">// of the range reaches +6e-3, which for u just below 1 makes ln(u) POSITIVE, and then</span></div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    <span class="comment">// sqrt(-2 ln u) is a nan. That produced 8138 nans in 1.6e6 draws while the histogram</span></div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>    <span class="comment">// still looked correct.</span></div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>    <span class="keyword">const</span> f32v f = f_div(f_sub(y, f_set(1.0f)), f_add(y, f_set(1.0f)));</div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>    <span class="keyword">const</span> f32v f2 = f_mul(f, f);</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>    f32v poly = f_set(0.0909090909f);                                    <span class="comment">// 1/11</span></div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>    poly = f_madd(f_set(0.1111111111f), poly, f2);                       <span class="comment">// 1/9</span></div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    poly = f_madd(f_set(0.1428571429f), poly, f2);                       <span class="comment">// 1/7</span></div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    poly = f_madd(f_set(0.2000000000f), poly, f2);                       <span class="comment">// 1/5</span></div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>    poly = f_madd(f_set(0.3333333333f), poly, f2);                       <span class="comment">// 1/3</span></div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>    poly = f_madd(f_set(1.0000000000f), poly, f2);</div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    <span class="keywordflow">return</span> f_add(f_mul(f_mul(f_set(2.0f), f), poly),</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>                 f_mul(e, f_set(0.6931471805599453f)));</div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>}</div>
 </div>
-<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span> </div>
-<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span> </div>
-<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span></div>
-<div class="foldopen" id="foldopen00457" data-start="{" data-end="}">
-<div class="line"><a id="l00457" name="l00457"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a2ae5a2c066fee32777f2f35fd992050f">  457</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacetttrlib.html#a2ae5a2c066fee32777f2f35fd992050f">sim_normalv_boxmuller</a>(<a class="code hl_struct" href="structtttrlib_1_1SimRandomV.html">SimRandomV</a>&amp; rng, <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a>* z0, <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a>* z1) {</div>
-<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>    <span class="keyword">using namespace </span>simd;</div>
-<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>    <span class="keyword">const</span> f32v inv32 = f_set(2.3283064365386963e-10f);</div>
-<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>    <span class="comment">// u1 must not be exactly zero (log); u2 needs no care.</span></div>
-<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>    f32v u1 = f_mul(f_from_u(rng.<a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#a06fa371df7e5b8962d5e4d4ea947b236">next</a>()), inv32);</div>
-<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>    u1 = f_max(u1, f_set(1.1920929e-07f));                       <span class="comment">// 2^-23</span></div>
-<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>    <span class="keyword">const</span> f32v u2 = f_mul(f_from_u(rng.<a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#a06fa371df7e5b8962d5e4d4ea947b236">next</a>()), inv32);</div>
-<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span>    <span class="keyword">const</span> f32v r = f_sqrt(f_mul(f_set(-2.0f), <a class="code hl_function" href="namespacetttrlib.html#a664214ca3683939430eaa4361a0711b0">sim_vlog</a>(u1)));</div>
-<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span>    f32v sn, cs;</div>
-<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>    <a class="code hl_function" href="namespacetttrlib.html#ae95d9b473dc1ab195ff090704377c31c">sim_vsincos</a>(f_mul(u2, f_set(6.283185307179586f)), &amp;sn, &amp;cs);</div>
-<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>    *z0 = f_mul(r, cs);</div>
-<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>    *z1 = f_mul(r, sn);</div>
-<div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>}</div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span> </div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span></div>
+<div class="foldopen" id="foldopen00436" data-start="{" data-end="}">
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#ae95d9b473dc1ab195ff090704377c31c">  436</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacetttrlib.html#ae95d9b473dc1ab195ff090704377c31c">sim_vsincos</a>(<a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a> a, <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a>* s_out, <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a>* c_out) {</div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>    <span class="keyword">using namespace </span>simd;</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>    <span class="keyword">const</span> f32v pi = f_set(3.141592653589793f), twopi = f_set(6.283185307179586f);</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>    <span class="comment">// a arrives in [0, 2pi); fold the upper half down so the polynomials stay accurate.</span></div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>    <span class="keyword">const</span> f32v x = f_blend(a, f_sub(a, twopi), f_lt_mask(pi, a));</div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>    <span class="keyword">const</span> f32v x2 = f_mul(x, x);</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>    f32v sn = f_set(2.7557314e-06f);</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span>    sn = f_madd(f_set(-1.9841270e-04f), sn, x2);</div>
+<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>    sn = f_madd(f_set(8.3333333e-03f), sn, x2);</div>
+<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span>    sn = f_madd(f_set(-1.6666667e-01f), sn, x2);</div>
+<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>    sn = f_madd(f_set(1.0f), sn, x2);</div>
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>    *s_out = f_mul(sn, x);</div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span>    f32v cs = f_set(2.4801587e-05f);</div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>    cs = f_madd(f_set(-1.3888889e-03f), cs, x2);</div>
+<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>    cs = f_madd(f_set(4.1666667e-02f), cs, x2);</div>
+<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span>    cs = f_madd(f_set(-5.0000000e-01f), cs, x2);</div>
+<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>    cs = f_madd(f_set(1.0f), cs, x2);</div>
+<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>    *c_out = cs;</div>
+<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>}</div>
 </div>
-<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span></div>
-<div class="foldopen" id="foldopen00485" data-start="{" data-end="}">
-<div class="line"><a id="l00485" name="l00485"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a1f0d2c6a355970f68ec67eed6090e657">  485</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacetttrlib.html#a1f0d2c6a355970f68ec67eed6090e657">sim_normalv</a>(<a class="code hl_struct" href="structtttrlib_1_1SimRandomV.html">SimRandomV</a>&amp; rng, <span class="keywordtype">float</span>* out) {</div>
-<div class="line"><a id="l00486" name="l00486"></a><span class="lineno">  486</span>    <span class="keywordflow">if</span> (rng.has_spare_) {</div>
-<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span>        rng.has_spare_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span>        simd::f_store(out, rng.<a class="code hl_variable" href="structtttrlib_1_1SimRandomV.html#a81a526e9f05599db365eb8c244c01925">spare_</a>);</div>
-<div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00490" name="l00490"></a><span class="lineno">  490</span>    }</div>
-<div class="line"><a id="l00491" name="l00491"></a><span class="lineno">  491</span>    <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a> z0, z1;</div>
-<div class="line"><a id="l00492" name="l00492"></a><span class="lineno">  492</span>    <a class="code hl_function" href="namespacetttrlib.html#a2ae5a2c066fee32777f2f35fd992050f">sim_normalv_boxmuller</a>(rng, &amp;z0, &amp;z1);</div>
-<div class="line"><a id="l00493" name="l00493"></a><span class="lineno">  493</span>    rng.<a class="code hl_variable" href="structtttrlib_1_1SimRandomV.html#a81a526e9f05599db365eb8c244c01925">spare_</a> = z1;</div>
-<div class="line"><a id="l00494" name="l00494"></a><span class="lineno">  494</span>    rng.has_spare_ = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span>    simd::f_store(out, z0);</div>
-<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span>}</div>
+<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span> </div>
+<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span> </div>
+<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span></div>
+<div class="foldopen" id="foldopen00465" data-start="{" data-end="}">
+<div class="line"><a id="l00465" name="l00465"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a2ae5a2c066fee32777f2f35fd992050f">  465</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacetttrlib.html#a2ae5a2c066fee32777f2f35fd992050f">sim_normalv_boxmuller</a>(<a class="code hl_struct" href="structtttrlib_1_1SimRandomV.html">SimRandomV</a>&amp; rng, <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a>* z0, <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a>* z1) {</div>
+<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>    <span class="keyword">using namespace </span>simd;</div>
+<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>    <span class="keyword">const</span> f32v inv32 = f_set(2.3283064365386963e-10f);</div>
+<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>    <span class="comment">// u1 must not be exactly zero (log); u2 needs no care.</span></div>
+<div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>    f32v u1 = f_mul(f_from_u(rng.<a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#a06fa371df7e5b8962d5e4d4ea947b236">next</a>()), inv32);</div>
+<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>    u1 = f_max(u1, f_set(1.1920929e-07f));                       <span class="comment">// 2^-23</span></div>
+<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>    <span class="keyword">const</span> f32v u2 = f_mul(f_from_u(rng.<a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#a06fa371df7e5b8962d5e4d4ea947b236">next</a>()), inv32);</div>
+<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>    <span class="keyword">const</span> f32v r = f_sqrt(f_mul(f_set(-2.0f), <a class="code hl_function" href="namespacetttrlib.html#a664214ca3683939430eaa4361a0711b0">sim_vlog</a>(u1)));</div>
+<div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span>    f32v sn, cs;</div>
+<div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span>    <a class="code hl_function" href="namespacetttrlib.html#ae95d9b473dc1ab195ff090704377c31c">sim_vsincos</a>(f_mul(u2, f_set(6.283185307179586f)), &amp;sn, &amp;cs);</div>
+<div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span>    *z0 = f_mul(r, cs);</div>
+<div class="line"><a id="l00476" name="l00476"></a><span class="lineno">  476</span>    *z1 = f_mul(r, sn);</div>
+<div class="line"><a id="l00477" name="l00477"></a><span class="lineno">  477</span>}</div>
 </div>
-<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span> </div>
-<div class="foldopen" id="foldopen00498" data-start="{" data-end="}">
-<div class="line"><a id="l00498" name="l00498"></a><span class="lineno"><a class="line" href="structtttrlib_1_1SimRandomV.html#a45d8556d8571332d8f45f8163a68dea7">  498</a></span><span class="keyword">inline</span> std::vector&lt;double&gt; <a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#a45d8556d8571332d8f45f8163a68dea7">SimRandomV::draw</a>() {</div>
-<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>    <span class="keywordtype">float</span> f[<a class="code hl_variable" href="namespacetttrlib.html#a2afeb81ce76820fd740a5280ea37feb7">kSimdLanes</a>];</div>
-<div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span>    <a class="code hl_function" href="namespacetttrlib.html#a1f0d2c6a355970f68ec67eed6090e657">sim_normalv</a>(*<span class="keyword">this</span>, f);</div>
-<div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>    <span class="keywordflow">return</span> std::vector&lt;double&gt;(f, f + <a class="code hl_variable" href="namespacetttrlib.html#a2afeb81ce76820fd740a5280ea37feb7">kSimdLanes</a>);</div>
-<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>}</div>
+<div class="line"><a id="l00478" name="l00478"></a><span class="lineno">  478</span></div>
+<div class="foldopen" id="foldopen00493" data-start="{" data-end="}">
+<div class="line"><a id="l00493" name="l00493"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a1f0d2c6a355970f68ec67eed6090e657">  493</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacetttrlib.html#a1f0d2c6a355970f68ec67eed6090e657">sim_normalv</a>(<a class="code hl_struct" href="structtttrlib_1_1SimRandomV.html">SimRandomV</a>&amp; rng, <span class="keywordtype">float</span>* out) {</div>
+<div class="line"><a id="l00494" name="l00494"></a><span class="lineno">  494</span>    <span class="keywordflow">if</span> (rng.has_spare_) {</div>
+<div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span>        rng.has_spare_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span>        simd::f_store(out, rng.<a class="code hl_variable" href="structtttrlib_1_1SimRandomV.html#a81a526e9f05599db365eb8c244c01925">spare_</a>);</div>
+<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span>    }</div>
+<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>    <a class="code hl_struct" href="structtttrlib_1_1simd_1_1f32v.html">simd::f32v</a> z0, z1;</div>
+<div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span>    <a class="code hl_function" href="namespacetttrlib.html#a2ae5a2c066fee32777f2f35fd992050f">sim_normalv_boxmuller</a>(rng, &amp;z0, &amp;z1);</div>
+<div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>    rng.<a class="code hl_variable" href="structtttrlib_1_1SimRandomV.html#a81a526e9f05599db365eb8c244c01925">spare_</a> = z1;</div>
+<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>    rng.has_spare_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>    simd::f_store(out, z0);</div>
+<div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>}</div>
 </div>
-<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span></div>
-<div class="line"><a id="l00505" name="l00505"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a8513e1fd4efd9267ebfd9449b612c9df">  505</a></span><span class="keyword">inline</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_function" href="namespacetttrlib.html#a8513e1fd4efd9267ebfd9449b612c9df">sim_simd_backend</a>() { <span class="keywordflow">return</span> <a class="code hl_function" href="SimSimd_8h.html#afc106b1c83924f59dfd0dfcc57027e76">simd::backend</a>(); }</div>
-<div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span></div>
-<div class="line"><a id="l00508" name="l00508"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a90be167eba6ab0bd836e829a5512d557">  508</a></span><span class="keyword">inline</span> <span class="keywordtype">int</span> <a class="code hl_function" href="namespacetttrlib.html#a90be167eba6ab0bd836e829a5512d557">sim_simd_lanes</a>() { <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacetttrlib.html#a2afeb81ce76820fd740a5280ea37feb7">kSimdLanes</a>; }</div>
-<div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span> </div>
-<div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span>} <span class="comment">// namespace tttrlib</span></div>
-<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span> </div>
-<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span><span class="preprocessor">#endif </span><span class="comment">// TTTRLIB_SIMSIMD_H</span></div>
+<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span> </div>
+<div class="foldopen" id="foldopen00506" data-start="{" data-end="}">
+<div class="line"><a id="l00506" name="l00506"></a><span class="lineno"><a class="line" href="structtttrlib_1_1SimRandomV.html#a45d8556d8571332d8f45f8163a68dea7">  506</a></span><span class="keyword">inline</span> std::vector&lt;double&gt; <a class="code hl_function" href="structtttrlib_1_1SimRandomV.html#a45d8556d8571332d8f45f8163a68dea7">SimRandomV::draw</a>() {</div>
+<div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>    <span class="keywordtype">float</span> f[<a class="code hl_variable" href="namespacetttrlib.html#a2afeb81ce76820fd740a5280ea37feb7">kSimdLanes</a>];</div>
+<div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span>    <a class="code hl_function" href="namespacetttrlib.html#a1f0d2c6a355970f68ec67eed6090e657">sim_normalv</a>(*<span class="keyword">this</span>, f);</div>
+<div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>    <span class="keywordflow">return</span> std::vector&lt;double&gt;(f, f + <a class="code hl_variable" href="namespacetttrlib.html#a2afeb81ce76820fd740a5280ea37feb7">kSimdLanes</a>);</div>
+<div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span>}</div>
+</div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span></div>
+<div class="line"><a id="l00513" name="l00513"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a8513e1fd4efd9267ebfd9449b612c9df">  513</a></span><span class="keyword">inline</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_function" href="namespacetttrlib.html#a8513e1fd4efd9267ebfd9449b612c9df">sim_simd_backend</a>() { <span class="keywordflow">return</span> <a class="code hl_function" href="SimSimd_8h.html#afc106b1c83924f59dfd0dfcc57027e76">simd::backend</a>(); }</div>
+<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span></div>
+<div class="line"><a id="l00516" name="l00516"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a90be167eba6ab0bd836e829a5512d557">  516</a></span><span class="keyword">inline</span> <span class="keywordtype">int</span> <a class="code hl_function" href="namespacetttrlib.html#a90be167eba6ab0bd836e829a5512d557">sim_simd_lanes</a>() { <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacetttrlib.html#a2afeb81ce76820fd740a5280ea37feb7">kSimdLanes</a>; }</div>
+<div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span> </div>
+<div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span>} <span class="comment">// namespace tttrlib</span></div>
+<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span> </div>
+<div class="line"><a id="l00520" name="l00520"></a><span class="lineno">  520</span><span class="preprocessor">#endif </span><span class="comment">// TTTRLIB_SIMSIMD_H</span></div>
 <div class="ttc" id="aSimSimd_8h_html_aa1ccb91f1c19eaec2c6925f9299521d8"><div class="ttname"><a href="SimSimd_8h.html#aa1ccb91f1c19eaec2c6925f9299521d8">tttrlib::simd::f_madd</a></div><div class="ttdeci">f32v f_madd(f32v acc, f32v a, f32v b)</div><div class="ttdef"><b>Definition</b> SimSimd.h:311</div></div>
 <div class="ttc" id="aSimSimd_8h_html_afc106b1c83924f59dfd0dfcc57027e76"><div class="ttname"><a href="SimSimd_8h.html#afc106b1c83924f59dfd0dfcc57027e76">tttrlib::simd::backend</a></div><div class="ttdeci">const char * backend()</div><div class="ttdoc">Name of the backend actually compiled in (for tests and reporting).</div><div class="ttdef"><b>Definition</b> SimSimd.h:314</div></div>
 <div class="ttc" id="anamespacetttrlib_html"><div class="ttname"><a href="namespacetttrlib.html">tttrlib</a></div><div class="ttdoc">Continuous-time Markov kinetics, without a photon in sight.</div><div class="ttdef"><b>Definition</b> cli_progress.h:34</div></div>
-<div class="ttc" id="anamespacetttrlib_html_a1f0d2c6a355970f68ec67eed6090e657"><div class="ttname"><a href="namespacetttrlib.html#a1f0d2c6a355970f68ec67eed6090e657">tttrlib::sim_normalv</a></div><div class="ttdeci">void sim_normalv(SimRandomV &amp;rng, float *out)</div><div class="ttdoc">kSimdLanes standard normals into out.</div><div class="ttdef"><b>Definition</b> SimSimd.h:485</div></div>
-<div class="ttc" id="anamespacetttrlib_html_a2ae5a2c066fee32777f2f35fd992050f"><div class="ttname"><a href="namespacetttrlib.html#a2ae5a2c066fee32777f2f35fd992050f">tttrlib::sim_normalv_boxmuller</a></div><div class="ttdeci">void sim_normalv_boxmuller(SimRandomV &amp;rng, simd::f32v *z0, simd::f32v *z1)</div><div class="ttdoc">Two vectors of standard normals by Box-Muller, entirely in registers.</div><div class="ttdef"><b>Definition</b> SimSimd.h:457</div></div>
+<div class="ttc" id="anamespacetttrlib_html_a1f0d2c6a355970f68ec67eed6090e657"><div class="ttname"><a href="namespacetttrlib.html#a1f0d2c6a355970f68ec67eed6090e657">tttrlib::sim_normalv</a></div><div class="ttdeci">void sim_normalv(SimRandomV &amp;rng, float *out)</div><div class="ttdoc">kSimdLanes standard normals into out.</div><div class="ttdef"><b>Definition</b> SimSimd.h:493</div></div>
+<div class="ttc" id="anamespacetttrlib_html_a2ae5a2c066fee32777f2f35fd992050f"><div class="ttname"><a href="namespacetttrlib.html#a2ae5a2c066fee32777f2f35fd992050f">tttrlib::sim_normalv_boxmuller</a></div><div class="ttdeci">void sim_normalv_boxmuller(SimRandomV &amp;rng, simd::f32v *z0, simd::f32v *z1)</div><div class="ttdoc">Two vectors of standard normals by Box-Muller, entirely in registers.</div><div class="ttdef"><b>Definition</b> SimSimd.h:465</div></div>
 <div class="ttc" id="anamespacetttrlib_html_a2afeb81ce76820fd740a5280ea37feb7"><div class="ttname"><a href="namespacetttrlib.html#a2afeb81ce76820fd740a5280ea37feb7">tttrlib::kSimdLanes</a></div><div class="ttdeci">constexpr int kSimdLanes</div><div class="ttdoc">Lanes advanced together by SimRandomV; 8 with AVX2, otherwise 4.</div><div class="ttdef"><b>Definition</b> SimSimd.h:329</div></div>
-<div class="ttc" id="anamespacetttrlib_html_a664214ca3683939430eaa4361a0711b0"><div class="ttname"><a href="namespacetttrlib.html#a664214ca3683939430eaa4361a0711b0">tttrlib::sim_vlog</a></div><div class="ttdeci">simd::f32v sim_vlog(simd::f32v x)</div><div class="ttdoc">Branch-free vector natural logarithm for x in (0, 2], ~1e-7 relative.</div><div class="ttdef"><b>Definition</b> SimSimd.h:403</div></div>
-<div class="ttc" id="anamespacetttrlib_html_a8513e1fd4efd9267ebfd9449b612c9df"><div class="ttname"><a href="namespacetttrlib.html#a8513e1fd4efd9267ebfd9449b612c9df">tttrlib::sim_simd_backend</a></div><div class="ttdeci">const char * sim_simd_backend()</div><div class="ttdoc">Which vector backend this build uses: &quot;neon&quot;, &quot;avx2&quot;, &quot;sse2&quot; or &quot;scalar&quot;.</div><div class="ttdef"><b>Definition</b> SimSimd.h:505</div></div>
-<div class="ttc" id="anamespacetttrlib_html_a90be167eba6ab0bd836e829a5512d557"><div class="ttname"><a href="namespacetttrlib.html#a90be167eba6ab0bd836e829a5512d557">tttrlib::sim_simd_lanes</a></div><div class="ttdeci">int sim_simd_lanes()</div><div class="ttdoc">Lanes advanced per vector step.</div><div class="ttdef"><b>Definition</b> SimSimd.h:508</div></div>
-<div class="ttc" id="anamespacetttrlib_html_ae95d9b473dc1ab195ff090704377c31c"><div class="ttname"><a href="namespacetttrlib.html#ae95d9b473dc1ab195ff090704377c31c">tttrlib::sim_vsincos</a></div><div class="ttdeci">void sim_vsincos(simd::f32v a, simd::f32v *s_out, simd::f32v *c_out)</div><div class="ttdoc">Branch-free vector sine and cosine, argument reduced from [0, 2*pi) to [-pi, pi).</div><div class="ttdef"><b>Definition</b> SimSimd.h:428</div></div>
+<div class="ttc" id="anamespacetttrlib_html_a664214ca3683939430eaa4361a0711b0"><div class="ttname"><a href="namespacetttrlib.html#a664214ca3683939430eaa4361a0711b0">tttrlib::sim_vlog</a></div><div class="ttdeci">simd::f32v sim_vlog(simd::f32v x)</div><div class="ttdoc">Branch-free vector natural logarithm for x in (0, 2], ~1e-7 relative.</div><div class="ttdef"><b>Definition</b> SimSimd.h:411</div></div>
+<div class="ttc" id="anamespacetttrlib_html_a8513e1fd4efd9267ebfd9449b612c9df"><div class="ttname"><a href="namespacetttrlib.html#a8513e1fd4efd9267ebfd9449b612c9df">tttrlib::sim_simd_backend</a></div><div class="ttdeci">const char * sim_simd_backend()</div><div class="ttdoc">Which vector backend this build uses: &quot;neon&quot;, &quot;avx2&quot;, &quot;sse2&quot; or &quot;scalar&quot;.</div><div class="ttdef"><b>Definition</b> SimSimd.h:513</div></div>
+<div class="ttc" id="anamespacetttrlib_html_a90be167eba6ab0bd836e829a5512d557"><div class="ttname"><a href="namespacetttrlib.html#a90be167eba6ab0bd836e829a5512d557">tttrlib::sim_simd_lanes</a></div><div class="ttdeci">int sim_simd_lanes()</div><div class="ttdoc">Lanes advanced per vector step.</div><div class="ttdef"><b>Definition</b> SimSimd.h:516</div></div>
+<div class="ttc" id="anamespacetttrlib_html_ae95d9b473dc1ab195ff090704377c31c"><div class="ttname"><a href="namespacetttrlib.html#ae95d9b473dc1ab195ff090704377c31c">tttrlib::sim_vsincos</a></div><div class="ttdeci">void sim_vsincos(simd::f32v a, simd::f32v *s_out, simd::f32v *c_out)</div><div class="ttdoc">Branch-free vector sine and cosine, argument reduced from [0, 2*pi) to [-pi, pi).</div><div class="ttdef"><b>Definition</b> SimSimd.h:436</div></div>
 <div class="ttc" id="astructtttrlib_1_1SimRandomV_html"><div class="ttname"><a href="structtttrlib_1_1SimRandomV.html">tttrlib::SimRandomV</a></div><div class="ttdoc">kSimdLanes independent xoshiro128+ generators advanced together.</div><div class="ttdef"><b>Definition</b> SimSimd.h:339</div></div>
-<div class="ttc" id="astructtttrlib_1_1SimRandomV_html_a06fa371df7e5b8962d5e4d4ea947b236"><div class="ttname"><a href="structtttrlib_1_1SimRandomV.html#a06fa371df7e5b8962d5e4d4ea947b236">tttrlib::SimRandomV::next</a></div><div class="ttdeci">simd::u32v next()</div><div class="ttdoc">One xoshiro128+ step across all lanes.</div><div class="ttdef"><b>Definition</b> SimSimd.h:362</div></div>
-<div class="ttc" id="astructtttrlib_1_1SimRandomV_html_a45d8556d8571332d8f45f8163a68dea7"><div class="ttname"><a href="structtttrlib_1_1SimRandomV.html#a45d8556d8571332d8f45f8163a68dea7">tttrlib::SimRandomV::draw</a></div><div class="ttdeci">std::vector&lt; double &gt; draw()</div><div class="ttdoc">kSimdLanes normals, for bindings and tests.</div><div class="ttdef"><b>Definition</b> SimSimd.h:498</div></div>
-<div class="ttc" id="astructtttrlib_1_1SimRandomV_html_a81a526e9f05599db365eb8c244c01925"><div class="ttname"><a href="structtttrlib_1_1SimRandomV.html#a81a526e9f05599db365eb8c244c01925">tttrlib::SimRandomV::spare_</a></div><div class="ttdeci">simd::f32v spare_</div><div class="ttdoc">second Box-Muller vector, kept for the next call</div><div class="ttdef"><b>Definition</b> SimSimd.h:393</div></div>
+<div class="ttc" id="astructtttrlib_1_1SimRandomV_html_a06fa371df7e5b8962d5e4d4ea947b236"><div class="ttname"><a href="structtttrlib_1_1SimRandomV.html#a06fa371df7e5b8962d5e4d4ea947b236">tttrlib::SimRandomV::next</a></div><div class="ttdeci">simd::u32v next()</div><div class="ttdoc">One xoshiro128+ step across all lanes.</div><div class="ttdef"><b>Definition</b> SimSimd.h:370</div></div>
+<div class="ttc" id="astructtttrlib_1_1SimRandomV_html_a45d8556d8571332d8f45f8163a68dea7"><div class="ttname"><a href="structtttrlib_1_1SimRandomV.html#a45d8556d8571332d8f45f8163a68dea7">tttrlib::SimRandomV::draw</a></div><div class="ttdeci">std::vector&lt; double &gt; draw()</div><div class="ttdoc">kSimdLanes normals, for bindings and tests.</div><div class="ttdef"><b>Definition</b> SimSimd.h:506</div></div>
+<div class="ttc" id="astructtttrlib_1_1SimRandomV_html_a81a526e9f05599db365eb8c244c01925"><div class="ttname"><a href="structtttrlib_1_1SimRandomV.html#a81a526e9f05599db365eb8c244c01925">tttrlib::SimRandomV::spare_</a></div><div class="ttdeci">simd::f32v spare_</div><div class="ttdoc">second Box-Muller vector, kept for the next call</div><div class="ttdef"><b>Definition</b> SimSimd.h:401</div></div>
 <div class="ttc" id="astructtttrlib_1_1SimRandomV_html_a95127889df8dc9689315f4d64f12483e"><div class="ttname"><a href="structtttrlib_1_1SimRandomV.html#a95127889df8dc9689315f4d64f12483e">tttrlib::SimRandomV::seed_lane</a></div><div class="ttdeci">void seed_lane(int k, uint32_t key)</div><div class="ttdoc">Seed lane k with SplitMix32, so nearby keys decorrelate.</div><div class="ttdef"><b>Definition</b> SimSimd.h:343</div></div>
-<div class="ttc" id="astructtttrlib_1_1SimRandomV_html_ab0c16029210cc8128f84d2524b22a9ed"><div class="ttname"><a href="structtttrlib_1_1SimRandomV.html#ab0c16029210cc8128f84d2524b22a9ed">tttrlib::SimRandomV::next_scalar</a></div><div class="ttdeci">uint32_t next_scalar(int k)</div><div class="ttdoc">Scalar reference for one lane – the definition the vector step must match.</div><div class="ttdef"><b>Definition</b> SimSimd.h:378</div></div>
+<div class="ttc" id="astructtttrlib_1_1SimRandomV_html_ab0c16029210cc8128f84d2524b22a9ed"><div class="ttname"><a href="structtttrlib_1_1SimRandomV.html#ab0c16029210cc8128f84d2524b22a9ed">tttrlib::SimRandomV::next_scalar</a></div><div class="ttdeci">uint32_t next_scalar(int k)</div><div class="ttdoc">Scalar reference for one lane – the definition the vector step must match.</div><div class="ttdef"><b>Definition</b> SimSimd.h:386</div></div>
+<div class="ttc" id="astructtttrlib_1_1SimRandomV_html_aba7fd208cc433395def6f9ab5ac260c8"><div class="ttname"><a href="structtttrlib_1_1SimRandomV.html#aba7fd208cc433395def6f9ab5ac260c8">tttrlib::SimRandomV::seed</a></div><div class="ttdeci">void seed(uint32_t base)</div><div class="ttdoc">Seeds all lanes from one number: lane k gets the key base + k x 0x85EBCA6B (see seed_lane).</div><div class="ttdef"><b>Definition</b> SimSimd.h:363</div></div>
 <div class="ttc" id="astructtttrlib_1_1simd_1_1f32v_html"><div class="ttname"><a href="structtttrlib_1_1simd_1_1f32v.html">tttrlib::simd::f32v</a></div><div class="ttdef"><b>Definition</b> SimSimd.h:270</div></div>
 <div class="ttc" id="astructtttrlib_1_1simd_1_1u32v_html"><div class="ttname"><a href="structtttrlib_1_1simd_1_1u32v.html">tttrlib::simd::u32v</a></div><div class="ttdef"><b>Definition</b> SimSimd.h:269</div></div>
 </div><!-- fragment --></div><!-- contents -->

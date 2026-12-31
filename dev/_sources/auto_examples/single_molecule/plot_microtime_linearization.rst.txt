@@ -30,16 +30,23 @@ The linearization can be applied in two ways:
 
 Based on the Seidel Software taclin algorithm (version 2008-01-28).
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-18
+.. GENERATED FROM PYTHON SOURCE LINES 14-19
 
 .. code-block:: Python
 
 
+    import matplotlib.pyplot as plt
     import numpy as np
     import tttrlib
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-24
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 20-25
 
 Generate Example Linearization Tables
 =====================================
@@ -47,7 +54,7 @@ Generate Example Linearization Tables
 In practice, these tables come from calibration measurements of your measurement system.
 They represent the linearized TAC values at each channel.
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-49
+.. GENERATED FROM PYTHON SOURCE LINES 25-50
 
 .. code-block:: Python
 
@@ -77,14 +84,27 @@ They represent the linearized TAC values at each channel.
     print(f"Linearization table for channel 8 shape: {lt_ch8.shape}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-54
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Linearization table for channel 0 shape: (256,)
+    Linearization table for channel 8 shape: (256,)
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 51-55
 
 Example 1: Post-Read Linearization
 ===================================
 
 Apply linearization to already-loaded TTTR data.
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-128
+.. GENERATED FROM PYTHON SOURCE LINES 55-147
 
 .. code-block:: Python
 
@@ -162,15 +182,65 @@ Apply linearization to already-loaded TTTR data.
     hist_after, bins_after = tttr.get_microtime_histogram()
     print(f"Microtime histogram after linearization: {len(hist_after)} bins")
 
+    # The table moves photons by up to 6.5 channels at the upper end. Channel 8 is also shifted by 5.
+    corrected = tttr.micro_times
+    fig, (ax_table, ax_moved) = plt.subplots(1, 2, figsize=(10, 3.8))
+    ax_table.plot(lt_ch0 - np.arange(256))
+    ax_table.set_xlabel("micro time channel")
+    ax_table.set_ylabel("correction in the table (channels)")
+    for ch in (0, 8):
+        of_channel = routing_channels == ch
+        # photons that are moved beyond channel 255 continue at channel 0
+        moved = (corrected[of_channel].astype(int) - micro_times[of_channel].astype(int)) % 256
+        ax_moved.plot(micro_times[of_channel], moved,
+                      ".", ms=3, label=f"routing channel {ch}")
+    ax_moved.set_xlabel("micro time channel")
+    ax_moved.set_ylabel("applied correction (channels)")
+    ax_moved.legend()
+    fig.tight_layout()
+    plt.show()
 
-.. GENERATED FROM PYTHON SOURCE LINES 129-133
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_microtime_linearization_001.png
+   :alt: plot microtime linearization
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_microtime_linearization_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Created synthetic TTTR data:
+      Photons: 10000
+      Macro time range: 0 - 999900
+      Micro time range: 0 - 255
+      Routing channels: [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15]
+
+    TTTR object created with 10000 events
+    Microtime histogram before linearization: 1 bins
+
+    Configuring linearization...
+    Configuration applied to 1 events
+
+    Applying linearization...
+    Linearization successful!
+    Microtime histogram after linearization: 1 bins
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 148-152
 
 Example 2: Linearization with Environment Variable Seed
 ========================================================
 
 Use environment variable for reproducible results across sessions.
 
-.. GENERATED FROM PYTHON SOURCE LINES 133-153
+.. GENERATED FROM PYTHON SOURCE LINES 152-172
 
 .. code-block:: Python
 
@@ -195,14 +265,28 @@ Use environment variable for reproducible results across sessions.
         print("Linearization failed!")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 154-158
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Applying linearization with environment variable seed...
+    Linearization with environment seed successful!
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 173-177
 
 Example 3: Shifts Only (No LUTs)
 ================================
 
 Apply only channel shifts without LUT-based linearization.
 
-.. GENERATED FROM PYTHON SOURCE LINES 158-184
+.. GENERATED FROM PYTHON SOURCE LINES 177-203
 
 .. code-block:: Python
 
@@ -233,14 +317,28 @@ Apply only channel shifts without LUT-based linearization.
         print("Shifts-only linearization failed!")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 185-189
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Applying shifts only (no LUTs)...
+    Shifts-only linearization successful!
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 204-208
 
 Example 4: Multiple Channels with Different LUTs
 =================================================
 
 Configure different LUTs for multiple channels.
 
-.. GENERATED FROM PYTHON SOURCE LINES 189-228
+.. GENERATED FROM PYTHON SOURCE LINES 208-247
 
 .. code-block:: Python
 
@@ -284,14 +382,29 @@ Configure different LUTs for multiple channels.
         print("Multi-channel linearization failed!")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 229-233
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Configuring multiple channels with different LUTs...
+      Configured 16 channels with individual LUTs
+    Multi-channel linearization successful!
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 248-252
 
 Example 5: Performance Comparison
 ==================================
 
 Compare performance of different linearization approaches.
 
-.. GENERATED FROM PYTHON SOURCE LINES 233-271
+.. GENERATED FROM PYTHON SOURCE LINES 252-290
 
 .. code-block:: Python
 
@@ -334,7 +447,22 @@ Compare performance of different linearization approaches.
         print("Performance test failed!")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 272-292
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Performance test with 10k photons...
+      Processed 10000 photons in 0.00 seconds
+      Performance: 62977538 photons/second
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 291-311
 
 Summary
 =======
@@ -357,12 +485,30 @@ Channel configuration:
 For more information about TAC linearization, see the Seidel Software
 taclin algorithm documentation.
 
-.. GENERATED FROM PYTHON SOURCE LINES 292-294
+.. GENERATED FROM PYTHON SOURCE LINES 311-313
 
 .. code-block:: Python
 
 
     print("\nExample complete!")
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Example complete!
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.179 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_microtime_linearization.py:

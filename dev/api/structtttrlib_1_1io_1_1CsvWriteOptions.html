@@ -90,6 +90,11 @@ $(function() {
   <div class="headertitle"><div class="title">tttrlib::io::CsvWriteOptions Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>The options of the CSV writer: the delimiter and the quotes, the text for missing values and for numbers, which rows and columns are written, and the threads.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="io__csv__writer_8h_source.html">io_csv_writer.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
@@ -102,13 +107,12 @@ Public Types</h2></td></tr>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a463e88fc1be988edf5d1682cf9ba77aa" id="r_a463e88fc1be988edf5d1682cf9ba77aa"><td class="memItemLeft" align="right" valign="top"><a id="a463e88fc1be988edf5d1682cf9ba77aa" name="a463e88fc1be988edf5d1682cf9ba77aa"></a>
 char&#160;</td><td class="memItemRight" valign="bottom"><b>delimiter</b> = ','</td></tr>
-<tr class="memitem:ad35cf4755dad8d4dee5df0bb5b014362" id="r_ad35cf4755dad8d4dee5df0bb5b014362"><td class="memItemLeft" align="right" valign="top"><a id="ad35cf4755dad8d4dee5df0bb5b014362" name="ad35cf4755dad8d4dee5df0bb5b014362"></a>
-char&#160;</td><td class="memItemRight" valign="bottom"><b>quote</b> = '&quot;'</td></tr>
+<tr class="memdesc:a463e88fc1be988edf5d1682cf9ba77aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">The character written between two values of a row. Default: ','. <br /></td></tr>
+<tr class="memitem:ad35cf4755dad8d4dee5df0bb5b014362" id="r_ad35cf4755dad8d4dee5df0bb5b014362"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad35cf4755dad8d4dee5df0bb5b014362">quote</a> = '&quot;'</td></tr>
 <tr class="memitem:acf434e0b1f528f70c58fa622f44d1893" id="r_acf434e0b1f528f70c58fa622f44d1893"><td class="memItemLeft" align="right" valign="top"><a id="acf434e0b1f528f70c58fa622f44d1893" name="acf434e0b1f528f70c58fa622f44d1893"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_header</b> = true</td></tr>
-<tr class="memdesc:acf434e0b1f528f70c58fa622f44d1893"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the column names as the first row. <br /></td></tr>
-<tr class="memitem:a203beed55eaaf6df68bac39167dbe786" id="r_a203beed55eaaf6df68bac39167dbe786"><td class="memItemLeft" align="right" valign="top"><a id="a203beed55eaaf6df68bac39167dbe786" name="a203beed55eaaf6df68bac39167dbe786"></a>
-<a class="el" href="io__csv__writer_8h.html#ae614e9fa9291ef74bf4cba1d9b8a76ee">CsvQuoting</a>&#160;</td><td class="memItemRight" valign="bottom"><b>quoting</b> = <a class="el" href="io__csv__writer_8h.html#ae614e9fa9291ef74bf4cba1d9b8a76eeab288888cef12f86d1cf54c61df6c59af">CsvQuoting::Needed</a></td></tr>
+<tr class="memdesc:acf434e0b1f528f70c58fa622f44d1893"><td class="mdescLeft">&#160;</td><td class="mdescRight">If true, the names of the columns are written as the first row. Default: true. <br /></td></tr>
+<tr class="memitem:a203beed55eaaf6df68bac39167dbe786" id="r_a203beed55eaaf6df68bac39167dbe786"><td class="memItemLeft" align="right" valign="top"><a class="el" href="io__csv__writer_8h.html#ae614e9fa9291ef74bf4cba1d9b8a76ee">CsvQuoting</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a203beed55eaaf6df68bac39167dbe786">quoting</a> = <a class="el" href="io__csv__writer_8h.html#ae614e9fa9291ef74bf4cba1d9b8a76eeab288888cef12f86d1cf54c61df6c59af">CsvQuoting::Needed</a></td></tr>
 <tr class="memitem:a39023aa58755bbde8db4317f0c8cf00d" id="r_a39023aa58755bbde8db4317f0c8cf00d"><td class="memItemLeft" align="right" valign="top"><a id="a39023aa58755bbde8db4317f0c8cf00d" name="a39023aa58755bbde8db4317f0c8cf00d"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>eol</b> = &quot;\n&quot;</td></tr>
 <tr class="memdesc:a39023aa58755bbde8db4317f0c8cf00d"><td class="mdescLeft">&#160;</td><td class="mdescRight">"\n", or "\r\n" for the strict RFC 4180 reading. Both read back. <br /></td></tr>
@@ -121,21 +125,22 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>eol</b> = &quo
 <tr class="memdesc:ae319ecb2d0a0440d5f16d0c94668323c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The character a metadata line begins with.  <br /></td></tr>
 <tr class="memitem:a9c694db82db7a1dea8e459221fdfb35b" id="r_a9c694db82db7a1dea8e459221fdfb35b"><td class="memItemLeft" align="right" valign="top"><a id="a9c694db82db7a1dea8e459221fdfb35b" name="a9c694db82db7a1dea8e459221fdfb35b"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>true_string</b> = &quot;true&quot;</td></tr>
+<tr class="memdesc:a9c694db82db7a1dea8e459221fdfb35b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The text written for true in a column of booleans. Default: "true". <br /></td></tr>
 <tr class="memitem:abb84362e0f32b07f5fa028196b14b13a" id="r_abb84362e0f32b07f5fa028196b14b13a"><td class="memItemLeft" align="right" valign="top"><a id="abb84362e0f32b07f5fa028196b14b13a" name="abb84362e0f32b07f5fa028196b14b13a"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>false_string</b> = &quot;false&quot;</td></tr>
+<tr class="memdesc:abb84362e0f32b07f5fa028196b14b13a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The text written for false in a column of booleans. Default: "false". <br /></td></tr>
 <tr class="memitem:a5226af8bb24e90e3a2e41d7ce99378eb" id="r_a5226af8bb24e90e3a2e41d7ce99378eb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5226af8bb24e90e3a2e41d7ce99378eb">float_precision</a> = 0</td></tr>
 <tr class="memitem:a489cd88b77d8d742d69e1fad9c4aa14f" id="r_a489cd88b77d8d742d69e1fad9c4aa14f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a489cd88b77d8d742d69e1fad9c4aa14f">float_decimals</a> = -1</td></tr>
 <tr class="memitem:ad4c0b5e2f0deaf15788584e13c0ef438" id="r_ad4c0b5e2f0deaf15788584e13c0ef438"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4c0b5e2f0deaf15788584e13c0ef438">keep_decimal_point</a> = false</td></tr>
 <tr class="memitem:ad492c11854cae875aec182d6554646f4" id="r_ad492c11854cae875aec182d6554646f4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad492c11854cae875aec182d6554646f4">selected_only</a> = true</td></tr>
 <tr class="memitem:a563b30fe4247bcef217e4961254c4055" id="r_a563b30fe4247bcef217e4961254c4055"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a563b30fe4247bcef217e4961254c4055">columns</a> = {}</td></tr>
-<tr class="memitem:ae0fbd3edda567277642347d3ec51c491" id="r_ae0fbd3edda567277642347d3ec51c491"><td class="memItemLeft" align="right" valign="top"><a id="ae0fbd3edda567277642347d3ec51c491" name="ae0fbd3edda567277642347d3ec51c491"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>threads</b> = 0</td></tr>
-<tr class="memdesc:ae0fbd3edda567277642347d3ec51c491"><td class="mdescLeft">&#160;</td><td class="mdescRight">0 to decide, 1 to force serial, or an explicit count. <br /></td></tr>
-<tr class="memitem:a97f36415280bf42e31505f5264fc9882" id="r_a97f36415280bf42e31505f5264fc9882"><td class="memItemLeft" align="right" valign="top"><a id="a97f36415280bf42e31505f5264fc9882" name="a97f36415280bf42e31505f5264fc9882"></a>
-std::size_t&#160;</td><td class="memItemRight" valign="bottom"><b>block_rows</b> = 16384</td></tr>
-<tr class="memdesc:a97f36415280bf42e31505f5264fc9882"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rows per parallel block. Also the flush granularity. <br /></td></tr>
+<tr class="memitem:ae0fbd3edda567277642347d3ec51c491" id="r_ae0fbd3edda567277642347d3ec51c491"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0fbd3edda567277642347d3ec51c491">threads</a> = 0</td></tr>
+<tr class="memitem:a97f36415280bf42e31505f5264fc9882" id="r_a97f36415280bf42e31505f5264fc9882"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97f36415280bf42e31505f5264fc9882">block_rows</a> = 16384</td></tr>
 </table>
-<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>The options of the CSV writer: the delimiter and the quotes, the text for missing values and for numbers, which rows and columns are written, and the threads. </p>
+<p>Make one with CsvWriteOptions(), set the fields that differ from the defaults and give it to write_csv(filename, store, options) or write_csv_string(store, options). In Python write_csv(filename, store, delimiter=",", ...) takes the settings as keyword arguments and makes the options itself; there has_header is <span class="tt">header</span>, null_string is <span class="tt">na_rep</span> and nan_string is <span class="tt">nan_rep</span>. </p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
 <a id="aec79137efb13044e054ad474a4d8d531" name="aec79137efb13044e054ad474a4d8d531"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aec79137efb13044e054ad474a4d8d531">&#9670;&#160;</a></span>Metadata</h2>
 
@@ -161,6 +166,21 @@ std::size_t&#160;</td><td class="memItemRight" valign="bottom"><b>block_rows</b>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a97f36415280bf42e31505f5264fc9882" name="a97f36415280bf42e31505f5264fc9882"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97f36415280bf42e31505f5264fc9882">&#9670;&#160;</a></span>block_rows</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t tttrlib::io::CsvWriteOptions::block_rows = 16384</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Number of rows that one thread formats as a block (rows). Blocks are written to the file in order. Default: 16384. </p>
+
+</div>
+</div>
 <a id="a563b30fe4247bcef217e4961254c4055" name="a563b30fe4247bcef217e4961254c4055"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a563b30fe4247bcef217e4961254c4055">&#9670;&#160;</a></span>columns</h2>
 
@@ -172,7 +192,7 @@ std::size_t&#160;</td><td class="memItemRight" valign="bottom"><b>block_rows</b>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Which columns, by name and in this order. Empty for all of them, in store order. A name that is not a column is an error, not a skip. </p>
+<p>Which columns are written, by name and in this order. Empty: all columns, in the order of the store. A name that is not a column is an error, not a skip. Default: empty. </p>
 
 </div>
 </div>
@@ -299,6 +319,36 @@ std::size_t&#160;</td><td class="memItemRight" valign="bottom"><b>block_rows</b>
 
 </div>
 </div>
+<a id="ad35cf4755dad8d4dee5df0bb5b014362" name="ad35cf4755dad8d4dee5df0bb5b014362"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad35cf4755dad8d4dee5df0bb5b014362">&#9670;&#160;</a></span>quote</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char tttrlib::io::CsvWriteOptions::quote = '&quot;'</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The character that encloses a quoted value; a quote inside the value is written twice. Default: '"'. </p>
+
+</div>
+</div>
+<a id="a203beed55eaaf6df68bac39167dbe786" name="a203beed55eaaf6df68bac39167dbe786"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a203beed55eaaf6df68bac39167dbe786">&#9670;&#160;</a></span>quoting</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="io__csv__writer_8h.html#ae614e9fa9291ef74bf4cba1d9b8a76ee">CsvQuoting</a> tttrlib::io::CsvWriteOptions::quoting = <a class="el" href="io__csv__writer_8h.html#ae614e9fa9291ef74bf4cba1d9b8a76eeab288888cef12f86d1cf54c61df6c59af">CsvQuoting::Needed</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Which values are written inside quotes. <a class="el" href="io__csv__writer_8h.html#ae614e9fa9291ef74bf4cba1d9b8a76eeab288888cef12f86d1cf54c61df6c59af" title="only values holding a delimiter, a quote, or a newline">CsvQuoting::Needed</a>: only values that hold the delimiter, the quote or a line end. <a class="el" href="io__csv__writer_8h.html#ae614e9fa9291ef74bf4cba1d9b8a76eeab1c94ca2fbc3e78fc30069c8d0f01680" title="every value, including numbers">CsvQuoting::All</a>: every value, numbers too. <a class="el" href="io__csv__writer_8h.html#ae614e9fa9291ef74bf4cba1d9b8a76eea6e7b34fa59e1bd229b207892956dc41c" title="fails rather than write a value that needs quoting">CsvQuoting::Never</a>: none, and the write fails when a value needs quotes. In Python the values are CsvQuoting_Needed, CsvQuoting_All and CsvQuoting_Never. Default: Needed. </p>
+
+</div>
+</div>
 <a id="ad492c11854cae875aec182d6554646f4" name="ad492c11854cae875aec182d6554646f4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad492c11854cae875aec182d6554646f4">&#9670;&#160;</a></span>selected_only</h2>
 
@@ -310,7 +360,22 @@ std::size_t&#160;</td><td class="memItemRight" valign="bottom"><b>block_rows</b>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Write only the selected rows, when the store is gated. False writes the whole table and ignores the selection. </p>
+<p>If true and the store has a row selection, only the selected rows are written. If false, the whole table is written and the selection is ignored. Default: true. </p>
+
+</div>
+</div>
+<a id="ae0fbd3edda567277642347d3ec51c491" name="ae0fbd3edda567277642347d3ec51c491"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0fbd3edda567277642347d3ec51c491">&#9670;&#160;</a></span>threads</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::io::CsvWriteOptions::threads = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Number of threads that format the rows. 0: as many as the computer has cores; 1 or a negative number: one thread; a larger number: that many. Default: 0. </p>
 
 </div>
 </div>

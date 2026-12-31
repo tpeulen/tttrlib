@@ -46,6 +46,12 @@ The workflow:
     import tttrlib
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 26-29
 
 Load CLSM TTTR Dataset
@@ -80,6 +86,19 @@ Resolve path to sample data
         has_real_data = True
 
     print(f"Input image resolution: {nx} x {ny}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Loading CLSM dataset: beads.ptu
+    Input image resolution: 512 x 512
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 55-57
@@ -124,6 +143,21 @@ Compute RGC Spatial Prior & Perform Photon Reassignment
         img_sr = rgc_map
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Computing RGC spatial prior map...
+    Reassigning photon stream...
+    Reassigned 1,892,834 photons in 14.24 s
+    Photon Conservation ($N_{in} == N_{out}$): True (1,892,834 photons)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 90-92
 
 Visual Inspection: Side-by-Side Comparison
@@ -155,6 +189,28 @@ Visual Inspection: Side-by-Side Comparison
     fig.savefig(output_png, dpi=150)
     print(f"Saved visual comparison figure to {output_png}")
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_clsm_superres_esrrf_001.png
+   :alt: Diffraction-Limited CLSM (512x512), RGC Spatial Prior (2048x2048), eSRRF Reassigned CLSM (2048x2048)
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_clsm_superres_esrrf_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Saved visual comparison figure to clsm_superres_esrrf.png
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 29.565 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_clsm_superres_esrrf.py:

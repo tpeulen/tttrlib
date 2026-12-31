@@ -92,15 +92,15 @@ Directories</h2></td></tr>
 <tr class="memitem:include" id="r_include"><td class="memItemLeft" align="right" valign="top"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_0aecb32909194cb623e043eba0dbaa4d.html">include</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md197"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md202"></a>
 `spectroscopy/pda` — Photon Distribution Analysis (PDA)</h1>
 <p>PDA algorithms for modeling photon count distributions and single-molecule FRET efficiency histograms.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md198"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md203"></a>
 Contents</h1>
 <ul>
 <li><b><span class="tt"><a class="el" href="Pda_8h_source.html">Pda.h</a></span> / <span class="tt">Pda.cpp</span></b>: Core PDA histogram generation and model calculation.</li>
 <li><b><span class="tt"><a class="el" href="PdaBurstLikelihood_8h_source.html">PdaBurstLikelihood.h</a></span> / <span class="tt">PdaBurstLikelihood.cpp</span></b>: K-channel burst-wise photon-partition maximum likelihood — the C++ hot path that the three-colour PDA (<span class="tt">chisurf pda3c</span>) likelihood already delegates to.</li>
-<li><b><span class="tt"><a class="el" href="PdaCallback_8h_source.html">PdaCallback.h</a></span> / <span class="tt">PdaCallback.cpp</span></b>: the callback a caller supplies to map a photon-count pair to the quantity a histogram is built over (the default is the proximity ratio), so a model is not baked into the kernel.</li>
+<li><b><span class="tt"><a class="el" href="PdaCallback_8h_source.html">PdaCallback.h</a></span> / <span class="tt">PdaCallback.cpp</span></b>: the callback a caller supplies to map a photon-count pair to the quantity a histogram is built over (the default is the ratio ch1 / ch2), so a model is not baked into the kernel.</li>
 <li><b><span class="tt"><a class="el" href="Pda3cCore_8h.html" title="Three-colour PDA compute core: Gauss-Hermite quadrature and transfer matrix.">Pda3cCore.h</a></span> / <span class="tt">Pda3cCore.cpp</span></b>: Three-colour PDA forward-model primitives:<ul>
 <li><span class="tt">gauss_hermite_grid</span> — tensor Gauss-Hermite quadrature grid for a trivariate Gaussian species.</li>
 <li><span class="tt">transfer_matrix_3c</span> — cascading FRET transfer matrix from inter-dye distances.</li>
@@ -108,7 +108,7 @@ Contents</h1>
 </ul>
 </li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md199"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md204"></a>
 Pda3cCore validation</h1>
 <p>Each kernel is measured against what defines it, not against another implementation of it (<span class="tt">test/python/pda/test_pda3c_core.py</span>, <span class="tt">test_ab_pda_reference.py</span>):</p>
 <table class="markdownTable">
@@ -139,7 +139,7 @@ Pda3cCore validation</h1>
 <p><b>The earlier "C++ is slower" note was a benchmark artifact:</b> calling a single-node <span class="tt">transfer_matrix_3c</span> from a Python loop pays SWIG dispatch per node and the per-node heap allocations dominate. The fix is to batch — process the entire quadrature grid in one C++ call. Then C++ wins, as it should. </p>
 </blockquote>
 <p>The remaining PDA3c hotspot (the burst likelihood over thousands of bursts) was already C++ in tttrlib (<span class="tt"><a class="el" href="classPdaBurstLikelihood.html" title="Burst-wise photon-partition likelihood for K-channel PDA.">PdaBurstLikelihood</a></span>).</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md200"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md205"></a>
 Dependencies</h1>
 <ul>
 <li><span class="tt">core</span>, <span class="tt">math</span>, <span class="tt">util</span>; <span class="tt">pocketfft</span> for the FFT-based bits. </li>

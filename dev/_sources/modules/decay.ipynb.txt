@@ -350,18 +350,9 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "Machine precision — which took a correction rather than a tolerance.\n",
-    "\n",
-    "The recursion applies the trapezoid rule to the convolution integral, and the\n",
-    "kernel that leaves is `exp(-k L)` at every lag except `L = 0`, where it leaves\n",
-    "one half. Halving one sample is subtracting half a delta, and a delta has a flat\n",
-    "spectrum, so the entire difference is a constant `1/2` subtracted from the\n",
-    "periodic spectrum.\n",
-    "\n",
-    "Skip it and the two differ by `(1 + exp(-k)) / 2` — a factor that depends on the\n",
-    "**rate**, so it does not divide out of a rate spectrum but reweights it. In a\n",
-    "model built to measure the relative weights of a FRET-rate distribution, that is\n",
-    "an error in the answer, not in the last digit."
+    "Machine precision: both methods use the same kernel. The response is a histogram,\n",
+    "so its light is spread evenly over each channel, and the decay is collected over\n",
+    "each channel. The integral over both gives the kernel, for every lifetime."
    ]
   },
   {
@@ -395,11 +386,10 @@
     "its worst where a rate-spectrum model would most want it.\n",
     "\n",
     "**Use the recursion.** It is the default, so that is also the \"do nothing\"\n",
-    "answer. Reach for the spectral path for the three things the recursion cannot\n",
-    "do: an arbitrary measured pattern (an autofluorescence reference is not a sum of\n",
-    "exponentials), an independent cross-check, and a response broad enough to wrap\n",
-    "around the period — the recursion starts at bin 0 as though nothing preceded it,\n",
-    "so it cannot see the wrapped part."
+    "answer. Reach for the spectral path for the two things the recursion cannot do:\n",
+    "an arbitrary measured pattern (an autofluorescence reference is not a sum of\n",
+    "exponentials) and an independent cross-check. The two also agree for a response\n",
+    "so broad that it wraps around the period."
    ]
   },
   {

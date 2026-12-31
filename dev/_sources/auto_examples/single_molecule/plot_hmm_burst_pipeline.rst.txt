@@ -71,6 +71,12 @@ The pipeline::
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 51-57
 
 1. Simulate diffusing molecules
@@ -115,6 +121,18 @@ in *both* channels, which is the coupling the fit later exploits.
     print(f"simulated {engine.n_photons()} photons over {engine.current_window()} windows")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    simulated 200001 photons over 2761266 windows
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 88-93
 
 2. Into a TTTR
@@ -141,6 +159,12 @@ below this point knows the data were simulated.
     header.set_macro_time_resolution(integrator.dt)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 107-109
 
 3. Burst search
@@ -156,6 +180,18 @@ below this point knows the data were simulated.
     bf.find_bursts()
     bursts = np.asarray(bf.get_bursts()).reshape(-1, 2)
     print(f"burst search found {len(bursts)} bursts")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    burst search found 583 bursts
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 117-124
@@ -180,6 +216,18 @@ discriminator of the two.
           f"({sizes[keep].min()}-{sizes[keep].max()} photons)")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    selection kept 317 of 583 bursts (60-255 photons)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 132-134
 
 5. The burst-wise view — one peak where three states are
@@ -194,6 +242,18 @@ discriminator of the two.
     E_burst = np.array([acceptor[s:e + 1].mean() for s, e in selected])
     print(f"burst-wise E: mean {E_burst.mean():.3f}, sd {E_burst.std():.3f}   "
           f"(three states at {E_STATES})")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    burst-wise E: mean 0.489, sd 0.103   (three states at (0.25, 0.5, 0.75))
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 141-145
@@ -236,6 +296,19 @@ carries its micro-time as well as its channel.
     print(f"HMM states: E = {E_fit.round(3)}   truth {E_STATES}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    HMM sees 34683 photons in 317 bursts, 128 symbols
+    HMM states: E = [0.267 0.458 0.722]   truth (0.25, 0.5, 0.75)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 174-176
 
 Plot
@@ -275,6 +348,17 @@ Plot
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_burst_pipeline_001.png
+   :alt: Burst-wise: one peak dashed: the three true states, Photon-wise: three states recovered same bursts, same photons
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_burst_pipeline_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 206-218
 
 What this shows
@@ -289,6 +373,11 @@ into the three states that generated them. That is the case photon-by-photon
 HMM exists for, and it is why the pipeline matters: the burst search and
 selection above are not preprocessing to be skipped, they are what decides
 which photons the model is allowed to explain.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.896 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_hmm_burst_pipeline.py:

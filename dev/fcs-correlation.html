@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'fcs-correlation';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -83,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -606,7 +607,9 @@
 \[G(\tau) = \frac{\langle I_1(t)\, I_2(t + \tau) \rangle}
                {\langle I_1 \rangle \langle I_2 \rangle},\]</div>
 <p>directly from the arrival times, from nanoseconds to minutes. Without correlation
-<span class="math notranslate nohighlight">\(G = 1\)</span>. The theory and references are in <a class="reference internal" href="modules/correlation.html"><span class="doc">Correlators</span></a>.</p>
+<span class="math notranslate nohighlight">\(G = 1\)</span>. The sums and the normalisation of each method are in
+<a class="reference internal" href="#fcs-what-is-computed"><span class="std std-ref">What is computed</span></a>; the use of correlation functions is in
+<a class="reference internal" href="modules/correlation.html"><span class="doc">Correlators</span></a>.</p>
 <section id="a-correlation-curve">
 <h2>A correlation curve<a class="headerlink" href="#a-correlation-curve" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -615,7 +618,7 @@
 <span class="n">data</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">TTTR</span><span class="p">(</span><span class="s2">"m000.spc"</span><span class="p">)</span>
 <span class="n">correlator</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">Correlator</span><span class="p">(</span>
     <span class="n">tttr</span><span class="o">=</span><span class="n">data</span><span class="p">,</span>
-    <span class="n">channels</span><span class="o">=</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">8</span><span class="p">]),</span>           <span class="c1"># green parallel with green perpendicular</span>
+    <span class="n">channels</span><span class="o">=</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">8</span><span class="p">]),</span>           <span class="c1"># green VV with green VH</span>
     <span class="n">n_bins</span><span class="o">=</span><span class="mi">17</span><span class="p">,</span> <span class="n">n_casc</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">lag</span> <span class="o">=</span> <span class="n">correlator</span><span class="o">.</span><span class="n">x_axis</span>            <span class="c1"># seconds</span>
@@ -627,8 +630,8 @@ splitter are better for short lag times: a single detector is dead for some time
 each photon and also produces afterpulses.</p>
 <p><code class="docutils literal notranslate"><span class="pre">n_bins</span></code> lag times lie between two steps, then the spacing doubles, <code class="docutils literal notranslate"><span class="pre">n_casc</span></code> times.
 More cascades reach longer lag times.</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id3">
-<caption><span class="caption-text">Methods (<code class="docutils literal notranslate"><span class="pre">method=&quot;...&quot;</span></code>)</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id7">
+<caption><span class="caption-text">Methods (<code class="docutils literal notranslate"><span class="pre">method=&quot;...&quot;</span></code>)</span><a class="headerlink" href="#id7" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 18.0%" />
 <col style="width: 82.0%" />
@@ -647,17 +650,115 @@ More cascades reach longer lag times.</p>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">laurence</span></code></p></td>
 <td><p>Counts photon pairs in every bin; for a lag axis of your own
-(<code class="docutils literal notranslate"><span class="pre">correlator.set_x_axis</span></code>, in clock ticks)</p></td>
+(<code class="docutils literal notranslate"><span class="pre">correlator.set_x_axis([1,</span> <span class="pre">2,</span> <span class="pre">5,</span> <span class="pre">10])</span></code>, in clock ticks). Bin k holds the
+lags from entry k up to the next entry; the last entry closes the last bin</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+</section>
+<section id="what-is-computed">
+<span id="fcs-what-is-computed"></span><h2>What is computed<a class="headerlink" href="#what-is-computed" title="Link to this heading">#</a></h2>
+<p>All methods work on two lists of photons. Stream 1 has the times <span class="math notranslate nohighlight">\(t_i\)</span> and the
+weights <span class="math notranslate nohighlight">\(w_i\)</span>, stream 2 the times <span class="math notranslate nohighlight">\(u_j\)</span> and the weights <span class="math notranslate nohighlight">\(v_j\)</span>. Times are
+whole numbers of clock ticks. With <code class="docutils literal notranslate"><span class="pre">tttr=</span></code> and <code class="docutils literal notranslate"><span class="pre">channels=</span></code> the times are the macro
+times of the two channel lists and every weight is 1. One tick is then the macro-time
+resolution <span class="math notranslate nohighlight">\(\delta\)</span> (s), and <code class="docutils literal notranslate"><span class="pre">x_axis</span></code> is the lag in ticks times <span class="math notranslate nohighlight">\(\delta\)</span>.
+With <code class="docutils literal notranslate"><span class="pre">set_events</span></code> the <code class="docutils literal notranslate"><span class="pre">x_axis</span></code> stays in ticks.</p>
+<p>Every method sums the products <span class="math notranslate nohighlight">\(w_i v_j\)</span> of the photon pairs of a lag bin
+<span class="math notranslate nohighlight">\(k\)</span>. This sum is <span class="math notranslate nohighlight">\(C_k\)</span> (<code class="docutils literal notranslate"><span class="pre">get_corr()</span></code>). Divided by the sum expected without
+correlation it is <span class="math notranslate nohighlight">\(G_k\)</span> (<code class="docutils literal notranslate"><span class="pre">correlation</span></code>). Below, a square bracket is 1 when its
+condition holds and 0 otherwise, and <span class="math notranslate nohighlight">\(\lfloor\,\rfloor\)</span> rounds down.</p>
+<section id="wahl">
+<h3><code class="docutils literal notranslate"><span class="pre">wahl</span></code><a class="headerlink" href="#wahl" title="Link to this heading">#</a></h3>
+<p>The multiple-tau algorithm of Wahl et al. <span class="bibtex-citation" id="id1">[<a class="reference internal" href="zreferences.html#id60" title="Michael Wahl, Ingo Gregor, Matthias Patting, and Jörg Enderlein. Fast calculation of fluorescence correlation data with asynchronous time-correlated single-photon counting. Optics express, 11(26):3583–3591, 2003.">WGPE03</a>]</span> (<a class="extlink-doi reference external" href="https://doi.org/10.1364/OE.11.003583">doi:10.1364/OE.11.003583</a>).
+The lag axis has the entry 0 and then <code class="docutils literal notranslate"><span class="pre">n_casc</span></code> cascades of <code class="docutils literal notranslate"><span class="pre">n_bins</span></code> bins. Bin
+<span class="math notranslate nohighlight">\(k = c\,n_\mathrm{bins} + m\)</span> is bin <span class="math notranslate nohighlight">\(m = 1 \ldots n_\mathrm{bins}\)</span> of cascade
+<span class="math notranslate nohighlight">\(c = 0 \ldots n_\mathrm{casc} - 1\)</span>. In cascade <span class="math notranslate nohighlight">\(c\)</span> every time is divided by
+<span class="math notranslate nohighlight">\(2^c\)</span> and rounded down. Photons that then have the same time become one photon
+with the sum of their weights. The lag of the bin (ticks) and its sum are</p>
+<div class="math notranslate nohighlight">
+\[x_k = 2^c\,(o_c + m), \qquad o_0 = 0, \quad
+o_c = \left\lfloor \frac{o_{c-1} + n_\mathrm{bins}}{2} \right\rfloor ,\]</div>
+<div class="math notranslate nohighlight">
+\[C_k = \sum_{i,j} w_i\, v_j
+      \left[ \left\lfloor \frac{u_j}{2^c} \right\rfloor
+           - \left\lfloor \frac{t_i}{2^c} \right\rfloor = o_c + m \right] .\]</div>
+<p>A bin of cascade <span class="math notranslate nohighlight">\(c\)</span> is <span class="math notranslate nohighlight">\(2^c\)</span> ticks wide and <span class="math notranslate nohighlight">\(x_k\)</span> is its centre: the
+bin takes the lags between <span class="math notranslate nohighlight">\(x_k - 2^c\)</span> and <span class="math notranslate nohighlight">\(x_k + 2^c\)</span>, the lags near
+<span class="math notranslate nohighlight">\(x_k\)</span> with the largest share. The axis is not the running sum of the bin widths.
+For <code class="docutils literal notranslate"><span class="pre">n_bins=17</span></code> the second cascade is 18, 20, …, 50 ticks and the third 52, 56, …,
+116 ticks. The last lag is close to <span class="math notranslate nohighlight">\(n_\mathrm{bins}\, 2^{n_\mathrm{casc}}\)</span> ticks.
+The curve is</p>
+<div class="math notranslate nohighlight">
+\[G_k = \frac{C_k}{2^c \; \dfrac{W_1}{T_1} \; \dfrac{W_2}{T_2} \; (T - x_k)},
+\qquad W_1 = \sum_i w_i, \quad W_2 = \sum_j v_j .\]</div>
+<p><span class="math notranslate nohighlight">\(T_1\)</span> is the time from the first to the last photon of stream 1 (ticks), <span class="math notranslate nohighlight">\(T_2\)</span>
+that of stream 2, and <span class="math notranslate nohighlight">\(T\)</span> the longer of the two. <span class="math notranslate nohighlight">\(W_1 / T_1\)</span> is the mean count
+rate of stream 1 (per tick), <span class="math notranslate nohighlight">\(2^c\)</span> the width of the bin (ticks) and
+<span class="math notranslate nohighlight">\(T - x_k\)</span> the time in which a pair with this lag can occur (ticks). The entry for
+the lag 0 is 0.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">macro_times</span><span class="p">[</span><span class="n">data</span><span class="o">.</span><span class="n">get_selection_by_channel</span><span class="p">([</span><span class="mi">0</span><span class="p">])]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">macro_times</span><span class="p">[</span><span class="n">data</span><span class="o">.</span><span class="n">get_selection_by_channel</span><span class="p">([</span><span class="mi">8</span><span class="p">])]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">17</span> <span class="o">*</span> <span class="mi">25</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>                       <span class="c1"># all bins but the lag 0</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">lag</span><span class="p">)[</span><span class="n">k</span><span class="p">]</span> <span class="o">/</span> <span class="n">data</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">macro_time_resolution</span>      <span class="c1"># ticks</span>
+<span class="n">T1</span><span class="p">,</span> <span class="n">T2</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">u</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">expected</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">**</span> <span class="p">((</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">17</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">/</span> <span class="n">T1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">/</span> <span class="n">T2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">T1</span><span class="p">,</span> <span class="n">T2</span><span class="p">)</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span>
+<span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">correlator</span><span class="o">.</span><span class="n">get_corr</span><span class="p">())[</span><span class="n">k</span><span class="p">]</span> <span class="o">/</span> <span class="n">expected</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">g</span><span class="p">)[</span><span class="n">k</span><span class="p">]))</span>   <span class="c1"># True</span>
+</pre></div>
+</div>
+</section>
+<section id="felekyan">
+<h3><code class="docutils literal notranslate"><span class="pre">felekyan</span></code><a class="headerlink" href="#felekyan" title="Link to this heading">#</a></h3>
+<p>The algorithm of Felekyan et al. <span class="bibtex-citation" id="id2">[<a class="reference internal" href="zreferences.html#id64" title="Suren Felekyan, Ralf Kühnemuth, Volodymyr Kudryavtsev, Carl Sandhagen, Wolfgang Becker, and Claus AM Seidel. Full correlation from picoseconds to seconds by time-resolved and time-correlated single photon detection. Review of scientific instruments, 76(8):083104, 2005.">FKuhnemuthK+05</a>]</span> (<a class="extlink-doi reference external" href="https://doi.org/10.1063/1.1946088">doi:10.1063/1.1946088</a>). The
+sums and the division are those of <code class="docutils literal notranslate"><span class="pre">wahl</span></code>; the bins differ. The first
+<span class="math notranslate nohighlight">\(2\,n_\mathrm{bins}\)</span> lags are 1, 2, …, <span class="math notranslate nohighlight">\(2\,n_\mathrm{bins}\)</span> ticks, each one
+tick wide. From block <span class="math notranslate nohighlight">\(b = 2\)</span> on (bins <span class="math notranslate nohighlight">\(b\,n_\mathrm{bins} + m\)</span>) a bin is
+<span class="math notranslate nohighlight">\(2^{b-1}\)</span> ticks wide:</p>
+<div class="math notranslate nohighlight">
+\[x_k = 2^{b-1}\,(n_\mathrm{bins} + m), \qquad
+C_k = \sum_{i,j} w_i\, v_j
+      \left[ \left\lfloor \frac{u_j}{2^{b-1}} \right\rfloor
+           - \left\lfloor \frac{t_i}{2^{b-1}} \right\rfloor = n_\mathrm{bins} + m \right] .\]</div>
+<p>In <span class="math notranslate nohighlight">\(G_k\)</span> the width <span class="math notranslate nohighlight">\(2^{b-1}\)</span> takes the place of <span class="math notranslate nohighlight">\(2^c\)</span>. The axis ends at
+<span class="math notranslate nohighlight">\(n_\mathrm{bins}\, 2^{n_\mathrm{casc} - 1}\)</span> ticks, about half of the <code class="docutils literal notranslate"><span class="pre">wahl</span></code> axis.
+The entry for the lag 0 is filled. In an autocorrelation it holds every photon paired
+with itself, so leave it out of a fit.</p>
+</section>
+<section id="laurence">
+<h3><code class="docutils literal notranslate"><span class="pre">laurence</span></code><a class="headerlink" href="#laurence" title="Link to this heading">#</a></h3>
+<p>The pair counting of Laurence et al. <span class="bibtex-citation" id="id3">[<a class="reference internal" href="zreferences.html#id62" title="Ted A. Laurence, Samantha Fore, and Thomas Huser. Fast, flexible algorithm for calculating photon correlations. Optics Letters, 31(6):829–831, 2006. doi:10.1364/OL.31.000829.">LFH06</a>]</span>. The times are not rounded.
+Bin <span class="math notranslate nohighlight">\(k\)</span> holds the pairs with a lag from <span class="math notranslate nohighlight">\(x_k\)</span> up to, but not including,
+<span class="math notranslate nohighlight">\(x_{k+1}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[C_k = \sum_{i,j} w_i\, v_j \left[ x_k \le u_j - t_i &lt; x_{k+1} \right] ,
+\qquad
+G_k = \frac{C_k \, (S - \tau_k)}{n_k \; W_1(\tau_k) \; W_2(\tau_k)} .\]</div>
+<p><span class="math notranslate nohighlight">\(S\)</span> is the time from the first photon of stream 1 to the last photon of stream 2
+(ticks). <span class="math notranslate nohighlight">\(n_k = \min(x_{k+1}, S + 1) - x_k\)</span> is the number of whole lags in the bin
+and <span class="math notranslate nohighlight">\(\tau_k = x_k + (n_k - 1)/2\)</span> their mean (ticks). <span class="math notranslate nohighlight">\(W_1(\tau)\)</span> is the sum of
+the weights of stream 1 up to the time <span class="math notranslate nohighlight">\(\tau\)</span> before the last photon of stream 2,
+and <span class="math notranslate nohighlight">\(W_2(\tau)\)</span> the sum of the weights of stream 2 from the time <span class="math notranslate nohighlight">\(\tau\)</span> after
+the first photon of stream 1. So only photons that can have a partner at this lag count.
+This is the symmetric normalisation of Schätzel et al. <span class="bibtex-citation" id="id4">[<a class="reference internal" href="zreferences.html#id63" title="Klaus Schätzel, Martin Drewel, and Sven Stimac. Photon correlation measurements at large lag times: improving statistical accuracy. Journal of Modern Optics, 35(4):711–718, 1988. doi:10.1080/09500348814550731.">SchatzelDS88</a>]</span> for
+lags that are not short against the measurement. Laurence et al. write it for photon
+pairs; the code adds the weights and the number of lags <span class="math notranslate nohighlight">\(n_k\)</span> in the bin, and takes
+all terms at the mean lag <span class="math notranslate nohighlight">\(\tau_k\)</span>.</p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">set_x_axis</span></code> the lags <span class="math notranslate nohighlight">\(x_k\)</span> are those of <code class="docutils literal notranslate"><span class="pre">wahl</span></code>. <code class="docutils literal notranslate"><span class="pre">x_axis</span></code> holds the
+lower edge <span class="math notranslate nohighlight">\(x_k\)</span> of each bin, and the value belongs to <span class="math notranslate nohighlight">\(\tau_k\)</span>: for wide bins
+plot it there. The last entry of <code class="docutils literal notranslate"><span class="pre">correlation</span></code> is 0, because the last lag only closes
+the last bin. A bin that starts at a lag of 0 or below is 0 too.</p>
+</section>
 </section>
 <section id="lag-times-below-one-clock-tick">
 <h2>Lag times below one clock tick<a class="headerlink" href="#lag-times-below-one-clock-tick" title="Link to this heading">#</a></h2>
 <p>With <code class="docutils literal notranslate"><span class="pre">make_fine=True</span></code> the micro times are used too. The curve then starts at the
 micro-time resolution, for rotation, antibunching and fast quenching
 (<a class="reference internal" href="auto_examples/correlation/plot_full_correlation.html"><span class="doc">Full correlation</span></a>).</p>
+<p>The time of a photon is then <span class="math notranslate nohighlight">\(t = n \cdot \text{macro time} + \text{micro time}\)</span>,
+with <span class="math notranslate nohighlight">\(n\)</span> the number of micro-time channels of the file, and one tick is
+<span class="math notranslate nohighlight">\(\delta / n\)</span> (s). This is a true time when <span class="math notranslate nohighlight">\(n\)</span> micro-time channels fill one
+tick of the macro time, as they do when the macro time counts laser pulses.</p>
 </section>
 <section id="only-some-of-the-photons">
 <h2>Only some of the photons<a class="headerlink" href="#only-some-of-the-photons" title="Link to this heading">#</a></h2>
@@ -695,7 +796,7 @@ curves. The pieces also show drift, aggregates and bleaching.</p>
 </section>
 <section id="filtered-fcs">
 <h2>Filtered FCS<a class="headerlink" href="#filtered-fcs" title="Link to this heading">#</a></h2>
-<p>Two species in one sample with different decays can be correlated separately <a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. Every
+<p>Two species in one sample with different decays can be correlated separately <a class="footnote-reference brackets" href="#id6" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. Every
 photon gets a weight for each species that depends on its micro time. The filters follow
 from the decay pattern <span class="math notranslate nohighlight">\(p_{ij}\)</span> of species <span class="math notranslate nohighlight">\(i\)</span> in channel <span class="math notranslate nohighlight">\(j\)</span> and the
 total decay <span class="math notranslate nohighlight">\(I_j\)</span>:</p>
@@ -727,6 +828,12 @@ total decay <span class="math notranslate nohighlight">\(I_j\)</span>:</p>
 cross-correlation, which rises where the species interconvert. Use measured patterns of
 the pure species when you have them, one per detector. The filters are only as good as
 the patterns.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ffcs_correlation(files,</span> <span class="pre">ffcs,</span> <span class="pre">(a,</span> <span class="pre">b),</span> <span class="pre">channel_pairs=[(d1,</span> <span class="pre">d2)])</span></code> computes the
+<span class="math notranslate nohighlight">\(G_k\)</span> of <a class="reference internal" href="#fcs-what-is-computed"><span class="std std-ref">What is computed</span></a>. Stream 1 has the photons of detector <code class="docutils literal notranslate"><span class="pre">d1</span></code>
+with the weights <span class="math notranslate nohighlight">\(w_i = f_{a,\lfloor c_i / \text{binning} \rfloor}\)</span>, where
+<span class="math notranslate nohighlight">\(c_i\)</span> is the micro-time channel of the photon. Stream 2 has the photons of detector
+<code class="docutils literal notranslate"><span class="pre">d2</span></code> with the filter of species <code class="docutils literal notranslate"><span class="pre">b</span></code>. A photon beyond the last filter bin has the
+weight 0. Weights can be negative, so can <span class="math notranslate nohighlight">\(G_k\)</span>.</p>
 </section>
 <section id="lifetimes-that-change-2d-fdc">
 <h2>Lifetimes that change: 2D-FDC<a class="headerlink" href="#lifetimes-that-change-2d-fdc" title="Link to this heading">#</a></h2>
@@ -751,8 +858,8 @@ autocorrelation is afterpulsing. It is absent in the cross-correlation.</p></li>
 </ul>
 <p>Functions: <a class="reference internal" href="reference/fcs.html#api-reference-fcs"><span class="std std-ref">Correlation and fluctuations</span></a>.</p>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="id2" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<aside class="footnote brackets" id="id6" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">1</a><span class="fn-bracket">]</span></span>
 <p>S. Felekyan, S. Kalinin, H. Sanabria, A. Valeri, C. A. M. Seidel, <em>Filtered FCS:
 species auto- and cross-correlation functions highlight binding and dynamics in
 biomolecules</em>, ChemPhysChem <strong>13</strong>, 1036–1053 (2012), <a class="extlink-doi reference external" href="https://doi.org/10.1002/cphc.201100897">doi:10.1002/cphc.201100897</a>.</p>
@@ -809,6 +916,12 @@ biomolecules</em>, ChemPhysChem <strong>13</strong>, 1036–1053 (2012), <a clas
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-correlation-curve">A correlation curve</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-computed">What is computed</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wahl"><code class="docutils literal notranslate"><span class="pre">wahl</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#felekyan"><code class="docutils literal notranslate"><span class="pre">felekyan</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#laurence"><code class="docutils literal notranslate"><span class="pre">laurence</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lag-times-below-one-clock-tick">Lag times below one clock tick</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#only-some-of-the-photons">Only some of the photons</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors">Errors</a></li>
@@ -853,7 +966,7 @@ biomolecules</em>, ChemPhysChem <strong>13</strong>, 1036–1053 (2012), <a clas
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -872,6 +985,11 @@ biomolecules</em>, ChemPhysChem <strong>13</strong>, 1036–1053 (2012), <a clas
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

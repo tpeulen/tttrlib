@@ -86,6 +86,7 @@ $(function() {
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
 <a href="classtttrlib_1_1SimEngine-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">tttrlib::SimEngine Class Reference</div></div>
 </div><!--header-->
@@ -103,8 +104,8 @@ Public Member Functions</h2></td></tr>
 &#160;</td><td class="memItemRight" valign="bottom"><b>SimEngine</b> (<a class="el" href="classtttrlib_1_1SimSystem.html">SimSystem</a> sample, <a class="el" href="classtttrlib_1_1SimGrid.html">SimGrid</a> excitation, std::vector&lt; <a class="el" href="classtttrlib_1_1SimGrid.html">SimGrid</a> &gt; detection, <a class="el" href="structtttrlib_1_1SimIntegrator.html">SimIntegrator</a> <a class="el" href="#a740c2dca7f1f771f292dca25f61fa2e9">settings</a>)</td></tr>
 <tr class="memdesc:a9d09c551e782577bb34ea744b0a386dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Back-compat single-excitation-grid constructor (delegates to the vector form). <br /></td></tr>
 <tr class="memitem:a86170ca8f1a051d6075c7b4e6f1922e9" id="r_a86170ca8f1a051d6075c7b4e6f1922e9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86170ca8f1a051d6075c7b4e6f1922e9">set_dipole_tensors</a> (std::vector&lt; <a class="el" href="classtttrlib_1_1SimGrid.html">SimGrid</a> &gt; exc6, std::vector&lt; <a class="el" href="classtttrlib_1_1SimGrid.html">SimGrid</a> &gt; det6)</td></tr>
-<tr class="memitem:adc0bb20a8336ad0c98dac47936f77513" id="r_adc0bb20a8336ad0c98dac47936f77513"><td class="memItemLeft" align="right" valign="top"><a id="adc0bb20a8336ad0c98dac47936f77513" name="adc0bb20a8336ad0c98dac47936f77513"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_dipole_tensors</b> () const</td></tr>
+<tr class="memitem:adc0bb20a8336ad0c98dac47936f77513" id="r_adc0bb20a8336ad0c98dac47936f77513"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc0bb20a8336ad0c98dac47936f77513">has_dipole_tensors</a> () const</td></tr>
+<tr class="memdesc:adc0bb20a8336ad0c98dac47936f77513"><td class="mdescLeft">&#160;</td><td class="mdescRight">Says whether dipole tensors are set (set_dipole_tensors).  <br /></td></tr>
 <tr class="memitem:ae59d9b821604990567c81f8b3cbbeb6f" id="r_ae59d9b821604990567c81f8b3cbbeb6f"><td class="memItemLeft" align="right" valign="top"><a id="ae59d9b821604990567c81f8b3cbbeb6f" name="ae59d9b821604990567c81f8b3cbbeb6f"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>run</b> ()</td></tr>
 <tr class="memdesc:ae59d9b821604990567c81f8b3cbbeb6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance the simulation until <span class="tt">n_ph_max</span> (or <span class="tt">max_windows</span>) is reached. <br /></td></tr>
@@ -117,38 +118,34 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>step</b> (uint64_t n_
 <tr class="memitem:a117bfe8e7e209abd752c1e3e942c5574" id="r_a117bfe8e7e209abd752c1e3e942c5574"><td class="memItemLeft" align="right" valign="top"><a id="a117bfe8e7e209abd752c1e3e942c5574" name="a117bfe8e7e209abd752c1e3e942c5574"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_trajectory_reporter</b> (uint64_t stride)</td></tr>
 <tr class="memdesc:a117bfe8e7e209abd752c1e3e942c5574"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record all molecules' positions/state every <span class="tt">stride</span> windows (0 = off). Set before <a class="el" href="#ae59d9b821604990567c81f8b3cbbeb6f" title="Advance the simulation until n_ph_max (or max_windows) is reached.">run()</a>. <br /></td></tr>
-<tr class="memitem:ab73b8363b208847c206e2454b165eddc" id="r_ab73b8363b208847c206e2454b165eddc"><td class="memItemLeft" align="right" valign="top"><a id="ab73b8363b208847c206e2454b165eddc" name="ab73b8363b208847c206e2454b165eddc"></a>
-const std::vector&lt; uint32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>trajectory_frame</b> () const</td></tr>
-<tr class="memitem:a80a3909c974fd19cc1dc2c6a06a3dac5" id="r_a80a3909c974fd19cc1dc2c6a06a3dac5"><td class="memItemLeft" align="right" valign="top"><a id="a80a3909c974fd19cc1dc2c6a06a3dac5" name="a80a3909c974fd19cc1dc2c6a06a3dac5"></a>
-const std::vector&lt; int32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>trajectory_id</b> () const</td></tr>
-<tr class="memitem:a55b72c65e9040253b6fddeca18e536b9" id="r_a55b72c65e9040253b6fddeca18e536b9"><td class="memItemLeft" align="right" valign="top"><a id="a55b72c65e9040253b6fddeca18e536b9" name="a55b72c65e9040253b6fddeca18e536b9"></a>
-const std::vector&lt; int32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>trajectory_species</b> () const</td></tr>
-<tr class="memitem:abd2a3ae5135a36bfef90954fc69e25d9" id="r_abd2a3ae5135a36bfef90954fc69e25d9"><td class="memItemLeft" align="right" valign="top"><a id="abd2a3ae5135a36bfef90954fc69e25d9" name="abd2a3ae5135a36bfef90954fc69e25d9"></a>
-const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>trajectory_x</b> () const</td></tr>
-<tr class="memitem:a73d127c3ca256e28eb0ef7fb5ce83f02" id="r_a73d127c3ca256e28eb0ef7fb5ce83f02"><td class="memItemLeft" align="right" valign="top"><a id="a73d127c3ca256e28eb0ef7fb5ce83f02" name="a73d127c3ca256e28eb0ef7fb5ce83f02"></a>
-const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>trajectory_y</b> () const</td></tr>
-<tr class="memitem:aca3f6415cd29e9cbb51152d2cc95875b" id="r_aca3f6415cd29e9cbb51152d2cc95875b"><td class="memItemLeft" align="right" valign="top"><a id="aca3f6415cd29e9cbb51152d2cc95875b" name="aca3f6415cd29e9cbb51152d2cc95875b"></a>
-const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>trajectory_z</b> () const</td></tr>
+<tr class="memitem:ab73b8363b208847c206e2454b165eddc" id="r_ab73b8363b208847c206e2454b165eddc"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; uint32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab73b8363b208847c206e2454b165eddc">trajectory_frame</a> () const</td></tr>
+<tr class="memdesc:ab73b8363b208847c206e2454b165eddc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Window index of every row of the recorded molecule trajectory.  <br /></td></tr>
+<tr class="memitem:a80a3909c974fd19cc1dc2c6a06a3dac5" id="r_a80a3909c974fd19cc1dc2c6a06a3dac5"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; int32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80a3909c974fd19cc1dc2c6a06a3dac5">trajectory_id</a> () const</td></tr>
+<tr class="memdesc:a80a3909c974fd19cc1dc2c6a06a3dac5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Molecule id of every row of the recorded molecule trajectory (see trajectory_frame).  <br /></td></tr>
+<tr class="memitem:a55b72c65e9040253b6fddeca18e536b9" id="r_a55b72c65e9040253b6fddeca18e536b9"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; int32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55b72c65e9040253b6fddeca18e536b9">trajectory_species</a> () const</td></tr>
+<tr class="memdesc:a55b72c65e9040253b6fddeca18e536b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Species (state) of the molecule in every row of the recorded molecule trajectory (see trajectory_frame).  <br /></td></tr>
+<tr class="memitem:abd2a3ae5135a36bfef90954fc69e25d9" id="r_abd2a3ae5135a36bfef90954fc69e25d9"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd2a3ae5135a36bfef90954fc69e25d9">trajectory_x</a> () const</td></tr>
+<tr class="memdesc:abd2a3ae5135a36bfef90954fc69e25d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">x position of the molecule in every row of the recorded molecule trajectory (see trajectory_frame).  <br /></td></tr>
+<tr class="memitem:a73d127c3ca256e28eb0ef7fb5ce83f02" id="r_a73d127c3ca256e28eb0ef7fb5ce83f02"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73d127c3ca256e28eb0ef7fb5ce83f02">trajectory_y</a> () const</td></tr>
+<tr class="memdesc:a73d127c3ca256e28eb0ef7fb5ce83f02"><td class="mdescLeft">&#160;</td><td class="mdescRight">y position of the molecule in every row of the recorded molecule trajectory (see trajectory_frame and trajectory_x).  <br /></td></tr>
+<tr class="memitem:aca3f6415cd29e9cbb51152d2cc95875b" id="r_aca3f6415cd29e9cbb51152d2cc95875b"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca3f6415cd29e9cbb51152d2cc95875b">trajectory_z</a> () const</td></tr>
+<tr class="memdesc:aca3f6415cd29e9cbb51152d2cc95875b"><td class="mdescLeft">&#160;</td><td class="mdescRight">z position of the molecule in every row of the recorded molecule trajectory (see trajectory_frame and trajectory_x).  <br /></td></tr>
 <tr class="memitem:a1f995e9043ced88de04638f43bd261f7" id="r_a1f995e9043ced88de04638f43bd261f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f995e9043ced88de04638f43bd261f7">set_state_log</a> (bool on)</td></tr>
 <tr class="memdesc:a1f995e9043ced88de04638f43bd261f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record the state trajectory: every species/state change, exactly when it happens.  <br /></td></tr>
-<tr class="memitem:a20297e2c219460e9c7935a78b54b5ab9" id="r_a20297e2c219460e9c7935a78b54b5ab9"><td class="memItemLeft" align="right" valign="top"><a id="a20297e2c219460e9c7935a78b54b5ab9" name="a20297e2c219460e9c7935a78b54b5ab9"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>state_log</b> () const</td></tr>
+<tr class="memitem:a20297e2c219460e9c7935a78b54b5ab9" id="r_a20297e2c219460e9c7935a78b54b5ab9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20297e2c219460e9c7935a78b54b5ab9">state_log</a> () const</td></tr>
+<tr class="memdesc:a20297e2c219460e9c7935a78b54b5ab9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Says whether the state log is on (set_state_log).  <br /></td></tr>
 <tr class="memitem:a861696d7770c849c08f7b68a1040d1ca" id="r_a861696d7770c849c08f7b68a1040d1ca"><td class="memItemLeft" align="right" valign="top"><a id="a861696d7770c849c08f7b68a1040d1ca" name="a861696d7770c849c08f7b68a1040d1ca"></a>
 const std::vector&lt; uint32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>state_window</b> () const</td></tr>
 <tr class="memdesc:a861696d7770c849c08f7b68a1040d1ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">macro-window <br /></td></tr>
-<tr class="memitem:a9c4cc3dd1c9a7e233db69e9fdf149a0d" id="r_a9c4cc3dd1c9a7e233db69e9fdf149a0d"><td class="memItemLeft" align="right" valign="top"><a id="a9c4cc3dd1c9a7e233db69e9fdf149a0d" name="a9c4cc3dd1c9a7e233db69e9fdf149a0d"></a>
-const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>state_time</b> () const</td></tr>
-<tr class="memdesc:a9c4cc3dd1c9a7e233db69e9fdf149a0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">within-window time <br /></td></tr>
-<tr class="memitem:ac436949354946e7ad5bcae615a6e4f1e" id="r_ac436949354946e7ad5bcae615a6e4f1e"><td class="memItemLeft" align="right" valign="top"><a id="ac436949354946e7ad5bcae615a6e4f1e" name="ac436949354946e7ad5bcae615a6e4f1e"></a>
-const std::vector&lt; int32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>state_molecule</b> () const</td></tr>
+<tr class="memitem:a9c4cc3dd1c9a7e233db69e9fdf149a0d" id="r_a9c4cc3dd1c9a7e233db69e9fdf149a0d"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c4cc3dd1c9a7e233db69e9fdf149a0d">state_time</a> () const</td></tr>
+<tr class="memitem:ac436949354946e7ad5bcae615a6e4f1e" id="r_ac436949354946e7ad5bcae615a6e4f1e"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; int32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac436949354946e7ad5bcae615a6e4f1e">state_molecule</a> () const</td></tr>
+<tr class="memdesc:ac436949354946e7ad5bcae615a6e4f1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Molecule id of every row of the state log.  <br /></td></tr>
 <tr class="memitem:affe3b4173632694d972507380b72ac2e" id="r_affe3b4173632694d972507380b72ac2e"><td class="memItemLeft" align="right" valign="top"><a id="affe3b4173632694d972507380b72ac2e" name="affe3b4173632694d972507380b72ac2e"></a>
 const std::vector&lt; int16_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>state_from</b> () const</td></tr>
 <tr class="memdesc:affe3b4173632694d972507380b72ac2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">-1 = birth <br /></td></tr>
-<tr class="memitem:a0cf38a9a4c9fa70b3286f62888a70663" id="r_a0cf38a9a4c9fa70b3286f62888a70663"><td class="memItemLeft" align="right" valign="top"><a id="a0cf38a9a4c9fa70b3286f62888a70663" name="a0cf38a9a4c9fa70b3286f62888a70663"></a>
-const std::vector&lt; int16_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>state_to</b> () const</td></tr>
-<tr class="memdesc:a0cf38a9a4c9fa70b3286f62888a70663"><td class="mdescLeft">&#160;</td><td class="mdescRight">-1 = death <br /></td></tr>
-<tr class="memitem:a4764c3507aac3f31b9dd10cc3ba7f10c" id="r_a4764c3507aac3f31b9dd10cc3ba7f10c"><td class="memItemLeft" align="right" valign="top"><a id="a4764c3507aac3f31b9dd10cc3ba7f10c" name="a4764c3507aac3f31b9dd10cc3ba7f10c"></a>
-uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>n_state_events</b> () const</td></tr>
+<tr class="memitem:a0cf38a9a4c9fa70b3286f62888a70663" id="r_a0cf38a9a4c9fa70b3286f62888a70663"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; int16_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0cf38a9a4c9fa70b3286f62888a70663">state_to</a> () const</td></tr>
+<tr class="memitem:a4764c3507aac3f31b9dd10cc3ba7f10c" id="r_a4764c3507aac3f31b9dd10cc3ba7f10c"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4764c3507aac3f31b9dd10cc3ba7f10c">n_state_events</a> () const</td></tr>
+<tr class="memdesc:a4764c3507aac3f31b9dd10cc3ba7f10c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of rows of the state log.  <br /></td></tr>
 <tr class="memitem:a55f6627aba56120581b4bdbc88738f0c" id="r_a55f6627aba56120581b4bdbc88738f0c"><td class="memItemLeft" align="right" valign="top"><a id="a55f6627aba56120581b4bdbc88738f0c" name="a55f6627aba56120581b4bdbc88738f0c"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>write_trajectory_hdf5</b> (const std::string &amp;path) const</td></tr>
 <tr class="memdesc:a55f6627aba56120581b4bdbc88738f0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the recorded trajectory to an HDF5 file (group /trajectory). Requires HDF5. <br /></td></tr>
@@ -156,9 +153,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>write_trajectory_hdf5
 <tr class="memitem:a90941afa5fb1cca4fd00ced92850312a" id="r_a90941afa5fb1cca4fd00ced92850312a"><td class="memItemLeft" align="right" valign="top"><a id="a90941afa5fb1cca4fd00ced92850312a" name="a90941afa5fb1cca4fd00ced92850312a"></a>
 const <a class="el" href="classtttrlib_1_1SimSystem.html">SimSystem</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>system</b> () const</td></tr>
 <tr class="memdesc:a90941afa5fb1cca4fd00ced92850312a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The simulated sample (species, kinetics, background, box). <br /></td></tr>
-<tr class="memitem:a8908f08658f1fce71daf621d3f7f829c" id="r_a8908f08658f1fce71daf621d3f7f829c"><td class="memItemLeft" align="right" valign="top"><a id="a8908f08658f1fce71daf621d3f7f829c" name="a8908f08658f1fce71daf621d3f7f829c"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_num_threads</b> (unsigned n)</td></tr>
-<tr class="memdesc:a8908f08658f1fce71daf621d3f7f829c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cap worker threads (0 = hardware concurrency). Set before <a class="el" href="#ae59d9b821604990567c81f8b3cbbeb6f" title="Advance the simulation until n_ph_max (or max_windows) is reached.">run()</a>/step(). <br /></td></tr>
+<tr class="memitem:a8908f08658f1fce71daf621d3f7f829c" id="r_a8908f08658f1fce71daf621d3f7f829c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8908f08658f1fce71daf621d3f7f829c">set_num_threads</a> (unsigned n)</td></tr>
 <tr class="memitem:a1ae4bb5a1aa5720701ee2213c3afb08f" id="r_a1ae4bb5a1aa5720701ee2213c3afb08f"><td class="memItemLeft" align="right" valign="top"><a id="a1ae4bb5a1aa5720701ee2213c3afb08f" name="a1ae4bb5a1aa5720701ee2213c3afb08f"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_parallel_threshold</b> (size_t n)</td></tr>
 <tr class="memdesc:a1ae4bb5a1aa5720701ee2213c3afb08f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parallelise a window only when this many molecules are alive (0 keeps the default). <br /></td></tr>
@@ -168,25 +163,23 @@ const std::vector&lt; uint32_t &gt; &amp;&#160;</td><td class="memItemRight" val
 <tr class="memitem:a2090daa96abd24f611c18b7aab584c70" id="r_a2090daa96abd24f611c18b7aab584c70"><td class="memItemLeft" align="right" valign="top"><a id="a2090daa96abd24f611c18b7aab584c70" name="a2090daa96abd24f611c18b7aab584c70"></a>
 const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>arrival_time</b> () const</td></tr>
 <tr class="memdesc:a2090daa96abd24f611c18b7aab584c70"><td class="mdescLeft">&#160;</td><td class="mdescRight">data_t (within window) <br /></td></tr>
-<tr class="memitem:a077351a6c8dbe2ac558bdf2ff4774f13" id="r_a077351a6c8dbe2ac558bdf2ff4774f13"><td class="memItemLeft" align="right" valign="top"><a id="a077351a6c8dbe2ac558bdf2ff4774f13" name="a077351a6c8dbe2ac558bdf2ff4774f13"></a>
-const std::vector&lt; int16_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>channel</b> () const</td></tr>
-<tr class="memdesc:a077351a6c8dbe2ac558bdf2ff4774f13"><td class="mdescLeft">&#160;</td><td class="mdescRight">detector ch (or marker ch) <br /></td></tr>
-<tr class="memitem:aec4468d43844d086c97dfa22819d0199" id="r_aec4468d43844d086c97dfa22819d0199"><td class="memItemLeft" align="right" valign="top"><a id="aec4468d43844d086c97dfa22819d0199" name="aec4468d43844d086c97dfa22819d0199"></a>
-const std::vector&lt; int16_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>emitting_species</b> () const</td></tr>
-<tr class="memitem:aead9f63d3cb8677a1931cec46bd99e9b" id="r_aead9f63d3cb8677a1931cec46bd99e9b"><td class="memItemLeft" align="right" valign="top"><a id="aead9f63d3cb8677a1931cec46bd99e9b" name="aead9f63d3cb8677a1931cec46bd99e9b"></a>
-const std::vector&lt; int32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>emitting_molecule</b> () const</td></tr>
+<tr class="memitem:a077351a6c8dbe2ac558bdf2ff4774f13" id="r_a077351a6c8dbe2ac558bdf2ff4774f13"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; int16_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a077351a6c8dbe2ac558bdf2ff4774f13">channel</a> () const</td></tr>
+<tr class="memitem:aec4468d43844d086c97dfa22819d0199" id="r_aec4468d43844d086c97dfa22819d0199"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; int16_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec4468d43844d086c97dfa22819d0199">emitting_species</a> () const</td></tr>
+<tr class="memdesc:aec4468d43844d086c97dfa22819d0199"><td class="mdescLeft">&#160;</td><td class="mdescRight">Species (state) the emitting molecule was in, for every record of the stream.  <br /></td></tr>
+<tr class="memitem:aead9f63d3cb8677a1931cec46bd99e9b" id="r_aead9f63d3cb8677a1931cec46bd99e9b"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; int32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aead9f63d3cb8677a1931cec46bd99e9b">emitting_molecule</a> () const</td></tr>
+<tr class="memdesc:aead9f63d3cb8677a1931cec46bd99e9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Id of the molecule that emitted, for every record of the stream.  <br /></td></tr>
 <tr class="memitem:a23dfdf710e4e5d6ad7f6effa35f167d8" id="r_a23dfdf710e4e5d6ad7f6effa35f167d8"><td class="memItemLeft" align="right" valign="top"><a id="a23dfdf710e4e5d6ad7f6effa35f167d8" name="a23dfdf710e4e5d6ad7f6effa35f167d8"></a>
 const std::vector&lt; int8_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>event_type</b> () const</td></tr>
 <tr class="memdesc:a23dfdf710e4e5d6ad7f6effa35f167d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">0 = photon, 1 = marker <br /></td></tr>
-<tr class="memitem:af2218d90f3ada0a9ca9657ded609d9bd" id="r_af2218d90f3ada0a9ca9657ded609d9bd"><td class="memItemLeft" align="right" valign="top"><a id="af2218d90f3ada0a9ca9657ded609d9bd" name="af2218d90f3ada0a9ca9657ded609d9bd"></a>
-const std::vector&lt; uint16_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>micro_time</b> () const</td></tr>
-<tr class="memdesc:af2218d90f3ada0a9ca9657ded609d9bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">FLIM micro-time channel. <br /></td></tr>
-<tr class="memitem:af3fa8baf6b40045efb43b93bb5211a88" id="r_af3fa8baf6b40045efb43b93bb5211a88"><td class="memItemLeft" align="right" valign="top"><a id="af3fa8baf6b40045efb43b93bb5211a88" name="af3fa8baf6b40045efb43b93bb5211a88"></a>
-uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>n_photons</b> () const</td></tr>
-<tr class="memitem:a540fb139a9c3cb114228292fc62e1665" id="r_a540fb139a9c3cb114228292fc62e1665"><td class="memItemLeft" align="right" valign="top"><a id="a540fb139a9c3cb114228292fc62e1665" name="a540fb139a9c3cb114228292fc62e1665"></a>
-uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>current_window</b> () const</td></tr>
-<tr class="memitem:a77b31d7d6ca693312000fe3007127aff" id="r_a77b31d7d6ca693312000fe3007127aff"><td class="memItemLeft" align="right" valign="top"><a id="a77b31d7d6ca693312000fe3007127aff" name="a77b31d7d6ca693312000fe3007127aff"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_molecules</b> () const</td></tr>
+<tr class="memitem:af2218d90f3ada0a9ca9657ded609d9bd" id="r_af2218d90f3ada0a9ca9657ded609d9bd"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; uint16_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af2218d90f3ada0a9ca9657ded609d9bd">micro_time</a> () const</td></tr>
+<tr class="memitem:af3fa8baf6b40045efb43b93bb5211a88" id="r_af3fa8baf6b40045efb43b93bb5211a88"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af3fa8baf6b40045efb43b93bb5211a88">n_photons</a> () const</td></tr>
+<tr class="memdesc:af3fa8baf6b40045efb43b93bb5211a88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of photons in the stream so far, those of the background included, without markers.  <br /></td></tr>
+<tr class="memitem:a0d1efa9c3d6656188227fed90c221405" id="r_a0d1efa9c3d6656188227fed90c221405"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d1efa9c3d6656188227fed90c221405">n_records</a> () const</td></tr>
+<tr class="memdesc:a0d1efa9c3d6656188227fed90c221405"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of records in the stream so far: photons and markers together.  <br /></td></tr>
+<tr class="memitem:a540fb139a9c3cb114228292fc62e1665" id="r_a540fb139a9c3cb114228292fc62e1665"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a540fb139a9c3cb114228292fc62e1665">current_window</a> () const</td></tr>
+<tr class="memdesc:a540fb139a9c3cb114228292fc62e1665"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the time window that is simulated next: the number of windows done so far.  <br /></td></tr>
+<tr class="memitem:a77b31d7d6ca693312000fe3007127aff" id="r_a77b31d7d6ca693312000fe3007127aff"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77b31d7d6ca693312000fe3007127aff">n_molecules</a> () const</td></tr>
+<tr class="memdesc:a77b31d7d6ca693312000fe3007127aff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of molecules that are alive at this moment.  <br /></td></tr>
 <tr class="memitem:a3d32cc85944a45a872d4863f7940f7af" id="r_a3d32cc85944a45a872d4863f7940f7af"><td class="memItemLeft" align="right" valign="top"><a id="a3d32cc85944a45a872d4863f7940f7af" name="a3d32cc85944a45a872d4863f7940f7af"></a>
 double&#160;</td><td class="memItemRight" valign="bottom"><b>alex_period</b> () const</td></tr>
 <tr class="memdesc:a3d32cc85944a45a872d4863f7940f7af"><td class="mdescLeft">&#160;</td><td class="mdescRight">macro-time units (0 = off) <br /></td></tr>
@@ -197,10 +190,10 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>n_lasers</b> () const<
 <tr class="memitem:af81f4a1b89dad7d2df47ba3dc16f1e2b" id="r_af81f4a1b89dad7d2df47ba3dc16f1e2b"><td class="memItemLeft" align="right" valign="top"><a id="af81f4a1b89dad7d2df47ba3dc16f1e2b" name="af81f4a1b89dad7d2df47ba3dc16f1e2b"></a>
 <a class="el" href="structtttrlib_1_1SimEncodedRecords.html">SimEncodedRecords</a>&#160;</td><td class="memItemRight" valign="bottom"><b>encode</b> (const <a class="el" href="classtttrlib_1_1SimMicrotimeEncoder.html">SimMicrotimeEncoder</a> &amp;enc, <a class="el" href="classtttrlib_1_1SimRandom.html">SimRandom</a> &amp;rng, uint64_t mt_overflow_in=0) const</td></tr>
 <tr class="memdesc:af81f4a1b89dad7d2df47ba3dc16f1e2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode the accumulated records with <span class="tt">enc</span> (no array marshalling needed across the language boundary — convenience for the bindings). <br /></td></tr>
-<tr class="memitem:a9c6e571cc0d520a43c4515e7bc56c59d" id="r_a9c6e571cc0d520a43c4515e7bc56c59d"><td class="memItemLeft" align="right" valign="top"><a id="a9c6e571cc0d520a43c4515e7bc56c59d" name="a9c6e571cc0d520a43c4515e7bc56c59d"></a>
-<a class="el" href="structtttrlib_1_1SimRngState.html">SimRngState</a>&#160;</td><td class="memItemRight" valign="bottom"><b>diffusion_state</b> () const</td></tr>
-<tr class="memitem:a9a8386f8de7f4bad264c12892e33a606" id="r_a9a8386f8de7f4bad264c12892e33a606"><td class="memItemLeft" align="right" valign="top"><a id="a9a8386f8de7f4bad264c12892e33a606" name="a9a8386f8de7f4bad264c12892e33a606"></a>
-<a class="el" href="structtttrlib_1_1SimRngState.html">SimRngState</a>&#160;</td><td class="memItemRight" valign="bottom"><b>emission_state</b> () const</td></tr>
+<tr class="memitem:a9c6e571cc0d520a43c4515e7bc56c59d" id="r_a9c6e571cc0d520a43c4515e7bc56c59d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtttrlib_1_1SimRngState.html">SimRngState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c6e571cc0d520a43c4515e7bc56c59d">diffusion_state</a> () const</td></tr>
+<tr class="memdesc:a9c6e571cc0d520a43c4515e7bc56c59d"><td class="mdescLeft">&#160;</td><td class="mdescRight">State of the random generator that makes the molecules: start positions, entries through the surface of the box and dipole orientations.  <br /></td></tr>
+<tr class="memitem:a9a8386f8de7f4bad264c12892e33a606" id="r_a9a8386f8de7f4bad264c12892e33a606"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtttrlib_1_1SimRngState.html">SimRngState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a8386f8de7f4bad264c12892e33a606">emission_state</a> () const</td></tr>
+<tr class="memdesc:a9a8386f8de7f4bad264c12892e33a606"><td class="mdescLeft">&#160;</td><td class="mdescRight">State of the random generator that draws the background photons and their micro times.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -208,6 +201,12 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:ae234a2f8ec3063f255767de31adbd052" id="r_ae234a2f8ec3063f255767de31adbd052"><td class="memItemLeft" align="right" valign="top"><a id="ae234a2f8ec3063f255767de31adbd052" name="ae234a2f8ec3063f255767de31adbd052"></a>
 static std::string&#160;</td><td class="memItemRight" valign="bottom"><b>default_json</b> ()</td></tr>
 <tr class="memdesc:ae234a2f8ec3063f255767de31adbd052"><td class="mdescLeft">&#160;</td><td class="mdescRight">A documented default configuration as a JSON string (template for editing). <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:aa04ac4e8a3c2064544a1e426a4f192e3" id="r_aa04ac4e8a3c2064544a1e426a4f192e3"><td class="memItemLeft" align="right" valign="top"><a id="aa04ac4e8a3c2064544a1e426a4f192e3" name="aa04ac4e8a3c2064544a1e426a4f192e3"></a>
+static constexpr int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>kBackgroundMolecule</b> = -2</td></tr>
+<tr class="memdesc:aa04ac4e8a3c2064544a1e426a4f192e3"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="#aead9f63d3cb8677a1931cec46bd99e9b" title="Id of the molecule that emitted, for every record of the stream.">emitting_molecule()</a> of a background photon. Molecules have ids from 0 on, markers -1. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Assembles a sample, an excitation grid and per-channel detection grids, and runs the simulation, accumulating abstract photon records. </p>
@@ -253,6 +252,172 @@ static std::string&#160;</td><td class="memItemRight" valign="bottom"><b>default
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a077351a6c8dbe2ac558bdf2ff4774f13" name="a077351a6c8dbe2ac558bdf2ff4774f13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a077351a6c8dbe2ac558bdf2ff4774f13">&#9670;&#160;</a></span>channel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; int16_t &gt; &amp; tttrlib::SimEngine::channel </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>detector ch (or marker ch) </p>
+
+</div>
+</div>
+<a id="a540fb139a9c3cb114228292fc62e1665" name="a540fb139a9c3cb114228292fc62e1665"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a540fb139a9c3cb114228292fc62e1665">&#9670;&#160;</a></span>current_window()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t tttrlib::SimEngine::current_window </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Index of the time window that is simulated next: the number of windows done so far. </p>
+<dl class="section return"><dt>Returns</dt><dd>window index; the simulated time is the index x <a class="el" href="structtttrlib_1_1SimIntegrator.html#a6c21addb3940fcae2b880ae91f3a6b8e">SimIntegrator.dt</a> </dd></dl>
+
+</div>
+</div>
+<a id="a9c6e571cc0d520a43c4515e7bc56c59d" name="a9c6e571cc0d520a43c4515e7bc56c59d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c6e571cc0d520a43c4515e7bc56c59d">&#9670;&#160;</a></span>diffusion_state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtttrlib_1_1SimRngState.html">SimRngState</a> tttrlib::SimEngine::diffusion_state </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>State of the random generator that makes the molecules: start positions, entries through the surface of the box and dipole orientations. </p>
+<p>The random numbers of the single molecules (motion, emission, changes of state) are not part of it: they start anew in every window from the two seeds, the window index and the molecule id (the worker thread with rng_scope PerThread). </p><dl class="section return"><dt>Returns</dt><dd>the state as <a class="el" href="structtttrlib_1_1SimRngState.html">SimRngState</a>: 624 state words, left and pos </dd></dl>
+
+</div>
+</div>
+<a id="a9a8386f8de7f4bad264c12892e33a606" name="a9a8386f8de7f4bad264c12892e33a606"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a8386f8de7f4bad264c12892e33a606">&#9670;&#160;</a></span>emission_state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtttrlib_1_1SimRngState.html">SimRngState</a> tttrlib::SimEngine::emission_state </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>State of the random generator that draws the background photons and their micro times. </p>
+<dl class="section return"><dt>Returns</dt><dd>the state as <a class="el" href="structtttrlib_1_1SimRngState.html">SimRngState</a>: 624 state words, left and pos </dd></dl>
+
+</div>
+</div>
+<a id="aead9f63d3cb8677a1931cec46bd99e9b" name="aead9f63d3cb8677a1931cec46bd99e9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aead9f63d3cb8677a1931cec46bd99e9b">&#9670;&#160;</a></span>emitting_molecule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; int32_t &gt; &amp; tttrlib::SimEngine::emitting_molecule </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Id of the molecule that emitted, for every record of the stream. </p>
+<dl class="section return"><dt>Returns</dt><dd>one value per record: the molecule id (0 or more) for a photon of a molecule, kBackgroundMolecule (-2) for a background photon, -1 for a marker </dd></dl>
+
+</div>
+</div>
+<a id="aec4468d43844d086c97dfa22819d0199" name="aec4468d43844d086c97dfa22819d0199"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec4468d43844d086c97dfa22819d0199">&#9670;&#160;</a></span>emitting_species()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; int16_t &gt; &amp; tttrlib::SimEngine::emitting_species </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Species (state) the emitting molecule was in, for every record of the stream. </p>
+<dl class="section return"><dt>Returns</dt><dd>one value per record: the species index for a photon of a molecule, the number of species (<a class="el" href="classtttrlib_1_1SimSystem.html#a106f2c36bae32e4a4e635fe288432b51" title="Number of species added so far.">SimSystem.n_species</a>) for a background photon, -1 for a marker </dd></dl>
+
+</div>
+</div>
 <a id="a6c3d3723c5c6698bea054a9783d11ab9" name="a6c3d3723c5c6698bea054a9783d11ab9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6c3d3723c5c6698bea054a9783d11ab9">&#9670;&#160;</a></span>from_json()</h2>
 
@@ -294,6 +459,172 @@ static std::string&#160;</td><td class="memItemRight" valign="bottom"><b>default
       </table>
 </div><div class="memdoc">
 <p>Immutable snapshot of the live molecules + counters (OpenMM-style <span class="tt">State</span>). Not meaningful in independent-molecule mode (which keeps no live pool). </p>
+
+</div>
+</div>
+<a id="adc0bb20a8336ad0c98dac47936f77513" name="adc0bb20a8336ad0c98dac47936f77513"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc0bb20a8336ad0c98dac47936f77513">&#9670;&#160;</a></span>has_dipole_tensors()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::SimEngine::has_dipole_tensors </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Says whether dipole tensors are set (set_dipole_tensors). </p>
+<dl class="section return"><dt>Returns</dt><dd>true when tensors are set; false at the start and after <a class="el" href="#a86170ca8f1a051d6075c7b4e6f1922e9">set_dipole_tensors()</a> with two empty lists </dd></dl>
+
+</div>
+</div>
+<a id="af2218d90f3ada0a9ca9657ded609d9bd" name="af2218d90f3ada0a9ca9657ded609d9bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2218d90f3ada0a9ca9657ded609d9bd">&#9670;&#160;</a></span>micro_time()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; uint16_t &gt; &amp; tttrlib::SimEngine::micro_time </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>FLIM micro-time channel </p>
+
+</div>
+</div>
+<a id="a77b31d7d6ca693312000fe3007127aff" name="a77b31d7d6ca693312000fe3007127aff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77b31d7d6ca693312000fe3007127aff">&#9670;&#160;</a></span>n_molecules()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::SimEngine::n_molecules </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of molecules that are alive at this moment. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of molecules; 0 after a run with independent_molecules, which keeps no molecules </dd></dl>
+
+</div>
+</div>
+<a id="af3fa8baf6b40045efb43b93bb5211a88" name="af3fa8baf6b40045efb43b93bb5211a88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3fa8baf6b40045efb43b93bb5211a88">&#9670;&#160;</a></span>n_photons()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t tttrlib::SimEngine::n_photons </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of photons in the stream so far, those of the background included, without markers. </p>
+<p>The limit n_ph_max is on this number. <a class="el" href="#a0d1efa9c3d6656188227fed90c221405" title="Number of records in the stream so far: photons and markers together.">n_records()</a> is the length of the record arrays. </p><dl class="section return"><dt>Returns</dt><dd>number of photons </dd></dl>
+
+</div>
+</div>
+<a id="a0d1efa9c3d6656188227fed90c221405" name="a0d1efa9c3d6656188227fed90c221405"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d1efa9c3d6656188227fed90c221405">&#9670;&#160;</a></span>n_records()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t tttrlib::SimEngine::n_records </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of records in the stream so far: photons and markers together. </p>
+<p>This is the length of the record arrays (macro_window, arrival_time, channel, micro_time, event_type, emitting_species, emitting_molecule). </p><dl class="section return"><dt>Returns</dt><dd>number of records </dd></dl>
+
+</div>
+</div>
+<a id="a4764c3507aac3f31b9dd10cc3ba7f10c" name="a4764c3507aac3f31b9dd10cc3ba7f10c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4764c3507aac3f31b9dd10cc3ba7f10c">&#9670;&#160;</a></span>n_state_events()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t tttrlib::SimEngine::n_state_events </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of rows of the state log. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of recorded births, changes of state and deaths; 0 when the log was never on </dd></dl>
 
 </div>
 </div>
@@ -347,7 +678,7 @@ static std::string&#160;</td><td class="memItemRight" valign="bottom"><b>default
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Run a CLSM raster scan: for each pixel, position the fields and dwell, emitting photons + frame/line/pixel markers into the record stream (event_type 1 = marker). The resulting records build a marker-annotated <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> consumable by <a class="el" href="classCLSMImage.html">CLSMImage</a>. </p>
+<p>Run a CLSM raster scan: for each pixel, position the fields and dwell, emitting photons + frame/line/pixel markers into the record stream (event_type 1 = marker). The resulting records build a marker-annotated <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> consumable by <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>. </p>
 
 </div>
 </div>
@@ -370,6 +701,32 @@ static std::string&#160;</td><td class="memItemRight" valign="bottom"><b>default
       </table>
 </div><div class="memdoc">
 <p>Dipole-orientation tensors of the fields, from a vectorial optics model (Richards-Wolf focus, dipole-resolved detection through a pinhole and polarizers). <span class="tt">exc6</span>: 6 grids, the components xx yy zz xy xz yz of the photoselection tensor M = Re(E E*) per voxel. <span class="tt">det6</span>: n_channels x 6 grids (channel-major), the collection tensors C_j. When set, a species with anisotropy (r0, D_rot, l1 or l2 non-zero) under laser 0 is excited at rate 3 o.M.o (isotropic mean tr M) and each photon goes to channel j with weight q_j 3 e.C_j.e (isotropic mean tr C_j); unassigned weight is lost (exact thinning). The l1/l2 factors are not used then: the polarization mixing of the objective, its dependence on the pupil fill and the pinhole, and the polarizer leakage are in the tensors. The scalar excitation / detection grids should be tr M and tr C_j (isotropic species use them). </p>
+
+</div>
+</div>
+<a id="a8908f08658f1fce71daf621d3f7f829c" name="a8908f08658f1fce71daf621d3f7f829c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8908f08658f1fce71daf621d3f7f829c">&#9670;&#160;</a></span>set_num_threads()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::SimEngine::set_num_threads </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Cap worker threads (0 = hardware concurrency; one where no thread can be started). Set before <a class="el" href="#ae59d9b821604990567c81f8b3cbbeb6f" title="Advance the simulation until n_ph_max (or max_windows) is reached.">run()</a>/step(). </p>
 
 </div>
 </div>
@@ -426,6 +783,282 @@ static std::string&#160;</td><td class="memItemRight" valign="bottom"><b>default
 </table>
 </div><div class="memdoc">
 <p>The integrator settings this engine was built with (dt, channel count, laser period, ...). Read-only: the precomputed per-species tables depend on them, so they are fixed at construction. </p>
+
+</div>
+</div>
+<a id="a20297e2c219460e9c7935a78b54b5ab9" name="a20297e2c219460e9c7935a78b54b5ab9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20297e2c219460e9c7935a78b54b5ab9">&#9670;&#160;</a></span>state_log()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::SimEngine::state_log </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Says whether the state log is on (set_state_log). </p>
+<dl class="section return"><dt>Returns</dt><dd>true when every change of state is recorded; default false </dd></dl>
+
+</div>
+</div>
+<a id="ac436949354946e7ad5bcae615a6e4f1e" name="ac436949354946e7ad5bcae615a6e4f1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac436949354946e7ad5bcae615a6e4f1e">&#9670;&#160;</a></span>state_molecule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; int32_t &gt; &amp; tttrlib::SimEngine::state_molecule </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Molecule id of every row of the state log. </p>
+<p>The log has one row per birth, change of state and death of a molecule. <a class="el" href="#a861696d7770c849c08f7b68a1040d1ca" title="macro-window">state_window()</a>, <a class="el" href="#a9c4cc3dd1c9a7e233db69e9fdf149a0d">state_time()</a>, <a class="el" href="#affe3b4173632694d972507380b72ac2e" title="-1 = birth">state_from()</a> and <a class="el" href="#a0cf38a9a4c9fa70b3286f62888a70663">state_to()</a> give the other values of the same row. </p><dl class="section return"><dt>Returns</dt><dd>molecule ids, one per row, in the order of recording </dd></dl>
+
+</div>
+</div>
+<a id="a9c4cc3dd1c9a7e233db69e9fdf149a0d" name="a9c4cc3dd1c9a7e233db69e9fdf149a0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c4cc3dd1c9a7e233db69e9fdf149a0d">&#9670;&#160;</a></span>state_time()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; double &gt; &amp; tttrlib::SimEngine::state_time </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>within-window time </p>
+
+</div>
+</div>
+<a id="a0cf38a9a4c9fa70b3286f62888a70663" name="a0cf38a9a4c9fa70b3286f62888a70663"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cf38a9a4c9fa70b3286f62888a70663">&#9670;&#160;</a></span>state_to()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; int16_t &gt; &amp; tttrlib::SimEngine::state_to </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>-1 = death </p>
+
+</div>
+</div>
+<a id="ab73b8363b208847c206e2454b165eddc" name="ab73b8363b208847c206e2454b165eddc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab73b8363b208847c206e2454b165eddc">&#9670;&#160;</a></span>trajectory_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; uint32_t &gt; &amp; tttrlib::SimEngine::trajectory_frame </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Window index of every row of the recorded molecule trajectory. </p>
+<p>The trajectory has one row for every snapshot and every molecule alive in it. A snapshot is taken at the start of each time window whose index is a multiple of the stride given to <a class="el" href="#a117bfe8e7e209abd752c1e3e942c5574" title="Record all molecules&#39; positions/state every stride windows (0 = off). Set before run().">set_trajectory_reporter()</a>. The six trajectory arrays have the same length and belong together row by row. Nothing is recorded in a run with independent_molecules, and no snapshot is taken in the windows that per_molecule_skip jumps over. </p><dl class="section return"><dt>Returns</dt><dd>window indices, one per row; the time of a row is the index x <a class="el" href="structtttrlib_1_1SimIntegrator.html#a6c21addb3940fcae2b880ae91f3a6b8e">SimIntegrator.dt</a> </dd></dl>
+
+</div>
+</div>
+<a id="a80a3909c974fd19cc1dc2c6a06a3dac5" name="a80a3909c974fd19cc1dc2c6a06a3dac5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80a3909c974fd19cc1dc2c6a06a3dac5">&#9670;&#160;</a></span>trajectory_id()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; int32_t &gt; &amp; tttrlib::SimEngine::trajectory_id </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Molecule id of every row of the recorded molecule trajectory (see trajectory_frame). </p>
+<dl class="section return"><dt>Returns</dt><dd>molecule ids, one per row; ids count from 0 in the order the molecules were made </dd></dl>
+
+</div>
+</div>
+<a id="a55b72c65e9040253b6fddeca18e536b9" name="a55b72c65e9040253b6fddeca18e536b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55b72c65e9040253b6fddeca18e536b9">&#9670;&#160;</a></span>trajectory_species()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; int32_t &gt; &amp; tttrlib::SimEngine::trajectory_species </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Species (state) of the molecule in every row of the recorded molecule trajectory (see trajectory_frame). </p>
+<dl class="section return"><dt>Returns</dt><dd>species indices, one per row </dd></dl>
+
+</div>
+</div>
+<a id="abd2a3ae5135a36bfef90954fc69e25d9" name="abd2a3ae5135a36bfef90954fc69e25d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd2a3ae5135a36bfef90954fc69e25d9">&#9670;&#160;</a></span>trajectory_x()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; double &gt; &amp; tttrlib::SimEngine::trajectory_x </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>x position of the molecule in every row of the recorded molecule trajectory (see trajectory_frame). </p>
+<p>A molecule that is skipped far from the focus (per_molecule_skip) keeps the position at which it was put to sleep until it wakes. </p><dl class="section return"><dt>Returns</dt><dd>x positions (µm), one per row </dd></dl>
+
+</div>
+</div>
+<a id="a73d127c3ca256e28eb0ef7fb5ce83f02" name="a73d127c3ca256e28eb0ef7fb5ce83f02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73d127c3ca256e28eb0ef7fb5ce83f02">&#9670;&#160;</a></span>trajectory_y()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; double &gt; &amp; tttrlib::SimEngine::trajectory_y </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>y position of the molecule in every row of the recorded molecule trajectory (see trajectory_frame and trajectory_x). </p>
+<dl class="section return"><dt>Returns</dt><dd>y positions (µm), one per row </dd></dl>
+
+</div>
+</div>
+<a id="aca3f6415cd29e9cbb51152d2cc95875b" name="aca3f6415cd29e9cbb51152d2cc95875b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca3f6415cd29e9cbb51152d2cc95875b">&#9670;&#160;</a></span>trajectory_z()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; double &gt; &amp; tttrlib::SimEngine::trajectory_z </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>z position of the molecule in every row of the recorded molecule trajectory (see trajectory_frame and trajectory_x). </p>
+<dl class="section return"><dt>Returns</dt><dd>z positions (µm), one per row </dd></dl>
 
 </div>
 </div>

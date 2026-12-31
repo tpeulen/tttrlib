@@ -27,6 +27,17 @@ account for pile up.
 
 .. GENERATED FROM PYTHON SOURCE LINES 9-104
 
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_pile_up_001.png
+   :alt: plot pile up
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_pile_up_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. code-block:: Python
 
     import pylab as p
@@ -124,6 +135,11 @@ account for pile up.
     p.legend()
     p.show()
 
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.248 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_pile_up.py:

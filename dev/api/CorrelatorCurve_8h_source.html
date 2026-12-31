@@ -79,7 +79,7 @@ $(function() {
   <div class="headertitle"><div class="title">CorrelatorCurve.h</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// SPDX-License-Identifier: BSD-3-Clause</span></div>
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// SPDX-License-Identifier: MIT</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#ifndef TTTRLIB_CORRELATORCURVE_H</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#define TTTRLIB_CORRELATORCURVE_H</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
@@ -95,129 +95,130 @@ $(function() {
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;cstdint&gt;</span> <span class="comment">// include this header for uint64_t</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="structCorrelationCurveSettings.html">   18</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structCorrelationCurveSettings.html">CorrelationCurveSettings</a>{</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="structCorrelationCurveSettings.html#ab2089e2ab56cfd4a77fa25b67dd6ae34">   21</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structCorrelationCurveSettings.html#ab2089e2ab56cfd4a77fa25b67dd6ae34">macro_time_duration</a> = 1.0;</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structCorrelationCurveSettings.html#ae2da312aef3400529bceb1992ab1ba80">   24</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="structCorrelationCurveSettings.html#ae2da312aef3400529bceb1992ab1ba80">n_casc</a> = 25;</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structCorrelationCurveSettings.html#a50d009f2c835a75adacfc49926425b16">   27</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="structCorrelationCurveSettings.html#a50d009f2c835a75adacfc49926425b16">n_bins</a> = 17;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
-<div class="foldopen" id="foldopen00030" data-start="{" data-end="}">
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structCorrelationCurveSettings.html#a533d982ddd1ec409a62688d2f86ee7ba">   30</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="structCorrelationCurveSettings.html#a533d982ddd1ec409a62688d2f86ee7ba">get_ncorr</a>()<span class="keyword"> const</span>{</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="structCorrelationCurveSettings.html#ae2da312aef3400529bceb1992ab1ba80">n_casc</a> * <a class="code hl_variable" href="structCorrelationCurveSettings.html#a50d009f2c835a75adacfc49926425b16">n_bins</a> + 1;</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    }</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="structCorrelationCurveSettings.html">   26</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structCorrelationCurveSettings.html">CorrelationCurveSettings</a>{</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structCorrelationCurveSettings.html#ab2089e2ab56cfd4a77fa25b67dd6ae34">   32</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structCorrelationCurveSettings.html#ab2089e2ab56cfd4a77fa25b67dd6ae34">macro_time_duration</a> = 1.0;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structCorrelationCurveSettings.html#ae2da312aef3400529bceb1992ab1ba80">   36</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="structCorrelationCurveSettings.html#ae2da312aef3400529bceb1992ab1ba80">n_casc</a> = 25;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structCorrelationCurveSettings.html#a50d009f2c835a75adacfc49926425b16">   39</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="structCorrelationCurveSettings.html#a50d009f2c835a75adacfc49926425b16">n_bins</a> = 17;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="}">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structCorrelationCurveSettings.html#a533d982ddd1ec409a62688d2f86ee7ba">   42</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="structCorrelationCurveSettings.html#a533d982ddd1ec409a62688d2f86ee7ba">get_ncorr</a>()<span class="keyword"> const</span>{</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="structCorrelationCurveSettings.html#ae2da312aef3400529bceb1992ab1ba80">n_casc</a> * <a class="code hl_variable" href="structCorrelationCurveSettings.html#a50d009f2c835a75adacfc49926425b16">n_bins</a> + 1;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    }</div>
 </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    std::string correlation_method;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>};</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structCorrelationCurveSettings.html#a22006102a66b0a1d9085a9adea4f6605">   49</a></span>    std::string <a class="code hl_variable" href="structCorrelationCurveSettings.html#a22006102a66b0a1d9085a9adea4f6605">correlation_method</a>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>};</div>
 </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
-<div class="foldopen" id="foldopen00039" data-start="{" data-end="};">
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html">   39</a></span><span class="keyword">class </span><a class="code hl_class" href="classCorrelatorCurve.html">CorrelatorCurve</a>{</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keyword">friend</span> <span class="keyword">class </span>Correlator;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">void</span> update_axis();</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a0b60af8c12ee78de85bcc9592244404d">   60</a></span>    std::vector&lt;unsigned long long&gt; <a class="code hl_variable" href="classCorrelatorCurve.html#a0b60af8c12ee78de85bcc9592244404d">x_axis</a>;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a2ecd013278a3b8a15f847883e9bab0f7">   63</a></span>    std::vector&lt;double&gt; <a class="code hl_variable" href="classCorrelatorCurve.html#a2ecd013278a3b8a15f847883e9bab0f7">correlation</a>;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a9bad47e5aa82c130e40d90e0cb85b768">   66</a></span>    std::vector&lt;double&gt; <a class="code hl_variable" href="classCorrelatorCurve.html#a9bad47e5aa82c130e40d90e0cb85b768">corr_normalized</a>;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
-<div class="foldopen" id="foldopen00073" data-start="{" data-end="}">
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a3099ba1ebd3994f699d0319621105aed">   73</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#a3099ba1ebd3994f699d0319621105aed">resize</a>(<span class="keywordtype">size_t</span> n){</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <a class="code hl_variable" href="classCorrelatorCurve.html#a0b60af8c12ee78de85bcc9592244404d">x_axis</a>.resize(n);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <a class="code hl_variable" href="classCorrelatorCurve.html#a2ecd013278a3b8a15f847883e9bab0f7">correlation</a>.resize(n);</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <a class="code hl_variable" href="classCorrelatorCurve.html#a9bad47e5aa82c130e40d90e0cb85b768">corr_normalized</a>.resize(n);</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    }</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
+<div class="foldopen" id="foldopen00064" data-start="{" data-end="};">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html">   64</a></span><span class="keyword">class </span><a class="code hl_class" href="classCorrelatorCurve.html">CorrelatorCurve</a>{</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keyword">friend</span> <span class="keyword">class </span>Correlator;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordtype">void</span> update_axis();</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a0b60af8c12ee78de85bcc9592244404d">   89</a></span>    std::vector&lt;unsigned long long&gt; <a class="code hl_variable" href="classCorrelatorCurve.html#a0b60af8c12ee78de85bcc9592244404d">x_axis</a>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a2ecd013278a3b8a15f847883e9bab0f7">   92</a></span>    std::vector&lt;double&gt; <a class="code hl_variable" href="classCorrelatorCurve.html#a2ecd013278a3b8a15f847883e9bab0f7">correlation</a>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a9bad47e5aa82c130e40d90e0cb85b768">   95</a></span>    std::vector&lt;double&gt; <a class="code hl_variable" href="classCorrelatorCurve.html#a9bad47e5aa82c130e40d90e0cb85b768">corr_normalized</a>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="foldopen" id="foldopen00102" data-start="{" data-end="}">
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a3099ba1ebd3994f699d0319621105aed">  102</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#a3099ba1ebd3994f699d0319621105aed">resize</a>(<span class="keywordtype">size_t</span> n){</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <a class="code hl_variable" href="classCorrelatorCurve.html#a0b60af8c12ee78de85bcc9592244404d">x_axis</a>.resize(n);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <a class="code hl_variable" href="classCorrelatorCurve.html#a2ecd013278a3b8a15f847883e9bab0f7">correlation</a>.resize(n);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <a class="code hl_variable" href="classCorrelatorCurve.html#a9bad47e5aa82c130e40d90e0cb85b768">corr_normalized</a>.resize(n);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    }</div>
 </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
-<div class="foldopen" id="foldopen00092" data-start="{" data-end="}">
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#aac2ebd810da6cc1419e939723cb3fb67">   92</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#aac2ebd810da6cc1419e939723cb3fb67">clear</a>(){</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        std::fill(<a class="code hl_variable" href="classCorrelatorCurve.html#a2ecd013278a3b8a15f847883e9bab0f7">correlation</a>.begin(), <a class="code hl_variable" href="classCorrelatorCurve.html#a2ecd013278a3b8a15f847883e9bab0f7">correlation</a>.end(), 0.0);</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    }</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="foldopen" id="foldopen00121" data-start="{" data-end="}">
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#aac2ebd810da6cc1419e939723cb3fb67">  121</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#aac2ebd810da6cc1419e939723cb3fb67">clear</a>(){</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        std::fill(<a class="code hl_variable" href="classCorrelatorCurve.html#a2ecd013278a3b8a15f847883e9bab0f7">correlation</a>.begin(), <a class="code hl_variable" href="classCorrelatorCurve.html#a2ecd013278a3b8a15f847883e9bab0f7">correlation</a>.end(), 0.0);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    }</div>
 </div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">   99</a></span>    <a class="code hl_struct" href="structCorrelationCurveSettings.html">CorrelationCurveSettings</a> <a class="code hl_variable" href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">settings</a>;</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
-<div class="foldopen" id="foldopen00115" data-start="{" data-end="}">
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#adcd68d6944ee3e84b4b67efc8cda3f9e">  115</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classCorrelatorCurve.html#adcd68d6944ee3e84b4b67efc8cda3f9e">size</a>(){</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classCorrelatorCurve.html#a0b60af8c12ee78de85bcc9592244404d">x_axis</a>.size();</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    }</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a3d17bff1109d211566aa6e75a3962df4">  133</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#a3d17bff1109d211566aa6e75a3962df4">set_x_axis</a>(std::vector&lt;long long unsigned int&gt; input);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">  138</a></span>    <a class="code hl_struct" href="structCorrelationCurveSettings.html">CorrelationCurveSettings</a> <a class="code hl_variable" href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">settings</a>;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
+<div class="foldopen" id="foldopen00154" data-start="{" data-end="}">
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#adcd68d6944ee3e84b4b67efc8cda3f9e">  154</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classCorrelatorCurve.html#adcd68d6944ee3e84b4b67efc8cda3f9e">size</a>(){</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classCorrelatorCurve.html#a0b60af8c12ee78de85bcc9592244404d">x_axis</a>.size();</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    }</div>
 </div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#aebbfc4f8b8b51a22af097d6da9eb97f2">  128</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#aebbfc4f8b8b51a22af097d6da9eb97f2">get_x_axis</a>(<span class="keywordtype">double</span> **output, <span class="keywordtype">int</span> *n_output);</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a3d17bff1109d211566aa6e75a3962df4">  137</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#a3d17bff1109d211566aa6e75a3962df4">set_x_axis</a>(std::vector&lt;long long unsigned int&gt; input);</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span></div>
-<div class="foldopen" id="foldopen00148" data-start="{" data-end="}">
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#ab8c0379cbb08c15a48e80e3de657757c">  148</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#ab8c0379cbb08c15a48e80e3de657757c">set_n_bins</a>(<span class="keywordtype">int</span> v) {</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        <a class="code hl_variable" href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">settings</a>.n_bins = std::max(1, v);</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        update_axis();</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    }</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#aebbfc4f8b8b51a22af097d6da9eb97f2">  167</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#aebbfc4f8b8b51a22af097d6da9eb97f2">get_x_axis</a>(<span class="keywordtype">double</span> **output, <span class="keywordtype">int</span> *n_output);</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span></div>
+<div class="foldopen" id="foldopen00178" data-start="{" data-end="}">
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#ab8c0379cbb08c15a48e80e3de657757c">  178</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#ab8c0379cbb08c15a48e80e3de657757c">set_n_bins</a>(<span class="keywordtype">int</span> v) {</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>        <a class="code hl_variable" href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">settings</a>.n_bins = std::max(1, v);</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        update_axis();</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    }</div>
 </div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span></div>
-<div class="foldopen" id="foldopen00160" data-start="{" data-end="}">
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#aad0ad2b55b1ff259c720f21d871c98fb">  160</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classCorrelatorCurve.html#aad0ad2b55b1ff259c720f21d871c98fb">get_n_bins</a>() {</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">settings</a>.n_bins;</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    }</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span></div>
+<div class="foldopen" id="foldopen00190" data-start="{" data-end="}">
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#aad0ad2b55b1ff259c720f21d871c98fb">  190</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classCorrelatorCurve.html#aad0ad2b55b1ff259c720f21d871c98fb">get_n_bins</a>() {</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">settings</a>.n_bins;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    }</div>
 </div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span></div>
-<div class="foldopen" id="foldopen00172" data-start="{" data-end="}">
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a591ccc1ca4f1bf43851ff5977b2aa99b">  172</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#a591ccc1ca4f1bf43851ff5977b2aa99b">set_n_casc</a>(<span class="keywordtype">int</span> v) {</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        <a class="code hl_variable" href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">settings</a>.n_casc = std::max(1, v);</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        update_axis();</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    }</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span></div>
+<div class="foldopen" id="foldopen00202" data-start="{" data-end="}">
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a591ccc1ca4f1bf43851ff5977b2aa99b">  202</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#a591ccc1ca4f1bf43851ff5977b2aa99b">set_n_casc</a>(<span class="keywordtype">int</span> v) {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        <a class="code hl_variable" href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">settings</a>.n_casc = std::max(1, v);</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        update_axis();</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    }</div>
 </div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span></div>
-<div class="foldopen" id="foldopen00184" data-start="{" data-end="}">
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a192550609d9543da4204abc67511f8a1">  184</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classCorrelatorCurve.html#a192550609d9543da4204abc67511f8a1">get_n_casc</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">settings</a>.n_casc;</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    }</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span></div>
+<div class="foldopen" id="foldopen00214" data-start="{" data-end="}">
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a192550609d9543da4204abc67511f8a1">  214</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classCorrelatorCurve.html#a192550609d9543da4204abc67511f8a1">get_n_casc</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">settings</a>.n_casc;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    }</div>
 </div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span></div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a173054b37420897f8023c0ca3f2704b2">  194</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#a173054b37420897f8023c0ca3f2704b2">get_corr</a>(<span class="keywordtype">double</span>** output, <span class="keywordtype">int</span>* n_output);</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span></div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#adfb6d2c8112fb5a26c6d93658692663e">  202</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#adfb6d2c8112fb5a26c6d93658692663e">get_corr_normalized</a>(<span class="keywordtype">double</span>** output, <span class="keywordtype">int</span>* n_output);</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>};</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#a173054b37420897f8023c0ca3f2704b2">  224</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#a173054b37420897f8023c0ca3f2704b2">get_corr</a>(<span class="keywordtype">double</span>** output, <span class="keywordtype">int</span>* n_output);</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno"><a class="line" href="classCorrelatorCurve.html#adfb6d2c8112fb5a26c6d93658692663e">  232</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classCorrelatorCurve.html#adfb6d2c8112fb5a26c6d93658692663e">get_corr_normalized</a>(<span class="keywordtype">double</span>** output, <span class="keywordtype">int</span>* n_output);</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span> </div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>};</div>
 </div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span><span class="preprocessor">#endif </span><span class="comment">//TTTRLIB_CORRELATORCURVE_H</span></div>
-<div class="ttc" id="aclassCorrelatorCurve_html"><div class="ttname"><a href="classCorrelatorCurve.html">CorrelatorCurve</a></div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:39</div></div>
-<div class="ttc" id="aclassCorrelatorCurve_html_a0b60af8c12ee78de85bcc9592244404d"><div class="ttname"><a href="classCorrelatorCurve.html#a0b60af8c12ee78de85bcc9592244404d">CorrelatorCurve::x_axis</a></div><div class="ttdeci">std::vector&lt; unsigned long long &gt; x_axis</div><div class="ttdoc">The x-axis (the time axis) of the correlation.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:60</div></div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span> </div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span><span class="preprocessor">#endif </span><span class="comment">//TTTRLIB_CORRELATORCURVE_H</span></div>
+<div class="ttc" id="aclassCorrelatorCurve_html"><div class="ttname"><a href="classCorrelatorCurve.html">CorrelatorCurve</a></div><div class="ttdoc">A correlation curve: the lag times, the correlation as counted and the normalized correlation.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:64</div></div>
+<div class="ttc" id="aclassCorrelatorCurve_html_a0b60af8c12ee78de85bcc9592244404d"><div class="ttname"><a href="classCorrelatorCurve.html#a0b60af8c12ee78de85bcc9592244404d">CorrelatorCurve::x_axis</a></div><div class="ttdeci">std::vector&lt; unsigned long long &gt; x_axis</div><div class="ttdoc">The x-axis (the time axis) of the correlation.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:89</div></div>
 <div class="ttc" id="aclassCorrelatorCurve_html_a173054b37420897f8023c0ca3f2704b2"><div class="ttname"><a href="classCorrelatorCurve.html#a173054b37420897f8023c0ca3f2704b2">CorrelatorCurve::get_corr</a></div><div class="ttdeci">void get_corr(double **output, int *n_output)</div><div class="ttdoc">Get the non-normalized correlation values.</div></div>
-<div class="ttc" id="aclassCorrelatorCurve_html_a192550609d9543da4204abc67511f8a1"><div class="ttname"><a href="classCorrelatorCurve.html#a192550609d9543da4204abc67511f8a1">CorrelatorCurve::get_n_casc</a></div><div class="ttdeci">unsigned int get_n_casc() const</div><div class="ttdoc">Get the number of cascades (blocks) in the correlation curve.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:184</div></div>
-<div class="ttc" id="aclassCorrelatorCurve_html_a2ecd013278a3b8a15f847883e9bab0f7"><div class="ttname"><a href="classCorrelatorCurve.html#a2ecd013278a3b8a15f847883e9bab0f7">CorrelatorCurve::correlation</a></div><div class="ttdeci">std::vector&lt; double &gt; correlation</div><div class="ttdoc">The non-normalized correlation.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:63</div></div>
-<div class="ttc" id="aclassCorrelatorCurve_html_a3099ba1ebd3994f699d0319621105aed"><div class="ttname"><a href="classCorrelatorCurve.html#a3099ba1ebd3994f699d0319621105aed">CorrelatorCurve::resize</a></div><div class="ttdeci">void resize(size_t n)</div><div class="ttdoc">Resizes the internal vectors to a specified size.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:73</div></div>
-<div class="ttc" id="aclassCorrelatorCurve_html_a34697fd00bd2f6bede88265570638d03"><div class="ttname"><a href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">CorrelatorCurve::settings</a></div><div class="ttdeci">CorrelationCurveSettings settings</div><div class="ttdoc">Stores the settings of the correlation curve, i.e., the number of correlation bins.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:99</div></div>
-<div class="ttc" id="aclassCorrelatorCurve_html_a3d17bff1109d211566aa6e75a3962df4"><div class="ttname"><a href="classCorrelatorCurve.html#a3d17bff1109d211566aa6e75a3962df4">CorrelatorCurve::set_x_axis</a></div><div class="ttdeci">void set_x_axis(std::vector&lt; long long unsigned int &gt; input)</div><div class="ttdoc">Set the x-axis to arbitrary bin values.</div></div>
-<div class="ttc" id="aclassCorrelatorCurve_html_a591ccc1ca4f1bf43851ff5977b2aa99b"><div class="ttname"><a href="classCorrelatorCurve.html#a591ccc1ca4f1bf43851ff5977b2aa99b">CorrelatorCurve::set_n_casc</a></div><div class="ttdeci">void set_n_casc(int v)</div><div class="ttdoc">Set the number of cascades (blocks) in the correlation curve and update the correlation axis.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:172</div></div>
-<div class="ttc" id="aclassCorrelatorCurve_html_a9bad47e5aa82c130e40d90e0cb85b768"><div class="ttname"><a href="classCorrelatorCurve.html#a9bad47e5aa82c130e40d90e0cb85b768">CorrelatorCurve::corr_normalized</a></div><div class="ttdeci">std::vector&lt; double &gt; corr_normalized</div><div class="ttdoc">The normalized correlation.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:66</div></div>
-<div class="ttc" id="aclassCorrelatorCurve_html_aac2ebd810da6cc1419e939723cb3fb67"><div class="ttname"><a href="classCorrelatorCurve.html#aac2ebd810da6cc1419e939723cb3fb67">CorrelatorCurve::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">Clear the correlation values.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:92</div></div>
-<div class="ttc" id="aclassCorrelatorCurve_html_aad0ad2b55b1ff259c720f21d871c98fb"><div class="ttname"><a href="classCorrelatorCurve.html#aad0ad2b55b1ff259c720f21d871c98fb">CorrelatorCurve::get_n_bins</a></div><div class="ttdeci">unsigned int get_n_bins()</div><div class="ttdoc">Get the number of equally spaced correlation channels per block.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:160</div></div>
-<div class="ttc" id="aclassCorrelatorCurve_html_ab8c0379cbb08c15a48e80e3de657757c"><div class="ttname"><a href="classCorrelatorCurve.html#ab8c0379cbb08c15a48e80e3de657757c">CorrelatorCurve::set_n_bins</a></div><div class="ttdeci">void set_n_bins(int v)</div><div class="ttdoc">Set the number of equally spaced correlation channels per block.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:148</div></div>
-<div class="ttc" id="aclassCorrelatorCurve_html_adcd68d6944ee3e84b4b67efc8cda3f9e"><div class="ttname"><a href="classCorrelatorCurve.html#adcd68d6944ee3e84b4b67efc8cda3f9e">CorrelatorCurve::size</a></div><div class="ttdeci">size_t size()</div><div class="ttdoc">Get the size of the correlation curve.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:115</div></div>
+<div class="ttc" id="aclassCorrelatorCurve_html_a192550609d9543da4204abc67511f8a1"><div class="ttname"><a href="classCorrelatorCurve.html#a192550609d9543da4204abc67511f8a1">CorrelatorCurve::get_n_casc</a></div><div class="ttdeci">unsigned int get_n_casc() const</div><div class="ttdoc">Get the number of cascades (blocks) in the correlation curve.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:214</div></div>
+<div class="ttc" id="aclassCorrelatorCurve_html_a2ecd013278a3b8a15f847883e9bab0f7"><div class="ttname"><a href="classCorrelatorCurve.html#a2ecd013278a3b8a15f847883e9bab0f7">CorrelatorCurve::correlation</a></div><div class="ttdeci">std::vector&lt; double &gt; correlation</div><div class="ttdoc">The non-normalized correlation.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:92</div></div>
+<div class="ttc" id="aclassCorrelatorCurve_html_a3099ba1ebd3994f699d0319621105aed"><div class="ttname"><a href="classCorrelatorCurve.html#a3099ba1ebd3994f699d0319621105aed">CorrelatorCurve::resize</a></div><div class="ttdeci">void resize(size_t n)</div><div class="ttdoc">Resizes the internal vectors to a specified size.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:102</div></div>
+<div class="ttc" id="aclassCorrelatorCurve_html_a34697fd00bd2f6bede88265570638d03"><div class="ttname"><a href="classCorrelatorCurve.html#a34697fd00bd2f6bede88265570638d03">CorrelatorCurve::settings</a></div><div class="ttdeci">CorrelationCurveSettings settings</div><div class="ttdoc">Stores the settings of the correlation curve, i.e., the number of correlation bins.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:138</div></div>
+<div class="ttc" id="aclassCorrelatorCurve_html_a3d17bff1109d211566aa6e75a3962df4"><div class="ttname"><a href="classCorrelatorCurve.html#a3d17bff1109d211566aa6e75a3962df4">CorrelatorCurve::set_x_axis</a></div><div class="ttdeci">void set_x_axis(std::vector&lt; long long unsigned int &gt; input)</div><div class="ttdoc">Replace the lag axis and empty the curve.</div></div>
+<div class="ttc" id="aclassCorrelatorCurve_html_a591ccc1ca4f1bf43851ff5977b2aa99b"><div class="ttname"><a href="classCorrelatorCurve.html#a591ccc1ca4f1bf43851ff5977b2aa99b">CorrelatorCurve::set_n_casc</a></div><div class="ttdeci">void set_n_casc(int v)</div><div class="ttdoc">Set the number of cascades (blocks) in the correlation curve and update the correlation axis.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:202</div></div>
+<div class="ttc" id="aclassCorrelatorCurve_html_a9bad47e5aa82c130e40d90e0cb85b768"><div class="ttname"><a href="classCorrelatorCurve.html#a9bad47e5aa82c130e40d90e0cb85b768">CorrelatorCurve::corr_normalized</a></div><div class="ttdeci">std::vector&lt; double &gt; corr_normalized</div><div class="ttdoc">The normalized correlation.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:95</div></div>
+<div class="ttc" id="aclassCorrelatorCurve_html_aac2ebd810da6cc1419e939723cb3fb67"><div class="ttname"><a href="classCorrelatorCurve.html#aac2ebd810da6cc1419e939723cb3fb67">CorrelatorCurve::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">Clear the correlation values.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:121</div></div>
+<div class="ttc" id="aclassCorrelatorCurve_html_aad0ad2b55b1ff259c720f21d871c98fb"><div class="ttname"><a href="classCorrelatorCurve.html#aad0ad2b55b1ff259c720f21d871c98fb">CorrelatorCurve::get_n_bins</a></div><div class="ttdeci">unsigned int get_n_bins()</div><div class="ttdoc">Get the number of equally spaced correlation channels per block.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:190</div></div>
+<div class="ttc" id="aclassCorrelatorCurve_html_ab8c0379cbb08c15a48e80e3de657757c"><div class="ttname"><a href="classCorrelatorCurve.html#ab8c0379cbb08c15a48e80e3de657757c">CorrelatorCurve::set_n_bins</a></div><div class="ttdeci">void set_n_bins(int v)</div><div class="ttdoc">Set the number of equally spaced correlation channels per block.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:178</div></div>
+<div class="ttc" id="aclassCorrelatorCurve_html_adcd68d6944ee3e84b4b67efc8cda3f9e"><div class="ttname"><a href="classCorrelatorCurve.html#adcd68d6944ee3e84b4b67efc8cda3f9e">CorrelatorCurve::size</a></div><div class="ttdeci">size_t size()</div><div class="ttdoc">Get the size of the correlation curve.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:154</div></div>
 <div class="ttc" id="aclassCorrelatorCurve_html_adfb6d2c8112fb5a26c6d93658692663e"><div class="ttname"><a href="classCorrelatorCurve.html#adfb6d2c8112fb5a26c6d93658692663e">CorrelatorCurve::get_corr_normalized</a></div><div class="ttdeci">void get_corr_normalized(double **output, int *n_output)</div><div class="ttdoc">Get the normalized correlation values.</div></div>
 <div class="ttc" id="aclassCorrelatorCurve_html_aebbfc4f8b8b51a22af097d6da9eb97f2"><div class="ttname"><a href="classCorrelatorCurve.html#aebbfc4f8b8b51a22af097d6da9eb97f2">CorrelatorCurve::get_x_axis</a></div><div class="ttdeci">void get_x_axis(double **output, int *n_output)</div><div class="ttdoc">Get the x-axis of the correlation.</div></div>
-<div class="ttc" id="astructCorrelationCurveSettings_html"><div class="ttname"><a href="structCorrelationCurveSettings.html">CorrelationCurveSettings</a></div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:18</div></div>
-<div class="ttc" id="astructCorrelationCurveSettings_html_a50d009f2c835a75adacfc49926425b16"><div class="ttname"><a href="structCorrelationCurveSettings.html#a50d009f2c835a75adacfc49926425b16">CorrelationCurveSettings::n_bins</a></div><div class="ttdeci">unsigned int n_bins</div><div class="ttdoc">The number of bins (correlation channels) per cascade.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:27</div></div>
-<div class="ttc" id="astructCorrelationCurveSettings_html_a533d982ddd1ec409a62688d2f86ee7ba"><div class="ttname"><a href="structCorrelationCurveSettings.html#a533d982ddd1ec409a62688d2f86ee7ba">CorrelationCurveSettings::get_ncorr</a></div><div class="ttdeci">unsigned int get_ncorr() const</div><div class="ttdoc">The number of points in a correlation curve.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:30</div></div>
-<div class="ttc" id="astructCorrelationCurveSettings_html_ab2089e2ab56cfd4a77fa25b67dd6ae34"><div class="ttname"><a href="structCorrelationCurveSettings.html#ab2089e2ab56cfd4a77fa25b67dd6ae34">CorrelationCurveSettings::macro_time_duration</a></div><div class="ttdeci">double macro_time_duration</div><div class="ttdoc">Time calibration the duration of a single macro time unit.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:21</div></div>
-<div class="ttc" id="astructCorrelationCurveSettings_html_ae2da312aef3400529bceb1992ab1ba80"><div class="ttname"><a href="structCorrelationCurveSettings.html#ae2da312aef3400529bceb1992ab1ba80">CorrelationCurveSettings::n_casc</a></div><div class="ttdeci">unsigned int n_casc</div><div class="ttdoc">The number of cascades that coarsen the data.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:24</div></div>
+<div class="ttc" id="astructCorrelationCurveSettings_html"><div class="ttname"><a href="structCorrelationCurveSettings.html">CorrelationCurveSettings</a></div><div class="ttdoc">The lag axis of a correlation curve: how many lag times it has, how they are spaced and how long one ...</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:26</div></div>
+<div class="ttc" id="astructCorrelationCurveSettings_html_a22006102a66b0a1d9085a9adea4f6605"><div class="ttname"><a href="structCorrelationCurveSettings.html#a22006102a66b0a1d9085a9adea4f6605">CorrelationCurveSettings::correlation_method</a></div><div class="ttdeci">std::string correlation_method</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:49</div></div>
+<div class="ttc" id="astructCorrelationCurveSettings_html_a50d009f2c835a75adacfc49926425b16"><div class="ttname"><a href="structCorrelationCurveSettings.html#a50d009f2c835a75adacfc49926425b16">CorrelationCurveSettings::n_bins</a></div><div class="ttdeci">unsigned int n_bins</div><div class="ttdoc">Number of lag times in one cascade. Default: 17.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:39</div></div>
+<div class="ttc" id="astructCorrelationCurveSettings_html_a533d982ddd1ec409a62688d2f86ee7ba"><div class="ttname"><a href="structCorrelationCurveSettings.html#a533d982ddd1ec409a62688d2f86ee7ba">CorrelationCurveSettings::get_ncorr</a></div><div class="ttdeci">unsigned int get_ncorr() const</div><div class="ttdoc">The number of points in a correlation curve.</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:42</div></div>
+<div class="ttc" id="astructCorrelationCurveSettings_html_ab2089e2ab56cfd4a77fa25b67dd6ae34"><div class="ttname"><a href="structCorrelationCurveSettings.html#ab2089e2ab56cfd4a77fa25b67dd6ae34">CorrelationCurveSettings::macro_time_duration</a></div><div class="ttdeci">double macro_time_duration</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:32</div></div>
+<div class="ttc" id="astructCorrelationCurveSettings_html_ae2da312aef3400529bceb1992ab1ba80"><div class="ttname"><a href="structCorrelationCurveSettings.html#ae2da312aef3400529bceb1992ab1ba80">CorrelationCurveSettings::n_casc</a></div><div class="ttdeci">unsigned int n_casc</div><div class="ttdef"><b>Definition</b> CorrelatorCurve.h:36</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

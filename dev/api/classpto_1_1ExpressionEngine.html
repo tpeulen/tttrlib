@@ -189,7 +189,7 @@ Static Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<p>The answer to a gate is a bit, and returning it as an array of doubles costs eight bytes a row to say one. The block loop already carries its booleans as one byte per row, so only the block's closing store differs from compute_values: the bytes are packed into words as the block finishes, and no full-length intermediate exists at any point.</p>
+<p>The answer to a gate is a bit, and returning it as an array of doubles costs eight bytes a row to say one. The block loop already carries its booleans as one byte per row, so only the block's closing store differs from <span class="tt"><a class="el" href="#aebc9ca5401b8768e6cde73daebf53e09" title="Evaluate as a curve, writing one double per row.">compute_values</a></span>: the bytes are packed into words as the block finishes, and no full-length intermediate exists at any point.</p>
 <p>A result that is not already boolean &ndash; <span class="tt">"g"</span>, or <span class="tt">"g*2"</span> &ndash; is taken as true where it is not zero, which is numpy's cast to bool.</p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -269,12 +269,12 @@ Static Public Member Functions</h2></td></tr>
 <p>The free names of an already-normalised expression. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">s</td><td>an expression, after <a class="el" href="#a0779a84e9d193f5f64f7f2332c009d17">normalise</a> </td></tr>
+    <tr><td class="paramname">s</td><td>an expression, after <span class="tt"><a class="el" href="#a0779a84e9d193f5f64f7f2332c009d17" title="Rewrite the Python and pandas spellings into the engine&#39;s own.">normalise</a></span> </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the names, deduplicated, in first-appearance order</dd></dl>
-<p>Exposed for the same reason as normalise: a caller that resolves columns before compiling needs exactly this list. </p>
+<p>Exposed for the same reason as <span class="tt"><a class="el" href="#a0779a84e9d193f5f64f7f2332c009d17" title="Rewrite the Python and pandas spellings into the engine&#39;s own.">normalise</a></span>: a caller that resolves columns before compiling needs exactly this list. </p>
 
 </div>
 </div>
@@ -363,7 +363,7 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>The free names of the expression, in first-appearance order. </p>
-<p>These are the columns <a class="el" href="#ae9f9a6770d94556bb6d71d6f83904e9c">compute_mask</a> and <a class="el" href="#aebc9ca5401b8768e6cde73daebf53e09">compute_values</a> expect, in the order they expect them. Names the engine resolves itself &ndash; <span class="tt">pi</span>, <span class="tt">e</span>, and every function it implements &ndash; are not among them. </p>
+<p>These are the columns <a class="el" href="#ae9f9a6770d94556bb6d71d6f83904e9c">compute_mask</a> and <span class="tt"><a class="el" href="#aebc9ca5401b8768e6cde73daebf53e09" title="Evaluate as a curve, writing one double per row.">compute_values</a></span> expect, in the order they expect them. Names the engine resolves itself &ndash; <span class="tt">pi</span>, <span class="tt">e</span>, and every function it implements &ndash; are not among them. </p>
 
 </div>
 </div>

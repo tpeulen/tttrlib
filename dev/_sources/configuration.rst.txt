@@ -19,7 +19,8 @@ read once. A switch is off for ``0``, ``false``, ``no`` and ``off``.
        this output when you report a problem with a file.
    * - ``TTTRLIB_NUM_THREADS``
      - all cores
-     - Number of threads; ``OMP_NUM_THREADS`` is used when it is not set.
+     - Number of threads; ``OMP_NUM_THREADS`` is used when it is not set. Hidden Markov
+       models and the burst variance do not read either: they use all cores.
    * - ``TTTRLIB_USE_OPENMP``
      - on
      - Use several threads at all.

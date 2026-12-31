@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.000** total execution time for 12 files **from auto_examples/fluorescence_decay**:
+**00:05.492** total execution time for 12 files **from auto_examples/fluorescence_decay**:
 
 .. container::
 
@@ -32,39 +32,39 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_blind_irf_estimation.py` (``plot_blind_irf_estimation.py``)
-     - 00:00.000
+   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_fit23_benchmark_1.py` (``plot_fit23_benchmark_1.py``)
+     - 00:02.037
      - 0.0
    * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_convolution_methods.py` (``plot_convolution_methods.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_convolution_routines.py` (``plot_convolution_routines.py``)
-     - 00:00.000
+     - 00:00.662
      - 0.0
    * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_decay_fit_interface.py` (``plot_decay_fit_interface.py``)
-     - 00:00.000
+     - 00:00.597
      - 0.0
    * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_decay_fit_irf_bg.py` (``plot_decay_fit_irf_bg.py``)
-     - 00:00.000
+     - 00:00.486
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_fit23.py` (``plot_fit23.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_fit23_benchmark_1.py` (``plot_fit23_benchmark_1.py``)
-     - 00:00.000
+   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_blind_irf_estimation.py` (``plot_blind_irf_estimation.py``)
+     - 00:00.470
      - 0.0
    * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_fit23_usage_2.py` (``plot_fit23_usage_2.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_fit24.py` (``plot_fit24.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_fit25.py` (``plot_fit25.py``)
-     - 00:00.000
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_fit26.py` (``plot_fit26.py``)
-     - 00:00.000
+     - 00:00.450
      - 0.0
    * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_pile_up.py` (``plot_pile_up.py``)
-     - 00:00.000
+     - 00:00.248
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_convolution_routines.py` (``plot_convolution_routines.py``)
+     - 00:00.191
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_fit25.py` (``plot_fit25.py``)
+     - 00:00.101
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_fit23.py` (``plot_fit23.py``)
+     - 00:00.094
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_fit24.py` (``plot_fit24.py``)
+     - 00:00.087
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_fluorescence_decay_plot_fit26.py` (``plot_fit26.py``)
+     - 00:00.068
      - 0.0

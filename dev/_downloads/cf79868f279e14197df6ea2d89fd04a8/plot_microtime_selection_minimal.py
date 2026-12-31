@@ -2,12 +2,14 @@
 Minimal Microtime Range Selection Example
 =========================================
 
-This example demonstrates microtime range selection for burst analysis without plotting.
+Select photons by their micro time and search for bursts among them.
 """
 import sys
 from pathlib import Path
-import tttrlib
+
+import matplotlib.pyplot as plt
 import numpy as np
+import tttrlib
 
 def select_photons_by_microtime(tttr_data, ranges):
     """Select photons that fall within specified microtime ranges."""
@@ -63,6 +65,15 @@ burst_filter.set_background_parameters(10.0, 0.0)
 
 # Perform burst search
 bursts = burst_filter.find_bursts()
-print(f"\nBurst search completed on filtered data")
+print(f"\nBursts in the selected photons: {len(bursts)}")
 
-print("\nMicrotime selection example completed successfully!")
+fig, ax = plt.subplots(figsize=(6.5, 3.8))
+bins = np.arange(0, 4097, 16)
+ax.hist(micro_times, bins=bins, color="0.8", label="all photons")
+ax.hist(filtered_data.micro_times, bins=bins, color="tab:blue", label="selected")
+ax.set_yscale("log")
+ax.set_xlabel("micro time channel")
+ax.set_ylabel("photons")
+ax.legend()
+fig.tight_layout()
+plt.show()

@@ -238,7 +238,7 @@ std::vector&lt; <a class="el" href="structpto_1_1PtoCue.html">PtoCue</a> &gt;&#1
 <tr class="memdesc:ab4b73bb90687ac476dc14e812c295c42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a link whose target is a URI (<a class="el" href="namespacepto.html#a6bcc953f9bac0d82a023e15db2b800a1">is_link_uri</a>).  <br /></td></tr>
 <tr class="memitem:a75c65fc6e4f4063f809c3d687bc1e56e" id="r_a75c65fc6e4f4063f809c3d687bc1e56e"><td class="memItemLeft" align="right" valign="top"><a id="a75c65fc6e4f4063f809c3d687bc1e56e" name="a75c65fc6e4f4063f809c3d687bc1e56e"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_link</b> (std::uint64_t uid) const</td></tr>
-<tr class="memdesc:a75c65fc6e4f4063f809c3d687bc1e56e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">uid</span> is a link (kPtoLinkPath). <br /></td></tr>
+<tr class="memdesc:a75c65fc6e4f4063f809c3d687bc1e56e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">uid</span> is a link (<span class="tt">kPtoLinkPath</span>). <br /></td></tr>
 <tr class="memitem:aaeaf0e93405744371d7c5ca14d166cf3" id="r_aaeaf0e93405744371d7c5ca14d166cf3"><td class="memItemLeft" align="right" valign="top"><a id="aaeaf0e93405744371d7c5ca14d166cf3" name="aaeaf0e93405744371d7c5ca14d166cf3"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_packed</b> (std::uint64_t uid) const</td></tr>
 <tr class="memdesc:aaeaf0e93405744371d7c5ca14d166cf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">uid</span> is a packed link (<a class="el" href="#a669a688a736fb27e4f0c19fc96b0e93b">pack</a>), whose record <a class="el" href="#ac8c191e434378adc466d150fcce9982a">unpack</a> restores. <br /></td></tr>
@@ -423,7 +423,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
 </div><div class="memdoc">
 
 <p>Add an object compressed with a registered codec. </p>
-<p>The object's encoding becomes <span class="tt">inner_encoding + "+" + codec</span> &ndash; see <a class="el" href="namespacepto.html#a0342b8ac31e5e4cb84488d039ce52157">split_encoding</a> &ndash; and its decoded size is recorded, so <a class="el" href="#a623f216898e0cae9e61ae623f1c9e040">read</a> hands the original bytes back and a listing can say how big they are.</p><dl class="params"><dt>Parameters</dt><dd>
+<p>The object's encoding becomes <span class="tt">inner_encoding + "+" + codec</span> &ndash; see <a class="el" href="namespacepto.html#a0342b8ac31e5e4cb84488d039ce52157">split_encoding</a> &ndash; and its decoded size is recorded, so <span class="tt"><a class="el" href="#a623f216898e0cae9e61ae623f1c9e040" title="The payload, decoded.">read</a></span> hands the original bytes back and a listing can say how big they are.</p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">level</td><td>the codec's level, -1 for its default. </td></tr>
   </table>
@@ -514,7 +514,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
 </div><div class="memdoc">
 
 <p>Add an object whose payload stays in a file outside the container. </p>
-<p>The target's path is recorded relative to the container's directory (absolute when it is on another volume), with its size, its SHA-256 (read once, in blocks) and its modification time; see kPtoLinkPath. <a class="el" href="#ae505c10b98979edd893a92f111aed915">stream</a>, <a class="el" href="#ac8ad98941a01fa7c209c5e8fa9828c68">extract</a>, <a class="el" href="#a623f216898e0cae9e61ae623f1c9e040">read</a> and <a class="el" href="#aa2653c0421b449d9c7a107c2b72416e2">File::open_address</a> then read the target as if it were inside. Kind, encoding and media type are inferred like <a class="el" href="#a1b44f12462c9ee3cf300d8cf9946fbb5">attach</a> when left empty; <span class="tt">name</span> defaults to the target's file name.</p>
+<p>The target's path is recorded relative to the container's directory (absolute when it is on another volume), with its size, its SHA-256 (read once, in blocks) and its modification time; see <span class="tt">kPtoLinkPath</span>. <a class="el" href="#ae505c10b98979edd893a92f111aed915">stream</a>, <a class="el" href="#ac8ad98941a01fa7c209c5e8fa9828c68">extract</a>, <span class="tt"><a class="el" href="#a623f216898e0cae9e61ae623f1c9e040" title="The payload, decoded.">read</a></span> and <a class="el" href="#aa2653c0421b449d9c7a107c2b72416e2">File::open_address</a> then read the target as if it were inside. Kind, encoding and media type are inferred like <a class="el" href="#a1b44f12462c9ee3cf300d8cf9946fbb5">attach</a> when left empty; <span class="tt">name</span> defaults to the target's file name.</p>
 <dl class="section return"><dt>Returns</dt><dd>the uid, or 0 if the target is missing or unreadable; see <a class="el" href="#a370b4e5b9a1f55001d73f6e81b2074b4">error</a>. </dd></dl>
 
 </div>
@@ -582,7 +582,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
 </div><div class="memdoc">
 
 <p>Add a link whose target is a URI (<a class="el" href="namespacepto.html#a6bcc953f9bac0d82a023e15db2b800a1">is_link_uri</a>). </p>
-<p>ptolib cannot hash a remote object, so the caller supplies its size and SHA-256 (lowercase hex); reads then go through the scheme's resolver (<a class="el" href="namespacepto.html#aa446c217f8a47a686061fa43751dfda8">register_link_resolver</a>) and are checked against them. <span class="tt">name</span> defaults to the last segment of the URI's path; kind and encoding to "attachment" and "raw" when left empty.</p>
+<p>ptolib cannot hash a remote object, so the caller supplies its size and SHA-256 (lowercase hex); reads then go through the scheme's resolver (<span class="tt"><a class="el" href="namespacepto.html#aa446c217f8a47a686061fa43751dfda8" title="Register (or replace) the resolver for scheme (case-insensitive). Process-wide.">register_link_resolver</a></span>) and are checked against them. <span class="tt">name</span> defaults to the last segment of the URI's path; kind and encoding to "attachment" and "raw" when left empty.</p>
 <dl class="section return"><dt>Returns</dt><dd>the uid, or 0 if <span class="tt">uri</span> is not a URI or <span class="tt">sha256</span> is not 64 hex digits. </dd></dl>
 
 </div>
@@ -622,7 +622,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
 </div><div class="memdoc">
 
 <p>Bundle a file on disk, letting the file say what it is. </p>
-<p><a class="el" href="#a5eadec2bac1a2c6eed41d3e220bc83ec">add_file</a> with pto_classify_path in front of it: the caller hands over a path and gets an object whose kind, encoding and media type come from the file itself, named after it. The difference is who decides &ndash; <span class="tt"><a class="el" href="#a5eadec2bac1a2c6eed41d3e220bc83ec" title="Add an object whose payload is a file on disk.">add_file</a></span> is for a caller that knows what it embedded, this is for one that has a directory of files and wants them carried.</p>
+<p><a class="el" href="#a5eadec2bac1a2c6eed41d3e220bc83ec">add_file</a> with <span class="tt">pto_classify_path</span> in front of it: the caller hands over a path and gets an object whose kind, encoding and media type come from the file itself, named after it. The difference is who decides &ndash; <span class="tt"><a class="el" href="#a5eadec2bac1a2c6eed41d3e220bc83ec" title="Add an object whose payload is a file on disk.">add_file</a></span> is for a caller that knows what it embedded, this is for one that has a directory of files and wants them carried.</p>
 <p>Every argument after the path overrides what was inferred, so a caller that knows better about one field does not lose the other two.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -677,7 +677,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
 
 <p>What a path would become inside this container. </p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a1b44f12462c9ee3cf300d8cf9946fbb5" title="Bundle a file on disk, letting the file say what it is.">attach</a></dd></dl>
-<p>The default is classify_by_extension: a table of names, and <span class="tt">attachment</span>/<span class="tt">raw</span> for anything it does not know. An application that can recognise a file by its bytes &ndash; a photon library with format sniffers &ndash; overrides this, and <a class="el" href="#a1b44f12462c9ee3cf300d8cf9946fbb5">attach</a> and <a class="el" href="namespacepto.html#a4772b35cce223fe2914c0a22855e1486">pto_bundle_files</a> then pick its answer up. </p>
+<p>The default is <span class="tt"><a class="el" href="namespacepto.html#a05f465eb7304d27663d81d562da76fc3" title="What a name alone says a file is.">classify_by_extension</a></span>: a table of names, and <span class="tt">attachment</span>/<span class="tt">raw</span> for anything it does not know. An application that can recognise a file by its bytes &ndash; a photon library with format sniffers &ndash; overrides this, and <a class="el" href="#a1b44f12462c9ee3cf300d8cf9946fbb5">attach</a> and <a class="el" href="namespacepto.html#a4772b35cce223fe2914c0a22855e1486">pto_bundle_files</a> then pick its answer up. </p>
 
 <p>Reimplemented in <a class="el" href="classtttrlib_1_1io_1_1PtoFile.html#a9340b338ac41fc721d4650bafac92318">tttrlib::io::PtoFile</a>.</p>
 
@@ -755,7 +755,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
   </table>
   </dd>
 </dl>
-<dl class="section see"><dt>See also</dt><dd>pto_align. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><span class="tt">pto_align</span>. </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">reserve</td><td>room to leave after every object, as a fraction of its payload — 0.25 gives a 4 MiB table a megabyte to grow into. The opposite trade: a bigger file that absorbs the next few updates without relocating anything, which is what a container being edited wants. Default 0, which is what a container being archived wants.</td></tr>
@@ -829,8 +829,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
 <p>Take the container apart: every object out into a directory. </p>
 <p>The way back to separate files. A measurement saved as one <span class="tt">.<a class="el" href="namespacepto.html" title="Everything ptolib declares: the DataStore, the .dstore encoding, the PTO container and the expression...">pto</a></span> holding the instrument file and everything computed from it becomes a <span class="tt">.ptu</span> and a table again, for tools that read only those.</p>
 <p>Sidecars land beside what they belong to, under their own names, which is what a Becker &amp; Hickl <span class="tt">.spc</span> needs: its reader looks for the <span class="tt">.set</span> next to it on disk, and would otherwise silently read half a header.</p>
-<p>Each object is named by its PtoObject::name, or by its UID when it has none &ndash; and when two share a name, the later ones get the UID as well, because a name is a label and nothing stops two objects having the same one.</p>
-<p>A name is a relative path and is checked against pto_object_names before <b>anything</b> is written: one object that would land outside <span class="tt">directory</span> fails the whole call, so a caller who sees the failure does not also have half a directory. This is the check that stands between a container somebody else wrote and the filesystem.</p>
+<p>Each object is named by its <span class="tt">PtoObject::name</span>, or by its UID when it has none &ndash; and when two share a name, the later ones get the UID as well, because a name is a label and nothing stops two objects having the same one.</p>
+<p>A name is a relative path and is checked against <span class="tt">pto_object_names</span> before <b>anything</b> is written: one object that would land outside <span class="tt">directory</span> fails the whole call, so a caller who sees the failure does not also have half a directory. This is the check that stands between a container somebody else wrote and the filesystem.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">on_written</td><td>called with each path as it is written, for a caller that wants to report progress. Optional &ndash; and the reason this exists: the CLI used to replicate the naming and the loop to get its progress ticks, which is how it came to be missing the check above. A second implementation is a second place to fix.</td></tr>
@@ -1012,7 +1012,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Push buffered writes to the operating system, so a second handle on File::filename sees what this one wrote. </p>
+<p>Push buffered writes to the operating system, so a second handle on <span class="tt">File::filename</span> sees what this one wrote. </p>
 
 </div>
 </div>
@@ -1150,7 +1150,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
 </dl>
 <dl class="section user"><dt>One writer at a time</dt><dd>A writable open takes an exclusive advisory lock on the file and returns false at once &ndash; never blocking &ndash; if another process or another <span class="tt"><a class="el" href="classpto_1_1File.html" title="A PTO file, open for reading or for writing.">File</a></span> already holds it; <a class="el" href="#a370b4e5b9a1f55001d73f6e81b2074b4">error</a> then says it is open for writing elsewhere. Two writers each carry their own slot table, freelist and generation counter, so concurrent writers would corrupt each other's state.</dd></dl>
 <dl class="section user"><dt>Reading while another process writes</dt><dd>A read-only open takes no lock and returns one committed state: it reads again if a commit came in between, and fails after five seconds of commits without a pause. Payloads are read later, from the positions of that state, whose space a later commit may use again; open again to see the newer one.</dd></dl>
-<p>The lock lives on the descriptor: close drops it, so does a failed open, and so does the process ending, however it ends. </p>
+<p>The lock lives on the descriptor: <span class="tt">close</span> drops it, so does a failed open, and so does the process ending, however it ends. </p>
 
 </div>
 </div>
@@ -1255,7 +1255,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>pto_update_store</b> 
 </div><div class="memdoc">
 
 <p><span class="tt">n</span> bytes of a payload, starting <span class="tt">at</span> bytes into it. </p>
-<p>The binding-facing half of read_at: a caller pages through a payload at whatever granularity suits, instead of materialising all of it to look at part of it. Reads short at the end of the payload rather than throwing, like a file read does. Pages the bytes as stored: a compressed object is paged compressed, since a window of a compressed stream has no meaning on its own &ndash; <a class="el" href="#a623f216898e0cae9e61ae623f1c9e040">read</a> decodes it whole.</p>
+<p>The binding-facing half of <span class="tt"><a class="el" href="#a189ffc568a9dff38b944126fcf544be5" title="n bytes of a payload into a caller&#39;s buffer, no copy in between.">read_at</a></span>: a caller pages through a payload at whatever granularity suits, instead of materialising all of it to look at part of it. Reads short at the end of the payload rather than throwing, like a file read does. Pages the bytes as stored: a compressed object is paged compressed, since a window of a compressed stream has no meaning on its own &ndash; <span class="tt"><a class="el" href="#a623f216898e0cae9e61ae623f1c9e040" title="The payload, decoded.">read</a></span> decodes it whole.</p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">std::runtime_error</td><td>if there is no such object. </td></tr>
@@ -1571,7 +1571,7 @@ also true" — the difference between the two is exactly the difference between 
 </div><div class="memdoc">
 
 <p>Replace an object's payload, keeping its UID. </p>
-<p>Rewrites in place when the new payload fits the room the old one had, which is the point of the whole format: nothing else in the file moves, whatever else is in it. When it does not fit, the object is written elsewhere and the old space becomes free at the next <a class="el" href="#a8e9057b066ff7df813acf7f178576579">commit</a> &ndash; the UID survives, the offset does not. In place there is no way back: the old payload is gone at once, and an interrupted write leaves parts of both. </p>
+<p>Rewrites in place when the new payload fits the room the old one had, which is the point of the whole format: nothing else in the file moves, whatever else is in it. When it does not fit, the object is written elsewhere and the old space becomes free at the next <a class="el" href="#a8e9057b066ff7df813acf7f178576579">commit</a> &ndash; the UID survives, the offset does not. In place there is no way back: the old payload is gone at once, and an interrupted write leaves parts of both. An object whose header crosses a block of 4096 octets is written elsewhere too; only tight files and files of versions up to 0.4.0 have such objects. </p>
 
 </div>
 </div>
@@ -1603,7 +1603,7 @@ also true" — the difference between the two is exactly the difference between 
         </tr>
       </table>
 </div><div class="memdoc">
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="#affe941b8d88009c9f7f3fc9f9f9e0bce" title="Replace an object&#39;s payload, keeping its UID.">update</a>, for an <a class="el" href="#a98aa2211ebb856ce6e2365a3cc08d19d">object</a> added with add_coded: the new payload is compressed with the <a class="el" href="#a98aa2211ebb856ce6e2365a3cc08d19d">object</a>'s own codec, in place where it fits. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#affe941b8d88009c9f7f3fc9f9f9e0bce" title="Replace an object&#39;s payload, keeping its UID.">update</a>, for an <a class="el" href="#a98aa2211ebb856ce6e2365a3cc08d19d">object</a> added with <span class="tt"><a class="el" href="#afe41bec94672ab3786497f00ac216dc2" title="Add an object compressed with a registered codec.">add_coded</a></span>: the new payload is compressed with the <a class="el" href="#a98aa2211ebb856ce6e2365a3cc08d19d">object</a>'s own codec, in place where it fits. </dd></dl>
 
 </div>
 </div>
@@ -1699,7 +1699,7 @@ also true" — the difference between the two is exactly the difference between 
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a42dae25286b66448a65c89e798a1c208" title="Add a DataStore as an object, encoded as dstore.">pto_add_store</a>, written with StoreOptions: the <a class="el" href="#a98aa2211ebb856ce6e2365a3cc08d19d">object</a> stays encoded <span class="tt">dstore</span>, and the compression is inside it, per column, so the directory and every partial <a class="el" href="#a623f216898e0cae9e61ae623f1c9e040" title="The payload, decoded.">read</a> still work. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a42dae25286b66448a65c89e798a1c208" title="Add a DataStore as an object, encoded as dstore.">pto_add_store</a>, written with <span class="tt"><a class="el" href="structpto_1_1StoreOptions.html" title="How a store is written: which codec, if any, and how hard.">StoreOptions</a></span>: the <a class="el" href="#a98aa2211ebb856ce6e2365a3cc08d19d">object</a> stays encoded <span class="tt">dstore</span>, and the compression is inside it, per column, so the directory and every partial <a class="el" href="#a623f216898e0cae9e61ae623f1c9e040" title="The payload, decoded.">read</a> still work. </dd></dl>
 
 </div>
 </div>
@@ -1873,7 +1873,7 @@ also true" — the difference between the two is exactly the difference between 
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a02c2ed3d6d300c88223bec4788e6227b" title="Replace a dstore object&#39;s payload from a store, in place where it fits.">pto_update_store</a>, with <a class="el" href="structpto_1_1StoreOptions.html">StoreOptions</a>. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a02c2ed3d6d300c88223bec4788e6227b" title="Replace a dstore object&#39;s payload from a store, in place where it fits.">pto_update_store</a>, with <span class="tt"><a class="el" href="structpto_1_1StoreOptions.html" title="How a store is written: which codec, if any, and how hard.">StoreOptions</a></span>. </dd></dl>
 
 </div>
 </div>

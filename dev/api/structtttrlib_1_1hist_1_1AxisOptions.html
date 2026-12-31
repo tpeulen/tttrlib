@@ -98,14 +98,14 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a6cd2ac7f4d2a155d1d052d4a970add27" id="r_a6cd2ac7f4d2a155d1d052d4a970add27"><td class="memItemLeft" align="right" valign="top"><a id="a6cd2ac7f4d2a155d1d052d4a970add27" name="a6cd2ac7f4d2a155d1d052d4a970add27"></a>
-static <a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html">AxisOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><b>none</b> ()</td></tr>
-<tr class="memitem:adcd8ea7dc277ef742a0fa0c0448f5da8" id="r_adcd8ea7dc277ef742a0fa0c0448f5da8"><td class="memItemLeft" align="right" valign="top"><a id="adcd8ea7dc277ef742a0fa0c0448f5da8" name="adcd8ea7dc277ef742a0fa0c0448f5da8"></a>
-static <a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html">AxisOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><b>flow</b> ()</td></tr>
-<tr class="memitem:ae76afb9e92c1d4258ee002cbd91e9ea6" id="r_ae76afb9e92c1d4258ee002cbd91e9ea6"><td class="memItemLeft" align="right" valign="top"><a id="ae76afb9e92c1d4258ee002cbd91e9ea6" name="ae76afb9e92c1d4258ee002cbd91e9ea6"></a>
-static <a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html">AxisOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><b>circular_</b> ()</td></tr>
-<tr class="memitem:ae53b364f3fa4d2dee31c9d1e1234c348" id="r_ae53b364f3fa4d2dee31c9d1e1234c348"><td class="memItemLeft" align="right" valign="top"><a id="ae53b364f3fa4d2dee31c9d1e1234c348" name="ae53b364f3fa4d2dee31c9d1e1234c348"></a>
-static <a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html">AxisOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><b>growing</b> ()</td></tr>
+<tr class="memitem:a6cd2ac7f4d2a155d1d052d4a970add27" id="r_a6cd2ac7f4d2a155d1d052d4a970add27"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html">AxisOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cd2ac7f4d2a155d1d052d4a970add27">none</a> ()</td></tr>
+<tr class="memdesc:a6cd2ac7f4d2a155d1d052d4a970add27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives options without underflow and overflow bin.  <br /></td></tr>
+<tr class="memitem:adcd8ea7dc277ef742a0fa0c0448f5da8" id="r_adcd8ea7dc277ef742a0fa0c0448f5da8"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html">AxisOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adcd8ea7dc277ef742a0fa0c0448f5da8">flow</a> ()</td></tr>
+<tr class="memdesc:adcd8ea7dc277ef742a0fa0c0448f5da8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the default options: an underflow and an overflow bin.  <br /></td></tr>
+<tr class="memitem:ae76afb9e92c1d4258ee002cbd91e9ea6" id="r_ae76afb9e92c1d4258ee002cbd91e9ea6"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html">AxisOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae76afb9e92c1d4258ee002cbd91e9ea6">circular_</a> ()</td></tr>
+<tr class="memdesc:ae76afb9e92c1d4258ee002cbd91e9ea6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the options of a circular axis, as for an angle or a phase.  <br /></td></tr>
+<tr class="memitem:ae53b364f3fa4d2dee31c9d1e1234c348" id="r_ae53b364f3fa4d2dee31c9d1e1234c348"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html">AxisOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae53b364f3fa4d2dee31c9d1e1234c348">growing</a> ()</td></tr>
+<tr class="memdesc:ae53b364f3fa4d2dee31c9d1e1234c348"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the options of an axis that grows with the data.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -122,7 +122,120 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>growth</b> = false</t
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Per-axis options. </p>
 <p><span class="tt">underflow</span>/<span class="tt">overflow</span> add the bins that catch what falls off each end. <span class="tt">circular</span> wraps instead, which is what an angle or a phase wants &ndash; and is why it is mutually exclusive with flow bins: nothing can fall off a circle. <span class="tt">growth</span> extends the axis to fit whatever arrives. </p>
-</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ae76afb9e92c1d4258ee002cbd91e9ea6" name="ae76afb9e92c1d4258ee002cbd91e9ea6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae76afb9e92c1d4258ee002cbd91e9ea6">&#9670;&#160;</a></span>circular_()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html">AxisOptions</a> tttrlib::hist::AxisOptions::circular_ </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the options of a circular axis, as for an angle or a phase. </p>
+<p>On a regular, log, sqrt or pow axis a value outside the axis is wrapped around onto it: one bin above the last bin is the first bin. On an integer or a variable axis every value outside goes to the first bin. There is no underflow and no overflow bin. </p><dl class="section return"><dt>Returns</dt><dd><a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html" title="Per-axis options.">AxisOptions</a> with circular True, the rest False </dd></dl>
+
+</div>
+</div>
+<a id="adcd8ea7dc277ef742a0fa0c0448f5da8" name="adcd8ea7dc277ef742a0fa0c0448f5da8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcd8ea7dc277ef742a0fa0c0448f5da8">&#9670;&#160;</a></span>flow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html">AxisOptions</a> tttrlib::hist::AxisOptions::flow </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the default options: an underflow and an overflow bin. </p>
+<p>Values below the axis are counted in the underflow bin, values above it in the overflow bin. The same as <span class="tt">AxisOptions()</span>. </p><dl class="section return"><dt>Returns</dt><dd><a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html" title="Per-axis options.">AxisOptions</a> with underflow and overflow True, the rest False </dd></dl>
+
+</div>
+</div>
+<a id="ae53b364f3fa4d2dee31c9d1e1234c348" name="ae53b364f3fa4d2dee31c9d1e1234c348"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae53b364f3fa4d2dee31c9d1e1234c348">&#9670;&#160;</a></span>growing()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html">AxisOptions</a> tttrlib::hist::AxisOptions::growing </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the options of an axis that grows with the data. </p>
+<p>When a fill brings finite values outside the axis, the histogram replaces the axis by a longer one with the same bin width (hi - lo) / n_bins and keeps the counts. The longer axis is always a regular axis. There is no underflow and no overflow bin. </p><dl class="section return"><dt>Returns</dt><dd><a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html" title="Per-axis options.">AxisOptions</a> with growth True, the rest False </dd></dl>
+
+</div>
+</div>
+<a id="a6cd2ac7f4d2a155d1d052d4a970add27" name="a6cd2ac7f4d2a155d1d052d4a970add27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cd2ac7f4d2a155d1d052d4a970add27">&#9670;&#160;</a></span>none()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html">AxisOptions</a> tttrlib::hist::AxisOptions::none </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives options without underflow and overflow bin. </p>
+<p>A histogram does not count a value that is below or above such an axis. </p><dl class="section return"><dt>Returns</dt><dd><a class="el" href="structtttrlib_1_1hist_1_1AxisOptions.html" title="Per-axis options.">AxisOptions</a> with underflow, overflow, circular, growth and closed_upper all False </dd></dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a7fe20e02fd34267e7049e1aa4424ea50" name="a7fe20e02fd34267e7049e1aa4424ea50"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7fe20e02fd34267e7049e1aa4424ea50">&#9670;&#160;</a></span>closed_upper</h2>
 

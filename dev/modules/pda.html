@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/pda';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -83,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -621,16 +622,16 @@ explicitly into account. Hence, the fitted width has no physical meaning and
 overlapping cannot be resolved accurately and minor states may be overlooked.
 Furthermore, without proper weighting of the residuals the fit quality cannot
 be judged. These complications were overcome by Photon Distribution Analysis <a class="reference internal" href="../glossary.html#term-PDA"><span class="xref std std-term">PDA</span></a>
-and related methods <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../zreferences.html#id25" title="Matthew Antonik, Suren Felekyan, Alexander Gaiduk, and Claus AM Seidel. Separating structural heterogeneities from stochastic variations in fluorescence resonance energy transfer distributions via photon distribution analysis. The Journal of Physical Chemistry B, 110(13):6970–6978, 2006.">AFGS06b</a>, <a class="reference internal" href="../zreferences.html#id72" title="Irina V Gopich and Attila Szabo. Photon counting histograms for diffusing fluorophores. The Journal of Physical Chemistry B, 109(37):17683–17688, 2005. doi:10.1021/jp052345f.">GS05b</a>, <a class="reference internal" href="../zreferences.html#id24" title="Stanislav Kalinin, Suren Felekyan, Matthew Antonik, and Claus AM Seidel. Probability distribution analysis of single-molecule fluorescence anisotropy and resonance energy transfer. The Journal of Physical Chemistry B, 111(34):10253–10262, 2007.">KFAS07b</a>, <a class="reference internal" href="../zreferences.html#id23" title="Stanislav Kalinin, Suren Felekyan, Alessandro Valeri, and Claus AM Seidel. Characterizing multiple molecular states in single-molecule multiparameter fluorescence detection by probability distribution analysis. The Journal of Physical Chemistry B, 112(28):8361–8374, 2008.">KFVS08</a>, <a class="reference internal" href="../zreferences.html#id26" title="Eyal Nir, Xavier Michalet, Kambiz M Hamadani, Ted A Laurence, Daniel Neuhauser, Yevgeniy Kovchegov, and Shimon Weiss. Shot-noise limited single-molecule fret histograms: comparison between theory and experiments. The Journal of Physical Chemistry B, 110(44):22103–22124, 2006.">NMH+06</a>, <a class="reference internal" href="../zreferences.html#id22" title="Toma E Tomov, Roman Tsukanov, Rula Masoud, Miran Liber, Noa Plavner, and Eyal Nir. Disentangling subpopulations in single-molecule fret and alex experiments with photon distribution analysis. Biophysical journal, 102(5):1163–1173, 2012.">TTM+12</a>]</span></p>
+and related methods <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../zreferences.html#id25" title="Matthew Antonik, Suren Felekyan, Alexander Gaiduk, and Claus AM Seidel. Separating structural heterogeneities from stochastic variations in fluorescence resonance energy transfer distributions via photon distribution analysis. The Journal of Physical Chemistry B, 110(13):6970–6978, 2006.">AFGS06b</a>, <a class="reference internal" href="../zreferences.html#id86" title="Irina V Gopich and Attila Szabo. Photon counting histograms for diffusing fluorophores. The Journal of Physical Chemistry B, 109(37):17683–17688, 2005. doi:10.1021/jp052345f.">GS05b</a>, <a class="reference internal" href="../zreferences.html#id24" title="Stanislav Kalinin, Suren Felekyan, Matthew Antonik, and Claus AM Seidel. Probability distribution analysis of single-molecule fluorescence anisotropy and resonance energy transfer. The Journal of Physical Chemistry B, 111(34):10253–10262, 2007.">KFAS07b</a>, <a class="reference internal" href="../zreferences.html#id23" title="Stanislav Kalinin, Suren Felekyan, Alessandro Valeri, and Claus AM Seidel. Characterizing multiple molecular states in single-molecule multiparameter fluorescence detection by probability distribution analysis. The Journal of Physical Chemistry B, 112(28):8361–8374, 2008.">KFVS08</a>, <a class="reference internal" href="../zreferences.html#id26" title="Eyal Nir, Xavier Michalet, Kambiz M Hamadani, Ted A Laurence, Daniel Neuhauser, Yevgeniy Kovchegov, and Shimon Weiss. Shot-noise limited single-molecule fret histograms: comparison between theory and experiments. The Journal of Physical Chemistry B, 110(44):22103–22124, 2006.">NMH+06</a>, <a class="reference internal" href="../zreferences.html#id22" title="Toma E Tomov, Roman Tsukanov, Rula Masoud, Miran Liber, Noa Plavner, and Eyal Nir. Disentangling subpopulations in single-molecule fret and alex experiments with photon distribution analysis. Biophysical journal, 102(5):1163–1173, 2012.">TTM+12</a>]</span></p>
 <p>In <a class="reference internal" href="../glossary.html#term-PDA"><span class="xref std std-term">PDA</span></a> the Poisson noise of the data is explicitly accounted for by
 computing the probability <span class="math notranslate nohighlight">\(P(S_G,S_R)\)</span> to observe a certain combination
 of photons collected in the “green”, G, and “red”, R, detection channel for a
 defined time-window:</p>
 <div class="math notranslate nohighlight">
-\[P(S_G,S_R)=\sum_{S_G,S_R} P(F)P(F_G,F_R|F)P(B_G)P(B_R)
-S_G = F_G + B_G
-S_R = F_R + B_R\]</div>
-<p>Here the fluorescence intensity distribution, <span class="math notranslate nohighlight">\(P(F)\)</span>, is obtained from the
+\[\begin{split}P(S_G,S_R)=\sum_{\substack{F_G + B_G = S_G \\ F_R + B_R = S_R}} P(F)\,P(F_G,F_R|F)\,P(B_G)\,P(B_R),
+\qquad F = F_G + F_R\end{split}\]</div>
+<p>The sum runs over all ways to split the signal of each channel into fluorescence and
+background. Here the fluorescence intensity distribution, <span class="math notranslate nohighlight">\(P(F)\)</span>, is obtained from the
 total signal intensity distribution <span class="math notranslate nohighlight">\(P(S)\)</span> assuming that the background signals
 <span class="math notranslate nohighlight">\(B_G\)</span> and <span class="math notranslate nohighlight">\(B_R\)</span> follow a Poisson distribution <span class="math notranslate nohighlight">\(P(B_G)\)</span> and
 <span class="math notranslate nohighlight">\(P(B_R)\)</span>, with known mean intensities, <span class="math notranslate nohighlight">\(\langle B_G \rangle\)</span>
@@ -652,8 +653,243 @@ FRET-related parameter, which can be expresses as a function of <span class="mat
 (e.g., signal ratio <span class="math notranslate nohighlight">\(S_G/S_R\)</span> or FRET efficiency <span class="math notranslate nohighlight">\(E\)</span>) <span class="bibtex-citation" id="id5">[<a class="reference internal" href="../zreferences.html#id24" title="Stanislav Kalinin, Suren Felekyan, Matthew Antonik, and Claus AM Seidel. Probability distribution analysis of single-molecule fluorescence anisotropy and resonance energy transfer. The Journal of Physical Chemistry B, 111(34):10253–10262, 2007.">KFAS07b</a>]</span>. Fitting
 such histograms obtained for a single species requires only one floating parameter, <span class="math notranslate nohighlight">\(p_G\)</span>.</p>
 </section>
+<section id="what-tttrlib-computes">
+<span id="pda-what-is-computed"></span><h2>What tttrlib computes<a class="headerlink" href="#what-tttrlib-computes" title="Link to this heading">#</a></h2>
+<p>This section gives the formulas of the code. Channel 1 is the “green” and channel 2 the
+“red” channel of the text above, and <span class="math notranslate nohighlight">\(p_1 = p_G\)</span>. The two channels can be any two
+groups of detectors, for example VV and VH for a histogram of the anisotropy
+<span class="bibtex-citation" id="id6">[<a class="reference internal" href="../zreferences.html#id24" title="Stanislav Kalinin, Suren Felekyan, Matthew Antonik, and Claus AM Seidel. Probability distribution analysis of single-molecule fluorescence anisotropy and resonance energy transfer. The Journal of Physical Chemistry B, 111(34):10253–10262, 2007.">KFAS07b</a>]</span>.</p>
+<p>The method is from Antonik et al. <span class="bibtex-citation" id="id7">[<a class="reference internal" href="../zreferences.html#id25" title="Matthew Antonik, Suren Felekyan, Alexander Gaiduk, and Claus AM Seidel. Separating structural heterogeneities from stochastic variations in fluorescence resonance energy transfer distributions via photon distribution analysis. The Journal of Physical Chemistry B, 110(13):6970–6978, 2006.">AFGS06b</a>]</span>
+(<a class="reference external" href="https://doi.org/10.1021/jp057257+">doi:10.1021/jp057257+</a>) and Kalinin et al.
+<span class="bibtex-citation" id="id8">[<a class="reference internal" href="../zreferences.html#id24" title="Stanislav Kalinin, Suren Felekyan, Matthew Antonik, and Claus AM Seidel. Probability distribution analysis of single-molecule fluorescence anisotropy and resonance energy transfer. The Journal of Physical Chemistry B, 111(34):10253–10262, 2007.">KFAS07b</a>]</span>
+(<a class="reference external" href="https://doi.org/10.1021/jp072293p">doi:10.1021/jp072293p</a>).
+<a class="reference internal" href="#differences-from-the-publications">Differences from the publications</a> lists what the library does in another way and what
+it leaves out.</p>
+<section id="model-matrix">
+<h3>Model matrix<a class="headerlink" href="#model-matrix" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Pda</span></code> takes these values:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 30.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Argument</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(N_{max}\)</span> (photons)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hist2d_nmax</span></code></p></td>
+<td><p>Largest number of photons in a time window</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(P(F)\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pF</span></code></p></td>
+<td><p>Distribution of the number of fluorescence photons <span class="math notranslate nohighlight">\(F\)</span> (photons) in a time
+window: the values for <span class="math notranslate nohighlight">\(F = 0, 1, \dots, N_{max}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(a_j\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">amplitude</span></code></p></td>
+<td><p>Weight of species <span class="math notranslate nohighlight">\(j\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(p_j\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">probability_ch1</span></code></p></td>
+<td><p>Probability that a fluorescence photon of species <span class="math notranslate nohighlight">\(j\)</span> is registered in
+channel 1</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\langle B_1 \rangle\)</span>, <span class="math notranslate nohighlight">\(\langle B_2 \rangle\)</span> (photons)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">background_ch1</span></code>, <code class="docutils literal notranslate"><span class="pre">background_ch2</span></code></p></td>
+<td><p>Mean number of background photons in a time window, in channel 1 and 2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The fluorescence photons of a time window are divided between the two channels by a
+binomial distribution. All species have the same <span class="math notranslate nohighlight">\(P(F)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[P_F(F_1, F_2) = P(F_1 + F_2) \sum_j a_j \binom{F_1 + F_2}{F_1}\, p_j^{F_1} (1 - p_j)^{F_2}\]</div>
+<p><span class="math notranslate nohighlight">\(F_1\)</span> and <span class="math notranslate nohighlight">\(F_2\)</span> (photons) are the numbers of fluorescence photons in channel
+1 and 2. The background of each channel is Poisson distributed and does not depend on
+the fluorescence. <span class="math notranslate nohighlight">\(S_1 = F_1 + B_1\)</span> and <span class="math notranslate nohighlight">\(S_2 = F_2 + B_2\)</span> (photons) are the
+numbers of all photons in the two channels:</p>
+<div class="math notranslate nohighlight">
+\[P(S_1, S_2) = \sum_{F_1 = 0}^{S_1} \sum_{F_2 = 0}^{S_2} P_F(F_1, F_2)\,
+    \mathrm{Pois}(S_1 - F_1; \langle B_1 \rangle)\,
+    \mathrm{Pois}(S_2 - F_2; \langle B_2 \rangle),
+\qquad
+\mathrm{Pois}(k; \lambda) = \frac{\lambda^k e^{-\lambda}}{k!}\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pda.s1s2</span></code> is this matrix. It has <span class="math notranslate nohighlight">\(N_{max} + 1\)</span> rows and columns. The row is
+<span class="math notranslate nohighlight">\(S_1\)</span>, the column is <span class="math notranslate nohighlight">\(S_2\)</span>.</p>
+<ul class="simple">
+<li><p>Elements with <span class="math notranslate nohighlight">\(S_1 + S_2 &gt; N_{max}\)</span> are 0.</p></li>
+<li><p>Nothing is normalised. <span class="math notranslate nohighlight">\(P(F)\)</span> and the amplitudes are used as they are given. With
+<span class="math notranslate nohighlight">\(\sum_j a_j = 1\)</span> and <span class="math notranslate nohighlight">\(\sum_F P(F) = 1\)</span> the matrix sums to
+<span class="math notranslate nohighlight">\(\sum_F P(F) \Pr(B \le N_{max} - F)\)</span>. <span class="math notranslate nohighlight">\(B\)</span> (photons) is the background of
+both channels together, Poisson distributed with the mean
+<span class="math notranslate nohighlight">\(\langle B_1 \rangle + \langle B_2 \rangle\)</span>. What is missing to 1 is the
+probability of a time window with more than <span class="math notranslate nohighlight">\(N_{max}\)</span> photons.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">pF</span></code> holds numbers of time windows instead of probabilities, the matrix holds
+expected numbers of time windows.</p></li>
+<li><p>The elements with <span class="math notranslate nohighlight">\(S_1 + S_2 = S\)</span> sum to
+<span class="math notranslate nohighlight">\(P(S) = \sum_F P(F)\, \mathrm{Pois}(S - F; \langle B_1 \rangle + \langle B_2 \rangle)\)</span>.
+The distribution of all photons of the model is <span class="math notranslate nohighlight">\(P(F)\)</span>, moved to higher numbers
+by the background. The library does not calculate <span class="math notranslate nohighlight">\(P(F)\)</span> from a measured
+<span class="math notranslate nohighlight">\(P(S)\)</span>.</p></li>
+<li><p>Poisson terms of the background below <span class="math notranslate nohighlight">\(10^{-15}\)</span> at high photon numbers are
+left out.</p></li>
+</ul>
+</section>
+<section id="histogram">
+<h3>Histogram<a class="headerlink" href="#histogram" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">get_1dhistogram</span></code> turns the matrix into a histogram of a quantity <span class="math notranslate nohighlight">\(f(S_1, S_2)\)</span>.
+<span class="math notranslate nohighlight">\(f\)</span> is the function assigned to <code class="docutils literal notranslate"><span class="pre">histogram_function</span></code>. Without one it is the
+signal ratio <span class="math notranslate nohighlight">\(S_1 / S_2\)</span>.</p>
+<p>The histogram has <code class="docutils literal notranslate"><span class="pre">n_bins</span></code> bins. Their centres are returned as <code class="docutils literal notranslate"><span class="pre">x</span></code>:</p>
+<div class="math notranslate nohighlight">
+\[x_k = x_{min} + k\,w, \qquad w = \frac{x_{max} - x_{min}}{n_{bins} - 1},
+\qquad k = 0, \dots, n_{bins} - 1\]</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">log_x=True</span></code> the same holds for <span class="math notranslate nohighlight">\(\ln x\)</span> in place of <span class="math notranslate nohighlight">\(x\)</span>. Bin <span class="math notranslate nohighlight">\(k\)</span>
+takes the values <span class="math notranslate nohighlight">\(x_k - w/2 \le f &lt; x_k + w/2\)</span>. Its height is the sum of the matrix
+elements that fall into it:</p>
+<div class="math notranslate nohighlight">
+\[y_k = \sum_{(S_1, S_2)\, \in\, \mathrm{bin}\ k} P(S_1, S_2),
+\qquad N_{min} \le S_1 + S_2 \le N_{max}\]</div>
+<p><span class="math notranslate nohighlight">\(N_{min}\)</span> (photons) is <code class="docutils literal notranslate"><span class="pre">hist2d_nmin</span></code>, or <code class="docutils literal notranslate"><span class="pre">n_min</span></code> of the call. With
+<code class="docutils literal notranslate"><span class="pre">skip_zero_photon=True</span></code> (the default) only elements with <span class="math notranslate nohighlight">\(S_1 \ge 1\)</span> and
+<span class="math notranslate nohighlight">\(S_2 \ge 1\)</span> are counted. Values of <span class="math notranslate nohighlight">\(f\)</span> outside the axis are left out. The
+histogram is not normalised: its sum is the probability of a time window that passes
+these conditions.</p>
+<p>A ratio of two small numbers often lies exactly on the edge between two bins. Rounding
+then decides which of the two bins it goes to. A model and a measured matrix that are
+projected with the same call are treated alike.</p>
+<p><code class="docutils literal notranslate"><span class="pre">get_1dhistogram_per_species</span></code> returns <span class="math notranslate nohighlight">\(y_k^{(j)}\)</span>, the histogram of each species
+alone with the amplitude 1. The model is linear in the amplitudes, so the histogram of
+the mixture is <span class="math notranslate nohighlight">\(y_k = \sum_j a_j\, y_k^{(j)}\)</span>.</p>
+</section>
+<section id="measured-matrix">
+<h3>Measured matrix<a class="headerlink" href="#measured-matrix" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Pda.compute_experimental_histograms</span></code> cuts the stream of events into time windows and
+counts the photons of each window.</p>
+<ul class="simple">
+<li><p>A window starts at an event. It ends before the first event that is at least
+<code class="docutils literal notranslate"><span class="pre">minimum_time_window_length</span></code> (seconds) later. That event starts the next window.
+The windows are not on a fixed time grid, and a time without events belongs to no
+window.</p></li>
+<li><p><span class="math notranslate nohighlight">\(n_1\)</span> and <span class="math notranslate nohighlight">\(n_2\)</span> (photons) are the numbers of events of a window with a
+routing channel in <code class="docutils literal notranslate"><span class="pre">channels_1</span></code> and <code class="docutils literal notranslate"><span class="pre">channels_2</span></code>. A window is used if
+<span class="math notranslate nohighlight">\(n_1 + n_2\)</span> is at least <code class="docutils literal notranslate"><span class="pre">minimum_number_of_photons</span></code> and at most
+<code class="docutils literal notranslate"><span class="pre">maximum_number_of_photons</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">s1s2[n1,</span> <span class="pre">n2]</span></code> is the number of used windows with <span class="math notranslate nohighlight">\(n_1\)</span> and <span class="math notranslate nohighlight">\(n_2\)</span>
+photons. <code class="docutils literal notranslate"><span class="pre">p_s[n]</span></code> is the number of used windows with <span class="math notranslate nohighlight">\(n = n_1 + n_2\)</span> photons.
+Both are numbers of windows, not probabilities.</p></li>
+</ul>
+</section>
+<section id="burst-likelihood">
+<h3>Burst likelihood<a class="headerlink" href="#burst-likelihood" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">PdaBurstLikelihood</span></code> builds no matrix. It calculates the likelihood of every burst (or
+time window) from its photon numbers <span class="math notranslate nohighlight">\(S_c\)</span> (photons) in <span class="math notranslate nohighlight">\(K\)</span> channels, with
+<span class="math notranslate nohighlight">\(N = \sum_c S_c\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[L = \sum_{b_1 = 0}^{S_1} \cdots \sum_{b_K = 0}^{S_K}
+    \left[ \prod_{c=1}^{K} \mathrm{Pois}(b_c; \langle B_c \rangle) \right]
+    P(n)\; n! \prod_{c=1}^{K} \frac{p_c^{S_c - b_c}}{(S_c - b_c)!},
+\qquad n = N - \sum_{c=1}^{K} b_c\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 76.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(b_c\)</span> (photons)</p></td>
+<td><p>Number of background photons in channel <span class="math notranslate nohighlight">\(c\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\langle B_c \rangle\)</span> (photons)</p></td>
+<td><p>Mean number of background photons in channel <span class="math notranslate nohighlight">\(c\)</span> per burst (<code class="docutils literal notranslate"><span class="pre">background</span></code>).
+It is the same for all bursts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(n\)</span> (photons)</p></td>
+<td><p>Number of fluorescence photons of the burst</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(p_c\)</span></p></td>
+<td><p>Probability that a fluorescence photon is registered in channel <span class="math notranslate nohighlight">\(c\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(P(n)\)</span></p></td>
+<td><p>Distribution of the number of fluorescence photons (<code class="docutils literal notranslate"><span class="pre">photon_number_pmf</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The factors after <span class="math notranslate nohighlight">\(P(n)\)</span> are the multinomial distribution of the fluorescence
+photons. For two channels, one species and <code class="docutils literal notranslate"><span class="pre">photon_number_pmf</span></code> equal to <code class="docutils literal notranslate"><span class="pre">pF</span></code>, this is
+<span class="math notranslate nohighlight">\(P(S_1, S_2)\)</span> of the model matrix, without the limit <span class="math notranslate nohighlight">\(N_{max}\)</span>.</p>
+<ul class="simple">
+<li><p>Without <code class="docutils literal notranslate"><span class="pre">photon_number_pmf</span></code>, <span class="math notranslate nohighlight">\(P(n) = 1\)</span> for every <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+<li><p>Without background and without <code class="docutils literal notranslate"><span class="pre">photon_number_pmf</span></code>, <span class="math notranslate nohighlight">\(L\)</span> is the multinomial
+probability of the photon numbers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code> returns <span class="math notranslate nohighlight">\(\ln L\)</span> of every burst. <code class="docutils literal notranslate"><span class="pre">total_log_likelihood</span></code>
+returns the sum over the bursts, for each row of probabilities.</p></li>
+<li><p>The sums over <span class="math notranslate nohighlight">\(b_c\)</span> end where the remaining terms are negligible
+(<code class="docutils literal notranslate"><span class="pre">tolerance</span></code>, <span class="math notranslate nohighlight">\(10^{-12}\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(\langle B_c \rangle\)</span> does not depend on the length of the burst. Use time
+windows of one length, or bursts of similar length.</p></li>
+</ul>
+</section>
+<section id="three-dyes">
+<h3>Three dyes<a class="headerlink" href="#three-dyes" title="Link to this heading">#</a></h3>
+<p>The probabilities <span class="math notranslate nohighlight">\(p_c\)</span> come from your model. For a chain of <span class="math notranslate nohighlight">\(K\)</span> dyes, numbered
+from the bluest (0) to the reddest (<span class="math notranslate nohighlight">\(K - 1\)</span>), two functions calculate them from
+distances.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tttrlib.transfer_matrix_3c(distances,</span> <span class="pre">forster_radii,</span> <span class="pre">K)</span></code> takes the distances
+<span class="math notranslate nohighlight">\(R_{ij}\)</span> (Å) and the Förster radii <span class="math notranslate nohighlight">\(R_{0,ij}\)</span> (Å) of all pairs <span class="math notranslate nohighlight">\(i &lt; j\)</span>,
+in the order 01, 02, 12 for three dyes. The efficiency of the transfer from dye <span class="math notranslate nohighlight">\(i\)</span>
+to the redder dye <span class="math notranslate nohighlight">\(j\)</span> is, with all redder dyes as competing acceptors,</p>
+<div class="math notranslate nohighlight">
+\[E_{ij} = \frac{(R_{0,ij} / R_{ij})^6}{1 + \sum_{k &gt; i} (R_{0,ik} / R_{ik})^6}\]</div>
+<p>The function returns the matrix <span class="math notranslate nohighlight">\(T\)</span> with <span class="math notranslate nohighlight">\(K\)</span> rows and columns, row after row.
+<span class="math notranslate nohighlight">\(T_{ij}\)</span> is the probability that an excitation of dye <span class="math notranslate nohighlight">\(i\)</span> ends on dye
+<span class="math notranslate nohighlight">\(j\)</span>, directly or by way of the dyes between them:</p>
+<div class="math notranslate nohighlight">
+\[T_{ii} = 1 - \sum_{j &gt; i} E_{ij}, \qquad
+T_{ij} = \sum_{k = i + 1}^{j} E_{ik}\, T_{kj} \quad (j &gt; i), \qquad
+T_{ij} = 0 \quad (j &lt; i)\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">tttrlib.channel_probabilities_3c(transfer,</span> <span class="pre">excitation,</span> <span class="pre">emission,</span> <span class="pre">K,</span> <span class="pre">n_channels)</span></code>
+returns the probabilities of the channels:</p>
+<div class="math notranslate nohighlight">
+\[p_c = \frac{u_c}{\sum_{c'} u_{c'}}, \qquad u_c = \sum_{d} M_{dc} \sum_{i} x_i\, T_{id}\]</div>
+<p><span class="math notranslate nohighlight">\(x_i\)</span> (<code class="docutils literal notranslate"><span class="pre">excitation</span></code>) is the probability that the laser excites dye <span class="math notranslate nohighlight">\(i\)</span>.
+<span class="math notranslate nohighlight">\(M_{dc}\)</span> (<code class="docutils literal notranslate"><span class="pre">emission</span></code>, row after row) is the probability that an excitation that
+ends on dye <span class="math notranslate nohighlight">\(d\)</span> is registered in channel <span class="math notranslate nohighlight">\(c\)</span>: the fluorescence quantum yield
+of the dye times the detection efficiency of the channel for its light. A factor common
+to all elements of <span class="math notranslate nohighlight">\(x\)</span> or <span class="math notranslate nohighlight">\(M\)</span> has no effect.</p>
+</section>
+<section id="differences-from-the-publications">
+<h3>Differences from the publications<a class="headerlink" href="#differences-from-the-publications" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(P(F)\)</span> is an input. The library does not obtain it from the measured
+distribution of all photons.</p></li>
+<li><p>All species have the same <span class="math notranslate nohighlight">\(P(F)\)</span>. The brightness of a species
+(<a class="reference internal" href="#species-mixtures">Species mixtures</a>, <span class="bibtex-citation" id="id9">[<a class="reference internal" href="../zreferences.html#id23" title="Stanislav Kalinin, Suren Felekyan, Alessandro Valeri, and Claus AM Seidel. Characterizing multiple molecular states in single-molecule multiparameter fluorescence detection by probability distribution analysis. The Journal of Physical Chemistry B, 112(28):8361–8374, 2008.">KFVS08</a>]</span>) is not a parameter of
+<code class="docutils literal notranslate"><span class="pre">Pda</span></code>. A species that is less bright than the others gets too many photons in the
+model.</p></li>
+<li><p><span class="math notranslate nohighlight">\(p_j\)</span> is an input. The library does not calculate it from a FRET efficiency, a
+distance, the crosstalk or the detection efficiencies. A distribution of distances is
+a list of species: one <span class="math notranslate nohighlight">\(p_j\)</span> for each distance, with the probability of the
+distance as amplitude.</p></li>
+<li><p>There is no function for dynamic PDA and none for the histograms of Gopich and Szabo.
+<a class="reference internal" href="#dynamic-pda">Dynamic PDA</a> shows how to calculate dynamic PDA with a list of species.</p></li>
+<li><p>Time windows start at an event (<a class="reference internal" href="#measured-matrix">Measured matrix</a>). A trace that is cut into time
+bins of equal length on a fixed grid gives other windows.</p></li>
+</ul>
+</section>
+</section>
 <section id="species-mixtures">
 <h2>Species mixtures<a class="headerlink" href="#species-mixtures" title="Link to this heading">#</a></h2>
+<p>The library uses one <span class="math notranslate nohighlight">\(P(F)\)</span> for all species (<a class="reference internal" href="#differences-from-the-publications">Differences from the publications</a>).
+This section describes the model of Kalinin et al. <span class="bibtex-citation" id="id10">[<a class="reference internal" href="../zreferences.html#id23" title="Stanislav Kalinin, Suren Felekyan, Alessandro Valeri, and Claus AM Seidel. Characterizing multiple molecular states in single-molecule multiparameter fluorescence detection by probability distribution analysis. The Journal of Physical Chemistry B, 112(28):8361–8374, 2008.">KFVS08</a>]</span>
+(<a class="reference external" href="https://doi.org/10.1021/jp711942q">doi:10.1021/jp711942q</a>), in which species differ
+in brightness.</p>
 <p>In a mixture of fluorescence species the intensity distribution <span class="math notranslate nohighlight">\(P(F)\)</span> is given by the sum
 of the individual species distributions <span class="math notranslate nohighlight">\(P^{(j)}(F)\)</span> weighted by <span class="math notranslate nohighlight">\(x_j\)</span>, the species fraction:</p>
 <div class="math notranslate nohighlight">
@@ -671,24 +907,25 @@ inter-dye distance, <span class="math notranslate nohighlight">\(R_{DA}^{(j)}\)<
 \[R_{DA}^{(j)} = R_{0r} \left[ \Phi_{F,A}^{(A,0)} \cdot \frac{F_D^{(j)}}{ F_A^{(j) }} \right]^{1/6}
              = R_{0r} \left[ \Phi_{F,D}^{(D,0)} \left( \frac{1 - E^{(j)}}{E^{(j)}} \right) \right]^{1/6}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\Phi_{F,A}^{(A,0)}\)</span> and <span class="math notranslate nohighlight">\(\Phi_{F,D}^{(D,0)}\)</span> are the fluorescence quantum yields of acceptor and donor and <span class="math notranslate nohighlight">\(R_{0r}\)</span> is the reduced
-Förster radius (<span class="math notranslate nohighlight">\(9780[J(\lambda) \kappa^2 n^{-4}]^{1/6}\)</span> [Ang.]), <span class="math notranslate nohighlight">\(J(\lambda)\)</span> is the D and A spectral
+Förster radius (<span class="math notranslate nohighlight">\(9780[J(\lambda) \kappa^2 n^{-4}]^{1/6}\)</span>, in Å), <span class="math notranslate nohighlight">\(J(\lambda)\)</span> (M<sup>-1</sup> cm<sup>3</sup>) is the D and A spectral
 overlap integral, <span class="math notranslate nohighlight">\(\kappa^2\)</span> is the dipolar orientation factor and <span class="math notranslate nohighlight">\(n\)</span> is the refractive index.</p>
 <p>For a single FRET species <span class="math notranslate nohighlight">\(j\)</span> with a normal distributed inter-dye distance
 <span class="math notranslate nohighlight">\(p(R_{DA}^{(j)}, \bar{R}_{DA}, \sigma_{DA})\)</span>, the fluorescence distribution <span class="math notranslate nohighlight">\(P^{(j)}(F)\)</span> is</p>
 <div class="math notranslate nohighlight">
-\[P^{(j)}(F) = \sum_i P(q^{(i)}) \int p(R_{DA}^{(j)} \frac{1}{F!} q^{(i)} Q(R_{DA}^{(j)})^F \exp(-q^{(i)} Q(R_{DA}^{(j)})) dR_{DA}^{(j)}\]</div>
+\[P^{(j)}(F) = \sum_i P(q^{(i)}) \int p(R_{DA}^{(j)}) \frac{1}{F!} \left( q^{(i)} Q(R_{DA}^{(j)}) \right)^F \exp(-q^{(i)} Q(R_{DA}^{(j)})) dR_{DA}^{(j)}\]</div>
 <p>where, <span class="math notranslate nohighlight">\(Q(R_{DA}^{(j)})\)</span> is the molecular brightness as a function of the distance obtained by combining the
 equations above.</p>
 <p>Fluorescence intensities are averaged over the integration time (typically milliseconds). Thus, a distance derived from
 a FRET efficiency, <span class="math notranslate nohighlight">\(E\)</span>, here addressed by <span class="math notranslate nohighlight">\(R_E\)</span>, is for dynamic systems an average distance, that contains
-information on dynamics <span class="bibtex-citation" id="id6">[<a class="reference internal" href="../zreferences.html#id32" title="Irina V Gopich and Attila Szabo. Single-macromolecule fluorescence resonance energy transfer and free-energy profiles. The Journal of Physical Chemistry B, 107(21):5058–5063, 2003.">GS03</a>]</span>.</p>
+information on dynamics <span class="bibtex-citation" id="id11">[<a class="reference internal" href="../zreferences.html#id32" title="Irina V Gopich and Attila Szabo. Single-macromolecule fluorescence resonance energy transfer and free-energy profiles. The Journal of Physical Chemistry B, 107(21):5058–5063, 2003.">GS03</a>]</span>.</p>
 </section>
 <section id="acceptor-induced-broadening">
 <h2>Acceptor induced broadening<a class="headerlink" href="#acceptor-induced-broadening" title="Link to this heading">#</a></h2>
 <p>In addition to conformational dynamics, variations of the fluorescence quantum yield <span class="math notranslate nohighlight">\(\Phi_{F,A}^{(A0)(j)}\)</span> result
 in a broadening of FRET efficiency distributions. For a single distance, <span class="math notranslate nohighlight">\(R_{DA}^{(j)}\)</span>, the broadening caused by
 a variation of the acceptor fluorescence quantum yield can be approximated by a normal distance distribution with a mean
-distance <span class="math notranslate nohighlight">\(\tilde{R}^{(j)}\)</span> and apparent width, <span class="math notranslate nohighlight">\(\sigma_{app}\)</span> <span class="bibtex-citation" id="id7">[<a class="reference internal" href="../zreferences.html#id19" title="Stanislav Kalinin, Evangelos Sisamakis, Steven W Magennis, Suren Felekyan, and Claus AM Seidel. On the origin of broadening of single-molecule fret efficiency distributions beyond shot noise limits. The journal of physical chemistry B, 114(18):6197–6206, 2010.">KSM+10</a>]</span>.</p>
+distance <span class="math notranslate nohighlight">\(\tilde{R}^{(j)}\)</span> and apparent width, <span class="math notranslate nohighlight">\(\sigma_{app}\)</span> <span class="bibtex-citation" id="id12">[<a class="reference internal" href="../zreferences.html#id19" title="Stanislav Kalinin, Evangelos Sisamakis, Steven W Magennis, Suren Felekyan, and Claus AM Seidel. On the origin of broadening of single-molecule fret efficiency distributions beyond shot noise limits. The journal of physical chemistry B, 114(18):6197–6206, 2010.">KSM+10</a>]</span>
+(<a class="reference external" href="https://doi.org/10.1021/jp100025v">doi:10.1021/jp100025v</a>).</p>
 <div class="math notranslate nohighlight">
 \[ \begin{align}\begin{aligned}\tilde{R}^{(j)}=R_{DA}^{(j)} \left ( \frac{\langle \Phi_{F,A}^{(A,0)} \rangle}{\Phi_{F,A}^{(A,0)(j)}} \right )^{1/6}\\\sigma_{app}=\sqrt{\text{var}(\tilde{R})} \approx R_{DA}^{(j)}\, \frac{1}{6}\,
 \frac{\sqrt{\text{var}(\Phi_{F,A}^{(A,0)})}}{\langle \Phi_{F,A}^{(A,0)} \rangle}=R_{DA}^{(j)}\theta_{A}\end{aligned}\end{align} \]</div>
@@ -704,14 +941,15 @@ is <span class="math notranslate nohighlight">\(\theta_A \approx 0.03\)</span> (
 <section id="dynamic-pda">
 <h2>Dynamic PDA<a class="headerlink" href="#dynamic-pda" title="Link to this heading">#</a></h2>
 <p>In dynamic systems, the shape of the measured FRET-histograms depends on the length of the binning time (time window).
-This is exploited to characterize dynamic processes between multiple states <span class="bibtex-citation" id="id8">[<a class="reference internal" href="../zreferences.html#id32" title="Irina V Gopich and Attila Szabo. Single-macromolecule fluorescence resonance energy transfer and free-energy profiles. The Journal of Physical Chemistry B, 107(21):5058–5063, 2003.">GS03</a>, <a class="reference internal" href="../zreferences.html#id21" title="Irina V Gopich and Attila Szabo. Single-molecule fret with diffusion and conformational dynamics. The Journal of Physical Chemistry B, 111(44):12925–12932, 2007.">GS07</a>, <a class="reference internal" href="../zreferences.html#id18" title="Kaupo Palo, Ülo Mets, Vello Loorits, and Peet Kask. Calculation of photon-count number distributions via master equations. Biophysical journal, 90(6):2179–2191, 2006.">PMLK06</a>]</span>.
-To analyze dynamic processes quantitatively Kalinin et al. <span class="bibtex-citation" id="id9">[<a class="reference internal" href="../zreferences.html#id20" title="Stanislav Kalinin, Alessandro Valeri, Matthew Antonik, Suren Felekyan, and Claus AM Seidel. Detection of structural dynamics by fret: a photon distribution and fluorescence lifetime analysis of systems with multiple states. The Journal of Physical Chemistry B, 114(23):7983–7995, 2010.">KVA+10</a>]</span> developed a toolkit, referred
-to as dynamic PDA, that combines the mathematical formalism of Palo et al. <span class="bibtex-citation" id="id10">[<a class="reference internal" href="../zreferences.html#id18" title="Kaupo Palo, Ülo Mets, Vello Loorits, and Peet Kask. Calculation of photon-count number distributions via master equations. Biophysical journal, 90(6):2179–2191, 2006.">PMLK06</a>]</span> and Gopich
-et al. <span class="bibtex-citation" id="id11">[<a class="reference internal" href="../zreferences.html#id21" title="Irina V Gopich and Attila Szabo. Single-molecule fret with diffusion and conformational dynamics. The Journal of Physical Chemistry B, 111(44):12925–12932, 2007.">GS07</a>]</span> with all essential steps towards the complete description of experimental data
+This is exploited to characterize dynamic processes between multiple states <span class="bibtex-citation" id="id13">[<a class="reference internal" href="../zreferences.html#id32" title="Irina V Gopich and Attila Szabo. Single-macromolecule fluorescence resonance energy transfer and free-energy profiles. The Journal of Physical Chemistry B, 107(21):5058–5063, 2003.">GS03</a>, <a class="reference internal" href="../zreferences.html#id21" title="Irina V Gopich and Attila Szabo. Single-molecule fret with diffusion and conformational dynamics. The Journal of Physical Chemistry B, 111(44):12925–12932, 2007.">GS07</a>, <a class="reference internal" href="../zreferences.html#id18" title="Kaupo Palo, Ülo Mets, Vello Loorits, and Peet Kask. Calculation of photon-count number distributions via master equations. Biophysical journal, 90(6):2179–2191, 2006.">PMLK06</a>]</span>.
+To analyze dynamic processes quantitatively Kalinin et al. <span class="bibtex-citation" id="id14">[<a class="reference internal" href="../zreferences.html#id20" title="Stanislav Kalinin, Alessandro Valeri, Matthew Antonik, Suren Felekyan, and Claus AM Seidel. Detection of structural dynamics by fret: a photon distribution and fluorescence lifetime analysis of systems with multiple states. The Journal of Physical Chemistry B, 114(23):7983–7995, 2010.">KVA+10</a>]</span>
+(<a class="reference external" href="https://doi.org/10.1021/jp102156t">doi:10.1021/jp102156t</a>) developed a toolkit, referred
+to as dynamic PDA, that combines the mathematical formalism of Palo et al. <span class="bibtex-citation" id="id15">[<a class="reference internal" href="../zreferences.html#id18" title="Kaupo Palo, Ülo Mets, Vello Loorits, and Peet Kask. Calculation of photon-count number distributions via master equations. Biophysical journal, 90(6):2179–2191, 2006.">PMLK06</a>]</span> and Gopich
+et al. <span class="bibtex-citation" id="id16">[<a class="reference internal" href="../zreferences.html#id21" title="Irina V Gopich and Attila Szabo. Single-molecule fret with diffusion and conformational dynamics. The Journal of Physical Chemistry B, 111(44):12925–12932, 2007.">GS07</a>]</span> with all essential steps towards the complete description of experimental data
 (including brightness variations, shortening of the observation time due to diffusion and contribution of
 multimolecular events). Aforementioned authors laid the groundwork for dynamic PDA. It was applied to characterize
 exchange between two or more FRET states using global analysis of multiple time windows. Finally, the Kapanidis group
-combined dynamic PDA <span class="bibtex-citation" id="id12">[<a class="reference internal" href="../zreferences.html#id17" title="Yusdi Santoso, Joseph P Torella, and Achillefs N Kapanidis. Characterizing single-molecule fret dynamics with probability distribution analysis. ChemPhysChem, 11(10):2209–2219, 2010.">STK10</a>]</span> with burst variance analysis (BVA) <span class="bibtex-citation" id="id13">[<a class="reference internal" href="../zreferences.html#id71" title="Joseph P Torella, Seamus J Holden, Yusdi Santoso, Johannes Hohlbein, and Achillefs N Kapanidis. Identifying molecular dynamics in single-molecule FRET experiments with burst variance analysis. Biophysical Journal, 100(6):1568–1577, 2011. doi:10.1016/j.bpj.2011.01.066.">THS+11</a>]</span>
+combined dynamic PDA <span class="bibtex-citation" id="id17">[<a class="reference internal" href="../zreferences.html#id17" title="Yusdi Santoso, Joseph P Torella, and Achillefs N Kapanidis. Characterizing single-molecule fret dynamics with probability distribution analysis. ChemPhysChem, 11(10):2209–2219, 2010.">STK10</a>]</span> with burst variance analysis (BVA) <span class="bibtex-citation" id="id18">[<a class="reference internal" href="../zreferences.html#id78" title="Joseph P Torella, Seamus J Holden, Yusdi Santoso, Johannes Hohlbein, and Achillefs N Kapanidis. Identifying molecular dynamics in single-molecule FRET experiments with burst variance analysis. Biophysical Journal, 100(6):1568–1577, 2011. doi:10.1016/j.bpj.2011.01.066.">THS+11</a>]</span>
 to detect dynamics by comparing the standard deviation of FRET from individual molecules over time to that expected
 from theory.</p>
 <p>Consider a molecule with two interconverting states <span class="math notranslate nohighlight">\(S_1\)</span> and <span class="math notranslate nohighlight">\(S_2\)</span> (<span class="math notranslate nohighlight">\(S_1 \to_{k_{12}}  S_2\)</span> and
@@ -727,19 +965,32 @@ time <span class="math notranslate nohighlight">\(t_1\)</span> in the state <spa
         \frac{k_{21}t_1+k_{12}t_2}{k_{12} + k_{21}} \cdot \sqrt{\frac{k_{12}k_{21}}{t_1 t_2}} I_1(2\sqrt{k_{12} k_{21} t_1 t_2})
     \right]
     \exp{(-k_{12} t_1 - k_{21} t_2)}\]</div>
-<p>where <span class="math notranslate nohighlight">\(\delta\)</span> is the Dirac <span class="math notranslate nohighlight">\(\delta\)</span>-function, <span class="math notranslate nohighlight">\(I_0\)</span> and <span class="math notranslate nohighlight">\(I_1\)</span> are the Bessel functions of the
-order 0 and 1, <span class="math notranslate nohighlight">\(k_{12}\)</span> and <span class="math notranslate nohighlight">\(k_{21}\)</span> are rate constants. The probability <span class="math notranslate nohighlight">\(p(t_1)\)</span> consists of three
+<p>where <span class="math notranslate nohighlight">\(\delta\)</span> is the Dirac <span class="math notranslate nohighlight">\(\delta\)</span>-function, <span class="math notranslate nohighlight">\(I_0\)</span> and <span class="math notranslate nohighlight">\(I_1\)</span> are the modified Bessel functions
+of the first kind of the order 0 and 1, <span class="math notranslate nohighlight">\(k_{12}\)</span> and <span class="math notranslate nohighlight">\(k_{21}\)</span> (1/s) are rate constants, and <span class="math notranslate nohighlight">\(\Delta t\)</span>,
+<span class="math notranslate nohighlight">\(t_1\)</span> and <span class="math notranslate nohighlight">\(t_2\)</span> (s) are times. The probability <span class="math notranslate nohighlight">\(p(t_1)\)</span> consists of three
 terms. The first two terms give the probability that a molecule spends the entire time <span class="math notranslate nohighlight">\(\Delta t\)</span> in
 <span class="math notranslate nohighlight">\(S_2\)</span> (<span class="math notranslate nohighlight">\(t_1 = 0\)</span>) and in <span class="math notranslate nohighlight">\(S_1\)</span> (<span class="math notranslate nohighlight">\(t_1 = \Delta t\)</span>), respectively. The third term describes the probability of the molecule for spending a
 time <span class="math notranslate nohighlight">\(t_1\)</span> in the state <span class="math notranslate nohighlight">\(S_1\)</span>, where <span class="math notranslate nohighlight">\(0 &lt; t_1 &lt; \Delta t\)</span>. The probability <span class="math notranslate nohighlight">\(P(S_G,S_R)\)</span> to
 observe a certain combination of photons is calculated the same way as described previously.</p>
-<p>Gopich and Szabo derived an analytical alternative to dynamic PDA <span class="bibtex-citation" id="id14">[<a class="reference internal" href="../zreferences.html#id16" title="Irina V Gopich and Attila Szabo. Fret efficiency distributions of multistate single molecules. The Journal of Physical Chemistry B, 114(46):15221–15226, 2010.">GS10</a>]</span>. Here, FRET efficiency histograms
+<p>The library has no function for <span class="math notranslate nohighlight">\(p(t_1)\)</span>. To calculate dynamic PDA with <code class="docutils literal notranslate"><span class="pre">Pda</span></code>, divide the range
+<span class="math notranslate nohighlight">\(0 &lt; t_1 &lt; \Delta t\)</span> into steps and add one species for each step. A molecule that spends the fraction
+<span class="math notranslate nohighlight">\(x = t_1 / \Delta t\)</span> of the time window in <span class="math notranslate nohighlight">\(S_1\)</span> emits the fraction
+<span class="math notranslate nohighlight">\(x Q^{(1)} / (x Q^{(1)} + (1 - x) Q^{(2)})\)</span> of its photons in <span class="math notranslate nohighlight">\(S_1\)</span>. Its probability for channel 1 is</p>
+<div class="math notranslate nohighlight">
+\[p_G(x) = \frac{x\, Q^{(1)} p_G^{(1)} + (1 - x)\, Q^{(2)} p_G^{(2)}}{x\, Q^{(1)} + (1 - x)\, Q^{(2)}}\]</div>
+<p>and its amplitude is <span class="math notranslate nohighlight">\(p(t_1)\)</span> times the width of the step (s). <span class="math notranslate nohighlight">\(Q^{(1)}\)</span> and <span class="math notranslate nohighlight">\(Q^{(2)}\)</span> are the
+brightnesses of the two states (<a class="reference internal" href="#species-mixtures">Species mixtures</a>), <span class="math notranslate nohighlight">\(p_G^{(1)}\)</span> and <span class="math notranslate nohighlight">\(p_G^{(2)}\)</span> their probabilities for
+channel 1. The two terms with the <span class="math notranslate nohighlight">\(\delta\)</span>-function are two more species: <span class="math notranslate nohighlight">\(p_G^{(2)}\)</span> and
+<span class="math notranslate nohighlight">\(p_G^{(1)}\)</span>, with the factors before the <span class="math notranslate nohighlight">\(\delta\)</span>-functions as amplitudes. <code class="docutils literal notranslate"><span class="pre">Pda</span></code> uses one <span class="math notranslate nohighlight">\(P(F)\)</span> for
+all species. This is exact only for <span class="math notranslate nohighlight">\(Q^{(1)} = Q^{(2)}\)</span>.</p>
+<p>Gopich and Szabo derived an analytical alternative to dynamic PDA <span class="bibtex-citation" id="id19">[<a class="reference internal" href="../zreferences.html#id16" title="Irina V Gopich and Attila Szabo. Fret efficiency distributions of multistate single molecules. The Journal of Physical Chemistry B, 114(46):15221–15226, 2010.">GS10</a>]</span>
+(<a class="reference external" href="https://doi.org/10.1021/jp105359z">doi:10.1021/jp105359z</a>). The library has no function for it. Here, FRET efficiency histograms
 (FEH) are approximated by a sum of normal distributions. Hence, experimental data can be conveniently fitted using any
 spreadsheet application without any programming. The parameters of the normal distributions are explicitly determined
 by the FRET efficiencies of the states and their exchange rate constants. This approach has been validated by
 simulations of systems with two, three and four conformational states and accurately describes how maxima in the
 histograms collapse as the binning time or the transition rate constants increases (for details see original publication
-<span class="bibtex-citation" id="id15">[<a class="reference internal" href="../zreferences.html#id16" title="Irina V Gopich and Attila Szabo. Fret efficiency distributions of multistate single molecules. The Journal of Physical Chemistry B, 114(46):15221–15226, 2010.">GS10</a>]</span>). In a two state system (as described above for PDA) the experimental FEH is given by:</p>
+<span class="bibtex-citation" id="id20">[<a class="reference internal" href="../zreferences.html#id16" title="Irina V Gopich and Attila Szabo. Fret efficiency distributions of multistate single molecules. The Journal of Physical Chemistry B, 114(46):15221–15226, 2010.">GS10</a>]</span>). In a two state system (as described above for PDA) the experimental FEH is given by:</p>
 <div class="math notranslate nohighlight">
 \[FEH(E) =
     c_1 \frac{1}{\sqrt{2\pi \sigma_1^2}} \exp{\left(-\frac{(E-E_1)^2}{2\sigma_1^2}\right)} +
@@ -750,7 +1001,7 @@ respectively. The pre-factors are given by:</p>
 <div class="math notranslate nohighlight">
 \[ \begin{align}\begin{aligned}c_{1} = p_{1} e^{-k_{12} \Delta t}\\c_{2} = p_{2} e^{-k_{21} \Delta t}\\c_{12} = 1 - c_1 - c_2\end{aligned}\end{align} \]</div>
 <p>Note, here, the definition of the rate constants are the inverse of the constants in the original publication
-<span class="bibtex-citation" id="id16">[<a class="reference internal" href="../zreferences.html#id16" title="Irina V Gopich and Attila Szabo. Fret efficiency distributions of multistate single molecules. The Journal of Physical Chemistry B, 114(46):15221–15226, 2010.">GS10</a>]</span>. The normalization factors <span class="math notranslate nohighlight">\(p_i\)</span> are the equilibrium fractions determined by the rate
+<span class="bibtex-citation" id="id21">[<a class="reference internal" href="../zreferences.html#id16" title="Irina V Gopich and Attila Szabo. Fret efficiency distributions of multistate single molecules. The Journal of Physical Chemistry B, 114(46):15221–15226, 2010.">GS10</a>]</span>. The normalization factors <span class="math notranslate nohighlight">\(p_i\)</span> are the equilibrium fractions determined by the rate
 constants:</p>
 <div class="math notranslate nohighlight">
 \[ \begin{align}\begin{aligned}p_1 = \frac{k_{21}}{k_{12} + k_{21}}\\p_2 = \frac{k_{12}}{k_{12} + k_{21}}\end{aligned}\end{align} \]</div>
@@ -781,19 +1032,19 @@ determined by the shot noise, the FRET efficiencies of the individual states, an
 <p>In the Gopich Szabo theory corrected experimental data should be analyzed.</p>
 <p>In experiments on freely diffusing molecules the shape of experimental FEHs is influenced by the binning time
 <span class="math notranslate nohighlight">\(\Delta t\)</span> and the actual time spend by the molecules within the observation volume. Neither dynamic PDA nor
-the analytical approach by Gopich et al. <span class="bibtex-citation" id="id17">[<a class="reference internal" href="../zreferences.html#id16" title="Irina V Gopich and Attila Szabo. Fret efficiency distributions of multistate single molecules. The Journal of Physical Chemistry B, 114(46):15221–15226, 2010.">GS10</a>]</span> take diffusion effects explicitly, causing incomplete
+the analytical approach by Gopich et al. <span class="bibtex-citation" id="id22">[<a class="reference internal" href="../zreferences.html#id16" title="Irina V Gopich and Attila Szabo. Fret efficiency distributions of multistate single molecules. The Journal of Physical Chemistry B, 114(46):15221–15226, 2010.">GS10</a>]</span> take diffusion effects explicitly, causing incomplete
 averaging or variations of the count rate, into account. Resulting systematic deviation can be decreased either by
 (i) a preselection of single-molecule bursts for analysis or (ii) an application of an empirical approach suggested by
-Kalinin et al. (Eq. 11 in <span class="bibtex-citation" id="id18">[<a class="reference internal" href="../zreferences.html#id20" title="Stanislav Kalinin, Alessandro Valeri, Matthew Antonik, Suren Felekyan, and Claus AM Seidel. Detection of structural dynamics by fret: a photon distribution and fluorescence lifetime analysis of systems with multiple states. The Journal of Physical Chemistry B, 114(23):7983–7995, 2010.">KVA+10</a>]</span>). The second approach uses the FCS diffusion time <span class="math notranslate nohighlight">\(t_{diff}\)</span>
+Kalinin et al. (Eq. 11 in <span class="bibtex-citation" id="id23">[<a class="reference internal" href="../zreferences.html#id20" title="Stanislav Kalinin, Alessandro Valeri, Matthew Antonik, Suren Felekyan, and Claus AM Seidel. Detection of structural dynamics by fret: a photon distribution and fluorescence lifetime analysis of systems with multiple states. The Journal of Physical Chemistry B, 114(23):7983–7995, 2010.">KVA+10</a>]</span>). The second approach uses the FCS diffusion time <span class="math notranslate nohighlight">\(t_{diff}\)</span>
 to correct for incomplete averaging given the short diffusion time. Note that these procedures still produce systematic
 errors. Gopich et al. introduced an approach termed “recoloring method” in time bins that bypasses the diffusion
-problems at the cost of lack of an analytical solution <span class="bibtex-citation" id="id19">[<a class="reference internal" href="../zreferences.html#id14" title="Hoi Sung Chung, Irina V Gopich, Kevin McHale, Troy Cellmer, John M Louis, and William A Eaton. Extracting rate coefficients from single-molecule photon trajectories and fret efficiency histograms for a fast-folding protein. The journal of physical chemistry A, 115(16):3642–3656, 2011.">CGM+11</a>, <a class="reference internal" href="../zreferences.html#id15" title="Irina V Gopich and Attila Szabo. Decoding the pattern of photon colors in single-molecule fret. The Journal of Physical Chemistry B, 113(31):10965–10973, 2009.">GS09</a>]</span>. Although the
+problems at the cost of lack of an analytical solution <span class="bibtex-citation" id="id24">[<a class="reference internal" href="../zreferences.html#id14" title="Hoi Sung Chung, Irina V Gopich, Kevin McHale, Troy Cellmer, John M Louis, and William A Eaton. Extracting rate coefficients from single-molecule photon trajectories and fret efficiency histograms for a fast-folding protein. The journal of physical chemistry A, 115(16):3642–3656, 2011.">CGM+11</a>, <a class="reference internal" href="../zreferences.html#id15" title="Irina V Gopich and Attila Szabo. Decoding the pattern of photon colors in single-molecule fret. The Journal of Physical Chemistry B, 113(31):10965–10973, 2009.">GS09</a>]</span>. Although the
 analytical approach without applied corrections produces systematic deviations, it is a reliable quantitative method
 available to all researchers using smFRET.</p>
 <p>In conclusion, complementary to the 2D histograms and the FRET lines, quantitative analysis of FRET histograms can be
 used to identify limiting states and corresponding exchange rate constants. Dynamic PDA can quantify the processes
 with relaxation times of 0.1-10 fold of the selected time window, ranging from 0.1 ms (limited by photon statistics)
-up to 10 ms (limited by diffusion time) <span class="bibtex-citation" id="id20">[<a class="reference internal" href="../zreferences.html#id20" title="Stanislav Kalinin, Alessandro Valeri, Matthew Antonik, Suren Felekyan, and Claus AM Seidel. Detection of structural dynamics by fret: a photon distribution and fluorescence lifetime analysis of systems with multiple states. The Journal of Physical Chemistry B, 114(23):7983–7995, 2010.">KVA+10</a>]</span>. In order to complement PDA and its variations FCS
+up to 10 ms (limited by diffusion time) <span class="bibtex-citation" id="id25">[<a class="reference internal" href="../zreferences.html#id20" title="Stanislav Kalinin, Alessandro Valeri, Matthew Antonik, Suren Felekyan, and Claus AM Seidel. Detection of structural dynamics by fret: a photon distribution and fluorescence lifetime analysis of systems with multiple states. The Journal of Physical Chemistry B, 114(23):7983–7995, 2010.">KVA+10</a>]</span>. In order to complement PDA and its variations FCS
 and lifetime filtered FCS is an additional powerful tool that extends the possible range of kinetics studies by six
 decades in time.</p>
 </section>
@@ -847,6 +1098,15 @@ decades in time.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basics">Basics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-tttrlib-computes">What tttrlib computes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-matrix">Model matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#histogram">Histogram</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#measured-matrix">Measured matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#burst-likelihood">Burst likelihood</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#three-dyes">Three dyes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#differences-from-the-publications">Differences from the publications</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#species-mixtures">Species mixtures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acceptor-induced-broadening">Acceptor induced broadening</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-pda">Dynamic PDA</a></li>
@@ -887,7 +1147,7 @@ decades in time.</p>
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -906,6 +1166,11 @@ decades in time.</p>
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

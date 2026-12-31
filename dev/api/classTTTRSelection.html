@@ -88,6 +88,11 @@ $(function() {
   <div class="headertitle"><div class="title">TTTRSelection Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>A set of photon indices of a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object, with five flags.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="TTTRSelection_8h_source.html">TTTRSelection.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for TTTRSelection:</div>
 <div class="dyncontent">
@@ -95,8 +100,8 @@ Inheritance diagram for TTTRSelection:</div>
   <img src="classTTTRSelection.png" usemap="#TTTRSelection_map" alt=""/>
   <map id="TTTRSelection_map" name="TTTRSelection_map">
 <area href="classTTTRRange.html" title="Represents a range of TTTR indices." alt="TTTRRange" shape="rect" coords="51,0,144,24"/>
-<area href="classCLSMFrame.html" alt="CLSMFrame" shape="rect" coords="0,112,93,136"/>
-<area href="classCLSMLine.html" alt="CLSMLine" shape="rect" coords="103,112,196,136"/>
+<area href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d..." alt="CLSMFrame" shape="rect" coords="0,112,93,136"/>
+<area href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data." alt="CLSMLine" shape="rect" coords="103,112,196,136"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -121,48 +126,48 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a0d5adb82f18ab264c3bb315181bec5cc" id="r_a0d5adb82f18ab264c3bb315181bec5cc"><td class="memItemLeft" align="right" valign="top"><a id="a0d5adb82f18ab264c3bb315181bec5cc" name="a0d5adb82f18ab264c3bb315181bec5cc"></a>
-uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>get_selection_flags</b> () const</td></tr>
-<tr class="memitem:aaa486427aed8a67a71d0869eddb6da04" id="r_aaa486427aed8a67a71d0869eddb6da04"><td class="memItemLeft" align="right" valign="top"><a id="aaa486427aed8a67a71d0869eddb6da04" name="aaa486427aed8a67a71d0869eddb6da04"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_selection_flags</b> (uint8_t flags)</td></tr>
-<tr class="memitem:a4ebd6c11a905c01937f51af6e4eb521a" id="r_a4ebd6c11a905c01937f51af6e4eb521a"><td class="memItemLeft" align="right" valign="top"><a id="a4ebd6c11a905c01937f51af6e4eb521a" name="a4ebd6c11a905c01937f51af6e4eb521a"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_dense</b> () const</td></tr>
-<tr class="memitem:a14bf7a4359aa79fbc2b8acac493e36d9" id="r_a14bf7a4359aa79fbc2b8acac493e36d9"><td class="memItemLeft" align="right" valign="top"><a id="a14bf7a4359aa79fbc2b8acac493e36d9" name="a14bf7a4359aa79fbc2b8acac493e36d9"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_sparse</b> () const</td></tr>
-<tr class="memitem:a3936d1e10615b4f0f633368b6248bac6" id="r_a3936d1e10615b4f0f633368b6248bac6"><td class="memItemLeft" align="right" valign="top"><a id="a3936d1e10615b4f0f633368b6248bac6" name="a3936d1e10615b4f0f633368b6248bac6"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_dense</b> (bool dense)</td></tr>
-<tr class="memitem:a7e2b1a1f8fa3187346c2906604fe90d6" id="r_a7e2b1a1f8fa3187346c2906604fe90d6"><td class="memItemLeft" align="right" valign="top"><a id="a7e2b1a1f8fa3187346c2906604fe90d6" name="a7e2b1a1f8fa3187346c2906604fe90d6"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_inverted</b> () const</td></tr>
-<tr class="memitem:ad7166c43f8aadd2637eaf0b28452caa2" id="r_ad7166c43f8aadd2637eaf0b28452caa2"><td class="memItemLeft" align="right" valign="top"><a id="ad7166c43f8aadd2637eaf0b28452caa2" name="ad7166c43f8aadd2637eaf0b28452caa2"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_inverted</b> (bool inverted)</td></tr>
-<tr class="memitem:a8bf4b8988f9fab14ea6c34f3290ac220" id="r_a8bf4b8988f9fab14ea6c34f3290ac220"><td class="memItemLeft" align="right" valign="top"><a id="a8bf4b8988f9fab14ea6c34f3290ac220" name="a8bf4b8988f9fab14ea6c34f3290ac220"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_channel_flip</b> () const</td></tr>
-<tr class="memitem:ae681cd0f4991da8630e7bcc720fbb68c" id="r_ae681cd0f4991da8630e7bcc720fbb68c"><td class="memItemLeft" align="right" valign="top"><a id="ae681cd0f4991da8630e7bcc720fbb68c" name="ae681cd0f4991da8630e7bcc720fbb68c"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_channel_flip</b> (bool flip)</td></tr>
-<tr class="memitem:a7b577f2e7a9270fb66fc310bbfe0dde1" id="r_a7b577f2e7a9270fb66fc310bbfe0dde1"><td class="memItemLeft" align="right" valign="top"><a id="a7b577f2e7a9270fb66fc310bbfe0dde1" name="a7b577f2e7a9270fb66fc310bbfe0dde1"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_z_stack_frame</b> () const</td></tr>
-<tr class="memitem:ad9dec0f34b0558ae9c5bc272b53c76fd" id="r_ad9dec0f34b0558ae9c5bc272b53c76fd"><td class="memItemLeft" align="right" valign="top"><a id="ad9dec0f34b0558ae9c5bc272b53c76fd" name="ad9dec0f34b0558ae9c5bc272b53c76fd"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_z_stack_frame</b> (bool v)</td></tr>
-<tr class="memitem:ad6cdac117bd1e77aae43b2dd45eea1a5" id="r_ad6cdac117bd1e77aae43b2dd45eea1a5"><td class="memItemLeft" align="right" valign="top"><a id="ad6cdac117bd1e77aae43b2dd45eea1a5" name="ad6cdac117bd1e77aae43b2dd45eea1a5"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_time_series_frame</b> () const</td></tr>
-<tr class="memitem:a06c8e393364987d68ccd3092cd1908c1" id="r_a06c8e393364987d68ccd3092cd1908c1"><td class="memItemLeft" align="right" valign="top"><a id="a06c8e393364987d68ccd3092cd1908c1" name="a06c8e393364987d68ccd3092cd1908c1"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_time_series_frame</b> (bool v)</td></tr>
-<tr class="memitem:a46f99fa70796f16e2937c26d8e6e7354" id="r_a46f99fa70796f16e2937c26d8e6e7354"><td class="memItemLeft" align="right" valign="top"><a id="a46f99fa70796f16e2937c26d8e6e7354" name="a46f99fa70796f16e2937c26d8e6e7354"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_range_start</b> (int start)</td></tr>
-<tr class="memitem:a3896939a272d5f4e38378de26f301061" id="r_a3896939a272d5f4e38378de26f301061"><td class="memItemLeft" align="right" valign="top"><a id="a3896939a272d5f4e38378de26f301061" name="a3896939a272d5f4e38378de26f301061"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_range_stop</b> (int stop)</td></tr>
-<tr class="memitem:a610cbb9a7a7177be33e7f756379ef559" id="r_a610cbb9a7a7177be33e7f756379ef559"><td class="memItemLeft" align="right" valign="top"><a id="a610cbb9a7a7177be33e7f756379ef559" name="a610cbb9a7a7177be33e7f756379ef559"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_range</b> (int start, int stop)</td></tr>
-<tr class="memitem:a15093bf0d0fd7dcc97815b59e77e496c" id="r_a15093bf0d0fd7dcc97815b59e77e496c"><td class="memItemLeft" align="right" valign="top"><a id="a15093bf0d0fd7dcc97815b59e77e496c" name="a15093bf0d0fd7dcc97815b59e77e496c"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>get_range_start</b> () const</td></tr>
-<tr class="memitem:ac5642f45af560adfc9e7ef007ee75559" id="r_ac5642f45af560adfc9e7ef007ee75559"><td class="memItemLeft" align="right" valign="top"><a id="ac5642f45af560adfc9e7ef007ee75559" name="ac5642f45af560adfc9e7ef007ee75559"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>get_range_stop</b> () const</td></tr>
+<tr class="memitem:a0d5adb82f18ab264c3bb315181bec5cc" id="r_a0d5adb82f18ab264c3bb315181bec5cc"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d5adb82f18ab264c3bb315181bec5cc">get_selection_flags</a> () const</td></tr>
+<tr class="memdesc:a0d5adb82f18ab264c3bb315181bec5cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the five flags of the selection as one number.  <br /></td></tr>
+<tr class="memitem:aaa486427aed8a67a71d0869eddb6da04" id="r_aaa486427aed8a67a71d0869eddb6da04"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa486427aed8a67a71d0869eddb6da04">set_selection_flags</a> (uint8_t flags)</td></tr>
+<tr class="memdesc:aaa486427aed8a67a71d0869eddb6da04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the five flags of the selection from one number.  <br /></td></tr>
+<tr class="memitem:a4ebd6c11a905c01937f51af6e4eb521a" id="r_a4ebd6c11a905c01937f51af6e4eb521a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ebd6c11a905c01937f51af6e4eb521a">is_dense</a> () const</td></tr>
+<tr class="memdesc:a4ebd6c11a905c01937f51af6e4eb521a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the selection is a list of indices (dense).  <br /></td></tr>
+<tr class="memitem:a14bf7a4359aa79fbc2b8acac493e36d9" id="r_a14bf7a4359aa79fbc2b8acac493e36d9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14bf7a4359aa79fbc2b8acac493e36d9">is_sparse</a> () const</td></tr>
+<tr class="memdesc:a14bf7a4359aa79fbc2b8acac493e36d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the selection is a range from start to stop (sparse).  <br /></td></tr>
+<tr class="memitem:a3936d1e10615b4f0f633368b6248bac6" id="r_a3936d1e10615b4f0f633368b6248bac6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3936d1e10615b4f0f633368b6248bac6">set_dense</a> (bool dense)</td></tr>
+<tr class="memdesc:a3936d1e10615b4f0f633368b6248bac6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes the selection a list of indices (dense) or a range (sparse).  <br /></td></tr>
+<tr class="memitem:a7e2b1a1f8fa3187346c2906604fe90d6" id="r_a7e2b1a1f8fa3187346c2906604fe90d6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e2b1a1f8fa3187346c2906604fe90d6">is_inverted</a> () const</td></tr>
+<tr class="memdesc:a7e2b1a1f8fa3187346c2906604fe90d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the selection stands for the indices that are not in its list.  <br /></td></tr>
+<tr class="memitem:ad7166c43f8aadd2637eaf0b28452caa2" id="r_ad7166c43f8aadd2637eaf0b28452caa2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7166c43f8aadd2637eaf0b28452caa2">set_inverted</a> (bool inverted)</td></tr>
+<tr class="memdesc:ad7166c43f8aadd2637eaf0b28452caa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inverts a list: the selection then gives the indices that are not in it.  <br /></td></tr>
+<tr class="memitem:a8bf4b8988f9fab14ea6c34f3290ac220" id="r_a8bf4b8988f9fab14ea6c34f3290ac220"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bf4b8988f9fab14ea6c34f3290ac220">has_channel_flip</a> () const</td></tr>
+<tr class="memdesc:a8bf4b8988f9fab14ea6c34f3290ac220"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether a new channel starts at this selection.  <br /></td></tr>
+<tr class="memitem:ae681cd0f4991da8630e7bcc720fbb68c" id="r_ae681cd0f4991da8630e7bcc720fbb68c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae681cd0f4991da8630e7bcc720fbb68c">set_channel_flip</a> (bool flip)</td></tr>
+<tr class="memdesc:ae681cd0f4991da8630e7bcc720fbb68c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets or removes the mark that a new channel starts at this selection.  <br /></td></tr>
+<tr class="memitem:a7b577f2e7a9270fb66fc310bbfe0dde1" id="r_a7b577f2e7a9270fb66fc310bbfe0dde1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b577f2e7a9270fb66fc310bbfe0dde1">is_z_stack_frame</a> () const</td></tr>
+<tr class="memdesc:a7b577f2e7a9270fb66fc310bbfe0dde1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the selection is marked as a frame of a z-stack.  <br /></td></tr>
+<tr class="memitem:ad9dec0f34b0558ae9c5bc272b53c76fd" id="r_ad9dec0f34b0558ae9c5bc272b53c76fd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9dec0f34b0558ae9c5bc272b53c76fd">set_z_stack_frame</a> (bool v)</td></tr>
+<tr class="memdesc:ad9dec0f34b0558ae9c5bc272b53c76fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the selection as a frame of a z-stack, or removes the mark.  <br /></td></tr>
+<tr class="memitem:ad6cdac117bd1e77aae43b2dd45eea1a5" id="r_ad6cdac117bd1e77aae43b2dd45eea1a5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6cdac117bd1e77aae43b2dd45eea1a5">is_time_series_frame</a> () const</td></tr>
+<tr class="memdesc:ad6cdac117bd1e77aae43b2dd45eea1a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the selection is marked as a frame of a time series.  <br /></td></tr>
+<tr class="memitem:a06c8e393364987d68ccd3092cd1908c1" id="r_a06c8e393364987d68ccd3092cd1908c1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06c8e393364987d68ccd3092cd1908c1">set_time_series_frame</a> (bool v)</td></tr>
+<tr class="memdesc:a06c8e393364987d68ccd3092cd1908c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the selection as a frame of a time series, or removes the mark.  <br /></td></tr>
+<tr class="memitem:a46f99fa70796f16e2937c26d8e6e7354" id="r_a46f99fa70796f16e2937c26d8e6e7354"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46f99fa70796f16e2937c26d8e6e7354">set_range_start</a> (int start)</td></tr>
+<tr class="memdesc:a46f99fa70796f16e2937c26d8e6e7354"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the first photon index of a range and keeps its stop.  <br /></td></tr>
+<tr class="memitem:a3896939a272d5f4e38378de26f301061" id="r_a3896939a272d5f4e38378de26f301061"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3896939a272d5f4e38378de26f301061">set_range_stop</a> (int stop)</td></tr>
+<tr class="memdesc:a3896939a272d5f4e38378de26f301061"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the last photon index of a range and keeps its start.  <br /></td></tr>
+<tr class="memitem:a610cbb9a7a7177be33e7f756379ef559" id="r_a610cbb9a7a7177be33e7f756379ef559"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a610cbb9a7a7177be33e7f756379ef559">set_range</a> (int start, int stop)</td></tr>
+<tr class="memdesc:a610cbb9a7a7177be33e7f756379ef559"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the first and the last photon index of a range.  <br /></td></tr>
+<tr class="memitem:a15093bf0d0fd7dcc97815b59e77e496c" id="r_a15093bf0d0fd7dcc97815b59e77e496c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15093bf0d0fd7dcc97815b59e77e496c">get_range_start</a> () const</td></tr>
+<tr class="memdesc:a15093bf0d0fd7dcc97815b59e77e496c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the first photon index of the selection.  <br /></td></tr>
+<tr class="memitem:ac5642f45af560adfc9e7ef007ee75559" id="r_ac5642f45af560adfc9e7ef007ee75559"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5642f45af560adfc9e7ef007ee75559">get_range_stop</a> () const</td></tr>
+<tr class="memdesc:ac5642f45af560adfc9e7ef007ee75559"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the last photon index of the selection; it belongs to the selection.  <br /></td></tr>
 <tr class="memitem:aa8db23b49d5173570ed502e27ee112df" id="r_aa8db23b49d5173570ed502e27ee112df"><td class="memItemLeft" align="right" valign="top"><a id="aa8db23b49d5173570ed502e27ee112df" name="aa8db23b49d5173570ed502e27ee112df"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>insert</b> (int idx)</td></tr>
 <tr class="memitem:a6e41635e7241d252cd231b9b08910f1a" id="r_a6e41635e7241d252cd231b9b08910f1a"><td class="memItemLeft" align="right" valign="top"><a id="a6e41635e7241d252cd231b9b08910f1a" name="a6e41635e7241d252cd231b9b08910f1a"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>clear</b> ()</td></tr>
-<tr class="memitem:a15379123fc95096af4e25ddf1eb1154d" id="r_a15379123fc95096af4e25ddf1eb1154d"><td class="memItemLeft" align="right" valign="top"><a id="a15379123fc95096af4e25ddf1eb1154d" name="a15379123fc95096af4e25ddf1eb1154d"></a>
-size_t&#160;</td><td class="memItemRight" valign="bottom"><b>get_index_count</b> () const</td></tr>
+<tr class="memitem:a15379123fc95096af4e25ddf1eb1154d" id="r_a15379123fc95096af4e25ddf1eb1154d"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15379123fc95096af4e25ddf1eb1154d">get_index_count</a> () const</td></tr>
+<tr class="memdesc:a15379123fc95096af4e25ddf1eb1154d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts the photons the selection stands for.  <br /></td></tr>
 <tr class="memitem:a710bc3f4d9aea0d6493afc264a1fe1de" id="r_a710bc3f4d9aea0d6493afc264a1fe1de"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a710bc3f4d9aea0d6493afc264a1fe1de">get_tttr_indices</a> () const override</td></tr>
 <tr class="memdesc:a710bc3f4d9aea0d6493afc264a1fe1de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the vector of <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> indices assigned to the range.  <br /></td></tr>
 <tr class="memitem:a05f84d5bd372d88226f56bb587142c91" id="r_a05f84d5bd372d88226f56bb587142c91"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05f84d5bd372d88226f56bb587142c91">get_tttr_indices</a> (int **output, int *n_output) const override</td></tr>
@@ -173,9 +178,9 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>get_index_count</b>
 &#160;</td><td class="memItemRight" valign="bottom"><b>TTTRSelection</b> (const <a class="el" href="classTTTRSelection.html">TTTRSelection</a> &amp;p2)</td></tr>
 <tr class="memdesc:a5d26dbf7d9fd917e00f60bcaa271fc87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor. <br /></td></tr>
 <tr class="memitem:a14dd86936ee873c14a2ec1f1710f1b1b" id="r_a14dd86936ee873c14a2ec1f1710f1b1b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14dd86936ee873c14a2ec1f1710f1b1b">to_json</a> () const</td></tr>
-<tr class="memdesc:a14dd86936ee873c14a2ec1f1710f1b1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize <a class="el" href="classTTTRSelection.html">TTTRSelection</a> to JSON string.  <br /></td></tr>
+<tr class="memdesc:a14dd86936ee873c14a2ec1f1710f1b1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize <a class="el" href="classTTTRSelection.html" title="A set of photon indices of a TTTR object, with five flags.">TTTRSelection</a> to JSON string.  <br /></td></tr>
 <tr class="memitem:a1805c7baeee9e2eb7c71966ccaa625d3" id="r_a1805c7baeee9e2eb7c71966ccaa625d3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1805c7baeee9e2eb7c71966ccaa625d3">from_json</a> (const std::string &amp;payload)</td></tr>
-<tr class="memdesc:a1805c7baeee9e2eb7c71966ccaa625d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load <a class="el" href="classTTTRSelection.html">TTTRSelection</a> from JSON string.  <br /></td></tr>
+<tr class="memdesc:a1805c7baeee9e2eb7c71966ccaa625d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load <a class="el" href="classTTTRSelection.html" title="A set of photon indices of a TTTR object, with five flags.">TTTRSelection</a> from JSON string.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classTTTRRange"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classTTTRRange')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classTTTRRange.html">TTTRRange</a></td></tr>
 <tr class="memitem:a9760eb0be757e1bdd61ba4b6f5027a3f inherit pub_methods_classTTTRRange" id="r_a9760eb0be757e1bdd61ba4b6f5027a3f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTTTRRange.html#a9760eb0be757e1bdd61ba4b6f5027a3f">TTTRRange</a> (int start, int stop)</td></tr>
 <tr class="memdesc:a9760eb0be757e1bdd61ba4b6f5027a3f inherit pub_methods_classTTTRRange"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classTTTRRange.html" title="Represents a range of TTTR indices.">TTTRRange</a> with the specified start and stop indices.  <br /></td></tr>
@@ -256,7 +261,11 @@ const std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb5569
 std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b02c6b985a40bfd">indices_set</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>get_indices_ptr</b> ()</td></tr>
 <tr class="memdesc:a588ee54eac56534c3fbdad4a40ddc306 inherit pro_methods_classTTTRRange"><td class="mdescLeft">&#160;</td><td class="mdescRight">Protected accessor for derived classes. <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A set of photon indices of a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object, with five flags. </p>
+<p>A selection is a range or a list. A range (sparse, the default) stores a first and a last index and stands for every index from the first to the last, both included. A list (dense) stores the indices themselves, sorted; with the inverted flag it stands for the indices between its first and its last index that are not in the list. <a class="el" href="classCLSMFrame.html" title="One frame of a CLSMImage: a list of scanned lines, and the range of events of the frame in the TTTR d...">CLSMFrame</a> and <a class="el" href="classCLSMLine.html" title="One scanned line of a CLSMFrame: its pixels, and the range of events of the line in the TTTR data.">CLSMLine</a> are selections.</p>
+<p>Make a range with <span class="tt"><a class="el" href="classTTTRSelection.html" title="A set of photon indices of a TTTR object, with five flags.">TTTRSelection(start, stop)</a></span>, or an empty selection with <span class="tt">TTTRSelection()</span> and add indices with <span class="tt"><a class="el" href="classTTTRRange.html#a096a80824fe5cdcefb4a01d7a191947a" title="Inserts an index into the TTTR index vector in sorted order.">insert</a></span> (this makes it a list). Read it with <span class="tt"><a class="el" href="#a710bc3f4d9aea0d6493afc264a1fe1de" title="Gets the vector of TTTR indices assigned to the range.">get_tttr_indices()</a></span> (numpy array of indices), <span class="tt"><a class="el" href="#a15379123fc95096af4e25ddf1eb1154d" title="Counts the photons the selection stands for.">get_index_count()</a></span>, <span class="tt">start</span> and <span class="tt">stop</span>. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a1805c7baeee9e2eb7c71966ccaa625d3" name="a1805c7baeee9e2eb7c71966ccaa625d3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1805c7baeee9e2eb7c71966ccaa625d3">&#9670;&#160;</a></span>from_json()</h2>
 
@@ -272,13 +281,117 @@ std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b0
       </table>
 </div><div class="memdoc">
 
-<p>Load <a class="el" href="classTTTRSelection.html">TTTRSelection</a> from JSON string. </p>
+<p>Load <a class="el" href="classTTTRSelection.html" title="A set of photon indices of a TTTR object, with five flags.">TTTRSelection</a> from JSON string. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">payload</td><td>JSON string containing <a class="el" href="classTTTRSelection.html">TTTRSelection</a> data </td></tr>
+    <tr><td class="paramname">payload</td><td>JSON string containing <a class="el" href="classTTTRSelection.html" title="A set of photon indices of a TTTR object, with five flags.">TTTRSelection</a> data </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a15379123fc95096af4e25ddf1eb1154d" name="a15379123fc95096af4e25ddf1eb1154d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15379123fc95096af4e25ddf1eb1154d">&#9670;&#160;</a></span>get_index_count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t TTTRSelection::get_index_count </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Counts the photons the selection stands for. </p>
+<p>Range: stop - start + 1. List: the number of stored indices. Inverted list: the indices from its first to its last index that are not in it. An empty selection and an inverted range give 0. </p><dl class="section return"><dt>Returns</dt><dd>number of photon indices that <span class="tt"><a class="el" href="#a710bc3f4d9aea0d6493afc264a1fe1de" title="Gets the vector of TTTR indices assigned to the range.">get_tttr_indices</a></span> gives </dd></dl>
+
+</div>
+</div>
+<a id="a15093bf0d0fd7dcc97815b59e77e496c" name="a15093bf0d0fd7dcc97815b59e77e496c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15093bf0d0fd7dcc97815b59e77e496c">&#9670;&#160;</a></span>get_range_start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int TTTRSelection::get_range_start </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the first photon index of the selection. </p>
+<dl class="section return"><dt>Returns</dt><dd>smallest stored index (photon index in the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a>), -1 for an empty selection </dd></dl>
+
+</div>
+</div>
+<a id="ac5642f45af560adfc9e7ef007ee75559" name="ac5642f45af560adfc9e7ef007ee75559"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5642f45af560adfc9e7ef007ee75559">&#9670;&#160;</a></span>get_range_stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int TTTRSelection::get_range_stop </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the last photon index of the selection; it belongs to the selection. </p>
+<dl class="section return"><dt>Returns</dt><dd>largest stored index (photon index in the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a>), -1 for an empty selection </dd></dl>
+
+</div>
+</div>
+<a id="a0d5adb82f18ab264c3bb315181bec5cc" name="a0d5adb82f18ab264c3bb315181bec5cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d5adb82f18ab264c3bb315181bec5cc">&#9670;&#160;</a></span>get_selection_flags()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t TTTRSelection::get_selection_flags </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the five flags of the selection as one number. </p>
+<p>The bits are the values of <span class="tt">SelectionFlags</span>: 1 dense, 2 inverted, 4 channel flip, 8 frame of a z-stack, 16 frame of a time series. </p><dl class="section return"><dt>Returns</dt><dd>sum of the bits that are set (0 to 31) </dd></dl>
 
 </div>
 </div>
@@ -340,7 +453,7 @@ std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b0
 </div><div class="memdoc">
 
 <p>Gets <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> indices as a raw pointer and size (optimized for Python/NumPy). </p>
-<p>This zero-copy accessor provides direct access to the internal data. For <a class="el" href="classTTTRSelection.html">TTTRSelection</a>, this only works efficiently for dense, non-inverted selections. For inverted or sparse selections, use the vector-returning version. The pointer remains valid as long as the <a class="el" href="classTTTRSelection.html">TTTRSelection</a> object is not modified.</p>
+<p>This zero-copy accessor provides direct access to the internal data. For <a class="el" href="classTTTRSelection.html" title="A set of photon indices of a TTTR object, with five flags.">TTTRSelection</a>, this only works efficiently for dense, non-inverted selections. For inverted or sparse selections, use the vector-returning version. The pointer remains valid as long as the <a class="el" href="classTTTRSelection.html" title="A set of photon indices of a TTTR object, with five flags.">TTTRSelection</a> object is not modified.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">output</td><td>Pointer to receive the data pointer (const int*) </td></tr>
@@ -350,6 +463,436 @@ std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b0
 </dl>
 
 <p>Reimplemented from <a class="el" href="classTTTRRange.html#a27c478767b028bb5a6f612380ac79a6e">TTTRRange</a>.</p>
+
+</div>
+</div>
+<a id="a8bf4b8988f9fab14ea6c34f3290ac220" name="a8bf4b8988f9fab14ea6c34f3290ac220"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8bf4b8988f9fab14ea6c34f3290ac220">&#9670;&#160;</a></span>has_channel_flip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TTTRSelection::has_channel_flip </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells whether a new channel starts at this selection. </p>
+<p>A <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> that is split by channel sets this mark on the first frame of every channel block but the first; it finds the blocks by this mark. </p><dl class="section return"><dt>Returns</dt><dd>True if the mark is set (default False) </dd></dl>
+
+</div>
+</div>
+<a id="a4ebd6c11a905c01937f51af6e4eb521a" name="a4ebd6c11a905c01937f51af6e4eb521a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ebd6c11a905c01937f51af6e4eb521a">&#9670;&#160;</a></span>is_dense()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TTTRSelection::is_dense </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells whether the selection is a list of indices (dense). </p>
+<dl class="section return"><dt>Returns</dt><dd>True for a list; False for a range from start to stop (the default) </dd></dl>
+
+</div>
+</div>
+<a id="a7e2b1a1f8fa3187346c2906604fe90d6" name="a7e2b1a1f8fa3187346c2906604fe90d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e2b1a1f8fa3187346c2906604fe90d6">&#9670;&#160;</a></span>is_inverted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TTTRSelection::is_inverted </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells whether the selection stands for the indices that are not in its list. </p>
+<p>Only a list (dense) can be inverted. It then gives the indices between its first and its last index that are not in the list. An inverted range gives no indices. </p><dl class="section return"><dt>Returns</dt><dd>True if the selection is inverted (default False) </dd></dl>
+
+</div>
+</div>
+<a id="a14bf7a4359aa79fbc2b8acac493e36d9" name="a14bf7a4359aa79fbc2b8acac493e36d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14bf7a4359aa79fbc2b8acac493e36d9">&#9670;&#160;</a></span>is_sparse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TTTRSelection::is_sparse </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells whether the selection is a range from start to stop (sparse). </p>
+<dl class="section return"><dt>Returns</dt><dd>True for a range (the default); False for a list of indices </dd></dl>
+
+</div>
+</div>
+<a id="ad6cdac117bd1e77aae43b2dd45eea1a5" name="ad6cdac117bd1e77aae43b2dd45eea1a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6cdac117bd1e77aae43b2dd45eea1a5">&#9670;&#160;</a></span>is_time_series_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TTTRSelection::is_time_series_frame </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells whether the selection is marked as a frame of a time series. </p>
+<p>The mark is a note for the user. No function of the library sets or reads it. </p><dl class="section return"><dt>Returns</dt><dd>True if the mark is set (default False) </dd></dl>
+
+</div>
+</div>
+<a id="a7b577f2e7a9270fb66fc310bbfe0dde1" name="a7b577f2e7a9270fb66fc310bbfe0dde1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b577f2e7a9270fb66fc310bbfe0dde1">&#9670;&#160;</a></span>is_z_stack_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TTTRSelection::is_z_stack_frame </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells whether the selection is marked as a frame of a z-stack. </p>
+<p>The mark is a note for the user. No function of the library sets or reads it. </p><dl class="section return"><dt>Returns</dt><dd>True if the mark is set (default False) </dd></dl>
+
+</div>
+</div>
+<a id="ae681cd0f4991da8630e7bcc720fbb68c" name="ae681cd0f4991da8630e7bcc720fbb68c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae681cd0f4991da8630e7bcc720fbb68c">&#9670;&#160;</a></span>set_channel_flip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TTTRSelection::set_channel_flip </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>flip</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets or removes the mark that a new channel starts at this selection. </p>
+<p>A <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> counts its channels by this mark on its frames. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">flip</td><td>True to set the mark, False to remove it (the default state) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3936d1e10615b4f0f633368b6248bac6" name="a3936d1e10615b4f0f633368b6248bac6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3936d1e10615b4f0f633368b6248bac6">&#9670;&#160;</a></span>set_dense()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TTTRSelection::set_dense </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>dense</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Makes the selection a list of indices (dense) or a range (sparse). </p>
+<p>A range that becomes a list has its start and its stop as the only two indices. A list that becomes a range keeps only its first and its last index, and then stands for every index between them. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dense</td><td>True for a list, False for a range </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad7166c43f8aadd2637eaf0b28452caa2" name="ad7166c43f8aadd2637eaf0b28452caa2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7166c43f8aadd2637eaf0b28452caa2">&#9670;&#160;</a></span>set_inverted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TTTRSelection::set_inverted </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>inverted</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inverts a list: the selection then gives the indices that are not in it. </p>
+<p>The indices come from the span between the first and the last index of the list. A range (sparse) that is inverted gives no indices. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">inverted</td><td>True to invert, False for the list as stored (the default) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a610cbb9a7a7177be33e7f756379ef559" name="a610cbb9a7a7177be33e7f756379ef559"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a610cbb9a7a7177be33e7f756379ef559">&#9670;&#160;</a></span>set_range()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TTTRSelection::set_range </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>start</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>stop</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the first and the last photon index of a range. </p>
+<p>Works on a range (sparse) only; a list (dense) is left as it is. If stop is below start the two are swapped. The start is set first and the stored indices are kept sorted: when the stop before the call is below the start asked for, the range begins at that earlier stop and not at start. On an empty selection the range is start to stop. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">start</td><td>index of the first photon (photon index in the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a>) </td></tr>
+    <tr><td class="paramname">stop</td><td>index of the last photon, included (photon index in the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a46f99fa70796f16e2937c26d8e6e7354" name="a46f99fa70796f16e2937c26d8e6e7354"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46f99fa70796f16e2937c26d8e6e7354">&#9670;&#160;</a></span>set_range_start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TTTRSelection::set_range_start </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>start</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the first photon index of a range and keeps its stop. </p>
+<p>Works on a range (sparse) only; a list (dense) is left as it is. The two stored indices are kept sorted: a start above the stop becomes the stop, and the old stop becomes the start. A negative start removes the start, so that the range is the stop alone. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">start</td><td>index of the first photon of the range (photon index in the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3896939a272d5f4e38378de26f301061" name="a3896939a272d5f4e38378de26f301061"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3896939a272d5f4e38378de26f301061">&#9670;&#160;</a></span>set_range_stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TTTRSelection::set_range_stop </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>stop</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the last photon index of a range and keeps its start. </p>
+<p>Works on a range (sparse) only; a list (dense) is left as it is. The two stored indices are kept sorted: a stop below the start becomes the start, and the old start becomes the stop. A negative stop removes the stop, so that the range is the start alone. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stop</td><td>index of the last photon of the range, included (photon index in the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aaa486427aed8a67a71d0869eddb6da04" name="aaa486427aed8a67a71d0869eddb6da04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa486427aed8a67a71d0869eddb6da04">&#9670;&#160;</a></span>set_selection_flags()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TTTRSelection::set_selection_flags </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>flags</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the five flags of the selection from one number. </p>
+<p>Dense and inverted are set as <span class="tt"><a class="el" href="#a3936d1e10615b4f0f633368b6248bac6" title="Makes the selection a list of indices (dense) or a range (sparse).">set_dense</a></span> and <span class="tt"><a class="el" href="#ad7166c43f8aadd2637eaf0b28452caa2" title="Inverts a list: the selection then gives the indices that are not in it.">set_inverted</a></span> do it: a list that becomes a range keeps only its first and its last index. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">flags</td><td>sum of the bits to set: 1 dense, 2 inverted, 4 channel flip, 8 frame of a z-stack, 16 frame of a time series; higher bits are dropped </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a06c8e393364987d68ccd3092cd1908c1" name="a06c8e393364987d68ccd3092cd1908c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06c8e393364987d68ccd3092cd1908c1">&#9670;&#160;</a></span>set_time_series_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TTTRSelection::set_time_series_frame </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Marks the selection as a frame of a time series, or removes the mark. </p>
+<p>The mark is a note for the user. No function of the library sets or reads it. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>True to set the mark, False to remove it (the default state) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad9dec0f34b0558ae9c5bc272b53c76fd" name="ad9dec0f34b0558ae9c5bc272b53c76fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9dec0f34b0558ae9c5bc272b53c76fd">&#9670;&#160;</a></span>set_z_stack_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TTTRSelection::set_z_stack_frame </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Marks the selection as a frame of a z-stack, or removes the mark. </p>
+<p>The mark is a note for the user. No function of the library sets or reads it. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>True to set the mark, False to remove it (the default state) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -368,8 +911,8 @@ std::unique_ptr&lt; <a class="el" href="classTTTRRange.html#a3dfeaa8eb55698e58b0
       </table>
 </div><div class="memdoc">
 
-<p>Serialize <a class="el" href="classTTTRSelection.html">TTTRSelection</a> to JSON string. </p>
-<dl class="section return"><dt>Returns</dt><dd>JSON string containing <a class="el" href="classTTTRSelection.html">TTTRSelection</a> data </dd></dl>
+<p>Serialize <a class="el" href="classTTTRSelection.html" title="A set of photon indices of a TTTR object, with five flags.">TTTRSelection</a> to JSON string. </p>
+<dl class="section return"><dt>Returns</dt><dd>JSON string containing <a class="el" href="classTTTRSelection.html" title="A set of photon indices of a TTTR object, with five flags.">TTTRSelection</a> data </dd></dl>
 
 </div>
 </div>

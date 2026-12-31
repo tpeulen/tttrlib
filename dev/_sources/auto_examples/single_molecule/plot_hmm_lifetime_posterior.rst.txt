@@ -71,6 +71,12 @@ value that generated it.
     K_SWITCH = 1e-3             # per macro-time tick
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 51-56
 
 Build the generating model
@@ -97,6 +103,12 @@ only difference is the donor lifetime.
         spec.build(),
     )
     true.n_micro_bins = N_BINS
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 72-78
@@ -145,6 +157,18 @@ does.
     print(f"{eng.get_n_photons()} photons, alphabet = {eng.get_n_symbols()} symbols")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    16000 photons, alphabet = 128 symbols
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 111-117
 
 Fit the lifetimes, from a deliberately wrong start
@@ -180,6 +204,19 @@ decay, which is the degenerate solution a free fit falls into.
     print(f"per-photon decoding accuracy: {accuracy:.3f}  (0.5 would be chance)")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    donor lifetimes: fitted 3.92 / 1.95 ns   truth 4.0 / 2.0 ns
+    per-photon decoding accuracy: 0.756  (0.5 would be chance)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 139-144
 
 A posterior over the kinetics
@@ -200,6 +237,19 @@ instead of being freed.
     lo_i, hi_i = post.interval(0.95)
     print(f"k(0->1) = {trans_mean[0, 1]:.5f}  "
           f"[{lo_i[1][0, 1]:.5f}, {hi_i[1][0, 1]:.5f}]   truth {K_SWITCH}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    posterior: Rhat_max = 1.025, ESS_min = 181
+    k(0->1) = 0.00114  [0.00078, 0.00162]   truth 0.001
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 154-161
@@ -226,6 +276,18 @@ way and the comparison above proved nothing.
     acc_stream = max((path_stream == path_true).mean(),
                      (1 - path_stream == path_true).mean())
     print(f"stream-only decoding accuracy: {acc_stream:.3f}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    stream-only decoding accuracy: 0.527
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 173-178
@@ -282,6 +344,17 @@ the micro-time axis.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_lifetime_posterior_001.png
+   :alt: Donor decay per state markers: decoded photons   line: fitted spectrum, The lifetime axis is the whole signal same photons, same states
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_lifetime_posterior_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 220-232
 
 What this shows
@@ -296,6 +369,11 @@ That contrast is the point. It is what separates a *dark acceptor* from real
 FRET: both lower the acceptor fraction, and only transfer also shortens the
 donor lifetime. An intensity-only analysis cannot tell them apart in principle,
 not merely in practice.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 33.378 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_hmm_lifetime_posterior.py:

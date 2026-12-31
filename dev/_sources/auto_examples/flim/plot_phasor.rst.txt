@@ -56,6 +56,12 @@ in spectroscopy and data analysis :cite:`DIGMAN2008L14`.
          if (p / "tttr-data").is_dir()), "."))
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 38-39
 
 Read data of the CLSM image
@@ -96,6 +102,12 @@ Read data of the CLSM image
     phasor_x_1d_1, phasor_y_1d_1 = phasor_1d.T[0], phasor_1d.T[1]
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 71-73
 
 ssas
@@ -118,6 +130,12 @@ IRF correction
     phasor_1d = phasor.reshape((n_frames * image.n_lines * image.n_pixel, 2))
     phasor_x, phasor_y = phasor[:, :, :, 0], phasor[:, :, :, 1]
     phasor_x_1d_2, phasor_y_1d_2 = phasor_1d.T[0], phasor_1d.T[1]
+
+
+
+
+
+
 
 
 
@@ -163,6 +181,17 @@ Plot histogram of pixels phasors
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_phasor_001.png
+   :alt: No IRF correction, IRF correction
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_phasor_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 124-126
 
 The both phasor values can be inspected by mapping them to
@@ -180,6 +209,22 @@ colors.
     plt.imshow(phasor_clr, vmin=0.6, vmax=0.8)
     plt.show()
 
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_phasor_002.png
+   :alt: plot phasor
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_phasor_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 1.402 seconds)
 
 
 .. _sphx_glr_download_auto_examples_flim_plot_phasor.py:

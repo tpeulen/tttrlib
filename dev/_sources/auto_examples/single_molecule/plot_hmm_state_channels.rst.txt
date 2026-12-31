@@ -61,6 +61,12 @@ No experimental file is needed.
     STATE_COLORS = ["#4e79a7", "#e15759"]
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 41-51
 
 A two-state system with overlapping states
@@ -90,6 +96,19 @@ photons where it is only mildly favoured.
     true_model = tttrlib.HmmModel(list(prior.ravel()), list(trans.ravel()), list(obs.ravel()))
     print("true FRET per state:", obs[:, 1] / obs.sum(axis=1))
     print("true occupancy    :", prior)
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    true FRET per state: [0.4 0.6]
+    true occupancy    : [0.75 0.25]
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 65-74
@@ -126,6 +145,19 @@ hidden states themselves.
     print("simulated occupancy:", np.bincount(true_states, minlength=2) / true_states.size)
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    250 bursts, 75000 photons
+    simulated occupancy: [0.73924 0.26076]
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 92-98
 
 Fit, then look at the posterior
@@ -155,6 +187,20 @@ and its column means are an unbiased estimate of the state occupancy.
     print("posterior occupancy:", gamma.mean(axis=0)[order])
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    fitted FRET per state: [0.40225637 0.59931914]
+    gamma (75000, 2) float32, 0 underflowed rows
+    posterior occupancy: [0.7386482  0.26135814]
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 114-117
 
 How confident is the model, photon by photon? If every photon were
@@ -172,6 +218,17 @@ would not matter. It does not.
     ax.set_ylabel("photons")
     ax.set_title("Most photons are genuinely ambiguous")
     fig.tight_layout()
+
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_state_channels_001.png
+   :alt: Most photons are genuinely ambiguous
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_state_channels_001.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 126-136
@@ -216,6 +273,22 @@ the result does not depend on how many threads ran the decode.
         print(f"{name:>10s}: {v[0]:.4f} {v[1]:.4f}{err}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+         truth: 0.7392 0.2608
+     posterior: 0.7386 0.2614   (error 0.0006)
+       viterbi: 0.8199 0.1801   (error 0.0807)
+        jitter: 0.7393 0.2607   (error 0.0001)
+          ffbs: 0.7386 0.2614   (error 0.0006)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 161-163
 
 Plotted against the truth, the argmax is visibly off in one direction while
@@ -239,6 +312,17 @@ both draws sit on it.
     ax.set_title("Occupancy vs ground truth (dashed)")
     ax.legend()
     fig.tight_layout()
+
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_state_channels_002.png
+   :alt: Occupancy vs ground truth (dashed)
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_state_channels_002.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 179-186
@@ -269,6 +353,18 @@ must come from FFBS, never from a marginal draw.
           f"jitter {n_dwells(jpath)}, ffbs {n_dwells(fpaths[0])}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    dwells -- truth 1244, viterbi 394, jitter 15103, ffbs 1191
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 200-201
 
 One burst, decoded four ways. The marginal draw is visibly speckled.
@@ -291,6 +387,17 @@ One burst, decoded four ways. The marginal draw is visibly speckled.
     axes[-1].set_xlabel("photon index within burst")
     fig.suptitle("State trajectory of one burst")
     fig.tight_layout()
+
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_state_channels_003.png
+   :alt: State trajectory of one burst
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_state_channels_003.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 217-222
@@ -339,6 +446,12 @@ index, which only ``set_bursts_from_tttr`` / ``set_bursts_from_filter`` record
     path2, _ = eng2.jitter_path(model2, seed=7)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 256-270
 
 Path A — state-encoded routing channels.
@@ -370,6 +483,22 @@ sat at 1, 12 and 30 would otherwise still need 5 bits to hold 7 channels.
     split = eng2.split_routing_channels(data, path2, cmap)
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    source channels compressed: {0: 0, 1: 1}
+    channel map (rows = streams, cols = states):
+     [[2 3]
+     [4 5]]
+    highest id written: 5 (3 bits)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 280-286
 
 Path B — the msgpack sidecar.
@@ -393,6 +522,19 @@ are materialised on demand.
     sidecar.write(sidecar_path)
     print(f"PTU      {os.path.getsize(ptu_path):>9d} bytes ({data.size()} photons)")
     print(f"sidecar  {os.path.getsize(sidecar_path):>9d} bytes")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    PTU         365096 bytes (82500 photons)
+    sidecar     165395 bytes
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 298-303
@@ -438,6 +580,24 @@ histogram. That equivalence is the contract between the two paths.
     print("both paths select identical photons for every state")
 
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_state_channels_004.png
+   :alt: Path A: channel selection on the PTU, Path B: mask from the sidecar
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_state_channels_004.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    sidecar says: decoder='jitter' seed=7 n_states=2
+    both paths select identical photons for every state
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 334-340
 
 Note one consequence of the renumbering: photons that no decoder assigned —
@@ -457,6 +617,23 @@ wrong about a split file — read ``cmap.source_map`` instead.
           f"source ids {sorted(set(cmap.source_map.values()))}")
 
     plt.show()
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    7500 photons unassigned, now on the compressed source ids [0, 1]
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 1.369 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_hmm_state_channels.py:

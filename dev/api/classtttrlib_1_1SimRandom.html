@@ -103,11 +103,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a78e63308b438cbc2ded2134bf195f702"><td class="mdescLeft">&#160;</td><td class="mdescRight">deterministic default seed <br /></td></tr>
 <tr class="memitem:abc3c5960ecdb8642e2b5c8044ba69f22" id="r_abc3c5960ecdb8642e2b5c8044ba69f22"><td class="memItemLeft" align="right" valign="top"><a id="abc3c5960ecdb8642e2b5c8044ba69f22" name="abc3c5960ecdb8642e2b5c8044ba69f22"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>SimRandom</b> (uint32_t s)</td></tr>
-<tr class="memitem:a2d36c37c1da3509952d7ac778315e983" id="r_a2d36c37c1da3509952d7ac778315e983"><td class="memItemLeft" align="right" valign="top"><a id="a2d36c37c1da3509952d7ac778315e983" name="a2d36c37c1da3509952d7ac778315e983"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>seed</b> (uint32_t s)</td></tr>
-<tr class="memdesc:a2d36c37c1da3509952d7ac778315e983"><td class="mdescLeft">&#160;</td><td class="mdescRight">(re)initialise from a seed <br /></td></tr>
-<tr class="memitem:aa933ba8c9f22f96be73bb607a7b71879" id="r_aa933ba8c9f22f96be73bb607a7b71879"><td class="memItemLeft" align="right" valign="top"><a id="aa933ba8c9f22f96be73bb607a7b71879" name="aa933ba8c9f22f96be73bb607a7b71879"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>init_by_array</b> (const uint32_t *key, int key_length)</td></tr>
+<tr class="memitem:a2d36c37c1da3509952d7ac778315e983" id="r_a2d36c37c1da3509952d7ac778315e983"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d36c37c1da3509952d7ac778315e983">seed</a> (uint32_t s)</td></tr>
+<tr class="memitem:aa933ba8c9f22f96be73bb607a7b71879" id="r_aa933ba8c9f22f96be73bb607a7b71879"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa933ba8c9f22f96be73bb607a7b71879">init_by_array</a> (const uint32_t *key, int key_length)</td></tr>
+<tr class="memdesc:aa933ba8c9f22f96be73bb607a7b71879"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seeds the generator from several numbers, as init_by_array of the MT19937 reference code does.  <br /></td></tr>
 <tr class="memitem:a6f635a3bba1fcb42cf2784394fe4f441" id="r_a6f635a3bba1fcb42cf2784394fe4f441"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f635a3bba1fcb42cf2784394fe4f441">reset</a> (uint32_t base, uint32_t id, uint64_t counter_start=0)</td></tr>
 <tr class="memitem:a96368bff3db192bee596912753867079" id="r_a96368bff3db192bee596912753867079"><td class="memItemLeft" align="right" valign="top"><a id="a96368bff3db192bee596912753867079" name="a96368bff3db192bee596912753867079"></a>
 <a class="el" href="structtttrlib_1_1SimRngState.html">SimRngState</a>&#160;</td><td class="memItemRight" valign="bottom"><b>getState</b> () const</td></tr>
@@ -145,6 +143,36 @@ static constexpr int&#160;</td><td class="memItemRight" valign="bottom"><b>N</b>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>MT19937 generator matching the legacy simulator stream (integers) with a corrected symmetric normal variate. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="aa933ba8c9f22f96be73bb607a7b71879" name="aa933ba8c9f22f96be73bb607a7b71879"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa933ba8c9f22f96be73bb607a7b71879">&#9670;&#160;</a></span>init_by_array()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::SimRandom::init_by_array </td>
+          <td>(</td>
+          <td class="paramtype">const uint32_t *</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>key_length</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seeds the generator from several numbers, as init_by_array of the MT19937 reference code does. </p>
+<p>The same key gives the same random numbers. In Python the call takes one argument, a numpy array of uint32, in place of key and key_length. The key needs at least one value: an empty key raises an error. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>the seed values (unsigned 32 bit integers) </td></tr>
+    <tr><td class="paramname">key_length</td><td>number of values in key </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ac7808a1ba51bac3de771f38a1abdae37" name="ac7808a1ba51bac3de771f38a1abdae37"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac7808a1ba51bac3de771f38a1abdae37">&#9670;&#160;</a></span>next_u32()</h2>
 
@@ -231,6 +259,24 @@ static constexpr int&#160;</td><td class="memItemRight" valign="bottom"><b>N</b>
 </table>
 </div><div class="memdoc">
 <p>Uniform per-molecule RNG interface: seed from hash(base, id, counter_start). Note: MT seeding runs a 624-word init loop — expensive when reseeded per draw batch. </p>
+
+</div>
+</div>
+<a id="a2d36c37c1da3509952d7ac778315e983" name="a2d36c37c1da3509952d7ac778315e983"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d36c37c1da3509952d7ac778315e983">&#9670;&#160;</a></span>seed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::SimRandom::seed </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>(re)initialise from a seed </p>
 
 </div>
 </div>

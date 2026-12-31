@@ -24,6 +24,17 @@ Make a 2D Histogram
 
 .. GENERATED FROM PYTHON SOURCE LINES 7-28
 
+
+
+.. image-sg:: /auto_examples/miscellaneous/images/sphx_glr_plot_histogram_2D_001.png
+   :alt: plot histogram 2D
+   :srcset: /auto_examples/miscellaneous/images/sphx_glr_plot_histogram_2D_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. code-block:: Python
 
     import timeit
@@ -47,6 +58,11 @@ Make a 2D Histogram
     hist2d = histogram2d(data, 100)
     p.imshow(hist2d)
     p.show()
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.063 seconds)
 
 
 .. _sphx_glr_download_auto_examples_miscellaneous_plot_histogram_2D.py:

@@ -54,6 +54,12 @@ This example simulates a field of touching cell-like blobs.
     rng = np.random.default_rng(11)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 36-41
 
 A simulated field of view
@@ -79,6 +85,12 @@ confluent culture looks like at low photon count.
     image = rng.poisson(image).astype(np.float64)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 54-61
 
 Markers and the flood
@@ -101,6 +113,18 @@ above the background; pixels outside it keep label 0.
     labels = np.asarray(tttrlib.watershed(-image, markers, mask, 1))
     print("labels:", labels.shape, "->", labels.max(), "regions;",
           int((labels == 0).sum()), "background pixels")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    labels: (160, 160) -> 12 regions; 16349 background pixels
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 71-76
@@ -141,6 +165,23 @@ area; a higher level outlines the bright cores. Segments come as
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/miscellaneous/images/sphx_glr_plot_watershed_marching_squares_001.png
+   :alt: simulated intensity image + markers, watershed labels, iso-contours: level 15 (cyan), 90 (yellow)
+   :srcset: /auto_examples/miscellaneous/images/sphx_glr_plot_watershed_marching_squares_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    3269 outline segments at level 15, 1004 core segments at level 90
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 102-107
 
 Regions as ROIs
@@ -159,6 +200,29 @@ photons that fall in it (``get_decay_of_pixels`` takes exactly such a mask).
         print(f"region {i + 1:2d}: {a:4d} px, {s:8.0f} counts")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    region  1:  806 px,    49025 counts
+    region  2:  794 px,    37627 counts
+    region  3:  764 px,    51693 counts
+    region  4:  954 px,    45179 counts
+    region  5:  880 px,    36734 counts
+    region  6:  559 px,    25534 counts
+    region  7:  692 px,    40349 counts
+    region  8:  716 px,    39312 counts
+    region  9:  676 px,    46008 counts
+    region 10: 1137 px,    75016 counts
+    region 11:  778 px,    39080 counts
+    region 12:  495 px,    20987 counts
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 113-118
 
 Connectivity and the ridge line
@@ -173,6 +237,23 @@ ridge-pixel matter, which is exactly where two touching cells are split.
 
     labels8 = np.asarray(tttrlib.watershed(-image, markers, mask, 2))
     print("pixels labelled differently with connectivity 2:", int((labels8 != labels).sum()))
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    pixels labelled differently with connectivity 2: 222
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 2.743 seconds)
 
 
 .. _sphx_glr_download_auto_examples_miscellaneous_plot_watershed_marching_squares.py:

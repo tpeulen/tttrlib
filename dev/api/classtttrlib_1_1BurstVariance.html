@@ -139,7 +139,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>set_stream_b</b> (con
 <tr class="memitem:a6dc9e0aa593f15a5fdc5444dc018c9ee" id="r_a6dc9e0aa593f15a5fdc5444dc018c9ee"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6dc9e0aa593f15a5fdc5444dc018c9ee">set_time_axis</a> (long long *time_axis, int n_time_axis)</td></tr>
 <tr class="memdesc:a6dc9e0aa593f15a5fdc5444dc018c9ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Slice on this per-photon time axis instead of the macro times.  <br /></td></tr>
 <tr class="memitem:ab3058ade30356fcd06d060faaab65fd7" id="r_ab3058ade30356fcd06d060faaab65fd7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3058ade30356fcd06d060faaab65fd7">set_statistic</a> (int statistic, double g_factor=1.0, double l1=0.0, double l2=0.0)</td></tr>
-<tr class="memdesc:ab3058ade30356fcd06d060faaab65fd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slice statistic: ::RATIO (default) or ::ANISOTROPY of A = parallel and B = perpendicular photons with the G factor and the l1, l2 polarisation mixing.  <br /></td></tr>
+<tr class="memdesc:ab3058ade30356fcd06d060faaab65fd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slice statistic: ::RATIO (default) or ::ANISOTROPY of the photons of the VV detector (A) and of the VH detector (B) with the G factor and the l1, l2 polarisation mixing.  <br /></td></tr>
 <tr class="memitem:ab3a8b3ccc0380191db25edca6d65228a" id="r_ab3a8b3ccc0380191db25edca6d65228a"><td class="memItemLeft" align="right" valign="top"><a id="ab3a8b3ccc0380191db25edca6d65228a" name="ab3a8b3ccc0380191db25edca6d65228a"></a>
 double&#160;</td><td class="memItemRight" valign="bottom"><b>transform</b> (double a, double n) const</td></tr>
 <tr class="memdesc:ab3a8b3ccc0380191db25edca6d65228a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The statistic of n_A out of n photons (the configured transform). <br /></td></tr>
@@ -313,7 +313,7 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ae0ffcf584a2432c659571543d8ffe7e1afc4c2a9c57734c60777b45ae1faa89a8" name="ae0ffcf584a2432c659571543d8ffe7e1afc4c2a9c57734c60777b45ae1faa89a8"></a>RATIO&#160;</td><td class="fielddoc"><p>n_A / (n_A + n_B) </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ae0ffcf584a2432c659571543d8ffe7e1a9a62b0f5a4eb30d96e8ae2520c05c9c7" name="ae0ffcf584a2432c659571543d8ffe7e1a9a62b0f5a4eb30d96e8ae2520c05c9c7"></a>ANISOTROPY&#160;</td><td class="fielddoc"><p>(n_A - G n_B) / ((1 - 3 l2) n_A + (2 - 3 l1) G n_B), A parallel, B perpendicular </p>
+<tr><td class="fieldname"><a id="ae0ffcf584a2432c659571543d8ffe7e1a9a62b0f5a4eb30d96e8ae2520c05c9c7" name="ae0ffcf584a2432c659571543d8ffe7e1a9a62b0f5a4eb30d96e8ae2520c05c9c7"></a>ANISOTROPY&#160;</td><td class="fielddoc"><p>(n_A - G n_B) / ((1 - 3 l2) n_A + (2 - 3 l1) G n_B), A the VV detector, B the VH detector </p>
 </td></tr>
 </table>
 
@@ -491,7 +491,7 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
       </table>
 </div><div class="memdoc">
 
-<p>The slice statistic: ::RATIO (default) or ::ANISOTROPY of A = parallel and B = perpendicular photons with the G factor and the l1, l2 polarisation mixing. </p>
+<p>The slice statistic: ::RATIO (default) or ::ANISOTROPY of the photons of the VV detector (A) and of the VH detector (B) with the G factor and the l1, l2 polarisation mixing. </p>
 <p>Every statistic is a function of the slice fraction n_A / N, so ::static_bound simulates the same binomial slices and transforms them. ::get_ratio stays the pooled fraction. </p>
 
 </div>

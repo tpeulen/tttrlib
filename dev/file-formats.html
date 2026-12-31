@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'file-formats';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -81,6 +81,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -1048,7 +1049,7 @@ container.</p>
 <p><strong>Forcing the format.</strong> When the extension is absent or unusual, pass the
 target explicitly — by container name or by numeric id:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"measurement.dat"</span><span class="p">,</span> <span class="s2">"PTU"</span><span class="p">)</span>     <span class="c1"># by container name</span>
-<span class="n">data</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"measurement.dat"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>   <span class="c1"># by container id (PQ_PTU_CONTAINER)</span>
+<span class="n">data</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"measurement.dat"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>   <span class="c1"># by container id: 0 is PTU</span>
 </pre></div>
 </div>
 <p>An explicit argument always wins over the extension. The older style of
@@ -1056,8 +1057,8 @@ setting <code class="docutils literal notranslate"><span class="pre">header.tttr
 choose a specific record encoding such as T2 vs T3) before <code class="docutils literal notranslate"><span class="pre">write</span></code> still
 works and is the way to select the <em>record</em> type:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">header</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">header</span>
-<span class="n">header</span><span class="o">.</span><span class="n">tttr_container_type</span> <span class="o">=</span> <span class="mi">0</span>   <span class="c1"># PQ_PTU_CONTAINER</span>
-<span class="n">header</span><span class="o">.</span><span class="n">tttr_record_type</span> <span class="o">=</span> <span class="mi">4</span>      <span class="c1"># PQ_RECORD_TYPE_HHT3v2</span>
+<span class="n">header</span><span class="o">.</span><span class="n">tttr_container_type</span> <span class="o">=</span> <span class="mi">0</span>   <span class="c1"># PTU</span>
+<span class="n">header</span><span class="o">.</span><span class="n">tttr_record_type</span> <span class="o">=</span> <span class="mi">4</span>      <span class="c1"># HydraHarp T3, version 2</span>
 <span class="n">data</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"measurement.ptu"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1492,7 +1493,7 @@ transcoding with a header borrowed from another file.</p></li>
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1511,6 +1512,11 @@ transcoding with a header borrowed from another file.</p></li>
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

@@ -37,7 +37,7 @@ tttr = tttrlib.TTTR(str(ptu_path), "PTU")
 n = len(tttr)
 print("Number of events:", n)
 if n == 0:
-    raise SystemExit("The selected TTTR file contains no events.")
+    raise RuntimeError("The selected TTTR file contains no events.")
 
 # ------------------------------------------------------------
 # Header peek (keep it short)

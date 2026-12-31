@@ -20,7 +20,7 @@
 BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts
 =======================================================================
 
-FRET_burstML (burstML; I. V. Gopich, J.-Y. Kim, H. S. Chung,
+``tttrlib.BurstML`` (after I. V. Gopich, J.-Y. Kim, H. S. Chung,
 J. Chem. Phys. 159(2), 2023) fits the *photon sequences* of freely
 diffusing molecules with a joint model of diffusion through the focus,
 conformational kinetics and photon counting: the radial coordinate is
@@ -30,9 +30,8 @@ likelihood is a product of diagonal propagations in the eigenbasis. Brightness,
 diffusion time, exchange rate, populations, FRET efficiencies and background
 are all fitted at once, without binning the bursts.
 
-``tttrlib.BurstML`` is a std-only C++ port of the original MATLAB/MEX code
-(``mlhDiffNTRbkg_MT.cpp``); its negative log-likelihood is identical to the
-MEX to 1e-12 and 8× faster. This example simulates bursts from a two-state
+The likelihood is written from the equations of the paper; it agrees with the
+authors' MATLAB program to 1e-12. This example simulates bursts from a two-state
 model with the forward model the likelihood assumes, evaluates the likelihood
 profile around the truth, and runs the Nelder–Mead fit.
 
@@ -41,7 +40,7 @@ Parameter layout for ``n`` states and 2 colours (5n values):
 ``k`` (n−1 exchange rates, 1/ms), ``f`` (n−1 relative populations),
 ``E[1..n]`` FRET efficiencies, ``bkg[acceptor, donor]`` (counts/ms).
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-32
+.. GENERATED FROM PYTHON SOURCE LINES 24-31
 
 .. code-block:: Python
 
@@ -53,7 +52,13 @@ Parameter layout for ``n`` states and 2 colours (5n values):
     import tttrlib
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-40
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 32-39
 
 Simulating bursts with BurstML's forward model
 ----------------------------------------------
@@ -63,7 +68,7 @@ emits photons whose colour depends on the state's FRET efficiency; a burst
 ends when the inter-photon time exceeds a threshold. Colours: 0 = acceptor,
 1 = donor; times in ms.
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-80
+.. GENERATED FROM PYTHON SOURCE LINES 39-79
 
 .. code-block:: Python
 
@@ -108,12 +113,24 @@ ends when the inter-photon time exceeds a threshold. Colours: 0 = acceptor,
     print(f"{len(offsets) - 1} bursts, {times.size} photons")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-83
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    65 bursts, 23024 photons
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 80-82
 
 The likelihood
 --------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 83-97
+.. GENERATED FROM PYTHON SOURCE LINES 82-96
 
 .. code-block:: Python
 
@@ -132,12 +149,24 @@ The likelihood
     print(f"-log L at the simulation truth: {nll_true:.1f}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 98-100
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    -log L at the simulation truth: -67469.0
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 97-99
 
 A 1-D profile in each FRET efficiency, everything else held at the truth: the
 minima sit at the simulated values.
 
-.. GENERATED FROM PYTHON SOURCE LINES 100-115
+.. GENERATED FROM PYTHON SOURCE LINES 99-114
 
 .. code-block:: Python
 
@@ -157,11 +186,22 @@ minima sit at the simulated values.
     fig.tight_layout()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 116-117
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_burstml_two_state_001.png
+   :alt: plot burstml two state
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_burstml_two_state_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 115-116
 
 A 2-D profile in the two brightnesses.
 
-.. GENERATED FROM PYTHON SOURCE LINES 117-134
+.. GENERATED FROM PYTHON SOURCE LINES 116-133
 
 .. code-block:: Python
 
@@ -183,7 +223,18 @@ A 2-D profile in the two brightnesses.
     fig.tight_layout()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 135-143
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_burstml_two_state_002.png
+   :alt: plot burstml two state
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_burstml_two_state_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 134-142
 
 The fit: Nelder-Mead from a deliberately off initial guess, within bounds
 -------------------------------------------------------------------------
@@ -194,7 +245,7 @@ so its brightness/transit-time correlation is not the model's, and those two
 parameters trade against each other along a likelihood valley. On real data
 (or the simulator's own SimEngine transits) they separate.
 
-.. GENERATED FROM PYTHON SOURCE LINES 143-154
+.. GENERATED FROM PYTHON SOURCE LINES 142-153
 
 .. code-block:: Python
 
@@ -209,6 +260,33 @@ parameters trade against each other along a likelihood valley. On real data
     for n, pf, pt in zip(names, res.params, p_true):
         print(f"  {n:7s} fitted {pf:8.3f}   simulated {pt:8.3f}")
     plt.show()
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    fit: 13.9 s, 1034 iterations, status 3, logL 68222.5, BIC -136344.5
+      n0[1]   fitted  188.384   simulated  150.000
+      n0[2]   fitted  358.207   simulated  300.000
+      tau[1]  fitted    3.000   simulated    0.800
+      tau[2]  fitted    5.475   simulated    2.500
+      k       fitted    2.035   simulated    1.000
+      f       fitted    0.575   simulated    0.667
+      E[1]    fitted    0.846   simulated    0.850
+      E[2]    fitted    0.439   simulated    0.450
+      bkg_A   fitted    3.821   simulated    2.500
+      bkg_D   fitted    0.963   simulated    0.800
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 17.345 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_burstml_two_state.py:

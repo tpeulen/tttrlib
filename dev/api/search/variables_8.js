@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['has_5fheader_0',['has_header',['../structtttrlib_1_1io_1_1CsvWriteOptions.html#acf434e0b1f528f70c58fa622f44d1893',1,'tttrlib::io::CsvWriteOptions']]],
+  ['has_5fheader_0',['has_header',['../structtttrlib_1_1io_1_1CsvOptions.html#a966c72fe80d11c0afdf45a1c566a89f8',1,'tttrlib::io::CsvOptions::has_header'],['../structtttrlib_1_1io_1_1CsvWriteOptions.html#acf434e0b1f528f70c58fa622f44d1893',1,'tttrlib::io::CsvWriteOptions::has_header']]],
   ['has_5fline_5fmarkers_1',['has_line_markers',['../structCLSMImageInfo.html#a0d8a1d9b69925ce5d419ab890f2f119c',1,'CLSMImageInfo']]],
   ['header_5fend_2',['header_end',['../classTTTRHeader.html#ad9f461b2eaeb36b06dbbd6f370fb1044',1,'TTTRHeader::header_end'],['../structphotonscore_1_1D7Header.html#ac0f28d8bb7c26fa1e495e6749e2779dc',1,'photonscore::D7Header::header_end']]],
   ['header_5fjson_3',['header_json',['../structtttrlib__container__v1.html#ac234d72e9e1bce925d3d10dded5c7540',1,'tttrlib_container_v1']]],

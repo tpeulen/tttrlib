@@ -99,6 +99,12 @@ while the error lives in the *decay shape*.
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 79-84
 
 Simulate, then fit twice
@@ -184,6 +190,23 @@ differs; the alphabet, the data and the kinetics are identical.
           f"(difference {ll_good - ll_bad:+.1f})")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    truth          E = [0.25 0.7 ]
+    mono  (WRONG)  E = [0.247 0.7  ]   phasor distance [0.0334 0.0655]
+    multi (RIGHT)  E = [0.247 0.7  ]   phasor distance [0.0068 0.0215]
+
+    both fits recover E to within 0.003 -- E does not reveal the misspecification
+    log-likelihood   mono -120651.4   multi -120560.5   (difference +90.9)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 157-161
 
 Replicate, because one dataset is not a measurement
@@ -216,6 +239,22 @@ say whether the gap is real.
     print(f"  correct       {m_good:.4f} +- {e_good_se:.4f}")
     print(f"  separation    {m_bad / m_good:.1f}x   "
           f"(worst correct {good_all.max():.4f} < best wrong {bad_all.min():.4f})")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    over 5 datasets:
+      misspecified  0.0435 +- 0.0040
+      correct       0.0095 +- 0.0017
+      separation    4.6x   (worst correct 0.0215 < best wrong 0.0314)
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 184-190
@@ -280,6 +319,17 @@ that length, against the FRET efficiency error, over the replicate datasets.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_phasor_diagnostic_001.png
+   :alt: Phasor plane filled: data   open: model, The phasor separates the models E does not
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_phasor_diagnostic_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 239-270
 
 What this shows
@@ -313,6 +363,11 @@ checked.
    assignment discards the fit's own uncertainty and pulls the data phasor
    toward the model that produced the assignment, which would make a badly
    specified model look self-consistent.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 5.471 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_hmm_phasor_diagnostic.py:

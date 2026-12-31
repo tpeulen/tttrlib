@@ -21,62 +21,68 @@
 BurstFilter with TTTRSelection Example
 ======================================
 
-This example demonstrates how to use TTTRSelection with BurstFilter for advanced
-photon selection and burst analysis.
+Search for bursts in a part of a measurement. ``BurstFilter`` takes a ``TTTR`` object, so the photons
+are selected first, with a ``TTTRSelection``, and copied to a new object.
 
-While BurstFilter currently only accepts TTTR objects directly, this example
-shows how to achieve the same functionality by creating a new TTTR object
-from selected photons using TTTRSelection.
-
-.. GENERATED FROM PYTHON SOURCE LINES 13-14
+.. GENERATED FROM PYTHON SOURCE LINES 9-10
 
 Import required libraries
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-17
+.. GENERATED FROM PYTHON SOURCE LINES 10-13
 
 .. code-block:: Python
 
     import tttrlib
-    import numpy as np
+    import matplotlib.pyplot as plt
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-21
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 14-17
 
 Load data
 ---------
-Find a sample file using TTTRLIB_DATA
+One file of a measurement of DNA with single molecules.
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-40
+.. GENERATED FROM PYTHON SOURCE LINES 17-27
 
 .. code-block:: Python
 
-    import os
     from pathlib import Path
+    import sys
+    sys.path[:0] = [str(p) for p in Path(__file__).resolve().parents if (p / "_example_data.py").is_file()]
+    from _example_data import get_data_path
 
-    data_root = os.environ.get('TTTRLIB_DATA')
-    if not data_root:
-        print("TTTRLIB_DATA is not set. Please set it to the root of your tttr-data repository.")
-        raise SystemExit(0)
-
-    sm_dna_folder = Path(data_root) / 'bh' / 'bh_spc132_sm_dna'
-    spc_files = sorted(sm_dna_folder.glob('*.spc'))
-    if not spc_files:
-        print(f"No SPC files found in {sm_dna_folder}")
-        raise SystemExit(0)
-
-    file_path = str(spc_files[0])
+    file_path = str(get_data_path("bh/bh_spc132_sm_dna/m000.spc"))
     print(f"Loading file: {Path(file_path).name}")
     data = tttrlib.TTTR(file_path, "SPC-130")
     print(f"Total events: {len(data)}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-44
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Loading file: m000.spc
+    Total events: 174438
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 28-31
 
 Create TTTRSelection with specific criteria
 -------------------------------------------
 Create a selection object
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-53
+.. GENERATED FROM PYTHON SOURCE LINES 31-38
 
 .. code-block:: Python
 
@@ -84,19 +90,29 @@ Create a selection object
 
     # Set selection criteria (e.g., a specific time range)
     selection.set_range(1000, 50000)  # Select photons from index 1000 to 50000
-    selection.set_dense(True)  # Use dense representation
 
     print(f"Selection range: {selection.start} - {selection.stop}")
-    print(f"Selection is dense: {selection.is_dense()}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-57
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Selection range: 1000 - 50000
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 39-42
 
 Export and import selection as JSON
 -----------------------------------
 Export selection to JSON string
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-67
+.. GENERATED FROM PYTHON SOURCE LINES 42-51
 
 .. code-block:: Python
 
@@ -108,16 +124,29 @@ Export selection to JSON string
     new_selection.from_json(selection_json)
 
     print(f"New selection range: {new_selection.start} - {new_selection.stop}")
-    print(f"New selection is dense: {new_selection.is_dense()}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-71
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Selection as JSON: {"channel_flip":false,"dense":false,"inverted":false,"start":1000,"stop":50000,"time_series":false,"z_stack":false}
+    New selection range: 1000 - 50000
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 52-55
 
 Apply selection to create filtered TTTR object
 ----------------------------------------------
 Get the indices from the selection
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-78
+.. GENERATED FROM PYTHON SOURCE LINES 55-62
 
 .. code-block:: Python
 
@@ -129,13 +158,27 @@ Get the indices from the selection
     print(f"Filtered TTTR object contains {len(filtered_data)} events")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-82
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Selected 49001 photon indices
+    Filtered TTTR object contains 49001 events
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 63-66
 
 Use BurstFilter with the filtered data
 --------------------------------------
 Create BurstFilter with the filtered data
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-101
+.. GENERATED FROM PYTHON SOURCE LINES 66-85
 
 .. code-block:: Python
 
@@ -159,12 +202,25 @@ Create BurstFilter with the filtered data
     print(f"\nFound {len(bursts)} bursts in filtered data")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 102-104
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Found 199 bursts in filtered data
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 86-88
 
 Analyze burst properties
 ------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 104-115
+.. GENERATED FROM PYTHON SOURCE LINES 88-107
 
 .. code-block:: Python
 
@@ -178,7 +234,40 @@ Analyze burst properties
         print(f"  Size: min={sizes.min():.0f}, max={sizes.max():.0f}, mean={sizes.mean():.1f}")
         print(f"  Duration: min={durations.min()*1e3:.3f}ms, max={durations.max()*1e3:.1f}ms, mean={durations.mean()*1e3:.2f}ms")
 
-    print("\nBurstFilter with TTTRSelection example completed successfully!")
+        fig, ax = plt.subplots(figsize=(6, 3.8))
+        ax.scatter(durations * 1e3, sizes, s=14)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlabel("duration (ms)")
+        ax.set_ylabel("photons per burst")
+        ax.set_title(f"{len(bursts)} bursts in the selected photons")
+        fig.tight_layout()
+        plt.show()
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_burstfilter_with_selection_001.png
+   :alt: 199 bursts in the selected photons
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_burstfilter_with_selection_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Burst statistics:
+      Size: min=10, max=822, mean=41.7
+      Duration: min=0.351ms, max=14.9ms, mean=1.89ms
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.309 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_burstfilter_with_selection.py:

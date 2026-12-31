@@ -70,7 +70,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/decay';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -84,6 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -838,9 +839,7 @@
 </pre></div>
 </div>
 </div>
-<p>Machine precision — which took a correction rather than a tolerance.</p>
-<p>The recursion applies the trapezoid rule to the convolution integral, and the kernel that leaves is <code class="docutils literal notranslate"><span class="pre">exp(-k</span> <span class="pre">L)</span></code> at every lag except <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">0</span></code>, where it leaves one half. Halving one sample is subtracting half a delta, and a delta has a flat spectrum, so the entire difference is a constant <code class="docutils literal notranslate"><span class="pre">1/2</span></code> subtracted from the periodic spectrum.</p>
-<p>Skip it and the two differ by <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">exp(-k))</span> <span class="pre">/</span> <span class="pre">2</span></code> — a factor that depends on the <strong>rate</strong>, so it does not divide out of a rate spectrum but reweights it. In a model built to measure the relative weights of a FRET-rate distribution, that is an error in the answer, not in the last digit.</p>
+<p>Machine precision: both methods use the same kernel. The response is a histogram, so its light is spread evenly over each channel, and the decay is collected over each channel. The integral over both gives the kernel, for every lifetime.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
@@ -892,7 +891,7 @@
 </table>
 </div>
 <p>The gap <strong>widens</strong> with the rate count — exactly the regime a donor x FRET x anisotropy outer product lives in, so the frequency domain is at its worst where a rate-spectrum model would most want it.</p>
-<p><strong>Use the recursion.</strong> It is the default, so that is also the “do nothing” answer. Reach for the spectral path for the three things the recursion cannot do: an arbitrary measured pattern (an autofluorescence reference is not a sum of exponentials), an independent cross-check, and a response broad enough to wrap around the period — the recursion starts at bin 0 as though nothing preceded it, so it cannot see the wrapped part.</p>
+<p><strong>Use the recursion.</strong> It is the default, so that is also the “do nothing” answer. Reach for the spectral path for the two things the recursion cannot do: an arbitrary measured pattern (an autofluorescence reference is not a sum of exponentials) and an independent cross-check. The two also agree for a response so broad that it wraps around the period.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
@@ -1055,7 +1054,7 @@
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1074,6 +1073,11 @@
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

@@ -56,6 +56,12 @@ have -- and is shown at the end.
     rng = np.random.default_rng(5)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 38-43
 
 A known object, blurred and counted
@@ -86,6 +92,12 @@ and a flat background of 3 counts per pixel.
     psf = np.ascontiguousarray(psf)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 61-66
 
 Richardson-Lucy at increasing iteration counts
@@ -112,6 +124,17 @@ fixed point, so the iteration count means what people expect.
         ax.set_axis_off()
     plt.tight_layout()
     plt.show()
+
+
+
+
+.. image-sg:: /auto_examples/miscellaneous/images/sphx_glr_plot_richardson_lucy_deconvolution_001.png
+   :alt: truth, blurred + Poisson, RL, 5 iterations, RL, 20 iterations, RL, 60 iterations, RL, 300 iterations
+   :srcset: /auto_examples/miscellaneous/images/sphx_glr_plot_richardson_lucy_deconvolution_001.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 82-89
@@ -146,6 +169,24 @@ conserved throughout (RL redistributes photons; it never creates them).
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/miscellaneous/images/sphx_glr_plot_richardson_lucy_deconvolution_002.png
+   :alt: more iterations is not better
+   :srcset: /auto_examples/miscellaneous/images/sphx_glr_plot_richardson_lucy_deconvolution_002.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    lowest RMS error against the truth at 89 iterations
+    flux: image 74372, restored (300 it) 74372
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 107-114
 
 Wiener, for comparison
@@ -168,6 +209,17 @@ non-negative.
         ax.set_axis_off()
     plt.tight_layout()
     plt.show()
+
+
+
+
+.. image-sg:: /auto_examples/miscellaneous/images/sphx_glr_plot_richardson_lucy_deconvolution_003.png
+   :alt: Wiener, balance 0.001 min -57, Wiener, balance 0.1 min -7, Wiener, balance 3 min -0
+   :srcset: /auto_examples/miscellaneous/images/sphx_glr_plot_richardson_lucy_deconvolution_003.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 124-132
@@ -209,6 +261,28 @@ emitters 3 px apart that a pixel image barely separates.
     plt.tight_layout()
     plt.show()
     print(f"list-mode RL: {n_ph} photons in, {restored_ev.sum():.1f} out (flux conserved)")
+
+
+
+.. image-sg:: /auto_examples/miscellaneous/images/sphx_glr_plot_richardson_lucy_deconvolution_004.png
+   :alt: photons, binned, list-mode RL, 40 it
+   :srcset: /auto_examples/miscellaneous/images/sphx_glr_plot_richardson_lucy_deconvolution_004.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    list-mode RL: 6000 photons in, 6000.0 out (flux conserved)
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 4.082 seconds)
 
 
 .. _sphx_glr_download_auto_examples_miscellaneous_plot_richardson_lucy_deconvolution.py:

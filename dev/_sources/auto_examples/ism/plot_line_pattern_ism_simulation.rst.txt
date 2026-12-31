@@ -29,6 +29,33 @@ and the difference of the two.
 
 .. GENERATED FROM PYTHON SOURCE LINES 11-271
 
+
+
+.. image-sg:: /auto_examples/ism/images/sphx_glr_plot_line_pattern_ism_simulation_001.png
+   :alt: Ground Truth Target, Profile (Pearson R = 1.000), Agreement Residual (MAE = 0.000), Standard CLSM, Profile (Pearson R = 0.470), Agreement Residual (MAE = 0.294), Pure eSRRF, Profile (Pearson R = 0.235), Agreement Residual (MAE = 0.197), APR-ISM, Profile (Pearson R = 0.443), Agreement Residual (MAE = 0.257), Focus-ISM, Profile (Pearson R = 0.425), Agreement Residual (MAE = 0.182), Combined eSRRF+ISM, Profile (Pearson R = 0.204), Agreement Residual (MAE = 0.195)
+   :srcset: /auto_examples/ism/images/sphx_glr_plot_line_pattern_ism_simulation_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    1. Generating 2D Diagonal Line Chirp Phantom (300-90 nm, 15.0 nm/pixel)...
+    2. Simulating Physical 5x5 SPAD Array Detector PSFs (0.5 AU pitch)...
+    3. Rendering 25-Channel Detector Array Image Cube...
+    4. Reconstructing Super-Resolution Images (All Methods + eSRRF)...
+    5. Plotting 24-Panel Grid Figure (2x4 blocks with Image, Profile, and Profile Agreement)...
+    Saved visual comparison figure to /home/runner/work/tttrlib/tttrlib/examples/ism/line_pattern_ism_reconstruction.png
+    Saved quantitative resolution curve figure to /home/runner/work/tttrlib/tttrlib/examples/ism/line_pattern_resolution_curve.png
+
+
+
+
+
+
+|
+
 .. code-block:: Python
 
 
@@ -291,6 +318,11 @@ and the difference of the two.
 
     if __name__ == "__main__":
         run_line_pattern_demo()
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 5.607 seconds)
 
 
 .. _sphx_glr_download_auto_examples_ism_plot_line_pattern_ism_simulation.py:

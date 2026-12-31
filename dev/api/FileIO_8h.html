@@ -113,6 +113,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a5d81f8f6cd033b99f02c99b74948fc5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a string from the system's native encoding to UTF-8.  <br /></td></tr>
 <tr class="memitem:a914e8675c9eb3e1b065c09f2233f0c19" id="r_a914e8675c9eb3e1b065c09f2233f0c19"><td class="memItemLeft" align="right" valign="top">FILE *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a914e8675c9eb3e1b065c09f2233f0c19">open_file</a> (const std::string &amp;filename, const char *mode, bool report=true)</td></tr>
 <tr class="memdesc:a914e8675c9eb3e1b065c09f2233f0c19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file with support for non-ASCII filenames.  <br /></td></tr>
+<tr class="memitem:af79a3029cb356b6b0bb45854510312e6" id="r_af79a3029cb356b6b0bb45854510312e6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af79a3029cb356b6b0bb45854510312e6">close_written</a> (FILE *fp, const std::string &amp;filename)</td></tr>
+<tr class="memdesc:af79a3029cb356b6b0bb45854510312e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">fclose for a file that was written; throws if anything is missing in it.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Opening files portably, with non-ASCII names. </p>
@@ -165,6 +167,36 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="af79a3029cb356b6b0bb45854510312e6" name="af79a3029cb356b6b0bb45854510312e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af79a3029cb356b6b0bb45854510312e6">&#9670;&#160;</a></span>close_written()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void close_written </td>
+          <td>(</td>
+          <td class="paramtype">FILE *</td>          <td class="paramname"><span class="paramname"><em>fp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>fclose for a file that was written; throws if anything is missing in it. </p>
+<p>stdio keeps the failure of any earlier fwrite in the error flag of the stream, and the last buffer is only written by fclose. A caller that looks at neither calls a file complete that a full disk has cut off.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>naming <code class="param">filename</code>, after closing it. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a5d81f8f6cd033b99f02c99b74948fc5a" name="a5d81f8f6cd033b99f02c99b74948fc5a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5d81f8f6cd033b99f02c99b74948fc5a">&#9670;&#160;</a></span>native_to_utf8()</h2>
 

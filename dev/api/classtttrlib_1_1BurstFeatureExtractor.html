@@ -89,20 +89,110 @@ $(function() {
   <div class="headertitle"><div class="title">tttrlib::BurstFeatureExtractor Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Makes the table of the bursts of a <a class="el" href="classtttrlib_1_1BurstFilter.html" title="Burst analysis and filtering class for TTTR data.">BurstFilter</a>: one row per burst with its photons, duration, count rate, counts per channel and FRET efficiency.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="BurstFeatureExtractor_8h_source.html">BurstFeatureExtractor.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa5d09ebcfbe2a47f247fb7f833416c2e" id="r_aa5d09ebcfbe2a47f247fb7f833416c2e"><td class="memItemLeft" align="right" valign="top"><a id="aa5d09ebcfbe2a47f247fb7f833416c2e" name="aa5d09ebcfbe2a47f247fb7f833416c2e"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>BurstFeatureExtractor</b> (<a class="el" href="classtttrlib_1_1BurstFilter.html">BurstFilter</a> &amp;burst_filter)</td></tr>
-<tr class="memitem:a37bebe08324ee074400faaba3cf39dbc" id="r_a37bebe08324ee074400faaba3cf39dbc"><td class="memItemLeft" align="right" valign="top"><a id="a37bebe08324ee074400faaba3cf39dbc" name="a37bebe08324ee074400faaba3cf39dbc"></a>
-std::vector&lt; std::vector&lt; double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_burst_properties</b> () const</td></tr>
-<tr class="memitem:aa9c07ddde47854fc87bbddd2bf1353fd" id="r_aa9c07ddde47854fc87bbddd2bf1353fd"><td class="memItemLeft" align="right" valign="top"><a id="aa9c07ddde47854fc87bbddd2bf1353fd" name="aa9c07ddde47854fc87bbddd2bf1353fd"></a>
-std::map&lt; std::string, std::vector&lt; double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_burst_channel_photons</b> () const</td></tr>
-<tr class="memitem:acd098fc335d4a0843e2cec6c3f78829d" id="r_acd098fc335d4a0843e2cec6c3f78829d"><td class="memItemLeft" align="right" valign="top"><a id="acd098fc335d4a0843e2cec6c3f78829d" name="acd098fc335d4a0843e2cec6c3f78829d"></a>
-std::map&lt; std::string, std::vector&lt; std::vector&lt; int64_t &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_burst_channel_indices</b> () const</td></tr>
-<tr class="memitem:a148f53de5eb6357f9f5964cc09ba752d" id="r_a148f53de5eb6357f9f5964cc09ba752d"><td class="memItemLeft" align="right" valign="top"><a id="a148f53de5eb6357f9f5964cc09ba752d" name="a148f53de5eb6357f9f5964cc09ba752d"></a>
-std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_fret_efficiencies</b> () const</td></tr>
+<tr class="memitem:a37bebe08324ee074400faaba3cf39dbc" id="r_a37bebe08324ee074400faaba3cf39dbc"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::vector&lt; double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37bebe08324ee074400faaba3cf39dbc">get_burst_properties</a> () const</td></tr>
+<tr class="memdesc:a37bebe08324ee074400faaba3cf39dbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives five numbers for every burst (in Python <span class="tt">burst_properties</span> gives them as a numpy array with named fields).  <br /></td></tr>
+<tr class="memitem:aa9c07ddde47854fc87bbddd2bf1353fd" id="r_aa9c07ddde47854fc87bbddd2bf1353fd"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, std::vector&lt; double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9c07ddde47854fc87bbddd2bf1353fd">get_burst_channel_photons</a> () const</td></tr>
+<tr class="memdesc:aa9c07ddde47854fc87bbddd2bf1353fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the number of photons of every burst in every named channel of the <a class="el" href="classtttrlib_1_1BurstFilter.html" title="Burst analysis and filtering class for TTTR data.">BurstFilter</a>.  <br /></td></tr>
+<tr class="memitem:acd098fc335d4a0843e2cec6c3f78829d" id="r_acd098fc335d4a0843e2cec6c3f78829d"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, std::vector&lt; std::vector&lt; int64_t &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd098fc335d4a0843e2cec6c3f78829d">get_burst_channel_indices</a> () const</td></tr>
+<tr class="memdesc:acd098fc335d4a0843e2cec6c3f78829d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the indices of the photons of every burst in every named channel of the <a class="el" href="classtttrlib_1_1BurstFilter.html" title="Burst analysis and filtering class for TTTR data.">BurstFilter</a>.  <br /></td></tr>
+<tr class="memitem:a148f53de5eb6357f9f5964cc09ba752d" id="r_a148f53de5eb6357f9f5964cc09ba752d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a148f53de5eb6357f9f5964cc09ba752d">get_fret_efficiencies</a> () const</td></tr>
+<tr class="memdesc:a148f53de5eb6357f9f5964cc09ba752d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the uncorrected FRET efficiency of every burst (in Python also <span class="tt">fret_efficiencies</span>, a numpy array).  <br /></td></tr>
 </table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Makes the table of the bursts of a <a class="el" href="classtttrlib_1_1BurstFilter.html" title="Burst analysis and filtering class for TTTR data.">BurstFilter</a>: one row per burst with its photons, duration, count rate, counts per channel and FRET efficiency. </p>
+<p><span class="tt">features = <a class="el" href="classtttrlib_1_1BurstFeatureExtractor.html" title="Makes the table of the bursts of a BurstFilter: one row per burst with its photons,...">tttrlib.BurstFeatureExtractor(burst_filter)</a></span> computes the table at once from the bursts and the named channels of the filter; bursts or channels that change later are not followed, make a new object then. The FRET efficiency needs channels with the names "donor" and "acceptor".</p>
+<p>First calls in Python: <span class="tt">features.burst_properties</span> (numpy array with the fields start, stop, size, duration, count_rate), <span class="tt">features.fret_efficiencies</span>, <span class="tt">features.channel_photons()</span> and <span class="tt">features.to_dict()</span>. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="acd098fc335d4a0843e2cec6c3f78829d" name="acd098fc335d4a0843e2cec6c3f78829d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd098fc335d4a0843e2cec6c3f78829d">&#9670;&#160;</a></span>get_burst_channel_indices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt; std::string, std::vector&lt; std::vector&lt; int64_t &gt; &gt; &gt; tttrlib::BurstFeatureExtractor::get_burst_channel_indices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gives the indices of the photons of every burst in every named channel of the <a class="el" href="classtttrlib_1_1BurstFilter.html" title="Burst analysis and filtering class for TTTR data.">BurstFilter</a>. </p>
+<p>The indices are found anew at every call, with the bursts as they were when this object was made and the channels of the filter as they are at the call. </p><dl class="section return"><dt>Returns</dt><dd>for every channel name one list per burst with the photon indices in the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data. In Python <span class="tt">channel_indices()</span> gives the same as a dict of lists </dd></dl>
+
+</div>
+</div>
+<a id="aa9c07ddde47854fc87bbddd2bf1353fd" name="aa9c07ddde47854fc87bbddd2bf1353fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9c07ddde47854fc87bbddd2bf1353fd">&#9670;&#160;</a></span>get_burst_channel_photons()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt; std::string, std::vector&lt; double &gt; &gt; tttrlib::BurstFeatureExtractor::get_burst_channel_photons </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gives the number of photons of every burst in every named channel of the <a class="el" href="classtttrlib_1_1BurstFilter.html" title="Burst analysis and filtering class for TTTR data.">BurstFilter</a>. </p>
+<p>A photon counts for a channel when its routing channel and its micro time fit one part of the channel; both ends of the micro time range of a part belong to it. </p><dl class="section return"><dt>Returns</dt><dd>for every channel name one count per burst (photons); empty when the filter has no channels. In Python <span class="tt">channel_photons()</span> gives the same as a dict of numpy arrays </dd></dl>
+
+</div>
+</div>
+<a id="a37bebe08324ee074400faaba3cf39dbc" name="a37bebe08324ee074400faaba3cf39dbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37bebe08324ee074400faaba3cf39dbc">&#9670;&#160;</a></span>get_burst_properties()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::vector&lt; double &gt; &gt; tttrlib::BurstFeatureExtractor::get_burst_properties </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gives five numbers for every burst (in Python <span class="tt">burst_properties</span> gives them as a numpy array with named fields). </p>
+<dl class="section return"><dt>Returns</dt><dd>one row per burst: index of the first photon, index of the last photon (it belongs to the burst), number of events from the first to the last (photons), time from the first to the last photon (seconds), number of events divided by that time (photons per second; 0 for a burst of zero duration) </dd></dl>
+
+</div>
+</div>
+<a id="a148f53de5eb6357f9f5964cc09ba752d" name="a148f53de5eb6357f9f5964cc09ba752d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a148f53de5eb6357f9f5964cc09ba752d">&#9670;&#160;</a></span>get_fret_efficiencies()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; double &gt; tttrlib::BurstFeatureExtractor::get_fret_efficiencies </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gives the uncorrected FRET efficiency of every burst (in Python also <span class="tt">fret_efficiencies</span>, a numpy array). </p>
+<p>E = A / (D + A), with D and A the photons of the burst in the channels named "donor" and "acceptor". No background, crosstalk or gamma correction is applied. </p><dl class="section return"><dt>Returns</dt><dd>one value per burst, from 0 to 1; 0 for a burst without photons in the two channels and when the filter has no such channels </dd></dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following file:<ul>
 <li>/home/runner/work/tttrlib/tttrlib/modules/spectroscopy/burst/include/<a class="el" href="BurstFeatureExtractor_8h_source.html">BurstFeatureExtractor.h</a></li>
 </ul>

@@ -86,6 +86,12 @@ shown below.
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 66-69
 
 This selects ranges in the event stream with a length of at least 250 microseconds
@@ -105,6 +111,12 @@ the event stream.
     )
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 78-80
 
 The method returns an array of indices that mark the start and the stop of the
@@ -119,6 +131,12 @@ time window in the TTTR events (start1, stop1, start2, stop2, ...).
     for start, stop in start_stop:
         sel += range(start, stop)
     sel = np.array(sel)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 87-89
@@ -137,6 +155,12 @@ compute intensity traces The selection is plotted in blue.
     intensity_trace_green = data[green_indices].get_intensity_trace(maximum_window_length)
     intensity_trace_red = data[red_indices].get_intensity_trace(maximum_window_length)
     bursts_selected = data[sel].get_intensity_trace(maximum_window_length)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 98-99
@@ -170,6 +194,22 @@ Save the traces to files
     )
 
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_single_molecule_burst_selection_001.png
+   :alt: plot single molecule burst selection
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_single_molecule_burst_selection_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.138 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_single_molecule_burst_selection.py:

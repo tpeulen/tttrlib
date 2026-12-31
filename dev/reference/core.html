@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/core';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -81,6 +81,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -473,6 +474,7 @@
 <li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">Other names</a></li>
 </ul>
 </div>
 </nav></div>
@@ -571,7 +573,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-bincount1d">
-<dt><code class="docutils literal notranslate"><span class="pre">bincount1D(bincount_data,</span> <span class="pre">bincount_out)</span></code></dt><dd><p>Counts of every value of an integer array, into an array the caller gives.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">bincount1D(bincount_data,</span> <span class="pre">bincount_out)</span></code></dt><dd><p>Count how often each whole number occurs in an array.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-category-axis-for">
@@ -583,7 +585,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-compute-intensity-trace">
-<dt><code class="docutils literal notranslate"><span class="pre">compute_intensity_trace(input,</span> <span class="pre">time_window_length,</span> <span class="pre">macro_time_resolution=1.0)</span></code></dt><dd><p>Computes a intensity trace for a sequence of time events</p>
+<dt><code class="docutils literal notranslate"><span class="pre">compute_intensity_trace(input,</span> <span class="pre">time_window_length,</span> <span class="pre">macro_time_resolution=1.0)</span></code></dt><dd><p>Compute an intensity trace from sorted timestamps: non-overlapping bins of `time_window` seconds, i.e. `np.bincount(t // clocks_per_bin)` with `clocks_per_bin = floor(time_window / macro_time_resolution)` (at least 1).</p>
 </dd>
 </dl>
 <dl class="simple" id="api-container-n-records">
@@ -607,7 +609,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-decodable-record-types">
-<dt><code class="docutils literal notranslate"><span class="pre">decodable_record_types()</span></code></dt><dd><p>Every record type <code class="docutils literal notranslate"><span class="pre">record_type_is_decodable</span></code> accepts, ascending.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">decodable_record_types()</span></code></dt><dd><p>Every record type record_type_is_decodable accepts, ascending.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-defaults">
@@ -651,15 +653,15 @@
 </dd>
 </dl>
 <dl class="simple" id="api-histogram1d-double">
-<dt><code class="docutils literal notranslate"><span class="pre">histogram1D_double(data,</span> <span class="pre">weights,</span> <span class="pre">bin_edges,</span> <span class="pre">hist,</span> <span class="pre">axis_type,</span> <span class="pre">use_weights,</span> <span class="pre">n_threads_requested=0)</span></code></dt><dd><p>templateparam ————- * `T` :</p>
+<dt><code class="docutils literal notranslate"><span class="pre">histogram1D_double(data,</span> <span class="pre">weights,</span> <span class="pre">bin_edges,</span> <span class="pre">hist,</span> <span class="pre">axis_type,</span> <span class="pre">use_weights,</span> <span class="pre">n_threads_requested=0)</span></code></dt><dd><p>Count values into the bins of one axis, or add a weight per value.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-histogram1d-int">
-<dt><code class="docutils literal notranslate"><span class="pre">histogram1D_int(data,</span> <span class="pre">weights,</span> <span class="pre">bin_edges,</span> <span class="pre">hist,</span> <span class="pre">axis_type,</span> <span class="pre">use_weights,</span> <span class="pre">n_threads_requested=0)</span></code></dt><dd><p>templateparam ————- * `T` :</p>
+<dt><code class="docutils literal notranslate"><span class="pre">histogram1D_int(data,</span> <span class="pre">weights,</span> <span class="pre">bin_edges,</span> <span class="pre">hist,</span> <span class="pre">axis_type,</span> <span class="pre">use_weights,</span> <span class="pre">n_threads_requested=0)</span></code></dt><dd><p>Count values into the bins of one axis, or add a weight per value.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-histogram1d-range-double">
-<dt><code class="docutils literal notranslate"><span class="pre">histogram1D_range_double(data,</span> <span class="pre">weights,</span> <span class="pre">lo,</span> <span class="pre">hi,</span> <span class="pre">n_bins,</span> <span class="pre">hist,</span> <span class="pre">log,</span> <span class="pre">use_weights,</span> <span class="pre">n_threads_requested=0)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">histogram1D_double</span></code> with equal bins from <code class="docutils literal notranslate"><span class="pre">lo</span></code> to <code class="docutils literal notranslate"><span class="pre">hi</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">histogram1D_range_double(data,</span> <span class="pre">weights,</span> <span class="pre">lo,</span> <span class="pre">hi,</span> <span class="pre">n_bins,</span> <span class="pre">hist,</span> <span class="pre">log,</span> <span class="pre">use_weights,</span> <span class="pre">n_threads_requested=0)</span></code></dt><dd><p>histogram1D for bins given by a range: n_bins bins of equal width, the first starts at lo and the last starts at hi.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-histogram2d">
@@ -667,15 +669,15 @@
 </dd>
 </dl>
 <dl class="simple" id="api-histogram2d-double">
-<dt><code class="docutils literal notranslate"><span class="pre">histogram2D_double(data_x,</span> <span class="pre">data_y,</span> <span class="pre">weights,</span> <span class="pre">bin_edges_x,</span> <span class="pre">bin_edges_y,</span> <span class="pre">hist,</span> <span class="pre">axis_type_x,</span> <span class="pre">axis_type_y,</span> <span class="pre">use_weights,</span> <span class="pre">n_threads_requested=0)</span></code></dt><dd><p>Two-dimensional histogram of double values with given bin edges.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">histogram2D_double(data_x,</span> <span class="pre">data_y,</span> <span class="pre">weights,</span> <span class="pre">bin_edges_x,</span> <span class="pre">bin_edges_y,</span> <span class="pre">hist,</span> <span class="pre">axis_type_x,</span> <span class="pre">axis_type_y,</span> <span class="pre">use_weights,</span> <span class="pre">n_threads_requested=0)</span></code></dt><dd><p>Count pairs of values into the bins of two axes, or add a weight per pair.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-histogram2d-int">
-<dt><code class="docutils literal notranslate"><span class="pre">histogram2D_int(data_x,</span> <span class="pre">data_y,</span> <span class="pre">weights,</span> <span class="pre">bin_edges_x,</span> <span class="pre">bin_edges_y,</span> <span class="pre">hist,</span> <span class="pre">axis_type_x,</span> <span class="pre">axis_type_y,</span> <span class="pre">use_weights,</span> <span class="pre">n_threads_requested=0)</span></code></dt><dd><p>Two-dimensional histogram of integers with given bin edges.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">histogram2D_int(data_x,</span> <span class="pre">data_y,</span> <span class="pre">weights,</span> <span class="pre">bin_edges_x,</span> <span class="pre">bin_edges_y,</span> <span class="pre">hist,</span> <span class="pre">axis_type_x,</span> <span class="pre">axis_type_y,</span> <span class="pre">use_weights,</span> <span class="pre">n_threads_requested=0)</span></code></dt><dd><p>Count pairs of values into the bins of two axes, or add a weight per pair.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-histogram2d-range-double">
-<dt><code class="docutils literal notranslate"><span class="pre">histogram2D_range_double(data_x,</span> <span class="pre">data_y,</span> <span class="pre">weights,</span> <span class="pre">lo_x,</span> <span class="pre">hi_x,</span> <span class="pre">n_bins_x,</span> <span class="pre">lo_y,</span> <span class="pre">hi_y,</span> <span class="pre">n_bins_y,</span> <span class="pre">hist,</span> <span class="pre">log_x,</span> <span class="pre">log_y,</span> <span class="pre">use_weights,</span> <span class="pre">n_threads_requested=0)</span></code></dt><dd><p>Two-dimensional histogram with equal bins between two limits.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">histogram2D_range_double(data_x,</span> <span class="pre">data_y,</span> <span class="pre">weights,</span> <span class="pre">lo_x,</span> <span class="pre">hi_x,</span> <span class="pre">n_bins_x,</span> <span class="pre">lo_y,</span> <span class="pre">hi_y,</span> <span class="pre">n_bins_y,</span> <span class="pre">hist,</span> <span class="pre">log_x,</span> <span class="pre">log_y,</span> <span class="pre">use_weights,</span> <span class="pre">n_threads_requested=0)</span></code></dt><dd><p>histogram2D for bins given by two ranges: on each axis bins of equal width, the first starts at lo and the last starts at hi.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-histogram-fill-threads">
@@ -691,11 +693,11 @@
 </dd>
 </dl>
 <dl class="simple" id="api-infertttrcontainertypefromextension">
-<dt><code class="docutils literal notranslate"><span class="pre">inferTTTRContainerTypeFromExtension(fn)</span></code></dt><dd><p>Infers a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> container type from a filename extension only.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">inferTTTRContainerTypeFromExtension(fn)</span></code></dt><dd><p>Infers a TTTR container type from a filename extension only.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-infertttrfiletype">
-<dt><code class="docutils literal notranslate"><span class="pre">inferTTTRFileType(fn)</span></code></dt><dd><p>Determines the type of the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> file based on its content.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">inferTTTRFileType(fn)</span></code></dt><dd><p>Determines the type of the TTTR file based on its content.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-is-micro-time-windows">
@@ -743,7 +745,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-make-bin-edges-double">
-<dt><code class="docutils literal notranslate"><span class="pre">make_bin_edges_double(edges_out,</span> <span class="pre">lo,</span> <span class="pre">hi,</span> <span class="pre">log)</span></code></dt><dd><p>Bin edges with equal steps, linear or logarithmic.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">make_bin_edges_double(edges_out,</span> <span class="pre">lo,</span> <span class="pre">hi,</span> <span class="pre">log)</span></code></dt><dd><p>Write evenly spaced bin starts from lo to hi into an array.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-mark-experimental">
@@ -775,7 +777,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-ranges-by-time-window">
-<dt><code class="docutils literal notranslate"><span class="pre">ranges_by_time_window(input,</span> <span class="pre">minimum_window_length,</span> <span class="pre">maximum_window_length=-1,</span> <span class="pre">minimum_number_of_photons_in_time_window=-1,</span> <span class="pre">maximum_number_of_photons_in_time_window=-1,</span> <span class="pre">macro_time_calibration=1.0,</span> <span class="pre">invert=False)</span></code></dt><dd><p>Returns time windows (tw), i.e., the start and the stop indices for a minimum tw size, a minimum number of photons in a tw.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">ranges_by_time_window(input,</span> <span class="pre">minimum_window_length,</span> <span class="pre">maximum_window_length=-1,</span> <span class="pre">minimum_number_of_photons_in_time_window=-1,</span> <span class="pre">maximum_number_of_photons_in_time_window=-1,</span> <span class="pre">macro_time_calibration=1.0,</span> <span class="pre">invert=False)</span></code></dt><dd><p>Returns time windows (tw), i.e., the start and stop indices for a minimum tw size and a minimum number of photons in a tw.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-ranges-from-inclusive">
@@ -787,11 +789,11 @@
 </dd>
 </dl>
 <dl class="simple" id="api-record-bytes">
-<dt><code class="docutils literal notranslate"><span class="pre">record_bytes(record_type)</span></code></dt><dd><p>Bytes one record of <code class="docutils literal notranslate"><span class="pre">record_type</span></code> occupies in a stream, or 0.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">record_bytes(record_type)</span></code></dt><dd><p>Bytes one record of `record_type` occupies in a stream, or 0.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-record-stream-supported">
-<dt><code class="docutils literal notranslate"><span class="pre">record_stream_supported(container_type,</span> <span class="pre">record_type=-1)</span></code></dt><dd><p>True if <code class="docutils literal notranslate"><span class="pre">container_type</span></code> can be streamed into as a record stream.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">record_stream_supported(container_type,</span> <span class="pre">record_type=-1)</span></code></dt><dd><p>True if `container_type` can be streamed into as a record stream.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-record-type-is-decodable">
@@ -799,7 +801,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-record-type-name">
-<dt><code class="docutils literal notranslate"><span class="pre">record_type_name(record_type)</span></code></dt><dd><p>A stable name for <code class="docutils literal notranslate"><span class="pre">record_type</span></code>, e.g. “SPC-130”.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">record_type_name(record_type)</span></code></dt><dd><p>A stable name for `record_type`, e.g. “SPC-130”.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-register-algorithm">
@@ -906,10 +908,10 @@
 <td><p>What a container holds, learned without decoding any of it.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-doubleaxis"><span class="std std-ref">doubleAxis</span></a></p></td>
-<td><p>C++ includes: HistogramAxis.h</p></td>
+<td><p>One axis of a Histogram: a name, a range from begin to end and a number of …</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#api-doublehistogram"><span class="std std-ref">doubleHistogram</span></a></p></td>
-<td><p>C++ includes: Histogram.h</p></td>
+<td><p>A histogram over one or more axes, counted from a table of values with one …</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-experimentalwarning"><span class="std std-ref">ExperimentalWarning</span></a></p></td>
 <td><p>Warning for experimental features.</p></td>
@@ -936,16 +938,16 @@
 <td><p>What a record stream carries from one chunk of it to the next.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-tttrheader"><span class="std std-ref">TTTRHeader</span></a></p></td>
-<td><p>C++ includes: TTTRHeader.h</p></td>
+<td><p>The header of a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> file: a list of tags (name, index, value, type) with the settings of the measurement.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#api-tttrmask"><span class="std std-ref">TTTRMask</span></a></p></td>
-<td><p>C++ includes: TTTRMask.h</p></td>
+<td><p>A mask over the events of a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object: one entry per event, 1 for masked (left out), 0 for selected.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-tttrrange"><span class="std std-ref">TTTRRange</span></a></p></td>
 <td><p>Represents a range of <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> indices.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#api-tttrselection"><span class="std std-ref">TTTRSelection</span></a></p></td>
-<td><p>C++ includes: TTTRSelection.h</p></td>
+<td><p>A set of photon indices of a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object, with five flags.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1022,10 +1024,10 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">common_window_length</span></code></p></td>
-<td></td>
+<td><p>Length of the common (aligned) window in macro ticks; 0 when the windows are not aligned.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">equal_slots</span></code>()</p></td>
-<td><p>n equal slots, the first starting at phase <code class="docutils literal notranslate"><span class="pre">offset</span></code>.</p></td>
+<td><p>n equal slots, the first starting at phase `offset`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fold</span></code>()</p></td>
 <td><p>Folded time of one photon.</p></td>
@@ -1061,16 +1063,16 @@
 <td><p>True when the fold is usable (a period and at least one slot).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">period</span></code></p></td>
-<td></td>
+<td><p>Alternation period in macro-time ticks (0 for a default-constructed fold).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slot_length</span></code></p></td>
-<td></td>
+<td><p>Length of the longest slot, in macro-time ticks: the folded period.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slot_starts</span></code></p></td>
-<td></td>
+<td><p>Slot start phases, ascending.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tick_scale</span></code></p></td>
-<td></td>
+<td><p>Real macro-time ticks per folded tick, P / L (2 for two equal slots).</p></td>
 </tr>
 </tbody>
 </table>
@@ -1087,16 +1089,16 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bin_center</span></code>()</p></td>
-<td></td>
+<td><p>Gives the middle of bin i: half the sum of its lower and its upper edge.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bin_lower</span></code>()</p></td>
 <td><p>Lower edge of bin i. For Category and Boolean this is the bin number.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bin_upper</span></code>()</p></td>
-<td></td>
+<td><p>Gives the upper edge of bin i; the edge itself belongs to the next bin.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code>()</p></td>
-<td></td>
+<td><p>Makes an axis with two bins: bin 0 for False and bin 1 for True.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">category</span></code>()</p></td>
 <td><p>One bin per listed value, in the order given.</p></td>
@@ -1111,58 +1113,58 @@
 <td><p>Number of stored bins, including flow.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_centers</span></code>()</p></td>
-<td></td>
+<td><p>Gives the middle of every bin (in Python also `axis.centers`).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_edges</span></code>()</p></td>
 <td><p>The n+1 edges of the axis, into a caller-owned array.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_widths</span></code>()</p></td>
-<td></td>
+<td><p>Gives the width of every bin (in Python also `axis.widths`).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hi</span></code>()</p></td>
-<td></td>
+<td><p>Gives the upper end of the axis.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">index</span></code>()</p></td>
-<td><p>The bin for <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p></td>
+<td><p>The bin for `x`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">integer</span></code>()</p></td>
 <td><p>One bin per integer in [lo, hi).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code>()</p></td>
-<td></td>
+<td><p>Tells how the axis places its bins.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">label</span></code>()</p></td>
-<td></td>
+<td><p>Gives the text that names the axis.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lo</span></code>()</p></td>
-<td></td>
+<td><p>Gives the lower end of the axis.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log</span></code>()</p></td>
-<td></td>
+<td><p>Makes an axis with bins of equal width in log(x).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">needs_growth</span></code>()</p></td>
-<td><p>Can this axis grow to include <code class="docutils literal notranslate"><span class="pre">x</span></code> ? See AxisOptions::growth.</p></td>
+<td><p>Can this axis grow to include `x`? See AxisOptions::growth.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">options</span></code>()</p></td>
-<td></td>
+<td><p>Gives the options the axis works with.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pow_axis</span></code>()</p></td>
-<td></td>
+<td><p>Makes an axis with bins of equal width in x to the power `power`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">regular</span></code>()</p></td>
-<td></td>
+<td><p>Makes an axis with bins of equal width.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_label</span></code>()</p></td>
-<td></td>
+<td><p>Sets the text that names the axis; bins and counts do not change.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
 <td><p>Number of value bins, not counting flow.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slot</span></code>()</p></td>
-<td><p>Storage slot for the result of <code class="docutils literal notranslate"><span class="pre">index()</span></code>, or -1 when there is no bin for it.</p></td>
+<td><p>Storage slot for the result of index(), or -1 when there is no bin for it.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sqrt_axis</span></code>()</p></td>
-<td></td>
+<td><p>Makes an axis with bins of equal width in the square root of x.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">traits</span></code></p></td>
 <td><p>The axis options, as a dict.</p></td>
@@ -1191,22 +1193,22 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">circular_</span></code>()</p></td>
-<td></td>
+<td><p>Gives the options of a circular axis, as for an angle or a phase.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">closed_upper</span></code></p></td>
 <td><p>Include the axis’s own upper bound in the last bin.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flow</span></code>()</p></td>
-<td></td>
+<td><p>Gives the default options: an underflow and an overflow bin.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">growing</span></code>()</p></td>
-<td></td>
+<td><p>Gives the options of an axis that grows with the data.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">growth</span></code></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">none</span></code>()</p></td>
-<td></td>
+<td><p>Gives options without underflow and overflow bin.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overflow</span></code></p></td>
 <td></td>
@@ -1241,7 +1243,7 @@
 <td><p>Deserialize channel from JSON.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_json_string</span></code>()</p></td>
-<td></td>
+<td><p>Sets name and parts of the channel from JSON text as to_json_string gives it.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_component_count</span></code>()</p></td>
 <td><p>Get number of components.</p></td>
@@ -1262,7 +1264,7 @@
 <td><p>Serialize channel to JSON.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json_string</span></code>()</p></td>
-<td></td>
+<td><p>Gives the channel as JSON text: its name and its parts.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1306,7 +1308,7 @@
 </section>
 <section id="doubleaxis">
 <span id="api-doubleaxis"></span><h3>doubleAxis<a class="headerlink" href="#doubleaxis" title="Link to this heading">#</a></h3>
-<p>C++ includes: HistogramAxis.h</p>
+<p>One axis of a Histogram: a name, a range from begin to end and a number of bins.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -1314,25 +1316,25 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">getBinIdx</span></code>()</p></td>
-<td><p>HistogramAxis::getBinIdx</p></td>
+<td><p>The bin that a value falls into.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">getBins</span></code>()</p></td>
-<td><p>HistogramAxis::getBins</p></td>
+<td><p>Copy the bin starts of the axis into an array.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">getName</span></code>()</p></td>
-<td><p>HistogramAxis::getName</p></td>
+<td><p>The name of the axis.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">getNumberOfBins</span></code>()</p></td>
-<td><p>HistogramAxis::getNumberOfBins</p></td>
+<td><p>The number of bins of the axis.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">setAxisType</span></code>()</p></td>
-<td><p>HistogramAxis::setAxisType</p></td>
+<td><p>Choose how the bins of the axis are spaced.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">setName</span></code>()</p></td>
-<td><p>HistogramAxis::setName</p></td>
+<td><p>Set the name of the axis. The name is a label only; it changes no bin.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update</span></code>()</p></td>
-<td><p>HistogramAxis::update Recalculates the bin edges of the axis</p></td>
+<td><p>Recalculates the bin edges of the axis</p></td>
 </tr>
 </tbody>
 </table>
@@ -1340,7 +1342,7 @@
 </section>
 <section id="doublehistogram">
 <span id="api-doublehistogram"></span><h3>doubleHistogram<a class="headerlink" href="#doublehistogram" title="Link to this heading">#</a></h3>
-<p>C++ includes: Histogram.h</p>
+<p>A histogram over one or more axes, counted from a table of values with one row per point.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -1348,16 +1350,16 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_axis</span></code>()</p></td>
-<td><p>Histogram::get_axis</p></td>
+<td><p>A copy of the axis that bins one column of the table.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_histogram</span></code>()</p></td>
-<td><p>Histogram::get_histogram</p></td>
+<td><p>The counts of the last update().</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_axis</span></code>()</p></td>
-<td><p>Histogram::set_axis</p></td>
+<td><p>Set the axis that bins one column of the table, from its range and number of bins.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">update</span></code>()</p></td>
-<td><p>Histogram::update</p></td>
+<td><p>Count the rows of a table into the histogram, starting from zero.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1386,7 +1388,7 @@
 <td><p>The axes, as a list.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">axis</span></code>()</p></td>
-<td></td>
+<td><p>Gives one axis of the histogram (in Python `axes` gives all of them as a list).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">can_view</span></code>()</p></td>
 <td><p>Whether a zero-copy view can be handed out safely.</p></td>
@@ -1395,7 +1397,7 @@
 <td><p>Entries per bin (Mean), or the sum of weights (WeightedMean).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crop</span></code>()</p></td>
-<td><p>Like <code class="docutils literal notranslate"><span class="pre">slice</span></code>, but what falls outside is discarded, flow included.</p></td>
+<td><p>Like slice, but what falls outside is discarded, flow included.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">empty</span></code>()</p></td>
 <td></td>
@@ -1410,22 +1412,22 @@
 <td><p>Add points carrying a SAMPLE, for a profile histogram.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill_1d_sample_weighted</span></code>()</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fill_1d_sample</span></code>. Separate from the unweighted form for the same reason <code class="docutils literal notranslate"><span class="pre">fill_1d</span></code> is: a binding folds (pointer, length) into one array parameter, leaving no spelling of “no array” to default to.</p></td>
+<td><p>See also: fill_1d_sample. Separate from the unweighted form for the same reason fill_1d is: a binding folds (pointer, length) into one array parameter, leaving no spelling of “no array” to default to.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fill_1d_weighted</span></code>()</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fill_1d</span></code></p></td>
+<td><p>See also: fill_1d</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill_2d</span></code>()</p></td>
 <td><p>Fill a 2-D histogram from two plain arrays.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fill_2d_sample</span></code>()</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fill_1d_sample</span></code></p></td>
+<td><p>See also: fill_1d_sample</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill_2d_sample_weighted</span></code>()</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fill_1d_sample_weighted</span></code></p></td>
+<td><p>See also: fill_1d_sample_weighted</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fill_2d_weighted</span></code>()</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fill_2d</span></code></p></td>
+<td><p>See also: fill_2d</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill_profile</span></code>()</p></td>
 <td><p>Add points carrying a sample, for a Mean or WeightedMean histogram.</p></td>
@@ -1434,7 +1436,7 @@
 <td><p>Fill from one row-major (n_rows, n_cols) array, a point per row.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill_rows_weighted</span></code>()</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fill_rows</span></code></p></td>
+<td><p>See also: fill_rows</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_counts</span></code>()</p></td>
 <td><p>Profiles: the entry count (Mean) or the sum of weights (WeightedMean).</p></td>
@@ -1464,10 +1466,10 @@
 <td><p>Sum of squared weights; empty unless tracking variance.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_variances_view</span></code>()</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">get_values_view</span></code></p></td>
+<td><p>See also: get_values_view</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_profile</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether a bin holds the mean of a sample and not a count.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mean</span></code>()</p></td>
 <td><p>The per-bin mean of a profile histogram.</p></td>
@@ -1482,10 +1484,10 @@
 <td><p>Sum over every axis except the listed ones.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rank</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of axes of the histogram (in Python also `ndim`).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rebin</span></code>()</p></td>
-<td><p>Merge every <code class="docutils literal notranslate"><span class="pre">group</span></code> adjacent bins of axis <code class="docutils literal notranslate"><span class="pre">dim</span></code>.</p></td>
+<td><p>Merge every `group` adjacent bins of axis `dim`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reset</span></code>()</p></td>
 <td><p>Zero every bin, keeping the axes.</p></td>
@@ -1494,25 +1496,25 @@
 <td><p>How spread out the samples in each bin were. See mean_variance.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scale</span></code>()</p></td>
-<td><p>Multiply every bin by <code class="docutils literal notranslate"><span class="pre">factor</span></code>. Variances scale by the square.</p></td>
+<td><p>Multiply every bin by `factor`. Variances scale by the square.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_at</span></code>()</p></td>
-<td></td>
+<td><p>Writes the value of one bin.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shape</span></code></p></td>
 <td><p>Shape WITHOUT flow bins – what `view()` returns by default.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shrink</span></code>()</p></td>
-<td><p>Restrict axis <code class="docutils literal notranslate"><span class="pre">dim</span></code> to the bins overlapping [lo, hi).</p></td>
+<td><p>Restrict axis `dim` to the bins overlapping [lo, hi).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slice</span></code>()</p></td>
-<td><p>Keep bins [begin, end) of axis <code class="docutils literal notranslate"><span class="pre">dim</span></code>, discarding the rest.</p></td>
+<td><p>Keep bins [begin, end) of axis `dim`, discarding the rest.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">storage</span></code>()</p></td>
-<td></td>
+<td><p>Tells what a bin of the histogram adds up.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sum</span></code>()</p></td>
 <td><p>include the flow bins.</p></td>
@@ -1521,7 +1523,7 @@
 <td><p>`(values, edges_0, edges_1, …)`, the shape numpy.histogramdd returns.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tracks_variance</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether the histogram keeps the sum of the squared weights of every bin.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">values</span></code>()</p></td>
 <td></td>
@@ -1690,7 +1692,7 @@
 <td><p>b_k per histogram, counts per unit time.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_channels</span></code>()</p></td>
-<td></td>
+<td><p>Gives the routing channels that have at least one histogram.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_covered</span></code>()</p></td>
 <td><p>1 where a decay or flat histogram covers the code, else 0.</p></td>
@@ -1702,22 +1704,22 @@
 <td><p>Legendre coefficients kappa_1..kappa_p of S.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_iterations</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of iterations the last `compute` needed.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_lifetime</span></code>()</p></td>
-<td></td>
+<td><p>Gives the fluorescence lifetime of the reference dye that `compute` used.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_lifetime_error</span></code>()</p></td>
 <td><p>Fisher standard error of the lifetime, from the last joint fit (the widths held fixed: a lower bound).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_linearization</span></code>()</p></td>
-<td><p>Stage 2 of a two-stage correction: the linearization table on the bins of get_time_lut(channel, ntac_required, smooth_window). A decay model multiplied by it gives the expected counts of photons re-binned with that LUT: it is the part of the widths the smoothed LUT left out (code-to-code DNL, waves), w / smoothed w, carried to the corrected bins and smoothed with a Hann window of half-width <code class="docutils literal notranslate"><span class="pre">lin_window</span></code> bins (the reference’s counting noise). Mean one over the recorded bins, one elsewhere. The photons then carry only the smooth LUT’s noise; the rest goes into the model, where it adds no noise to the data.</p></td>
+<td><p>Stage 2 of a two-stage correction: the linearization table on the bins of get_time_lut(channel, ntac_required, smooth_window). A decay model multiplied by it gives the expected counts of photons re-binned with that LUT: it is the part of the widths the smoothed LUT left out (code-to-code DNL, waves), w / smoothed w, carried to the corrected bins and smoothed with a Hann window of half-width `lin_window` bins (the reference’s counting noise). Mean one over the recorded bins, one elsewhere. The photons then carry only the smooth LUT’s noise; the rest goes into the model, where it adds no noise to the data.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_ntac_fract</span></code>()</p></td>
-<td><p>Cumulative widths scaled to <code class="docutils literal notranslate"><span class="pre">ntac_required</span></code> bins: the NTAC_fract table the stochastic re-binning of a flat-light LUT takes.</p></td>
+<td><p>Cumulative widths scaled to `ntac_required` bins: the NTAC_fract table the stochastic re-binning of a flat-light LUT takes.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_time_lut</span></code>()</p></td>
-<td><p>The NTAC_fract table on a time axis: <code class="docutils literal notranslate"><span class="pre">ntac_required</span></code> bins span one laser period, each period / ntac_required wide, and the first code of the range starts bin 0. The recorded part of the TAC then lies at its true times from bin 0, and the part of the period it did not record is the empty bins at the end, so a model that wraps at ntac_required bins wraps at the period. Codes below the range map to 0; a range longer than one period throws (the code width is wrong). <code class="docutils literal notranslate"><span class="pre">smooth_window</span></code> &gt; 0 builds it from the widths smoothed with a Hann window of that half-width (codes): stage 1 of a two-stage correction (see get_linearization).</p></td>
+<td><p>The NTAC_fract table on a time axis: `ntac_required` bins span one laser period, each period / ntac_required wide, and the first code of the range starts bin 0. The recorded part of the TAC then lies at its true times from bin 0, and the part of the period it did not record is the empty bins at the end, so a model that wraps at ntac_required bins wraps at the period. Codes below the range map to 0; a range longer than one period throws (the code width is wrong). `smooth_window` &gt; 0 builds it from the widths smoothed with a Hann window of that half-width (codes): stage 1 of a two-stage correction (see get_linearization).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_width_errors</span></code>()</p></td>
 <td><p>Poisson error of w; zero where the code is not covered.</p></td>
@@ -1729,7 +1731,7 @@
 <td><p>Fix the lifetime (an external input, used as given); a value &lt;= 0 fits it.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_free_edges</span></code>()</p></td>
-<td><p>Free widths in the first <code class="docutils literal notranslate"><span class="pre">start_codes</span></code> and the last <code class="docutils literal notranslate"><span class="pre">end_codes</span></code> of the range.</p></td>
+<td><p>Free widths in the first `start_codes` and the last `end_codes` of the range.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_gap_window</span></code>()</p></td>
 <td><p>Half-width (codes) of the local fit that gives the widths between the windows.</p></td>
@@ -1764,7 +1766,7 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Get</span></code>()</p></td>
-<td><p>TTTR::Get Make shared pointer.</p></td>
+<td><p>Returns a shared pointer to the current instance of TTTR.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">acquisition_time</span></code></p></td>
 <td></td>
@@ -1776,13 +1778,13 @@
 <td><p>Allocates memory for storing time-tagged records.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append</span></code>()</p></td>
-<td><p>TTTR::append</p></td>
+<td><p>Appends events from another TTTR object to the current TTTR object.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">append_event</span></code>()</p></td>
-<td><p>TTTR::append_event</p></td>
+<td><p>Appends a single event to the TTTR object.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append_events</span></code>()</p></td>
-<td><p>TTTR::append_events</p></td>
+<td><p>Appends events to the TTTR object.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">apply_channel_luts</span></code>()</p></td>
 <td><p>Apply channel LUTs and shifts to this TTTR object.</p></td>
@@ -1791,7 +1793,7 @@
 <td><p>Apply the channel conventions a container keeps outside its records.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">apply_luts_and_shifts</span></code>()</p></td>
-<td><p>Apply LUTs and microtime shifts per routing channel to the loaded <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data.</p></td>
+<td><p>Apply LUTs and microtime shifts per routing channel to the loaded TTTR data.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">burst_confidence</span></code>()</p></td>
 <td><p>How strongly the data supports each burst, in sigma.</p></td>
@@ -1818,7 +1820,7 @@
 <td><p>Bursts that appear in several detector groups at once.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">burst_search_cusum_sprt</span></code>()</p></td>
-<td></td>
+<td><p>Finds bursts with a cumulative sum test (CUSUM) and a sequential probability ratio test (SPRT).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">burst_search_defaults</span></code>()</p></td>
 <td><p>Default parameters of <code class="docutils literal notranslate"><span class="pre">algorithm</span></code> as a <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">value}</span></code> dict.</p></td>
@@ -1827,16 +1829,16 @@
 <td><p>Threshold-free burst search by max-tree attribute filtering.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">burst_search_lee</span></code>()</p></td>
-<td><p>Lee-filtered inter-photon-time search (the burstwise search of the legacy Seidel-lab “Paris” software). Every inter-photon time is replaced by mu + var / (var + s0^2) * (dt - mu), mu and var over the 2m+1 inter-photon times around it (edge-padded); a burst is a run of filtered times below <code class="docutils literal notranslate"><span class="pre">threshold</span></code>, kept when its core holds at least <code class="docutils literal notranslate"><span class="pre">L</span></code> photons, then widened by <code class="docutils literal notranslate"><span class="pre">plus_minus</span></code> photons on each side. <code class="docutils literal notranslate"><span class="pre">threshold</span></code> and <code class="docutils literal notranslate"><span class="pre">s0</span></code> in seconds.</p></td>
+<td><p>Lee-filtered inter-photon-time search (the burstwise search of the legacy Seidel-lab “Paris” software). Every inter-photon time is replaced by mu + var / (var + s0^2) * (dt - mu), mu and var over the 2m+1 inter-photon times around it (edge-padded); a burst is a run of filtered times below `threshold`, kept when its core holds at least `L` photons, then widened by `plus_minus` photons on each side: the photons a .. b become a - plus_minus .. b + plus_minus, as far as the stream goes. `threshold` and `s0` in seconds.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">burst_search_maxtree</span></code>()</p></td>
-<td></td>
+<td><p>Finds bursts without a count rate threshold, from the tree of all count rate levels (max-tree).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">burst_search_plugin</span></code>()</p></td>
 <td><p>Run a burst search a plugin provided.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">burst_search_sliding_window</span></code>()</p></td>
-<td><p>Defaults mirror the burst-search registry, which is what <code class="docutils literal notranslate"><span class="pre">burst_search_by_name</span></code> and any UI built on it advertise; a test asserts the two stay in step.</p></td>
+<td><p>Defaults mirror the burst-search registry, which is what `burst_search_by_name` and any UI built on it advertise; a test asserts the two stay in step.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">capacity</span></code></p></td>
 <td><p>the capacity of allocated memory (for efficient resizing)</p></td>
@@ -1845,19 +1847,19 @@
 <td><p>Compresses macro times using delta encoding.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_count_rate</span></code>()</p></td>
-<td><p>TTTR::compute_count_rate Compute the count rate</p></td>
+<td><p>Computes the count rate.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_mean_lifetime</span></code>()</p></td>
-<td><p>TTTR::compute_mean_lifetime Compute a mean lifetime by the moments of the decay and the instrument response function.</p></td>
+<td><p>Computes the mean lifetime by the moments of the decay and the instrument response function.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_mean_microtime</span></code>()</p></td>
-<td><p>TTTR::compute_mean_microtime</p></td>
+<td><p>Computes the mean microtime.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_microtime_histogram</span></code>()</p></td>
-<td><p>TTTR::compute_microtime_histogram Computes a histogram of the TTTR data’s micro times</p></td>
+<td><p>Computes a histogram of the TTTR data’s micro times.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">copy_from</span></code>()</p></td>
-<td><p>TTTR::copy_from Copy the information from another TTTR object</p></td>
+<td><p>Copies information from another TTTR object.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data</span></code>()</p></td>
 <td><p>The columnar table the events live in (macro time, micro time, routing channel, event type): a column’s <code class="docutils literal notranslate"><span class="pre">numpy()</span></code> is a zero-copy view of the photons.</p></td>
@@ -1899,28 +1901,28 @@
 <td><p>Get channel shifts as a 1D numpy array.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_container_parameters</span></code>()</p></td>
-<td><p>The reader parameters set by <code class="docutils literal notranslate"><span class="pre">set_container_parameters</span></code>, or “”.</p></td>
+<td><p>The reader parameters set by set_container_parameters, or “”.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_count_rate</span></code>()</p></td>
-<td><p>TTTR::get_count_rate</p></td>
+<td><p>Gets the count rate.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_event_type</span></code>()</p></td>
-<td><p>TTTR::get_event_type Parameters ———- * `output` : Pointer to the output array * `n_output` : Pointer to the number of elements in the output array</p></td>
+<td><p>Returns an array containing the event types of the valid TTTR events.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_event_type_at</span></code>()</p></td>
 <td><p>Gets an event type value at a specific index.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_filename</span></code>()</p></td>
-<td><p>TTTR::get_filename getFilename Getter for the filename of the TTTR file</p></td>
+<td><p>Getter for the filename of the TTTR file.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_folded_macro_times</span></code>()</p></td>
 <td><p>Macro times with the µs-ALEX laser alternation folded out.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_header</span></code>()</p></td>
-<td><p>TTTR::get_header Get header returns the header (if present) as a map of strings.</p></td>
+<td><p>Get the header as a map of strings.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_intensity_trace</span></code>()</p></td>
-<td><p>TTTR::get_intensity_trace Returns a intensity trace that is computed for a specified integration window</p></td>
+<td><p>Computes and returns an intensity trace for a specified integration window.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_macro_time_at</span></code>()</p></td>
 <td><p>Gets a macro time value at a specific index (transparent compression).</p></td>
@@ -1929,10 +1931,10 @@
 <td><p>Returns the compression ratio for macro times.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_macro_times</span></code>()</p></td>
-<td><p>TTTR::get_macro_times Returns an array containing the macro times of the valid TTTR events.</p></td>
+<td><p>Retrieves the macro times of valid TTTR events.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_mean_microtime</span></code>()</p></td>
-<td><p>TTTR::get_mean_microtime</p></td>
+<td><p>Gets the mean microtime.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_memory_usage_bytes</span></code>()</p></td>
 <td><p>Returns the memory usage in bytes.</p></td>
@@ -1941,61 +1943,61 @@
 <td><p>Gets a micro time value at a specific index.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_micro_times</span></code>()</p></td>
-<td><p>TTTR::get_micro_times Returns an array containing the micro times of the valid TTTR events.</p></td>
+<td><p>Retrieves the micro times of valid TTTR events.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_microtime_histogram</span></code>()</p></td>
-<td><p>TTTR::get_microtime_histogram</p></td>
+<td><p>Computes and returns a histogram of the TTTR data’s micro times.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_mt_linearizer</span></code>()</p></td>
-<td><p>Get the <code class="docutils literal notranslate"><span class="pre">MicrotimeLinearization</span></code> instance.</p></td>
+<td><p>Get the MicrotimeLinearization instance.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_events</span></code>()</p></td>
-<td><p>TTTR::get_n_events Returns the number of events in the TTTR file for cases no selection is specified otherwise the number of selected events is returned.</p></td>
+<td><p>Returns the number of events in the TTTR file, or the number of selected events if a selection is applied.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_valid_events</span></code>()</p></td>
-<td><p>TTTR::get_n_valid_events Returns ——- number of valid events in the TTTR file</p></td>
+<td><p>Returns the number of valid events in the TTTR file.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_number_of_micro_time_channels</span></code>()</p></td>
-<td><p>TTTR::get_number_of_micro_time_channels Returns the number of micro time channels that fit between two macro time clocks.</p></td>
+<td><p>Returns the number of micro time channels that fit between two macro time clocks.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_number_of_records_by_file_size</span></code>()</p></td>
-<td><p>TTTR::get_number_of_records_by_file_size Determines the number of records in a TTTR files (not for use with HDF5)</p></td>
+<td><p>Determines the number of records in a TTTR file (not for use with HDF5).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_ranges_by_time_window</span></code>()</p></td>
-<td><p>TTTR::get_ranges_by_time_window Returns time windows (tw), i.e., the start and the stop indices for a minimum tw size, a minimum number of photons in a tw.</p></td>
+<td><p>Returns time windows (tw), i.e., the start and the stop indices for a minimum tw size, a minimum number of photons in a tw.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_records_begin</span></code>()</p></td>
 <td><p>Absolute file offset of the first record, i.e. where the header ended.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_routing_channel</span></code>()</p></td>
-<td><p>TTTR::get_routing_channel Returns an array containing the routing channel numbers of the valid TTTR events.</p></td>
+<td><p>Returns an array containing the routing channel numbers of the valid TTTR events.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_routing_channel_at</span></code>()</p></td>
 <td><p>Gets a routing channel value at a specific index.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_selection_by_channel</span></code>()</p></td>
-<td><p>TTTR::get_selection_by_channel Get events indices by the routing channel number</p></td>
+<td><p>Get events indices by the routing channel number.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_selection_by_count_rate</span></code>()</p></td>
-<td><p>TTTR::get_selection_by_count_rate List of indices where the count rate is smaller than a maximum count rate</p></td>
+<td><p>Get indices where the count rate is below a specified maximum.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_supported_container_names</span></code>()</p></td>
 <td><p>Retrieves a list of supported container names.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_time_window_ranges</span></code>()</p></td>
-<td><p>TTTR::get_time_window_ranges Returns time windows (tw), i.e., the start and the stop indices for a minimum tw size, a minimum number of photons in a tw.</p></td>
+<td><p>Cut the photon stream into time windows and give those that pass the limits.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr_by_channel</span></code>()</p></td>
-<td><p>TTTR::get_tttr_by_channel</p></td>
+<td><p>Get a TTTR object based on a selection by routing channel numbers.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr_by_count_rate</span></code>()</p></td>
-<td><p>TTTR::get_tttr_by_count_rate</p></td>
+<td><p>Get a TTTR object filtered by count rate criteria.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr_by_selection</span></code>()</p></td>
-<td><p>TTTR::get_tttr_by_selection Get a ptr to a TTTR object that is based on a selection on the current TTTR object. A selection is an array of indices of the TTTR events.</p></td>
+<td><p>Get a pointer to a TTTR object that is based on a selection on the current TTTR object. A selection is an array of indices of the TTTR events.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr_container_type</span></code>()</p></td>
-<td><p>TTTR::get_tttr_container_type Returns ——- the container type that was used to open the file</p></td>
+<td><p>Returns the container type used to open the TTTR file.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr_record_type</span></code>()</p></td>
 <td><p>Which record layout the header settled on, including the ones only the record stream reveals (a HydraHarp v1 HT3 that turns out to be SF-compressed).</p></td>
@@ -2004,7 +2006,7 @@
 <td><p>Bytes the event arrays occupy.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_used_routing_channels</span></code>()</p></td>
-<td><p>TTTR::get_used_routing_channels Returns an array containing the routing channel numbers that are contained (used) in the TTTR file.</p></td>
+<td><p>Retrieves the used routing channel numbers from the TTTR data.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_macro_time_compression_enabled</span></code>()</p></td>
 <td><p>Checks if macro time compression is enabled.</p></td>
@@ -2016,10 +2018,10 @@
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mean_lifetime</span></code>()</p></td>
-<td><p>TTTR::mean_lifetime Compute the mean lifetime by the moments of the decay and the instrument response function.</p></td>
+<td><p>Computes the mean lifetime by moments of decay and instrument response.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">merge</span></code>()</p></td>
-<td></td>
+<td><p>Adds the events of another TTTR object to this one.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">micro_times</span></code></p></td>
 <td></td>
@@ -2043,10 +2045,10 @@
 <td><p>Decode only part of an embedded record stream.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_file</span></code>()</p></td>
-<td><p>TTTR::read_file Reads the TTTR data contained in a file into the TTTR object</p></td>
+<td><p>Reads TTTR data from a file into the TTTR object.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read_flimlabs_file</span></code>()</p></td>
-<td><p>Read a FLIM LABS time-tagger (.bin) file. See <code class="docutils literal notranslate"><span class="pre">io_fl.h</span></code>.</p></td>
+<td><p>Read a FLIM LABS time-tagger (.bin) file. See io_fl.h.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_hdf_file</span></code>()</p></td>
 <td><p>Reads the essential content from a Photon HDF file.</p></td>
@@ -2058,13 +2060,13 @@
 <td><p>Reads a Photonscore LINCam “.photons” (D7) file into a flat photon stream.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read_records</span></code>()</p></td>
-<td><p>Reads a specified number of records from the file.</p></td>
+<td><p>Reads records from the current file position to the end.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_sm_file</span></code>()</p></td>
 <td><p>Reads the essential content from a SM file.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read_ttr_file</span></code>()</p></td>
-<td><p>Read a BrightEyes-TTM raw (.ttr) stream. See <code class="docutils literal notranslate"><span class="pre">io_be.h</span></code>.</p></td>
+<td><p>Read a BrightEyes-TTM raw (.ttr) stream. See io_be.h.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reallocate_memory_for_records</span></code>()</p></td>
 <td><p>Reallocates memory for storing time-tagged records with capacity management.</p></td>
@@ -2076,7 +2078,7 @@
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select</span></code>()</p></td>
-<td><p>TTTR::select</p></td>
+<td><p>Creates a new TTTR object by selecting specific events based on the provided indices.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_auto_compress_on_read</span></code>()</p></td>
 <td><p>Sets whether to automatically compress macro times when reading files.</p></td>
@@ -2094,7 +2096,7 @@
 <td><p>Sets an event type value at a specific index.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_header</span></code>()</p></td>
-<td><p>TTTR::set_header Set header.</p></td>
+<td><p>Set the header for the TTTR object.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_macro_time_at</span></code>()</p></td>
 <td><p>Sets a macro time value at a specific index (transparent compression).</p></td>
@@ -2103,7 +2105,7 @@
 <td><p>Sets a micro time value at a specific index.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_mt_linearizer</span></code>()</p></td>
-<td><p>Set the <code class="docutils literal notranslate"><span class="pre">MicrotimeLinearization</span></code> instance (copied; the caller keeps ownership of the object passed in, so a binding’s proxy may delete it freely). Null resets to an empty linearizer.</p></td>
+<td><p>Set the MicrotimeLinearization instance (copied; the caller keeps ownership of the object passed in, so a binding’s proxy may delete it freely). Null resets to an empty linearizer.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_routing_channel</span></code>()</p></td>
 <td><p>Replaces the routing channel of every event.</p></td>
@@ -2112,7 +2114,7 @@
 <td><p>Sets a routing channel value at a specific index.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shift_macro_time</span></code>()</p></td>
-<td><p>TTTR::shift_macro_time Shift the macro time by a constant</p></td>
+<td><p>Shifts the macro time by adding an integer value to each macro time entry.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shift_micro_time_by_channel</span></code>()</p></td>
 <td><p>Shift the micro‐time of all events on a given routing channel.</p></td>
@@ -2121,67 +2123,67 @@
 <td><p>Shrinks the allocated memory to fit exactly the number of valid events.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
-<td><p>TTTR::size</p></td>
+<td><p>Returns the number of valid events in the TTTR data.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update_microtime_resolution_after_lut</span></code>()</p></td>
 <td><p>Update microtime resolution after LUT application.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write</span></code>()</p></td>
-<td><p>TTTR::write Write the contents of a opened TTTR file to a new TTTR file.</p></td>
+<td><p>Writes the TTTR data to a new file, selecting the container by name.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_cz_events</span></code>()</p></td>
-<td><p>Write events from the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object to a file as CZ ConfoCor3 raw records.</p></td>
+<td><p>Write events from the TTTR object to a file as CZ ConfoCor3 raw records.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_hdf_file</span></code>()</p></td>
-<td><p>Writes the content of the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object to a Photon-HDF5 file.</p></td>
+<td><p>Writes the content of the TTTR object to a Photon-HDF5 file.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_header</span></code>()</p></td>
-<td><p>TTTR::write_header</p></td>
+<td><p>Writes the header information to a TTTR file.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_hht2v1_events</span></code>()</p></td>
-<td><p>Write events from the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object to a file as HHT2v1 (T2 mode).</p></td>
+<td><p>Write events from the TTTR object to a file as HHT2v1 (T2 mode).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_hht2v2_events</span></code>()</p></td>
-<td><p>Write events from the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object to a file as HHT2v2 (T2 mode).</p></td>
+<td><p>Write events from the TTTR object to a file as HHT2v2 (T2 mode).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_hht3v1_events</span></code>()</p></td>
-<td><p>Write events from the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object to a file as HHT3v1.</p></td>
+<td><p>Write events from the TTTR object to a file as HHT3v1.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_hht3v2_events</span></code>()</p></td>
-<td><p>TTTR::write_hht3v2_events</p></td>
+<td><p>Write events from the TTTR object to a file as HHT3v2.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_pht2_events</span></code>()</p></td>
-<td><p>Write events from the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object to a file as PicoHarp T2.</p></td>
+<td><p>Write events from the TTTR object to a file as PicoHarp T2.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_pht3_events</span></code>()</p></td>
-<td><p>Write events from the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object to a file as PicoHarp T3.</p></td>
+<td><p>Write events from the TTTR object to a file as PicoHarp T3.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_ps_file</span></code>()</p></td>
-<td><p>Writes the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data to a Photonscore “.photons” (D7) file.</p></td>
+<td><p>Writes the TTTR data to a Photonscore “.photons” (D7) file.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_sf_ht3_events</span></code>()</p></td>
-<td><p>Write events from the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object to a file as SF-compressed HT3.</p></td>
+<td><p>Write events from the TTTR object to a file as SF-compressed HT3.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_sm_events</span></code>()</p></td>
-<td><p>Write events from the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object to a file as SM records.</p></td>
+<td><p>Write events from the TTTR object to a file as SM records.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_sm_trailer</span></code>()</p></td>
-<td><p>The 26 zero bytes an.sm file ends with.</p></td>
+<td><p>The 26 zero bytes an .sm file ends with.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_spc132_events</span></code>()</p></td>
-<td><p>TTTR::write_spc132_events</p></td>
+<td><p>Write events from the TTTR object to a file as SPC-132.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_spc600_256_events</span></code>()</p></td>
-<td><p>Write events from the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object to a file as SPC-600 (256 channel mode).</p></td>
+<td><p>Write events from the TTTR object to a file as SPC-600 (256 channel mode).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_spc600_4096_events</span></code>()</p></td>
-<td><p>Write events from the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object to a file as SPC-600 (4096 channel mode).</p></td>
+<td><p>Write events from the TTTR object to a file as SPC-600 (4096 channel mode).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_spcqc_events</span></code>()</p></td>
-<td><p>Write events from the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object to a file as SPC-QC.</p></td>
+<td><p>Write events from the TTTR object to a file as SPC-QC.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_ttr_file</span></code>()</p></td>
-<td><p>Write a BrightEyes-TTM raw (.ttr) stream. See <code class="docutils literal notranslate"><span class="pre">io_be.h</span></code>.</p></td>
+<td><p>Write a BrightEyes-TTM raw (.ttr) stream. See io_be.h.</p></td>
 </tr>
 </tbody>
 </table>
@@ -2216,7 +2218,7 @@
 </section>
 <section id="tttrheader">
 <span id="api-tttrheader"></span><h3>TTTRHeader<a class="headerlink" href="#tttrheader" title="Link to this heading">#</a></h3>
-<p>C++ includes: TTTRHeader.h</p>
+<p>The header of a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> file: a list of tags (name, index, value, type) with the settings of the measurement.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -2224,40 +2226,40 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_tag</span></code>()</p></td>
-<td><p>TTTRHeader::add_tag Add a meta data tag. If the tag already exists the value of the meta data tag is replaced.</p></td>
+<td><p>Add a meta data tag. If the tag already exists the value of the meta data tag is replaced.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_tags</span></code>()</p></td>
-<td></td>
+<td><p>Copies the tags of another header that this header does not have.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data</span></code></p></td>
 <td><p>Backwards-compatible property returning tags as a dict keyed by tag name.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">end</span></code>()</p></td>
-<td><p>TTTRHeader::end</p></td>
+<td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ensure_minimal_tags</span></code>()</p></td>
 <td><p>Ensure the header carries the minimal metadata a container needs.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">find_tag</span></code>()</p></td>
-<td><p>TTTRHeader::find_tag Find the index of a tag in the JSON data by name type and index</p></td>
+<td><p>Find the index of a tag in the JSON data by name and index</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_bytes_per_record</span></code>()</p></td>
-<td><p>TTTRHeader::get_bytes_per_record Stores the bytes per TTTR record of the associated TTTR file This attribute is changed when a header is read</p></td>
+<td><p>Stores the bytes per TTTR record of the associated TTTR file This attribute is changed when a header is read</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_effective_number_of_micro_time_channels</span></code>()</p></td>
-<td><p>TTTRHeader::get_effective_number_of_micro_time_channels The number of micro time channels that fit between two macro times.</p></td>
+<td><p>The number of micro time channels that fit between two macro times.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_json</span></code>()</p></td>
-<td><p>TTTRHeader::get_json Get a representation of the TTTRHeader meta data as a JSON string</p></td>
+<td><p>Get a representation of the TTTRHeader meta data as a JSON string</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_line_duration</span></code>()</p></td>
-<td><p>TTTRHeader::get_line_duration Duration of a line in LSM in units of macro time clock.</p></td>
+<td><p>Duration of a line in LSM in units of macro time clock.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_pixel_duration</span></code>()</p></td>
-<td><p>TTTRHeader::get_pixel_duration Duration of a pixel in LSM in units of macro time clock.</p></td>
+<td><p>Duration of a pixel in LSM in units of macro time clock.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tag</span></code>()</p></td>
-<td><p>TTTRHeader::get_tag Get a tag / entry from the meta data list in a JSON dict</p></td>
+<td><p>Get a tag / entry from the meta data list in a JSON dict</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">json</span></code></p></td>
 <td></td>
@@ -2272,16 +2274,16 @@
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parse_bh_set</span></code>()</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">read_bh_set_file</span></code>, for a sidecar supplied as bytes.</p></td>
+<td><p>See also: read_bh_set_file, for a sidecar supplied as bytes.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_bh132_header</span></code>()</p></td>
-<td><p>TTTRHeader::read_bh132_header Reads the header of a Becker&amp;Hickel SPC132 file and sets the reading routing</p></td>
+<td><p>Reads the header of a Becker &amp; Hickl SPC132 file and sets the reading routing.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read_bh_set_file</span></code>()</p></td>
-<td><p>Reads a Becker &amp; Hickl.set file and extracts imaging parameters.</p></td>
+<td><p>Reads a Becker &amp; Hickl .set file and extracts imaging parameters.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_bh_spc600_header</span></code>()</p></td>
-<td><p>SPC-600/630 first frame (macro time clock, routing bits); see <code class="docutils literal notranslate"><span class="pre">io_bh.h</span></code>.</p></td>
+<td><p>SPC-600/630 first frame (macro time clock, routing bits); see io_bh.h.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read_bh_spcqc_header</span></code>()</p></td>
 <td><p>Reads the header of a Becker &amp; Hickl SPC-QC file.</p></td>
@@ -2290,16 +2292,16 @@
 <td><p>Reads the header of a Carl Zeiss (CZ) Confocor3 file and sets the reading routing.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read_ht3_header</span></code>()</p></td>
-<td><p>TTTRHeader::read_ht3_header Reads the header of a ht3 file and sets the reading routing for</p></td>
+<td><p>Reads the header of an HT3 file and sets the reading routing.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_photon_hdf5_setup</span></code>()</p></td>
-<td></td>
+<td><p>Reads the description of the measurement of a Photon-HDF5 file into the tags of this header.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read_ptu_header</span></code>()</p></td>
-<td><p>TTTRHeader::read_ptu_header Reads the header of a ptu file and sets the reading routing for</p></td>
+<td><p>Reads the header of a PTU file and sets the reading routing.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_sm_header</span></code>()</p></td>
-<td><p>Reads and parses the header of an SM (Single molecule) record from the given file. The parsed information is stored in the provided JSON object <code class="docutils literal notranslate"><span class="pre">j</span></code>.</p></td>
+<td><p>Reads and parses the header of an SM (Single molecule) record from the given file. The parsed information is stored in the provided JSON object `j`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_blob_tag</span></code>()</p></td>
 <td><p>Set an arbitrary binary-blob metadata tag by name (e.g. the HT3 ImgHdr scan/marker configuration vector)</p></td>
@@ -2311,13 +2313,13 @@
 <td><p>Set an arbitrary integer metadata tag by name.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_json</span></code>()</p></td>
-<td><p>TTTRHeader::set_json Set / update the TTTRHeader meta data using a JSON string</p></td>
+<td><p>Set / update the TTTRHeader meta data using a JSON string</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_macro_time_resolution</span></code>()</p></td>
 <td><p>Set the macro (global) time resolution in seconds.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_micro_time_resolution</span></code>()</p></td>
-<td><p>Set the microtime resolution in nanoseconds.</p></td>
+<td><p>Set the micro time resolution in seconds (the value of the tag MeasDesc_Resolution).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_number_of_micro_time_channels</span></code>()</p></td>
 <td><p>Set the total number of micro time channels.</p></td>
@@ -2329,10 +2331,10 @@
 <td><p>Set the tag with given name and value. If idx is provided (not -1), overwrite any existing tag matching name+idx; otherwise operate on the tag with name and idx=-1.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
-<td><p>TTTRHeader::size Number of meta data entries</p></td>
+<td><p>Number of meta data entries</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tag</span></code>()</p></td>
-<td></td>
+<td><p>Gives one tag of the header as a dict.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tags</span></code></p></td>
 <td></td>
@@ -2347,7 +2349,7 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_bh_set_file</span></code>()</p></td>
-<td><p>Writes a Becker &amp; Hickl.set sidecar file with imaging parameters.</p></td>
+<td><p>Writes a Becker &amp; Hickl .set sidecar file with imaging parameters.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_cz_confocor3_header</span></code>()</p></td>
 <td><p>Write a Carl Zeiss ConfoCor3 raw-data header to a file</p></td>
@@ -2365,7 +2367,7 @@
 <td><p>Write a spc132 header to a file</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_spc600_header</span></code>()</p></td>
-<td><p>Write the SPC-600/630 first frame (macro time clock, routing bits) to <code class="docutils literal notranslate"><span class="pre">fn</span></code>.</p></td>
+<td><p>Write the SPC-600/630 first frame (macro time clock, routing bits) to `fn`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_spcqc_header</span></code>()</p></td>
 <td><p>Write a Becker &amp; Hickl SPC-QC header to a file</p></td>
@@ -2377,7 +2379,7 @@
 </section>
 <section id="tttrmask">
 <span id="api-tttrmask"></span><h3>TTTRMask<a class="headerlink" href="#tttrmask" title="Link to this heading">#</a></h3>
-<p>C++ includes: TTTRMask.h</p>
+<p>A mask over the events of a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object: one entry per event, 1 for masked (left out), 0 for selected.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -2385,16 +2387,16 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flip</span></code>()</p></td>
-<td></td>
+<td><p>Exchanges masked and selected: every masked event becomes selected and every selected event masked.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_bytes</span></code>()</p></td>
 <td><p>Load a mask from a msgpack payload produced by <code class="docutils literal notranslate"><span class="pre">to_bytes</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_json</span></code>()</p></td>
-<td><p>Load <code class="docutils literal notranslate"><span class="pre">TTTRMask</span></code> from JSON string.</p></td>
+<td><p>Load TTTRMask from JSON string.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_msgpack</span></code>()</p></td>
-<td><p>Load from a msgpack buffer produced by <code class="docutils literal notranslate"><span class="pre">to_msgpack</span></code>.</p></td>
+<td><p>Load from a msgpack buffer produced by `to_msgpack`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_indices</span></code>()</p></td>
 <td><p>Get indices of selected or masked elements as a list</p></td>
@@ -2403,7 +2405,7 @@
 <td><p>Get mask as numpy array (wrapper for get_mask_array)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_mask_array</span></code>()</p></td>
-<td><p>TTTRMask::get_mask</p></td>
+<td><p>Gives the mask as an array, one entry per event (in Python `get_mask_array()`, also `mask.mask`).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_selected_ranges</span></code>()</p></td>
 <td><p>Get selected ranges as a list of (start, stop) tuples</p></td>
@@ -2412,40 +2414,40 @@
 <td><p>Get mask as numpy array (optimized, zero-copy view of C++ memory)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_msgpack</span></code>()</p></td>
-<td><p>Load a mask written by <code class="docutils literal notranslate"><span class="pre">write_msgpack</span></code>.</p></td>
+<td><p>Load a mask written by `write_msgpack`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select_channels</span></code>()</p></td>
-<td><p>TTTRMask::select_channels Selects a subset of indices by a list of routing channel numbers.</p></td>
+<td><p>Selects a subset of indices by a list of routing channel numbers.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">select_count_rate</span></code>()</p></td>
-<td><p>TTTRMask::select_count_rate Selects a subset of indices a count rate of a sliding time-window</p></td>
+<td><p>Selects a subset of indices a count rate of a sliding time-window</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select_microtime_ranges</span></code>()</p></td>
-<td><p>TTTRMask::select_microtime_ranges Masks outside the provides micro time ranges</p></td>
+<td><p>Masks every photon outside the micro-time ranges: a photon stays selected when `start &lt;= micro_time &lt; stop` for one of the half-open ranges (a detector setup’s windows and gates); no ranges masks nothing.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_mask</span></code>()</p></td>
 <td><p>Set mask from numpy array or list (wrapper for set_mask_array)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_mask_array</span></code>()</p></td>
-<td><p>TTTRMask::set_mask</p></td>
+<td><p>Sets the mask from an array, one entry per event (in Python `set_mask_array(array)`, also `mask.mask = array`).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_tttr</span></code>()</p></td>
-<td><p>TTTRMask::set_tttr</p></td>
+<td><p>Gives the mask the length of a TTTR object: one entry per event.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
-<td><p>TTTRMask::size</p></td>
+<td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_bytes</span></code>()</p></td>
 <td><p>Serialize the mask to a msgpack payload.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td><p>Serialize <code class="docutils literal notranslate"><span class="pre">TTTRMask</span></code> to JSON string.</p></td>
+<td><p>Serialize TTTRMask to JSON string.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_msgpack</span></code>()</p></td>
 <td><p>Serialize to msgpack, carrying the bit-packed words verbatim.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_msgpack</span></code>()</p></td>
-<td><p>Write <code class="docutils literal notranslate"><span class="pre">to_msgpack</span></code> straight to a file.</p></td>
+<td><p>Write `to_msgpack` straight to a file.</p></td>
 </tr>
 </tbody>
 </table>
@@ -2465,46 +2467,46 @@
 <td><p>Accumulate the zeroth (count) and first (sum of micro times) moments of this range into the given accumulators, in place and without copying the index vector.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear</span></code>()</p></td>
-<td><p>TTTRRange::clear Clears the TTTR index vector.</p></td>
+<td><p>Clears the TTTR index set.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_mean_lifetime</span></code>()</p></td>
-<td><p>TTTRRange::compute_mean_lifetime Compute the average lifetime for a set of TTTR indices</p></td>
+<td><p>Computes the mean lifetime for a set of TTTR indices.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_json</span></code>()</p></td>
-<td><p>Load <code class="docutils literal notranslate"><span class="pre">TTTRRange</span></code> from JSON string.</p></td>
+<td><p>Load TTTRRange from JSON string.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_duration</span></code>()</p></td>
-<td><p>TTTRRange::get_duration The difference between the start and the stop time of a range.</p></td>
+<td><p>Gets the duration between the start and stop times of the TTTR range.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_mean_lifetime</span></code>()</p></td>
-<td><p>TTTRRange::get_mean_lifetime Return the average lifetime</p></td>
+<td><p>Computes the mean lifetime for the TTTRRange.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_mean_microtime</span></code>()</p></td>
-<td><p>TTTRRange::get_mean_microtime Computes to the mean micro time (in units of the micro channel resolution).</p></td>
+<td><p>Computes the mean microtime in units of the microtime resolution.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_microtime_histogram</span></code>()</p></td>
-<td><p>TTTRRange::get_microtime_histogram</p></td>
+<td><p>Gets the microtime histogram for the TTTRRange.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_start_stop_time</span></code>()</p></td>
-<td><p>TTTRRange::get_start_stop_time A vector of the start and stop time.</p></td>
+<td><p>Gets a vector of the start and stop times of the TTTR range.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_start_time</span></code>()</p></td>
-<td><p>TTTRRange::get_start_time The start time of the TTTR range object.</p></td>
+<td><p>Gets the start time of the TTTR range.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_stop_time</span></code>()</p></td>
-<td><p>TTTRRange::get_stop_time The stop time of the TTTR range object.</p></td>
+<td><p>Gets the stop time of the TTTR range.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr_indices</span></code>()</p></td>
-<td><p>TTTRRange::get_tttr_indices A vector containing a set of TTTR indices that was assigned to the range.</p></td>
+<td><p>Gets TTTR indices as a raw pointer and size.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">insert</span></code>()</p></td>
-<td><p>TTTRRange::insert Append a index to the TTTR index vector.</p></td>
+<td><p>Inserts an index into the TTTR index vector in sorted order.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shrink_to_fit</span></code>()</p></td>
 <td><p>Shrink vector capacity to fit actual size.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
-<td><p>TTTRRange::size</p></td>
+<td><p>Returns the size of the `tttr_indices` set.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start</span></code></p></td>
 <td></td>
@@ -2516,10 +2518,10 @@
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">strip</span></code>()</p></td>
-<td><p>TTTRRange::strip Strip tttr_indices from a range starting at tttr_indices[offset] the tttr_indices need to be sorted in ascending size</p></td>
+<td><p>Strips TTTR indices from a range starting at tttr_indices[offset].</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td><p>Serialize <code class="docutils literal notranslate"><span class="pre">TTTRRange</span></code> to JSON string.</p></td>
+<td><p>Serialize TTTRRange to JSON string.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tttr_indices</span></code></p></td>
 <td><p>Zero-copy access to TTTR indices as numpy array.</p></td>
@@ -2531,7 +2533,7 @@
 </section>
 <section id="tttrselection">
 <span id="api-tttrselection"></span><h3>TTTRSelection<a class="headerlink" href="#tttrselection" title="Link to this heading">#</a></h3>
-<p>C++ includes: TTTRSelection.h</p>
+<p>A set of photon indices of a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object, with five flags.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -2554,73 +2556,73 @@
 <td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear</span></code>()</p></td>
-<td><p>TTTRRange::clear Clears the TTTR index vector.</p></td>
+<td><p>Clears the TTTR index set.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_json</span></code>()</p></td>
-<td><p>Load <code class="docutils literal notranslate"><span class="pre">TTTRSelection</span></code> from JSON string.</p></td>
+<td><p>Load TTTRSelection from JSON string.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_index_count</span></code>()</p></td>
-<td></td>
+<td><p>Counts the photons the selection stands for.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_range_start</span></code>()</p></td>
-<td></td>
+<td><p>Gives the first photon index of the selection.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_range_stop</span></code>()</p></td>
-<td></td>
+<td><p>Gives the last photon index of the selection; it belongs to the selection.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_selection_flags</span></code>()</p></td>
-<td></td>
+<td><p>Gives the five flags of the selection as one number.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr_indices</span></code>()</p></td>
-<td><p>TTTRRange::get_tttr_indices A vector containing a set of TTTR indices that was assigned to the range.</p></td>
+<td><p>Gets TTTR indices as a raw pointer and size (optimized for Python/NumPy).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_channel_flip</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether a new channel starts at this selection.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">insert</span></code>()</p></td>
-<td><p>TTTRRange::insert Append a index to the TTTR index vector.</p></td>
+<td><p>Inserts an index into the TTTR index vector in sorted order.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_dense</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether the selection is a list of indices (dense).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_inverted</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether the selection stands for the indices that are not in its list.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_sparse</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether the selection is a range from start to stop (sparse).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_time_series_frame</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether the selection is marked as a frame of a time series.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_z_stack_frame</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether the selection is marked as a frame of a z-stack.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_channel_flip</span></code>()</p></td>
-<td></td>
+<td><p>Sets or removes the mark that a new channel starts at this selection.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_dense</span></code>()</p></td>
-<td></td>
+<td><p>Makes the selection a list of indices (dense) or a range (sparse).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_inverted</span></code>()</p></td>
-<td></td>
+<td><p>Inverts a list: the selection then gives the indices that are not in it.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_range</span></code>()</p></td>
-<td></td>
+<td><p>Sets the first and the last photon index of a range.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_range_start</span></code>()</p></td>
-<td></td>
+<td><p>Sets the first photon index of a range and keeps its stop.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_range_stop</span></code>()</p></td>
-<td></td>
+<td><p>Sets the last photon index of a range and keeps its start.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_selection_flags</span></code>()</p></td>
-<td></td>
+<td><p>Sets the five flags of the selection from one number.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_time_series_frame</span></code>()</p></td>
-<td></td>
+<td><p>Marks the selection as a frame of a time series, or removes the mark.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_z_stack_frame</span></code>()</p></td>
-<td></td>
+<td><p>Marks the selection as a frame of a z-stack, or removes the mark.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">start</span></code></p></td>
 <td></td>
@@ -2632,7 +2634,7 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_json</span></code>()</p></td>
-<td><p>Serialize <code class="docutils literal notranslate"><span class="pre">TTTRSelection</span></code> to JSON string.</p></td>
+<td><p>Serialize TTTRSelection to JSON string.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tttr_indices</span></code></p></td>
 <td><p>Zero-copy access to TTTR indices as numpy array.</p></td>
@@ -2649,7 +2651,7 @@
 </section>
 <section id="containers-of-the-binding">
 <h2>Containers of the binding<a class="headerlink" href="#containers-of-the-binding" title="Link to this heading">#</a></h2>
-<p>Typed C++ vectors, maps and pairs that some calls take or return: <code class="docutils literal notranslate"><span class="pre">AxisVector</span></code>, <code class="docutils literal notranslate"><span class="pre">BhSetParameterVector</span></code>, <code class="docutils literal notranslate"><span class="pre">MapIntInt</span></code>, <code class="docutils literal notranslate"><span class="pre">MapIntVectorFloat</span></code>, <code class="docutils literal notranslate"><span class="pre">MapShortVectorDouble</span></code>, <code class="docutils literal notranslate"><span class="pre">MapSignedCharInt</span></code>, <code class="docutils literal notranslate"><span class="pre">MapStringInt</span></code>, <code class="docutils literal notranslate"><span class="pre">MapStringString</span></code>, <code class="docutils literal notranslate"><span class="pre">PairDouble</span></code>, <code class="docutils literal notranslate"><span class="pre">PairInt</span></code>, <code class="docutils literal notranslate"><span class="pre">PairInt64</span></code>, <code class="docutils literal notranslate"><span class="pre">PairInt64T</span></code>, <code class="docutils literal notranslate"><span class="pre">PairVectorDouble</span></code>, <code class="docutils literal notranslate"><span class="pre">PairVectorInt64</span></code>, <code class="docutils literal notranslate"><span class="pre">SetInt32</span></code>, <code class="docutils literal notranslate"><span class="pre">SwigPyIterator</span></code>, <code class="docutils literal notranslate"><span class="pre">TTTRPair</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorBool</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorFloat</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorInt16</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorInt64</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorInt64T</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorInt8</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorPairDouble</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorPairInt</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorPairInt64</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorPairInt64T</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorSimDecay</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorSimGrid</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorSimSpecies</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorUint128</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorUint16</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorUint32</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorUint32_3D</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorUint64</span></code>.</p>
+<p>Typed C++ vectors, maps and pairs that some calls take or return: <code class="docutils literal notranslate"><span class="pre">AxisVector</span></code>, <code class="docutils literal notranslate"><span class="pre">BhSetParameterVector</span></code>, <code class="docutils literal notranslate"><span class="pre">MapIntInt</span></code>, <code class="docutils literal notranslate"><span class="pre">MapIntVectorFloat</span></code>, <code class="docutils literal notranslate"><span class="pre">MapShortVectorDouble</span></code>, <code class="docutils literal notranslate"><span class="pre">MapSignedCharInt</span></code>, <code class="docutils literal notranslate"><span class="pre">MapStringInt</span></code>, <code class="docutils literal notranslate"><span class="pre">MapStringString</span></code>, <code class="docutils literal notranslate"><span class="pre">PairDouble</span></code>, <code class="docutils literal notranslate"><span class="pre">PairInt</span></code>, <code class="docutils literal notranslate"><span class="pre">PairInt64</span></code>, <code class="docutils literal notranslate"><span class="pre">PairInt64T</span></code>, <code class="docutils literal notranslate"><span class="pre">PairVectorDouble</span></code>, <code class="docutils literal notranslate"><span class="pre">PairVectorInt64</span></code>, <code class="docutils literal notranslate"><span class="pre">SetInt32</span></code>, <code class="docutils literal notranslate"><span class="pre">SwigPyIterator</span></code>, <code class="docutils literal notranslate"><span class="pre">TTTRPair</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorBool</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorFloat</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorInt16</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorInt64</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorInt64T</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorInt8</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorPairDouble</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorPairInt</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorPairInt64</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorPairInt64T</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorSimDecay</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorSimEmitter</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorSimGrid</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorSimSpecies</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorStreamingBurst</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorUint128</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorUint16</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorUint32</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorUint32_3D</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorUint64</span></code>.</p>
 </section>
 </section>
 
@@ -2763,7 +2765,7 @@
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -2782,6 +2784,11 @@
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

@@ -57,6 +57,28 @@ the pairs remember their shared state.
 
 .. GENERATED FROM PYTHON SOURCE LINES 39-161
 
+
+
+.. image-sg:: /auto_examples/correlation/images/sphx_glr_plot_fdc_2d_001.png
+   :alt: 2D-FDC of a simulated two-state emitter (1.5 / 3.5 ns, 0.5 s$^{-1}$ exchange), lag 0.10 s coupling D = 0.031, lag 16.00 s coupling D = 0.002, fitted relaxation 0.91 s
+   :srcset: /auto_examples/correlation/images/sphx_glr_plot_fdc_2d_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    photons: 300645
+    relaxation time: fitted 0.91 s, simulated 1.00 s
+
+
+
+
+
+
+|
+
 .. code-block:: Python
 
 
@@ -181,6 +203,11 @@ the pairs remember their shared state.
                  "0.5 s$^{-1}$ exchange)", y=1.04)
     fig.tight_layout()
     plt.show()
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 1.695 seconds)
 
 
 .. _sphx_glr_download_auto_examples_correlation_plot_fdc_2d.py:

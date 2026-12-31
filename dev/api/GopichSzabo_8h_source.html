@@ -79,7 +79,7 @@ $(function() {
   <div class="headertitle"><div class="title">GopichSzabo.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="GopichSzabo_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// SPDX-License-Identifier: BSD-3-Clause</span></div>
+<a href="GopichSzabo_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// SPDX-License-Identifier: MIT</span></div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#ifndef TTTRLIB_GOPICHSZABO_H</span></div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#define TTTRLIB_GOPICHSZABO_H</span></div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
@@ -101,8 +101,8 @@ $(function() {
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classtttrlib_1_1GopichSzabo.html#a729854b08a7cd33705a23f43a16f3c6e">   51</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classtttrlib_1_1GopichSzabo.html#a729854b08a7cd33705a23f43a16f3c6e">set_scheme</a>(</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="keyword">const</span> std::vector&lt;double&gt;&amp; rate_matrix,</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keyword">const</span> std::vector&lt;double&gt;&amp; emission,</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keywordtype">int</span> n_states,</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordtype">int</span> n_colors</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keywordtype">int</span> <a class="code hl_function" href="classtttrlib_1_1GopichSzabo.html#aa1674e8a12430b2d49723cf91e6f9289">n_states</a>,</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordtype">int</span> <a class="code hl_function" href="classtttrlib_1_1GopichSzabo.html#ac4634e98165f2c14adda0685a6fb7d37">n_colors</a></div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    );</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="classtttrlib_1_1GopichSzabo.html#a8278576494fa0fd52d416450562f87ba">   66</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classtttrlib_1_1GopichSzabo.html#a8278576494fa0fd52d416450562f87ba">log_likelihood</a>(</div>
@@ -147,53 +147,56 @@ $(function() {
 <div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        <span class="keywordtype">long</span> <span class="keywordtype">long</span>* offsets, <span class="keywordtype">int</span> n_offsets,</div>
 <div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        <span class="keywordtype">int</span>** out, <span class="keywordtype">int</span>* n_out</div>
 <div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    ) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordtype">int</span> n_states()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> n_states_; }</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordtype">int</span> n_colors()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> n_colors_; }</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keywordtype">bool</span> is_valid()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> valid_; }</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span></div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="classtttrlib_1_1GopichSzabo.html#a7fb6cb4dee279e957c1240fe825226cd">  145</a></span>    std::vector&lt;double&gt; <a class="code hl_function" href="classtttrlib_1_1GopichSzabo.html#a7fb6cb4dee279e957c1240fe825226cd">relaxation_times</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="keywordtype">void</span> viterbi_range(</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <span class="keyword">const</span> std::vector&lt;double&gt;&amp; times,</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <span class="keyword">const</span> std::vector&lt;int32_t&gt;&amp; colors,</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        std::size_t first, std::size_t last,</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        std::vector&lt;int32_t&gt;&amp; path</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    ) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keywordtype">int</span> n_states_ = 0;</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordtype">int</span> n_colors_ = 0;</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="keywordtype">bool</span> valid_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="comment">// Stored for Viterbi</span></div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    std::vector&lt;double&gt; emission_;  <span class="comment">// n_states * n_colors, row-major</span></div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="comment">// Spectral quantities (all complex, size n_states)</span></div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    std::vector&lt;std::complex&lt;double&gt;&gt; eigenvalues_;   <span class="comment">// [n]</span></div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    std::vector&lt;std::complex&lt;double&gt;&gt; eigenvectors_;  <span class="comment">// [n*n] column-major</span></div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    std::vector&lt;std::complex&lt;double&gt;&gt; inverse_;       <span class="comment">// [n*n] U^-1</span></div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    std::vector&lt;std::complex&lt;double&gt;&gt; phi_;           <span class="comment">// [n_colors * n * n]</span></div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    std::vector&lt;std::complex&lt;double&gt;&gt; p0_;            <span class="comment">// [n] U^-1 @ p_eq</span></div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    std::vector&lt;std::complex&lt;double&gt;&gt; u_row_;         <span class="comment">// [n] 1^T @ U</span></div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>};</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="classtttrlib_1_1GopichSzabo.html#aa1674e8a12430b2d49723cf91e6f9289">  142</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="classtttrlib_1_1GopichSzabo.html#aa1674e8a12430b2d49723cf91e6f9289">n_states</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> n_states_; }</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="classtttrlib_1_1GopichSzabo.html#ac4634e98165f2c14adda0685a6fb7d37">  145</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="classtttrlib_1_1GopichSzabo.html#ac4634e98165f2c14adda0685a6fb7d37">n_colors</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> n_colors_; }</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="classtttrlib_1_1GopichSzabo.html#ae8dc020eb8b616eef1bbada86135c57f">  150</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classtttrlib_1_1GopichSzabo.html#ae8dc020eb8b616eef1bbada86135c57f">is_valid</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> valid_; }</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="classtttrlib_1_1GopichSzabo.html#a7fb6cb4dee279e957c1240fe825226cd">  153</a></span>    std::vector&lt;double&gt; <a class="code hl_function" href="classtttrlib_1_1GopichSzabo.html#a7fb6cb4dee279e957c1240fe825226cd">relaxation_times</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordtype">void</span> viterbi_range(</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="keyword">const</span> std::vector&lt;double&gt;&amp; times,</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <span class="keyword">const</span> std::vector&lt;int32_t&gt;&amp; colors,</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        std::size_t first, std::size_t last,</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        std::vector&lt;int32_t&gt;&amp; path</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    ) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keywordtype">int</span> n_states_ = 0;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keywordtype">int</span> n_colors_ = 0;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keywordtype">bool</span> valid_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="comment">// Stored for Viterbi</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    std::vector&lt;double&gt; emission_;  <span class="comment">// n_states * n_colors, row-major</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <span class="comment">// Spectral quantities (all complex, size n_states)</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    std::vector&lt;std::complex&lt;double&gt;&gt; eigenvalues_;   <span class="comment">// [n]</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    std::vector&lt;std::complex&lt;double&gt;&gt; eigenvectors_;  <span class="comment">// [n*n] column-major</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    std::vector&lt;std::complex&lt;double&gt;&gt; inverse_;       <span class="comment">// [n*n] U^-1</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    std::vector&lt;std::complex&lt;double&gt;&gt; phi_;           <span class="comment">// [n_colors * n * n]</span></div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    std::vector&lt;std::complex&lt;double&gt;&gt; p0_;            <span class="comment">// [n] U^-1 @ p_eq</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    std::vector&lt;std::complex&lt;double&gt;&gt; u_row_;         <span class="comment">// [n] 1^T @ U</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>};</div>
 </div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span></div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a21f3157affe9336065ca7d53ab56b8ab">  174</a></span>std::vector&lt;double&gt; <a class="code hl_function" href="namespacetttrlib.html#a21f3157affe9336065ca7d53ab56b8ab">emission_from_efficiencies</a>(</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; efficiencies</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>);</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span> </div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>} <span class="comment">// namespace tttrlib</span></div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span> </div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="preprocessor">#endif </span><span class="comment">// TTTRLIB_GOPICHSZABO_H</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="namespacetttrlib.html#a21f3157affe9336065ca7d53ab56b8ab">  182</a></span>std::vector&lt;double&gt; <a class="code hl_function" href="namespacetttrlib.html#a21f3157affe9336065ca7d53ab56b8ab">emission_from_efficiencies</a>(</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; efficiencies</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>);</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span> </div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>} <span class="comment">// namespace tttrlib</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="preprocessor">#endif </span><span class="comment">// TTTRLIB_GOPICHSZABO_H</span></div>
 <div class="ttc" id="aclasstttrlib_1_1GopichSzabo_html"><div class="ttname"><a href="classtttrlib_1_1GopichSzabo.html">tttrlib::GopichSzabo</a></div><div class="ttdoc">Gopich-Szabo photon-by-photon likelihood engine.</div><div class="ttdef"><b>Definition</b> GopichSzabo.h:46</div></div>
 <div class="ttc" id="aclasstttrlib_1_1GopichSzabo_html_a50dfb09bf71bf26440934f5b1c1e9e3a"><div class="ttname"><a href="classtttrlib_1_1GopichSzabo.html#a50dfb09bf71bf26440934f5b1c1e9e3a">tttrlib::GopichSzabo::viterbi_flat</a></div><div class="ttdeci">void viterbi_flat(double *times, int n_times, int *colors, int n_colors_in, long long *offsets, int n_offsets, int **out, int *n_out) const</div><div class="ttdoc">viterbi over borrowed buffers, allocating the path with malloc.</div></div>
 <div class="ttc" id="aclasstttrlib_1_1GopichSzabo_html_a729854b08a7cd33705a23f43a16f3c6e"><div class="ttname"><a href="classtttrlib_1_1GopichSzabo.html#a729854b08a7cd33705a23f43a16f3c6e">tttrlib::GopichSzabo::set_scheme</a></div><div class="ttdeci">bool set_scheme(const std::vector&lt; double &gt; &amp;rate_matrix, const std::vector&lt; double &gt; &amp;emission, int n_states, int n_colors)</div></div>
 <div class="ttc" id="aclasstttrlib_1_1GopichSzabo_html_a7fb6cb4dee279e957c1240fe825226cd"><div class="ttname"><a href="classtttrlib_1_1GopichSzabo.html#a7fb6cb4dee279e957c1240fe825226cd">tttrlib::GopichSzabo::relaxation_times</a></div><div class="ttdeci">std::vector&lt; double &gt; relaxation_times() const</div><div class="ttdoc">Relaxation times: -1/Re(lambda) for non-zero eigenvalues.</div></div>
 <div class="ttc" id="aclasstttrlib_1_1GopichSzabo_html_a8278576494fa0fd52d416450562f87ba"><div class="ttname"><a href="classtttrlib_1_1GopichSzabo.html#a8278576494fa0fd52d416450562f87ba">tttrlib::GopichSzabo::log_likelihood</a></div><div class="ttdeci">double log_likelihood(const std::vector&lt; double &gt; &amp;times, const std::vector&lt; int32_t &gt; &amp;colors, const std::vector&lt; int64_t &gt; &amp;offsets) const</div><div class="ttdoc">Total log-likelihood of all bursts.</div></div>
 <div class="ttc" id="aclasstttrlib_1_1GopichSzabo_html_a9eb87cc3d92faef1aa3950d3bcb816e4"><div class="ttname"><a href="classtttrlib_1_1GopichSzabo.html#a9eb87cc3d92faef1aa3950d3bcb816e4">tttrlib::GopichSzabo::viterbi</a></div><div class="ttdeci">std::vector&lt; int32_t &gt; viterbi(const std::vector&lt; double &gt; &amp;times, const std::vector&lt; int32_t &gt; &amp;colors) const</div><div class="ttdoc">Viterbi decoding of a single burst.</div></div>
+<div class="ttc" id="aclasstttrlib_1_1GopichSzabo_html_aa1674e8a12430b2d49723cf91e6f9289"><div class="ttname"><a href="classtttrlib_1_1GopichSzabo.html#aa1674e8a12430b2d49723cf91e6f9289">tttrlib::GopichSzabo::n_states</a></div><div class="ttdeci">int n_states() const</div><div class="ttdoc">Gives the number of states of the kinetic scheme.</div><div class="ttdef"><b>Definition</b> GopichSzabo.h:142</div></div>
 <div class="ttc" id="aclasstttrlib_1_1GopichSzabo_html_aa390cd8f38ffbc1b3580c1ab2ad3594c"><div class="ttname"><a href="classtttrlib_1_1GopichSzabo.html#aa390cd8f38ffbc1b3580c1ab2ad3594c">tttrlib::GopichSzabo::log_likelihood_flat</a></div><div class="ttdeci">double log_likelihood_flat(double *times, int n_times, int *colors, int n_colors_in, long long *offsets, int n_offsets) const</div><div class="ttdoc">log_likelihood over borrowed buffers.</div></div>
+<div class="ttc" id="aclasstttrlib_1_1GopichSzabo_html_ac4634e98165f2c14adda0685a6fb7d37"><div class="ttname"><a href="classtttrlib_1_1GopichSzabo.html#ac4634e98165f2c14adda0685a6fb7d37">tttrlib::GopichSzabo::n_colors</a></div><div class="ttdeci">int n_colors() const</div><div class="ttdoc">Gives the number of colours (detection channels) of the kinetic scheme.</div><div class="ttdef"><b>Definition</b> GopichSzabo.h:145</div></div>
 <div class="ttc" id="aclasstttrlib_1_1GopichSzabo_html_ade7cb9ba444e8665b897eaba4ff083b2"><div class="ttname"><a href="classtttrlib_1_1GopichSzabo.html#ade7cb9ba444e8665b897eaba4ff083b2">tttrlib::GopichSzabo::viterbi</a></div><div class="ttdeci">std::vector&lt; int32_t &gt; viterbi(const std::vector&lt; double &gt; &amp;times, const std::vector&lt; int32_t &gt; &amp;colors, const std::vector&lt; int64_t &gt; &amp;offsets) const</div><div class="ttdoc">Viterbi decoding of many bursts, each decoded independently.</div></div>
+<div class="ttc" id="aclasstttrlib_1_1GopichSzabo_html_ae8dc020eb8b616eef1bbada86135c57f"><div class="ttname"><a href="classtttrlib_1_1GopichSzabo.html#ae8dc020eb8b616eef1bbada86135c57f">tttrlib::GopichSzabo::is_valid</a></div><div class="ttdeci">bool is_valid() const</div><div class="ttdoc">Tells whether the object holds a scheme that can score bursts.</div><div class="ttdef"><b>Definition</b> GopichSzabo.h:150</div></div>
 <div class="ttc" id="anamespacetttrlib_html"><div class="ttname"><a href="namespacetttrlib.html">tttrlib</a></div><div class="ttdoc">Continuous-time Markov kinetics, without a photon in sight.</div><div class="ttdef"><b>Definition</b> cli_progress.h:34</div></div>
 <div class="ttc" id="anamespacetttrlib_html_a21f3157affe9336065ca7d53ab56b8ab"><div class="ttname"><a href="namespacetttrlib.html#a21f3157affe9336065ca7d53ab56b8ab">tttrlib::emission_from_efficiencies</a></div><div class="ttdeci">std::vector&lt; double &gt; emission_from_efficiencies(const std::vector&lt; double &gt; &amp;efficiencies)</div></div>
 </div><!-- fragment --></div><!-- contents -->

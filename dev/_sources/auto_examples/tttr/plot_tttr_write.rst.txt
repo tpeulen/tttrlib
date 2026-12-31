@@ -53,11 +53,17 @@ different software.
     import pylab as plt
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 34-35
 
 Use TTTRLIB_DATA if set, otherwise fall back to repository layout
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-95
+.. GENERATED FROM PYTHON SOURCE LINES 35-98
 
 .. code-block:: Python
 
@@ -112,15 +118,34 @@ Use TTTRLIB_DATA if set, otherwise fall back to repository layout
     d3 = tttrlib.TTTR(fn_stripped)
     clsm_stripped = tttrlib.CLSMImage(d3, fill=True, channels=tttr.used_routing_channels)
 
-    # The image can be constructed
-    plt.imshow(clsm_stripped.intensity[0])
+    # The image of the first frame, and the photons per pixel before and after
+    fig, ax = plt.subplots(nrows=1, ncols=2, figsize=(9, 4))
+    ax[0].imshow(clsm_stripped.intensity[0])
+    ax[0].set_title("First frame of the new file")
+    ax[1].hist(clsm.intensity.flatten(), bins=20, range=(1, 21), alpha=0.5, label="original")
+    ax[1].hist(clsm_stripped.intensity.flatten(), bins=20, range=(1, 21), alpha=0.5, label="new file")
+    ax[1].set_xlabel("photons per pixel")
+    ax[1].set_ylabel("pixels")
+    ax[1].legend()
+    fig.tight_layout()
     plt.show()
 
-    # The selection worked.
-    plt.hist(clsm_stripped.intensity.flatten(), bins=20, range=(1, 20))
-    plt.hist(clsm.intensity.flatten(), bins=20, range=(1, 20))
-    plt.show()
 
+
+
+.. image-sg:: /auto_examples/tttr/images/sphx_glr_plot_tttr_write_001.png
+   :alt: First frame of the new file
+   :srcset: /auto_examples/tttr/images/sphx_glr_plot_tttr_write_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 12.270 seconds)
 
 
 .. _sphx_glr_download_auto_examples_tttr_plot_tttr_write.py:

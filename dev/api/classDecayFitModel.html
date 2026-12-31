@@ -104,8 +104,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a89537f996b92ca1b77e71f110c856ec1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optimise <code class="param">x</code> subject to <code class="param">constraints</code>.  <br /></td></tr>
 <tr class="memitem:a1aad8f74687d138c32cbf60c499dba28" id="r_a1aad8f74687d138c32cbf60c499dba28"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1aad8f74687d138c32cbf60c499dba28">supports_lnprob</a> () const</td></tr>
 <tr class="memitem:a8e7185bae6da8fd9101c38ccaa10d6ae" id="r_a8e7185bae6da8fd9101c38ccaa10d6ae"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e7185bae6da8fd9101c38ccaa10d6ae">supports_gradient</a> () const</td></tr>
+<tr class="memitem:a5dd61ac55e96f99679925f704d522960" id="r_a5dd61ac55e96f99679925f704d522960"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5dd61ac55e96f99679925f704d522960">log_likelihood</a> (double score, const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;problem) const</td></tr>
+<tr class="memdesc:a5dd61ac55e96f99679925f704d522960"><td class="mdescLeft">&#160;</td><td class="mdescRight">ln of the likelihood that belongs to <code class="param">score</code>.  <br /></td></tr>
+<tr class="memitem:ae51d25da4cf4f6861ceca667c7a4bb0b" id="r_ae51d25da4cf4f6861ceca667c7a4bb0b"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae51d25da4cf4f6861ceca667c7a4bb0b">log_likelihood_per_score</a> (const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;problem) const</td></tr>
+<tr class="memdesc:ae51d25da4cf4f6861ceca667c7a4bb0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Change of <span class="tt"><a class="el" href="#a5dd61ac55e96f99679925f704d522960" title="ln of the likelihood that belongs to score.">log_likelihood</a></span> when the score grows by one.  <br /></td></tr>
 <tr class="memitem:afd2463f1c03066d6bef529c4084e44b2" id="r_afd2463f1c03066d6bef529c4084e44b2"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd2463f1c03066d6bef529c4084e44b2">lnprob</a> (const double *x, const <a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a> &amp;constraints, <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;problem) const</td></tr>
-<tr class="memdesc:afd2463f1c03066d6bef529c4084e44b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log posterior at <code class="param">x</code> — log likelihood plus log prior.  <br /></td></tr>
+<tr class="memdesc:afd2463f1c03066d6bef529c4084e44b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log posterior at <code class="param">x:</code> log likelihood plus log prior, for a sampler.  <br /></td></tr>
 <tr class="memitem:a8ed4d6015916611d4e6be374d8c1b7a6" id="r_a8ed4d6015916611d4e6be374d8c1b7a6"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ed4d6015916611d4e6be374d8c1b7a6">gradient</a> (const double *, const <a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a> &amp;, <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;, double *) const</td></tr>
 <tr class="memdesc:a8ed4d6015916611d4e6be374d8c1b7a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gradient of the objective with respect to the free variables.  <br /></td></tr>
 </table>
@@ -271,8 +275,75 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Log posterior at <code class="param">x</code> — log likelihood plus log prior. </p>
-<p>Lets a sampler drive the model without leaving native code. The default derives it from the objective for models whose objective is a Poisson deviance, which is \(-2\ln L\) up to a constant. </p>
+<p>Log posterior at <code class="param">x:</code> log likelihood plus log prior, for a sampler. </p>
+<p>The log likelihood is the natural logarithm of the probability of all counts in the fitted channels, constants included, and not divided by the number of channels: \(\sum_i c_i \ln m_i - m_i - \ln c_i!\) for the counts \(c\) and the model curve \(m\). With the P+2S objective it is the probability of the sums P+2S, with a least squares objective \(-\chi^2/2\). The soft-BIFL term is part of it if it is on. The curvature at the maximum gives the errors of the parameters.</p>
+<dl class="section return"><dt>Returns</dt><dd>minus infinity where the prior or the model excludes <code class="param">x</code>. </dd></dl>
+
+</div>
+</div>
+<a id="a5dd61ac55e96f99679925f704d522960" name="a5dd61ac55e96f99679925f704d522960"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5dd61ac55e96f99679925f704d522960">&#9670;&#160;</a></span>log_likelihood()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double DecayFitModel::log_likelihood </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>score</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>problem</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>ln of the likelihood that belongs to <code class="param">score</code>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">score</td><td>what <span class="tt"><a class="el" href="#a01a340395c89a21e61aba8adbe16ebc0" title="Evaluate the model at x, filling problem.model.">evaluate</a></span> has just returned for <code class="param">problem</code>, whose <span class="tt">model</span> it filled.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>The default is for a model whose objective is \(-2\ln L\) or \(\chi^2\), as the plugin interface asks for. The built-in models return a score per channel, and each undoes that here. </p>
+
+</div>
+</div>
+<a id="ae51d25da4cf4f6861ceca667c7a4bb0b" name="ae51d25da4cf4f6861ceca667c7a4bb0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae51d25da4cf4f6861ceca667c7a4bb0b">&#9670;&#160;</a></span>log_likelihood_per_score()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double DecayFitModel::log_likelihood_per_score </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classDecayFitProblem.html">DecayFitProblem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>problem</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Change of <span class="tt"><a class="el" href="#a5dd61ac55e96f99679925f704d522960" title="ln of the likelihood that belongs to score.">log_likelihood</a></span> when the score grows by one. </p>
+<p>Minus 0.5 for a score that is \(-2\ln L\) or \(\chi^2\). A built-in model returns its score per channel, so one unit of it is worth more. <span class="tt"><a class="el" href="DecayFitModel_8h.html#a8b25ff98a5059b849552154919e69013" title="Fit many measurements together, with parameters shared between them.">fit_linked</a></span> weighs the priors against the scores of the rows with it. </p>
 
 </div>
 </div>
@@ -442,7 +513,7 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Whether <span class="tt"><a class="el" href="#afd2463f1c03066d6bef529c4084e44b2" title="Log posterior at x — log likelihood plus log prior.">lnprob</a></span> is implemented; advertised in the registry. </p>
+<p>Whether <span class="tt"><a class="el" href="#afd2463f1c03066d6bef529c4084e44b2" title="Log posterior at x: log likelihood plus log prior, for a sampler.">lnprob</a></span> is implemented; advertised in the registry. </p>
 
 </div>
 </div>

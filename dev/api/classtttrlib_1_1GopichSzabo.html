@@ -97,7 +97,7 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a729854b08a7cd33705a23f43a16f3c6e" id="r_a729854b08a7cd33705a23f43a16f3c6e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a729854b08a7cd33705a23f43a16f3c6e">set_scheme</a> (const std::vector&lt; double &gt; &amp;rate_matrix, const std::vector&lt; double &gt; &amp;emission, int n_states, int n_colors)</td></tr>
+<tr class="memitem:a729854b08a7cd33705a23f43a16f3c6e" id="r_a729854b08a7cd33705a23f43a16f3c6e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a729854b08a7cd33705a23f43a16f3c6e">set_scheme</a> (const std::vector&lt; double &gt; &amp;rate_matrix, const std::vector&lt; double &gt; &amp;emission, int <a class="el" href="#aa1674e8a12430b2d49723cf91e6f9289">n_states</a>, int <a class="el" href="#ac4634e98165f2c14adda0685a6fb7d37">n_colors</a>)</td></tr>
 <tr class="memitem:a8278576494fa0fd52d416450562f87ba" id="r_a8278576494fa0fd52d416450562f87ba"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8278576494fa0fd52d416450562f87ba">log_likelihood</a> (const std::vector&lt; double &gt; &amp;times, const std::vector&lt; int32_t &gt; &amp;colors, const std::vector&lt; int64_t &gt; &amp;offsets) const</td></tr>
 <tr class="memdesc:a8278576494fa0fd52d416450562f87ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total log-likelihood of all bursts.  <br /></td></tr>
 <tr class="memitem:a9eb87cc3d92faef1aa3950d3bcb816e4" id="r_a9eb87cc3d92faef1aa3950d3bcb816e4"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9eb87cc3d92faef1aa3950d3bcb816e4">viterbi</a> (const std::vector&lt; double &gt; &amp;times, const std::vector&lt; int32_t &gt; &amp;colors) const</td></tr>
@@ -109,12 +109,12 @@ double&#160;</td><td class="memItemRight" valign="bottom"><b>log_likelihood_flat
 <tr class="memdesc:aa390cd8f38ffbc1b3580c1ab2ad3594c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#a8278576494fa0fd52d416450562f87ba" title="Total log-likelihood of all bursts.">log_likelihood</a></span> over borrowed buffers. <br /></td></tr>
 <tr class="memitem:a50dfb09bf71bf26440934f5b1c1e9e3a" id="r_a50dfb09bf71bf26440934f5b1c1e9e3a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50dfb09bf71bf26440934f5b1c1e9e3a">viterbi_flat</a> (double *times, int n_times, int *colors, int n_colors_in, long long *offsets, int n_offsets, int **out, int *n_out) const</td></tr>
 <tr class="memdesc:a50dfb09bf71bf26440934f5b1c1e9e3a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#a9eb87cc3d92faef1aa3950d3bcb816e4" title="Viterbi decoding of a single burst.">viterbi</a></span> over borrowed buffers, allocating the path with malloc.  <br /></td></tr>
-<tr class="memitem:aa1674e8a12430b2d49723cf91e6f9289" id="r_aa1674e8a12430b2d49723cf91e6f9289"><td class="memItemLeft" align="right" valign="top"><a id="aa1674e8a12430b2d49723cf91e6f9289" name="aa1674e8a12430b2d49723cf91e6f9289"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_states</b> () const</td></tr>
-<tr class="memitem:ac4634e98165f2c14adda0685a6fb7d37" id="r_ac4634e98165f2c14adda0685a6fb7d37"><td class="memItemLeft" align="right" valign="top"><a id="ac4634e98165f2c14adda0685a6fb7d37" name="ac4634e98165f2c14adda0685a6fb7d37"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_colors</b> () const</td></tr>
-<tr class="memitem:ae8dc020eb8b616eef1bbada86135c57f" id="r_ae8dc020eb8b616eef1bbada86135c57f"><td class="memItemLeft" align="right" valign="top"><a id="ae8dc020eb8b616eef1bbada86135c57f" name="ae8dc020eb8b616eef1bbada86135c57f"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_valid</b> () const</td></tr>
+<tr class="memitem:aa1674e8a12430b2d49723cf91e6f9289" id="r_aa1674e8a12430b2d49723cf91e6f9289"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1674e8a12430b2d49723cf91e6f9289">n_states</a> () const</td></tr>
+<tr class="memdesc:aa1674e8a12430b2d49723cf91e6f9289"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the number of states of the kinetic scheme.  <br /></td></tr>
+<tr class="memitem:ac4634e98165f2c14adda0685a6fb7d37" id="r_ac4634e98165f2c14adda0685a6fb7d37"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac4634e98165f2c14adda0685a6fb7d37">n_colors</a> () const</td></tr>
+<tr class="memdesc:ac4634e98165f2c14adda0685a6fb7d37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the number of colours (detection channels) of the kinetic scheme.  <br /></td></tr>
+<tr class="memitem:ae8dc020eb8b616eef1bbada86135c57f" id="r_ae8dc020eb8b616eef1bbada86135c57f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae8dc020eb8b616eef1bbada86135c57f">is_valid</a> () const</td></tr>
+<tr class="memdesc:ae8dc020eb8b616eef1bbada86135c57f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the object holds a scheme that can score bursts.  <br /></td></tr>
 <tr class="memitem:a7fb6cb4dee279e957c1240fe825226cd" id="r_a7fb6cb4dee279e957c1240fe825226cd"><td class="memItemLeft" align="right" valign="top"><a id="a7fb6cb4dee279e957c1240fe825226cd" name="a7fb6cb4dee279e957c1240fe825226cd"></a>
 std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>relaxation_times</b> () const</td></tr>
 <tr class="memdesc:a7fb6cb4dee279e957c1240fe825226cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Relaxation times: -1/Re(lambda) for non-zero eigenvalues. <br /></td></tr>
@@ -123,6 +123,34 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
 <div class="textblock"><p>Gopich-Szabo photon-by-photon likelihood engine. </p>
 <p>Precompute the spectral decomposition of the rate matrix once, then score many bursts cheaply. The per-burst cost is O(n_photons * n_states^2). </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ae8dc020eb8b616eef1bbada86135c57f" name="ae8dc020eb8b616eef1bbada86135c57f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8dc020eb8b616eef1bbada86135c57f">&#9670;&#160;</a></span>is_valid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::GopichSzabo::is_valid </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells whether the object holds a scheme that can score bursts. </p>
+<dl class="section return"><dt>Returns</dt><dd>True after a <span class="tt"><a class="el" href="#a729854b08a7cd33705a23f43a16f3c6e">set_scheme</a></span> that returned True. False before the first call and after a call that could not diagonalise the rate matrix; <span class="tt"><a class="el" href="#a8278576494fa0fd52d416450562f87ba" title="Total log-likelihood of all bursts.">log_likelihood</a></span> then gives minus infinity </dd></dl>
+
+</div>
+</div>
 <a id="a8278576494fa0fd52d416450562f87ba" name="a8278576494fa0fd52d416450562f87ba"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8278576494fa0fd52d416450562f87ba">&#9670;&#160;</a></span>log_likelihood()</h2>
 
@@ -157,6 +185,62 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>summed log-likelihood, or -HUGE_VAL if any burst is impossible </dd></dl>
+
+</div>
+</div>
+<a id="ac4634e98165f2c14adda0685a6fb7d37" name="ac4634e98165f2c14adda0685a6fb7d37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4634e98165f2c14adda0685a6fb7d37">&#9670;&#160;</a></span>n_colors()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::GopichSzabo::n_colors </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the number of colours (detection channels) of the kinetic scheme. </p>
+<dl class="section return"><dt>Returns</dt><dd>the number given to the last <span class="tt"><a class="el" href="#a729854b08a7cd33705a23f43a16f3c6e">set_scheme</a></span>; 0 before the first call </dd></dl>
+
+</div>
+</div>
+<a id="aa1674e8a12430b2d49723cf91e6f9289" name="aa1674e8a12430b2d49723cf91e6f9289"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1674e8a12430b2d49723cf91e6f9289">&#9670;&#160;</a></span>n_states()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::GopichSzabo::n_states </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the number of states of the kinetic scheme. </p>
+<dl class="section return"><dt>Returns</dt><dd>the number given to the last <span class="tt"><a class="el" href="#a729854b08a7cd33705a23f43a16f3c6e">set_scheme</a></span>; 0 before the first call </dd></dl>
 
 </div>
 </div>

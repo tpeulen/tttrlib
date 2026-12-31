@@ -277,7 +277,7 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="el" href="classPda.html" title="Photon Distribution Analysis class for computing histograms.">Pda</a> owns _histogram_function and a <a class="el" href="classPdaCallback.html">PdaCallback</a> cannot be cloned, so a copy would double-free it. </p>
+<p><a class="el" href="classPda.html" title="Photon Distribution Analysis class for computing histograms.">Pda</a> owns _histogram_function and a <a class="el" href="classPdaCallback.html" title="The function that Pda.get_1dhistogram uses to turn the photon counts of two channels into the x value...">PdaCallback</a> cannot be cloned, so a copy would double-free it. </p>
 
 </div>
 </div>
@@ -419,7 +419,7 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
     <tr><td class="paramdir">[in]</td><td class="paramname">channels_2</td><td>Routing channel numbers used for the second channel in the S1S2 matrix. Photons with this channel number are counted and increment values in the S1S2 matrix. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">maximum_number_of_photons</td><td>Maximum number of photons in the computed S1S2 matrix. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">minimum_number_of_photons</td><td>Minimum number of photons in a time window and in the S1S2 matrix. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">minimum_time_window_length</td><td>Minimum length of a time window, in the same physical unit as the macro-time resolution reported by the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> header (milliseconds for the formats that record it in ms).</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">minimum_time_window_length</td><td>Minimum length of a time window (seconds: the unit of the macro time resolution of the <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> header).</td></tr>
   </table>
   </dd>
 </dl>
@@ -582,7 +582,7 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
 <p>This method calculates a 1D histogram based on the 2D counting array of the two channels.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">histogram_x</td><td><a class="el" href="classHistogram.html">Histogram</a> X-axis. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">histogram_x</td><td><a class="el" href="classHistogram.html" title="A histogram over one or more axes, counted from a table of values with one row per point.">Histogram</a> X-axis. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">n_histogram_x</td><td>Dimension of the X-axis. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">histogram_y</td><td>Array containing the computed histogram. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">n_histogram_y</td><td>Dimension of the histogram. </td></tr>
@@ -669,7 +669,7 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
 <p>The projection is a fixed linear map and the model is linear in the species amplitudes, so the full histogram is just <span class="tt">amplitudes @ rows</span>. For a fit that varies only the amplitudes &ndash; the usual species-fraction fit &ndash; that turns an O(hist2d_nmax^2) re-evaluation per iteration into an O(n_species * n_bins) dot product. Call this once, then reweight; recall it when <span class="tt">probabilities_ch1</span>, <span class="tt"><a class="el" href="#aa87c2674bbfcbd283ab32d3b77d5c847" title="Probability P(F) of having a certain amount of photons.">pF</a></span>, the background or the binning change.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">histogram_x</td><td><a class="el" href="classHistogram.html">Histogram</a> X-axis, <span class="tt">n_bins</span> long. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">histogram_x</td><td><a class="el" href="classHistogram.html" title="A histogram over one or more axes, counted from a table of values with one row per point.">Histogram</a> X-axis, <span class="tt">n_bins</span> long. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">n_histogram_x</td><td>Dimension of the X-axis. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">output</td><td>Row-major <span class="tt">(n_species, n_bins)</span> matrix of projections. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">n_output1</td><td>Number of species. </td></tr>

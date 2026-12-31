@@ -89,6 +89,11 @@ $(function() {
   <div class="headertitle"><div class="title">CorrelatorCurve Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>A correlation curve: the lag times, the correlation as counted and the normalized correlation.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="CorrelatorCurve_8h_source.html">CorrelatorCurve.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -96,8 +101,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:adcd68d6944ee3e84b4b67efc8cda3f9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the size of the correlation curve.  <br /></td></tr>
 <tr class="memitem:aebbfc4f8b8b51a22af097d6da9eb97f2" id="r_aebbfc4f8b8b51a22af097d6da9eb97f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebbfc4f8b8b51a22af097d6da9eb97f2">get_x_axis</a> (double **output, int *n_output)</td></tr>
 <tr class="memdesc:aebbfc4f8b8b51a22af097d6da9eb97f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the x-axis of the correlation.  <br /></td></tr>
-<tr class="memitem:a3d17bff1109d211566aa6e75a3962df4" id="r_a3d17bff1109d211566aa6e75a3962df4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d17bff1109d211566aa6e75a3962df4">set_x_axis</a> (std::vector&lt; long long unsigned int &gt; input)</td></tr>
-<tr class="memdesc:a3d17bff1109d211566aa6e75a3962df4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the x-axis to arbitrary bin values.  <br /></td></tr>
 <tr class="memitem:ab8c0379cbb08c15a48e80e3de657757c" id="r_ab8c0379cbb08c15a48e80e3de657757c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8c0379cbb08c15a48e80e3de657757c">set_n_bins</a> (int v)</td></tr>
 <tr class="memdesc:ab8c0379cbb08c15a48e80e3de657757c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the number of equally spaced correlation channels per block.  <br /></td></tr>
 <tr class="memitem:aad0ad2b55b1ff259c720f21d871c98fb" id="r_aad0ad2b55b1ff259c720f21d871c98fb"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad0ad2b55b1ff259c720f21d871c98fb">get_n_bins</a> ()</td></tr>
@@ -123,6 +126,8 @@ Protected Member Functions</h2></td></tr>
 <tr class="memdesc:a3099ba1ebd3994f699d0319621105aed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resizes the internal vectors to a specified size.  <br /></td></tr>
 <tr class="memitem:aac2ebd810da6cc1419e939723cb3fb67" id="r_aac2ebd810da6cc1419e939723cb3fb67"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac2ebd810da6cc1419e939723cb3fb67">clear</a> ()</td></tr>
 <tr class="memdesc:aac2ebd810da6cc1419e939723cb3fb67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the correlation values.  <br /></td></tr>
+<tr class="memitem:a3d17bff1109d211566aa6e75a3962df4" id="r_a3d17bff1109d211566aa6e75a3962df4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d17bff1109d211566aa6e75a3962df4">set_x_axis</a> (std::vector&lt; long long unsigned int &gt; input)</td></tr>
+<tr class="memdesc:a3d17bff1109d211566aa6e75a3962df4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the lag axis and empty the curve.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
@@ -141,7 +146,10 @@ Friends</h2></td></tr>
 <tr class="memitem:a558ca70349e4342192e7e64bff578e8b" id="r_a558ca70349e4342192e7e64bff578e8b"><td class="memItemLeft" align="right" valign="top"><a id="a558ca70349e4342192e7e64bff578e8b" name="a558ca70349e4342192e7e64bff578e8b"></a>
 class&#160;</td><td class="memItemRight" valign="bottom"><b>Correlator</b></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A correlation curve: the lag times, the correlation as counted and the normalized correlation. </p>
+<p>A <a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a> owns its curve and fills it. Get it with <a class="el" href="classCorrelator.html#ac5bb039ce2c515b1231e327d0ab7c084" title="Get the correlation curve.">Correlator.get_curve()</a>, which computes the correlation first when that is needed. <a class="el" href="#aebbfc4f8b8b51a22af097d6da9eb97f2" title="Get the x-axis of the correlation.">get_x_axis()</a> gives the lag times (clock ticks times settings.macro_time_duration; seconds for <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data), <a class="el" href="#a173054b37420897f8023c0ca3f2704b2" title="Get the non-normalized correlation values.">get_corr()</a> the correlation before normalization and <a class="el" href="#adfb6d2c8112fb5a26c6d93658692663e" title="Get the normalized correlation values.">get_corr_normalized()</a> the normalized correlation; all three are arrays of <a class="el" href="#adcd68d6944ee3e84b4b67efc8cda3f9e" title="Get the size of the correlation curve.">size()</a> values. In Python <span class="tt">curve.x</span> is <a class="el" href="#aebbfc4f8b8b51a22af097d6da9eb97f2" title="Get the x-axis of the correlation.">get_x_axis()</a> and <span class="tt">curve.y</span> is <a class="el" href="#adfb6d2c8112fb5a26c6d93658692663e" title="Get the normalized correlation values.">get_corr_normalized()</a>. A curve made by itself, <a class="el" href="classCorrelatorCurve.html" title="A correlation curve: the lag times, the correlation as counted and the normalized correlation.">CorrelatorCurve()</a>, has no lag times until set_n_bins or set_n_casc is called, and its correlation stays zero. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aac2ebd810da6cc1419e939723cb3fb67" name="aac2ebd810da6cc1419e939723cb3fb67"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aac2ebd810da6cc1419e939723cb3fb67">&#9670;&#160;</a></span>clear()</h2>
 
@@ -427,6 +435,9 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>Correlator</b></td><
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void CorrelatorCurve::set_x_axis </td>
@@ -435,13 +446,18 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>Correlator</b></td><
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>Set the x-axis to arbitrary bin values. </p>
-<p>Attention: Make sure that the correlation method supports arbitrary bin spacing.</p>
+<p>Replace the lag axis and empty the curve. </p>
+<p><a class="el" href="classCorrelator.html#a031842f6c2c219c75f9b90356b701e63" title="Use lags of your own.">Correlator::set_x_axis</a> is the way in: it checks the method and the lags and has the curve computed again.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">input</td><td>A vector of long long unsigned integers representing the desired bin values. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">input</td><td>Lags in clock ticks. </td></tr>
   </table>
   </dd>
 </dl>

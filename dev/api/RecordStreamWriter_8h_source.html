@@ -79,7 +79,7 @@ $(function() {
   <div class="headertitle"><div class="title">RecordStreamWriter.h</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// SPDX-License-Identifier: BSD-3-Clause</span></div>
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// SPDX-License-Identifier: MIT</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#ifndef TTTRLIB_RECORDSTREAMWRITER_H</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#define TTTRLIB_RECORDSTREAMWRITER_H</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
@@ -126,7 +126,7 @@ $(function() {
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>}  <span class="comment">// namespace tttrlib</span></div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="preprocessor">#endif  </span><span class="comment">// TTTRLIB_RECORDSTREAMWRITER_H</span></div>
-<div class="ttc" id="aclassTTTRHeader_html"><div class="ttname"><a href="classTTTRHeader.html">TTTRHeader</a></div><div class="ttdef"><b>Definition</b> TTTRHeader.h:44</div></div>
+<div class="ttc" id="aclassTTTRHeader_html"><div class="ttname"><a href="classTTTRHeader.html">TTTRHeader</a></div><div class="ttdoc">The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...</div><div class="ttdef"><b>Definition</b> TTTRHeader.h:54</div></div>
 <div class="ttc" id="aclasstttrlib_1_1io_1_1RecordStreamWriter_html_a1e333b7842e029482d4114c04aa951c4"><div class="ttname"><a href="classtttrlib_1_1io_1_1RecordStreamWriter.html#a1e333b7842e029482d4114c04aa951c4">tttrlib::io::RecordStreamWriter::open_target</a></div><div class="ttdeci">bool open_target(const std::string &amp;filename, TTTRHeader *header, const std::string &amp;name) override</div><div class="ttdoc">Open the file and write whatever must precede the events.</div></div>
 <div class="ttc" id="aclasstttrlib_1_1io_1_1RecordStreamWriter_html_a527c97ada18f7626986fd005712e40d0"><div class="ttname"><a href="classtttrlib_1_1io_1_1RecordStreamWriter.html#a527c97ada18f7626986fd005712e40d0">tttrlib::io::RecordStreamWriter::close_target</a></div><div class="ttdeci">bool close_target() override</div><div class="ttdoc">Finish the file: patch counts, flush, close.</div></div>
 <div class="ttc" id="aclasstttrlib_1_1io_1_1RecordStreamWriter_html_aada4f95bf53c620ab45028d3c62aac3c"><div class="ttname"><a href="classtttrlib_1_1io_1_1RecordStreamWriter.html#aada4f95bf53c620ab45028d3c62aac3c">tttrlib::io::RecordStreamWriter::write_chunk</a></div><div class="ttdeci">bool write_chunk(const std::uint64_t *macro_times, const std::uint16_t *micro_times, const std::int8_t *routing_channels, const std::int8_t *event_types, std::size_t n, bool durable) override</div><div class="ttdoc">Put n events on disk.</div></div>

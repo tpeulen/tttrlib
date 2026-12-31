@@ -79,11 +79,11 @@ $(function() {
   <div class="headertitle"><div class="title">DecayFit23.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="DecayFit23_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// SPDX-License-Identifier: BSD-3-Clause</span></div>
+<a href="DecayFit23_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// SPDX-License-Identifier: MIT</span></div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#ifndef TTTRLIB_DECAYFIT23_H</span></div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#define TTTRLIB_DECAYFIT23_H</span></div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">// Validation: A/B-TESTED 2026-08-17 -- objective vs a NumPy Poisson likelihood on an independent trapezoid/periodic</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">// Validation: A/B-TESTED 2026-08-17 -- objective vs a NumPy Poisson likelihood on an independent periodic</span></div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">//   convolution (1e-9 rel), optimum vs scipy Nelder-Mead on that likelihood (1e-5), r()/rs()</span></div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">//   outputs vs the closed formulas; known-answer 2.7 ns recovered. test/python/decayfit/test_ab_decay_reference.py.</span></div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">//   Register: okf/testing/algorithm-validation.md</span></div>
@@ -151,7 +151,7 @@ $(function() {
 <div class="ttc" id="aclassDecayFit23_html_a8ebb0c22820775258d342d094edf8f85"><div class="ttname"><a href="classDecayFit23.html#a8ebb0c22820775258d342d094edf8f85">DecayFit23::fit</a></div><div class="ttdeci">static double fit(double *x, short *fixed, DecayFitContext *p)</div><div class="ttdoc">Optimise x in place; returns 2I* at the optimum.</div></div>
 <div class="ttc" id="aclassDecayFit23_html_acc07c3d8c0fcaccce7c87548b693d399"><div class="ttname"><a href="classDecayFit23.html#acc07c3d8c0fcaccce7c87548b693d399">DecayFit23::correct_input</a></div><div class="ttdeci">static void correct_input(double *x, double *xm, double *corrections, int return_r)</div><div class="ttdoc">Map the user-facing parameters onto the model&#39;s internal ones.</div></div>
 <div class="ttc" id="aclassDecayFit23_html_ad574c0ebe2c0b81717fdd04bd51029fa"><div class="ttname"><a href="classDecayFit23.html#ad574c0ebe2c0b81717fdd04bd51029fa">DecayFit23::fit_tau_only_unpolarized_row</a></div><div class="ttdeci">static bool fit_tau_only_unpolarized_row(const double *data, int n_cols, const double *x0, int n_x0, const short *fixed, int n_fixed, double bifl_scatter, double p2s_flag, DecayFitContext *p, double *out, int n_out_cols, bool retain_model=true)</div><div class="ttdoc">Fast path for the unpolarized, tau-only case.</div></div>
-<div class="ttc" id="astructDecayFitContext_html"><div class="ttname"><a href="structDecayFitContext.html">DecayFitContext</a></div><div class="ttdoc">Borrowed pointers the MLE decay-model objective needs; owns nothing.</div><div class="ttdef"><b>Definition</b> DecayFitContext.h:39</div></div>
+<div class="ttc" id="astructDecayFitContext_html"><div class="ttname"><a href="structDecayFitContext.html">DecayFitContext</a></div><div class="ttdoc">Borrowed pointers the MLE decay-model objective needs; owns nothing.</div><div class="ttdef"><b>Definition</b> DecayFitContext.h:40</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

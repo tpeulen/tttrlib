@@ -43,6 +43,12 @@ Import required libraries
     import matplotlib.pyplot as plt
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 21-27
 
 Load data
@@ -61,6 +67,18 @@ from any working directory.
     from examples._example_data import get_data_path
     data = tttrlib.TTTR(str(get_data_path("bh/bh_spc132.spc")), "SPC-130")
     print(f"Total events: {len(data)}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Total events: 183657
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 34-37
@@ -88,6 +106,24 @@ First, let's look at the microtime distribution to understand the data
     print(f"Most common microtime: {np.argmax(n)} (count: {n.max()})")
 
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_microtime_selection_example_001.png
+   :alt: Microtime distribution
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_microtime_selection_example_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Microtime range: 461 - 3663
+    Most common microtime: 27 (count: 8290.0)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 52-56
 
 Define microtime ranges for selection
@@ -108,6 +144,22 @@ For example, select photons within specific time windows
     print("\nSelected microtime ranges:")
     for i, (min_mt, max_mt) in enumerate(microtime_ranges):
         print(f"  Range {i+1}: {min_mt} - {max_mt} channels")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Selected microtime ranges:
+      Range 1: 0 - 1000 channels
+      Range 2: 2000 - 3000 channels
+      Range 3: 3500 - 4095 channels
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 67-69
@@ -138,6 +190,19 @@ Select photons within microtime ranges
     print(f"\nSelected {len(selected_indices)} photons ({len(selected_indices)/len(data)*100:.2f}% of total)")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Selected 123383 photons (67.18% of total)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 88-91
 
 Create filtered TTTR object
@@ -150,6 +215,18 @@ Create a new TTTR object containing only the selected photons
 
     filtered_data = data.select(selected_indices)
     print(f"Filtered data contains {len(filtered_data)} events")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Filtered data contains 123383 events
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 95-98
@@ -182,6 +259,19 @@ Create BurstFilter with filtered data
     print(f"\nFound {len(bursts)} bursts in filtered data")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Found 223 bursts in filtered data
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 118-121
 
 Compare with full data analysis
@@ -197,6 +287,18 @@ For comparison, let's also analyze the full data
     burst_filter_full.set_background_parameters(10.0, 0.0)
     bursts_full = burst_filter_full.find_bursts()
     print(f"Found {len(bursts_full)} bursts in full data")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Found 414 bursts in full data
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 128-131
@@ -268,6 +370,34 @@ Compare burst properties between filtered and full data
         print(f"Size reduction: {len(bursts_full) - len(bursts)} bursts ({(1 - len(bursts)/len(bursts_full))*100:.1f}%)")
 
     print("\nMicrotime selection example completed successfully!")
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_microtime_selection_example_002.png
+   :alt: Burst Analysis Comparison: Full vs Filtered Data, Burst size distribution, Burst duration distribution, Filtered data: Burst size vs duration, Full data: Burst size vs duration
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_microtime_selection_example_002.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    === Burst Analysis Statistics ===
+    Full data: 414 bursts, avg size: 111.6 photons
+    Filtered data: 223 bursts, avg size: 68.4 photons
+    Size reduction: 191 bursts (46.1%)
+
+    Microtime selection example completed successfully!
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.857 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_microtime_selection_example.py:

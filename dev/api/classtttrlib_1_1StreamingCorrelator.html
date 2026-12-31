@@ -90,7 +90,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Live multi-tau correlator with the lag axis and the normalisation of the batch <a class="el" href="classCorrelator.html">Correlator</a>.  
+<p>Live multi-tau correlator with the lag axis and the normalisation of the batch <a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a>.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="StreamingCorrelator_8h_source.html">StreamingCorrelator.h</a>&gt;</code></p>
@@ -98,36 +98,32 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a45f64f33676ab2dd18f531303b314c9c" id="r_a45f64f33676ab2dd18f531303b314c9c"><td class="memItemLeft" align="right" valign="top"><a id="a45f64f33676ab2dd18f531303b314c9c" name="a45f64f33676ab2dd18f531303b314c9c"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>StreamingCorrelator</b> (int n_bins=16, int n_casc=25, double macro_time_resolution=1.0)</td></tr>
+&#160;</td><td class="memItemRight" valign="bottom"><b>StreamingCorrelator</b> (int <a class="el" href="#ab1216e6af568e9afeeb3432e7cf0dfb4">n_bins</a>=16, int <a class="el" href="#a28c00593d3bf0f08a8b311d89055db0c">n_casc</a>=25, double macro_time_resolution=1.0)</td></tr>
 <tr class="memitem:a46cc8e218f8d6a27e5ef320151bd7397" id="r_a46cc8e218f8d6a27e5ef320151bd7397"><td class="memItemLeft" align="right" valign="top"><a id="a46cc8e218f8d6a27e5ef320151bd7397" name="a46cc8e218f8d6a27e5ef320151bd7397"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>clear</b> ()</td></tr>
-<tr class="memitem:af46a8c388c4e400bbda7f4402dc5d409" id="r_af46a8c388c4e400bbda7f4402dc5d409"><td class="memItemLeft" align="right" valign="top"><a id="af46a8c388c4e400bbda7f4402dc5d409" name="af46a8c388c4e400bbda7f4402dc5d409"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_photon</b> (uint64_t macro_time, double weight=1.0)</td></tr>
-<tr class="memdesc:af46a8c388c4e400bbda7f4402dc5d409"><td class="mdescLeft">&#160;</td><td class="mdescRight">Feed one photon to both channels — the autocorrelation. <br /></td></tr>
-<tr class="memitem:a3a03b94f7b1981999e49cf97b2cf5aa3" id="r_a3a03b94f7b1981999e49cf97b2cf5aa3"><td class="memItemLeft" align="right" valign="top"><a id="a3a03b94f7b1981999e49cf97b2cf5aa3" name="a3a03b94f7b1981999e49cf97b2cf5aa3"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_photon</b> (uint64_t macro_time, double weight, int channel)</td></tr>
-<tr class="memdesc:a3a03b94f7b1981999e49cf97b2cf5aa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Feed one photon to a single channel. The lag runs 0 -&gt; 1. <br /></td></tr>
-<tr class="memitem:afe28c61c4dd9d5a41b5baf5193a5559b" id="r_afe28c61c4dd9d5a41b5baf5193a5559b"><td class="memItemLeft" align="right" valign="top"><a id="afe28c61c4dd9d5a41b5baf5193a5559b" name="afe28c61c4dd9d5a41b5baf5193a5559b"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_photons</b> (const uint64_t *macro_times, const double *weights, int n)</td></tr>
-<tr class="memitem:aa7b7d9903500bce010a2a375c7cd095c" id="r_aa7b7d9903500bce010a2a375c7cd095c"><td class="memItemLeft" align="right" valign="top"><a id="aa7b7d9903500bce010a2a375c7cd095c" name="aa7b7d9903500bce010a2a375c7cd095c"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_photons</b> (const uint64_t *macro_times, const double *weights, const int *channels, int n)</td></tr>
+<tr class="memitem:af46a8c388c4e400bbda7f4402dc5d409" id="r_af46a8c388c4e400bbda7f4402dc5d409"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af46a8c388c4e400bbda7f4402dc5d409">push_photon</a> (uint64_t macro_time, double weight=1.0)</td></tr>
+<tr class="memitem:a3a03b94f7b1981999e49cf97b2cf5aa3" id="r_a3a03b94f7b1981999e49cf97b2cf5aa3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a03b94f7b1981999e49cf97b2cf5aa3">push_photon</a> (uint64_t macro_time, double weight, int channel)</td></tr>
+<tr class="memitem:afe28c61c4dd9d5a41b5baf5193a5559b" id="r_afe28c61c4dd9d5a41b5baf5193a5559b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe28c61c4dd9d5a41b5baf5193a5559b">push_photons</a> (const uint64_t *macro_times, const double *weights, int n)</td></tr>
+<tr class="memdesc:afe28c61c4dd9d5a41b5baf5193a5559b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Feeds a chunk of photons to both channels: the autocorrelation.  <br /></td></tr>
+<tr class="memitem:aa7b7d9903500bce010a2a375c7cd095c" id="r_aa7b7d9903500bce010a2a375c7cd095c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7b7d9903500bce010a2a375c7cd095c">push_photons</a> (const uint64_t *macro_times, const double *weights, const int *channels, int n)</td></tr>
+<tr class="memdesc:aa7b7d9903500bce010a2a375c7cd095c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Feeds a chunk of photons, each to one of the two channels: the cross-correlation.  <br /></td></tr>
 <tr class="memitem:ab1df124af8cff7eaa7c310842a024108" id="r_ab1df124af8cff7eaa7c310842a024108"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1df124af8cff7eaa7c310842a024108">flush</a> ()</td></tr>
-<tr class="memitem:ad348abb7733b8be81560c0483c6f89ed" id="r_ad348abb7733b8be81560c0483c6f89ed"><td class="memItemLeft" align="right" valign="top"><a id="ad348abb7733b8be81560c0483c6f89ed" name="ad348abb7733b8be81560c0483c6f89ed"></a>
-size_t&#160;</td><td class="memItemRight" valign="bottom"><b>photon_count</b> () const</td></tr>
-<tr class="memitem:ab1216e6af568e9afeeb3432e7cf0dfb4" id="r_ab1216e6af568e9afeeb3432e7cf0dfb4"><td class="memItemLeft" align="right" valign="top"><a id="ab1216e6af568e9afeeb3432e7cf0dfb4" name="ab1216e6af568e9afeeb3432e7cf0dfb4"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_bins</b> () const</td></tr>
-<tr class="memitem:a28c00593d3bf0f08a8b311d89055db0c" id="r_a28c00593d3bf0f08a8b311d89055db0c"><td class="memItemLeft" align="right" valign="top"><a id="a28c00593d3bf0f08a8b311d89055db0c" name="a28c00593d3bf0f08a8b311d89055db0c"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_casc</b> () const</td></tr>
+<tr class="memitem:ad348abb7733b8be81560c0483c6f89ed" id="r_ad348abb7733b8be81560c0483c6f89ed"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad348abb7733b8be81560c0483c6f89ed">photon_count</a> () const</td></tr>
+<tr class="memdesc:ad348abb7733b8be81560c0483c6f89ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of photons pushed since the start or the last clear().  <br /></td></tr>
+<tr class="memitem:ab1216e6af568e9afeeb3432e7cf0dfb4" id="r_ab1216e6af568e9afeeb3432e7cf0dfb4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1216e6af568e9afeeb3432e7cf0dfb4">n_bins</a> () const</td></tr>
+<tr class="memdesc:ab1216e6af568e9afeeb3432e7cf0dfb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of lag times in each cascade, as given to the constructor.  <br /></td></tr>
+<tr class="memitem:a28c00593d3bf0f08a8b311d89055db0c" id="r_a28c00593d3bf0f08a8b311d89055db0c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28c00593d3bf0f08a8b311d89055db0c">n_casc</a> () const</td></tr>
+<tr class="memdesc:a28c00593d3bf0f08a8b311d89055db0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of cascades, as given to the constructor.  <br /></td></tr>
 <tr class="memitem:a697b48fb584e9466ce9eede8fc05bde5" id="r_a697b48fb584e9466ce9eede8fc05bde5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a697b48fb584e9466ce9eede8fc05bde5">n_corr</a> () const</td></tr>
-<tr class="memitem:aa7db5ff605d7acd5a59dde0134fc2ed2" id="r_aa7db5ff605d7acd5a59dde0134fc2ed2"><td class="memItemLeft" align="right" valign="top"><a id="aa7db5ff605d7acd5a59dde0134fc2ed2" name="aa7db5ff605d7acd5a59dde0134fc2ed2"></a>
-std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_x_axis</b> () const</td></tr>
+<tr class="memitem:aa7db5ff605d7acd5a59dde0134fc2ed2" id="r_aa7db5ff605d7acd5a59dde0134fc2ed2"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7db5ff605d7acd5a59dde0134fc2ed2">get_x_axis</a> () const</td></tr>
+<tr class="memdesc:aa7db5ff605d7acd5a59dde0134fc2ed2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lag times of the correlation curve, the axis of the batch <a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a>.  <br /></td></tr>
 <tr class="memitem:a48dcdc20c08ce3cc7d13002afd30046d" id="r_a48dcdc20c08ce3cc7d13002afd30046d"><td class="memItemLeft" align="right" valign="top"><a id="a48dcdc20c08ce3cc7d13002afd30046d" name="a48dcdc20c08ce3cc7d13002afd30046d"></a>
 std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_correlation</b> () const</td></tr>
 <tr class="memdesc:a48dcdc20c08ce3cc7d13002afd30046d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unnormalised pair sums, one per lag on the axis above. <br /></td></tr>
 <tr class="memitem:a993088f7540d0c906252c66db67afa9e" id="r_a993088f7540d0c906252c66db67afa9e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a993088f7540d0c906252c66db67afa9e">get_correlation_normalized</a> () const</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Live multi-tau correlator with the lag axis and the normalisation of the batch <a class="el" href="classCorrelator.html">Correlator</a>. </p>
+<div class="textblock"><p>Live multi-tau correlator with the lag axis and the normalisation of the batch <a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a>. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="ab1df124af8cff7eaa7c310842a024108" name="ab1df124af8cff7eaa7c310842a024108"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab1df124af8cff7eaa7c310842a024108">&#9670;&#160;</a></span>flush()</h2>
@@ -181,6 +177,90 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
 
 </div>
 </div>
+<a id="aa7db5ff605d7acd5a59dde0134fc2ed2" name="aa7db5ff605d7acd5a59dde0134fc2ed2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7db5ff605d7acd5a59dde0134fc2ed2">&#9670;&#160;</a></span>get_x_axis()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; double &gt; tttrlib::StreamingCorrelator::get_x_axis </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lag times of the correlation curve, the axis of the batch <a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a>. </p>
+<p>In the first cascade the lags are 1, 2, ... <a class="el" href="#ab1216e6af568e9afeeb3432e7cf0dfb4" title="Number of lag times in each cascade, as given to the constructor.">n_bins()</a> clock ticks; from cascade to cascade the step doubles. Element 0 is the lag 0, where the correlation is always 0. In Python the property x_axis gives the same values as a numpy array. </p><dl class="section return"><dt>Returns</dt><dd><a class="el" href="#a28c00593d3bf0f08a8b311d89055db0c" title="Number of cascades, as given to the constructor.">n_casc()</a> x <a class="el" href="#ab1216e6af568e9afeeb3432e7cf0dfb4" title="Number of lag times in each cascade, as given to the constructor.">n_bins()</a> + 1 lag times: the lag in clock ticks x the macro time resolution of the constructor (seconds when the resolution was given in seconds per tick; clock ticks for the default 1.0) </dd></dl>
+
+</div>
+</div>
+<a id="ab1216e6af568e9afeeb3432e7cf0dfb4" name="ab1216e6af568e9afeeb3432e7cf0dfb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1216e6af568e9afeeb3432e7cf0dfb4">&#9670;&#160;</a></span>n_bins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::StreamingCorrelator::n_bins </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of lag times in each cascade, as given to the constructor. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of lag times; default 16 </dd></dl>
+
+</div>
+</div>
+<a id="a28c00593d3bf0f08a8b311d89055db0c" name="a28c00593d3bf0f08a8b311d89055db0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28c00593d3bf0f08a8b311d89055db0c">&#9670;&#160;</a></span>n_casc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::StreamingCorrelator::n_casc </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of cascades, as given to the constructor. </p>
+<p>The lag times of a cascade are twice as far apart as those of the cascade before. </p><dl class="section return"><dt>Returns</dt><dd>number of cascades; default 25 </dd></dl>
+
+</div>
+</div>
 <a id="a697b48fb584e9466ce9eede8fc05bde5" name="a697b48fb584e9466ce9eede8fc05bde5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a697b48fb584e9466ce9eede8fc05bde5">&#9670;&#160;</a></span>n_corr()</h2>
 
@@ -204,6 +284,193 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
 </table>
 </div><div class="memdoc">
 <p>Number of correlation channels: n_casc * n_bins + 1, as in the batch correlator (index 0 is lag zero and is never filled). </p>
+
+</div>
+</div>
+<a id="ad348abb7733b8be81560c0483c6f89ed" name="ad348abb7733b8be81560c0483c6f89ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad348abb7733b8be81560c0483c6f89ed">&#9670;&#160;</a></span>photon_count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t tttrlib::StreamingCorrelator::photon_count </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of photons pushed since the start or the last clear(). </p>
+<p>A photon counts once, whether it went to one channel or to both. </p><dl class="section return"><dt>Returns</dt><dd>number of photons </dd></dl>
+
+</div>
+</div>
+<a id="a3a03b94f7b1981999e49cf97b2cf5aa3" name="a3a03b94f7b1981999e49cf97b2cf5aa3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a03b94f7b1981999e49cf97b2cf5aa3">&#9670;&#160;</a></span>push_photon() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingCorrelator::push_photon </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>macro_time</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>weight</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>channel</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Feed one photon to a single channel. The lag runs 0 -&gt; 1. A photon older than the one before, on either channel, raises an error and is not counted. </p>
+
+</div>
+</div>
+<a id="af46a8c388c4e400bbda7f4402dc5d409" name="af46a8c388c4e400bbda7f4402dc5d409"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af46a8c388c4e400bbda7f4402dc5d409">&#9670;&#160;</a></span>push_photon() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingCorrelator::push_photon </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>macro_time</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>weight</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Feed one photon to both channels — the autocorrelation. A photon older than the one before raises an error (std::invalid_argument) and is not counted: its bin is closed. </p>
+
+</div>
+</div>
+<a id="aa7b7d9903500bce010a2a375c7cd095c" name="aa7b7d9903500bce010a2a375c7cd095c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7b7d9903500bce010a2a375c7cd095c">&#9670;&#160;</a></span>push_photons() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingCorrelator::push_photons </td>
+          <td>(</td>
+          <td class="paramtype">const uint64_t *</td>          <td class="paramname"><span class="paramname"><em>macro_times</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double *</td>          <td class="paramname"><span class="paramname"><em>weights</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *</td>          <td class="paramname"><span class="paramname"><em>channels</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Feeds a chunk of photons, each to one of the two channels: the cross-correlation. </p>
+<p>The lag runs from channel 0 to channel 1. This is the C++ entry for a chunk; from Python use push_np or push_arrays with the channels. The macro times must not decrease, over both channels: otherwise an error is raised and no photon of the chunk is added. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">macro_times</td><td>macro times of the photons (clock ticks) </td></tr>
+    <tr><td class="paramname">weights</td><td>weight of every photon; a null pointer means 1 for every photon </td></tr>
+    <tr><td class="paramname">channels</td><td>channel of every photon: 0 is the first channel, every other value the second; a null pointer puts every photon in channel 0 </td></tr>
+    <tr><td class="paramname">n</td><td>number of photons </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afe28c61c4dd9d5a41b5baf5193a5559b" name="afe28c61c4dd9d5a41b5baf5193a5559b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe28c61c4dd9d5a41b5baf5193a5559b">&#9670;&#160;</a></span>push_photons() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingCorrelator::push_photons </td>
+          <td>(</td>
+          <td class="paramtype">const uint64_t *</td>          <td class="paramname"><span class="paramname"><em>macro_times</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double *</td>          <td class="paramname"><span class="paramname"><em>weights</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Feeds a chunk of photons to both channels: the autocorrelation. </p>
+<p>This is the C++ entry for a chunk. From Python use push_np (any array-like) or push_arrays (numpy arrays); both hand the whole chunk over in one call. When a macro time is smaller than the one before it, an error is raised and no photon of the chunk is added. After <a class="el" href="#ab1df124af8cff7eaa7c310842a024108">flush()</a> a push raises an error until clear(). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">macro_times</td><td>macro times of the photons (clock ticks); they must not decrease </td></tr>
+    <tr><td class="paramname">weights</td><td>weight of every photon; a null pointer means 1 for every photon </td></tr>
+    <tr><td class="paramname">n</td><td>number of photons </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

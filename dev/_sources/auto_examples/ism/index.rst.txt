@@ -107,23 +107,6 @@ structure is known. Guide: :doc:`/superres-guide`.
     </div>
 
 
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="This script loads a PTU file via tttrlib, constructs a CLSMImage with split_by_channel=True (so that detector elements are exposed as frames), and performs Adaptive Pixel Reassignment (APR) and optionally Focus-ISM background rejection using tttrlib.CLSMSuperRes. No BrightEyes dependencies.">
-
-.. only:: html
-
-  .. image:: /auto_examples/ism/images/thumb/sphx_glr_ism_reconstruction_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/ism/ism_reconstruction`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">ISM reconstruction of a PTU file</div>
-    </div>
-
-
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -139,5 +122,4 @@ structure is known. Guide: :doc:`/superres-guide`.
    /auto_examples/ism/plot_sofism_simulation
    /auto_examples/ism/plot_ism_esrrf_comparison
    /auto_examples/ism/plot_line_pattern_ism_simulation
-   /auto_examples/ism/ism_reconstruction
 

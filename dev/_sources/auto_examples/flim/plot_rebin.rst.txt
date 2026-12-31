@@ -38,6 +38,12 @@ Image rebinning
          if (p / "tttr-data").is_dir()), "."))
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 20-21
 
 Read data of the CLSM image
@@ -78,6 +84,34 @@ Read data of the CLSM image
     axs[0].imshow(img_original)
     axs[1].imshow(img_transformed_cropped)
     plt.show()
+
+
+
+.. rst-class:: sphx-glr-horizontal
+
+
+    *
+
+      .. image-sg:: /auto_examples/flim/images/sphx_glr_plot_rebin_001.png
+         :alt: plot rebin
+         :srcset: /auto_examples/flim/images/sphx_glr_plot_rebin_001.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /auto_examples/flim/images/sphx_glr_plot_rebin_002.png
+         :alt: plot rebin
+         :srcset: /auto_examples/flim/images/sphx_glr_plot_rebin_002.png
+         :class: sphx-glr-multi-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 1.024 seconds)
 
 
 .. _sphx_glr_download_auto_examples_flim_plot_rebin.py:

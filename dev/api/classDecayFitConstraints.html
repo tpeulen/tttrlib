@@ -98,18 +98,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a160f67b7589d2c6f68d7dcb575e171fa" id="r_a160f67b7589d2c6f68d7dcb575e171fa"><td class="memItemLeft" align="right" valign="top"><a id="a160f67b7589d2c6f68d7dcb575e171fa" name="a160f67b7589d2c6f68d7dcb575e171fa"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>DecayFitConstraints</b> (std::vector&lt; int &gt; link_)</td></tr>
 <tr class="memitem:ad78466eefb6fc733a35786838c0fada7" id="r_ad78466eefb6fc733a35786838c0fada7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad78466eefb6fc733a35786838c0fada7">code</a> (int i) const</td></tr>
-<tr class="memitem:ae4909603fd2b86ecbda856fa4a13184e" id="r_ae4909603fd2b86ecbda856fa4a13184e"><td class="memItemLeft" align="right" valign="top"><a id="ae4909603fd2b86ecbda856fa4a13184e" name="ae4909603fd2b86ecbda856fa4a13184e"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_fixed</b> (int i) const</td></tr>
+<tr class="memitem:ae4909603fd2b86ecbda856fa4a13184e" id="r_ae4909603fd2b86ecbda856fa4a13184e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4909603fd2b86ecbda856fa4a13184e">is_fixed</a> (int i) const</td></tr>
+<tr class="memdesc:ae4909603fd2b86ecbda856fa4a13184e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether a parameter is held at its start value in a fit.  <br /></td></tr>
 <tr class="memitem:a647929ec4091b459c333f67545a52be0" id="r_a647929ec4091b459c333f67545a52be0"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classDecayFitPrior.html">DecayFitPrior</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a647929ec4091b459c333f67545a52be0">prior</a> (int i) const</td></tr>
-<tr class="memitem:a992fbaf6cab205c7714f3cf35c221e6b" id="r_a992fbaf6cab205c7714f3cf35c221e6b"><td class="memItemLeft" align="right" valign="top"><a id="a992fbaf6cab205c7714f3cf35c221e6b" name="a992fbaf6cab205c7714f3cf35c221e6b"></a>
-json&#160;</td><td class="memItemRight" valign="bottom"><b>to_json</b> () const</td></tr>
+<tr class="memitem:a992fbaf6cab205c7714f3cf35c221e6b" id="r_a992fbaf6cab205c7714f3cf35c221e6b"><td class="memItemLeft" align="right" valign="top">json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a992fbaf6cab205c7714f3cf35c221e6b">to_json</a> () const</td></tr>
+<tr class="memdesc:a992fbaf6cab205c7714f3cf35c221e6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the constraints as a JSON object: the link vector and the priors.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a67e64ce8de2585ee4c6b6ab282bf53e4" id="r_a67e64ce8de2585ee4c6b6ab282bf53e4"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67e64ce8de2585ee4c6b6ab282bf53e4">all_free</a> (int n)</td></tr>
 <tr class="memitem:a9698a5fb889e576b09e8afea4b821de1" id="r_a9698a5fb889e576b09e8afea4b821de1"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9698a5fb889e576b09e8afea4b821de1">from_fixed_mask</a> (const short *fixed, int n)</td></tr>
-<tr class="memitem:aa95a2a4ac63219a1b756c39f1732b1ad" id="r_aa95a2a4ac63219a1b756c39f1732b1ad"><td class="memItemLeft" align="right" valign="top"><a id="aa95a2a4ac63219a1b756c39f1732b1ad" name="aa95a2a4ac63219a1b756c39f1732b1ad"></a>
-static <a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a>&#160;</td><td class="memItemRight" valign="bottom"><b>from_json</b> (const json &amp;j)</td></tr>
+<tr class="memitem:aa95a2a4ac63219a1b756c39f1732b1ad" id="r_aa95a2a4ac63219a1b756c39f1732b1ad"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa95a2a4ac63219a1b756c39f1732b1ad">from_json</a> (const json &amp;j)</td></tr>
+<tr class="memdesc:aa95a2a4ac63219a1b756c39f1732b1ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes constraints from a JSON object as <span class="tt"><a class="el" href="#a992fbaf6cab205c7714f3cf35c221e6b" title="Gives the constraints as a JSON object: the link vector and the priors.">to_json</a></span> gives it.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -210,6 +210,74 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="aa95a2a4ac63219a1b756c39f1732b1ad" name="aa95a2a4ac63219a1b756c39f1732b1ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa95a2a4ac63219a1b756c39f1732b1ad">&#9670;&#160;</a></span>from_json()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classDecayFitConstraints.html">DecayFitConstraints</a> DecayFitConstraints::from_json </td>
+          <td>(</td>
+          <td class="paramtype">const json &amp;</td>          <td class="paramname"><span class="paramname"><em>j</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Makes constraints from a JSON object as <span class="tt"><a class="el" href="#a992fbaf6cab205c7714f3cf35c221e6b" title="Gives the constraints as a JSON object: the link vector and the priors.">to_json</a></span> gives it. </p>
+<p>A missing key "link" leaves all parameters free, a missing key "priors" leaves them without priors. In Python the argument is the handle that <span class="tt"><a class="el" href="#a992fbaf6cab205c7714f3cf35c221e6b" title="Gives the constraints as a JSON object: the link vector and the priors.">to_json</a></span> returns; for JSON text use <span class="tt">set_json(text)</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td>JSON object with the keys "link" and "priors" </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the constraints </dd></dl>
+
+</div>
+</div>
+<a id="ae4909603fd2b86ecbda856fa4a13184e" name="ae4909603fd2b86ecbda856fa4a13184e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4909603fd2b86ecbda856fa4a13184e">&#9670;&#160;</a></span>is_fixed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool DecayFitConstraints::is_fixed </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells whether a parameter is held at its start value in a fit. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>number of the parameter in the parameter vector, counted from 0 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if <span class="tt"><a class="el" href="#a6dedbd650313b1acb3b02d0350ef3d3c">link</a>[i]</span> is negative. False for a free (0) or linked (above 0) parameter, for an empty <span class="tt"><a class="el" href="#a6dedbd650313b1acb3b02d0350ef3d3c">link</a></span> and for an i outside <span class="tt"><a class="el" href="#a6dedbd650313b1acb3b02d0350ef3d3c">link</a></span> </dd></dl>
+
+</div>
+</div>
 <a id="a647929ec4091b459c333f67545a52be0" name="a647929ec4091b459c333f67545a52be0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a647929ec4091b459c333f67545a52be0">&#9670;&#160;</a></span>prior()</h2>
 
@@ -233,6 +301,26 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p>Prior on slot <code class="param">i</code>, or null. </p>
+
+</div>
+</div>
+<a id="a992fbaf6cab205c7714f3cf35c221e6b" name="a992fbaf6cab205c7714f3cf35c221e6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a992fbaf6cab205c7714f3cf35c221e6b">&#9670;&#160;</a></span>to_json()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">json DecayFitConstraints::to_json </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gives the constraints as a JSON object: the link vector and the priors. </p>
+<p>The object has the keys "link" (one integer per parameter) and "priors" (one entry per parameter with a prior slot: the state of the prior, or null). In Python the result is a handle that only <span class="tt"><a class="el" href="#aa95a2a4ac63219a1b756c39f1732b1ad" title="Makes constraints from a JSON object as to_json gives it.">from_json</a></span> takes; <span class="tt">get_json()</span> gives the same content as text. </p><dl class="section return"><dt>Returns</dt><dd>the JSON object </dd></dl>
 
 </div>
 </div>

@@ -98,14 +98,14 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:ae40ce75749b3e5a61ee95b2a4afe5225" id="r_ae40ce75749b3e5a61ee95b2a4afe5225"><td class="memItemLeft" align="right" valign="top"><a id="ae40ce75749b3e5a61ee95b2a4afe5225" name="ae40ce75749b3e5a61ee95b2a4afe5225"></a>
-long long&#160;</td><td class="memItemRight" valign="bottom"><b>n_bursts</b> () const</td></tr>
-<tr class="memitem:a40cc9ed1ee4127c8d8988b7651665514" id="r_a40cc9ed1ee4127c8d8988b7651665514"><td class="memItemLeft" align="right" valign="top"><a id="a40cc9ed1ee4127c8d8988b7651665514" name="a40cc9ed1ee4127c8d8988b7651665514"></a>
-std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>column_names</b> () const</td></tr>
-<tr class="memitem:acd7d4a641bb858ffdb2f53981ff67eed" id="r_acd7d4a641bb858ffdb2f53981ff67eed"><td class="memItemLeft" align="right" valign="top"><a id="acd7d4a641bb858ffdb2f53981ff67eed" name="acd7d4a641bb858ffdb2f53981ff67eed"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_column</b> (const std::string &amp;name) const</td></tr>
-<tr class="memitem:a652f5344de30df38b6ee14e4cc77ea45" id="r_a652f5344de30df38b6ee14e4cc77ea45"><td class="memItemLeft" align="right" valign="top"><a id="a652f5344de30df38b6ee14e4cc77ea45" name="a652f5344de30df38b6ee14e4cc77ea45"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_index_column</b> (const std::string &amp;name) const</td></tr>
+<tr class="memitem:ae40ce75749b3e5a61ee95b2a4afe5225" id="r_ae40ce75749b3e5a61ee95b2a4afe5225"><td class="memItemLeft" align="right" valign="top">long long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae40ce75749b3e5a61ee95b2a4afe5225">n_bursts</a> () const</td></tr>
+<tr class="memdesc:ae40ce75749b3e5a61ee95b2a4afe5225"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the number of bursts of the fit (in Python also <span class="tt">len(result)</span>).  <br /></td></tr>
+<tr class="memitem:a40cc9ed1ee4127c8d8988b7651665514" id="r_a40cc9ed1ee4127c8d8988b7651665514"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40cc9ed1ee4127c8d8988b7651665514">column_names</a> () const</td></tr>
+<tr class="memdesc:a40cc9ed1ee4127c8d8988b7651665514"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the names of all columns of the result.  <br /></td></tr>
+<tr class="memitem:acd7d4a641bb858ffdb2f53981ff67eed" id="r_acd7d4a641bb858ffdb2f53981ff67eed"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd7d4a641bb858ffdb2f53981ff67eed">has_column</a> (const std::string &amp;name) const</td></tr>
+<tr class="memdesc:acd7d4a641bb858ffdb2f53981ff67eed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the result has a float column of this name.  <br /></td></tr>
+<tr class="memitem:a652f5344de30df38b6ee14e4cc77ea45" id="r_a652f5344de30df38b6ee14e4cc77ea45"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a652f5344de30df38b6ee14e4cc77ea45">has_index_column</a> (const std::string &amp;name) const</td></tr>
+<tr class="memdesc:a652f5344de30df38b6ee14e4cc77ea45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the result has an integer column of this name.  <br /></td></tr>
 <tr class="memitem:aef1203a1d946a5e101a77ffe08f15c10" id="r_aef1203a1d946a5e101a77ffe08f15c10"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef1203a1d946a5e101a77ffe08f15c10">column</a> (const std::string &amp;name, double **view, int *n)</td></tr>
 <tr class="memitem:ac3be50664edc6242eec2061b151c5499" id="r_ac3be50664edc6242eec2061b151c5499"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3be50664edc6242eec2061b151c5499">index_column</a> (const std::string &amp;name, long long **view, int *n)</td></tr>
 <tr class="memitem:a3c0bdbd024ea0bace04e41fe171491c8" id="r_a3c0bdbd024ea0bace04e41fe171491c8"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c0bdbd024ea0bace04e41fe171491c8">stats_json</a> () const</td></tr>
@@ -126,7 +126,7 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>stats_json_</b
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Per-burst results of a <span class="tt"><a class="el" href="classtttrlib_1_1PhotonMLE.html" title="Photon-by-photon micro-time maximum-likelihood fit of bursts (lifetime, rotation, background fraction...">PhotonMLE</a></span> batch, one column per quantity. </p>
 <p>Float columns (<span class="tt"><a class="el" href="#aef1203a1d946a5e101a77ffe08f15c10">column</a></span>): <span class="tt">tau</span>, <span class="tt">rho</span>, <span class="tt">gamma</span>, <span class="tt">r0</span>, <span class="tt">sigma</span> (the fitted or held parameters, ns and fractions), <span class="tt">r</span> (the model's steady-state anisotropy <span class="tt">r0 / (1 + tau / rho)</span>), <span class="tt">r_scatter</span> (the anisotropy of the photon counts corrected for the fitted background, <a class="el" href="classDecayFit23.html">DecayFit23</a>'s <span class="tt">r_scatter</span>), <span class="tt">r_experimental</span> (of the raw counts), <span class="tt">log_likelihood</span> (exact model at the solution), <span class="tt">log_likelihood_table</span> (the table's at the same parameters), <span class="tt">two_istar</span> (<a class="el" href="classDecayFit23.html">DecayFit23</a>'s 2I* from the photons grouped per bin), <span class="tt">tau_start</span>. When the duration likelihood is enabled, <span class="tt">duration_nll</span> is its nonnegative count contribution relative to its own optimum, and <span class="tt">log_likelihood_joint</span> is photon log likelihood minus that contribution. Both columns are NaN when the duration likelihood is disabled.</p>
-<p>Integer columns (<span class="tt"><a class="el" href="#ac3be50664edc6242eec2061b151c5499">index_column</a></span>): <span class="tt">n_vv</span>, <span class="tt">n_vh</span> (photons scored per polarisation; unlabelled photons of a one-channel detector count as VV), <span class="tt">n_photons</span>, <span class="tt">iterations</span>, <span class="tt">converged</span> (1/0), <span class="tt">reason</span> (0 fitted; 1 under the photon floor, not fitted, every float NaN; 2 not converged; 3 not finite; 4 tau at or below half a bin; 5 tau longer than the window; 6 gamma at its bound — the codes of the fused pipeline's fits).</p>
+<p>Integer columns (<span class="tt"><a class="el" href="#ac3be50664edc6242eec2061b151c5499">index_column</a></span>): <span class="tt">n_vv</span>, <span class="tt">n_vh</span> (photons scored per polarisation; unlabelled photons of a one-channel detector count as VV), <span class="tt">n_photons</span>, <span class="tt">iterations</span>, <span class="tt">converged</span> (1/0), <span class="tt">reason</span> (0 fitted; 1 under the photon floor, not fitted, every float NaN; 2 not converged; 3 not finite, or no lifetime: the fit went to one that sends no light into the window, which has its pulse outside, and tau is NaN; 4 tau at or below half a bin; 5 tau longer than the window; 6 gamma at its bound — the codes of the fused pipeline's fits).</p>
 <p>The buffers do not move after the call that filled them returns, so a view stays valid for the lifetime of this object. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aef1203a1d946a5e101a77ffe08f15c10" name="aef1203a1d946a5e101a77ffe08f15c10"></a>
@@ -156,6 +156,78 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>stats_json_</b
 
 </div>
 </div>
+<a id="a40cc9ed1ee4127c8d8988b7651665514" name="a40cc9ed1ee4127c8d8988b7651665514"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40cc9ed1ee4127c8d8988b7651665514">&#9670;&#160;</a></span>column_names()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; tttrlib::PhotonMLEResult::column_names </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gives the names of all columns of the result. </p>
+<dl class="section return"><dt>Returns</dt><dd>the names of the float columns in alphabetical order, then the names of the integer columns in alphabetical order; in Python a tuple of str. <span class="tt">column_view(name)</span> gives the values of one column </dd></dl>
+
+</div>
+</div>
+<a id="acd7d4a641bb858ffdb2f53981ff67eed" name="acd7d4a641bb858ffdb2f53981ff67eed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd7d4a641bb858ffdb2f53981ff67eed">&#9670;&#160;</a></span>has_column()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::PhotonMLEResult::has_column </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tells whether the result has a float column of this name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>name of the column, for example "tau" </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True for a float column; False for an integer column and for an unknown name </dd></dl>
+
+</div>
+</div>
+<a id="a652f5344de30df38b6ee14e4cc77ea45" name="a652f5344de30df38b6ee14e4cc77ea45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a652f5344de30df38b6ee14e4cc77ea45">&#9670;&#160;</a></span>has_index_column()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::PhotonMLEResult::has_index_column </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tells whether the result has an integer column of this name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>name of the column, for example "n_photons" </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True for an integer column; False for a float column and for an unknown name </dd></dl>
+
+</div>
+</div>
 <a id="ac3be50664edc6242eec2061b151c5499" name="ac3be50664edc6242eec2061b151c5499"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac3be50664edc6242eec2061b151c5499">&#9670;&#160;</a></span>index_column()</h2>
 
@@ -180,6 +252,34 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>stats_json_</b
       </table>
 </div><div class="memdoc">
 <p>Zero-copy view of an integer column (<span class="tt">std::invalid_argument</span> if unknown). </p>
+
+</div>
+</div>
+<a id="ae40ce75749b3e5a61ee95b2a4afe5225" name="ae40ce75749b3e5a61ee95b2a4afe5225"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae40ce75749b3e5a61ee95b2a4afe5225">&#9670;&#160;</a></span>n_bursts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">long long tttrlib::PhotonMLEResult::n_bursts </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the number of bursts of the fit (in Python also <span class="tt">len(result)</span>). </p>
+<dl class="section return"><dt>Returns</dt><dd>number of bursts; every column has one value per burst </dd></dl>
 
 </div>
 </div>

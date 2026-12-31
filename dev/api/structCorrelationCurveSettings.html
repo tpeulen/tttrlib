@@ -86,6 +86,11 @@ $(function() {
   <div class="headertitle"><div class="title">CorrelationCurveSettings Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>The lag axis of a correlation curve: how many lag times it has, how they are spaced and how long one clock tick is.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="CorrelatorCurve_8h_source.html">CorrelatorCurve.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -95,18 +100,62 @@ unsigned int&#160;</td><td class="memItemRight" valign="bottom"><b>get_ncorr</b>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:ab2089e2ab56cfd4a77fa25b67dd6ae34" id="r_ab2089e2ab56cfd4a77fa25b67dd6ae34"><td class="memItemLeft" align="right" valign="top"><a id="ab2089e2ab56cfd4a77fa25b67dd6ae34" name="ab2089e2ab56cfd4a77fa25b67dd6ae34"></a>
-double&#160;</td><td class="memItemRight" valign="bottom"><b>macro_time_duration</b> = 1.0</td></tr>
-<tr class="memdesc:ab2089e2ab56cfd4a77fa25b67dd6ae34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time calibration the duration of a single macro time unit. <br /></td></tr>
-<tr class="memitem:ae2da312aef3400529bceb1992ab1ba80" id="r_ae2da312aef3400529bceb1992ab1ba80"><td class="memItemLeft" align="right" valign="top"><a id="ae2da312aef3400529bceb1992ab1ba80" name="ae2da312aef3400529bceb1992ab1ba80"></a>
-unsigned int&#160;</td><td class="memItemRight" valign="bottom"><b>n_casc</b> = 25</td></tr>
-<tr class="memdesc:ae2da312aef3400529bceb1992ab1ba80"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of cascades that coarsen the data. <br /></td></tr>
+<tr class="memitem:ab2089e2ab56cfd4a77fa25b67dd6ae34" id="r_ab2089e2ab56cfd4a77fa25b67dd6ae34"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2089e2ab56cfd4a77fa25b67dd6ae34">macro_time_duration</a> = 1.0</td></tr>
+<tr class="memitem:ae2da312aef3400529bceb1992ab1ba80" id="r_ae2da312aef3400529bceb1992ab1ba80"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2da312aef3400529bceb1992ab1ba80">n_casc</a> = 25</td></tr>
 <tr class="memitem:a50d009f2c835a75adacfc49926425b16" id="r_a50d009f2c835a75adacfc49926425b16"><td class="memItemLeft" align="right" valign="top"><a id="a50d009f2c835a75adacfc49926425b16" name="a50d009f2c835a75adacfc49926425b16"></a>
 unsigned int&#160;</td><td class="memItemRight" valign="bottom"><b>n_bins</b> = 17</td></tr>
-<tr class="memdesc:a50d009f2c835a75adacfc49926425b16"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of bins (correlation channels) per cascade. <br /></td></tr>
-<tr class="memitem:a22006102a66b0a1d9085a9adea4f6605" id="r_a22006102a66b0a1d9085a9adea4f6605"><td class="memItemLeft" align="right" valign="top"><a id="a22006102a66b0a1d9085a9adea4f6605" name="a22006102a66b0a1d9085a9adea4f6605"></a>
-std::string&#160;</td><td class="memItemRight" valign="bottom"><b>correlation_method</b></td></tr>
+<tr class="memdesc:a50d009f2c835a75adacfc49926425b16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of lag times in one cascade. Default: 17. <br /></td></tr>
+<tr class="memitem:a22006102a66b0a1d9085a9adea4f6605" id="r_a22006102a66b0a1d9085a9adea4f6605"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22006102a66b0a1d9085a9adea4f6605">correlation_method</a></td></tr>
 </table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>The lag axis of a correlation curve: how many lag times it has, how they are spaced and how long one clock tick is. </p>
+<p>Every <a class="el" href="classCorrelatorCurve.html" title="A correlation curve: the lag times, the correlation as counted and the normalized correlation.">CorrelatorCurve</a> has one as its field <span class="tt">settings</span>. A <a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a> fills it: the tick duration when it gets <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data, the method when a correlation method is chosen. To change the number of lag times use set_n_bins and set_n_casc of the curve or of the <a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a> (in Python the attributes n_bins and n_casc): they compute the lag times again. Writing a field here does not. </p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a22006102a66b0a1d9085a9adea4f6605" name="a22006102a66b0a1d9085a9adea4f6605"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22006102a66b0a1d9085a9adea4f6605">&#9670;&#160;</a></span>correlation_method</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string CorrelationCurveSettings::correlation_method</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Name of the correlation method that the lag times are made for. "felekyan" has lag times of its own; every other name, and the empty string, gives the multi-tau lag times. <a class="el" href="classCorrelator.html#ac5f0ef93fe28aaed09de9ba460d02866" title="Set the correlation method.">Correlator::set_correlation_method</a> writes it. Default: empty string. </p>
+
+</div>
+</div>
+<a id="ab2089e2ab56cfd4a77fa25b67dd6ae34" name="ab2089e2ab56cfd4a77fa25b67dd6ae34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2089e2ab56cfd4a77fa25b67dd6ae34">&#9670;&#160;</a></span>macro_time_duration</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double CorrelationCurveSettings::macro_time_duration = 1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Duration of one clock tick of the lag axis (seconds). <a class="el" href="classCorrelatorCurve.html#aebbfc4f8b8b51a22af097d6da9eb97f2" title="Get the x-axis of the correlation.">CorrelatorCurve::get_x_axis</a> multiplies the lag times by it. A <a class="el" href="classCorrelator.html" title="Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the...">Correlator</a> sets it from the macro time resolution of its <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> data, divided by the number of micro time channels when the micro times are used. Default: 1.0, the lag times are then in clock ticks. </p>
+
+</div>
+</div>
+<a id="ae2da312aef3400529bceb1992ab1ba80" name="ae2da312aef3400529bceb1992ab1ba80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2da312aef3400529bceb1992ab1ba80">&#9670;&#160;</a></span>n_casc</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int CorrelationCurveSettings::n_casc = 25</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Number of cascades. From one cascade to the next the spacing of the lag times doubles (with the method "felekyan" the first two cascades have the same spacing). Default: 25. </p>
+
+</div>
+</div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
 <li>/home/runner/work/tttrlib/tttrlib/modules/spectroscopy/fcs/include/<a class="el" href="CorrelatorCurve_8h_source.html">CorrelatorCurve.h</a></li>
 </ul>

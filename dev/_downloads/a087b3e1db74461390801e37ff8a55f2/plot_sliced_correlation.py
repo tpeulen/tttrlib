@@ -75,8 +75,9 @@ correlator = tttrlib.Correlator(**corr_settings)
 # that should be used in the correlation as a first and second correlation
 # channel.
 print(data.used_routing_channels)
-ch1 = [0]
-ch2 = [2]
+# The file has photons of the detectors 1 and 3.
+ch1 = [1]
+ch2 = [3]
 
 # use start-stop to create new TTTR objects that are correlated
 correlations = list()
@@ -104,15 +105,13 @@ correlator = tttrlib.Correlator(
 )
 
 fig, ax = plt.subplots(nrows=1, ncols=2, sharey=True, sharex=True)
-ax[0].semilogx(
-    correlator.x_axis,
-    correlator.correlation
-)
+shown = correlator.x_axis > 1e-8  # shorter times show the dead time and noise
+ax[0].semilogx(correlator.x_axis[shown], correlator.correlation[shown])
 ax[0].set_title('Correlation all data')
 ax[1].set_title('Correlation of slices')
 for x, y in correlations[:-1]:
-    ax[1].semilogx(x, y)
-ax[0].set_ylim([0.9, 3])
+    ax[1].semilogx(x[shown], y[shown])
+ax[0].set_ylim([0.9, 3.5])
 ax[0].set_xlabel(r'corr. time (s) ')
 ax[1].set_xlabel(r'corr. time (s) ')
 ax[0].set_ylabel(r'corr. amplitude')

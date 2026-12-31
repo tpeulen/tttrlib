@@ -90,6 +90,11 @@ $(function() {
   <div class="headertitle"><div class="title">tttrlib::SimVectorGrid Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>A velocity field for flow: the velocity (vx, vy, vz) at every place of the sample.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="SimVectorGrid_8h_source.html">SimVectorGrid.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -99,8 +104,8 @@ double&#160;</td><td class="memItemRight" valign="bottom"><b>max_speed</b> () co
 <tr class="memdesc:a165885b9681be84c88cdb95d92c28e4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largest |v| anywhere in the field (the coast bound and the dt guard need it). <br /></td></tr>
 <tr class="memitem:a924d3a906d39f04a4fc83563249714a0" id="r_a924d3a906d39f04a4fc83563249714a0"><td class="memItemLeft" align="right" valign="top"><a id="a924d3a906d39f04a4fc83563249714a0" name="a924d3a906d39f04a4fc83563249714a0"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>empty</b> () const</td></tr>
-<tr class="memitem:a2049d91e27c108025e8ba3a3f91ab688" id="r_a2049d91e27c108025e8ba3a3f91ab688"><td class="memItemLeft" align="right" valign="top"><a id="a2049d91e27c108025e8ba3a3f91ab688" name="a2049d91e27c108025e8ba3a3f91ab688"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_uniform</b> () const</td></tr>
+<tr class="memitem:a2049d91e27c108025e8ba3a3f91ab688" id="r_a2049d91e27c108025e8ba3a3f91ab688"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2049d91e27c108025e8ba3a3f91ab688">is_uniform</a> () const</td></tr>
+<tr class="memdesc:a2049d91e27c108025e8ba3a3f91ab688"><td class="mdescLeft">&#160;</td><td class="mdescRight">Says whether the field is one velocity everywhere, as <a class="el" href="#a7b9ee5dd66c1fd0bca1e883ac83c4be6" title="Constant field, evaluated analytically — exact everywhere, no lattice, no guards.">uniform()</a> makes it.  <br /></td></tr>
 <tr class="memitem:adfc66131f0ab7a2e4b11808a7a70300b" id="r_adfc66131f0ab7a2e4b11808a7a70300b"><td class="memItemLeft" align="right" valign="top"><a id="adfc66131f0ab7a2e4b11808a7a70300b" name="adfc66131f0ab7a2e4b11808a7a70300b"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>bounds</b> (double &amp;x0, double &amp;y0, double &amp;z0, double &amp;x1, double &amp;y1, double &amp;z1) const</td></tr>
 <tr class="memdesc:adfc66131f0ab7a2e4b11808a7a70300b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Physical AABB of the lattice; false for the uniform (lattice-free) field. <br /></td></tr>
@@ -117,7 +122,10 @@ static SimVectorGrid&#160;</td><td class="memItemRight" valign="bottom"><b>unifo
 <tr class="memitem:a17a2d7f6ca0bafb7e3d1a1920ec29a97" id="r_a17a2d7f6ca0bafb7e3d1a1920ec29a97"><td class="memItemLeft" align="right" valign="top">static SimVectorGrid&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17a2d7f6ca0bafb7e3d1a1920ec29a97">rotation</a> (double omega, int axis, double extent_xy, double extent_z, double spacing)</td></tr>
 <tr class="memitem:a34e2e4d12564022d14e024baf61cabb8" id="r_a34e2e4d12564022d14e024baf61cabb8"><td class="memItemLeft" align="right" valign="top">static SimVectorGrid&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34e2e4d12564022d14e024baf61cabb8">from_components</a> (const std::vector&lt; double &gt; &amp;vx, const std::vector&lt; double &gt; &amp;vy, const std::vector&lt; double &gt; &amp;vz, int nx, int ny, int nz, double dx, double dy, double dz, double x0, double y0, double z0)</td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A velocity field for flow: the velocity (vx, vy, vz) at every place of the sample. </p>
+<p>The field is either one velocity everywhere or three components on a regular grid. Between the grid points the velocity is interpolated linearly; outside the grid it is 0. Make a field with SimVectorGrid.uniform(vx, vy, vz), SimVectorGrid.poiseuille(...), SimVectorGrid.rotation(...), SimVectorGrid.from_components(...) or, in Python, SimVectorGrid.from_numpy(vx, vy, vz, ...), and give it to <a class="el" href="classtttrlib_1_1SimSystem.html#aebe262dd05a144b5f4301860558fd5b4" title="Sets the velocity field that carries the mobile molecules along, on top of diffusion.">SimSystem.set_flow_field()</a>. Positions are in µm, velocities in µm per time unit of <a class="el" href="structtttrlib_1_1SimIntegrator.html#a6c21addb3940fcae2b880ae91f3a6b8e">SimIntegrator.dt</a>. An object made without one of these builders is empty: no flow. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a0be033e1769b10ea7baff8b9a56cf209" name="a0be033e1769b10ea7baff8b9a56cf209"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0be033e1769b10ea7baff8b9a56cf209">&#9670;&#160;</a></span>at()</h2>
 
@@ -246,6 +254,34 @@ static SimVectorGrid&#160;</td><td class="memItemRight" valign="bottom"><b>unifo
 </table>
 </div><div class="memdoc">
 <p>Arbitrary field from three same-shaped component arrays (row-major, x fastest). NOT checked for divergence: a compressible field will concentrate molecules. </p>
+
+</div>
+</div>
+<a id="a2049d91e27c108025e8ba3a3f91ab688" name="a2049d91e27c108025e8ba3a3f91ab688"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2049d91e27c108025e8ba3a3f91ab688">&#9670;&#160;</a></span>is_uniform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::SimVectorGrid::is_uniform </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Says whether the field is one velocity everywhere, as <a class="el" href="#a7b9ee5dd66c1fd0bca1e883ac83c4be6" title="Constant field, evaluated analytically — exact everywhere, no lattice, no guards.">uniform()</a> makes it. </p>
+<dl class="section return"><dt>Returns</dt><dd>true for a uniform field, which has no grid; false for a field on a grid and for an empty field </dd></dl>
 
 </div>
 </div>

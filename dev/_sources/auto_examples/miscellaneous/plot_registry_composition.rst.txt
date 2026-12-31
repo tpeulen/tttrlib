@@ -52,6 +52,12 @@ can be checked against the ground truth.
     import tttrlib
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 32-36
 
 1. Discover
@@ -72,6 +78,44 @@ exists rather than reading the manual.
               f"{' ...' if len(registry[category]) > 4 else ''}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    26 categories, 139 entries
+      burst                    6  burst_features, burst_filter, burst_ml, burst_pipeline ...
+      burst_search             8  bayesian_blocks, bocpd, coincident, cusum_sprt ...
+      calibration              3  alternation_fold, microtime_linearization, reference_decay_linearization
+      clsm                     5  clsm_reconstruction, fcs_image, flim_mean_lifetime, image_correlation ...
+      corrections              3  accurate_fret, background_estimation, spectral_crosstalk
+      correlation_method       3  felekyan, laurence, wahl
+      decay                    3  blind_irf, decay_convolution, decay_pattern_fit
+      fcs                      3  fcs_correlation, fdc_2d, filtered_fcs
+      file_container          14  BRIGHTEYES-TTR, CZ-RAW, FLIMLABS-ITT1, FLIMLABS-STT1 ...
+      fit                      6  fit23, fit24, fit25, fit26 ...
+      fit_setup                2  mle, nexp
+      fluctuation              1  pch
+      histogram                1  histogram
+      hmm                      2  photon_hmm, photon_hmm_vb
+      kinetics                 1  gopich_szabo
+      localization             1  gaussian_localization
+      math                    12  clustering, convex_hull_2d, hierarchical_clustering, hmm_lattice ...
+      objective                4  gehrels_lsq, neyman_lsq, p2s_mle, poisson_mle
+      operation               39  accurate_fret, background_estimation, blind_irf, burst_fcs ...
+      pda                      2  pda_burst_likelihood, pda_histogram_computation
+      plugin                   0  
+      prior                   10  beta, callable, exponential, gamma ...
+      selection                1  photon_selection
+      simulation               1  photon_simulation
+      superres                 4  ism_reconstruction, photon_reassignment, psf_model, resolution_frc
+      table_format             4  csv, dstore, hdf5, pto
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 45-47
 
 One entry says what it is, what it takes, what it produces, and what
@@ -90,6 +134,23 @@ implements it -- ``describe`` finds it in whatever category it lives in.
     print("cite:", entry["references"][0]["title"])
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Burst significance (Li & Ma, Poisson tails, trials correction)
+    How strongly the data supports each burst, in sigma, from its photons and the flanking background -- comparable across all burst searches.
+    operation_type: validation
+    parameters: {"background_window": 0.05, "significance_mode": 2}
+    implemented by: ['TTTR.burst_confidence', 'li_ma_significance', 'poisson_significance', 'log_poisson_upper_tail', 'log_p_to_sigma', 'sigma_for_false_alarm_rate', 'estimate_n_trials', 'log_gamma_p']
+    cite: Analysis methods for results in gamma-ray astronomy
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 56-59
 
 ``resolve`` returns the callable an entry names: a function, a
@@ -103,6 +164,20 @@ itself when constructing it *is* the step.
     print(tttrlib.resolve("region_segmentation"))
     print(tttrlib.resolve("burst_significance"))
     print(tttrlib.resolve("fcs_correlation"))
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    <function watershed at 0x7f68cd46d750>
+    (<class 'tttrlib.TTTR'>, 'burst_confidence')
+    <class 'tttrlib.Correlator'>
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 64-67
@@ -140,6 +215,18 @@ Bursts of a diffusing molecule on a background, two detection channels.
     print(f"{len(data)} photons, {macro_times[-1] * 1e-9:.3f} s")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    12454 photons, 0.003 s
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 92-97
 
 3. Compose a pipeline from registry names
@@ -168,6 +255,19 @@ registry's business. Note that no tttrlib function is named here.
           f"{np.count_nonzero(sigma > 5)} bursts above 5 sigma")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    80 bursts, steps = ['burst_selection']
+    significance: median 13.3 sigma, 76 bursts above 5 sigma
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 113-119
 
 4. The pipeline as a document -- JSON, ``.pto``, mmfdb
@@ -194,6 +294,45 @@ the recipe travels with the result and can be re-run elsewhere.
     print(json.dumps(pipeline.to_dict(), indent=1)[:520], "...")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    burst_selection: Burst search and selection (L=30, m=5, T=5e-06)
+    burst_significance: Burst significance (Li & Ma, Poisson tails, trials correction) (background_window=0.05, significance_mode=2)
+    {
+     "format": "tttrlib.pipeline",
+     "format_version": 1,
+     "version": 1,
+     "name": "burst-analysis",
+     "description": "sliding-window bursts with Li&Ma significance",
+     "sources": {
+      "raw": {
+       "path": "measurement.spc",
+       "kind": "raw_measurement"
+      }
+     },
+     "steps": [
+      {
+       "id": "burst_selection",
+       "operation": "burst_selection",
+       "operation_type": "burst_selection",
+       "params": {
+        "L": 30,
+        "m": 5,
+        "T": 5e-06
+       },
+       "inputs": {},
+       "outputs": {},
+       "python": "tttrlib.pipeline:run_step",
+       "softw ...
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 132-133
 
 **JSON**: write it next to the data, read it back anywhere.
@@ -206,6 +345,18 @@ the recipe travels with the result and can be re-run elsewhere.
     json_path = pipeline.save(os.path.join(folder, "burst-analysis.json"))
     reloaded = tttrlib.Pipeline.load(json_path)
     print("json round trip:", reloaded == pipeline)
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    json round trip: True
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 139-141
@@ -221,6 +372,18 @@ them, under mmfdb's own item name ``_mmfdb_workflow.definition``.
     print("pto round trip:", tttrlib.Pipeline.from_pto(pto_path) == pipeline)
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    pto round trip: True
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 145-148
 
 **mmfdb**: the document *is* an mmfdb workflow (schema version 1), so
@@ -234,6 +397,35 @@ with another tool loads here as its tttrlib steps.
     workflow = pipeline.to_mmfdb()
     print(json.dumps(workflow["steps"][0], indent=1))
     print("mmfdb round trip:", tttrlib.Pipeline.from_mmfdb(workflow) == pipeline)
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    {
+     "id": "burst_selection",
+     "operation_type": "burst_selection",
+     "software": {
+      "package": "tttrlib",
+      "version": "0.27.0a1"
+     },
+     "inputs": {},
+     "params": {
+      "L": 30,
+      "m": 5,
+      "T": 5e-06,
+      "tttrlib_operation": "burst_selection"
+     },
+     "python": "tttrlib.pipeline:run_step",
+     "outputs": {}
+    }
+    mmfdb round trip: True
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 153-155
@@ -264,6 +456,18 @@ say how each step's input is wired; everything else came out of the file.
     replayed = np.asarray(significance_again(data))
     print(f"replayed: {len(found)} bursts, median {np.median(replayed):.1f} sigma")
     assert np.array_equal(replayed, sigma)    # identical to the composed pipeline
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    replayed: 80 bursts, median 13.3 sigma
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 176-183
@@ -298,12 +502,28 @@ produced by steps named from the registry.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/miscellaneous/images/sphx_glr_plot_registry_composition_001.png
+   :alt: burst_selection -> burst_significance, the one registry, by category
+   :srcset: /auto_examples/miscellaneous/images/sphx_glr_plot_registry_composition_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 201-205
 
 A plugin's capabilities appear in exactly the same categories (with
 ``provider: plugin``), so a pipeline written against the registry picks up a
 drop-in algorithm without a line of code changing -- see
 :ref:`plugins` and ``examples/plugin/tttrlib_example.c``.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 1.572 seconds)
 
 
 .. _sphx_glr_download_auto_examples_miscellaneous_plot_registry_composition.py:

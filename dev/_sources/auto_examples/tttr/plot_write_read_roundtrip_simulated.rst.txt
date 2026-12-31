@@ -49,6 +49,12 @@ harness (``benchmarks/check_reading.py``): identical, and 5-25x faster.
     import tttrlib
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 29-34
 
 A simulated photon stream
@@ -83,6 +89,18 @@ decay through a Gaussian IRF, and the routing channel is drawn per photon.
     micro = np.clip(np.round(micro), 0, N_MICRO - 1).astype(np.uint16)
     channels = rng.choice([0, 2], size=n, p=[0.6, 0.4]).astype(np.int8)
     print(f"{n} photons over {T_TOTAL} s, {counts.max()} in the brightest ms")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    4958 photons over 1.0 s, 77 in the brightest ms
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 58-62
@@ -141,6 +159,21 @@ resolutions and the number of micro-time channels the encoders need.
               f"({len(back.macro_times)} photons read back)")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    PTU (HydraHarp T3)             35.5 kB  identical  (4958 photons read back)
+    PTU (PicoHarp T3)              22.7 kB  identical  (4958 photons read back)
+    HT3 (HydraHarp T3)             35.9 kB  identical  (4958 photons read back)
+    SPC-130 (Becker & Hickl)       27.0 kB  identical  (4958 photons read back)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 107-111
 
 What came back
@@ -168,6 +201,17 @@ intensity trace of the SPC-130 read-back are those of the simulation.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/tttr/images/sphx_glr_plot_write_read_roundtrip_simulated_001.png
+   :alt: decay through the IRF, read back from SPC-130, intensity trace: 12 bursts on a 3 kHz background
+   :srcset: /auto_examples/tttr/images/sphx_glr_plot_write_read_roundtrip_simulated_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 127-141
 
 Notes
@@ -184,6 +228,11 @@ Notes
   given, and for PTU patches ``TTResult_NumberOfRecords`` to the number of
   records actually written -- events plus overflow records -- so strict readers
   see the whole stream.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.334 seconds)
 
 
 .. _sphx_glr_download_auto_examples_tttr_plot_write_read_roundtrip_simulated.py:

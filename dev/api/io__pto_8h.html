@@ -311,7 +311,7 @@ Variables</h2></td></tr>
 
 <p>Bundle files and directories into an open container, one object each. </p>
 <p>The way a measurement scattered over a directory becomes one file: the instrument file, its settings sidecar, the analysis that produced the burst table, the protocol PDF and the note somebody left. Each keeps its name, so File::disassemble puts the directory back as it was.</p>
-<dl class="section user"><dt>What it does that a loop over \ref File::attach does not</dt><dd><ul>
+<dl class="section user"><dt>What it does that a loop over File::attach does not</dt><dd><ul>
 <li><b>A directory means everything under it</b>, recursively, with each object named by its path relative to that directory &ndash; <span class="tt">raw/m001.ptu</span>, not <span class="tt">m001.ptu</span> &ndash; so two files of the same name in different folders stay two files. Entries are visited in sorted order, so the same directory bundles to the same object order twice running.</li>
 <li><b>A <span class="tt">.set</span> is tied to the <span class="tt">.spc</span> it belongs to</b> with kPtoSidecarTag, which is what makes the pair readable afterwards: a Becker &amp; Hickl reader handed the <span class="tt">.spc</span> alone silently reads half a header.</li>
 </ul>

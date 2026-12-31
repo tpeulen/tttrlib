@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/fcs';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -81,6 +81,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -473,6 +474,7 @@
 <li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">Other names</a></li>
 </ul>
 </div>
 </nav></div>
@@ -608,13 +610,13 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-correlationcurvesettings"><span class="std std-ref">CorrelationCurveSettings</span></a></p></td>
-<td><p>C++ includes: CorrelatorCurve.h</p></td>
+<td><p>The lag axis of a correlation curve: how many lag times it has, how they …</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#api-correlator"><span class="std std-ref">Correlator</span></a></p></td>
-<td><p>C++ includes: Correlator.h</p></td>
+<td><p>Computes the correlation curve of two photon streams (FCS): the auto- …</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-correlatorcurve"><span class="std std-ref">CorrelatorCurve</span></a></p></td>
-<td><p>C++ includes: CorrelatorCurve.h</p></td>
+<td><p>A correlation curve: the lag times, the correlation as counted and the …</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#api-correlatorphotonstream"><span class="std std-ref">CorrelatorPhotonStream</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">CorrelatorPhotonStream</span></code> class gathers event times and weights.</p></td>
@@ -627,7 +629,7 @@
 </div>
 <section id="correlationcurvesettings">
 <span id="api-correlationcurvesettings"></span><h3>CorrelationCurveSettings<a class="headerlink" href="#correlationcurvesettings" title="Link to this heading">#</a></h3>
-<p>C++ includes: CorrelatorCurve.h</p>
+<p>The lag axis of a correlation curve: how many lag times it has, how they are spaced and how long one clock tick is.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -635,19 +637,19 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">correlation_method</span></code></p></td>
-<td></td>
+<td><p>Name of the correlation method that the lag times are made for. “felekyan” has lag times of its own; every other name, and the empty string, gives the multi-tau lag times. <code class="docutils literal notranslate"><span class="pre">Correlator::set_correlation_method</span></code> writes it. Default: empty string.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_ncorr</span></code>()</p></td>
-<td><p>CorrelationCurveSettings::get_ncorr The number of points in a correlation curve.</p></td>
+<td><p>The number of points in a correlation curve.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">macro_time_duration</span></code></p></td>
-<td><p>Time calibration the duration of a single macro time unit.</p></td>
+<td><p>Duration of one clock tick of the lag axis (seconds). <code class="docutils literal notranslate"><span class="pre">CorrelatorCurve::get_x_axis</span></code> multiplies the lag times by it. A <code class="docutils literal notranslate"><span class="pre">Correlator</span></code> sets it from the macro time resolution of its <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data, divided by the number of micro time channels when the micro times are used. Default: 1.0, the lag times are then in clock ticks.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bins</span></code></p></td>
-<td><p>The number of bins (correlation channels) per cascade.</p></td>
+<td><p>Number of lag times in one cascade. Default: 17.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_casc</span></code></p></td>
-<td><p>The number of cascades that coarsen the data.</p></td>
+<td><p>Number of cascades. From one cascade to the next the spacing of the lag times doubles (with the method “felekyan” the first two cascades have the same spacing). Default: 25.</p></td>
 </tr>
 </tbody>
 </table>
@@ -656,7 +658,7 @@
 </section>
 <section id="correlator">
 <span id="api-correlator"></span><h3>Correlator<a class="headerlink" href="#correlator" title="Link to this heading">#</a></h3>
-<p>C++ includes: Correlator.h</p>
+<p>Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the cross-correlation of two.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -667,7 +669,7 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">correlation_method_names</span></code>()</p></td>
-<td><p>Registered method names, sorted: the built-in table plus every kernel a drop-in plugin contributed (<code class="docutils literal notranslate"><span class="pre">tttrlib_correlation_method_v1</span></code>).</p></td>
+<td><p>Registered method names, sorted: the built-in table plus every kernel a drop-in plugin contributed (`tttrlib_correlation_method_v1`).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">correlation_methods</span></code>()</p></td>
 <td><p>The registered methods by name (built-ins installed on first use).</p></td>
@@ -676,34 +678,34 @@
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code>()</p></td>
-<td><p>Correlator::dt Computes the the time difference in macro time units the first and the last event.</p></td>
+<td><p>Compute the time difference in macro time units between the first and the last event.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_corr</span></code>()</p></td>
-<td><p>Correlator::get_corr Get the (unnormalized) correlation.</p></td>
+<td><p>Get the (unnormalized) correlation.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_corr_normalized</span></code>()</p></td>
-<td><p>Correlator::get_corr_normalized Get the normalized correlation.</p></td>
+<td><p>Get the normalized correlation.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_curve</span></code>()</p></td>
-<td><p>Correlator::get_curve get correlation</p></td>
+<td><p>Get the correlation curve.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_macrotimes</span></code>()</p></td>
-<td><p>Correlator::get_macrotimes get event times of first and second correlation channel</p></td>
+<td><p>Get event times of the first and second correlation channel.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
-<td><p>Correlator::get_tttr</p></td>
+<td><p>Gives the two TTTR objects that are correlated (in Python also `correlator.tttr`).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_weights</span></code>()</p></td>
-<td><p>Correlator::get_weights Returns ——- weights in first and second correlation channel</p></td>
+<td><p>Get weights used for correlation.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_x_axis</span></code>()</p></td>
-<td><p>Correlator::get_x_axis Get correlation bins (axis)</p></td>
+<td><p>Get correlation bins (axis).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_correlation_method</span></code>()</p></td>
-<td><p>Whether <code class="docutils literal notranslate"><span class="pre">name</span></code> is a built-in or plugin method.</p></td>
+<td><p>Whether `name` is a built-in or plugin method.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">joined_correlation_method_names</span></code>()</p></td>
-<td></td>
+<td><p>Gives the names of all correlation methods as one text.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
 <td></td>
@@ -721,48 +723,51 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">register_correlation_method</span></code>()</p></td>
-<td><p>Add or replace a method. Not thread-safe against concurrent <code class="docutils literal notranslate"><span class="pre">run()</span></code>.</p></td>
+<td><p>Add or replace a method. Not thread-safe against concurrent `run()`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">run</span></code>()</p></td>
-<td><p>Correlator::run compute the correlation</p></td>
+<td><p>compute the correlation</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_events</span></code>()</p></td>
-<td><p>Correlator::set_events Parameters ———- * `time` : events of the first correlation channel * `n_t1` : The number of time events in the first channel * `w1` : A vector of weights for the time events of the first channel * `n_weights_ch1` : The number of weights of the first channel * `t2` : A vector of the time events of the second channel * `n_t2` : The number of time events in the second channel * `w2` : A vector of weights for the time events of the second channel * `n_weights_ch2` : The number of weights of the second channel</p></td>
+<td><p>Set time events and weights for the first and second correlation channels.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_filter</span></code>()</p></td>
-<td><p>Correlator::set_filter Updates the weights. Non-zero weights are assigned a filter value that is defined by a filter map and the micro time of the event.</p></td>
+<td><p>Update weights based on a filter map and event information.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_macrotimes</span></code>()</p></td>
-<td><p>Correlator::set_macrotimes Parameters ———- * `t1` : time events in the the first correlation channel * `n_t1` : The number of time events in the first channel * `t1` : time events in the the second correlation channel * `n_t2` : The number of time events in the second channel</p></td>
+<td><p>Add macrotimes information to the event stream.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_microtimes</span></code>()</p></td>
-<td><p>Correlator::set_microtimes Add microtime information to event stream.</p></td>
+<td><p>Add microtime information to the event stream.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_tttr</span></code>()</p></td>
-<td><p>Correlator::set_tttr Sets the time and the weights using TTTR objects.</p></td>
+<td><p>Sets the time and the weights using TTTR objects.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_weights</span></code>()</p></td>
-<td><p>Correlator::set_weights Set weights used for correlation.</p></td>
+<td><p>Set weights used for correlation.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">species_matrix_correlation</span></code>()</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_x_axis</span></code>()</p></td>
+<td><p>Use lags of your own.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">species_matrix_correlation</span></code>()</p></td>
 <td><p>Correlate a whole species weight matrix in ONE pass over the photon stream (the batched form of filtered FCS).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">times</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">times</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tttr</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tttr</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weights</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weights</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x_axis</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x_axis</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
 <td></td>
 </tr>
 </tbody>
@@ -772,7 +777,7 @@
 </section>
 <section id="correlatorcurve">
 <span id="api-correlatorcurve"></span><h3>CorrelatorCurve<a class="headerlink" href="#correlatorcurve" title="Link to this heading">#</a></h3>
-<p>C++ includes: CorrelatorCurve.h</p>
+<p>A correlation curve: the lag times, the correlation as counted and the normalized correlation.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -780,13 +785,13 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_corr</span></code>()</p></td>
-<td><p>CorrelatorCurve::get_corr</p></td>
+<td><p>Get the non-normalized correlation values.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_corr_normalized</span></code>()</p></td>
-<td><p>CorrelatorCurve::get_corr_normalized</p></td>
+<td><p>Get the normalized correlation values.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_x_axis</span></code>()</p></td>
-<td><p>CorrelatorCurve::get_x_axis Get the x-axis of the correlation.</p></td>
+<td><p>Get the x-axis of the correlation.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bins</span></code></p></td>
 <td></td>
@@ -794,19 +799,16 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_casc</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_x_axis</span></code>()</p></td>
-<td><p>CorrelatorCurve::set_x_axis Set the x-axis to arbitray bin values.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">settings</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">settings</span></code></p></td>
 <td><p>Stores the settings of the correlation curve, i.e., the number of correlation bins.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
-<td><p>CorrelatorCurve::size</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
+<td><p>Get the size of the correlation curve.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
 <td></td>
 </tr>
 </tbody>
@@ -824,52 +826,52 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clear</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::clear</p></td>
+<td><p>Clear the CorrelatorPhotonStream.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coarsen</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::coarsen Coarsens the time events</p></td>
+<td><p>Coarsen the time events.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::dt</p></td>
+<td><p>Compute the time difference in macro time units between the first and last event.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">empty</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::empty</p></td>
+<td><p>Check if the CorrelatorPhotonStream is empty.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_time_axis_calibration</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::get_time_axis_calibration Returns ——- The calibration of the time axis in seconds. The time axis calibration is the duration of a sync signal (macro time clock).</p></td>
+<td><p>Get the calibration of the time axis.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::get_tttr</p></td>
+<td><p>Get the TTTR object associated with the CorrelatorPhotonStream.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make_fine</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::make_fine</p></td>
+<td><p>Make time events fine by adding micro time to macro time.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make_fine_times</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::make_fine_times Changes the time events by adding the micro time to the macro time</p></td>
+<td><p>Make time events fine by adding micro time to macro time.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mean_count_rate</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::mean_count_rate</p></td>
+<td><p>Compute the mean count rate in the correlation stream.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resize</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::resize Parameters ———- * `n` : * `x` : initial value of the weights</p></td>
+<td><p>Resize the CorrelatorPhotonStream.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_events</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::set_events</p></td>
+<td><p>Set time events and weights.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_time_axis_calibration</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::set_time_axis_calibration Set time axis calibration. The time axis calibration if the duration of between two sync signals (macro time clock)</p></td>
+<td><p>Set the time axis calibration.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_tttr</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::set_tttr</p></td>
+<td><p>Set the TTTR object for the CorrelatorPhotonStream.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_weights</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::set_weights</p></td>
+<td><p>Set weights using a filter for time events.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::size</p></td>
+<td><p>Get the size of the CorrelatorPhotonStream.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sum_of_weights</span></code>()</p></td>
-<td><p>CorrelatorPhotonStream::sum_of_weights</p></td>
+<td><p>Compute the sum of weights in the correlation stream.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">times</span></code></p></td>
 <td><p>The array containing the time points of the first correlation channel.</p></td>
@@ -901,7 +903,7 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_dict</span></code>()</p></td>
-<td></td>
+<td><p>Make an FfcsFilter from a dict as <code class="docutils literal notranslate"><span class="pre">to_dict</span></code> gives it.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_legacy_jef</span></code>()</p></td>
 <td><p>Read a SoftCorr/FLF <code class="docutils literal notranslate"><span class="pre">.jef</span></code> filter file (big-endian).</p></td>
@@ -910,16 +912,16 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">F</span> <span class="pre">&#64;</span> <span class="pre">P</span></code> over all channels (identity for consistent filters and patterns); None without patterns.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">load</span></code>()</p></td>
-<td></td>
+<td><p>Read an FfcsFilter from a JSON file written by <code class="docutils literal notranslate"><span class="pre">save</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_species</span></code></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">save</span></code>()</p></td>
-<td></td>
+<td><p>Write the filters to a JSON file; <code class="docutils literal notranslate"><span class="pre">load</span></code> reads it back.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_dict</span></code>()</p></td>
-<td></td>
+<td><p>Give the filters as a dict of plain Python values, ready for JSON.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weights</span></code>()</p></td>
 <td><p>Per-photon weights, array <code class="docutils literal notranslate"><span class="pre">(n_species,</span> <span class="pre">n_photons)</span></code>. Photons of a channel without filter, or beyond its last bin, get weight 0.</p></td>
@@ -1024,7 +1026,7 @@
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1043,6 +1045,11 @@
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

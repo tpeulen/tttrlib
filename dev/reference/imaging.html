@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/imaging';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -81,6 +81,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -473,6 +474,7 @@
 <li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">Other names</a></li>
 </ul>
 </div>
 </nav></div>
@@ -551,7 +553,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-detector-grid">
-<dt><code class="docutils literal notranslate"><span class="pre">detector_grid(n_side:</span> <span class="pre">'int',</span> <span class="pre">geometry:</span> <span class="pre">'str'</span> <span class="pre">=</span> <span class="pre">'rect')</span> <span class="pre">-&gt;</span> <span class="pre">'np.ndarray'</span></code></dt><dd><p>Normalized coordinates of the detector element centres.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">detector_grid(n_side:</span> <span class="pre">'int',</span> <span class="pre">geometry:</span> <span class="pre">'str'</span> <span class="pre">=</span> <span class="pre">'rect')</span> <span class="pre">-&gt;</span> <span class="pre">'np.ndarray'</span></code></dt><dd><p>Positions of the elements of an array detector, in units of their pitch.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-jones-vector">
@@ -576,22 +578,22 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-clsmframe"><span class="std std-ref">CLSMFrame</span></a></p></td>
-<td><p>C++ includes: CLSMFrame.h</p></td>
+<td><p>One frame of a <code class="docutils literal notranslate"><span class="pre">CLSMImage</span></code>: a list of scanned lines, and the range of events of the frame in the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#api-clsmimage"><span class="std std-ref">CLSMImage</span></a></p></td>
-<td><p>C++ includes: CLSMImage.h</p></td>
+<td><p>An image of a laser scanning microscope made from <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data: frames of lines of pixels, every pixel with the indices of its photons.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-clsmimageinfo"><span class="std std-ref">CLSMImageInfo</span></a></p></td>
 <td><p>Container-agnostic CLSM imaging metadata parsed from a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> header.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#api-clsmline"><span class="std std-ref">CLSMLine</span></a></p></td>
-<td><p>C++ includes: CLSMLine.h</p></td>
+<td><p>One scanned line of a <code class="docutils literal notranslate"><span class="pre">CLSMFrame</span></code>: its pixels, and the range of events of the line in the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-clsmpixel"><span class="std std-ref">CLSMPixel</span></a></p></td>
-<td><p>C++ includes: CLSMPixel.h</p></td>
+<td><p>One pixel of a <code class="docutils literal notranslate"><span class="pre">CLSMLine</span></code>: the sorted list of the indices of its photons in the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#api-clsmsettings"><span class="std std-ref">CLSMSettings</span></a></p></td>
-<td><p>C++ includes: CLSMImage.h</p></td>
+<td><p>The settings that tell a <code class="docutils literal notranslate"><span class="pre">CLSMImage</span></code> where frames, lines and pixels are in the records of a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-clsmsuperres"><span class="std std-ref">CLSMSuperRes</span></a></p></td>
 <td><p>Super-resolution reconstructions for CLSM data.</p></td>
@@ -609,7 +611,7 @@
 <td><p>High level helper exposing numpy friendly localisation methods.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#api-localization"><span class="std std-ref">localization</span></a></p></td>
-<td><p>Gaussian fit of a spot; use <code class="docutils literal notranslate"><span class="pre">ImageLocalizer</span></code>.</p></td>
+<td><p>Functions that fit one, two or three 2D Gaussians to a small image of a …</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-optscluster"><span class="std std-ref">OptsCluster</span></a></p></td>
 <td><p>Settings of the spot search: background, shape, number of peaks.</p></td>
@@ -631,7 +633,7 @@
 </div>
 <section id="clsmframe">
 <span id="api-clsmframe"></span><h3>CLSMFrame<a class="headerlink" href="#clsmframe" title="Link to this heading">#</a></h3>
-<p>C++ includes: CLSMFrame.h</p>
+<p>One frame of a <code class="docutils literal notranslate"><span class="pre">CLSMImage</span></code>: a list of scanned lines, and the range of events of the frame in the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -639,13 +641,13 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append</span></code>()</p></td>
-<td><p>CLSMFrame::append Append a line to the current frame</p></td>
+<td><p>Append a CLSMLine to the current CLSMFrame.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">copy</span></code>()</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crop</span></code>()</p></td>
-<td><p>CLSMFrame::crop Crops a frame</p></td>
+<td><p>Crop the CLSMFrame by selecting a region of lines and pixels.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_intensity</span></code>()</p></td>
 <td><p>Get the intensity array for this frame.</p></td>
@@ -654,13 +656,13 @@
 <td><p>Get the intensity array for this frame with 32-bit counters.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_lines</span></code>()</p></td>
-<td><p>CLSMFrame::get_lines</p></td>
+<td><p>Get a vector containing pointers to the CLSMLines in the CLSMFrame.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_memory_usage_bytes</span></code>()</p></td>
 <td><p>Get the memory usage of this frame in bytes.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
-<td><p>TTTRSelection::get_tttr</p></td>
+<td><p>Gives the TTTR object of the frame.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">intensity</span></code></p></td>
 <td><p>Get the intensity array for this frame.</p></td>
@@ -672,7 +674,7 @@
 <td><p>NumPy =====</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_tttr</span></code>()</p></td>
-<td><p>TTTRSelection::set_tttr</p></td>
+<td><p>Sets the TTTR object of the frame and of all its lines.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shape</span></code></p></td>
 <td><p>Return the shape of the frame.</p></td>
@@ -687,7 +689,7 @@
 </section>
 <section id="clsmimage">
 <span id="api-clsmimage"></span><h3>CLSMImage<a class="headerlink" href="#clsmimage" title="Link to this heading">#</a></h3>
-<p>C++ includes: CLSMImage.h</p>
+<p>An image of a laser scanning microscope made from <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data: frames of lines of pixels, every pixel with the indices of its photons.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -695,49 +697,49 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append</span></code>()</p></td>
-<td><p>CLSMImage::append Append a frame to the CLSM image.</p></td>
+<td><p>Append a CLSMFrame to the CLSM image.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">classify_records</span></code>()</p></td>
-<td><p>Classify every record of a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object as photon or marker kind.</p></td>
+<td><p>Classify every record of a TTTR object as photon or marker kind.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">classify_records_events</span></code>()</p></td>
-<td><p>classify_records on raw record arrays (the <code class="docutils literal notranslate"><span class="pre">*_events</span></code> form).</p></td>
+<td><p>classify_records on raw record arrays (the `*_events` form).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear</span></code>()</p></td>
-<td><p>CLSMImage::clear Clear tttr_indices stored in the pixels</p></td>
+<td><p>Clears the time-tagged time-resolved (TTTR) indices stored in the pixels.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clear_pixels</span></code>()</p></td>
-<td><p>CLSMImage::clear_pixels</p></td>
+<td><p>Clears the time-tagged time-resolved (TTTR) indices stored in the pixels.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_frc</span></code>()</p></td>
 <td><p>Compute the Fourier Ring Correlation (FRC) between two 2-D images.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_ics</span></code>()</p></td>
-<td><p>CLSMImage::compute_ics Computes an image correlation via FFTs for a set of frames</p></td>
+<td><p>Performs an image correlation spectroscopy analysis via FFTs for a set of frames.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">copy</span></code>()</p></td>
-<td><p>CLSMImage::copy Copy the information from another CLSMImage object</p></td>
+<td><p>Copy information from another CLSMImage object.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crop</span></code>()</p></td>
-<td><p>CLSMImage::crop Crop the image</p></td>
+<td><p>Crop the CLSMImage.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">detect_bh_frame1_extra_line</span></code>()</p></td>
 <td><p>Detect if BH SPC-130 Frame 1 has an extra initialization line.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fill</span></code>()</p></td>
-<td><p>CLSMImage::fill Fill the tttr_indices of the pixels with the indices of the channels that are within a pixel</p></td>
+<td><p>Fills the time-tagged time-resolved (TTTR) indices of the pixels with the indices of the photons that fall within each pixel.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill_pixels</span></code>()</p></td>
-<td><p>CLSMImage::fill_pixels</p></td>
+<td><p>Fills the time-tagged time-resolved (TTTR) indices of the pixels with the indices of the channels that fall within each pixel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame_at</span></code>()</p></td>
 <td><p>The frame at a flat index over all channels; negative counts from the end. Throws std::out_of_range beyond the frames.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">getPixel</span></code>()</p></td>
-<td><p>CLSMImage::getPixel</p></td>
+<td><p>Get a pointer to a CLSMPixel object based on a one-dimensional index.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_channel_frame_count</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of frames of one channel block.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_channel_frame_offset</span></code>()</p></td>
 <td><p>First flat frame index of a channel (see get_channel_of_frame).</p></td>
@@ -752,97 +754,97 @@
 <td><p>Estimate the instrument-response (IRF) offset from the decay rise.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_decay_of_pixels</span></code>()</p></td>
-<td><p>CLSMImage::get_decay_of_pixels Computes micro time histograms for the stacks of images and a selection of pixels. Photons in pixels that are selected by the selection array contribute to the returned array of micro time histograms.</p></td>
+<td><p>Computes micro time histograms for the stacks of images and a selection of pixels. Photons in pixels that are selected by the selection array contribute to the returned array of micro time histograms.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_decay_of_pixels_v</span></code>()</p></td>
-<td></td>
+<td><p>Gives the micro time histogram of the photons in the pixels that a mask selects, as one flat sequence of counts.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_fcs_image</span></code>()</p></td>
-<td><p>CLSMImage::get_fcs_image Computes the an image where pixels are correlation curves</p></td>
+<td><p>Computes an image where pixels represent correlation curves.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_fluorescence_decay</span></code>()</p></td>
-<td><p>CLSMImage::get_fluorescence_decay Computes an image stack where the value of each pixel corresponds to a histogram of micro times in each pixel. The micro times can be coarsened by integer numbers.</p></td>
+<td><p>Computes an image stack where the value of each pixel corresponds to a histogram of micro times in each pixel. The micro times can be coarsened by integer numbers.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_fluorescence_decay_v</span></code>()</p></td>
-<td></td>
+<td><p>Gives the micro time histogram of every pixel as one flat sequence of counts.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_frame_edges</span></code>()</p></td>
-<td><p>CLSMImage::get_frame_edges Get the tttr indices of frame markers for a SP8</p></td>
+<td><p>Retrieves frame boundaries with an explicit closing line marker.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_frame_for_channel</span></code>()</p></td>
-<td></td>
+<td><p>Gives one frame of one channel block.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_frames</span></code>()</p></td>
-<td><p>CLSMImage::get_frames Get the frames in the CLSMImage.</p></td>
+<td><p>Retrieves the frames stored in the CLSMImage.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_frc</span></code>()</p></td>
-<td></td>
+<td><p>Gives the Fourier ring correlation (FRC) of two images made from the frames.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_image_info</span></code>()</p></td>
 <td><p>Get formatted image information from metadata.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_intensity</span></code>()</p></td>
-<td><p>CLSMImage::get_intensity Intensity image.</p></td>
+<td><p>Computes an intensity image.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_intensity_masked</span></code>()</p></td>
-<td><p>Compute an intensity image directly from a per-event acceptance bitmask on the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> stream, without filling pixels (“virtual fill”).</p></td>
+<td><p>Compute an intensity image directly from a per-event acceptance bitmask on the TTTR stream, without filling pixels (“virtual fill”).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_intensity_u32</span></code>()</p></td>
 <td><p>Computes an intensity image with 32-bit photon counters.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_line_duration</span></code>()</p></td>
-<td><p>CLSMImage::get_line_duration Obtain line duration (in milliseconds)</p></td>
+<td><p>Obtains the duration of a line (in milliseconds) for a specified frame and line.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_line_edges</span></code>()</p></td>
-<td><p>CLSMImage::get_line_edges Read start stop marker to identify line edges.</p></td>
+<td><p>Identifies line edges by reading start and stop markers in a time-tagged time- resolved (TTTR) dataset.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_line_edges_by_duration</span></code>()</p></td>
-<td><p>CLSMImage::get_line_edges_by_duration Read start marker and use line duration as stop.</p></td>
+<td><p>Identifies line edges by reading a start marker and using line duration as the stop criterion in a time-tagged time-resolved (TTTR) dataset.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_mean_lifetime</span></code>()</p></td>
-<td><p>CLSMImage::get_mean_lifetime Computes an image of average lifetimes</p></td>
+<td><p>Computes an image of average lifetimes.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_mean_micro_time</span></code>()</p></td>
-<td><p>CLSMImage::get_mean_micro_time Calculates an image stack where the value of each pixel corresponds to the mean micro time (in units of the micro channel resolution).</p></td>
+<td><p>Calculates an image stack where the value of each pixel corresponds to the mean micro time (in units of the micro channel resolution).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_memory_usage_bytes</span></code>()</p></td>
-<td><p>Get the total memory usage of the <code class="docutils literal notranslate"><span class="pre">CLSMImage</span></code> in bytes.</p></td>
+<td><p>Get the total memory usage of the CLSMImage in bytes.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_memory_usage_detailed</span></code>()</p></td>
-<td><p>Get detailed memory usage statistics for the <code class="docutils literal notranslate"><span class="pre">CLSMImage</span></code>.</p></td>
+<td><p>Get detailed memory usage statistics for the CLSMImage.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_metadata</span></code>()</p></td>
 <td><p>Extract all image-related metadata from TTTR header.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_phasor</span></code>()</p></td>
-<td><p>CLSMImage::get_phasor Computes the phasor values for every pixel</p></td>
+<td><p>Computes the phasor values for every pixel.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_phasor_v</span></code>()</p></td>
-<td></td>
+<td><p>Gives the phasor of every pixel as one flat sequence of numbers.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_photon_positions</span></code>()</p></td>
 <td><p>Get per-photon positions with exact fractional x coordinates.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_pixel_duration</span></code>()</p></td>
-<td><p>CLSMImage::get_pixel_duration Obtain pixel duration in milliseconds.</p></td>
+<td><p>Obtains the duration of a pixel (in milliseconds) for a specified frame and line.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_pixel_duration_matrix</span></code>()</p></td>
-<td><p>Get the per-pixel dwell times as a newly allocated flat row-major 2D array (nx lines, ny pixels per line). Outputs nullptr / 0 when no matrix is set. The caller owns the array.</p></td>
+<td><p>Per-pixel dwell time matrix (lines x pixels); empty when uniform.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_record_kinds</span></code>()</p></td>
-<td><p>The kind of every record of this image’s <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data (CLSMRecordKind).</p></td>
+<td><p>The kind of every record of this image’s TTTR data (CLSMRecordKind).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_roi</span></code>()</p></td>
-<td><p>CLSMImage::get_roi Copies a region of interest (ROI) into a new image and does some background correction.</p></td>
+<td><p>Copies a region of interest (ROI) from the input images, performs background correction, and stores the result in a new array.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_settings</span></code>()</p></td>
-<td><p>CLSMImage::get_settings</p></td>
+<td><p>Gives the scan settings the image was made with.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
-<td><p>CLSMImage::get_tttr</p></td>
+<td><p>Gives the TTTR object that the image keeps.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr_indices</span></code>()</p></td>
-<td><p>Get the sorted <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> indices of all photons contained in the image.</p></td>
+<td><p>Get the sorted TTTR indices of all photons contained in the image.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_non_uniform_durations</span></code>()</p></td>
 <td><p>True when a per-pixel dwell time matrix is set.</p></td>
@@ -884,22 +886,22 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rebin</span></code>()</p></td>
-<td><p>CLSMImage::rebin Rebin a CLSMImage</p></td>
+<td><p>Rebin a CLSMImage.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reshape</span></code>()</p></td>
 <td><p>Reshape the image from (n_frames × n_lines × n_pixel) into (new_n_frames × new_n_lines × new_n_pixel). The total number of pixels must remain constant. After calling reshape, pixel (f, l, p) in the old layout moves to the new position in row‐major order.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_pixel_duration_matrix</span></code>()</p></td>
-<td><p>Set per-pixel dwell times used by <code class="docutils literal notranslate"><span class="pre">fill()</span></code> to assign photons to pixels.</p></td>
+<td><p>Set per-pixel dwell times from a flat row-major 2D array.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_tttr</span></code>()</p></td>
-<td><p>CLSMImage::set_tttr</p></td>
+<td><p>Sets the TTTR object that the image keeps.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shape</span></code></p></td>
 <td><p>Return the shape of the CLSM image.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>()</p></td>
-<td><p>CLSMImage::size Get the number of frames in the CLSMImage.</p></td>
+<td><p>Get the number of frames in the CLSMImage.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">skip_after_last_frame_marker</span></code></p></td>
 <td></td>
@@ -911,19 +913,19 @@
 <td><p>Split frames by routing channel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stack_frames</span></code>()</p></td>
-<td><p>CLSMImage::stack_frames</p></td>
+<td><p>Stack frames in the CLSMImage.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">strip</span></code>()</p></td>
-<td><p>CLSMImage::strip Strips tttr_indices from all pixels in Image assumes that each tttr index is only once in an image</p></td>
+<td><p>Strips time-tagged time-resolved (TTTR) indices from all pixels in the image.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to1D</span></code>()</p></td>
-<td><p>CLSMImage::to1D Convert frame, line, and pixel to 1D index.</p></td>
+<td><p>Convert three-dimensional coordinates (frame, line, pixel) to a one-dimensional index.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to3D</span></code>()</p></td>
-<td><p>CLSMImage::to3D Convert 1D index to frame, line, and pixel.</p></td>
+<td><p>Convert a one-dimensional index to three-dimensional coordinates (frame, line, pixel).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transform</span></code>()</p></td>
-<td><p>CLSMImage::transform Moves the content of the Pixels</p></td>
+<td><p>Move the content of the Pixels based on source and target pixel indices.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tttr_indices</span></code></p></td>
 <td><p>Zero-copy access to TTTR indices as numpy array.</p></td>
@@ -955,7 +957,7 @@
 <td><p>Raster dimensionality (ImgHdr_Dimensions, typically 2 or 3).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_header</span></code>()</p></td>
-<td><p>Parse CLSM imaging metadata from a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> header. Handles the marker encoding differences between containers (PTU 2^idx vs HT3 raw) and the geometry/calibration tags common to imaging acquisitions.</p></td>
+<td><p>Parse CLSM imaging metadata from a TTTR header. Handles the marker encoding differences between containers (PTU 2^idx vs HT3 raw) and the geometry/calibration tags common to imaging acquisitions.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_line_markers</span></code></p></td>
 <td><p>Whether the header actually carried line-marker tags.</p></td>
@@ -1042,7 +1044,7 @@
 </section>
 <section id="clsmline">
 <span id="api-clsmline"></span><h3>CLSMLine<a class="headerlink" href="#clsmline" title="Link to this heading">#</a></h3>
-<p>C++ includes: CLSMLine.h</p>
+<p>One scanned line of a <code class="docutils literal notranslate"><span class="pre">CLSMFrame</span></code>: its pixels, and the range of events of the line in the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -1050,31 +1052,31 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append</span></code>()</p></td>
-<td><p>CLSMLine::append</p></td>
+<td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crop</span></code>()</p></td>
-<td><p>CLSMLine::crop</p></td>
+<td><p>Cuts the line down to a range of its pixels.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_cumulative_durations</span></code>()</p></td>
-<td></td>
+<td><p>Gives the running sum of the list of pixel durations.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_memory_usage_bytes</span></code>()</p></td>
 <td><p>Get the memory usage of this line in bytes.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_pixel_duration_for</span></code>()</p></td>
-<td><p>Like get_pixel_duration() but derives the per-pixel dwell time from an externally supplied pixel count (the image’s n_pixel) instead of this line’s materialized pixel vector <code class="docutils literal notranslate"><span class="pre">size()</span></code>. Identical to get_pixel_duration() once pixels are built (then <code class="docutils literal notranslate"><span class="pre">size()</span></code> == n_pixel), but also correct when the pixels were never allocated (the “virtual fill” intensity path).</p></td>
+<td><p>Like get_pixel_duration() but derives the per-pixel dwell time from an externally supplied pixel count (the image’s n_pixel) instead of this line’s materialized pixel vector size(). Identical to get_pixel_duration() once pixels are built (then size() == n_pixel), but also correct when the pixels were never allocated (the “virtual fill” intensity path).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_pixel_durations</span></code>()</p></td>
-<td></td>
+<td><p>Gives the list of pixel durations stored with `set_pixel_durations`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_pixels</span></code>()</p></td>
-<td><p>CLSMLine::get_pixels</p></td>
+<td><p>Gives the pixels of the line, in the order of the scan.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tttr</span></code>()</p></td>
-<td><p>TTTRSelection::get_tttr</p></td>
+<td><p>Gives the TTTR object of the line.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_non_uniform_durations</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether the line has a list of pixel durations.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_pixel</span></code></p></td>
 <td></td>
@@ -1083,13 +1085,13 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_pixel_duration</span></code>()</p></td>
-<td><p>CLSMLine::set_pixel_duration</p></td>
+<td><p>Sets one duration for all pixels of the line.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_pixel_durations</span></code>()</p></td>
-<td></td>
+<td><p>Stores a list of pixel durations in the line.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_tttr</span></code>()</p></td>
-<td><p>TTTRSelection::set_tttr</p></td>
+<td><p>Sets the TTTR object of the line.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tttr_indices</span></code></p></td>
 <td><p>Zero-copy access to TTTR indices as numpy array.</p></td>
@@ -1101,7 +1103,7 @@
 </section>
 <section id="clsmpixel">
 <span id="api-clsmpixel"></span><h3>CLSMPixel<a class="headerlink" href="#clsmpixel" title="Link to this heading">#</a></h3>
-<p>C++ includes: CLSMPixel.h</p>
+<p>One pixel of a <code class="docutils literal notranslate"><span class="pre">CLSMLine</span></code>: the sorted list of the indices of its photons in the <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> data.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -1112,10 +1114,10 @@
 <td><p>Get the memory usage of this pixel in bytes.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_dense</span></code>()</p></td>
-<td></td>
+<td><p>Tells that a pixel stores a list of photon indices and not a range.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_inverted</span></code>()</p></td>
-<td></td>
+<td><p>Tells that the list of a pixel is the photons of the pixel and not their complement.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tttr_indices</span></code></p></td>
 <td><p>Zero-copy access to TTTR indices as numpy array.</p></td>
@@ -1127,7 +1129,7 @@
 </section>
 <section id="clsmsettings">
 <span id="api-clsmsettings"></span><h3>CLSMSettings<a class="headerlink" href="#clsmsettings" title="Link to this heading">#</a></h3>
-<p>C++ includes: CLSMImage.h</p>
+<p>The settings that tell a <code class="docutils literal notranslate"><span class="pre">CLSMImage</span></code> where frames, lines and pixels are in the records of a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> object.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -1135,46 +1137,46 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bidirectional_scan</span></code></p></td>
-<td><p>If true, every odd‐indexed line was scanned in reverse direction. After filling pixels, call CLSMImage::handleBidirectionalScanning() to flip them.</p></td>
+<td><p>If true, every second line (line 1, 3, 5,… counted from 0) was scanned backwards: filling the image puts the photons of these lines into the pixels in reverse order. When the image size comes from the file header, the header also sets this field. Default: false.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">build_pixels</span></code></p></td>
-<td><p>If false, skip eager allocation of the per-pixel photon-index containers during construction. The frame/line structure is still built, so the single-pass “virtual fill” intensity path (get_intensity_masked) works and is faster, but fill()/pixel access is not available until pixels are materialized. Default true keeps the classic behaviour.</p></td>
+<td><p>If true, the image makes its pixels (the containers for the photons of each pixel) when it is built. If false, only frames and lines are made: get_intensity_masked works and is faster, but fill() and access to pixels need the pixels first. Default: true.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_event_type</span></code></p></td>
-<td><p>The event type to interpret as a “marker” for frame/line.</p></td>
+<td><p>Event type of the marker records. With CLSM_SP8 it is the routing channel that carries the markers (15). Default: 1.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">marker_frame_start</span></code></p></td>
-<td><p>Vector of <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> indices that mark the start of each frame.</p></td>
+<td><p>Marker numbers that start a frame: routing channels of marker records (with CLSM_SP8 their micro times). With an empty list all records form one frame. Default: [1].</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_line_start</span></code></p></td>
-<td><p>Marker for a line start (routing channel or micro‐time channel).</p></td>
+<td><p>Marker number of a line start: the routing channel of the marker record (with CLSM_SP8 its micro time). Default: 3.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">marker_line_stop</span></code></p></td>
-<td><p>Marker for a line stop (routing channel or micro‐time channel).</p></td>
+<td><p>Marker number of a line stop: the routing channel of the marker record (with CLSM_SP8 its micro time). With 255 (CLSM_MARKER_NO_STOP) or the number of the line start, a line ends where the next line starts. With a negative number, a line ends after the line duration of the file header. Default: 2.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker_pixel</span></code></p></td>
-<td><p>The routing channel of the pixel markers (Becker &amp; Hickl mode).</p></td>
+<td><p>Routing channel of the pixel marker records; used when use_pixel_markers is true. Default: 1.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_lines</span></code></p></td>
-<td><p>Number of lines per frame. If -1, auto‐detect based on first frame.</p></td>
+<td><p>Number of lines in a frame (lines). 0 or a negative number means: use the line count that most frames have. When the image size is taken from the file header (n_pixel_per_line is 0), the header sets this field too. Frames with another line count are left out; if no frame has the count, the frames with the most lines stay. Default: -1.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_pixel_per_line</span></code></p></td>
-<td><p>Number of pixels per line. If 0, it will be auto‐determined from the first frame.</p></td>
+<td><p>Number of pixels in a line (pixels). 0 means: take the image size from the file header (with CLSM_BH_SPC130 else from the pixel markers of the first line). If nothing gives it, the lines have no pixels. Default: 0.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reading_routine</span></code></p></td>
-<td><p>Which reading routine to use (e.g. CLSM_SP5, CLSM_SP8, or CLSM_DEFAULT).</p></td>
+<td><p>The reading routine of the microscope: CLSM_DEFAULT (0), CLSM_SP5 (1, Leica SP5), CLSM_SP8 (2, Leica SP8) or CLSM_BH_SPC130 (3, Becker &amp; Hickl SPC-130). With CLSM_SP5, CLSM_SP8 and CLSM_BH_SPC130 the image sets the marker fields itself and does not use the values given here. Default: CLSM_DEFAULT.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">skip_after_last_frame_marker</span></code></p></td>
-<td><p>Skip events after the last frame marker?</p></td>
+<td><p>If true, the records after the last frame marker belong to no frame. If false, they form the last frame, which stays in the image only when it has the full number of lines. Default: false.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">skip_before_first_frame_marker</span></code></p></td>
-<td><p>Skip events before the first frame marker?</p></td>
+<td><p>If true, the records before the first frame marker belong to no frame. If false, they form a frame, which stays in the image only when it has the full number of lines. Default: false.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">split_by_channel</span></code></p></td>
-<td><p>When true, split frames into separate channel groups using channel-flip markers. When false (default), keep a flat single-channel view regardless of flips.</p></td>
+<td><p>If true, filling the image with more than one routing channel repeats the frames once per channel, and each block of frames holds the photons of one channel. If false, the photons of all chosen channels go into the same frames. Default: false.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_pixel_markers</span></code></p></td>
-<td><p>If true, use markers to determine pixel edges (Becker &amp; Hickl mode).</p></td>
+<td><p>If true, pixel marker records set the pixel edges in a line (Becker &amp; Hickl pixel clock). If false, a line is cut into pixels of equal duration. Default: false.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1197,7 +1199,7 @@
 <td><p>Adaptive pixel reassignment of an array-detector cube; returns (1, ny, nx).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">detector_grid</span></code>()</p></td>
-<td><p>Normalized coordinates of the detector element centres.</p></td>
+<td><p>Positions of the elements of an array detector, in units of their pitch.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">focus_reconstruction</span></code>()</p></td>
 <td><p>Focus-ISM: returns (3, ny, nx) = in-focus signal, background, APR sum.</p></td>
@@ -1206,13 +1208,13 @@
 <td><p>Wiener-type Fourier reweighting of a SOFISM image: multiply the spectrum by W(k) = 1 / (OTF(k)^2 + epsilon). (Sroda et al., Optica 7, 1308, use another filter: 1 / (MTF(k) + epsilon k / k_max), cut off at k_max.)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frc_curve</span></code>()</p></td>
-<td><p>Fourier ring correlation of two images that differ only in their noise.</p></td>
+<td><p>Fourier ring correlation of two images of the same object.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frc_resolution</span></code>()</p></td>
-<td><p>Resolution from the FRC curve of two independent images.</p></td>
+<td><p>Resolution of an image from the Fourier ring correlation of two of its copies.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_photon_positions</span></code>()</p></td>
-<td><p>Get per-photon positions from a <code class="docutils literal notranslate"><span class="pre">CLSMImage</span></code> (exact fractional x).</p></td>
+<td><p>Get per-photon positions from a CLSMImage (exact fractional x).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jones_vector</span></code>()</p></td>
 <td><p>Jones vector of the light entering the objective pupil.</p></td>
@@ -1245,7 +1247,7 @@
 <td><p>Vectorial (polarization-aware) PSF from the Richards-Wolf integral.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write</span></code>()</p></td>
-<td><p>Write reassigned photons to a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> file with magnified raster.</p></td>
+<td><p>Write reassigned photons to a TTTR file with magnified raster.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1262,25 +1264,25 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_phasor</span></code>()</p></td>
-<td><p>DecayPhasor::compute_phasor Compute the phasor (g,s) for a selection of micro times</p></td>
+<td><p>Compute the phasor (g, s) for a selection of microtimes.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_phasor_bincounts</span></code>()</p></td>
-<td><p>DecayPhasor::compute_phasor_bincounts Compute the phasor (g,s) for a histogram / bincounts</p></td>
+<td><p>Compute the phasor (g, s) for a histogram/bincounts of microtimes.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_phasor_bincounts_batch</span></code>()</p></td>
-<td><p>The phasor of every row of a (n_decays x n_bins) histogram stack in one call – <code class="docutils literal notranslate"><span class="pre">compute_phasor_bincounts</span></code> for each row, with the cos/sin table shared and the rows in parallel.</p></td>
+<td><p>The phasor of every row of a (n_decays x n_bins) histogram stack in one call – `compute_phasor_bincounts` for each row, with the cos/sin table shared and the rows in parallel.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_phasor_selection</span></code>()</p></td>
-<td></td>
+<td><p>Gives the phasor (g, s) of selected photons from their micro times.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">g</span></code>()</p></td>
-<td><p>DecayPhasor::g https://journals.plos.org/plosone/article/file?type=supplementary&amp;id=info:doi/10.1371/journal.pone.0194578.s001</p></td>
+<td><p>Calculate g-value for a given set of phasor parameters.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">phasor_of_bincounts</span></code>()</p></td>
-<td></td>
+<td><p>Gives the phasor (g, s) of one decay histogram given as a numpy array.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">s</span></code>()</p></td>
-<td><p>DecayPhasor::s https://journals.plos.org/plosone/article/file?type=supplementary&amp;id=info:doi/10.1371/journal.pone.0194578.s001</p></td>
+<td><p>Calculate s-value for a given set of phasor parameters.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1344,7 +1346,7 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">success</span></code></p></td>
-<td><p>Return <code class="docutils literal notranslate"><span class="pre">True</span></code> when the fit converged successfully.</p></td>
+<td><p>Return <code class="docutils literal notranslate"><span class="pre">True</span></code> when the minimiser converged.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_global</span></code>()</p></td>
 <td><p>Return the fitted centre in global coordinates.</p></td>
@@ -1377,7 +1379,7 @@
 </section>
 <section id="localization">
 <span id="api-localization"></span><h3>localization<a class="headerlink" href="#localization" title="Link to this heading">#</a></h3>
-<p>Gaussian fit of a spot; use <code class="docutils literal notranslate"><span class="pre">ImageLocalizer</span></code>.</p>
+<p>Functions that fit one, two or three 2D Gaussians to a small image of a spot and give its position, width, amplitude and background.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -1388,16 +1390,16 @@
 <td><p>fit2DGaussian initializes optimisation routine</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit2DGaussian_array</span></code>()</p></td>
-<td></td>
+<td><p>Fits one, two or three 2D Gaussians to an image given as a list of lists.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit2DGaussian_numpy</span></code>()</p></td>
-<td></td>
+<td><p>Fits one, two or three 2D Gaussians to an image given as a numpy array.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model2DGaussian_array</span></code>()</p></td>
-<td></td>
+<td><p>Gives the image of one 2D Gaussian on a constant background as a list of lists.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model2DGaussian_numpy</span></code>()</p></td>
-<td></td>
+<td><p>Gives the image of one 2D Gaussian on a constant background as a numpy array.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1847,7 +1849,7 @@
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1866,6 +1868,11 @@
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

@@ -71,6 +71,17 @@ Above, a two dimensional histogram with linear spaced bins is shown.
 
 .. GENERATED FROM PYTHON SOURCE LINES 55-87
 
+
+
+.. image-sg:: /auto_examples/miscellaneous/images/sphx_glr_plot_histogram_1D_001.png
+   :alt: plot histogram 1D
+   :srcset: /auto_examples/miscellaneous/images/sphx_glr_plot_histogram_1D_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. code-block:: Python
 
     import tttrlib
@@ -105,6 +116,11 @@ Above, a two dimensional histogram with linear spaced bins is shown.
     ax[2].semilogx(bins, hist, 'y')
 
     p.show()
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.556 seconds)
 
 
 .. _sphx_glr_download_auto_examples_miscellaneous_plot_histogram_1D.py:

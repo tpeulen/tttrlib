@@ -61,6 +61,12 @@ the data.
     PIXEL_SIZE_NM = 40.0
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 41-46
 
 The microscope
@@ -84,6 +90,12 @@ contrast s2ISM exploits.
                 dy = (row - (SIDE - 1) / 2) * 1.6
                 psf[z, k] = np.exp(-(((xx - (N / 2 + dx / 2)) ** 2
                                       + (yy - (N / 2 + dy / 2)) ** 2) / (2 * sigma ** 2)))
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 59-63
@@ -114,6 +126,12 @@ above and below it.
     apr = tttrlib.CLSMSuperRes.apr_reconstruction(data, usf=10)[0]
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 80-82
 
 The reconstruction
@@ -133,6 +151,20 @@ The reconstruction
           f"{confocal.max() / np.median(confocal):.1f}")
     print(f"s2ISM    contrast (max/background) : "
           f"{focal_plane.max() / max(np.median(focal_plane), 1e-9):.1f}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    photons assigned to the focal plane: 36.3 %
+    confocal contrast (max/background) : 13.0
+    s2ISM    contrast (max/background) : 46.8
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 94-96
@@ -156,6 +188,22 @@ pushed into the defocused planes by s2ISM, leaving the beads behind.
         ax.axis("off")
     plt.tight_layout()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/ism/images/sphx_glr_plot_s2ism_sectioning_001.png
+   :alt: Confocal (channel sum), APR-ISM, s2ISM, focal plane, s2ISM, defocused planes
+   :srcset: /auto_examples/ism/images/sphx_glr_plot_s2ism_sectioning_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.296 seconds)
 
 
 .. _sphx_glr_download_auto_examples_ism_plot_s2ism_sectioning.py:

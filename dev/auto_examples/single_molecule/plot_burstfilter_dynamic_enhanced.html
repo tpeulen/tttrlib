@@ -7,19 +7,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="Enhanced BurstFilter: Dynamic Parameter Changes Example" />
+<meta property="og:title" content="Changing burst filters" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="auto_examples/single_molecule/plot_burstfilter_dynamic_enhanced.html" />
 <meta property="og:site_name" content="tttrlib" />
-<meta property="og:description" content="This example demonstrates the enhanced BurstFilter class with dynamic filtering capabilities. Users can now change filter parameters and see previously filtered bursts “reappear”. Key features demo..." />
+<meta property="og:description" content="Burst filters usually need some trying. This example finds the bursts of a measurement once and then applies different filters to them. Each filter works on the bursts that are left. A looser filte..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_auto_examples_single_molecule_plot_burstfilter_dynamic_enhanced_e4d816d5.png" />
-<meta property="og:image:alt" content="This example demonstrates the enhanced BurstFilter class with dynamic filtering capabilities. Users can now change filter parameters and see previously filtered bursts “reappear”. Key features demo..." />
-<meta name="description" content="This example demonstrates the enhanced BurstFilter class with dynamic filtering capabilities. Users can now change filter parameters and see previously filtered bursts “reappear”. Key features demo..." />
+<meta property="og:image" content="_images/social_previews/summary_auto_examples_single_molecule_plot_burstfilter_dynamic_enhanced_b8d24c84.png" />
+<meta property="og:image:alt" content="Burst filters usually need some trying. This example finds the bursts of a measurement once and then applies different filters to them. Each filter works on the bursts that are left. A looser filte..." />
+<meta name="description" content="Burst filters usually need some trying. This example finds the bursts of a measurement once and then applies different filters to them. Each filter works on the bursts that are left. A looser filte..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Enhanced BurstFilter: Dynamic Parameter Changes Example &#8212; tttrlib v0.27.0a1</title>
+    <title>Changing burst filters &#8212; tttrlib v0.27.0a1</title>
   
   
   
@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/single_molecule/plot_burstfilter_dynamic_enhanced';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -76,11 +76,12 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="author" title="About these documents" href="../../about.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Microtime Range Selection Example" href="plot_microtime_selection_example.html" />
-    <link rel="prev" title="Lifetime-resolved HMM: separating a dark state from real FRET" href="plot_hmm_lifetime_posterior.html" />
+    <link rel="next" title="Burst selection routines" href="plot_single_molecule_burst_selection.html" />
+    <link rel="prev" title="Burst variance: is a photon ratio constant inside a burst?" href="plot_burst_variance.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -461,9 +462,9 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../beginner/index.html">Beginner Examples for tttrlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_06_record_kinds.html">Basic Example 6: photons and scanner markers in one record stream</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../beginner/plot_00_tttr_files.html">Basic operations with TTTR files</a></li>
 
-<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_06_record_kinds.html">Basic Example 6: photons and scanner markers in one record stream</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../beginner/plot_05_microscopy.html">Basic Example 5: Zeiss LSM 980 CLSM walkthrough</a></li>
 
 
@@ -475,8 +476,8 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../correlation/index.html">Fluorescence correlation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_estimate_noise.html">Estimating the noise of the correlation curves</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_sliced_correlation.html">Correlation of sliced TTTR objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_estimate_noise.html">Estimating the noise of the correlation curves</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_gated_correlation.html">Micro time gated correlation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_full_correlation.html">Full correlation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation.html">Confocor3 two channel cross-correlation</a></li>
@@ -495,14 +496,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_crop.html">Image cropping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_rebin.html">Image rebinning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_marker.html">Marker in Scanning microscopy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments.html">Mean lifetime images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_transform.html">Image transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flim/plot_mean_lifetime.html">Mean lifetime images</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments_bg.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments.html">Mean lifetime images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_pixel_masks.html">Using Pixel masks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_read_clsm_data.html">Reading of CLSM data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor.html">Phasor analysis of images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor_decay_stack.html">Phasors of a stack of decays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments_bg.html">Mean lifetime images with much background</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_tutorial_python.html">Tutorial: Image construction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_mle_lifetime.html">Lifetime and anisotropy of all pixels</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_export_flim_tiff.html">Exporting FLIM images to TIFF (no ImageJ)</a></li>
@@ -537,28 +537,23 @@
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_2D.html">Make a 2D Histogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_1D.html">Make a 1D Histogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_watershed_marching_squares.html">Region segmentation: watershed and iso-contours</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_image_kernels.html">Image kernels: filter, find, and measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_richardson_lucy_deconvolution.html">Richardson-Lucy deconvolution of an image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_image_kernels.html">Image kernels: filter, find, and measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_benchmark.html">Benchmark of histogram routines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_registry_composition.html">The registry: discover algorithms and compose a pipeline</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../release_highlights/index.html">Release Highlights</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_24_0.html">Release Highlights for tttrlib 0.24</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_20_0.html">Release Highlights for tttrlib 0.23</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Single-molecule</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="plot_single_molecule_mcs.html">Intensity traces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_pda_synthetic.html">PDA from a synthetic photon distribution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_burst_variance.html">Burst variance: is a photon ratio constant inside a burst?</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Changing burst filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_single_molecule_burst_selection.html">Burst selection routines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_lattice_two_state.html">The HMM lattice on a two-state intensity trace</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_minimal.html">Minimal Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_background_rate.html">Estimating the background count rate from inter-photon times</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_burstfilter_with_selection.html">BurstFilter with TTTRSelection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_minimal.html">Minimal Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_burst_feature_clustering.html">Clustering burst features: k-means and HDBSCAN</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_example_fixed.html">Microtime Range Selection Example (Fixed Version)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_reference_decay_linearization.html">TAC linearization from a reference-dye decay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_variational_bayes.html">Variational Bayes for the photon-stream HMM: posterior and ELBO</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_clsm_superres_esrrf.html">CLSM Super-Resolution (eSRRF) Photon Reassignment Example</a></li>
@@ -568,20 +563,15 @@
 <li class="toctree-l2"><a class="reference internal" href="plot_burst_analysis_json.html">Burst Analysis with JSON Parameter Support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_burstml_two_state.html">BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_two_cde.html">2CDE: within-burst dynamics without a kinetic model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_clsm_superres_resolution_curve.html">CLSM Super-Resolution (eSRRF) Resolution Curve Demonstration (Unverified Toy Model)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_burst_pipeline.html">A full burst pipeline: simulate, search, select, resolve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_fret_burst_analysis.html">FRET Burst Analysis with BurstFilter Class</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_hmm_lifetime_posterior.html">Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Enhanced BurstFilter: Dynamic Parameter Changes Example</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_example.html">Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_burst_analysis_with_filter.html">Burst Analysis with BurstFilter Class and Photon Masking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_lifetime_posterior.html">Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_example.html">Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_analysis.html">Photon-by-photon HMM (H2MM) of smFRET dynamics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_distance_refinement.html">Refining distances and kinetics together (3-state)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_bootstrap.html">Error bars on a maximum-likelihood fit, by resampling bursts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_01_burst_analysis.html">Burst Analysis Example with BurstFilter</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_microtime_linearization.html">Microtime Linearization</a></li>
 
 
@@ -590,7 +580,6 @@
 
 
 
-<li class="toctree-l2"><a class="reference internal" href="plot_01_burst_analysis.html">Burst Analysis Example with BurstFilter</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_single_molecule_pda_2.html">Photon distribution analysis - 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_state_channels.html">HMM state decoding: faithful distributions and how to store them</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_phasor_diagnostic.html">A phasor check on a converged fit</a></li>
@@ -604,29 +593,23 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tttr/index.html">Working with TTTR objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_transcode.html">TTTR writing / Transcode</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_header.html">TTTR-Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_files.html">Working with TTTR files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_microtime_histogram.html">Micro time histograms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_header.html">TTTR-Header</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_read_benchmark.html">Time to read TTTR files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_write.html">TTTR writing / Modify CLSM files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_pto_bundle_files.html">Bundling a measurement’s files into a .pto</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_file_conversion.html">TTTR file conversion between formats</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_spcqc.html">Becker &amp; Hickl SPC-QC files and conversion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_write_read_roundtrip_simulated.html">Write a simulated photon stream, read it back</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/t2_t3_conversion.html">Convert PicoQuant T2 &lt;-&gt; T3 record modes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_files.html">Working with TTTR files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/compression_example.html">TTTR compression examples</a></li>
 </ul>
 </details></li>
 </ul>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../microtime_linearization_example.html">Microtime linearization with channel-specific LUTs and shifts</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../clsm_memory_usage_example.html">CLSM image memory usage reporting</a></li>
-</ul>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../beginner/index.html">Beginner Examples for tttrlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_06_record_kinds.html">Basic Example 6: photons and scanner markers in one record stream</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../beginner/plot_00_tttr_files.html">Basic operations with TTTR files</a></li>
 
-<li class="toctree-l2"><a class="reference internal" href="../beginner/plot_06_record_kinds.html">Basic Example 6: photons and scanner markers in one record stream</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../beginner/plot_05_microscopy.html">Basic Example 5: Zeiss LSM 980 CLSM walkthrough</a></li>
 
 
@@ -638,8 +621,8 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../correlation/index.html">Fluorescence correlation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_estimate_noise.html">Estimating the noise of the correlation curves</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_sliced_correlation.html">Correlation of sliced TTTR objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../correlation/plot_estimate_noise.html">Estimating the noise of the correlation curves</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_gated_correlation.html">Micro time gated correlation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_full_correlation.html">Full correlation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../correlation/plot_confocor3_two_ch_correlation.html">Confocor3 two channel cross-correlation</a></li>
@@ -658,14 +641,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_crop.html">Image cropping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_rebin.html">Image rebinning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_marker.html">Marker in Scanning microscopy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments.html">Mean lifetime images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_transform.html">Image transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flim/plot_mean_lifetime.html">Mean lifetime images</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments_bg.html">Mean lifetime images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments.html">Mean lifetime images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_pixel_masks.html">Using Pixel masks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_read_clsm_data.html">Reading of CLSM data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor.html">Phasor analysis of images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_phasor_decay_stack.html">Phasors of a stack of decays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flim/plot_lifetime_moments_bg.html">Mean lifetime images with much background</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_tutorial_python.html">Tutorial: Image construction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_mle_lifetime.html">Lifetime and anisotropy of all pixels</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../flim/plot_export_flim_tiff.html">Exporting FLIM images to TIFF (no ImageJ)</a></li>
@@ -702,7 +684,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../ism/plot_sofism_simulation.html">SOFISM on a sample simulated with tttrlib’s photon simulator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ism/plot_ism_esrrf_comparison.html">ISM, SOFISM and eSRRF side by side on a resolution target</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ism/plot_line_pattern_ism_simulation.html">ISM &amp; eSRRF Rayleigh Resolution Benchmark: 2D Diagonal Line Chirp</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../ism/ism_reconstruction.html">ISM reconstruction of a PTU file</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../microscopy_localization/index.html">Image Localization Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -713,28 +694,23 @@
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_2D.html">Make a 2D Histogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_1D.html">Make a 1D Histogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_watershed_marching_squares.html">Region segmentation: watershed and iso-contours</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_image_kernels.html">Image kernels: filter, find, and measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_richardson_lucy_deconvolution.html">Richardson-Lucy deconvolution of an image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_image_kernels.html">Image kernels: filter, find, and measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_histogram_benchmark.html">Benchmark of histogram routines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../miscellaneous/plot_registry_composition.html">The registry: discover algorithms and compose a pipeline</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../release_highlights/index.html">Release Highlights</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_24_0.html">Release Highlights for tttrlib 0.24</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_highlights/plot_release_highlights_0_20_0.html">Release Highlights for tttrlib 0.23</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Single-molecule</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="plot_single_molecule_mcs.html">Intensity traces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_pda_synthetic.html">PDA from a synthetic photon distribution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_burst_variance.html">Burst variance: is a photon ratio constant inside a burst?</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Changing burst filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_single_molecule_burst_selection.html">Burst selection routines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_lattice_two_state.html">The HMM lattice on a two-state intensity trace</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_minimal.html">Minimal Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_background_rate.html">Estimating the background count rate from inter-photon times</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_burstfilter_with_selection.html">BurstFilter with TTTRSelection Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_minimal.html">Minimal Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_burst_feature_clustering.html">Clustering burst features: k-means and HDBSCAN</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_example_fixed.html">Microtime Range Selection Example (Fixed Version)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_reference_decay_linearization.html">TAC linearization from a reference-dye decay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_variational_bayes.html">Variational Bayes for the photon-stream HMM: posterior and ELBO</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_clsm_superres_esrrf.html">CLSM Super-Resolution (eSRRF) Photon Reassignment Example</a></li>
@@ -744,20 +720,15 @@
 <li class="toctree-l2"><a class="reference internal" href="plot_burst_analysis_json.html">Burst Analysis with JSON Parameter Support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_burstml_two_state.html">BurstML: maximum-likelihood analysis of diffusing two-state FRET bursts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_two_cde.html">2CDE: within-burst dynamics without a kinetic model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_clsm_superres_resolution_curve.html">CLSM Super-Resolution (eSRRF) Resolution Curve Demonstration (Unverified Toy Model)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_burst_pipeline.html">A full burst pipeline: simulate, search, select, resolve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_fret_burst_analysis.html">FRET Burst Analysis with BurstFilter Class</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_hmm_lifetime_posterior.html">Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Enhanced BurstFilter: Dynamic Parameter Changes Example</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_example.html">Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_burst_analysis_with_filter.html">Burst Analysis with BurstFilter Class and Photon Masking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hmm_lifetime_posterior.html">Lifetime-resolved HMM: separating a dark state from real FRET</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_microtime_selection_example.html">Microtime Range Selection Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_analysis.html">Photon-by-photon HMM (H2MM) of smFRET dynamics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_distance_refinement.html">Refining distances and kinetics together (3-state)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_bootstrap.html">Error bars on a maximum-likelihood fit, by resampling bursts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_01_burst_analysis.html">Burst Analysis Example with BurstFilter</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_microtime_linearization.html">Microtime Linearization</a></li>
 
 
@@ -766,7 +737,6 @@
 
 
 
-<li class="toctree-l2"><a class="reference internal" href="plot_01_burst_analysis.html">Burst Analysis Example with BurstFilter</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_single_molecule_pda_2.html">Photon distribution analysis - 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_state_channels.html">HMM state decoding: faithful distributions and how to store them</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_hmm_phasor_diagnostic.html">A phasor check on a converged fit</a></li>
@@ -781,24 +751,20 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../streaming/index.html">Streaming / Real-Time Analysis Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../streaming/plot_streaming_bursts.html">Streaming Burst Detection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../streaming/plot_streaming_flim.html">Streaming FLIM Phasor and Decay</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../streaming/stream_to_many_consumers.html">One photon stream, one file, and live analysis in a single pass</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../streaming/plot_streaming_correlation.html">Streaming FCS Correlation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../streaming/stream_to_any_format.html">Stream a photon measurement into every container that can take one</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tttr/index.html">Working with TTTR objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_transcode.html">TTTR writing / Transcode</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_header.html">TTTR-Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_files.html">Working with TTTR files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_microtime_histogram.html">Micro time histograms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_header.html">TTTR-Header</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_read_benchmark.html">Time to read TTTR files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_write.html">TTTR writing / Modify CLSM files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_pto_bundle_files.html">Bundling a measurement’s files into a .pto</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_file_conversion.html">TTTR file conversion between formats</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_spcqc.html">Becker &amp; Hickl SPC-QC files and conversion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tttr/plot_write_read_roundtrip_simulated.html">Write a simulated photon stream, read it back</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/t2_t3_conversion.html">Convert PicoQuant T2 &lt;-&gt; T3 record modes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/plot_tttr_files.html">Working with TTTR files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tttr/compression_example.html">TTTR compression examples</a></li>
 </ul>
 </details></li>
 </ul>
@@ -855,7 +821,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Single-molecule</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Enhanced BurstFilter: Dynamic Parameter Changes Example</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Changing burst filters</span></li>
   </ul>
 </nav>
 </div>
@@ -877,206 +843,96 @@
 <p><a class="reference internal" href="#sphx-glr-download-auto-examples-single-molecule-plot-burstfilter-dynamic-enhanced-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
-<section class="sphx-glr-example-title" id="enhanced-burstfilter-dynamic-parameter-changes-example">
-<span id="sphx-glr-auto-examples-single-molecule-plot-burstfilter-dynamic-enhanced-py"></span><h1>Enhanced BurstFilter: Dynamic Parameter Changes Example<a class="headerlink" href="#enhanced-burstfilter-dynamic-parameter-changes-example" title="Link to this heading">#</a></h1>
-<p>This example demonstrates the enhanced BurstFilter class with dynamic filtering capabilities.
-Users can now change filter parameters and see previously filtered bursts “reappear”.</p>
-<p>Key features demonstrated:
-- Dynamic parameter changes without permanent burst removal
-- Filter state tracking and reapplication
-- Burst reappearance when parameters are relaxed
-- Filter reset and clearing capabilities</p>
-<p>Import required libraries</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">tttrlib</span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
-</span></pre></div></div>
-<section id="load-sample-data">
-<h2>Load sample data<a class="headerlink" href="#load-sample-data" title="Link to this heading">#</a></h2>
-<p>For this example, we’ll use sample data. In practice, you would load your own TTTR files.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Note: This example requires actual TTTR data to run completely.</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">For demonstration purposes, we</span><span class="s2">'</span><span class="s2">ll show the enhanced workflow.</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+<section class="sphx-glr-example-title" id="changing-burst-filters">
+<span id="sphx-glr-auto-examples-single-molecule-plot-burstfilter-dynamic-enhanced-py"></span><h1>Changing burst filters<a class="headerlink" href="#changing-burst-filters" title="Link to this heading">#</a></h1>
+<p>Burst filters usually need some trying. This example finds the bursts of a measurement once and then
+applies different filters to them.</p>
+<p>Each filter works on the bursts that are left. A looser filter therefore does not bring removed bursts
+back. Call <code class="docutils literal notranslate"><span class="pre">clear_filters</span></code> first, which restores all bursts that were found.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="pathlib.Path"><span class="n">Path</span></a><span class="w">
 </span><span class="w">
-</span><span class="c1"># In a real scenario, you would load data like this:</span><span class="w">
-</span><span class="c1"># data = tttrlib.TTTR('your_file.ptu', 'PTU')</span><span class="w">
-</span><span class="c1"># burst_filter = tttrlib.BurstFilter(data)</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">tttrlib</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Make the `examples` package importable when this script is run directly,</span><span class="w">
+</span><span class="c1"># from any working directory.</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">sys</span><span class="o">.</span><span class="n">path</span></a><span class="p">[</span><span class="p">:</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">_p</span><span class="p">)</span> <span class="k">for</span> <span class="n">_p</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="pathlib.Path"><span class="n">Path</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="vm">__file__</span></a><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">parents</span><span class="w">
+</span>                <span class="k">if</span> <span class="p">(</span><span class="n">_p</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">examples</span><span class="s2">&quot;</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">_example_data.py</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">examples</span><span class="nn">.</span><span class="nn">_example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_data_path</span><span class="w">
+</span><span class="w">
+</span><span class="n">data</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">TTTR</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">get_data_path</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">bh/bh_spc132.spc</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">SPC-130</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
+<section id="find-the-bursts">
+<h2>Find the bursts<a class="headerlink" href="#find-the-bursts" title="Link to this heading">#</a></h2>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">burst_filter</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">BurstFilter</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="w">
+</span><span class="n">burst_filter</span><span class="o">.</span><span class="n">set_burst_parameters</span><span class="p">(</span><span class="n">min_photons</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">window_photons</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">window_time_max</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">)</span><span class="w">
+</span><span class="n">burst_filter</span><span class="o">.</span><span class="n">find_bursts</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">all_bursts</span></a> <span class="o">=</span> <span class="n">burst_filter</span><span class="o">.</span><span class="n">burst_properties</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">bursts found: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">all_bursts</span></a><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>bursts found: 293
+</pre></div>
+</div>
 </section>
-</section>
-<section id="enhanced-burstfilter-workflow-demonstration">
-<h1>Enhanced BurstFilter Workflow Demonstration<a class="headerlink" href="#enhanced-burstfilter-workflow-demonstration" title="Link to this heading">#</a></h1>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">=</span><span class="s2">&quot;</span><span class="o">*</span><span class="mi">70</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ENHANCED BURSTFILTER: Dynamic Filtering Workflow</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">=</span><span class="s2">&quot;</span><span class="o">*</span><span class="mi">70</span><span class="p">)</span><span class="w">
+<section id="apply-filters">
+<h2>Apply filters<a class="headerlink" href="#apply-filters" title="Link to this heading">#</a></h2>
+<p>Sizes are numbers of photons, durations are in seconds.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">burst_filter</span><span class="o">.</span><span class="n">filter_by_size</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">at least 100 photons: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">burst_filter</span><span class="o">.</span><span class="n">get_bursts</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="c1"># Simulate the workflow (would need real data to execute)</span><span class="w">
-</span><span class="w">
-</span><span class="n">workflow_steps</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span><span class="s2">
-</span><span class="s2">1. INITIAL BURST DETECTION</span><span class="s2">
-</span><span class="s2">   burst_filter = tttrlib.BurstFilter(data)</span><span class="s2">
-</span><span class="s2">   burst_filter.set_burst_parameters(min_photons=30, window_photons=10, window_time_max=1e-3)</span><span class="s2">
-</span><span class="s2">   bursts = burst_filter.find_bursts()  # Stores raw_bursts internally</span><span class="s2">
-</span><span class="s2">   print(f</span><span class="s2">&quot;</span><span class="s2">Found </span><span class="s2">{</span><span class="s2">len(bursts)} raw bursts</span><span class="s2">&quot;</span><span class="s2">)</span><span class="s2">
-</span><span class="s2">
-</span><span class="s2">2. APPLY INITIAL FILTERS (tracked automatically)</span><span class="s2">
-</span><span class="s2">   burst_filter.filter_by_size(min_size=50, max_size=1000)      # Size filter</span><span class="s2">
-</span><span class="s2">   burst_filter.filter_by_duration(min_duration=1e-4, max_duration=1e-2)  # Duration filter</span><span class="s2">
-</span><span class="s2">   burst_filter.merge_bursts(max_gap=5)                         # Merge close bursts</span><span class="s2">
-</span><span class="s2">   print(f</span><span class="s2">&quot;</span><span class="s2">After initial filtering: </span><span class="s2">{</span><span class="s2">len(burst_filter.get_bursts())} bursts</span><span class="s2">&quot;</span><span class="s2">)</span><span class="s2">
-</span><span class="s2">
-</span><span class="s2">3. DYNAMIC PARAMETER CHANGES - BURSTS CAN </span><span class="s2">&quot;</span><span class="s2">REAPPEAR</span><span class="s2">&quot;</span><span class="s2">
-</span><span class="s2">   # Relax size filter - smaller bursts come back</span><span class="s2">
-</span><span class="s2">   burst_filter.filter_by_size(min_size=25, max_size=1000)</span><span class="s2">
-</span><span class="s2">   print(f</span><span class="s2">&quot;</span><span class="s2">After relaxing size filter: </span><span class="s2">{</span><span class="s2">len(burst_filter.get_bursts())} bursts</span><span class="s2">&quot;</span><span class="s2">)</span><span class="s2">
-</span><span class="s2">
-</span><span class="s2">   # Tighten duration filter - more bursts filtered out</span><span class="s2">
-</span><span class="s2">   burst_filter.filter_by_duration(min_duration=5e-4, max_duration=5e-3)</span><span class="s2">
-</span><span class="s2">   print(f</span><span class="s2">&quot;</span><span class="s2">After tightening duration filter: </span><span class="s2">{</span><span class="s2">len(burst_filter.get_bursts())} bursts</span><span class="s2">&quot;</span><span class="s2">)</span><span class="s2">
-</span><span class="s2">
-</span><span class="s2">4. FILTER RESET AND REAPPLICATION</span><span class="s2">
-</span><span class="s2">   # Reset to original unfiltered bursts</span><span class="s2">
-</span><span class="s2">   burst_filter.reset_to_raw_bursts()</span><span class="s2">
-</span><span class="s2">   print(f</span><span class="s2">&quot;</span><span class="s2">After reset to raw: </span><span class="s2">{</span><span class="s2">len(burst_filter.get_bursts())} bursts</span><span class="s2">&quot;</span><span class="s2">)</span><span class="s2">
-</span><span class="s2">
-</span><span class="s2">   # Reapply all filters with current parameters</span><span class="s2">
-</span><span class="s2">   burst_filter.reapply_filters()</span><span class="s2">
-</span><span class="s2">   print(f</span><span class="s2">&quot;</span><span class="s2">After reapplying filters: </span><span class="s2">{</span><span class="s2">len(burst_filter.get_bursts())} bursts</span><span class="s2">&quot;</span><span class="s2">)</span><span class="s2">
-</span><span class="s2">
-</span><span class="s2">5. COMPLETE FILTER CLEARING</span><span class="s2">
-</span><span class="s2">   # Clear all filters and start fresh</span><span class="s2">
-</span><span class="s2">   burst_filter.clear_filters()</span><span class="s2">
-</span><span class="s2">   print(f</span><span class="s2">&quot;</span><span class="s2">After clearing all filters: </span><span class="s2">{</span><span class="s2">len(burst_filter.get_bursts())} bursts</span><span class="s2">&quot;</span><span class="s2">)</span><span class="s2">
-</span><span class="s2">&quot;&quot;&quot;</span><span class="w">
-</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="n">workflow_steps</span><span class="p">)</span><span class="w">
+</span><span class="n">burst_filter</span><span class="o">.</span><span class="n">filter_by_duration</span><span class="p">(</span><span class="mf">2e-3</span><span class="p">,</span> <span class="mf">10e-3</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">strict</span></a> <span class="o">=</span> <span class="n">burst_filter</span><span class="o">.</span><span class="n">burst_properties</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">and 2 to 10 ms long: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">strict</span></a><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-</section>
-<section id="key-benefits-of-enhanced-burstfilter">
-<h1>Key Benefits of Enhanced BurstFilter<a class="headerlink" href="#key-benefits-of-enhanced-burstfilter" title="Link to this heading">#</a></h1>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">benefits</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span><span class="s2">
-</span><span class="s2">KEY BENEFITS OF ENHANCED BURSTFILTER:</span><span class="s2">
-</span><span class="s2">
-</span><span class="s2">✅ DYNAMIC PARAMETER CHANGES</span><span class="s2">
-</span><span class="s2">   - Change filter parameters without permanent burst loss</span><span class="s2">
-</span><span class="s2">   - Previously filtered bursts can reappear when parameters are relaxed</span><span class="s2">
-</span><span class="s2">   - Interactive exploration of filter effects</span><span class="s2">
-</span><span class="s2">
-</span><span class="s2">✅ FILTER STATE TRACKING</span><span class="s2">
-</span><span class="s2">   - Automatic tracking of applied filters and their parameters</span><span class="s2">
-</span><span class="s2">   - Reproducible filtering pipelines</span><span class="s2">
-</span><span class="s2">   - Easy parameter adjustment and reapplication</span><span class="s2">
-</span><span class="s2">
-</span><span class="s2">✅ IMPROVED USER EXPERIENCE</span><span class="s2">
-</span><span class="s2">   - No need to restart burst search when adjusting filters</span><span class="s2">
-</span><span class="s2">   - Intuitive workflow: find bursts once, filter dynamically</span><span class="s2">
-</span><span class="s2">   - Better control over burst analysis process</span><span class="s2">
-</span><span class="s2">
-</span><span class="s2">✅ BACKWARD COMPATIBILITY</span><span class="s2">
-</span><span class="s2">   - All existing code continues to work unchanged</span><span class="s2">
-</span><span class="s2">   - New methods are additive, not replacing existing functionality</span><span class="s2">
-</span><span class="s2">   - Same performance for static filtering workflows</span><span class="s2">
-</span><span class="s2">
-</span><span class="s2">✅ ADVANCED ANALYSIS CAPABILITIES</span><span class="s2">
-</span><span class="s2">   - Compare different filtering strategies easily</span><span class="s2">
-</span><span class="s2">   - Optimize parameters interactively</span><span class="s2">
-</span><span class="s2">   - Support for complex multi-stage filtering pipelines</span><span class="s2">
-</span><span class="s2">&quot;&quot;&quot;</span><span class="w">
-</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="n">benefits</span><span class="p">)</span><span class="w">
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>at least 100 photons: 107
+and 2 to 10 ms long: 87
+</pre></div>
+</div>
+<p>A looser filter changes nothing, because the smaller bursts are already removed.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">burst_filter</span><span class="o">.</span><span class="n">filter_by_size</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">looser size filter on top: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">burst_filter</span><span class="o">.</span><span class="n">get_bursts</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>looser size filter on top: 87
+</pre></div>
+</div>
 </section>
-<section id="code-example-for-dynamic-filtering">
-<h1>Code Example for Dynamic Filtering<a class="headerlink" href="#code-example-for-dynamic-filtering" title="Link to this heading">#</a></h1>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">code_example</span> <span class="o">=</span> <span class="s1">'''</span><span class="s1">
-</span><span class="s1"># Enhanced BurstFilter usage example</span><span class="s1">
-</span><span class="s1">
-</span><span class="s1">import tttrlib</span><span class="s1">
-</span><span class="s1">
-</span><span class="s1"># Load data</span><span class="s1">
-</span><span class="s1">data = tttrlib.TTTR(</span><span class="s1">'</span><span class="s1">experiment.ptu</span><span class="s1">'</span><span class="s1">, </span><span class="s1">'</span><span class="s1">PTU</span><span class="s1">'</span><span class="s1">)</span><span class="s1">
-</span><span class="s1">bf = tttrlib.BurstFilter(data)</span><span class="s1">
-</span><span class="s1">
-</span><span class="s1"># Set burst search parameters</span><span class="s1">
-</span><span class="s1">bf.set_burst_parameters(min_photons=30, window_photons=10, window_time_max=1e-3)</span><span class="s1">
-</span><span class="s1">
-</span><span class="s1"># Find bursts (stores raw_bursts internally)</span><span class="s1">
-</span><span class="s1">bursts = bf.find_bursts()</span><span class="s1">
-</span><span class="s1">print(f</span><span class="s1">&quot;</span><span class="s1">Initial bursts: </span><span class="s1">{</span><span class="s1">len(bursts)}</span><span class="s1">&quot;</span><span class="s1">)</span><span class="s1">
-</span><span class="s1">
-</span><span class="s1"># Apply filters (tracked automatically)</span><span class="s1">
-</span><span class="s1">bf.filter_by_size(min_size=50)</span><span class="s1">
-</span><span class="s1">bf.filter_by_duration(min_duration=1e-4, max_duration=1e-2)</span><span class="s1">
-</span><span class="s1">print(f</span><span class="s1">&quot;</span><span class="s1">After filtering: </span><span class="s1">{</span><span class="s1">len(bf.get_bursts())}</span><span class="s1">&quot;</span><span class="s1">)</span><span class="s1">
-</span><span class="s1">
-</span><span class="s1"># Change parameters - bursts can reappear!</span><span class="s1">
-</span><span class="s1">bf.filter_by_size(min_size=25)  # More permissive</span><span class="s1">
-</span><span class="s1">print(f</span><span class="s1">&quot;</span><span class="s1">After parameter change: </span><span class="s1">{</span><span class="s1">len(bf.get_bursts())}</span><span class="s1">&quot;</span><span class="s1">)  # May show more bursts</span><span class="s1">
-</span><span class="s1">
-</span><span class="s1"># Reset and reapply with different strategy</span><span class="s1">
-</span><span class="s1">bf.reset_to_raw_bursts()</span><span class="s1">
-</span><span class="s1">bf.filter_by_size(min_size=100)  # More restrictive</span><span class="s1">
-</span><span class="s1">bf.filter_by_duration(min_duration=1e-3)  # Longer bursts only</span><span class="s1">
-</span><span class="s1">print(f</span><span class="s1">&quot;</span><span class="s1">New filtering strategy: </span><span class="s1">{</span><span class="s1">len(bf.get_bursts())}</span><span class="s1">&quot;</span><span class="s1">)</span><span class="s1">
-</span><span class="s1">
-</span><span class="s1"># Clear everything and start over</span><span class="s1">
-</span><span class="s1">bf.clear_filters()</span><span class="s1">
-</span><span class="s1">bursts = bf.find_bursts()  # Fresh start</span><span class="s1">
-</span><span class="s1">'''</span><span class="w">
+<section id="start-again-with-other-filters">
+<h2>Start again with other filters<a class="headerlink" href="#start-again-with-other-filters" title="Link to this heading">#</a></h2>
+<p>The burst search does not have to be repeated.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">burst_filter</span><span class="o">.</span><span class="n">clear_filters</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">after clear_filters: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">burst_filter</span><span class="o">.</span><span class="n">get_bursts</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">CODE EXAMPLE:</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="n">code_example</span><span class="p">)</span><span class="w">
+</span><span class="n">burst_filter</span><span class="o">.</span><span class="n">filter_by_size</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span><span class="w">
+</span><span class="n">burst_filter</span><span class="o">.</span><span class="n">filter_by_duration</span><span class="p">(</span><span class="mf">2e-3</span><span class="p">,</span> <span class="mf">10e-3</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">loose</span></a> <span class="o">=</span> <span class="n">burst_filter</span><span class="o">.</span><span class="n">burst_properties</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">at least 40 photons and 2 to 10 ms long: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">loose</span></a><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>after clear_filters: 293
+at least 40 photons and 2 to 10 ms long: 211
+</pre></div>
+</div>
 </section>
-<section id="testing-the-enhanced-functionality">
-<h1>Testing the Enhanced Functionality<a class="headerlink" href="#testing-the-enhanced-functionality" title="Link to this heading">#</a></h1>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">=</span><span class="s2">&quot;</span><span class="o">*</span><span class="mi">50</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">TESTING ENHANCED FUNCTIONALITY</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">=</span><span class="s2">&quot;</span><span class="o">*</span><span class="mi">50</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="k">try</span><span class="p">:</span><span class="w">
-</span>    <span class="c1"># Test that enhanced methods exist</span><span class="w">
-</span>    <span class="n">bf_class</span> <span class="o">=</span> <span class="n">tttrlib</span><span class="o">.</span><span class="n">BurstFilter</span><span class="w">
-</span><span class="w">
-</span>    <span class="n">enhanced_methods</span> <span class="o">=</span> <span class="p">[</span><span class="w">
-</span>        <span class="s1">'</span><span class="s1">reset_to_raw_bursts</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>        <span class="s1">'</span><span class="s1">reapply_filters</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>        <span class="s1">'</span><span class="s1">clear_filters</span><span class="s1">'</span><span class="w">
-</span>    <span class="p">]</span><span class="w">
-</span><span class="w">
-</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Checking for enhanced methods:</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span>    <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="n">enhanced_methods</span><span class="p">:</span><span class="w">
-</span>        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">bf_class</span><span class="p">,</span> <span class="n">method</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">  ✓ </span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span>        <span class="k">else</span><span class="p">:</span><span class="w">
-</span>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">  ✗ </span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2"> - MISSING</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span>    <span class="c1"># Test Python interface methods</span><span class="w">
-</span>    <span class="n">python_methods</span> <span class="o">=</span> <span class="p">[</span><span class="w">
-</span>        <span class="s1">'</span><span class="s1">find_bursts_as_list</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>        <span class="s1">'</span><span class="s1">filter_by_size_as_list</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>        <span class="s1">'</span><span class="s1">reset_to_raw_bursts</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>        <span class="s1">'</span><span class="s1">reapply_filters</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>        <span class="s1">'</span><span class="s1">clear_filters</span><span class="s1">'</span><span class="w">
-</span>    <span class="p">]</span><span class="w">
-</span><span class="w">
-</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Checking Python interface methods:</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span>    <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="n">python_methods</span><span class="p">:</span><span class="w">
-</span>        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">bf_class</span><span class="p">,</span> <span class="n">method</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">  ✓ </span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span>        <span class="k">else</span><span class="p">:</span><span class="w">
-</span>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">  ✗ </span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2"> - MISSING</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">✅ Enhanced BurstFilter is ready for dynamic filtering!</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span><span class="w">
-</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">❌ Error testing enhanced functionality: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Make sure tttrlib is properly compiled with the enhancements.</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">=</span><span class="s2">&quot;</span><span class="o">*</span><span class="mi">70</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Enhanced BurstFilter demonstration complete!</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Users can now change filter parameters dynamically,</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">and previously filtered bursts will reappear as appropriate.</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">=</span><span class="s2">&quot;</span><span class="o">*</span><span class="mi">70</span><span class="p">)</span><span class="w">
+<section id="compare-the-selections">
+<h2>Compare the selections<a class="headerlink" href="#compare-the-selections" title="Link to this heading">#</a></h2>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.5</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">bursts</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">color</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">size</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">label</span></a> <span class="ow">in</span> <span class="p">(</span><span class="w">
+</span>        <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">all_bursts</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">0.75</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">all bursts</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">loose</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">tab:orange</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">at least 40 photons, 2 to 10 ms</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">strict</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">tab:blue</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">at least 100 photons, 2 to 10 ms</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">bursts</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">duration</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">bursts</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">size</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">size</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">color</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">color</span></a><span class="p">,</span><span class="w">
+</span>               <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">label</span></a><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">label</span></a><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">bursts</span></a><span class="p">)</span><span class="si">}</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xscale</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">log</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">log</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">duration (ms)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">photons per burst</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_burstfilter_dynamic_enhanced_001.png" srcset="../../_images/sphx_glr_plot_burstfilter_dynamic_enhanced_001.png" alt="plot burstfilter dynamic enhanced" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.195 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-single-molecule-plot-burstfilter-dynamic-enhanced-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/916f82bf10f93e248271d873930b8ad6/plot_burstfilter_dynamic_enhanced.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_burstfilter_dynamic_enhanced.ipynb</span></code></a></p>
@@ -1090,6 +946,7 @@ Users can now change filter parameters and see previously filtered bursts “rea
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
 </section>
+</section>
 
 
                 </article>
@@ -1102,20 +959,20 @@ Users can now change filter parameters and see previously filtered bursts “rea
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="plot_hmm_lifetime_posterior.html"
+       href="plot_burst_variance.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Lifetime-resolved HMM: separating a dark state from real FRET</p>
+        <p class="prev-next-title">Burst variance: is a photon ratio constant inside a burst?</p>
       </div>
     </a>
     <a class="right-next"
-       href="plot_microtime_selection_example.html"
+       href="plot_single_molecule_burst_selection.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Microtime Range Selection Example</p>
+        <p class="prev-next-title">Burst selection routines</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1138,16 +995,11 @@ Users can now change filter parameters and see previously filtered bursts “rea
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Enhanced BurstFilter: Dynamic Parameter Changes Example</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-sample-data">Load sample data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#find-the-bursts">Find the bursts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-filters">Apply filters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-again-with-other-filters">Start again with other filters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-the-selections">Compare the selections</a></li>
 </ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#enhanced-burstfilter-workflow-demonstration">Enhanced BurstFilter Workflow Demonstration</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#key-benefits-of-enhanced-burstfilter">Key Benefits of Enhanced BurstFilter</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#code-example-for-dynamic-filtering">Code Example for Dynamic Filtering</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-the-enhanced-functionality">Testing the Enhanced Functionality</a></li>
-</ul>
-
   </nav></div>
 
   <div class="sidebar-secondary-item">
@@ -1184,7 +1036,7 @@ Users can now change filter parameters and see previously filtered bursts “rea
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1203,6 +1055,11 @@ Users can now change filter parameters and see previously filtered bursts “rea
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

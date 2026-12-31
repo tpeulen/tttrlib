@@ -2,37 +2,24 @@
 BurstFilter with TTTRSelection Example
 ======================================
 
-This example demonstrates how to use TTTRSelection with BurstFilter for advanced
-photon selection and burst analysis.
-
-While BurstFilter currently only accepts TTTR objects directly, this example
-shows how to achieve the same functionality by creating a new TTTR object
-from selected photons using TTTRSelection.
+Search for bursts in a part of a measurement. ``BurstFilter`` takes a ``TTTR`` object, so the photons
+are selected first, with a ``TTTRSelection``, and copied to a new object.
 """
 # %%
 # Import required libraries
 import tttrlib
-import numpy as np
+import matplotlib.pyplot as plt
 
 # %%
 # Load data
 # ---------
-# Find a sample file using TTTRLIB_DATA
-import os
+# One file of a measurement of DNA with single molecules.
 from pathlib import Path
+import sys
+sys.path[:0] = [str(p) for p in Path(__file__).resolve().parents if (p / "_example_data.py").is_file()]
+from _example_data import get_data_path
 
-data_root = os.environ.get('TTTRLIB_DATA')
-if not data_root:
-    print("TTTRLIB_DATA is not set. Please set it to the root of your tttr-data repository.")
-    raise SystemExit(0)
-
-sm_dna_folder = Path(data_root) / 'bh' / 'bh_spc132_sm_dna'
-spc_files = sorted(sm_dna_folder.glob('*.spc'))
-if not spc_files:
-    print(f"No SPC files found in {sm_dna_folder}")
-    raise SystemExit(0)
-
-file_path = str(spc_files[0])
+file_path = str(get_data_path("bh/bh_spc132_sm_dna/m000.spc"))
 print(f"Loading file: {Path(file_path).name}")
 data = tttrlib.TTTR(file_path, "SPC-130")
 print(f"Total events: {len(data)}")
@@ -45,10 +32,8 @@ selection = tttrlib.TTTRSelection()
 
 # Set selection criteria (e.g., a specific time range)
 selection.set_range(1000, 50000)  # Select photons from index 1000 to 50000
-selection.set_dense(True)  # Use dense representation
 
 print(f"Selection range: {selection.start} - {selection.stop}")
-print(f"Selection is dense: {selection.is_dense()}")
 
 # %%
 # Export and import selection as JSON
@@ -62,7 +47,6 @@ new_selection = tttrlib.TTTRSelection()
 new_selection.from_json(selection_json)
 
 print(f"New selection range: {new_selection.start} - {new_selection.stop}")
-print(f"New selection is dense: {new_selection.is_dense()}")
 
 # %%
 # Apply selection to create filtered TTTR object
@@ -111,4 +95,12 @@ if len(bursts) > 0:
     print(f"  Size: min={sizes.min():.0f}, max={sizes.max():.0f}, mean={sizes.mean():.1f}")
     print(f"  Duration: min={durations.min()*1e3:.3f}ms, max={durations.max()*1e3:.1f}ms, mean={durations.mean()*1e3:.2f}ms")
 
-print("\nBurstFilter with TTTRSelection example completed successfully!")
+    fig, ax = plt.subplots(figsize=(6, 3.8))
+    ax.scatter(durations * 1e3, sizes, s=14)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlabel("duration (ms)")
+    ax.set_ylabel("photons per burst")
+    ax.set_title(f"{len(bursts)} bursts in the selected photons")
+    fig.tight_layout()
+    plt.show()

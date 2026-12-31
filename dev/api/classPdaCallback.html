@@ -85,12 +85,60 @@ $(function() {
   <div class="headertitle"><div class="title">PdaCallback Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>The function that <span class="tt"><a class="el" href="classPda.html#aa7ff29593bd7eca96cbf9b21e7bc13e6" title="Computes a 1D histogram from the 2D counting array of the two channels.">Pda.get_1dhistogram</a></span> uses to turn the photon counts of two channels into the x value of the 1D histogram.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="PdaCallback_8h_source.html">PdaCallback.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a1fe41fa6c54f9b1dde0ce97a8b67761a" id="r_a1fe41fa6c54f9b1dde0ce97a8b67761a"><td class="memItemLeft" align="right" valign="top"><a id="a1fe41fa6c54f9b1dde0ce97a8b67761a" name="a1fe41fa6c54f9b1dde0ce97a8b67761a"></a>
-virtual double&#160;</td><td class="memItemRight" valign="bottom"><b>run</b> (double ch1, double ch2)</td></tr>
+<tr class="memitem:a1fe41fa6c54f9b1dde0ce97a8b67761a" id="r_a1fe41fa6c54f9b1dde0ce97a8b67761a"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fe41fa6c54f9b1dde0ce97a8b67761a">run</a> (double ch1, double ch2)</td></tr>
+<tr class="memdesc:a1fe41fa6c54f9b1dde0ce97a8b67761a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the x value of the 1D histogram for one pair of photon counts.  <br /></td></tr>
 </table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>The function that <span class="tt"><a class="el" href="classPda.html#aa7ff29593bd7eca96cbf9b21e7bc13e6" title="Computes a 1D histogram from the 2D counting array of the two channels.">Pda.get_1dhistogram</a></span> uses to turn the photon counts of two channels into the x value of the 1D histogram. </p>
+<p>A plain <span class="tt">PdaCallback()</span> gives the ratio ch1 / ch2; every <span class="tt"><a class="el" href="classPda.html" title="Photon Distribution Analysis class for computing histograms.">Pda</a></span> starts with one. For another quantity make a subclass in Python, write its <span class="tt">run(ch1, ch2)</span> and give an object to <span class="tt"><a class="el" href="classPda.html#a92e2b3269c2e3465e0bb13c0807924b8" title="Set the callback (cb) for the computation of a 1D histogram.">Pda.set_callback</a></span>; call <span class="tt">__disown__()</span> on the object first, because the <span class="tt"><a class="el" href="classPda.html" title="Photon Distribution Analysis class for computing histograms.">Pda</a></span> deletes its callback. Shorter: <span class="tt">pda.histogram_function = lambda ch1, ch2: ch2 / (ch1 + ch2)</span> does all of this for a Python function. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a1fe41fa6c54f9b1dde0ce97a8b67761a" name="a1fe41fa6c54f9b1dde0ce97a8b67761a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fe41fa6c54f9b1dde0ce97a8b67761a">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double PdaCallback::run </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>ch1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>ch2</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the x value of the 1D histogram for one pair of photon counts. </p>
+<p><span class="tt"><a class="el" href="classPda.html#aa7ff29593bd7eca96cbf9b21e7bc13e6" title="Computes a 1D histogram from the 2D counting array of the two channels.">Pda.get_1dhistogram</a></span> calls it once for every pair of counts and keeps the answers as long as the range and the bins of the histogram stay the same. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ch1</td><td>number of photons in channel 1 (photons) </td></tr>
+    <tr><td class="paramname">ch2</td><td>number of photons in channel 2 (photons) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>ch1 / ch2 in this class, without a check for ch2 = 0; a subclass returns its own quantity, for example ch2 / (ch1 + ch2) </dd></dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following file:<ul>
 <li>/home/runner/work/tttrlib/tttrlib/modules/spectroscopy/pda/include/<a class="el" href="PdaCallback_8h_source.html">PdaCallback.h</a></li>
 </ul>

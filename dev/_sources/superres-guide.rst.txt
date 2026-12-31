@@ -35,7 +35,7 @@ for quite different reasons, and the distinction decides which one you want.
 References
 ----------
 
-* Fourier ring correlation — ported from BrightEyes-ISM ``FRC_lib``;
+* Fourier ring correlation — van Heel, Schatz, *J. Struct. Biol.* **151**, 250 (2005);
   see ``CLSMSuperRes.frc_curve`` and ``CLSMSuperRes.frc_resolution``.
 * eSRRF — Laine *et al.*, *Nat. Methods* **20**, 1949 (2023),
   `doi:10.1038/s41592-023-02057-w <https://doi.org/10.1038/s41592-023-02057-w>`_.
@@ -43,15 +43,12 @@ References
 * ISM / adaptive pixel reassignment — Castello *et al.*,
   *Nat. Methods* **16**, 175 (2019),
   `doi:10.1038/s41592-018-0291-9 <https://doi.org/10.1038/s41592-018-0291-9>`_.
-  Ported from BrightEyes-ISM ``APR_lib``.
 * Focus-ISM — Tortarolo *et al.*, *Nat. Commun.* **13**, 7723 (2022),
   `doi:10.1038/s41467-022-35333-y <https://doi.org/10.1038/s41467-022-35333-y>`_.
-  Ported from BrightEyes-ISM ``FocusISM_lib``.
 * SOFISM — Sroda *et al.*, *Optica* **7**, 1308 (2020),
   `doi:10.1364/OPTICA.399600 <https://doi.org/10.1364/OPTICA.399600>`_.
 * s²ISM — Zunino *et al.*, *Nat. Photonics* (2025),
   `doi:10.1038/s41566-025-01695-0 <https://doi.org/10.1038/s41566-025-01695-0>`_.
-  Ported from the ``s2ism`` reference implementation.
 
 Photon-level eSRRF
 ------------------

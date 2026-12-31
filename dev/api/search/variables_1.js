@@ -15,6 +15,7 @@ var searchData=
   ['amplitudes_12',['amplitudes',['../structtttrlib_1_1PatternFitResult.html#a4d33323efdf0f0bedd30e1f5460429af',1,'tttrlib::PatternFitResult']]],
   ['an_5fcz_5f_13',['an_cz_',['../classtttrlib_1_1SimGrid.html#a7209b28c92e6efbc1a1406391dcd9b71',1,'tttrlib::SimGrid']]],
   ['area_14',['area',['../structtttrlib_1_1ConvexHull2D.html#a3dab968004b1ac0d3b155f2855d1137d',1,'tttrlib::ConvexHull2D']]],
-  ['auto_5fcalibrate_5ftdc_15',['auto_calibrate_tdc',['../structtttrlib_1_1io_1_1TtrParams.html#a0cd856e1dd68ad6a46b1bf73a0369439',1,'tttrlib::io::TtrParams']]],
-  ['axis_5funderflow_16',['AXIS_UNDERFLOW',['../HistogramNd_8h.html#a43382df186c896cfe33fe12821608b45',1,'tttrlib::hist']]]
+  ['at_5fbound_15',['at_bound',['../structDecayFitContext.html#a68bd1f839d18b2c07ffc099b07269b6c',1,'DecayFitContext']]],
+  ['auto_5fcalibrate_5ftdc_16',['auto_calibrate_tdc',['../structtttrlib_1_1io_1_1TtrParams.html#a0cd856e1dd68ad6a46b1bf73a0369439',1,'tttrlib::io::TtrParams']]],
+  ['axis_5funderflow_17',['AXIS_UNDERFLOW',['../HistogramNd_8h.html#a43382df186c896cfe33fe12821608b45',1,'tttrlib::hist']]]
 ];

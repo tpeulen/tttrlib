@@ -123,8 +123,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>checkpoint</b> ()</td
 <tr class="memitem:a11ac9b435c341a46baba6a86bb54f87a" id="r_a11ac9b435c341a46baba6a86bb54f87a"><td class="memItemLeft" align="right" valign="top"><a id="a11ac9b435c341a46baba6a86bb54f87a" name="a11ac9b435c341a46baba6a86bb54f87a"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>close</b> ()</td></tr>
 <tr class="memdesc:a11ac9b435c341a46baba6a86bb54f87a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drain, checkpoint, stop the writer thread, close. Also done by the destructor. <br /></td></tr>
-<tr class="memitem:adb9a3dfcf6c8b6ab49ef0560ebe1eaf0" id="r_adb9a3dfcf6c8b6ab49ef0560ebe1eaf0"><td class="memItemLeft" align="right" valign="top"><a id="adb9a3dfcf6c8b6ab49ef0560ebe1eaf0" name="adb9a3dfcf6c8b6ab49ef0560ebe1eaf0"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_open</b> () const</td></tr>
+<tr class="memitem:adb9a3dfcf6c8b6ab49ef0560ebe1eaf0" id="r_adb9a3dfcf6c8b6ab49ef0560ebe1eaf0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb9a3dfcf6c8b6ab49ef0560ebe1eaf0">is_open</a> () const</td></tr>
+<tr class="memdesc:adb9a3dfcf6c8b6ab49ef0560ebe1eaf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Says whether a file is open for writing.  <br /></td></tr>
 <tr class="memitem:abdac56abb5e4eb85b7df32b44e8e2fef" id="r_abdac56abb5e4eb85b7df32b44e8e2fef"><td class="memItemLeft" align="right" valign="top"><a id="abdac56abb5e4eb85b7df32b44e8e2fef" name="abdac56abb5e4eb85b7df32b44e8e2fef"></a>
 std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>n_committed</b> () const</td></tr>
 <tr class="memdesc:abdac56abb5e4eb85b7df32b44e8e2fef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Events a reader would get from the file right now. <br /></td></tr>
@@ -141,12 +141,12 @@ std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>stall_nanose
 <tr class="memdesc:a9794ca6e35ecc7426b5d09bd81258596"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nanoseconds <a class="el" href="#ad7bc2f3e32728d56c49c39cb8acfc1c8">append</a> has spent waiting, in total. <br /></td></tr>
 <tr class="memitem:a3a03ce16bc8a1849f3b3e0a91a4a502a" id="r_a3a03ce16bc8a1849f3b3e0a91a4a502a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a03ce16bc8a1849f3b3e0a91a4a502a">set_buffer_limit</a> (std::uint64_t events)</td></tr>
 <tr class="memdesc:a3a03ce16bc8a1849f3b3e0a91a4a502a"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many events may sit in memory before <a class="el" href="#ad7bc2f3e32728d56c49c39cb8acfc1c8">append</a> blocks.  <br /></td></tr>
-<tr class="memitem:a5bd13df4535c0d036aad33d84e786dc0" id="r_a5bd13df4535c0d036aad33d84e786dc0"><td class="memItemLeft" align="right" valign="top"><a id="a5bd13df4535c0d036aad33d84e786dc0" name="a5bd13df4535c0d036aad33d84e786dc0"></a>
-std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>buffer_limit</b> () const</td></tr>
+<tr class="memitem:a5bd13df4535c0d036aad33d84e786dc0" id="r_a5bd13df4535c0d036aad33d84e786dc0"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5bd13df4535c0d036aad33d84e786dc0">buffer_limit</a> () const</td></tr>
+<tr class="memdesc:a5bd13df4535c0d036aad33d84e786dc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largest number of events that may wait in memory before <a class="el" href="#ad7bc2f3e32728d56c49c39cb8acfc1c8" title="Hand over events. Copies and returns; does no file I/O.">append()</a> blocks (see set_buffer_limit).  <br /></td></tr>
 <tr class="memitem:ae54575e7330dd362c08012c0c8339ecb" id="r_ae54575e7330dd362c08012c0c8339ecb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae54575e7330dd362c08012c0c8339ecb">set_auto_checkpoint</a> (std::uint64_t events)</td></tr>
 <tr class="memdesc:ae54575e7330dd362c08012c0c8339ecb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a chunk automatically once this many events are buffered.  <br /></td></tr>
-<tr class="memitem:ac8854569194bf33379bfa1a3e2dc2117" id="r_ac8854569194bf33379bfa1a3e2dc2117"><td class="memItemLeft" align="right" valign="top"><a id="ac8854569194bf33379bfa1a3e2dc2117" name="ac8854569194bf33379bfa1a3e2dc2117"></a>
-std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>auto_checkpoint</b> () const</td></tr>
+<tr class="memitem:ac8854569194bf33379bfa1a3e2dc2117" id="r_ac8854569194bf33379bfa1a3e2dc2117"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8854569194bf33379bfa1a3e2dc2117">auto_checkpoint</a> () const</td></tr>
+<tr class="memdesc:ac8854569194bf33379bfa1a3e2dc2117"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of waiting events from which the writer makes a batch durable by itself (see set_auto_checkpoint).  <br /></td></tr>
 <tr class="memitem:a80febeb83ca483e72f2a4e38235a5292" id="r_a80febeb83ca483e72f2a4e38235a5292"><td class="memItemLeft" align="right" valign="top"><a id="a80febeb83ca483e72f2a4e38235a5292" name="a80febeb83ca483e72f2a4e38235a5292"></a>
 const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>error</b> () const</td></tr>
 <tr class="memdesc:a80febeb83ca483e72f2a4e38235a5292"><td class="mdescLeft">&#160;</td><td class="mdescRight">Why the last call returned false. <br /></td></tr>
@@ -183,7 +183,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clear_error</b> ()</t
 <ul>
 <li><a class="el" href="#ad7bc2f3e32728d56c49c39cb8acfc1c8">append</a> copies into a buffer and returns. It does no file I/O, so an instrument thread is never blocked by a slow disk, an fsync, or a filesystem that stalls for a second.</li>
 <li>A <b>writer thread</b> drains that buffer to the format underneath. Disk throughput and photon arrival are therefore decoupled, which is the point: neither one has to be uniform.</li>
-<li>When the buffer reaches buffer_limit, <a class="el" href="#ad7bc2f3e32728d56c49c39cb8acfc1c8">append</a> <b>blocks until space frees</b>. It does not drop, it does not truncate, and it does not silently grow without bound. That is the guarantee: <em>photons are never lost, and memory is never unbounded</em> — if the disk cannot keep up, the producer is slowed down and <a class="el" href="#abf396f4931c838b49c7ac2b8f5c589b6">n_stalls</a> says so.</li>
+<li>When the buffer reaches <a class="el" href="#a5bd13df4535c0d036aad33d84e786dc0">buffer_limit</a>, <a class="el" href="#ad7bc2f3e32728d56c49c39cb8acfc1c8">append</a> <b>blocks until space frees</b>. It does not drop, it does not truncate, and it does not silently grow without bound. That is the guarantee: <em>photons are never lost, and memory is never unbounded</em> — if the disk cannot keep up, the producer is slowed down and <a class="el" href="#abf396f4931c838b49c7ac2b8f5c589b6">n_stalls</a> says so.</li>
 </ul>
 <p><a class="el" href="#ad1535ad1c0357929bef3ec54df5ac5fa">n_dropped</a> exists to be asserted on rather than consulted: it is zero by construction, and a test that watches it turns "we never drop" from a claim into a checked property.</p>
 <dl class="section user"><dt>The contract an implementation owes</dt><dd>A backend implements only the format-specific half (<a class="el" href="#a0ca4373333407cddc239fa972144f9bc">open_target</a>, <a class="el" href="#a522d890821637bd05e9c0fd6e26ca9f2">write_chunk</a>, <a class="el" href="#a5b45e1dc965f24d9eb0a4d04e6a5a832">close_target</a>) and inherits the rest, so no backend can get the buffering, the backpressure or the loss accounting subtly different.</dd></dl>
@@ -243,7 +243,47 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clear_error</b> ()</t
 </div><div class="memdoc">
 
 <p>Hand over events. Copies and returns; does no file I/O. </p>
-<p>Blocks only when the buffer is full, and then only until the writer thread has made room. </p><dl class="section see"><dt>See also</dt><dd>buffer_limit </dd></dl>
+<p>Blocks only when the buffer is full, and then only until the writer thread has made room. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a5bd13df4535c0d036aad33d84e786dc0" title="Largest number of events that may wait in memory before append() blocks (see set_buffer_limit).">buffer_limit</a> </dd></dl>
+
+</div>
+</div>
+<a id="ac8854569194bf33379bfa1a3e2dc2117" name="ac8854569194bf33379bfa1a3e2dc2117"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8854569194bf33379bfa1a3e2dc2117">&#9670;&#160;</a></span>auto_checkpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t tttrlib::io::TTTRStreamWriter::auto_checkpoint </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Number of waiting events from which the writer makes a batch durable by itself (see set_auto_checkpoint). </p>
+<p>When <a class="el" href="#ad7bc2f3e32728d56c49c39cb8acfc1c8" title="Hand over events. Copies and returns; does no file I/O.">append()</a> has this many events or more waiting in memory, its batch is written the way <a class="el" href="#a34061bd2a2cbe3144a891bfe892b7cda" title="Drain everything appended so far to disk and make it durable.">checkpoint()</a> writes. A format that makes every batch durable, as the PTO stream does, is not changed by this value. </p><dl class="section return"><dt>Returns</dt><dd>the threshold (events); default 0, and then only <a class="el" href="#a34061bd2a2cbe3144a891bfe892b7cda" title="Drain everything appended so far to disk and make it durable.">checkpoint()</a> and <a class="el" href="#a11ac9b435c341a46baba6a86bb54f87a" title="Drain, checkpoint, stop the writer thread, close. Also done by the destructor.">close()</a> ask for a durable write </dd></dl>
+
+</div>
+</div>
+<a id="a5bd13df4535c0d036aad33d84e786dc0" name="a5bd13df4535c0d036aad33d84e786dc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bd13df4535c0d036aad33d84e786dc0">&#9670;&#160;</a></span>buffer_limit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t tttrlib::io::TTTRStreamWriter::buffer_limit </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Largest number of events that may wait in memory before <a class="el" href="#ad7bc2f3e32728d56c49c39cb8acfc1c8" title="Hand over events. Copies and returns; does no file I/O.">append()</a> blocks (see set_buffer_limit). </p>
+<dl class="section return"><dt>Returns</dt><dd>the limit (events); default 8388608 (8 x 1024 x 1024); after set_buffer_limit(0) it is 1 </dd></dl>
 
 </div>
 </div>
@@ -340,6 +380,26 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clear_error</b> ()</t
 
 </div>
 </div>
+<a id="adb9a3dfcf6c8b6ab49ef0560ebe1eaf0" name="adb9a3dfcf6c8b6ab49ef0560ebe1eaf0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb9a3dfcf6c8b6ab49ef0560ebe1eaf0">&#9670;&#160;</a></span>is_open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::io::TTTRStreamWriter::is_open </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Says whether a file is open for writing. </p>
+<dl class="section return"><dt>Returns</dt><dd>true from a successful <a class="el" href="#a0404cca590a0daf33b59ee72bbd45c71" title="Open filename and start the writer thread.">create()</a> until <a class="el" href="#a11ac9b435c341a46baba6a86bb54f87a" title="Drain, checkpoint, stop the writer thread, close. Also done by the destructor.">close()</a>; false before and after </dd></dl>
+
+</div>
+</div>
 <a id="ad1535ad1c0357929bef3ec54df5ac5fa" name="ad1535ad1c0357929bef3ec54df5ac5fa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad1535ad1c0357929bef3ec54df5ac5fa">&#9670;&#160;</a></span>n_dropped()</h2>
 
@@ -414,8 +474,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clear_error</b> ()</t
 </div><div class="memdoc">
 
 <p>Write a chunk automatically once this many events are buffered. </p>
-<p>The unit of work the writer thread takes, and for a chunked format the unit that becomes durable. Zero means "only on checkpoint or when the
-buffer limit is reached". </p>
+<p>The unit of work the writer thread takes, and for a chunked format the unit that becomes durable. Zero means that only <a class="el" href="#a34061bd2a2cbe3144a891bfe892b7cda" title="Drain everything appended so far to disk and make it durable.">checkpoint()</a> and <a class="el" href="#a11ac9b435c341a46baba6a86bb54f87a" title="Drain, checkpoint, stop the writer thread, close. Also done by the destructor.">close()</a> ask for a durable write. The buffer limit bounds the memory; reaching it makes no batch durable. </p>
 
 </div>
 </div>
@@ -435,7 +494,7 @@ buffer limit is reached". </p>
 </div><div class="memdoc">
 
 <p>How many events may sit in memory before <a class="el" href="#ad7bc2f3e32728d56c49c39cb8acfc1c8">append</a> blocks. </p>
-<p>This is the memory bound and the loss guarantee in one number: the writer holds at most this many events plus whatever the backend needs for one chunk, whatever the run's length or the disk's mood. Default is 8 M events, about 96 MB of columns. </p>
+<p>This is the memory bound and the loss guarantee in one number: the writer holds at most this many events plus whatever the backend needs for one chunk, whatever the run's length or the disk's mood. Default is 8 M events, about 96 MB of columns. A single batch larger than the limit is taken when nothing else is waiting. </p>
 
 </div>
 </div>

@@ -11,12 +11,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="reference/math.html" />
 <meta property="og:site_name" content="tttrlib" />
-<meta property="og:description" content="Clustering, embedding, image filters, deconvolution, HMM lattices and statistics. Functions: compress_on_read_enabled(), True when macro times are compressed while a file is read (the default).,. c..." />
+<meta property="og:description" content="Clustering, embedding, image filters, deconvolution, HMM lattices and statistics. Functions: compress_on_read_enabled(), Whether the environment asks to compress the macro times of a file when it i..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_reference_math_9590f2cb.png" />
-<meta property="og:image:alt" content="Clustering, embedding, image filters, deconvolution, HMM lattices and statistics. Functions: compress_on_read_enabled(), True when macro times are compressed while a file is read (the default).,. c..." />
-<meta name="description" content="Clustering, embedding, image filters, deconvolution, HMM lattices and statistics. Functions: compress_on_read_enabled(), True when macro times are compressed while a file is read (the default).,. c..." />
+<meta property="og:image" content="_images/social_previews/summary_reference_math_3dcfea69.png" />
+<meta property="og:image:alt" content="Clustering, embedding, image filters, deconvolution, HMM lattices and statistics. Functions: compress_on_read_enabled(), Whether the environment asks to compress the macro times of a file when it i..." />
+<meta name="description" content="Clustering, embedding, image filters, deconvolution, HMM lattices and statistics. Functions: compress_on_read_enabled(), Whether the environment asks to compress the macro times of a file when it i..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Numerical kernels &#8212; tttrlib v0.27.0a1</title>
@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/math';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -76,11 +76,12 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="tttrlib in your language" href="../languages.html" />
+    <link rel="next" title="Other names" href="other.html" />
     <link rel="prev" title="Simulation" href="simulation.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -473,6 +474,7 @@
 <li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Numerical kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">Other names</a></li>
 </ul>
 </div>
 </nav></div>
@@ -547,11 +549,11 @@
 <section id="functions">
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
 <dl class="simple" id="api-compress-on-read-enabled">
-<dt><code class="docutils literal notranslate"><span class="pre">compress_on_read_enabled()</span></code></dt><dd><p>True when macro times are compressed while a file is read (the default).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">compress_on_read_enabled()</span></code></dt><dd><p>Whether the environment asks to compress the macro times of a file when it is read.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-configure-openmp">
-<dt><code class="docutils literal notranslate"><span class="pre">configure_openmp(verbose=False)</span></code></dt><dd><p>Sets the number of threads from the environment; returns the number in use.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">configure_openmp(verbose=False)</span></code></dt><dd><p>Set the number of OpenMP threads from the environment variables and tell how many threads are used.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-convex-hull-2d-flat">
@@ -567,7 +569,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-detect-features">
-<dt><code class="docutils literal notranslate"><span class="pre">detect_features(has_avx,</span> <span class="pre">has_fma)</span></code></dt><dd><p>Which vector instructions the processor has; use <code class="docutils literal notranslate"><span class="pre">get_avx_enabled()</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">detect_features(has_avx,</span> <span class="pre">has_fma)</span></code></dt><dd><p>Ask the processor whether it has the AVX and the FMA instructions.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-edge-less">
@@ -603,31 +605,31 @@
 </dd>
 </dl>
 <dl class="simple" id="api-get-avx-compiled">
-<dt><code class="docutils literal notranslate"><span class="pre">get_avx_compiled()</span></code></dt><dd><p>True when this build contains code for AVX.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">get_avx_compiled()</span></code></dt><dd><p>Whether the AVX code of the library is in this build.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-get-avx-enabled">
-<dt><code class="docutils literal notranslate"><span class="pre">get_avx_enabled()</span></code></dt><dd><p>True when AVX is used on this computer.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">get_avx_enabled()</span></code></dt><dd><p>Whether the library uses its AVX code on this computer.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-get-fma-enabled">
-<dt><code class="docutils literal notranslate"><span class="pre">get_fma_enabled()</span></code></dt><dd><p>True when FMA is used on this computer.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">get_fma_enabled()</span></code></dt><dd><p>Whether the library uses its FMA code (fused multiply-add) on this computer.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-get-neon-compiled">
-<dt><code class="docutils literal notranslate"><span class="pre">get_neon_compiled()</span></code></dt><dd><p>True when this build contains code for NEON.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">get_neon_compiled()</span></code></dt><dd><p>Whether the NEON code of the library is in this build.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-get-neon-enabled">
-<dt><code class="docutils literal notranslate"><span class="pre">get_neon_enabled()</span></code></dt><dd><p>True when NEON is used on this computer.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">get_neon_enabled()</span></code></dt><dd><p>Whether the library uses its NEON code on this computer.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-get-openmp-enabled">
-<dt><code class="docutils literal notranslate"><span class="pre">get_openmp_enabled()</span></code></dt><dd><p>True when this build uses several threads.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">get_openmp_enabled()</span></code></dt><dd><p>Whether the library may run loops on several threads with OpenMP.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-get-openmp-num-threads">
-<dt><code class="docutils literal notranslate"><span class="pre">get_openmp_num_threads()</span></code></dt><dd><p>Number of threads.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">get_openmp_num_threads()</span></code></dt><dd><p>The number of OpenMP threads that the environment variables ask for.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-hdbscan">
@@ -707,7 +709,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-init-auto-compress-on-read">
-<dt><code class="docutils literal notranslate"><span class="pre">init_auto_compress_on_read()</span></code></dt><dd><p>Reads the setting for compressed macro times when the library is loaded.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">init_auto_compress_on_read()</span></code></dt><dd><p>The same answer as compress_on_read_enabled(). The library calls it once, when it is loaded, for the start value of TTTR.get_auto_compress_on_read().</p>
 </dd>
 </dl>
 <dl class="simple" id="api-integral-image-u16">
@@ -715,11 +717,11 @@
 </dd>
 </dl>
 <dl class="simple" id="api-is-false-value">
-<dt><code class="docutils literal notranslate"><span class="pre">is_false_value(value)</span></code></dt><dd><p>True for texts that switch a setting off, such as <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">is_false_value(value)</span></code></dt><dd><p>Tell whether a text means “switched off”. A helper of the functions of this file.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-is-feature-enabled-by-env">
-<dt><code class="docutils literal notranslate"><span class="pre">is_feature_enabled_by_env(env_var_name,</span> <span class="pre">default_value)</span></code></dt><dd><p>Value of a setting given as an environment variable.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">is_feature_enabled_by_env(env_var_name,</span> <span class="pre">default_value)</span></code></dt><dd><p>Read an on/off switch from an environment variable. A helper of the functions of this file.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-jitter-coordinates-2d">
@@ -783,11 +785,11 @@
 </dd>
 </dl>
 <dl class="simple" id="api-max-filter-f64">
-<dt><code class="docutils literal notranslate"><span class="pre">max_filter_f64(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">max_filter</span></code> for images in double precision.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">max_filter_f64(src,</span> <span class="pre">shape)</span></code></dt><dd><p>Maximum filter (dilation) of an image of float64 pixels.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-max-filter-u16">
-<dt><code class="docutils literal notranslate"><span class="pre">max_filter_u16(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">max_filter</span></code> for images in 16-bit integers.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">max_filter_u16(src,</span> <span class="pre">shape)</span></code></dt><dd><p>Maximum filter (dilation) of an image of uint16 pixels.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-median-filter">
@@ -795,11 +797,11 @@
 </dd>
 </dl>
 <dl class="simple" id="api-median-filter-f64">
-<dt><code class="docutils literal notranslate"><span class="pre">median_filter_f64(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">median_filter</span></code> for images in double precision.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">median_filter_f64(src,</span> <span class="pre">shape)</span></code></dt><dd><p>Median filter of an image of float64 pixels.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-median-filter-u16">
-<dt><code class="docutils literal notranslate"><span class="pre">median_filter_u16(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">median_filter</span></code> for images in 16-bit integers.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">median_filter_u16(src,</span> <span class="pre">shape)</span></code></dt><dd><p>Median filter of an image of uint16 pixels.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-midpoint-filter">
@@ -807,11 +809,11 @@
 </dd>
 </dl>
 <dl class="simple" id="api-midpoint-filter-f64">
-<dt><code class="docutils literal notranslate"><span class="pre">midpoint_filter_f64(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">midpoint_filter</span></code> for images in double precision.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">midpoint_filter_f64(src,</span> <span class="pre">shape)</span></code></dt><dd><p>Midpoint filter of an image of float64 pixels.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-midpoint-filter-u16">
-<dt><code class="docutils literal notranslate"><span class="pre">midpoint_filter_u16(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">midpoint_filter</span></code> for images in 16-bit integers.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">midpoint_filter_u16(src,</span> <span class="pre">shape)</span></code></dt><dd><p>Midpoint filter of an image of uint16 pixels.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-min-filter">
@@ -819,11 +821,11 @@
 </dd>
 </dl>
 <dl class="simple" id="api-min-filter-f64">
-<dt><code class="docutils literal notranslate"><span class="pre">min_filter_f64(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">min_filter</span></code> for images in double precision.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">min_filter_f64(src,</span> <span class="pre">shape)</span></code></dt><dd><p>Minimum filter (erosion) of an image of float64 pixels.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-min-filter-u16">
-<dt><code class="docutils literal notranslate"><span class="pre">min_filter_u16(src,</span> <span class="pre">shape)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">min_filter</span></code> for images in 16-bit integers.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">min_filter_u16(src,</span> <span class="pre">shape)</span></code></dt><dd><p>Minimum filter (erosion) of an image of uint16 pixels.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-moments">
@@ -903,27 +905,27 @@
 </dd>
 </dl>
 <dl class="simple" id="api-resize-area-f64">
-<dt><code class="docutils literal notranslate"><span class="pre">resize_area_f64(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize by averaging over the area of a pixel, image in double precision.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">resize_area_f64(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize an image of float64 pixels by averaging over areas.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-resize-area-u16">
-<dt><code class="docutils literal notranslate"><span class="pre">resize_area_u16(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize by averaging over the area of a pixel, image in 16-bit integers.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">resize_area_u16(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize an image of uint16 pixels by averaging over areas.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-resize-bicubic-f64">
-<dt><code class="docutils literal notranslate"><span class="pre">resize_bicubic_f64(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize with cubic interpolation, image in double precision.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">resize_bicubic_f64(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize an image of float64 pixels by cubic interpolation.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-resize-bicubic-u16">
-<dt><code class="docutils literal notranslate"><span class="pre">resize_bicubic_u16(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize with cubic interpolation, image in 16-bit integers.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">resize_bicubic_u16(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize an image of uint16 pixels by cubic interpolation.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-resize-bilinear-f64">
-<dt><code class="docutils literal notranslate"><span class="pre">resize_bilinear_f64(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize with linear interpolation, image in double precision.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">resize_bilinear_f64(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize an image of float64 pixels by linear interpolation.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-resize-bilinear-u16">
-<dt><code class="docutils literal notranslate"><span class="pre">resize_bilinear_u16(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize with linear interpolation, image in 16-bit integers.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">resize_bilinear_u16(src,</span> <span class="pre">drows,</span> <span class="pre">dcols)</span></code></dt><dd><p>Resize an image of uint16 pixels by linear interpolation.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-richardson-lucy-2d">
@@ -939,7 +941,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-safe-getenv">
-<dt><code class="docutils literal notranslate"><span class="pre">safe_getenv(env_var_name,</span> <span class="pre">buffer,</span> <span class="pre">buffer_size)</span></code></dt><dd><p>Reads an environment variable.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">safe_getenv(env_var_name,</span> <span class="pre">buffer,</span> <span class="pre">buffer_size)</span></code></dt><dd><p>Read an environment variable. A helper of the functions of this file.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-sample-from-cdf">
@@ -1100,22 +1102,22 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">core_distances</span></code>()</p></td>
-<td><p>Distance to the <code class="docutils literal notranslate"><span class="pre">k</span></code> -th nearest neighbour of every point in the tree. <code class="docutils literal notranslate"><span class="pre">k</span></code> counts the point itself, so <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">==</span> <span class="pre">1</span></code> gives zeros.</p></td>
+<td><p>Distance to the `k`-th nearest neighbour of every point in the tree. `k` counts the point itself, so `k == 1` gives zeros.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">default_leaf_size</span></code>()</p></td>
 <td><p>Leaf size to build with when the caller has no opinion.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mst_prim</span></code>()</p></td>
-<td><p>The same tree, in the same order, by Prim’s algorithm: <code class="docutils literal notranslate"><span class="pre">O(n^2</span> <span class="pre">d)</span></code>, no tree, no pruning, nothing clever. It is kept because it is obviously correct, which makes it the thing the Borůvka above is checked against — the two must return the same tree edge for edge, and that is what proves the total edge order is doing its job. It was also the faster of the two above about ten dimensions until the tie comparison moved into distance space; that is no longer true at any dimension measured, so nothing dispatches to it.</p></td>
+<td><p>The same tree, in the same order, by Prim’s algorithm: `O(n^2 d)`, no tree, no pruning, nothing clever. It is kept because it is *obviously* correct, which makes it the thing the Borůvka above is checked against — the two must return the same tree edge for edge, and that is what proves the total edge order is doing its job. It was also the faster of the two above about ten dimensions until the tie comparison moved into distance space; that is no longer true at any dimension measured, so nothing dispatches to it.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mutual_reachability_mst</span></code>()</p></td>
-<td><p>Minimum spanning tree of the mutual-reachability graph, as <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">*</span> <span class="pre">(n-1)</span></code> doubles laid out row-major as <code class="docutils literal notranslate"><span class="pre">[source,</span> <span class="pre">target,</span> <span class="pre">weight]</span></code> with <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">&lt;</span> <span class="pre">target</span></code>, sorted in the total edge order (<code class="docutils literal notranslate"><span class="pre">edge_less</span></code>) – which is what the linkage downstream requires and what makes the result reproducible under ties.</p></td>
+<td><p>Minimum spanning tree of the mutual-reachability graph, as `3 * (n-1)` doubles laid out row-major as `[source, target, weight]` with `source &lt; target`, sorted in the total edge order (`edge_less`) – which is what the linkage downstream requires and what makes the result reproducible under ties.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_features</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of coordinates of every point.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_samples</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of points in the tree.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">query</span></code>()</p></td>
 <td><p>Distances and indices of the `k` nearest neighbours (scipy cKDTree.query, p=2).</p></td>
@@ -1154,11 +1156,11 @@
       </div>
     </a>
     <a class="right-next"
-       href="../languages.html"
+       href="other.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">tttrlib in your language</p>
+        <p class="prev-next-title">Other names</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1225,7 +1227,7 @@
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1244,6 +1246,11 @@
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

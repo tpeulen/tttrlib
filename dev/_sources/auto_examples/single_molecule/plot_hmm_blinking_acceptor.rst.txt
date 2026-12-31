@@ -129,6 +129,12 @@ be unidentifiable, and no amount of data would separate them.
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 109-113
 
 Simulate
@@ -175,6 +181,22 @@ times inside a single burst.
 
     streams = [[y // N_BINS for y in b] for b in symbols]
     bins = [[y % N_BINS for y in b] for b in symbols]
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    state      E      mean donor micro-time (ns)
+      R=40   0.781                   0.78
+      R=52   0.485                   1.52
+      R=65   0.218                   2.26
+      dark   0.000                   3.00
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 150-158
@@ -255,6 +277,22 @@ decay is *known* rather than fitted.
     print(f"dark state: recall {recall:.3f}, precision {precision:.3f}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    40000 photons, 128 symbols, 4 states
+    distances  [41.  50.6 60.6]   truth (40.0, 52.0, 65.0)
+    blink off  0.0986 / tick   truth 0.1
+    dark state: recall 0.911, precision 0.720
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 221-228
 
 Plot
@@ -309,6 +347,17 @@ in lifetime, which is per-photon. Right: what the refinement recovered.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_blinking_acceptor_001.png
+   :alt: Donor decay per state homogeneous quenching, multi-exp donor, Refined from a clustered start (45/50/58 Å) blinking 0.099/tick vs 0.1; dark recall 0.91
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_blinking_acceptor_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 268-292
 
 What this shows
@@ -335,6 +384,11 @@ donor components crossed with fifteen distance nodes, and all of it follows
 from one scalar — the mean distance — through homogeneous quenching. A free
 emission table would carry 128 numbers per state and could place a dark
 acceptor anywhere; the parameterisation makes that answer unreachable.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 1.632 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_hmm_blinking_acceptor.py:

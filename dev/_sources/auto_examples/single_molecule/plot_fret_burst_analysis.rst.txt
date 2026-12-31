@@ -40,31 +40,28 @@ Import required libraries
     import matplotlib.pyplot as plt
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 18-21
 
 Load data
 ---------
-Use TTTRLIB_DATA\\bh\\bh_spc132_sm_dna\\*.spc explicitly (no complicated lookup).
+One file of a measurement of DNA with single molecules.
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-42
+.. GENERATED FROM PYTHON SOURCE LINES 21-33
 
 .. code-block:: Python
 
-    import os
     from pathlib import Path
+    import sys
+    sys.path[:0] = [str(p) for p in Path(__file__).resolve().parents if (p / "_example_data.py").is_file()]
+    from _example_data import get_data_path
 
-    data_root = os.environ.get('TTTRLIB_DATA')
-    if not data_root:
-        print("TTTRLIB_DATA is not set. Please set it to the root of your tttr-data repository.")
-        raise SystemExit(0)
-
-    sm_folder = Path(data_root) / 'bh' / 'bh_spc132_sm_dna'
-    spc_files = sorted(sm_folder.glob('*.spc'))
-    if not spc_files:
-        print(f"No SPC files found in {sm_folder}")
-        raise SystemExit(0)
-
-    file_path = str(spc_files[0])
+    file_path = str(get_data_path("bh/bh_spc132_sm_dna/m000.spc"))
     fmt = 'SPC-130'
     print(f"Loading file: {Path(file_path).name} ({fmt})")
     data = tttrlib.TTTR(file_path, fmt)
@@ -72,13 +69,27 @@ Use TTTRLIB_DATA\\bh\\bh_spc132_sm_dna\\*.spc explicitly (no complicated lookup)
     print(f"Used routing channels: {data.get_used_routing_channels()}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-46
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Loading file: m000.spc (SPC-130)
+    Total events: 174438
+    Used routing channels: [8 1 0 9]
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 34-37
 
 Channel selection
 -----------------
 Define donor and acceptor channels (adjust according to your data)
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-59
+.. GENERATED FROM PYTHON SOURCE LINES 37-50
 
 .. code-block:: Python
 
@@ -96,13 +107,26 @@ Define donor and acceptor channels (adjust according to your data)
     print(f"Acceptor photons: {len(tttr_a)}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-63
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Donor photons: 48931
+    Acceptor photons: 25863
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 51-54
 
 Optional PIE/ALEX micro-time gating
 -----------------------------------
 Example prompt windows in micro-time channels (adjust to instrument)
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-84
+.. GENERATED FROM PYTHON SOURCE LINES 54-75
 
 .. code-block:: Python
 
@@ -128,27 +152,46 @@ Example prompt windows in micro-time channels (adjust to instrument)
     print(f"Gated acceptor photons: {len(tttr_ag)}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-89
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Gated donor photons: 41906
+    Gated acceptor photons: 8096
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 76-80
 
 Create BurstFilter instance
 ---------------------------
 Create a BurstFilter instance for analyzing the TTTR data
 Using all photons for burst detection
 
-.. GENERATED FROM PYTHON SOURCE LINES 89-91
+.. GENERATED FROM PYTHON SOURCE LINES 80-82
 
 .. code-block:: Python
 
     burst_filter = tttrlib.BurstFilter(data.Get())
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-95
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 83-86
 
 Set burst search parameters
 ---------------------------
 Configure burst search parameters
 
-.. GENERATED FROM PYTHON SOURCE LINES 95-101
+.. GENERATED FROM PYTHON SOURCE LINES 86-92
 
 .. code-block:: Python
 
@@ -159,13 +202,19 @@ Configure burst search parameters
     )
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 102-105
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 93-96
 
 Perform burst search
 --------------------
 Find bursts in the data using NumPy-friendly API to avoid SWIG STL proxies
 
-.. GENERATED FROM PYTHON SOURCE LINES 105-108
+.. GENERATED FROM PYTHON SOURCE LINES 96-99
 
 .. code-block:: Python
 
@@ -173,13 +222,25 @@ Find bursts in the data using NumPy-friendly API to avoid SWIG STL proxies
     print(f"Found {len(bursts_np)} bursts")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 109-112
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Found 223 bursts
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 100-103
 
 Compute FRET efficiency for each burst
 --------------------------------------
 Calculate FRET efficiency for each detected burst
 
-.. GENERATED FROM PYTHON SOURCE LINES 112-137
+.. GENERATED FROM PYTHON SOURCE LINES 103-128
 
 .. code-block:: Python
 
@@ -209,13 +270,25 @@ Calculate FRET efficiency for each detected burst
     print(f"Calculated FRET efficiency for {len(E_values)} bursts")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 138-141
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Calculated FRET efficiency for 223 bursts
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 129-132
 
 Filter bursts based on FRET efficiency
 --------------------------------------
 Filter bursts to select only those with reasonable FRET efficiency
 
-.. GENERATED FROM PYTHON SOURCE LINES 141-150
+.. GENERATED FROM PYTHON SOURCE LINES 132-141
 
 .. code-block:: Python
 
@@ -229,12 +302,24 @@ Filter bursts to select only those with reasonable FRET efficiency
     print(f"Filtered to {len(filtered_bursts)} bursts with valid FRET efficiency")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 151-153
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Filtered to 223 bursts with valid FRET efficiency
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 142-144
 
 Plotting
 --------
 
-.. GENERATED FROM PYTHON SOURCE LINES 153-184
+.. GENERATED FROM PYTHON SOURCE LINES 144-175
 
 .. code-block:: Python
 
@@ -270,12 +355,23 @@ Plotting
     plt.show()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 185-187
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_fret_burst_analysis_001.png
+   :alt: Burst size distribution, FRET efficiency distribution, Burst size vs FRET efficiency, FRET efficiency vs burst index
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_fret_burst_analysis_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 176-178
 
 Summary statistics
 ------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 187-198
+.. GENERATED FROM PYTHON SOURCE LINES 178-189
 
 .. code-block:: Python
 
@@ -291,13 +387,29 @@ Summary statistics
         print(f"Number of valid bursts: {len(filtered_E_values)}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 199-202
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Summary statistics:
+    Mean FRET efficiency: 0.303 ± 0.260
+    Mean burst size: 39.2 ± 52.2 photons
+    Number of valid bursts: 223
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 190-193
 
 Extract burst photons for further analysis
 ------------------------------------------
 Create a TTTR object containing only photons from selected bursts
 
-.. GENERATED FROM PYTHON SOURCE LINES 202-208
+.. GENERATED FROM PYTHON SOURCE LINES 193-199
 
 .. code-block:: Python
 
@@ -307,6 +419,24 @@ Create a TTTR object containing only photons from selected bursts
         import numpy as np
         burst_photons = burst_filter.get_burst_photons(np.asarray(selected_bursts, dtype=np.int64).reshape(-1,2))
         print(f"\nExtracted {len(burst_photons)} photons from {len(selected_bursts)} bursts")
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Extracted 452 photons from 10 bursts
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.366 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_fret_burst_analysis.py:

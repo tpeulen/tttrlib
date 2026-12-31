@@ -45,6 +45,12 @@ the cross-correlation between the two channels.
     import tttrlib
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 26-31
 
 Reading data
@@ -66,6 +72,12 @@ from any working directory.
     tttr_data = [tttrlib.TTTR(fn, 'CZ-RAW') for fn in fns]
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 40-42
 
 We combine the data in different files into a single TTTR container using the header
@@ -80,6 +92,18 @@ of first file as template.
     print("Used channels:", channels)
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Used channels: [np.int8(1), np.int8(2)]
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 47-49
 
 You can check the count rates of the channels using the macro time resolution contained
@@ -92,6 +116,18 @@ in the header
     macro_time_resolution = header.macro_time_resolution
     count_rates = [len(t) / (t.macro_times[-1] * macro_time_resolution) for t in tttr_data]
     print("Count rates:", count_rates)
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Count rates: [np.float64(148447.28686534363), np.float64(183273.524475113)]
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 54-56
@@ -109,6 +145,12 @@ marco times need to be sorted first.
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 62-64
 
 Using the sorted macro times we sort the routing channel numbers
@@ -122,6 +164,12 @@ and the macro times.
     macro_times = macro_times[sorted_indices]
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 68-70
 
 Note: no micro time and no event type in the raw Confocor3 format.
@@ -133,6 +181,12 @@ Thus, we use ones for the micro time and the event type.
 
     micro_times = np.ones_like(macro_times, dtype=np.uint16)
     event_types = np.ones_like(macro_times, dtype=np.int8)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 74-76
@@ -152,6 +206,12 @@ TTTR container.
         routing_channels=routing_channels,
         event_types=event_types
     )
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 86-87
@@ -206,6 +266,22 @@ The container can be used for standard analysis, e.g., correlations.
     plt.ylim(0.98, 1.30)
     plt.show()
 
+
+
+
+.. image-sg:: /auto_examples/correlation/images/sphx_glr_plot_confocor3_two_ch_correlation_001.png
+   :alt: plot confocor3 two ch correlation
+   :srcset: /auto_examples/correlation/images/sphx_glr_plot_confocor3_two_ch_correlation_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 5.810 seconds)
 
 
 .. _sphx_glr_download_auto_examples_correlation_plot_confocor3_two_ch_correlation.py:

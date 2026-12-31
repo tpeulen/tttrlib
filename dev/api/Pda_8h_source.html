@@ -79,7 +79,7 @@ $(function() {
   <div class="headertitle"><div class="title">Pda.h</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// SPDX-License-Identifier: BSD-3-Clause</span></div>
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// SPDX-License-Identifier: MIT</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &quot;Verbose.h&quot;</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#ifndef TTTRLIB_PDA_H</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#define TTTRLIB_PDA_H</span></div>
@@ -332,149 +332,149 @@ $(function() {
 <div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>            <span class="keywordtype">bool</span> log_x=<span class="keyword">true</span>, <span class="keywordtype">int</span> n_min=-1, <span class="keywordtype">bool</span> skip_zero_photon=<span class="keyword">true</span></div>
 <div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    );</div>
 <div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span></div>
-<div class="line"><a id="l00462" name="l00462"></a><span class="lineno"><a class="line" href="classPda.html#afaa8c12d38fb6778b5211d37e608cf7d">  462</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#afaa8c12d38fb6778b5211d37e608cf7d">compute_experimental_histograms</a>(</div>
-<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>        <a class="code hl_class" href="classTTTR.html">TTTR</a>* tttr_data,</div>
-<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span>        <span class="keywordtype">double</span>** s1s2, <span class="keywordtype">int</span>* dim1, <span class="keywordtype">int</span>* dim2,</div>
-<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span>        <span class="keywordtype">double</span>** ps, <span class="keywordtype">int</span>* dim_ps,</div>
-<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>        <span class="keywordtype">int</span>** tttr_indices, <span class="keywordtype">int</span>* n_tttr_indices,</div>
-<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>        std::vector&lt;int&gt; channels_1,</div>
-<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>        std::vector&lt;int&gt; channels_2,</div>
-<div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>        <span class="keywordtype">int</span> maximum_number_of_photons,</div>
-<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>        <span class="keywordtype">int</span> minimum_number_of_photons,</div>
-<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>        <span class="keywordtype">double</span> minimum_time_window_length</div>
-<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>    );</div>
-<div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span></div>
-<div class="line"><a id="l00487" name="l00487"></a><span class="lineno"><a class="line" href="classPda.html#a829890486af3f307c44eec84bcc76924">  487</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#a829890486af3f307c44eec84bcc76924">S1S2_pF</a>(</div>
-<div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span>        std::vector&lt;double&gt; &amp;S1S2,</div>
-<div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span>        std::vector&lt;double&gt; &amp;<a class="code hl_variable" href="classPda.html#aa87c2674bbfcbd283ab32d3b77d5c847">pF</a>,</div>
-<div class="line"><a id="l00490" name="l00490"></a><span class="lineno">  490</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> Nmax,</div>
-<div class="line"><a id="l00491" name="l00491"></a><span class="lineno">  491</span>        <span class="keywordtype">double</span> background_ch1,</div>
-<div class="line"><a id="l00492" name="l00492"></a><span class="lineno">  492</span>        <span class="keywordtype">double</span> background_ch2,</div>
-<div class="line"><a id="l00493" name="l00493"></a><span class="lineno">  493</span>        std::vector&lt;double&gt; &amp;p_ch1,</div>
-<div class="line"><a id="l00494" name="l00494"></a><span class="lineno">  494</span>        std::vector&lt;double&gt; &amp;amplitudes</div>
-<div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span>    );</div>
-<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span></div>
-<div class="line"><a id="l00510" name="l00510"></a><span class="lineno"><a class="line" href="classPda.html#a25e237a1ada11adbc25aece4c7a384c6">  510</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#a25e237a1ada11adbc25aece4c7a384c6">S1S2_pF_optimized</a>(</div>
-<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>        std::vector&lt;double&gt; &amp;S1S2,</div>
-<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span>        std::vector&lt;double&gt; &amp;<a class="code hl_variable" href="classPda.html#aa87c2674bbfcbd283ab32d3b77d5c847">pF</a>,</div>
-<div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> Nmax,</div>
-<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>        <span class="keywordtype">double</span> background_ch1,</div>
-<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span>        <span class="keywordtype">double</span> background_ch2,</div>
-<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span>        std::vector&lt;double&gt; &amp;p_ch1,</div>
-<div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span>        std::vector&lt;double&gt; &amp;amplitudes</div>
-<div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span>    );</div>
-<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span></div>
-<div class="line"><a id="l00533" name="l00533"></a><span class="lineno"><a class="line" href="classPda.html#a938f71ad17a45872d3e51b50803d8f8b">  533</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#a938f71ad17a45872d3e51b50803d8f8b">conv_pF</a>(</div>
-<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>        std::vector&lt;double&gt; &amp;S1S2,</div>
-<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span>        <span class="keyword">const</span> std::vector&lt;double&gt; &amp;F1F2,</div>
-<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> Nmax,</div>
-<div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span>        <span class="keywordtype">double</span> background_ch1,</div>
-<div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span>        <span class="keywordtype">double</span> background_ch2</div>
-<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>    );</div>
-<div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span></div>
-<div class="line"><a id="l00553" name="l00553"></a><span class="lineno"><a class="line" href="classPda.html#aab1ae37085cb2451fecc140e73e3bce0">  553</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#aab1ae37085cb2451fecc140e73e3bce0">poisson_0toN</a>(</div>
-<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span>        std::vector&lt;double&gt; &amp;return_p,</div>
-<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>        <span class="keywordtype">int</span> start_idx,</div>
-<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>        <span class="keywordtype">double</span> lam,</div>
-<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>        <span class="keywordtype">int</span> return_dim</div>
-<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span>    );</div>
-<div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span> </div>
-<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span></div>
-<div class="foldopen" id="foldopen00569" data-start="{" data-end="}">
-<div class="line"><a id="l00569" name="l00569"></a><span class="lineno"><a class="line" href="classPda.html#a90bc2d58b837b4ddaa4ab191774d6a7e">  569</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classPda.html#a90bc2d58b837b4ddaa4ab191774d6a7e">get_max_number_of_photons</a>()<span class="keyword"> const</span>{</div>
-<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classPda.html#ae7f35b6a7459fb705012fcaafc6564cf">_n_2d_max</a>;</div>
-<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>    }</div>
+<div class="line"><a id="l00461" name="l00461"></a><span class="lineno"><a class="line" href="classPda.html#afaa8c12d38fb6778b5211d37e608cf7d">  461</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#afaa8c12d38fb6778b5211d37e608cf7d">compute_experimental_histograms</a>(</div>
+<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>        <a class="code hl_class" href="classTTTR.html">TTTR</a>* tttr_data,</div>
+<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>        <span class="keywordtype">double</span>** s1s2, <span class="keywordtype">int</span>* dim1, <span class="keywordtype">int</span>* dim2,</div>
+<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span>        <span class="keywordtype">double</span>** ps, <span class="keywordtype">int</span>* dim_ps,</div>
+<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span>        <span class="keywordtype">int</span>** tttr_indices, <span class="keywordtype">int</span>* n_tttr_indices,</div>
+<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>        std::vector&lt;int&gt; channels_1,</div>
+<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>        std::vector&lt;int&gt; channels_2,</div>
+<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>        <span class="keywordtype">int</span> maximum_number_of_photons,</div>
+<div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>        <span class="keywordtype">int</span> minimum_number_of_photons,</div>
+<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>        <span class="keywordtype">double</span> minimum_time_window_length</div>
+<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>    );</div>
+<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span></div>
+<div class="line"><a id="l00486" name="l00486"></a><span class="lineno"><a class="line" href="classPda.html#a829890486af3f307c44eec84bcc76924">  486</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#a829890486af3f307c44eec84bcc76924">S1S2_pF</a>(</div>
+<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span>        std::vector&lt;double&gt; &amp;S1S2,</div>
+<div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span>        std::vector&lt;double&gt; &amp;<a class="code hl_variable" href="classPda.html#aa87c2674bbfcbd283ab32d3b77d5c847">pF</a>,</div>
+<div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> Nmax,</div>
+<div class="line"><a id="l00490" name="l00490"></a><span class="lineno">  490</span>        <span class="keywordtype">double</span> background_ch1,</div>
+<div class="line"><a id="l00491" name="l00491"></a><span class="lineno">  491</span>        <span class="keywordtype">double</span> background_ch2,</div>
+<div class="line"><a id="l00492" name="l00492"></a><span class="lineno">  492</span>        std::vector&lt;double&gt; &amp;p_ch1,</div>
+<div class="line"><a id="l00493" name="l00493"></a><span class="lineno">  493</span>        std::vector&lt;double&gt; &amp;amplitudes</div>
+<div class="line"><a id="l00494" name="l00494"></a><span class="lineno">  494</span>    );</div>
+<div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span></div>
+<div class="line"><a id="l00509" name="l00509"></a><span class="lineno"><a class="line" href="classPda.html#a25e237a1ada11adbc25aece4c7a384c6">  509</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#a25e237a1ada11adbc25aece4c7a384c6">S1S2_pF_optimized</a>(</div>
+<div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span>        std::vector&lt;double&gt; &amp;S1S2,</div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>        std::vector&lt;double&gt; &amp;<a class="code hl_variable" href="classPda.html#aa87c2674bbfcbd283ab32d3b77d5c847">pF</a>,</div>
+<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> Nmax,</div>
+<div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>        <span class="keywordtype">double</span> background_ch1,</div>
+<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>        <span class="keywordtype">double</span> background_ch2,</div>
+<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span>        std::vector&lt;double&gt; &amp;p_ch1,</div>
+<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span>        std::vector&lt;double&gt; &amp;amplitudes</div>
+<div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span>    );</div>
+<div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span></div>
+<div class="line"><a id="l00532" name="l00532"></a><span class="lineno"><a class="line" href="classPda.html#a938f71ad17a45872d3e51b50803d8f8b">  532</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#a938f71ad17a45872d3e51b50803d8f8b">conv_pF</a>(</div>
+<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span>        std::vector&lt;double&gt; &amp;S1S2,</div>
+<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>        <span class="keyword">const</span> std::vector&lt;double&gt; &amp;F1F2,</div>
+<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> Nmax,</div>
+<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span>        <span class="keywordtype">double</span> background_ch1,</div>
+<div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span>        <span class="keywordtype">double</span> background_ch2</div>
+<div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span>    );</div>
+<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span></div>
+<div class="line"><a id="l00552" name="l00552"></a><span class="lineno"><a class="line" href="classPda.html#aab1ae37085cb2451fecc140e73e3bce0">  552</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#aab1ae37085cb2451fecc140e73e3bce0">poisson_0toN</a>(</div>
+<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span>        std::vector&lt;double&gt; &amp;return_p,</div>
+<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span>        <span class="keywordtype">int</span> start_idx,</div>
+<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>        <span class="keywordtype">double</span> lam,</div>
+<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>        <span class="keywordtype">int</span> return_dim</div>
+<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>    );</div>
+<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span> </div>
+<div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span></div>
+<div class="foldopen" id="foldopen00568" data-start="{" data-end="}">
+<div class="line"><a id="l00568" name="l00568"></a><span class="lineno"><a class="line" href="classPda.html#a90bc2d58b837b4ddaa4ab191774d6a7e">  568</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classPda.html#a90bc2d58b837b4ddaa4ab191774d6a7e">get_max_number_of_photons</a>()<span class="keyword"> const</span>{</div>
+<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classPda.html#ae7f35b6a7459fb705012fcaafc6564cf">_n_2d_max</a>;</div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>    }</div>
 </div>
-<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span></div>
-<div class="foldopen" id="foldopen00583" data-start="{" data-end="}">
-<div class="line"><a id="l00583" name="l00583"></a><span class="lineno"><a class="line" href="classPda.html#a6dd4f2056f8a3ff49701c4daa8f3d087">  583</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#a6dd4f2056f8a3ff49701c4daa8f3d087">set_max_number_of_photons</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> nmax){</div>
-<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>        <a class="code hl_variable" href="classPda.html#ae7f35b6a7459fb705012fcaafc6564cf">_n_2d_max</a> = nmax;</div>
-<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>        <a class="code hl_variable" href="classPda.html#aa2c2084994e92fcd7436ac256131b0f5">_S1S2</a>.resize((<a class="code hl_variable" href="classPda.html#ae7f35b6a7459fb705012fcaafc6564cf">_n_2d_max</a> + 1) * (<a class="code hl_variable" href="classPda.html#ae7f35b6a7459fb705012fcaafc6564cf">_n_2d_max</a> + 1));</div>
-<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>        _is_valid_sgsr = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>    }</div>
+<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span></div>
+<div class="foldopen" id="foldopen00582" data-start="{" data-end="}">
+<div class="line"><a id="l00582" name="l00582"></a><span class="lineno"><a class="line" href="classPda.html#a6dd4f2056f8a3ff49701c4daa8f3d087">  582</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#a6dd4f2056f8a3ff49701c4daa8f3d087">set_max_number_of_photons</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> nmax){</div>
+<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span>        <a class="code hl_variable" href="classPda.html#ae7f35b6a7459fb705012fcaafc6564cf">_n_2d_max</a> = nmax;</div>
+<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>        <a class="code hl_variable" href="classPda.html#aa2c2084994e92fcd7436ac256131b0f5">_S1S2</a>.resize((<a class="code hl_variable" href="classPda.html#ae7f35b6a7459fb705012fcaafc6564cf">_n_2d_max</a> + 1) * (<a class="code hl_variable" href="classPda.html#ae7f35b6a7459fb705012fcaafc6564cf">_n_2d_max</a> + 1));</div>
+<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>        _is_valid_sgsr = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>    }</div>
 </div>
-<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span></div>
-<div class="foldopen" id="foldopen00597" data-start="{" data-end="}">
-<div class="line"><a id="l00597" name="l00597"></a><span class="lineno"><a class="line" href="classPda.html#a4e09e12f05f183297f86fe0e6ee7353b">  597</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classPda.html#a4e09e12f05f183297f86fe0e6ee7353b">get_min_number_of_photons</a>()<span class="keyword"> const</span>{</div>
-<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>        <span class="keywordflow">return</span> this-&gt;_n_2d_min;</div>
-<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span>    }</div>
+<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span></div>
+<div class="foldopen" id="foldopen00596" data-start="{" data-end="}">
+<div class="line"><a id="l00596" name="l00596"></a><span class="lineno"><a class="line" href="classPda.html#a4e09e12f05f183297f86fe0e6ee7353b">  596</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classPda.html#a4e09e12f05f183297f86fe0e6ee7353b">get_min_number_of_photons</a>()<span class="keyword"> const</span>{</div>
+<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span>        <span class="keywordflow">return</span> this-&gt;_n_2d_min;</div>
+<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>    }</div>
 </div>
-<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span></div>
-<div class="foldopen" id="foldopen00610" data-start="{" data-end="}">
-<div class="line"><a id="l00610" name="l00610"></a><span class="lineno"><a class="line" href="classPda.html#a44bbfb65227a1371ac3f0d1cdc06b8a2">  610</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#a44bbfb65227a1371ac3f0d1cdc06b8a2">set_min_number_of_photons</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> nmin){</div>
-<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>        this-&gt;_n_2d_min = nmin;</div>
-<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>        _is_valid_sgsr = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>    }</div>
+<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span></div>
+<div class="foldopen" id="foldopen00609" data-start="{" data-end="}">
+<div class="line"><a id="l00609" name="l00609"></a><span class="lineno"><a class="line" href="classPda.html#a44bbfb65227a1371ac3f0d1cdc06b8a2">  609</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#a44bbfb65227a1371ac3f0d1cdc06b8a2">set_min_number_of_photons</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> nmin){</div>
+<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span>        this-&gt;_n_2d_min = nmin;</div>
+<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>        _is_valid_sgsr = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>    }</div>
 </div>
-<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span></div>
-<div class="foldopen" id="foldopen00622" data-start="{" data-end="}">
-<div class="line"><a id="l00622" name="l00622"></a><span class="lineno"><a class="line" href="classPda.html#a08c62bca37fd1bc61dd9e7b4796e189b">  622</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classPda.html#a08c62bca37fd1bc61dd9e7b4796e189b">get_ch1_background</a>()<span class="keyword"> const</span>{</div>
-<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classPda.html#a42117c3c35d45fa281d2a5315340451c">_bg_ch1</a>;</div>
-<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>    }</div>
+<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span></div>
+<div class="foldopen" id="foldopen00621" data-start="{" data-end="}">
+<div class="line"><a id="l00621" name="l00621"></a><span class="lineno"><a class="line" href="classPda.html#a08c62bca37fd1bc61dd9e7b4796e189b">  621</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classPda.html#a08c62bca37fd1bc61dd9e7b4796e189b">get_ch1_background</a>()<span class="keyword"> const</span>{</div>
+<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classPda.html#a42117c3c35d45fa281d2a5315340451c">_bg_ch1</a>;</div>
+<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>    }</div>
 </div>
-<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span></div>
-<div class="foldopen" id="foldopen00633" data-start="{" data-end="}">
-<div class="line"><a id="l00633" name="l00633"></a><span class="lineno"><a class="line" href="classPda.html#a84031eb3cf2126d9fa6092bb7c31ee88">  633</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#a84031eb3cf2126d9fa6092bb7c31ee88">set_ch1_background</a>(<span class="keywordtype">double</span> bg){</div>
-<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>        _is_valid_sgsr = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>        <a class="code hl_variable" href="classPda.html#a42117c3c35d45fa281d2a5315340451c">_bg_ch1</a> = bg;</div>
-<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>    }</div>
+<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span></div>
+<div class="foldopen" id="foldopen00632" data-start="{" data-end="}">
+<div class="line"><a id="l00632" name="l00632"></a><span class="lineno"><a class="line" href="classPda.html#a84031eb3cf2126d9fa6092bb7c31ee88">  632</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#a84031eb3cf2126d9fa6092bb7c31ee88">set_ch1_background</a>(<span class="keywordtype">double</span> bg){</div>
+<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>        _is_valid_sgsr = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>        <a class="code hl_variable" href="classPda.html#a42117c3c35d45fa281d2a5315340451c">_bg_ch1</a> = bg;</div>
+<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>    }</div>
 </div>
-<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span></div>
-<div class="foldopen" id="foldopen00645" data-start="{" data-end="}">
-<div class="line"><a id="l00645" name="l00645"></a><span class="lineno"><a class="line" href="classPda.html#a2f1d249bba57f9272fe52746a3ed7778">  645</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classPda.html#a2f1d249bba57f9272fe52746a3ed7778">get_ch2_background</a>()<span class="keyword"> const</span>{</div>
-<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classPda.html#ad7334541687c724905a99b88b6e75eba">_bg_ch2</a>;</div>
-<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>    }</div>
+<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span></div>
+<div class="foldopen" id="foldopen00644" data-start="{" data-end="}">
+<div class="line"><a id="l00644" name="l00644"></a><span class="lineno"><a class="line" href="classPda.html#a2f1d249bba57f9272fe52746a3ed7778">  644</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classPda.html#a2f1d249bba57f9272fe52746a3ed7778">get_ch2_background</a>()<span class="keyword"> const</span>{</div>
+<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classPda.html#ad7334541687c724905a99b88b6e75eba">_bg_ch2</a>;</div>
+<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>    }</div>
 </div>
-<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span></div>
-<div class="foldopen" id="foldopen00656" data-start="{" data-end="}">
-<div class="line"><a id="l00656" name="l00656"></a><span class="lineno"><a class="line" href="classPda.html#ad1e2fa51fd19e8b3b84595d32381dc39">  656</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#ad1e2fa51fd19e8b3b84595d32381dc39">set_ch2_background</a>(<span class="keywordtype">double</span> br) {</div>
-<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>        <a class="code hl_variable" href="classPda.html#ad7334541687c724905a99b88b6e75eba">_bg_ch2</a> = br;</div>
-<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>        _is_valid_sgsr = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>    }</div>
+<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span></div>
+<div class="foldopen" id="foldopen00655" data-start="{" data-end="}">
+<div class="line"><a id="l00655" name="l00655"></a><span class="lineno"><a class="line" href="classPda.html#ad1e2fa51fd19e8b3b84595d32381dc39">  655</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#ad1e2fa51fd19e8b3b84595d32381dc39">set_ch2_background</a>(<span class="keywordtype">double</span> br) {</div>
+<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>        <a class="code hl_variable" href="classPda.html#ad7334541687c724905a99b88b6e75eba">_bg_ch2</a> = br;</div>
+<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>        _is_valid_sgsr = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>    }</div>
 </div>
-<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span></div>
-<div class="foldopen" id="foldopen00670" data-start="{" data-end="}">
-<div class="line"><a id="l00670" name="l00670"></a><span class="lineno"><a class="line" href="classPda.html#a7b7f8409754c953e28df0a14aa9197c5">  670</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classPda.html#a7b7f8409754c953e28df0a14aa9197c5">is_valid_sgsr</a>()<span class="keyword"> const</span>{</div>
-<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>        <span class="keywordflow">return</span> _is_valid_sgsr;</div>
-<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>    }</div>
+<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span></div>
+<div class="foldopen" id="foldopen00669" data-start="{" data-end="}">
+<div class="line"><a id="l00669" name="l00669"></a><span class="lineno"><a class="line" href="classPda.html#a7b7f8409754c953e28df0a14aa9197c5">  669</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classPda.html#a7b7f8409754c953e28df0a14aa9197c5">is_valid_sgsr</a>()<span class="keyword"> const</span>{</div>
+<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>        <span class="keywordflow">return</span> _is_valid_sgsr;</div>
+<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>    }</div>
 </div>
-<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span></div>
-<div class="foldopen" id="foldopen00682" data-start="{" data-end="}">
-<div class="line"><a id="l00682" name="l00682"></a><span class="lineno"><a class="line" href="classPda.html#af3b9749cc0669cdb9e7a2b862aa623cb">  682</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#af3b9749cc0669cdb9e7a2b862aa623cb">set_valid_sgsr</a>(<span class="keywordtype">bool</span> v){</div>
-<div class="line"><a id="l00683" name="l00683"></a><span class="lineno">  683</span>        _is_valid_sgsr = v;</div>
-<div class="line"><a id="l00684" name="l00684"></a><span class="lineno">  684</span>    }</div>
+<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span></div>
+<div class="foldopen" id="foldopen00681" data-start="{" data-end="}">
+<div class="line"><a id="l00681" name="l00681"></a><span class="lineno"><a class="line" href="classPda.html#af3b9749cc0669cdb9e7a2b862aa623cb">  681</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classPda.html#af3b9749cc0669cdb9e7a2b862aa623cb">set_valid_sgsr</a>(<span class="keywordtype">bool</span> v){</div>
+<div class="line"><a id="l00682" name="l00682"></a><span class="lineno">  682</span>        _is_valid_sgsr = v;</div>
+<div class="line"><a id="l00683" name="l00683"></a><span class="lineno">  683</span>    }</div>
 </div>
-<div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span> </div>
-<div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span>};</div>
+<div class="line"><a id="l00684" name="l00684"></a><span class="lineno">  684</span> </div>
+<div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span>};</div>
 </div>
+<div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span> </div>
 <div class="line"><a id="l00687" name="l00687"></a><span class="lineno">  687</span> </div>
-<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span> </div>
-<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span><span class="preprocessor">#endif </span><span class="comment">//TTTRLIB_PDA_H</span></div>
-<div class="ttc" id="aclassHistogramBinning_html"><div class="ttname"><a href="classHistogramBinning.html">HistogramBinning</a></div><div class="ttdoc">A binning rule reduced to what an inner loop needs.</div><div class="ttdef"><b>Definition</b> HistogramAxis.h:141</div></div>
-<div class="ttc" id="aclassPdaCallback_html"><div class="ttname"><a href="classPdaCallback.html">PdaCallback</a></div><div class="ttdef"><b>Definition</b> PdaCallback.h:5</div></div>
+<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span><span class="preprocessor">#endif </span><span class="comment">//TTTRLIB_PDA_H</span></div>
+<div class="ttc" id="aclassHistogramBinning_html"><div class="ttname"><a href="classHistogramBinning.html">HistogramBinning</a></div><div class="ttdoc">A binning rule reduced to what an inner loop needs.</div><div class="ttdef"><b>Definition</b> HistogramAxis.h:146</div></div>
+<div class="ttc" id="aclassPdaCallback_html"><div class="ttname"><a href="classPdaCallback.html">PdaCallback</a></div><div class="ttdoc">The function that Pda.get_1dhistogram uses to turn the photon counts of two channels into the x value...</div><div class="ttdef"><b>Definition</b> PdaCallback.h:13</div></div>
 <div class="ttc" id="aclassPda_html"><div class="ttname"><a href="classPda.html">Pda</a></div><div class="ttdoc">Photon Distribution Analysis class for computing histograms.</div><div class="ttdef"><b>Definition</b> Pda.h:43</div></div>
 <div class="ttc" id="aclassPda_html_a02a34984be95a0d76b1f1b93b3dd82bc"><div class="ttname"><a href="classPda.html#a02a34984be95a0d76b1f1b93b3dd82bc">Pda::setPF</a></div><div class="ttdeci">void setPF(double *input, int n_input)</div><div class="ttdoc">Set the probability P(F).</div><div class="ttdef"><b>Definition</b> Pda.h:343</div></div>
 <div class="ttc" id="aclassPda_html_a082a8bd1b6bdada0433e49425de05a28"><div class="ttname"><a href="classPda.html#a082a8bd1b6bdada0433e49425de05a28">Pda::get_probability_spectrum_ch1</a></div><div class="ttdeci">void get_probability_spectrum_ch1(double **output, int *n_output)</div><div class="ttdoc">Get the theoretical probability spectrum of detecting a photon in the first channel.</div><div class="ttdef"><b>Definition</b> Pda.h:326</div></div>
-<div class="ttc" id="aclassPda_html_a08c62bca37fd1bc61dd9e7b4796e189b"><div class="ttname"><a href="classPda.html#a08c62bca37fd1bc61dd9e7b4796e189b">Pda::get_ch1_background</a></div><div class="ttdeci">double get_ch1_background() const</div><div class="ttdoc">Get the background in the green channel.</div><div class="ttdef"><b>Definition</b> Pda.h:622</div></div>
+<div class="ttc" id="aclassPda_html_a08c62bca37fd1bc61dd9e7b4796e189b"><div class="ttname"><a href="classPda.html#a08c62bca37fd1bc61dd9e7b4796e189b">Pda::get_ch1_background</a></div><div class="ttdeci">double get_ch1_background() const</div><div class="ttdoc">Get the background in the green channel.</div><div class="ttdef"><b>Definition</b> Pda.h:621</div></div>
 <div class="ttc" id="aclassPda_html_a0dbcd6526044ceb972ad1871e0fde248"><div class="ttname"><a href="classPda.html#a0dbcd6526044ceb972ad1871e0fde248">Pda::get_implementation</a></div><div class="ttdeci">PdaImplementation get_implementation() const</div><div class="ttdoc">Get the current PDA implementation.</div><div class="ttdef"><b>Definition</b> Pda.h:230</div></div>
 <div class="ttc" id="aclassPda_html_a2389a3a86ec5aa142fb1e87294f9acaa"><div class="ttname"><a href="classPda.html#a2389a3a86ec5aa142fb1e87294f9acaa">Pda::set_probabilities_ch1</a></div><div class="ttdeci">void set_probabilities_ch1(double *input, int n_input)</div><div class="ttdoc">Sets the theoretical probabilities for detecting a species in the first channel.</div><div class="ttdef"><b>Definition</b> Pda.h:308</div></div>
 <div class="ttc" id="aclassPda_html_a25e237a1ada11adbc25aece4c7a384c6"><div class="ttname"><a href="classPda.html#a25e237a1ada11adbc25aece4c7a384c6">Pda::S1S2_pF_optimized</a></div><div class="ttdeci">static void S1S2_pF_optimized(std::vector&lt; double &gt; &amp;S1S2, std::vector&lt; double &gt; &amp;pF, unsigned int Nmax, double background_ch1, double background_ch2, std::vector&lt; double &gt; &amp;p_ch1, std::vector&lt; double &gt; &amp;amplitudes)</div><div class="ttdoc">Calculates p(G,R) for several ratios using the same P(F) (optimized).</div></div>
-<div class="ttc" id="aclassPda_html_a2f1d249bba57f9272fe52746a3ed7778"><div class="ttname"><a href="classPda.html#a2f1d249bba57f9272fe52746a3ed7778">Pda::get_ch2_background</a></div><div class="ttdeci">double get_ch2_background() const</div><div class="ttdoc">Get the background in the second channel.</div><div class="ttdef"><b>Definition</b> Pda.h:645</div></div>
+<div class="ttc" id="aclassPda_html_a2f1d249bba57f9272fe52746a3ed7778"><div class="ttname"><a href="classPda.html#a2f1d249bba57f9272fe52746a3ed7778">Pda::get_ch2_background</a></div><div class="ttdeci">double get_ch2_background() const</div><div class="ttdoc">Get the background in the second channel.</div><div class="ttdef"><b>Definition</b> Pda.h:644</div></div>
 <div class="ttc" id="aclassPda_html_a3ba68ea23e6afc76f2fbf8a5a7fcf04a"><div class="ttname"><a href="classPda.html#a3ba68ea23e6afc76f2fbf8a5a7fcf04a">Pda::set_probability_spectrum_ch1</a></div><div class="ttdeci">void set_probability_spectrum_ch1(double *input, int n_input)</div><div class="ttdef"><b>Definition</b> Pda.h:277</div></div>
 <div class="ttc" id="aclassPda_html_a41c0f9ba5a69141c49474d9503ab2af5"><div class="ttname"><a href="classPda.html#a41c0f9ba5a69141c49474d9503ab2af5">Pda::_n_2d_min</a></div><div class="ttdeci">unsigned int _n_2d_min</div><div class="ttdoc">Minimum number of photons.</div><div class="ttdef"><b>Definition</b> Pda.h:94</div></div>
 <div class="ttc" id="aclassPda_html_a42117c3c35d45fa281d2a5315340451c"><div class="ttname"><a href="classPda.html#a42117c3c35d45fa281d2a5315340451c">Pda::_bg_ch1</a></div><div class="ttdeci">double _bg_ch1</div><div class="ttdoc">Background in the first channel (in FRET green channel).</div><div class="ttdef"><b>Definition</b> Pda.h:97</div></div>
-<div class="ttc" id="aclassPda_html_a44bbfb65227a1371ac3f0d1cdc06b8a2"><div class="ttname"><a href="classPda.html#a44bbfb65227a1371ac3f0d1cdc06b8a2">Pda::set_min_number_of_photons</a></div><div class="ttdeci">void set_min_number_of_photons(unsigned int nmin)</div><div class="ttdoc">Set the minimum number of photons in the S1S2 matrix.</div><div class="ttdef"><b>Definition</b> Pda.h:610</div></div>
+<div class="ttc" id="aclassPda_html_a44bbfb65227a1371ac3f0d1cdc06b8a2"><div class="ttname"><a href="classPda.html#a44bbfb65227a1371ac3f0d1cdc06b8a2">Pda::set_min_number_of_photons</a></div><div class="ttdeci">void set_min_number_of_photons(unsigned int nmin)</div><div class="ttdoc">Set the minimum number of photons in the S1S2 matrix.</div><div class="ttdef"><b>Definition</b> Pda.h:609</div></div>
 <div class="ttc" id="aclassPda_html_a46e8ab04e12fbbde91139b20f964bfdc"><div class="ttname"><a href="classPda.html#a46e8ab04e12fbbde91139b20f964bfdc">Pda::get_1dhistogram_per_species</a></div><div class="ttdeci">void get_1dhistogram_per_species(double **histogram_x, int *n_histogram_x, double **output, int *n_output1, int *n_output2, double x_max=1000.0, double x_min=0.01, int n_bins=81, bool log_x=true, int n_min=-1, bool skip_zero_photon=true)</div><div class="ttdoc">One projected 1D histogram per species, each at amplitude 1.</div></div>
-<div class="ttc" id="aclassPda_html_a4e09e12f05f183297f86fe0e6ee7353b"><div class="ttname"><a href="classPda.html#a4e09e12f05f183297f86fe0e6ee7353b">Pda::get_min_number_of_photons</a></div><div class="ttdeci">unsigned int get_min_number_of_photons() const</div><div class="ttdoc">Get the minimum number of photons in the S1S2 matrix.</div><div class="ttdef"><b>Definition</b> Pda.h:597</div></div>
+<div class="ttc" id="aclassPda_html_a4e09e12f05f183297f86fe0e6ee7353b"><div class="ttname"><a href="classPda.html#a4e09e12f05f183297f86fe0e6ee7353b">Pda::get_min_number_of_photons</a></div><div class="ttdeci">unsigned int get_min_number_of_photons() const</div><div class="ttdoc">Get the minimum number of photons in the S1S2 matrix.</div><div class="ttdef"><b>Definition</b> Pda.h:596</div></div>
 <div class="ttc" id="aclassPda_html_a6298af0ceca9fc24275933e6be2c1919"><div class="ttname"><a href="classPda.html#a6298af0ceca9fc24275933e6be2c1919">Pda::Pda</a></div><div class="ttdeci">Pda(int hist2d_nmax=300, int hist2d_nmin=5, double background_ch1=0.0, double background_ch2=0.0, std::vector&lt; double &gt; pF=std::vector&lt; double &gt;(), PdaImplementation implementation=PdaImplementation::PDA_DEFAULT)</div><div class="ttdoc">Constructor for creating a new Pda object.</div><div class="ttdef"><b>Definition</b> Pda.h:133</div></div>
-<div class="ttc" id="aclassPda_html_a6dd4f2056f8a3ff49701c4daa8f3d087"><div class="ttname"><a href="classPda.html#a6dd4f2056f8a3ff49701c4daa8f3d087">Pda::set_max_number_of_photons</a></div><div class="ttdeci">void set_max_number_of_photons(unsigned int nmax)</div><div class="ttdoc">Set the maximum number of photons in the S1S2 matrix.</div><div class="ttdef"><b>Definition</b> Pda.h:583</div></div>
+<div class="ttc" id="aclassPda_html_a6dd4f2056f8a3ff49701c4daa8f3d087"><div class="ttname"><a href="classPda.html#a6dd4f2056f8a3ff49701c4daa8f3d087">Pda::set_max_number_of_photons</a></div><div class="ttdeci">void set_max_number_of_photons(unsigned int nmax)</div><div class="ttdoc">Set the maximum number of photons in the S1S2 matrix.</div><div class="ttdef"><b>Definition</b> Pda.h:582</div></div>
 <div class="ttc" id="aclassPda_html_a7280bf457722483b5313747c9ddbc2d6"><div class="ttname"><a href="classPda.html#a7280bf457722483b5313747c9ddbc2d6">Pda::clear_probability_ch1</a></div><div class="ttdeci">void clear_probability_ch1()</div><div class="ttdoc">Clears the model and removes all species from the Pda object.</div><div class="ttdef"><b>Definition</b> Pda.h:179</div></div>
 <div class="ttc" id="aclassPda_html_a754b1fe7d049bab1ee039471b3e461a9"><div class="ttname"><a href="classPda.html#a754b1fe7d049bab1ee039471b3e461a9">Pda::evaluate</a></div><div class="ttdeci">void evaluate()</div><div class="ttdoc">Computes the S1S2 histogram.</div></div>
-<div class="ttc" id="aclassPda_html_a7b7f8409754c953e28df0a14aa9197c5"><div class="ttname"><a href="classPda.html#a7b7f8409754c953e28df0a14aa9197c5">Pda::is_valid_sgsr</a></div><div class="ttdeci">bool is_valid_sgsr() const</div><div class="ttdoc">Check if the S1S2 histogram is valid.</div><div class="ttdef"><b>Definition</b> Pda.h:670</div></div>
+<div class="ttc" id="aclassPda_html_a7b7f8409754c953e28df0a14aa9197c5"><div class="ttname"><a href="classPda.html#a7b7f8409754c953e28df0a14aa9197c5">Pda::is_valid_sgsr</a></div><div class="ttdeci">bool is_valid_sgsr() const</div><div class="ttdoc">Check if the S1S2 histogram is valid.</div><div class="ttdef"><b>Definition</b> Pda.h:669</div></div>
 <div class="ttc" id="aclassPda_html_a7d232566c3a7f08bd65c1376aecab422"><div class="ttname"><a href="classPda.html#a7d232566c3a7f08bd65c1376aecab422">Pda::set_implementation</a></div><div class="ttdeci">void set_implementation(PdaImplementation impl)</div><div class="ttdoc">Set the PDA implementation.</div><div class="ttdef"><b>Definition</b> Pda.h:239</div></div>
 <div class="ttc" id="aclassPda_html_a829890486af3f307c44eec84bcc76924"><div class="ttname"><a href="classPda.html#a829890486af3f307c44eec84bcc76924">Pda::S1S2_pF</a></div><div class="ttdeci">static void S1S2_pF(std::vector&lt; double &gt; &amp;S1S2, std::vector&lt; double &gt; &amp;pF, unsigned int Nmax, double background_ch1, double background_ch2, std::vector&lt; double &gt; &amp;p_ch1, std::vector&lt; double &gt; &amp;amplitudes)</div><div class="ttdoc">Calculates p(G,R) for several ratios using the same P(F).</div></div>
-<div class="ttc" id="aclassPda_html_a84031eb3cf2126d9fa6092bb7c31ee88"><div class="ttname"><a href="classPda.html#a84031eb3cf2126d9fa6092bb7c31ee88">Pda::set_ch1_background</a></div><div class="ttdeci">void set_ch1_background(double bg)</div><div class="ttdoc">Set the background in the first channel.</div><div class="ttdef"><b>Definition</b> Pda.h:633</div></div>
-<div class="ttc" id="aclassPda_html_a90bc2d58b837b4ddaa4ab191774d6a7e"><div class="ttname"><a href="classPda.html#a90bc2d58b837b4ddaa4ab191774d6a7e">Pda::get_max_number_of_photons</a></div><div class="ttdeci">unsigned int get_max_number_of_photons() const</div><div class="ttdoc">Get the maximum number of photons in the S1S2 matrix.</div><div class="ttdef"><b>Definition</b> Pda.h:569</div></div>
+<div class="ttc" id="aclassPda_html_a84031eb3cf2126d9fa6092bb7c31ee88"><div class="ttname"><a href="classPda.html#a84031eb3cf2126d9fa6092bb7c31ee88">Pda::set_ch1_background</a></div><div class="ttdeci">void set_ch1_background(double bg)</div><div class="ttdoc">Set the background in the first channel.</div><div class="ttdef"><b>Definition</b> Pda.h:632</div></div>
+<div class="ttc" id="aclassPda_html_a90bc2d58b837b4ddaa4ab191774d6a7e"><div class="ttname"><a href="classPda.html#a90bc2d58b837b4ddaa4ab191774d6a7e">Pda::get_max_number_of_photons</a></div><div class="ttdeci">unsigned int get_max_number_of_photons() const</div><div class="ttdoc">Get the maximum number of photons in the S1S2 matrix.</div><div class="ttdef"><b>Definition</b> Pda.h:568</div></div>
 <div class="ttc" id="aclassPda_html_a92e2b3269c2e3465e0bb13c0807924b8"><div class="ttname"><a href="classPda.html#a92e2b3269c2e3465e0bb13c0807924b8">Pda::set_callback</a></div><div class="ttdeci">void set_callback(PdaCallback *cb)</div><div class="ttdoc">Set the callback (cb) for the computation of a 1D histogram.</div><div class="ttdef"><b>Definition</b> Pda.h:218</div></div>
 <div class="ttc" id="aclassPda_html_a92f326d9058e66149566f3955fba650b"><div class="ttname"><a href="classPda.html#a92f326d9058e66149566f3955fba650b">Pda::set_amplitudes</a></div><div class="ttdeci">void set_amplitudes(double *input, int n_input)</div><div class="ttdoc">Sets the amplitudes of the species.</div><div class="ttdef"><b>Definition</b> Pda.h:202</div></div>
 <div class="ttc" id="aclassPda_html_a938f71ad17a45872d3e51b50803d8f8b"><div class="ttname"><a href="classPda.html#a938f71ad17a45872d3e51b50803d8f8b">Pda::conv_pF</a></div><div class="ttdeci">static void conv_pF(std::vector&lt; double &gt; &amp;S1S2, const std::vector&lt; double &gt; &amp;F1F2, unsigned int Nmax, double background_ch1, double background_ch2)</div><div class="ttdoc">Convolves the fluorescence matrix F1F2 with the background to yield the signal matrix S1S2.</div></div>
@@ -485,12 +485,12 @@ $(function() {
 <div class="ttc" id="aclassPda_html_aab1ae37085cb2451fecc140e73e3bce0"><div class="ttname"><a href="classPda.html#aab1ae37085cb2451fecc140e73e3bce0">Pda::poisson_0toN</a></div><div class="ttdeci">static void poisson_0toN(std::vector&lt; double &gt; &amp;return_p, int start_idx, double lam, int return_dim)</div><div class="ttdoc">Writes a Poisson distribution with an average lam for 0..N into a vector starting at a specified inde...</div></div>
 <div class="ttc" id="aclassPda_html_ac698928273e7731f25e179f1f12085bc"><div class="ttname"><a href="classPda.html#ac698928273e7731f25e179f1f12085bc">Pda::Pda</a></div><div class="ttdeci">Pda(const Pda &amp;)=delete</div></div>
 <div class="ttc" id="aclassPda_html_acb1147c2c0af05e1113c2167aa3db5b1"><div class="ttname"><a href="classPda.html#acb1147c2c0af05e1113c2167aa3db5b1">Pda::get_S1S2_matrix</a></div><div class="ttdeci">void get_S1S2_matrix(double **output, int *n_output1, int *n_output2)</div><div class="ttdef"><b>Definition</b> Pda.h:258</div></div>
-<div class="ttc" id="aclassPda_html_ad1e2fa51fd19e8b3b84595d32381dc39"><div class="ttname"><a href="classPda.html#ad1e2fa51fd19e8b3b84595d32381dc39">Pda::set_ch2_background</a></div><div class="ttdeci">void set_ch2_background(double br)</div><div class="ttdoc">Set the background in the second channel.</div><div class="ttdef"><b>Definition</b> Pda.h:656</div></div>
+<div class="ttc" id="aclassPda_html_ad1e2fa51fd19e8b3b84595d32381dc39"><div class="ttname"><a href="classPda.html#ad1e2fa51fd19e8b3b84595d32381dc39">Pda::set_ch2_background</a></div><div class="ttdeci">void set_ch2_background(double br)</div><div class="ttdoc">Set the background in the second channel.</div><div class="ttdef"><b>Definition</b> Pda.h:655</div></div>
 <div class="ttc" id="aclassPda_html_ad7334541687c724905a99b88b6e75eba"><div class="ttname"><a href="classPda.html#ad7334541687c724905a99b88b6e75eba">Pda::_bg_ch2</a></div><div class="ttdeci">double _bg_ch2</div><div class="ttdoc">Background in the second channel (in FRET red channel).</div><div class="ttdef"><b>Definition</b> Pda.h:100</div></div>
 <div class="ttc" id="aclassPda_html_ad78aa5e4991102a09da4042084159482"><div class="ttname"><a href="classPda.html#ad78aa5e4991102a09da4042084159482">Pda::append</a></div><div class="ttdeci">void append(double amplitude, double probability_ch1)</div><div class="ttdoc">Appends a species to the Pda object.</div><div class="ttdef"><b>Definition</b> Pda.h:170</div></div>
 <div class="ttc" id="aclassPda_html_adb7d55df01cf1f0d68e4c5719c4b7099"><div class="ttname"><a href="classPda.html#adb7d55df01cf1f0d68e4c5719c4b7099">Pda::get_amplitudes</a></div><div class="ttdeci">void get_amplitudes(double **output_view, int *n_output)</div><div class="ttdoc">Returns the amplitudes of the species.</div><div class="ttdef"><b>Definition</b> Pda.h:191</div></div>
 <div class="ttc" id="aclassPda_html_ae7f35b6a7459fb705012fcaafc6564cf"><div class="ttname"><a href="classPda.html#ae7f35b6a7459fb705012fcaafc6564cf">Pda::_n_2d_max</a></div><div class="ttdeci">unsigned int _n_2d_max</div><div class="ttdoc">Maximum number of photons in the SgSr histogram.</div><div class="ttdef"><b>Definition</b> Pda.h:91</div></div>
-<div class="ttc" id="aclassPda_html_af3b9749cc0669cdb9e7a2b862aa623cb"><div class="ttname"><a href="classPda.html#af3b9749cc0669cdb9e7a2b862aa623cb">Pda::set_valid_sgsr</a></div><div class="ttdeci">void set_valid_sgsr(bool v)</div><div class="ttdoc">Set the S1S2 histogram validity (for testing purposes).</div><div class="ttdef"><b>Definition</b> Pda.h:682</div></div>
+<div class="ttc" id="aclassPda_html_af3b9749cc0669cdb9e7a2b862aa623cb"><div class="ttname"><a href="classPda.html#af3b9749cc0669cdb9e7a2b862aa623cb">Pda::set_valid_sgsr</a></div><div class="ttdeci">void set_valid_sgsr(bool v)</div><div class="ttdoc">Set the S1S2 histogram validity (for testing purposes).</div><div class="ttdef"><b>Definition</b> Pda.h:681</div></div>
 <div class="ttc" id="aclassPda_html_af6a741a2d6df97cf15e1817279583000"><div class="ttname"><a href="classPda.html#af6a741a2d6df97cf15e1817279583000">Pda::getPF</a></div><div class="ttdeci">void getPF(double **output_view, int *n_output)</div><div class="ttdoc">Get the probability P(F).</div><div class="ttdef"><b>Definition</b> Pda.h:357</div></div>
 <div class="ttc" id="aclassPda_html_afaa8c12d38fb6778b5211d37e608cf7d"><div class="ttname"><a href="classPda.html#afaa8c12d38fb6778b5211d37e608cf7d">Pda::compute_experimental_histograms</a></div><div class="ttdeci">static void compute_experimental_histograms(TTTR *tttr_data, double **s1s2, int *dim1, int *dim2, double **ps, int *dim_ps, int **tttr_indices, int *n_tttr_indices, std::vector&lt; int &gt; channels_1, std::vector&lt; int &gt; channels_2, int maximum_number_of_photons, int minimum_number_of_photons, double minimum_time_window_length)</div><div class="ttdoc">Computes experimental histograms.</div></div>
 <div class="ttc" id="aclassTTTR_html"><div class="ttname"><a href="classTTTR.html">TTTR</a></div><div class="ttdoc">Time-Tagged Time-Resolved (TTTR) data class.</div><div class="ttdef"><b>Definition</b> TTTR.h:253</div></div>

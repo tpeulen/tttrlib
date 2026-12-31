@@ -40,6 +40,12 @@ Import required libraries
     import json
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 18-20
 
 Load data
@@ -65,6 +71,19 @@ Load data
     print(f"Total events: {len(data)}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Loaded TTTR: m000.spc
+    Total events: 174438
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 36-38
 
 Create BurstFilter instance
@@ -75,6 +94,12 @@ Create BurstFilter instance
 .. code-block:: Python
 
     bf = tttrlib.BurstFilter(data)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 41-44
@@ -104,6 +129,18 @@ Configure burst search parameters
     print("Burst parameters saved to burst_parameters.json")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Burst parameters saved to burst_parameters.json
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 61-64
 
 Load parameters from JSON
@@ -121,6 +158,18 @@ Create a new BurstFilter instance
     print("Burst parameters loaded from burst_parameters.json")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Burst parameters loaded from burst_parameters.json
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 71-74
 
 Verify parameters
@@ -136,6 +185,30 @@ Convert to dict and print for verification
     print(json.dumps(params_dict, indent=2))
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Saved parameters:
+    {
+      "background_parameters": {
+        "background_threshold": 0.0,
+        "background_time_window": 10.0
+      },
+      "burst_parameters": {
+        "min_photons_per_burst": 30,
+        "window_size": 2,
+        "window_time": 0.0005
+      }
+    }
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 79-81
 
 Perform burst search with loaded parameters
@@ -149,6 +222,19 @@ Perform burst search with loaded parameters
     print(f"\nFound {len(bursts_np)} bursts using loaded parameters")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Found 225 bursts using loaded parameters
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 85-87
 
 Estimate background rates
@@ -160,6 +246,18 @@ Estimate background rates
 
     background_rates = bf2.estimate_background()
     print(f"Estimated background rates in {len(background_rates)} time periods")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Estimated background rates in 6 time periods
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 91-94
@@ -184,6 +282,20 @@ Filter by size
     print(f"Filtered to {len(bg_filtered_np)} bursts by background ratio (≤5.0)")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Filtered to 225 bursts by size (20-1000 photons)
+    Filtered to 131 bursts by duration (0.1-5ms)
+    Filtered to 47 bursts by background ratio (≤5.0)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 106-108
 
 Merge bursts
@@ -195,6 +307,18 @@ Merge bursts
 
     merged_bursts_np = bf2.merge_bursts(max_gap=5)
     print(f"Merged to {len(merged_bursts_np)} bursts")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Merged to 46 bursts
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 112-115
@@ -247,6 +371,17 @@ Legacy: raw list of lists (from C++), converted to matrix below for convenience
         print("No bursts detected with current parameters.")
 
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_burst_analysis_json_001.png
+   :alt: Burst size distribution, Burst duration distribution
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_burst_analysis_json_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 155-158
 
 Export burst data to JSON
@@ -275,6 +410,35 @@ Create a dictionary with burst analysis results
 
     print("\nBurst analysis results saved to burst_analysis_results.json")
     print(json.dumps(results, indent=2))
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Burst analysis results saved to burst_analysis_results.json
+    {
+      "total_events": 174438,
+      "bursts_found": 225,
+      "background_periods": 6,
+      "filtered_bursts": {
+        "by_size": 225,
+        "by_duration": 131,
+        "by_background": 47,
+        "merged": 46
+      }
+    }
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.277 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_burst_analysis_json.py:

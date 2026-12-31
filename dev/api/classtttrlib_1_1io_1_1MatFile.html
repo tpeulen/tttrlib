@@ -111,8 +111,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>save_buffer</b> (bool
 <tr class="memitem:a668c4e09eb9ed728feb55aa6c7ea6709" id="r_a668c4e09eb9ed728feb55aa6c7ea6709"><td class="memItemLeft" align="right" valign="top"><a id="a668c4e09eb9ed728feb55aa6c7ea6709" name="a668c4e09eb9ed728feb55aa6c7ea6709"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>header_text</b> () const</td></tr>
 <tr class="memdesc:a668c4e09eb9ed728feb55aa6c7ea6709"><td class="mdescLeft">&#160;</td><td class="mdescRight">The 116-byte descriptive text, trailing blanks and NULs removed. <br /></td></tr>
-<tr class="memitem:a6e20eadfab12d25c8e4b4954419780bc" id="r_a6e20eadfab12d25c8e4b4954419780bc"><td class="memItemLeft" align="right" valign="top"><a id="a6e20eadfab12d25c8e4b4954419780bc" name="a6e20eadfab12d25c8e4b4954419780bc"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_header_text</b> (const std::string &amp;text)</td></tr>
+<tr class="memitem:a6e20eadfab12d25c8e4b4954419780bc" id="r_a6e20eadfab12d25c8e4b4954419780bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e20eadfab12d25c8e4b4954419780bc">set_header_text</a> (const std::string &amp;text)</td></tr>
+<tr class="memdesc:a6e20eadfab12d25c8e4b4954419780bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the descriptive text that <a class="el" href="#afeb57ff94599c88f3d0223dbbf49a525">save()</a> writes at the start of the file.  <br /></td></tr>
 <tr class="memitem:a20514581feda9db78bb0e0ae63020302" id="r_a20514581feda9db78bb0e0ae63020302"><td class="memItemLeft" align="right" valign="top"><a id="a20514581feda9db78bb0e0ae63020302" name="a20514581feda9db78bb0e0ae63020302"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>version</b> () const</td></tr>
 <tr class="memdesc:a20514581feda9db78bb0e0ae63020302"><td class="mdescLeft">&#160;</td><td class="mdescRight">The header's version word (0x0100 for every Level-5 writer). <br /></td></tr>
@@ -125,32 +125,32 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>n_nodes</b> () const</
 <tr class="memitem:abf22680e9404e27e9b2d0a059f19ceea" id="r_abf22680e9404e27e9b2d0a059f19ceea"><td class="memItemLeft" align="right" valign="top"><a id="abf22680e9404e27e9b2d0a059f19ceea" name="abf22680e9404e27e9b2d0a059f19ceea"></a>
 std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>top_level</b> () const</td></tr>
 <tr class="memdesc:abf22680e9404e27e9b2d0a059f19ceea"><td class="mdescLeft">&#160;</td><td class="mdescRight">The variables, in file order. <br /></td></tr>
-<tr class="memitem:a937ffceff2f33be82a4c4c9b3cbb9489" id="r_a937ffceff2f33be82a4c4c9b3cbb9489"><td class="memItemLeft" align="right" valign="top"><a id="a937ffceff2f33be82a4c4c9b3cbb9489" name="a937ffceff2f33be82a4c4c9b3cbb9489"></a>
-std::string&#160;</td><td class="memItemRight" valign="bottom"><b>node_name</b> (int i) const</td></tr>
-<tr class="memitem:a4303454945132b6f408741d60fbd5edb" id="r_a4303454945132b6f408741d60fbd5edb"><td class="memItemLeft" align="right" valign="top"><a id="a4303454945132b6f408741d60fbd5edb" name="a4303454945132b6f408741d60fbd5edb"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>node_class</b> (int i) const</td></tr>
-<tr class="memitem:a83c887939d6cb29965cedeb8f202db95" id="r_a83c887939d6cb29965cedeb8f202db95"><td class="memItemLeft" align="right" valign="top"><a id="a83c887939d6cb29965cedeb8f202db95" name="a83c887939d6cb29965cedeb8f202db95"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>node_complex</b> (int i) const</td></tr>
-<tr class="memitem:ae7ebb89429763445b584b3696f72a78f" id="r_ae7ebb89429763445b584b3696f72a78f"><td class="memItemLeft" align="right" valign="top"><a id="ae7ebb89429763445b584b3696f72a78f" name="ae7ebb89429763445b584b3696f72a78f"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>node_logical</b> (int i) const</td></tr>
-<tr class="memitem:ace7b81aa01a4fcb40f20c08e7598c4b2" id="r_ace7b81aa01a4fcb40f20c08e7598c4b2"><td class="memItemLeft" align="right" valign="top"><a id="ace7b81aa01a4fcb40f20c08e7598c4b2" name="ace7b81aa01a4fcb40f20c08e7598c4b2"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>node_global</b> (int i) const</td></tr>
-<tr class="memitem:a99c51d4c8dee6da12abae1703a62a787" id="r_a99c51d4c8dee6da12abae1703a62a787"><td class="memItemLeft" align="right" valign="top"><a id="a99c51d4c8dee6da12abae1703a62a787" name="a99c51d4c8dee6da12abae1703a62a787"></a>
-std::vector&lt; long long &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>node_dims</b> (int i) const</td></tr>
-<tr class="memitem:aa69fa780c7402df006c4cdce04961b25" id="r_aa69fa780c7402df006c4cdce04961b25"><td class="memItemLeft" align="right" valign="top"><a id="aa69fa780c7402df006c4cdce04961b25" name="aa69fa780c7402df006c4cdce04961b25"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>node_real_type</b> (int i) const</td></tr>
-<tr class="memitem:a0233a718032aa2dada32af2d56d82e9b" id="r_a0233a718032aa2dada32af2d56d82e9b"><td class="memItemLeft" align="right" valign="top"><a id="a0233a718032aa2dada32af2d56d82e9b" name="a0233a718032aa2dada32af2d56d82e9b"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>node_imag_type</b> (int i) const</td></tr>
+<tr class="memitem:a937ffceff2f33be82a4c4c9b3cbb9489" id="r_a937ffceff2f33be82a4c4c9b3cbb9489"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a937ffceff2f33be82a4c4c9b3cbb9489">node_name</a> (int i) const</td></tr>
+<tr class="memdesc:a937ffceff2f33be82a4c4c9b3cbb9489"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of an array.  <br /></td></tr>
+<tr class="memitem:a4303454945132b6f408741d60fbd5edb" id="r_a4303454945132b6f408741d60fbd5edb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4303454945132b6f408741d60fbd5edb">node_class</a> (int i) const</td></tr>
+<tr class="memdesc:a4303454945132b6f408741d60fbd5edb"><td class="mdescLeft">&#160;</td><td class="mdescRight">MATLAB class of an array, as a number of <a class="el" href="MatFile_8h.html#abaecfb5866f01387952b017131514163" title="MATLAB array classes (mxCLASS) as they appear in the array-flags word.">MatClass</a>.  <br /></td></tr>
+<tr class="memitem:a83c887939d6cb29965cedeb8f202db95" id="r_a83c887939d6cb29965cedeb8f202db95"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83c887939d6cb29965cedeb8f202db95">node_complex</a> (int i) const</td></tr>
+<tr class="memdesc:a83c887939d6cb29965cedeb8f202db95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Says whether an array has an imaginary part (node_imag).  <br /></td></tr>
+<tr class="memitem:ae7ebb89429763445b584b3696f72a78f" id="r_ae7ebb89429763445b584b3696f72a78f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7ebb89429763445b584b3696f72a78f">node_logical</a> (int i) const</td></tr>
+<tr class="memdesc:ae7ebb89429763445b584b3696f72a78f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Says whether an array is a MATLAB logical array (true/false values).  <br /></td></tr>
+<tr class="memitem:ace7b81aa01a4fcb40f20c08e7598c4b2" id="r_ace7b81aa01a4fcb40f20c08e7598c4b2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace7b81aa01a4fcb40f20c08e7598c4b2">node_global</a> (int i) const</td></tr>
+<tr class="memdesc:ace7b81aa01a4fcb40f20c08e7598c4b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Says whether a variable is marked as global in the file.  <br /></td></tr>
+<tr class="memitem:a99c51d4c8dee6da12abae1703a62a787" id="r_a99c51d4c8dee6da12abae1703a62a787"><td class="memItemLeft" align="right" valign="top">std::vector&lt; long long &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a99c51d4c8dee6da12abae1703a62a787">node_dims</a> (int i) const</td></tr>
+<tr class="memdesc:a99c51d4c8dee6da12abae1703a62a787"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dimensions of an array, as MATLAB counts them (rows, columns, ...).  <br /></td></tr>
+<tr class="memitem:aa69fa780c7402df006c4cdce04961b25" id="r_aa69fa780c7402df006c4cdce04961b25"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa69fa780c7402df006c4cdce04961b25">node_real_type</a> (int i) const</td></tr>
+<tr class="memdesc:aa69fa780c7402df006c4cdce04961b25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Storage type of the bytes of the real (or only) part, as a number of <a class="el" href="MatFile_8h.html#ac87139ad58550577438d3996d5baffae" title="Storage types of a data element (miTYPE).">MatDataType</a>.  <br /></td></tr>
+<tr class="memitem:a0233a718032aa2dada32af2d56d82e9b" id="r_a0233a718032aa2dada32af2d56d82e9b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0233a718032aa2dada32af2d56d82e9b">node_imag_type</a> (int i) const</td></tr>
+<tr class="memdesc:a0233a718032aa2dada32af2d56d82e9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Storage type of the bytes of the imaginary part, as a number of <a class="el" href="MatFile_8h.html#ac87139ad58550577438d3996d5baffae" title="Storage types of a data element (miTYPE).">MatDataType</a>.  <br /></td></tr>
 <tr class="memitem:ae7a57ddb97017220f6722dcd002954ed" id="r_ae7a57ddb97017220f6722dcd002954ed"><td class="memItemLeft" align="right" valign="top"><a id="ae7a57ddb97017220f6722dcd002954ed" name="ae7a57ddb97017220f6722dcd002954ed"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>node_n_fields</b> (int i) const</td></tr>
 <tr class="memdesc:ae7a57ddb97017220f6722dcd002954ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of struct/object fields. <br /></td></tr>
 <tr class="memitem:a349d4d167a3b8fdb2955093f803196ec" id="r_a349d4d167a3b8fdb2955093f803196ec"><td class="memItemLeft" align="right" valign="top"><a id="a349d4d167a3b8fdb2955093f803196ec" name="a349d4d167a3b8fdb2955093f803196ec"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>node_field_name</b> (int i, int k) const</td></tr>
 <tr class="memdesc:a349d4d167a3b8fdb2955093f803196ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of field <code class="param">k</code> (fields are exposed one at a time so no binding needs a string-vector type). <br /></td></tr>
-<tr class="memitem:ad04b55161851ea89eb27de0a7b791a70" id="r_ad04b55161851ea89eb27de0a7b791a70"><td class="memItemLeft" align="right" valign="top"><a id="ad04b55161851ea89eb27de0a7b791a70" name="ad04b55161851ea89eb27de0a7b791a70"></a>
-std::string&#160;</td><td class="memItemRight" valign="bottom"><b>node_class_name</b> (int i) const</td></tr>
-<tr class="memitem:a6b0e4bddc6691fef4431d1453d884077" id="r_a6b0e4bddc6691fef4431d1453d884077"><td class="memItemLeft" align="right" valign="top"><a id="a6b0e4bddc6691fef4431d1453d884077" name="a6b0e4bddc6691fef4431d1453d884077"></a>
-std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>node_children</b> (int i) const</td></tr>
+<tr class="memitem:ad04b55161851ea89eb27de0a7b791a70" id="r_ad04b55161851ea89eb27de0a7b791a70"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad04b55161851ea89eb27de0a7b791a70">node_class_name</a> (int i) const</td></tr>
+<tr class="memdesc:ad04b55161851ea89eb27de0a7b791a70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the MATLAB class of an object (array class 3, MAT_OBJECT).  <br /></td></tr>
+<tr class="memitem:a6b0e4bddc6691fef4431d1453d884077" id="r_a6b0e4bddc6691fef4431d1453d884077"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b0e4bddc6691fef4431d1453d884077">node_children</a> (int i) const</td></tr>
+<tr class="memdesc:a6b0e4bddc6691fef4431d1453d884077"><td class="mdescLeft">&#160;</td><td class="mdescRight">The arrays inside a cell, a struct or an object, as node indices.  <br /></td></tr>
 <tr class="memitem:ac1622b7c1f2f44d64b00107f77532b5a" id="r_ac1622b7c1f2f44d64b00107f77532b5a"><td class="memItemLeft" align="right" valign="top"><a id="ac1622b7c1f2f44d64b00107f77532b5a" name="ac1622b7c1f2f44d64b00107f77532b5a"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>node_error</b> (int i) const</td></tr>
 <tr class="memdesc:ac1622b7c1f2f44d64b00107f77532b5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Why an MAT_UNREADABLE node could not be read. <br /></td></tr>
@@ -161,23 +161,23 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>node_real</b> (int i,
 void&#160;</td><td class="memItemRight" valign="bottom"><b>node_imag</b> (int i, unsigned char **out, int *n_out) const</td></tr>
 <tr class="memdesc:a2c79d63ebc64373955585197da3a479c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Payload bytes of the imaginary part (empty unless complex). <br /></td></tr>
 <tr class="memitem:a47d2132f4489d1811ce10e15c5649b60" id="r_a47d2132f4489d1811ce10e15c5649b60"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47d2132f4489d1811ce10e15c5649b60">add_node</a> (const std::string &amp;name, int mx_class, std::vector&lt; long long &gt; dims, int real_type=0, bool is_complex=false, bool is_logical=false, int imag_type=0, bool is_global=false)</td></tr>
-<tr class="memitem:a907bcbb98b2f278d84410230e741fb7d" id="r_a907bcbb98b2f278d84410230e741fb7d"><td class="memItemLeft" align="right" valign="top"><a id="a907bcbb98b2f278d84410230e741fb7d" name="a907bcbb98b2f278d84410230e741fb7d"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_node_real</b> (int i, const unsigned char *in_data, int n_data)</td></tr>
-<tr class="memitem:acc025a54eb0bb2267998bb9185b6a201" id="r_acc025a54eb0bb2267998bb9185b6a201"><td class="memItemLeft" align="right" valign="top"><a id="acc025a54eb0bb2267998bb9185b6a201" name="acc025a54eb0bb2267998bb9185b6a201"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_node_imag</b> (int i, const unsigned char *in_data, int n_data)</td></tr>
-<tr class="memitem:a360bba2819e6d570fcdfe6c52f9ffda6" id="r_a360bba2819e6d570fcdfe6c52f9ffda6"><td class="memItemLeft" align="right" valign="top"><a id="a360bba2819e6d570fcdfe6c52f9ffda6" name="a360bba2819e6d570fcdfe6c52f9ffda6"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>add_node_field_name</b> (int i, const std::string &amp;name)</td></tr>
-<tr class="memitem:ae1f0acc1e135c5729685a5681f9aafea" id="r_ae1f0acc1e135c5729685a5681f9aafea"><td class="memItemLeft" align="right" valign="top"><a id="ae1f0acc1e135c5729685a5681f9aafea" name="ae1f0acc1e135c5729685a5681f9aafea"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_node_class_name</b> (int i, const std::string &amp;name)</td></tr>
-<tr class="memitem:a8b17eafc2a532fd0d24ef828f28b5a8d" id="r_a8b17eafc2a532fd0d24ef828f28b5a8d"><td class="memItemLeft" align="right" valign="top"><a id="a8b17eafc2a532fd0d24ef828f28b5a8d" name="a8b17eafc2a532fd0d24ef828f28b5a8d"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>add_child</b> (int parent, int child)</td></tr>
-<tr class="memitem:ac3e97fb79098688927935f3831803305" id="r_ac3e97fb79098688927935f3831803305"><td class="memItemLeft" align="right" valign="top"><a id="ac3e97fb79098688927935f3831803305" name="ac3e97fb79098688927935f3831803305"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>add_top_level</b> (int i)</td></tr>
+<tr class="memitem:a907bcbb98b2f278d84410230e741fb7d" id="r_a907bcbb98b2f278d84410230e741fb7d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a907bcbb98b2f278d84410230e741fb7d">set_node_real</a> (int i, const unsigned char *in_data, int n_data)</td></tr>
+<tr class="memdesc:a907bcbb98b2f278d84410230e741fb7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the bytes of the real (or only) part of a numeric or char array.  <br /></td></tr>
+<tr class="memitem:acc025a54eb0bb2267998bb9185b6a201" id="r_acc025a54eb0bb2267998bb9185b6a201"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc025a54eb0bb2267998bb9185b6a201">set_node_imag</a> (int i, const unsigned char *in_data, int n_data)</td></tr>
+<tr class="memdesc:acc025a54eb0bb2267998bb9185b6a201"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the bytes of the imaginary part of a complex array.  <br /></td></tr>
+<tr class="memitem:a360bba2819e6d570fcdfe6c52f9ffda6" id="r_a360bba2819e6d570fcdfe6c52f9ffda6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a360bba2819e6d570fcdfe6c52f9ffda6">add_node_field_name</a> (int i, const std::string &amp;name)</td></tr>
+<tr class="memdesc:a360bba2819e6d570fcdfe6c52f9ffda6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a field to a struct or object node; the fields keep the order of the calls.  <br /></td></tr>
+<tr class="memitem:ae1f0acc1e135c5729685a5681f9aafea" id="r_ae1f0acc1e135c5729685a5681f9aafea"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1f0acc1e135c5729685a5681f9aafea">set_node_class_name</a> (int i, const std::string &amp;name)</td></tr>
+<tr class="memdesc:ae1f0acc1e135c5729685a5681f9aafea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the name of the MATLAB class of an object node (array class 3, MAT_OBJECT).  <br /></td></tr>
+<tr class="memitem:a8b17eafc2a532fd0d24ef828f28b5a8d" id="r_a8b17eafc2a532fd0d24ef828f28b5a8d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b17eafc2a532fd0d24ef828f28b5a8d">add_child</a> (int parent, int child)</td></tr>
+<tr class="memdesc:a8b17eafc2a532fd0d24ef828f28b5a8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puts one array inside another: appends a node to the children of a cell, struct or object node.  <br /></td></tr>
+<tr class="memitem:ac3e97fb79098688927935f3831803305" id="r_ac3e97fb79098688927935f3831803305"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3e97fb79098688927935f3831803305">add_top_level</a> (int i)</td></tr>
+<tr class="memdesc:ac3e97fb79098688927935f3831803305"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes a node a variable of the file.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A Level-5 MAT-file as a flat tree of arrays. </p>
-<p>Reading: construct from a path (or call <a class="el" href="#a8ba749bc3734d30f0260c504ec94b4a2" title="Read filename, replacing the current contents.">read()</a>), then walk <a class="el" href="#abf22680e9404e27e9b2d0a059f19ceea" title="The variables, in file order.">top_level()</a> and node_children(). Writing: <a class="el" href="#a47d2132f4489d1811ce10e15c5649b60">add_node()</a> each array, attach children in MATLAB's order (column-major elements; per struct element, the fields in field order), mark the variables with add_top_level(), <a class="el" href="#afeb57ff94599c88f3d0223dbbf49a525">save()</a>.</p>
-<p>Numeric and char payloads are kept as the bytes of their <em>storage</em> type (node_real_type()), in native byte order and column-major element order: a MATLAB double that MATLAB chose to store as miUINT8 comes back as uint8 bytes, exactly as scipy's <span class="tt">mat_dtype=False</span> reports it. </p>
+<p>Reading: construct from a path (or call <a class="el" href="#a8ba749bc3734d30f0260c504ec94b4a2" title="Read filename, replacing the current contents.">read()</a>), then walk <a class="el" href="#abf22680e9404e27e9b2d0a059f19ceea" title="The variables, in file order.">top_level()</a> and <a class="el" href="#a6b0e4bddc6691fef4431d1453d884077" title="The arrays inside a cell, a struct or an object, as node indices.">node_children()</a>. Writing: <a class="el" href="#a47d2132f4489d1811ce10e15c5649b60">add_node()</a> each array, attach children in MATLAB's order (column-major elements; per struct element, the fields in field order), mark the variables with <a class="el" href="#ac3e97fb79098688927935f3831803305" title="Makes a node a variable of the file.">add_top_level()</a>, <a class="el" href="#afeb57ff94599c88f3d0223dbbf49a525">save()</a>.</p>
+<p>Numeric and char payloads are kept as the bytes of their <em>storage</em> type (<a class="el" href="#aa69fa780c7402df006c4cdce04961b25" title="Storage type of the bytes of the real (or only) part, as a number of MatDataType.">node_real_type()</a>), in native byte order and column-major element order: a MATLAB double that MATLAB chose to store as miUINT8 comes back as uint8 bytes, exactly as scipy's <span class="tt">mat_dtype=False</span> reports it. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a5efd4f38afde183e46453f8906330c0d" name="a5efd4f38afde183e46453f8906330c0d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5efd4f38afde183e46453f8906330c0d">&#9670;&#160;</a></span>MatFile()</h2>
@@ -211,6 +211,36 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>add_top_level</b> (in
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a8b17eafc2a532fd0d24ef828f28b5a8d" name="a8b17eafc2a532fd0d24ef828f28b5a8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b17eafc2a532fd0d24ef828f28b5a8d">&#9670;&#160;</a></span>add_child()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::io::MatFile::add_child </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>parent</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>child</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Puts one array inside another: appends a node to the children of a cell, struct or object node. </p>
+<p>The order of the calls is the order in the file: for a cell its elements column by column; for a struct, element after element, the fields in the order of the field names. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parent</td><td>index of the cell, struct or object node; an unknown index raises an error </td></tr>
+    <tr><td class="paramname">child</td><td>index of the node to put inside; an unknown index raises an error </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a47d2132f4489d1811ce10e15c5649b60" name="a47d2132f4489d1811ce10e15c5649b60"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a47d2132f4489d1811ce10e15c5649b60">&#9670;&#160;</a></span>add_node()</h2>
 
@@ -263,6 +293,321 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>add_top_level</b> (in
 
 </div>
 </div>
+<a id="a360bba2819e6d570fcdfe6c52f9ffda6" name="a360bba2819e6d570fcdfe6c52f9ffda6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a360bba2819e6d570fcdfe6c52f9ffda6">&#9670;&#160;</a></span>add_node_field_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::io::MatFile::add_node_field_name </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds a field to a struct or object node; the fields keep the order of the calls. </p>
+<p><a class="el" href="#afeb57ff94599c88f3d0223dbbf49a525">save()</a> needs one child for every element and field of a struct (add_child) and raises an error otherwise. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the struct or object node; an unknown index raises an error </td></tr>
+    <tr><td class="paramname">name</td><td>name of the field </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac3e97fb79098688927935f3831803305" name="ac3e97fb79098688927935f3831803305"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3e97fb79098688927935f3831803305">&#9670;&#160;</a></span>add_top_level()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::io::MatFile::add_top_level </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Makes a node a variable of the file. </p>
+<p><a class="el" href="#afeb57ff94599c88f3d0223dbbf49a525">save()</a> writes the variables in the order of these calls, each with everything inside it. A node that is neither a variable nor inside one is not written. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node; an unknown index raises an error </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6b0e4bddc6691fef4431d1453d884077" name="a6b0e4bddc6691fef4431d1453d884077"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b0e4bddc6691fef4431d1453d884077">&#9670;&#160;</a></span>node_children()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; int &gt; tttrlib::io::MatFile::node_children </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The arrays inside a cell, a struct or an object, as node indices. </p>
+<p>A cell has one child per element, column by column. A struct or object has, for each of its elements column by column, one child per field, in the order of the fields. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node, 0 to <a class="el" href="#a2fadb561f0b791eac33f06c196c57c66" title="Number of nodes, top-level and nested.">n_nodes()</a> - 1; another index raises an error </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>indices of the child nodes; empty for a numeric or char array </dd></dl>
+
+</div>
+</div>
+<a id="a4303454945132b6f408741d60fbd5edb" name="a4303454945132b6f408741d60fbd5edb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4303454945132b6f408741d60fbd5edb">&#9670;&#160;</a></span>node_class()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::io::MatFile::node_class </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>MATLAB class of an array, as a number of <a class="el" href="MatFile_8h.html#abaecfb5866f01387952b017131514163" title="MATLAB array classes (mxCLASS) as they appear in the array-flags word.">MatClass</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node, 0 to <a class="el" href="#a2fadb561f0b791eac33f06c196c57c66" title="Number of nodes, top-level and nested.">n_nodes()</a> - 1; another index raises an error </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 cell, 2 struct, 3 object, 4 char, 6 double, 7 single, 8 int8, 9 uint8, 10 int16, 11 uint16, 12 int32, 13 uint32, 14 int64, 15 uint64 (in Python tttrlib.MAT_CELL and so on); -1 (MAT_UNREADABLE) for a variable that could not be read, see <a class="el" href="#ac1622b7c1f2f44d64b00107f77532b5a" title="Why an MAT_UNREADABLE node could not be read.">node_error()</a> </dd></dl>
+
+</div>
+</div>
+<a id="ad04b55161851ea89eb27de0a7b791a70" name="ad04b55161851ea89eb27de0a7b791a70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad04b55161851ea89eb27de0a7b791a70">&#9670;&#160;</a></span>node_class_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string tttrlib::io::MatFile::node_class_name </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Name of the MATLAB class of an object (array class 3, MAT_OBJECT). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node, 0 to <a class="el" href="#a2fadb561f0b791eac33f06c196c57c66" title="Number of nodes, top-level and nested.">n_nodes()</a> - 1; another index raises an error </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the class name; empty for every array that is not an object </dd></dl>
+
+</div>
+</div>
+<a id="a83c887939d6cb29965cedeb8f202db95" name="a83c887939d6cb29965cedeb8f202db95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83c887939d6cb29965cedeb8f202db95">&#9670;&#160;</a></span>node_complex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::io::MatFile::node_complex </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Says whether an array has an imaginary part (node_imag). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node, 0 to <a class="el" href="#a2fadb561f0b791eac33f06c196c57c66" title="Number of nodes, top-level and nested.">n_nodes()</a> - 1; another index raises an error </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true for a complex array </dd></dl>
+
+</div>
+</div>
+<a id="a99c51d4c8dee6da12abae1703a62a787" name="a99c51d4c8dee6da12abae1703a62a787"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99c51d4c8dee6da12abae1703a62a787">&#9670;&#160;</a></span>node_dims()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; long long &gt; tttrlib::io::MatFile::node_dims </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Dimensions of an array, as MATLAB counts them (rows, columns, ...). </p>
+<p>The values of the array are stored column by column: the first index runs fastest. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node, 0 to <a class="el" href="#a2fadb561f0b791eac33f06c196c57c66" title="Number of nodes, top-level and nested.">n_nodes()</a> - 1; another index raises an error </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the size along each dimension (elements) </dd></dl>
+
+</div>
+</div>
+<a id="ace7b81aa01a4fcb40f20c08e7598c4b2" name="ace7b81aa01a4fcb40f20c08e7598c4b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace7b81aa01a4fcb40f20c08e7598c4b2">&#9670;&#160;</a></span>node_global()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::io::MatFile::node_global </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Says whether a variable is marked as global in the file. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node, 0 to <a class="el" href="#a2fadb561f0b791eac33f06c196c57c66" title="Number of nodes, top-level and nested.">n_nodes()</a> - 1; another index raises an error </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true for a global variable; always false for an array inside a cell or a struct that was read from a file </dd></dl>
+
+</div>
+</div>
+<a id="a0233a718032aa2dada32af2d56d82e9b" name="a0233a718032aa2dada32af2d56d82e9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0233a718032aa2dada32af2d56d82e9b">&#9670;&#160;</a></span>node_imag_type()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::io::MatFile::node_imag_type </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Storage type of the bytes of the imaginary part, as a number of <a class="el" href="MatFile_8h.html#ac87139ad58550577438d3996d5baffae" title="Storage types of a data element (miTYPE).">MatDataType</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node, 0 to <a class="el" href="#a2fadb561f0b791eac33f06c196c57c66" title="Number of nodes, top-level and nested.">n_nodes()</a> - 1; another index raises an error </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the type of the bytes of <a class="el" href="#a2c79d63ebc64373955585197da3a479c" title="Payload bytes of the imaginary part (empty unless complex).">node_imag()</a>, numbered as in <a class="el" href="#aa69fa780c7402df006c4cdce04961b25" title="Storage type of the bytes of the real (or only) part, as a number of MatDataType.">node_real_type()</a>. For an array read from a file it is 0 unless the array is complex; for a node made with <a class="el" href="#a47d2132f4489d1811ce10e15c5649b60">add_node()</a> it is the real type when no other type was given </dd></dl>
+
+</div>
+</div>
+<a id="ae7ebb89429763445b584b3696f72a78f" name="ae7ebb89429763445b584b3696f72a78f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7ebb89429763445b584b3696f72a78f">&#9670;&#160;</a></span>node_logical()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::io::MatFile::node_logical </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Says whether an array is a MATLAB logical array (true/false values). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node, 0 to <a class="el" href="#a2fadb561f0b791eac33f06c196c57c66" title="Number of nodes, top-level and nested.">n_nodes()</a> - 1; another index raises an error </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true for a logical array </dd></dl>
+
+</div>
+</div>
+<a id="a937ffceff2f33be82a4c4c9b3cbb9489" name="a937ffceff2f33be82a4c4c9b3cbb9489"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a937ffceff2f33be82a4c4c9b3cbb9489">&#9670;&#160;</a></span>node_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string tttrlib::io::MatFile::node_name </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Name of an array. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node, 0 to <a class="el" href="#a2fadb561f0b791eac33f06c196c57c66" title="Number of nodes, top-level and nested.">n_nodes()</a> - 1; another index raises an error </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the name stored with the array; for a variable of the file (top_level) this is the variable name </dd></dl>
+
+</div>
+</div>
+<a id="aa69fa780c7402df006c4cdce04961b25" name="aa69fa780c7402df006c4cdce04961b25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa69fa780c7402df006c4cdce04961b25">&#9670;&#160;</a></span>node_real_type()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::io::MatFile::node_real_type </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Storage type of the bytes of the real (or only) part, as a number of <a class="el" href="MatFile_8h.html#ac87139ad58550577438d3996d5baffae" title="Storage types of a data element (miTYPE).">MatDataType</a>. </p>
+<p>This is the type the bytes of <a class="el" href="#aed5ff93a97bd293b817f03d174da8952" title="Payload bytes of the real (or only) part.">node_real()</a> have. It can be smaller than the class: MATLAB may store a double array of small whole numbers as uint8. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node, 0 to <a class="el" href="#a2fadb561f0b791eac33f06c196c57c66" title="Number of nodes, top-level and nested.">n_nodes()</a> - 1; another index raises an error </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 int8, 2 uint8, 3 int16, 4 uint16, 5 int32, 6 uint32, 7 single, 9 double, 12 int64, 13 uint64, 16 UTF-8, 17 UTF-16, 18 UTF-32 (in Python tttrlib.MI_INT8 and so on); 0 for a cell, a struct and an object read from a file </dd></dl>
+
+</div>
+</div>
 <a id="afeb57ff94599c88f3d0223dbbf49a525" name="afeb57ff94599c88f3d0223dbbf49a525"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afeb57ff94599c88f3d0223dbbf49a525">&#9670;&#160;</a></span>save()</h2>
 
@@ -282,6 +627,141 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>add_top_level</b> (in
       </table>
 </div><div class="memdoc">
 <p>Write the file. Each variable becomes one miCOMPRESSED element when <code class="param">compress</code> is set, a plain miMATRIX otherwise. </p>
+
+</div>
+</div>
+<a id="a6e20eadfab12d25c8e4b4954419780bc" name="a6e20eadfab12d25c8e4b4954419780bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e20eadfab12d25c8e4b4954419780bc">&#9670;&#160;</a></span>set_header_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::io::MatFile::set_header_text </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the descriptive text that <a class="el" href="#afeb57ff94599c88f3d0223dbbf49a525">save()</a> writes at the start of the file. </p>
+<p>The file holds 116 bytes of text: a longer text is cut, a shorter one is filled with blanks. With an empty text <a class="el" href="#afeb57ff94599c88f3d0223dbbf49a525">save()</a> writes "MATLAB 5.0 MAT-file Platform: tttrlib, Created on: " and the local date and time. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>the text; default empty </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae1f0acc1e135c5729685a5681f9aafea" name="ae1f0acc1e135c5729685a5681f9aafea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1f0acc1e135c5729685a5681f9aafea">&#9670;&#160;</a></span>set_node_class_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::io::MatFile::set_node_class_name </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the name of the MATLAB class of an object node (array class 3, MAT_OBJECT). </p>
+<p><a class="el" href="#afeb57ff94599c88f3d0223dbbf49a525">save()</a> writes the name only for an object node. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node; an unknown index raises an error </td></tr>
+    <tr><td class="paramname">name</td><td>the class name </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="acc025a54eb0bb2267998bb9185b6a201" name="acc025a54eb0bb2267998bb9185b6a201"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc025a54eb0bb2267998bb9185b6a201">&#9670;&#160;</a></span>set_node_imag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::io::MatFile::set_node_imag </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned char *</td>          <td class="paramname"><span class="paramname"><em>in_data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n_data</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the bytes of the imaginary part of a complex array. </p>
+<p>The bytes are the values in the storage type imag_type of the node, laid out as for <a class="el" href="#a907bcbb98b2f278d84410230e741fb7d" title="Sets the bytes of the real (or only) part of a numeric or char array.">set_node_real()</a>. <a class="el" href="#afeb57ff94599c88f3d0223dbbf49a525">save()</a> writes them only for a node that was added as complex. In Python the call takes the node index and one numpy array of uint8. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node, as <a class="el" href="#a47d2132f4489d1811ce10e15c5649b60">add_node()</a> returned it; another index raises an error </td></tr>
+    <tr><td class="paramname">in_data</td><td>the bytes </td></tr>
+    <tr><td class="paramname">n_data</td><td>number of bytes </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a907bcbb98b2f278d84410230e741fb7d" name="a907bcbb98b2f278d84410230e741fb7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a907bcbb98b2f278d84410230e741fb7d">&#9670;&#160;</a></span>set_node_real()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::io::MatFile::set_node_real </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned char *</td>          <td class="paramname"><span class="paramname"><em>in_data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n_data</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the bytes of the real (or only) part of a numeric or char array. </p>
+<p>The bytes are the values in the storage type given to <a class="el" href="#a47d2132f4489d1811ce10e15c5649b60">add_node()</a> as real_type, in the byte order of this machine, column by column. Their number must fit the dimensions of the node: elements x bytes per value for numbers, at least that for text in UTF-8 or UTF-16; another number raises an error. In Python the call takes the node index and one numpy array of uint8, for example <span class="tt">values.astype('f8').ravel(order='F').view('u1')</span> for a node with the real type double. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>index of the node, as <a class="el" href="#a47d2132f4489d1811ce10e15c5649b60">add_node()</a> returned it; another index raises an error </td></tr>
+    <tr><td class="paramname">in_data</td><td>the bytes </td></tr>
+    <tr><td class="paramname">n_data</td><td>number of bytes </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

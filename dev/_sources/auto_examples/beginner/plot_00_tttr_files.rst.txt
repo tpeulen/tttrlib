@@ -63,15 +63,16 @@ The operations demonstrated in this script include:
 
 Note: Replace the file paths with your own data.
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-70
+.. GENERATED FROM PYTHON SOURCE LINES 47-71
 
 .. code-block:: Python
 
 
     import sys
     from pathlib import Path
-    import tttrlib
+    import matplotlib.pyplot as plt
     import numpy as np
+    import tttrlib
     # Make the `examples` package importable when this script is run directly,
     # from any working directory.
     sys.path[:0] = [str(_p) for _p in Path(__file__).resolve().parents
@@ -91,12 +92,27 @@ Note: Replace the file paths with your own data.
     print("First 5 routing channels:", data.routing_channels[0:5])
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-73
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Number of events: 183657
+    First 5 macro times: [ 56916  92675 341107 371130 405608]
+    First 5 micro times: [1440  864  820  801  799]
+    First 5 routing channels: [9 8 8 0 0]
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 72-74
 
 Slicing TTTR data
 #######################
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-78
+.. GENERATED FROM PYTHON SOURCE LINES 74-79
 
 .. code-block:: Python
 
@@ -106,12 +122,35 @@ Slicing TTTR data
     print("First 100 events, macro times:", first_100.macro_times)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-81
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    First 100 events, macro times: [  56916   92675  341107  371130  405608  414113  496582  525446  548846
+      549311  582482  609692  674056  703706  824511  856686  940376  999018
+     1063654 1080832 1153928 1194462 1226929 1227672 1241794 1252347 1300591
+     1401975 1502423 1624863 1678582 1745977 1758083 1813724 1822885 1880791
+     1915233 1916101 1920759 1939285 1967987 2002866 2008356 2023536 2032200
+     2059964 2061663 2096699 2105552 2117348 2136709 2171991 2179425 2264049
+     2274732 2315715 2335246 2381355 2393744 2399737 2405791 2410939 2415837
+     2426600 2464535 2570823 2593032 2602529 2661192 2673922 2693131 2749995
+     2764188 2778713 2822993 2888021 2888853 2935600 2949631 2968107 3017816
+     3053828 3053865 3066682 3118375 3131145 3200199 3203065 3233762 3258276
+     3321620 3322027 3364099 3386351 3387002 3429974 3432296 3438080 3445233
+     3514160]
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 80-82
 
 Joining TTTR objects
 #######################
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-91
+.. GENERATED FROM PYTHON SOURCE LINES 82-92
 
 .. code-block:: Python
 
@@ -126,12 +165,24 @@ Joining TTTR objects
     print("Joined event count:", len(joined))
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-94
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Joined event count: 183757
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 93-95
 
 Selecting by channel
 #######################
 
-.. GENERATED FROM PYTHON SOURCE LINES 94-100
+.. GENERATED FROM PYTHON SOURCE LINES 95-101
 
 .. code-block:: Python
 
@@ -142,12 +193,24 @@ Selecting by channel
     print("Number of events in channel 0:", len(data_ch0))
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 101-103
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Number of events in channel 0: 56499
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 102-104
 
 Selecting by count rate
 #######################
 
-.. GENERATED FROM PYTHON SOURCE LINES 103-109
+.. GENERATED FROM PYTHON SOURCE LINES 104-111
 
 .. code-block:: Python
 
@@ -157,6 +220,66 @@ Selecting by count rate
     indices_low_cr = data.get_selection_by_count_rate(1e-3, 10)
     data_low_cr = data[indices_low_cr]
     print("Number of events with low count rate:", len(data_low_cr))
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Number of events with low count rate: 136290
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 112-114
+
+Plotting the photons
+#######################
+
+.. GENERATED FROM PYTHON SOURCE LINES 114-135
+
+.. code-block:: Python
+
+
+    # The number of photons per 10 ms shows single molecules as peaks. The micro times of all photons
+    # together are the fluorescence decay.
+    time = data.macro_times * data.header.macro_time_resolution
+    micro_ns = data.header.micro_time_resolution * 1e9
+
+    fig, (ax_trace, ax_decay) = plt.subplots(1, 2, figsize=(10, 3.6))
+    counts, edges = np.histogram(time, bins=np.arange(0.0, time[-1], 0.01))
+    ax_trace.plot(edges[:-1], counts, lw=0.7)
+    ax_trace.set_xlabel("time (s)")
+    ax_trace.set_ylabel("photons per 10 ms")
+    for channel in data.used_routing_channels:
+        micro = data[data.get_selection_by_channel([int(channel)])].micro_times
+        decay = np.bincount(micro // 16)
+        ax_decay.semilogy(np.arange(decay.size) * 16 * micro_ns, np.maximum(decay, 0.5), lw=0.9,
+                          label=f"channel {channel}")
+    ax_decay.set_xlabel("micro time (ns)")
+    ax_decay.set_ylabel("photons")
+    ax_decay.legend(fontsize=8)
+    fig.tight_layout()
+    plt.show()
+
+
+
+.. image-sg:: /auto_examples/beginner/images/sphx_glr_plot_00_tttr_files_001.png
+   :alt: plot 00 tttr files
+   :srcset: /auto_examples/beginner/images/sphx_glr_plot_00_tttr_files_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.330 seconds)
 
 
 .. _sphx_glr_download_auto_examples_beginner_plot_00_tttr_files.py:

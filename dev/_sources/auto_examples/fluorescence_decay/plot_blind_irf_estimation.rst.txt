@@ -63,6 +63,12 @@ so the truth is known.
     rng = np.random.default_rng(3)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 45-51
 
 The instrument and the sample
@@ -104,6 +110,17 @@ the array-detector situation the method was made for.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_blind_irf_estimation_001.png
+   :alt: Measured decays: one lifetime, four IRFs
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_blind_irf_estimation_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 79-86
 
 The estimate
@@ -140,6 +157,17 @@ language bindings.)
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_blind_irf_estimation_002.png
+   :alt: channel 0: corr 0.999, channel 1: corr 0.998, channel 2: corr 0.999, channel 3: corr 0.995
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_blind_irf_estimation_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 108-113
 
 The estimate is not a fit of a Gaussian: it is the deconvolved data, so it
@@ -156,6 +184,21 @@ rising edge.
         print(f"channel {c}: true peak {t[np.argmax(true_irf[:, c])]:.2f} ns, "
               f"estimated {t[np.argmax(estimate[:, c])]:.2f} ns; "
               f"mass within +-0.5 ns of the peak {estimate[np.abs(t - t[np.argmax(true_irf[:, c])]) < 0.5, c].sum():.3f}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    channel 0: true peak 2.00 ns, estimated 2.00 ns; mass within +-0.5 ns of the peak 0.994
+    channel 1: true peak 2.10 ns, estimated 2.05 ns; mass within +-0.5 ns of the peak 0.990
+    channel 2: true peak 2.20 ns, estimated 2.20 ns; mass within +-0.5 ns of the peak 0.981
+    channel 3: true peak 2.30 ns, estimated 2.35 ns; mass within +-0.5 ns of the peak 0.958
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 119-125
@@ -181,6 +224,27 @@ own estimated IRF, and again with the true one for comparison.
                   f"(true {tau_true})")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    lifetime from a reconvolution fit:
+      channel 0, true IRF : tau = 2.449 ns (true 2.5)
+      channel 0, blind IRF: tau = 2.449 ns (true 2.5)
+      channel 1, true IRF : tau = 2.453 ns (true 2.5)
+      channel 1, blind IRF: tau = 2.452 ns (true 2.5)
+      channel 2, true IRF : tau = 2.437 ns (true 2.5)
+      channel 2, blind IRF: tau = 2.438 ns (true 2.5)
+      channel 3, true IRF : tau = 2.437 ns (true 2.5)
+      channel 3, blind IRF: tau = 2.442 ns (true 2.5)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 135-143
 
 When it does not apply
@@ -191,6 +255,11 @@ sample makes the kernel wrong and the "IRF" absorbs the second component
 dye standard, or restrict the estimate to a channel that is known to be
 mono-exponential -- a FRET-free donor, a lifetime standard -- and apply that IRF
 to the rest, as the reference paper does.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.470 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_blind_irf_estimation.py:

@@ -38,6 +38,34 @@ model ``"fit24"`` of :class:`tttrlib.DecayFit2`, and prints the recovered parame
 
 .. GENERATED FROM PYTHON SOURCE LINES 20-82
 
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_fit24_001.png
+   :alt: plot fit24
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_fit24_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    fit24 recovered parameters
+    ==========================
+    tau1:   3.908 ns
+    gamma:  0.0000
+    tau2:   0.499 ns
+    A2:     0.899
+    offset: 1.030
+    twoIstar: 0.857
+
+
+
+
+
+
+|
+
 .. code-block:: Python
 
 
@@ -102,6 +130,11 @@ model ``"fit24"`` of :class:`tttrlib.DecayFit2`, and prints the recovered parame
     print(f"A2:     {result['x'][3]:.3f}")
     print(f"offset: {result['x'][4]:.3f}")
     print(f"twoIstar: {result['twoIstar']:.3f}")
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.087 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_fit24.py:

@@ -17,22 +17,13 @@ import matplotlib.pyplot as plt
 # %%
 # Load data
 # ---------
-# Find a sample file using TTTRLIB_DATA
-import os
+# One file of a measurement of DNA with single molecules.
 from pathlib import Path
+import sys
+sys.path[:0] = [str(p) for p in Path(__file__).resolve().parents if (p / "_example_data.py").is_file()]
+from _example_data import get_data_path
 
-data_root = os.environ.get('TTTRLIB_DATA')
-if not data_root:
-    print("TTTRLIB_DATA is not set. Please set it to the root of your tttr-data repository.")
-    raise SystemExit(0)
-
-sm_dna_folder = Path(data_root) / 'bh' / 'bh_spc132_sm_dna'
-spc_files = sorted(sm_dna_folder.glob('*.spc'))
-if not spc_files:
-    print(f"No SPC files found in {sm_dna_folder}")
-    raise SystemExit(0)
-
-file_path = str(spc_files[0])
+file_path = str(get_data_path("bh/bh_spc132_sm_dna/m000.spc"))
 print(f"Loading file: {Path(file_path).name}")
 data = tttrlib.TTTR(file_path, "SPC-130")
 print(f"Total events: {len(data)}")
@@ -107,21 +98,15 @@ print("  Merging nearby bursts (gap < 5 photons)...")
 merged_bursts_np = burst_filter.merge_bursts(max_gap=5)
 
 # %%
-# Enhanced: Dynamic Filter Parameter Changes
-# ------------------------------------------
-# Demonstrate the new dynamic filtering capabilities
-print("\n" + "="*60)
-print("ENHANCED: Dynamic Filter Parameter Changes")
-print("="*60)
-
+# Changing the filters
+# --------------------
 print(f"Current burst count after filtering: {len(burst_filter.get_bursts())}")
 
 # %%
-# Change filter parameters and see bursts "reappear"
-# --------------------------------------------------
-print("\nChanging filter parameters to demonstrate burst reappearance:")
+# Each filter works on the bursts that are left. A looser size filter does not bring
+# smaller bursts back; ``clear_filters`` below does.
+print("\nChanging filter parameters:")
 
-# Relax the size filter - should bring back smaller bursts
 print("  Relaxing size filter from min_size=50 to min_size=25...")
 burst_filter.filter_by_size(min_size=25, max_size=1000)
 print(f"  Burst count after size filter change: {len(burst_filter.get_bursts())}")

@@ -86,6 +86,11 @@ $(function() {
   <div class="headertitle"><div class="title">localization Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Functions that fit one, two or three 2D Gaussians to a small image of a spot and give its position, width, amplitude and background.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="ImageLocalization_8h_source.html">ImageLocalization.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -108,7 +113,10 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>modelThree2DGau
 <tr class="memitem:ab3a25e13ca874fa53eb2395f36a332b9" id="r_ab3a25e13ca874fa53eb2395f36a332b9"><td class="memItemLeft" align="right" valign="top"><a id="ab3a25e13ca874fa53eb2395f36a332b9" name="ab3a25e13ca874fa53eb2395f36a332b9"></a>
 static double&#160;</td><td class="memItemRight" valign="bottom"><b>target2DGaussian</b> (double *vars, void *gdata)</td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Functions that fit one, two or three 2D Gaussians to a small image of a spot and give its position, width, amplitude and background. </p>
+<p>No object is needed: all functions are called on the class. The parameters travel in one vector of 18 values (see <span class="tt"><a class="el" href="#a7860ef84b8e088bab74ae2f7fd508c4f">fit2DGaussian</a></span>), in Python a <span class="tt">tttrlib.VectorDouble</span>, which the fit overwrites with the result: <span class="tt">v = tttrlib.VectorDouble(start)</span>, <span class="tt">tttrlib.localization.fit2DGaussian_numpy(v, image)</span>, then <span class="tt">list(v)</span>. <span class="tt">model2DGaussian_numpy(v, rows, cols)</span> draws the image of one Gaussian for given parameters. x counts the columns and y the rows of the image, both from 0 (pixels). <span class="tt">tttrlib.ImageLocalizer</span> wraps these calls with named results. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a7860ef84b8e088bab74ae2f7fd508c4f" name="a7860ef84b8e088bab74ae2f7fd508c4f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7860ef84b8e088bab74ae2f7fd508c4f">&#9670;&#160;</a></span>fit2DGaussian()</h2>
 
@@ -143,7 +151,7 @@ static double&#160;</td><td class="memItemRight" valign="bottom"><b>target2DGaus
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>the state in which the optimizer stopped </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>1 when the optimizer converged (vars[12] is 1, 2 or 4), 0 when it did not, -1 for an image that cannot be read </dd></dl>
 
 </div>
 </div>
@@ -178,8 +186,7 @@ static double&#160;</td><td class="memItemRight" valign="bottom"><b>target2DGaus
   </tr>
 </table>
 </div><div class="memdoc">
-<p>human-readable chisq_mle -2 * ln ( L ( C | M ) / L ( C | C ) )</p>
-<p>2Istar value for human interpretation of result where L denotes the Likelihood, C the data and M the model. i.e. the found likelihood is devided by the likelihood if a 'perfect' solution is found. This function differs from twoIstar in the first to therms of the formula source: <a href="https://doi.org/10.1038/nmeth0510-338">https://doi.org/10.1038/nmeth0510-338</a> </p><dl class="params"><dt>Parameters</dt><dd>
+<p>The Poisson deviance per pixel, 2I*: -2 ln(L(C | M) / L(C | C)) / osize = (2 / osize) sum_i [M_i - C_i + C_i ln(C_i / M_i)], where L is the likelihood, C the data and M the model. A pixel without a count adds 2 M_i. The value is near 1 when the model describes the image. source: <a href="https://doi.org/10.1038/nmeth0510-338">https://doi.org/10.1038/nmeth0510-338</a> </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">C</td><td>Poisson-statistics governed data. data should contain ints, but is kept double for flexibility </td></tr>
     <tr><td class="paramname">M</td><td>model to fit the data </td></tr>
@@ -222,7 +229,7 @@ static double&#160;</td><td class="memItemRight" valign="bottom"><b>target2DGaus
   </tr>
 </table>
 </div><div class="memdoc">
-<p>check if var is within bounds If out-of-bound, reset parameter to the middle of the bounds </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Gives var, or (max - min) / 2 when var is outside of [min, max]. fit2DGaussian does not call it: it keeps a position inside the image with a logistic function. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">var</td><td></td></tr>
     <tr><td class="paramname">min</td><td></td></tr>
@@ -260,7 +267,7 @@ static double&#160;</td><td class="memItemRight" valign="bottom"><b>target2DGaus
   </tr>
 </table>
 </div><div class="memdoc">
-<p>check if var is below lower bound if yes, reset to lower-bound + 1 </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Gives var, or min + 1 when var is below min. fit2DGaussian does not call it: it keeps the background positive with an exponential function. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">var</td><td></td></tr>
     <tr><td class="paramname">min</td><td></td></tr>

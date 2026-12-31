@@ -123,8 +123,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>set_iterations</b> (i
 <tr class="memitem:ab3020423c39b7305801651d0659a9d05" id="r_ab3020423c39b7305801651d0659a9d05"><td class="memItemLeft" align="right" valign="top"><a id="ab3020423c39b7305801651d0659a9d05" name="ab3020423c39b7305801651d0659a9d05"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>compute</b> ()</td></tr>
 <tr class="memdesc:ab3020423c39b7305801651d0659a9d05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run the estimate; throws std::invalid_argument on inconsistent input. <br /></td></tr>
-<tr class="memitem:a3af954b51d8d0f3356ec0d01c33addda" id="r_a3af954b51d8d0f3356ec0d01c33addda"><td class="memItemLeft" align="right" valign="top"><a id="a3af954b51d8d0f3356ec0d01c33addda" name="a3af954b51d8d0f3356ec0d01c33addda"></a>
-std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_channels</b> () const</td></tr>
+<tr class="memitem:a3af954b51d8d0f3356ec0d01c33addda" id="r_a3af954b51d8d0f3356ec0d01c33addda"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3af954b51d8d0f3356ec0d01c33addda">get_channels</a> () const</td></tr>
+<tr class="memdesc:a3af954b51d8d0f3356ec0d01c33addda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the routing channels that have at least one histogram.  <br /></td></tr>
 <tr class="memitem:a2008aaa6398832a7b94e055c3c79a9be" id="r_a2008aaa6398832a7b94e055c3c79a9be"><td class="memItemLeft" align="right" valign="top"><a id="a2008aaa6398832a7b94e055c3c79a9be" name="a2008aaa6398832a7b94e055c3c79a9be"></a>
 std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_widths</b> (int channel) const</td></tr>
 <tr class="memdesc:a2008aaa6398832a7b94e055c3c79a9be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Code widths w (mean one over the usable range). <br /></td></tr>
@@ -149,8 +149,8 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
 <tr class="memitem:ac02620dc055ac4e3dfb32a413f0bbf60" id="r_ac02620dc055ac4e3dfb32a413f0bbf60"><td class="memItemLeft" align="right" valign="top"><a id="ac02620dc055ac4e3dfb32a413f0bbf60" name="ac02620dc055ac4e3dfb32a413f0bbf60"></a>
 std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_linearization</b> (int channel, int ntac_required, int smooth_window, int lin_window) const</td></tr>
 <tr class="memdesc:ac02620dc055ac4e3dfb32a413f0bbf60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stage 2 of a two-stage correction: the linearization table on the bins of get_time_lut(channel, ntac_required, smooth_window). A decay model multiplied by it gives the expected counts of photons re-binned with that LUT: it is the part of the widths the smoothed LUT left out (code-to-code DNL, waves), w / smoothed w, carried to the corrected bins and smoothed with a Hann window of half-width <code class="param">lin_window</code> bins (the reference's counting noise). Mean one over the recorded bins, one elsewhere. The photons then carry only the smooth LUT's noise; the rest goes into the model, where it adds no noise to the data. <br /></td></tr>
-<tr class="memitem:a059fc24335be5ae1c5b2788226a77a39" id="r_a059fc24335be5ae1c5b2788226a77a39"><td class="memItemLeft" align="right" valign="top"><a id="a059fc24335be5ae1c5b2788226a77a39" name="a059fc24335be5ae1c5b2788226a77a39"></a>
-double&#160;</td><td class="memItemRight" valign="bottom"><b>get_lifetime</b> () const</td></tr>
+<tr class="memitem:a059fc24335be5ae1c5b2788226a77a39" id="r_a059fc24335be5ae1c5b2788226a77a39"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a059fc24335be5ae1c5b2788226a77a39">get_lifetime</a> () const</td></tr>
+<tr class="memdesc:a059fc24335be5ae1c5b2788226a77a39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the fluorescence lifetime of the reference dye that <span class="tt"><a class="el" href="#ab3020423c39b7305801651d0659a9d05" title="Run the estimate; throws std::invalid_argument on inconsistent input.">compute</a></span> used.  <br /></td></tr>
 <tr class="memitem:ae1fb7d68704e35c599c19aaea92f1ac1" id="r_ae1fb7d68704e35c599c19aaea92f1ac1"><td class="memItemLeft" align="right" valign="top"><a id="ae1fb7d68704e35c599c19aaea92f1ac1" name="ae1fb7d68704e35c599c19aaea92f1ac1"></a>
 double&#160;</td><td class="memItemRight" valign="bottom"><b>get_lifetime_error</b> () const</td></tr>
 <tr class="memdesc:ae1fb7d68704e35c599c19aaea92f1ac1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fisher standard error of the lifetime, from the last joint fit (the widths held fixed: a lower bound). <br /></td></tr>
@@ -160,8 +160,8 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
 <tr class="memitem:a91c0dc04e7620e3613d3ae684c0c544f" id="r_a91c0dc04e7620e3613d3ae684c0c544f"><td class="memItemLeft" align="right" valign="top"><a id="a91c0dc04e7620e3613d3ae684c0c544f" name="a91c0dc04e7620e3613d3ae684c0c544f"></a>
 std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_backgrounds</b> () const</td></tr>
 <tr class="memdesc:a91c0dc04e7620e3613d3ae684c0c544f"><td class="mdescLeft">&#160;</td><td class="mdescRight">b_k per histogram, counts per unit time. <br /></td></tr>
-<tr class="memitem:a99600366ac1b4c79233bd3cb6d5fdb73" id="r_a99600366ac1b4c79233bd3cb6d5fdb73"><td class="memItemLeft" align="right" valign="top"><a id="a99600366ac1b4c79233bd3cb6d5fdb73" name="a99600366ac1b4c79233bd3cb6d5fdb73"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>get_iterations</b> () const</td></tr>
+<tr class="memitem:a99600366ac1b4c79233bd3cb6d5fdb73" id="r_a99600366ac1b4c79233bd3cb6d5fdb73"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a99600366ac1b4c79233bd3cb6d5fdb73">get_iterations</a> () const</td></tr>
+<tr class="memdesc:a99600366ac1b4c79233bd3cb6d5fdb73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the number of iterations the last <span class="tt"><a class="el" href="#ab3020423c39b7305801651d0659a9d05" title="Run the estimate; throws std::invalid_argument on inconsistent input.">compute</a></span> needed.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>TAC code widths from reference-dye decays, for when no flat-light measurement exists. </p>
@@ -259,6 +259,82 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>get_iterations</b> () 
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>index of the histogram </dd></dl>
+
+</div>
+</div>
+<a id="a3af954b51d8d0f3356ec0d01c33addda" name="a3af954b51d8d0f3356ec0d01c33addda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3af954b51d8d0f3356ec0d01c33addda">&#9670;&#160;</a></span>get_channels()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; int &gt; ReferenceDecayLinearization::get_channels </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gives the routing channels that have at least one histogram. </p>
+<dl class="section return"><dt>Returns</dt><dd>the channel numbers given to <span class="tt"><a class="el" href="#a54fb5d4f3c0d3736280f16fb4d8f7edd" title="Add the decay histogram of a reference dye.">add_decay</a></span> and <span class="tt"><a class="el" href="#a0884785d06a07cce72382fb0890e8d81" title="Add a flat histogram (uncorrelated light: buffer, dark counts, room light) of the same channel and TA...">add_flat</a></span>, each once, in rising order; in Python a tuple of int </dd></dl>
+
+</div>
+</div>
+<a id="a99600366ac1b4c79233bd3cb6d5fdb73" name="a99600366ac1b4c79233bd3cb6d5fdb73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99600366ac1b4c79233bd3cb6d5fdb73">&#9670;&#160;</a></span>get_iterations()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ReferenceDecayLinearization::get_iterations </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the number of iterations the last <span class="tt"><a class="el" href="#ab3020423c39b7305801651d0659a9d05" title="Run the estimate; throws std::invalid_argument on inconsistent input.">compute</a></span> needed. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of iterations, summed over the steps of the estimate (one step per order of the slow width polynomial, at least one); 0 before <span class="tt"><a class="el" href="#ab3020423c39b7305801651d0659a9d05" title="Run the estimate; throws std::invalid_argument on inconsistent input.">compute</a></span>. The limit of <span class="tt"><a class="el" href="#a1b0a13d46e8d3ab089295e599d559d74" title="Iteration limit and the convergence threshold on d in units of its Poisson error.">set_iterations</a></span> (default 60) holds for every step </dd></dl>
+
+</div>
+</div>
+<a id="a059fc24335be5ae1c5b2788226a77a39" name="a059fc24335be5ae1c5b2788226a77a39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a059fc24335be5ae1c5b2788226a77a39">&#9670;&#160;</a></span>get_lifetime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ReferenceDecayLinearization::get_lifetime </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the fluorescence lifetime of the reference dye that <span class="tt"><a class="el" href="#ab3020423c39b7305801651d0659a9d05" title="Run the estimate; throws std::invalid_argument on inconsistent input.">compute</a></span> used. </p>
+<dl class="section return"><dt>Returns</dt><dd>the lifetime fitted together with the code widths, or the value of <span class="tt"><a class="el" href="#adc95f5da697c3db60c0c3897a7f7548e" title="Fix the lifetime (an external input, used as given); a value &lt;= 0 fits it.">set_fixed_lifetime</a></span> when one was set (in the unit of the period); 0 before <span class="tt"><a class="el" href="#ab3020423c39b7305801651d0659a9d05" title="Run the estimate; throws std::invalid_argument on inconsistent input.">compute</a></span> </dd></dl>
 
 </div>
 </div>

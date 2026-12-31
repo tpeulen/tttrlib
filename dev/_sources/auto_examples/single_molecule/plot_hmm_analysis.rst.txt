@@ -53,6 +53,12 @@ so the recovered parameters can be checked against ground truth.
     STATE_COLORS = ["#4e79a7", "#59a14f", "#e15759", "#b07aa1", "#f28e2b"]
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 33-41
 
 A known three-state system
@@ -93,6 +99,18 @@ three well-separated states at roughly 0.15, 0.47 and 0.81.
     print("true FRET efficiencies:", np.round(true_E, 2))
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    true FRET efficiencies: [0.15 0.47 0.8 ]
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 66-73
 
 Simulate bursts
@@ -121,6 +139,12 @@ exact same propagation the fit inverts.
     sim_streams = tttrlib.HMM.simulate_bursts(ground_truth, times_vv, 1)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 87-91
 
 Load the photons into an HMM engine
@@ -141,6 +165,18 @@ inter-photon gaps, which is what makes the Baum-Welch maps fast.
     )
     print(f"{engine.get_n_bursts()} bursts, {engine.get_n_photons()} photons, "
           f"{len(engine.get_unique_dt())} unique inter-photon gaps")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    500 bursts, 65000 photons, 16 unique inter-photon gaps
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 102-109
@@ -176,6 +212,23 @@ larger model, so it turns over at the true state count.
     fig.tight_layout()
 
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_analysis_001.png
+   :alt: H2MM model selection
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_analysis_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    BIC selects 3 states
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 128-133
 
 Recovered FRET states
@@ -205,6 +258,23 @@ three input states are recovered.
     ax.set_ylabel("initial-state population")
     ax.set_title(f"{best_k} recovered FRET states (dashed = ground truth)")
     fig.tight_layout()
+
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_analysis_002.png
+   :alt: 3 recovered FRET states (dashed = ground truth)
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_analysis_002.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    recovered FRET efficiencies: [0.16 0.47 0.8 ]
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 152-160
@@ -274,6 +344,18 @@ the photons it contains.
     print(f"{dwell_state.size} dwells, {len(trans_from)} transitions")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    1625 dwells, 1125 transitions
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 212-218
 
 Transition-density plot
@@ -297,6 +379,17 @@ with their FRET neighbours.
     ax.set_ylabel("E after")
     ax.set_title("Transition-density plot")
     fig.tight_layout()
+
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_analysis_003.png
+   :alt: Transition-density plot
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_analysis_003.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 230-235
@@ -323,6 +416,17 @@ transition rows) sit further to the right.
     ax.set_title("Per-state dwell-time distributions")
     ax.legend()
     fig.tight_layout()
+
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_analysis_004.png
+   :alt: Per-state dwell-time distributions
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_analysis_004.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 249-255
@@ -362,6 +466,22 @@ is the sub-burst dynamics that a burst-wise FRET histogram averages away.
     fig.tight_layout()
 
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_analysis_005.png
+   :alt: Burst 113: Viterbi state path (6 transitions)
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_hmm_analysis_005.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 23.030 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_hmm_analysis.py:

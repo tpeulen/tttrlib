@@ -43,11 +43,11 @@ Live burst analysis for any detection scheme: burst table, ratios, accurate FRET
    * - ``add_anisotropy``\ ()
      - Steady-state anisotropy (DecayFit::r / rs): r = (Fp - g Fs) / (Fp (1 - 3 l2) + (2 - 3 l1) g Fs), 0 where the denominator is 0.
    * - ``add_corrected_fret``\ ()
-     - Accurate FRET (Hellenkamp 2018), ``corrected_es`` with a per-burst background (rate x duration): E into ``name_e``, S into ``name_s`` (S only when ``aa`` is given).
+     - Accurate FRET (Hellenkamp 2018), \`corrected_es\` with a per-burst background (rate x duration): E into \`name_e\`, S into \`name_s\` (S only when \`aa\` is given).
    * - ``add_detector``\ ()
-     -
+     - Declares a detector: a name, its routing channels and, if wanted, the micro times it accepts.
    * - ``add_histogram``\ ()
-     - A histogram of table column ``x`` (1-D) or of ``x`` against ``y`` (2-D, ``y`` non-empty), half-open bins. Returns its index.
+     - A histogram of table column \`x\` (1-D) or of \`x\` against \`y\` (2-D, \`y\` non- empty), half-open bins. Returns its index.
    * - ``add_mean_microtime``\ ()
      - Mean micro time of a stream's burst photons, in ns (sentinel -1 for none).
    * - ``add_phase_window``\ ()
@@ -61,83 +61,83 @@ Live burst analysis for any detection scheme: burst table, ratios, accurate FRET
    * - ``background_rate``\ ()
      - Live (or fixed) background rate of a stream, counts / s.
    * - ``burst_count``\ ()
-     -
+     - Number of bursts recorded so far (the rows of the burst table).
    * - ``burst_decay``\ ()
-     - The decay of one recorded burst in one stream (needs per\_burst decays).
+     - The decay of one recorded burst in one stream (needs per_burst decays).
    * - ``burst_rate_hz``\ ()
-     -
+     - Recorded bursts per second of the stream: burst_count() / elapsed_seconds().
    * - ``clear``\ ()
      - Forget every photon and burst; the setup is kept (and reopens for edits).
    * - ``decay``\ ()
      - Micro-time decay of a stream: every photon, or burst photons only.
    * - ``decay_bins``\ ()
-     -
+     - Number of bins of the decays, as given to set_decays().
    * - ``decay_range``\ ()
-     -
+     - Micro time range that the decays cover, as given to set_decays().
    * - ``elapsed_seconds``\ ()
-     -
+     - Time from the first to the last photon taken in.
    * - ``flush``\ ()
      - Close a burst still open at the end of the stream (block search: search the photons that still wait for theirs).
    * - ``from_setup``\ ()
      - An analyzer configured from a ChiSurf/CMC channel definition.
    * - ``has_block_search``\ ()
-     -
+     - Says whether a block search is used in place of the sliding window.
    * - ``histogram``\ ()
      - Row-major (nx, ny) for a 2-D histogram, length nx for a 1-D one.
    * - ``histogram_count``\ ()
-     -
+     - Number of histograms added with add_histogram().
    * - ``histogram_nx``\ ()
-     -
+     - Number of bins along x of a histogram.
    * - ``histogram_ny``\ ()
-     -
+     - Number of bins along y of a histogram.
    * - ``histogram_x``\ ()
-     -
+     - Name of the table column on the x axis of a histogram.
    * - ``histogram_x_edges``\ ()
-     -
+     - Bin edges along x of a histogram.
    * - ``histogram_y``\ ()
-     -
+     - Name of the table column on the y axis of a histogram.
    * - ``histogram_y_edges``\ ()
-     -
+     - Bin edges along y of a histogram.
    * - ``histograms``\ ()
      - {name: {"counts", "x", "x_edges"[, "y", "y_edges"]}}; the name is ``x`` or ``"x vs y"``, counts are (nx,) or (nx, ny).
    * - ``last_table_value``\ ()
-     -
+     - Value of one table column for the burst that was recorded last.
    * - ``macro_time_resolution``\ ()
-     -
+     - Length of one clock tick of the macro time, as given to the constructor.
    * - ``micro_time_resolution``\ ()
-     -
+     - Width of one micro time channel, as given to the constructor.
    * - ``min_photons``\ ()
-     -
+     - Smallest number of search photons a burst needs to be recorded, as given to set_search().
    * - ``photon_count``\ ()
-     -
+     - Number of photons taken in so far.
    * - ``photon_mle_count``\ ()
-     -
+     - Number of detectors with a photon-by-photon lifetime fit (add_photon_mle).
    * - ``push_arrays``\ ()
-     -
+     - Feeds a chunk of photons in one call.
    * - ``push_np``\ ()
      - Push a whole chunk of photons in one call into C++.
    * - ``push_photon``\ ()
      - Feed one photon. Macro times must not decrease.
    * - ``push_photons``\ ()
-     - Feed a chunk; ``micro_times`` and ``channels`` may be null (0 / channel 0).
+     - Feed a chunk; \`micro_times\` and \`channels\` may be null (0 / channel 0).
    * - ``revision``\ ()
-     -
+     - Counter that goes up whenever the results change.
    * - ``set_background_rate``\ ()
      - Fix a stream's background rate (counts / s) instead of the live estimate; a negative rate returns to the live estimate.
    * - ``set_block_search``\ ()
      - Search the stream in blocks of \`block\` seconds with a registered search.
    * - ``set_block_search_named``\ ()
-     -
+     - Searches the stream in blocks with a registered burst search, in place of the sliding window.
    * - ``set_decays``\ ()
-     - Per-stream micro-time decays of ``n_bins`` bins over micro times [0, micro\_range): of all photons, of burst photons, and, with ``per_burst``, one decay per burst and stream (the lifetime hook).
+     - Per-stream micro-time decays of \`n_bins\` bins over micro times [0, micro_range): of all photons, of burst photons, and, with \`per_burst\`, one decay per burst and stream (the lifetime hook).
    * - ``set_search``\ ()
-     - The burst rule: at least ``min_photons`` photons; m photons within T [s].
+     - The burst rule: at least \`min_photons\` photons; m photons within T [s].
    * - ``set_search_channels``\ ()
      - The routing channels the search runs on. Default (empty): every detector channel, or every photon when no detector is declared.
    * - ``set_search_mode``\ ()
-     - "all\_photons" (the default) or "dcbs" (not implemented yet: raises).
+     - "all_photons" (the default) or "dcbs" (not implemented yet: raises).
    * - ``set_trace``\ ()
-     - A per-stream count-rate trace: bins of ``bin_width`` [s], aligned to macro time 0, the newest ``max_bins`` kept.
+     - A per-stream count-rate trace: bins of \`bin_width\` [s], aligned to macro time 0, the newest \`max_bins\` kept. A bin is a whole number of clock ticks; trace_bin_width() gives the width that is used.
    * - ``snapshot``\ ()
      - Everything a live view draws (no photon is rescanned): counters, per-stream background (cps), histograms, and traces/decays when set.
    * - ``stream_names``\ ()
@@ -147,19 +147,19 @@ Live burst analysis for any detection scheme: burst table, ratios, accurate FRET
    * - ``table``\ ()
      - The burst table as {column: numpy array}, in the batch table's names and order; photon indices and counts are int64.
    * - ``table_column``\ ()
-     -
+     - One column of the burst table: one value for every recorded burst, oldest burst first.
    * - ``table_names``\ ()
-     -
+     - Names of the columns of the burst table, in the order of the table.
    * - ``trace``\ ()
-     -
+     - Count trace of a stream: the photons per bin in the bins that are kept, oldest first.
    * - ``trace_bin_width``\ ()
-     -
+     - True bin width of the count trace.
    * - ``trace_first_bin``\ ()
      - Absolute index (macro time 0 = bin 0) of the first retained trace bin.
    * - ``window_photons``\ ()
-     -
+     - Number of photons in the sliding window, as given to set_search().
    * - ``window_time``\ ()
-     -
+     - Longest time the photons of the sliding window may span, as given to set_search().
 
 `C++ page of StreamingBurstAnalyzer <../api/classtttrlib_1_1StreamingBurstAnalyzer.html>`__
 
@@ -182,29 +182,29 @@ Live sliding-window burst search; finds the bursts ``TTTR::burst_search_sliding_
    * - ``flush``\ ()
      - Close a burst still open at the end of the stream.
    * - ``get_burst_indices``\ ()
-     -
+     - First and last photon index of every recorded burst, in one flat list.
    * - ``get_bursts``\ ()
-     -
+     - The recorded bursts, oldest first.
    * - ``photon_count``\ ()
-     -
+     - Number of photons pushed since the start, the last clear() or the last set_window_photons().
    * - ``push_arrays``\ ()
-     -
+     - Feeds a chunk of photons in one call.
    * - ``push_np``\ ()
-     -
+     - Feeds a chunk of photons in one call.
    * - ``push_photon``\ ()
      - Feed a single photon by macro time.
    * - ``push_photons``\ ()
-     -
+     - Feeds a chunk of photons, one macro time per photon.
    * - ``set_min_photons``\ ()
-     -
+     - Sets the smallest number of photons a burst needs to be recorded.
    * - ``set_window_photons``\ ()
-     -
+     - Sets the number of photons in the sliding window and starts the search anew.
    * - ``set_window_time``\ ()
-     -
+     - Sets the longest time the photons of the sliding window may span.
    * - ``window_photons``\ ()
-     -
+     - Number of photons in the sliding window.
    * - ``window_time``\ ()
-     -
+     - Longest time the photons of the sliding window may span.
 
 `C++ page of StreamingBurstDetector <../api/classtttrlib_1_1StreamingBurstDetector.html>`__
 
@@ -229,29 +229,29 @@ Live scanned image: the frame being scanned, the last complete frame, or the sum
    * - ``flush``\ ()
      - Close the frame still being filled. The last frame of an acquisition has no following frame marker, so without this it is never reconstructed.
    * - ``frames_completed``\ ()
-     -
+     - Number of frames that were completed and added to the sum since the start or the last clear().
    * - ``get_current_frame``\ ()
      - The frame currently being scanned, partially filled. This is what a live viewer draws between frame markers; it falls back to the last completed frame when no events have arrived for a new one yet.
    * - ``get_integrated``\ ()
      - The sum over completed frames, whatever the mode.
    * - ``get_intensity``\ ()
-     - The image for the current mode: the frame being scanned (LIVE) or the sum over completed frames (INTEGRATING). Shape (n\_lines, n\_pixel).
+     - The image for the current mode: the frame being scanned (LIVE) or the sum over completed frames (INTEGRATING). Shape (n_lines, n_pixel).
    * - ``get_last_frame``\ ()
      - The most recently completed frame, whatever the mode.
    * - ``get_mode``\ ()
-     -
+     - The mode that decides which image get_intensity() gives.
    * - ``n_lines``\ ()
-     -
+     - Number of lines of the image, taken from the first completed frame.
    * - ``n_pixel``\ ()
-     -
+     - Number of pixels in a line of the image, taken from the first completed frame.
    * - ``push_event``\ ()
-     -
+     - Feeds one event of the stream: a photon or a marker.
    * - ``push_events``\ ()
-     -
+     - Feeds a chunk of events; the four arrays hold one value per event.
    * - ``push_tttr``\ ()
-     - Feed every event of a ``TTTR`` chunk, as an acquisition would deliver it.
+     - Feed every event of a TTTR chunk, as an acquisition would deliver it.
    * - ``set_mode``\ ()
-     -
+     - Chooses which image get_intensity() gives; allowed at any time, also between chunks.
 
 `C++ page of StreamingCLSMImage <../api/classtttrlib_1_1StreamingCLSMImage.html>`__
 
@@ -276,25 +276,25 @@ Live multi-tau correlator with the lag axis and the normalisation of the batch `
    * - ``get_correlation``\ ()
      - Unnormalised pair sums, one per lag on the axis above.
    * - ``get_correlation_normalized``\ ()
-     - Normalised correlation, matching ``Correlator::normalize_ccf_wahl``: divide by the coarse bin width, the two count rates, and the overlap T - tau.
+     - Normalised correlation, matching \`Correlator::normalize_ccf_wahl\`: divide by the coarse bin width, the two count rates, and the overlap T - tau.
    * - ``get_x_axis``\ ()
-     -
+     - Lag times of the correlation curve, the axis of the batch Correlator.
    * - ``n_bins``\ ()
-     -
+     - Number of lag times in each cascade, as given to the constructor.
    * - ``n_casc``\ ()
-     -
+     - Number of cascades, as given to the constructor.
    * - ``n_corr``\ ()
-     - Number of correlation channels: n\_casc \* n\_bins + 1, as in the batch correlator (index 0 is lag zero and is never filled).
+     - Number of correlation channels: n_casc \* n_bins + 1, as in the batch correlator (index 0 is lag zero and is never filled).
    * - ``photon_count``\ ()
-     -
+     - Number of photons pushed since the start or the last clear().
    * - ``push_arrays``\ ()
-     -
+     - Feeds a chunk of photons in one call.
    * - ``push_np``\ ()
      - Push a whole chunk of photons in one call.
    * - ``push_photon``\ ()
-     - Feed one photon to both channels — the autocorrelation.
+     - Feed one photon to a single channel. The lag runs 0 -> 1. A photon older than the one before, on either channel, raises an error and is not counted.
    * - ``push_photons``\ ()
-     -
+     - Feeds a chunk of photons, each to one of the two channels: the cross- correlation.
    * - ``x_axis``
      -
 
@@ -313,27 +313,27 @@ Live micro-time histogram per routing channel.
    * - ``clear``\ ()
      -
    * - ``get_channel``\ ()
-     -
+     - Pointer to the histogram of one channel, without a copy (for C++).
    * - ``get_count``\ ()
-     -
+     - Number of photons that were added to one channel.
    * - ``get_histogram``\ ()
-     -
+     - The histogram of one channel.
    * - ``histogram``
      -
    * - ``n_bins``\ ()
-     -
+     - Number of micro time bins of each histogram, as given to the constructor.
    * - ``n_channels``\ ()
-     -
+     - Number of channels, each with its own histogram, as given to the constructor.
    * - ``push_arrays``\ ()
-     -
+     - Adds a chunk of photons in one call, each with the weight 1.
    * - ``push_np``\ ()
-     -
+     - Adds a chunk of photons in one call, each with the weight 1.
    * - ``push_photon``\ ()
-     -
+     - Adds one photon to the histogram of its channel.
    * - ``push_photons``\ ()
-     -
+     - Adds a chunk of photons, each with the weight 1.
    * - ``total_count``\ ()
-     -
+     - Number of photons that were added to all channels together.
 
 `C++ page of StreamingDecayHistogram <../api/classtttrlib_1_1StreamingDecayHistogram.html>`__
 
@@ -360,21 +360,21 @@ Live intensity trace on the bins of compute\_intensity\_trace, optionally only t
    * - ``get_time_axis``\ ()
      - Bin-start times of the retained bins, in seconds.
    * - ``max_bins``\ ()
-     -
+     - Largest number of bins that are kept, as set with set_max_bins().
    * - ``n_bins``\ ()
      - Number of bins currently retained.
    * - ``photon_count``\ ()
-     -
+     - Number of photons pushed since the start or the last clear().
    * - ``push_arrays``\ ()
-     -
+     - Adds a chunk of photons to the trace in one call.
    * - ``push_np``\ ()
-     -
+     - Adds a chunk of photons to the trace in one call.
    * - ``push_photon``\ ()
-     -
+     - Adds one photon to the bin of its macro time.
    * - ``push_photons``\ ()
-     -
+     - Adds a chunk of photons, each with its own weight.
    * - ``set_max_bins``\ ()
-     - Keep at most ``m`` bins, dropping the oldest. 0 = unbounded.
+     - Keep at most \`m\` bins, dropping the oldest. 0 = unbounded.
    * - ``x``
      - Bin-start times of the retained bins, in seconds.
    * - ``y``
@@ -395,23 +395,25 @@ Live phasor (g, s) of the micro times for one modulation frequency.
    * - ``clear``\ ()
      -
    * - ``count``\ ()
-     -
+     - Number of photons in the phasor; photons outside the micro time axis are not counted.
    * - ``g``\ ()
-     -
+     - The g coordinate of the phasor: the sum of weight x cos(phase) over the sum of the weights.
    * - ``get_phasor``\ ()
-     -
+     - The phasor and the number of photons behind it.
+   * - ``n_bins``\ ()
+     - Number of channels of the micro time axis, as given to the constructor.
    * - ``phasor``
      -
    * - ``push_arrays``\ ()
-     -
+     - Adds a chunk of photons to the phasor in one call, each with the weight 1.
    * - ``push_np``\ ()
-     -
+     - Adds a chunk of photons to the phasor in one call, each with the weight 1.
    * - ``push_photon``\ ()
-     -
+     - Adds one photon to the phasor.
    * - ``push_photons``\ ()
-     -
+     - Adds a chunk of photons, each with the weight 1.
    * - ``s``\ ()
-     -
+     - The s coordinate of the phasor: the sum of weight x sin(phase) over the sum of the weights.
 
 `C++ page of StreamingPhasor <../api/classtttrlib_1_1StreamingPhasor.html>`__
 

@@ -55,6 +55,12 @@ CPUs with 'modern' instruction sets. Most x86 CPUs that were manufacture since
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 36-39
 
 Illustrate the different convolution methods for a computed instrument response function (IRF).
@@ -78,6 +84,12 @@ Number of micro time channels (usually, linear spacing of micro time channels)
     model = np.zeros_like(irf)
     stop = len(irf)
     start = 0
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 54-71
@@ -177,6 +189,35 @@ Number of micro time channels (usually, linear spacing of micro time channels)
     ax[1].legend()
 
     p.show()
+
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_convolution_routines_001.png
+   :alt: Convolution routines, Time per call
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_convolution_routines_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    /home/runner/work/tttrlib/tttrlib/examples/fluorescence_decay/plot_convolution_routines.py:84: DeprecationWarning: fconv_simd is deprecated: fconv already selects the best (SIMD or scalar) kernel at runtime; call fconv.
+      tttrlib.fconv_simd(fit=model, irf=irf, x=lifetime_spectrum, start=start, stop=stop, dt=dt)
+    /home/runner/work/tttrlib/tttrlib/examples/fluorescence_decay/plot_convolution_routines.py:96: DeprecationWarning: fconv_per_simd is deprecated: fconv_per already selects the best (SIMD or scalar) kernel at runtime; call fconv_per.
+      tttrlib.fconv_per_simd(fit=model, irf=irf, x=lifetime_spectrum, period=period, start=start, stop=stop, dt=dt)
+    /home/runner/work/tttrlib/tttrlib/examples/fluorescence_decay/plot_convolution_routines.py:117: DeprecationWarning: fconv_simd is deprecated: fconv already selects the best (SIMD or scalar) kernel at runtime; call fconv.
+      tttrlib.fconv_simd(fit=model_avx, irf=irf, x=lifetime_spectrum, start=start, stop=stop, dt=dt)
+    /home/runner/work/tttrlib/tttrlib/examples/fluorescence_decay/plot_convolution_routines.py:125: DeprecationWarning: fconv_per_simd is deprecated: fconv_per already selects the best (SIMD or scalar) kernel at runtime; call fconv_per.
+      tttrlib.fconv_per_simd(fit=model, irf=irf, x=lifetime_spectrum, period=period, start=start, stop=stop, dt=dt)
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.191 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_convolution_routines.py:

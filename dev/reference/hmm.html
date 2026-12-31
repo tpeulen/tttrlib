@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/hmm';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -83,6 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -475,6 +476,7 @@
 <li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">Other names</a></li>
 </ul>
 </div>
 </nav></div>
@@ -553,7 +555,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-dirichlet">
-<dt><code class="docutils literal notranslate"><span class="pre">dirichlet(alpha,</span> <span class="pre">n,</span> <span class="pre">out,</span> <span class="pre">key,</span> <span class="pre">counter)</span></code></dt><dd><p>Dirichlet draw in place: <code class="docutils literal notranslate"><span class="pre">out[i]</span> <span class="pre">~</span> <span class="pre">Dir(alpha)</span></code>, normalised.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">dirichlet(alpha,</span> <span class="pre">n,</span> <span class="pre">out,</span> <span class="pre">key,</span> <span class="pre">counter)</span></code></dt><dd><p>Dirichlet draw in place: `out[i] ~ Dir(alpha)`, normalised.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-dirichlet-kl">
@@ -577,7 +579,7 @@
 </dd>
 </dl>
 <dl class="simple" id="api-gamma-variate">
-<dt><code class="docutils literal notranslate"><span class="pre">gamma_variate(shape,</span> <span class="pre">key,</span> <span class="pre">counter)</span></code></dt><dd><p>Gamma(shape, 1) variate, Marsaglia-Tsang.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">gamma_variate(shape,</span> <span class="pre">key,</span> <span class="pre">counter)</span></code></dt><dd><p>Shapes below 1 are handled by the standard boost $G_a = G_{a+1}U^{1/a}$ rather than by rejection from a bounding density, because the Dirichlet concentrations that matter here — a sparsity-inducing $\alpha/M$ — sit exactly in that range, where naive samplers are slowest and least accurate.</p>
 </dd>
 </dl>
 <dl class="simple" id="api-gamma-variates">
@@ -666,16 +668,16 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_valid</span></code>()</p></td>
-<td></td>
+<td><p>Tells whether the object holds a scheme that can score bursts.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code>()</p></td>
-<td><p>Total log-likelihood of all bursts.</p></td>
+<td><p>`log_likelihood` over borrowed buffers.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_colors</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of colours (detection channels) of the kinetic scheme.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_states</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of states of the kinetic scheme.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">relaxation_times</span></code>()</p></td>
 <td><p>Relaxation times: -1/Re(lambda) for non-zero eigenvalues.</p></td>
@@ -684,7 +686,7 @@
 <td><p>Set the kinetic scheme. rate_matrix is column-major (n*n), emission is row-major (n_states * n_colors). Returns false if the rate matrix is too degenerate to diagonalise.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">viterbi</span></code>()</p></td>
-<td><p>Viterbi decoding of a single burst.</p></td>
+<td><p>`viterbi` over borrowed buffers, allocating the path with malloc.</p></td>
 </tr>
 </tbody>
 </table>
@@ -713,13 +715,13 @@
 <td><p>Draw whole trajectories from P(path | data) (forward filtering, backward sampling).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fit</span></code>()</p></td>
-<td><p>Fit an <code class="docutils literal notranslate"><span class="pre">n_states</span></code> model, keeping the best of <code class="docutils literal notranslate"><span class="pre">n_restarts</span></code> runs.</p></td>
+<td><p>Fit an `n_states` model, keeping the best of `n_restarts` runs.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code>()</p></td>
 <td><p>Per-photon posterior state probabilities.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_gap_slot</span></code>()</p></td>
-<td><p>Per-photon slot of <span class="math notranslate nohighlight">\(\Delta t\)</span> to the next photon; <code class="docutils literal notranslate"><span class="pre">-1</span></code> at each burst end.</p></td>
+<td><p>Per-photon slot of $\Delta t$ to the next photon; `-1` at each burst end.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_micro_time_bin_width_ns</span></code>()</p></td>
 <td><p>Width of one micro-time bin in ns, or 0 when it was never supplied.</p></td>
@@ -728,28 +730,28 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_micro_bins</span></code>()</p></td>
-<td><p>Micro-time bins per stream; <code class="docutils literal notranslate"><span class="pre">1</span></code> for the stream-only alphabet.</p></td>
+<td><p>Micro-time bins per stream; `1` for the stream-only alphabet.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_photons</span></code>()</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_source_photons</span></code>()</p></td>
-<td><p>Number of photons in the source <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> (0 when set through <code class="docutils literal notranslate"><span class="pre">set_bursts</span></code>).</p></td>
+<td><p>Number of photons in the source TTTR (0 when set through `set_bursts`).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_streams</span></code>()</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_symbols</span></code>()</p></td>
-<td><p>Alphabet size the emission table must have: <code class="docutils literal notranslate"><span class="pre">n_streams</span> <span class="pre">*</span> <span class="pre">n_micro_bins</span></code>.</p></td>
+<td><p>Alphabet size the emission table must have: `n_streams * n_micro_bins`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_offsets</span></code>()</p></td>
-<td><p>CSR burst offsets, length <code class="docutils literal notranslate"><span class="pre">get_n_bursts()</span> <span class="pre">+</span> <span class="pre">1</span></code>.</p></td>
+<td><p>CSR burst offsets, length `get_n_bursts() + 1`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_photon_index</span></code>()</p></td>
-<td><p>Index in the source <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> of each photon in the CSR layout.</p></td>
+<td><p>Index in the source TTTR of each photon in the CSR layout.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_streams</span></code>()</p></td>
-<td><p>Per-photon stream index (CSR values), length <code class="docutils literal notranslate"><span class="pre">get_n_photons()</span></code>.</p></td>
+<td><p>Per-photon stream index (CSR values), length `get_n_photons()`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_unique_dt</span></code>()</p></td>
 <td><p>Sorted unique inter-photon gaps used to key the caches.</p></td>
@@ -761,43 +763,43 @@
 <td><p>Fraction of photons in each state.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">optimize</span></code>()</p></td>
-<td><p>Baum-Welch (EM) optimisation of an <code class="docutils literal notranslate"><span class="pre">HMM</span></code> model.</p></td>
+<td><p>Baum-Welch (EM) optimisation of an HMM model.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">photon_states</span></code>()</p></td>
 <td><p>Spread a CSR-ordered decode over the full source photon range.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon_stream_index</span></code>()</p></td>
-<td><p>Per-photon stream index over the full source photon range. <code class="docutils literal notranslate"><span class="pre">HMM_UNASSIGNED</span></code> where no burst/stream claimed the photon.</p></td>
+<td><p>Per-photon stream index over the full source photon range. `HMM_UNASSIGNED` where no burst/stream claimed the photon.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">posterior</span></code>()</p></td>
-<td><p>Per-photon posterior state probabilities <span class="math notranslate nohighlight">\(\gamma\)</span>.</p></td>
+<td><p>Per-photon posterior state probabilities $\gamma$.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sample</span></code>()</p></td>
-<td><p>Blocked Gibbs: draw from the posterior over <span class="math notranslate nohighlight">\((\pi, A, B)\)</span>.</p></td>
+<td><p>Blocked Gibbs: draw from the posterior over $(\pi, A, B)$.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sample_paths</span></code>()</p></td>
-<td><p>Draw whole state trajectories from <span class="math notranslate nohighlight">\(P(\text{path} \mid \text{data})\)</span> (FFBS).</p></td>
+<td><p>Draw whole state trajectories from $P(\text{path} \mid \text{data})$ (FFBS).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sample_states</span></code>()</p></td>
-<td><p>Draw each photon’s state independently from its <span class="math notranslate nohighlight">\(\gamma\)</span> row.</p></td>
+<td><p>Draw each photon’s state independently from its $\gamma$ row.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_bursts</span></code>()</p></td>
 <td><p>Load per-burst photon streams into the engine’s CSR layout.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_bursts_from_filter</span></code>()</p></td>
-<td><p>Convenience: build photon-stream data from a <code class="docutils literal notranslate"><span class="pre">BurstFilter</span></code>’s bursts.</p></td>
+<td><p>Convenience: build photon-stream data from a BurstFilter’s bursts.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_bursts_from_tttr</span></code>()</p></td>
-<td><p>Build the engine’s photon-stream data directly from a <code class="docutils literal notranslate"><span class="pre">TTTR</span></code> and a set of bursts, classifying each photon into a stream.</p></td>
+<td><p>Build the engine’s photon-stream data directly from a TTTR and a set of bursts, classifying each photon into a stream.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_bursts_micro</span></code>()</p></td>
-<td><p>Load bursts on the product alphabet: stream × micro-time bin.</p></td>
+<td><p>Load bursts on the **product alphabet**: stream × micro-time bin.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulate_bursts</span></code>()</p></td>
-<td><p>Monte-Carlo sample photon streams from a model along given time axes. The hidden chain is advanced tick-by-tick with the one-step <code class="docutils literal notranslate"><span class="pre">trans</span></code> matrix (exercises the exact <span class="math notranslate nohighlight">\(A^{\Delta t}\)</span> propagation).</p></td>
+<td><p>Monte-Carlo sample photon streams from a model along given time axes. The hidden chain is advanced tick-by-tick with the one-step `trans` matrix (exercises the exact $ A^{\Delta t} $ propagation).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">split_routing_channels</span></code>()</p></td>
-<td><p>Copy <code class="docutils literal notranslate"><span class="pre">src</span></code> with each photon’s routing channel replaced by the id <code class="docutils literal notranslate"><span class="pre">map</span></code> allocated for it.</p></td>
+<td><p>Copy `src` with each photon’s routing channel replaced by the id `map` allocated for it.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">state_sidecar</span></code>()</p></td>
 <td><p>Bundle a decode into the sidecar object (Path B).</p></td>
@@ -826,7 +828,7 @@
 <td><p>Build a map from a bare list of source channels.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">channel_for</span></code>()</p></td>
-<td><p>Allocated id for a (stream, state) pair, or <code class="docutils literal notranslate"><span class="pre">-1</span></code> if out of range.</p></td>
+<td><p>Allocated id for a (stream, state) pair, or `-1` if out of range.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">channels</span></code></p></td>
 <td><p>Allocated id per (stream, state), row-major <code class="docutils literal notranslate"><span class="pre">[stream</span> <span class="pre">*</span> <span class="pre">n_states</span> <span class="pre">+</span> <span class="pre">state]</span></code>.</p></td>
@@ -838,13 +840,13 @@
 <td><p>Compressed id each <code class="docutils literal notranslate"><span class="pre">used_channels</span></code> entry was moved to (<code class="docutils literal notranslate"><span class="pre">0..k-1</span></code>).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compressed_for</span></code>()</p></td>
-<td><p>Compressed id for an original source channel, or <code class="docutils literal notranslate"><span class="pre">-1</span></code> if unknown.</p></td>
+<td><p>Compressed id for an original source channel, or `-1` if unknown.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from_json</span></code>()</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">highest_channel</span></code>()</p></td>
-<td><p>Highest id the split will write; <code class="docutils literal notranslate"><span class="pre">-1</span></code> for an empty map.</p></td>
+<td><p>Highest id the split will write; `-1` for an empty map.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_channel</span></code></p></td>
 <td><p>Largest id the target container’s record field can hold.</p></td>
@@ -941,7 +943,7 @@
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">build</span></code>()</p></td>
-<td><p>The emission table, <code class="docutils literal notranslate"><span class="pre">n_states</span> <span class="pre">*</span> <span class="pre">(n_streams</span> <span class="pre">*</span> <span class="pre">n_micro_bins)</span></code>.</p></td>
+<td><p>The emission table, `n_states * (n_streams * n_micro_bins)`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">build_np</span></code>()</p></td>
 <td><p>Emission table as (n_states, n_streams, n_micro_bins).</p></td>
@@ -974,7 +976,7 @@
 <td><p>Measured decay patterns, one per (state, stream); empty = unused.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sample_counts</span></code>()</p></td>
-<td><p>Gibbs counterpart of <code class="docutils literal notranslate"><span class="pre">fit_counts</span></code>: draw the parameters, and rebuild.</p></td>
+<td><p>Gibbs counterpart of `fit_counts`: *draw* the parameters, and rebuild.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_background</span></code>()</p></td>
 <td><p>Set the background shape from any sequence, `n_streams * n_micro_bins`.</p></td>
@@ -986,7 +988,7 @@
 <td><p>Write this spec’s table into `model.obs`, tagging its alphabet.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_pattern</span></code>()</p></td>
-<td><p>Use a measured decay pattern for one (state, stream).</p></td>
+<td><p>Use a measured decay **pattern** for one (state, stream).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_spectrum</span></code>()</p></td>
 <td><p>Set one (state, stream) decay; grows nothing, so the spec must be sized.</p></td>
@@ -1091,7 +1093,7 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bic</span></code>()</p></td>
-<td><p>Bayesian information criterion <span class="math notranslate nohighlight">\(-2\log L + k\ln N_{phot}\)</span>.</p></td>
+<td><p>Bayesian information criterion $ -2\log L + k\ln N_{phot} $.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">converged</span></code></p></td>
 <td></td>
@@ -1121,19 +1123,19 @@
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_streams</span></code>()</p></td>
-<td><p>Detection streams; equals <code class="docutils literal notranslate"><span class="pre">n_symbols()</span></code> unless a micro-time axis is set.</p></td>
+<td><p>Detection streams; equals `n_symbols()` unless a micro-time axis is set.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_streams_</span></code></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_symbols</span></code>()</p></td>
-<td><p>Alphabet size — the width of <code class="docutils literal notranslate"><span class="pre">obs</span></code>, i.e. <code class="docutils literal notranslate"><span class="pre">n_streams</span> <span class="pre">*</span> <span class="pre">n_micro_bins</span></code>.</p></td>
+<td><p>Alphabet size — the width of `obs`, i.e. `n_streams * n_micro_bins`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_symbols_</span></code></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">normalize</span></code>()</p></td>
-<td><p>Renormalise <code class="docutils literal notranslate"><span class="pre">prior</span></code> and the rows of <code class="docutils literal notranslate"><span class="pre">trans</span></code> and <code class="docutils literal notranslate"><span class="pre">obs</span></code> in place.</p></td>
+<td><p>Renormalise `prior` and the rows of `trans` and `obs` in place.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">obs</span></code></p></td>
 <td></td>
@@ -1219,10 +1221,10 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quantile</span></code>()</p></td>
-<td><p>Posterior quantile <code class="docutils literal notranslate"><span class="pre">q</span></code> in [0,1], after canonical relabelling.</p></td>
+<td><p>Posterior quantile `q` in [0,1], after canonical relabelling.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rhat</span></code>()</p></td>
-<td><p>Split- <span class="math notranslate nohighlight">\(\hat R\)</span> per parameter (relabelled draws; ArviZ <code class="docutils literal notranslate"><span class="pre">rhat(method=&quot;split&quot;)</span></code>).</p></td>
+<td><p>Split- $\hat R$ per parameter (relabelled draws; ArviZ `rhat(method=”split”)`).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sd</span></code>()</p></td>
 <td><p>Posterior standard deviation, after canonical relabelling.</p></td>
@@ -1263,7 +1265,7 @@
 <td><p>Transition-row Dirichlet concentrations as an (n, n) array.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decay_log_prior</span></code>()</p></td>
-<td><p>Log-density of the decay priors at <code class="docutils literal notranslate"><span class="pre">values</span></code> for one state; 0 when none set.</p></td>
+<td><p>Log-density of the decay priors at `values` for one state; 0 when none set.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_json_string</span></code>()</p></td>
 <td></td>
@@ -1272,7 +1274,7 @@
 <td><p>True when nothing is restrained; MAP is then identical to MLE, bit for bit.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_prior</span></code>()</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">sum</span> <span class="pre">(alpha</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">log</span> <span class="pre">theta</span></code> — the parameter-dependent log prior.</p></td>
+<td><p>`sum (alpha - 1) log theta` — the parameter-dependent log prior.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_states</span></code>()</p></td>
 <td></td>
@@ -1290,7 +1292,7 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_decay_prior</span></code>()</p></td>
-<td><p>Prior on a decay parameter, indexed by <code class="docutils literal notranslate"><span class="pre">(state,</span> <span class="pre">parameter)</span></code>.</p></td>
+<td><p>Prior on a decay parameter, indexed by `(state, parameter)`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sticky</span></code>()</p></td>
 <td><p>Diagonal-dominant transition restraint — states persist.</p></td>
@@ -1316,7 +1318,7 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">count_state</span></code>()</p></td>
-<td><p>Number of photons assigned to <code class="docutils literal notranslate"><span class="pre">state</span></code>.</p></td>
+<td><p>Number of photons assigned to `state`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decoder</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;viterbi&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;jitter&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;ffbs&quot;</span></code> — how <code class="docutils literal notranslate"><span class="pre">states</span></code> was produced.</p></td>
@@ -1328,7 +1330,7 @@
 <td><p>Source photon indices assigned to `state`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mask_for_state</span></code>()</p></td>
-<td><p>Mask selecting exactly the photons in <code class="docutils literal notranslate"><span class="pre">state</span></code>.</p></td>
+<td><p>Mask selecting exactly the photons in `state`.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
 <td><p>Model the decode ran under.</p></td>
@@ -1346,7 +1348,7 @@
 <td><p>Seed of the draw (meaningless for <code class="docutils literal notranslate"><span class="pre">&quot;viterbi&quot;</span></code>).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_arrays</span></code>()</p></td>
-<td><p>Fill <code class="docutils literal notranslate"><span class="pre">states</span></code> and <code class="docutils literal notranslate"><span class="pre">streams</span></code> from plain arrays.</p></td>
+<td><p>Fill `states` and `streams` from plain arrays.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">states</span></code></p></td>
 <td><p>Per-photon state over the source photon range; <code class="docutils literal notranslate"><span class="pre">HMM_UNASSIGNED</span></code> for photons no burst/stream claimed.</p></td>
@@ -1414,7 +1416,7 @@
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">std</span></code>()</p></td>
-<td><p>Marginal posterior standard deviations, packed as <code class="docutils literal notranslate"><span class="pre">[prior</span> <span class="pre">|</span> <span class="pre">trans</span> <span class="pre">|</span> <span class="pre">obs]</span></code>.</p></td>
+<td><p>Marginal posterior standard deviations, packed as `[prior | trans | obs]`.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1534,7 +1536,7 @@
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -1553,6 +1555,11 @@
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

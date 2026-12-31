@@ -56,6 +56,12 @@ search (bin the photons, filter, threshold :math:`D`, extract runs, merge gaps).
     RES = 1e-7          # seconds per macro-time tick
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 36-38
 
 Simulate a two-channel photon stream: Poisson background plus injected
@@ -75,6 +81,12 @@ transits (start, duration, rate), donor/acceptor channels 0/1.
     t = np.sort(np.concatenate(t))
     ticks = np.maximum.accumulate(np.round(t / RES).astype(np.int64))
     channels = rng.integers(0, 2, ticks.size).astype(np.int8)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 50-52
@@ -100,6 +112,12 @@ Bin per channel and run the filter directly
     x_filt = np.asarray(x_filt); D = np.asarray(D)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 66-67
 
 The filtered rate follows the background; D lifts off at every transit.
@@ -123,6 +141,17 @@ The filtered rate follows the background; D lifts off at every transit.
     ax2.set_xlabel("time / s")
     ax2.legend(loc="upper right")
     fig.tight_layout()
+
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_kalman_burst_detection_001.png
+   :alt: plot kalman burst detection
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_kalman_burst_detection_001.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 84-88
@@ -153,6 +182,22 @@ extraction and the gap merge in one call and returns photon index pairs.
         print(f"  photons {s:6d}-{e:6d}  t = {ticks[s] * RES:.4f}-{ticks[e] * RES:.4f} s  ({e - s + 1} photons)")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    4 bursts found (4 injected):
+      photons    620-   712  t = 0.2001-0.2029 s  (93 photons)
+      photons   1567-  1687  t = 0.5001-0.5024 s  (121 photons)
+      photons   2000-  2038  t = 0.6187-0.6216 s  (39 photons)
+      photons   2569-  2683  t = 0.8000-0.8045 s  (115 photons)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 105-106
 
 Overlay the detections on the trace.
@@ -172,6 +217,22 @@ Overlay the detections on the trace.
     ax.set_title("red: injected transits, blue: burst_search_kalman (warmup_bins=200)")
     fig.tight_layout()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_kalman_burst_detection_002.png
+   :alt: red: injected transits, blue: burst_search_kalman (warmup_bins=200)
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_kalman_burst_detection_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.337 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_kalman_burst_detection.py:

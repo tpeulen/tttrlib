@@ -109,11 +109,11 @@ std::shared_ptr&lt; <a class="el" href="classtttrlib_1_1PhotonMLEResult.html">Ph
 <tr class="memdesc:ace0d414cc152deb9b686128b1af01530"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit bursts from CSR decay rows (the fused pipeline's): row <span class="tt">b</span> holds <span class="tt">(column, count)</span> pairs, <span class="tt">column = role * n_columns_per_role + bin</span>. Each bin is one interval of the IRF grid, scored with its count as the weight. <span class="tt">durations</span> (ms, one per row) are the burst durations <span class="tt">background_count_prior</span> needs. <br /></td></tr>
 <tr class="memitem:a67a9d7100cf1cafcfb5100dbf678f3ce" id="r_a67a9d7100cf1cafcfb5100dbf678f3ce"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67a9d7100cf1cafcfb5100dbf678f3ce">fit23_objective</a> (const std::vector&lt; double &gt; &amp;params, int *micro, int n_micro, signed char *pol, int n_pol) const</td></tr>
 <tr class="memdesc:a67a9d7100cf1cafcfb5100dbf678f3ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log-likelihood of one burst at <span class="tt">params = [tau, gamma, r0, rho, sigma]</span>.  <br /></td></tr>
-<tr class="memitem:a930680914228a85a8eda1c1a2bbf15de" id="r_a930680914228a85a8eda1c1a2bbf15de"><td class="memItemLeft" align="right" valign="top"><a id="a930680914228a85a8eda1c1a2bbf15de" name="a930680914228a85a8eda1c1a2bbf15de"></a>
-double&#160;</td><td class="memItemRight" valign="bottom"><b>log_likelihood</b> (const std::vector&lt; double &gt; &amp;params, int *micro, int n_micro, signed char *pol, int n_pol, bool exact=true) const</td></tr>
+<tr class="memitem:a930680914228a85a8eda1c1a2bbf15de" id="r_a930680914228a85a8eda1c1a2bbf15de"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a930680914228a85a8eda1c1a2bbf15de">log_likelihood</a> (const std::vector&lt; double &gt; &amp;params, int *micro, int n_micro, signed char *pol, int n_pol, bool exact=true) const</td></tr>
+<tr class="memdesc:a930680914228a85a8eda1c1a2bbf15de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the log likelihood of the photons of one burst for given model parameters.  <br /></td></tr>
 <tr class="memitem:a12d8304f907831d31559caa075ad7d5e" id="r_a12d8304f907831d31559caa075ad7d5e"><td class="memItemLeft" align="right" valign="top"><a id="a12d8304f907831d31559caa075ad7d5e" name="a12d8304f907831d31559caa075ad7d5e"></a>
 std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>photon_log_prob</b> (const std::vector&lt; double &gt; &amp;params, int *micro, int n_micro, signed char *pol, int n_pol, bool exact=true) const</td></tr>
-<tr class="memdesc:a12d8304f907831d31559caa075ad7d5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-photon log-probability at <span class="tt">params</span> (<span class="tt">-inf</span>-free: a photon outside the windows gets NaN). For combining with a macro-time model (<span class="tt"><a class="el" href="classtttrlib_1_1BurstML.html" title="Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (FRET_burs...">BurstML</a></span>). <br /></td></tr>
+<tr class="memdesc:a12d8304f907831d31559caa075ad7d5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-photon log-probability at <span class="tt">params</span> (<span class="tt">-inf</span>-free: a photon outside the windows gets NaN). For combining with a macro-time model (<span class="tt"><a class="el" href="classtttrlib_1_1BurstML.html" title="Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (Gopich,...">BurstML</a></span>). <br /></td></tr>
 <tr class="memitem:a455a1c79abe64612e94861bf9b664836" id="r_a455a1c79abe64612e94861bf9b664836"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a455a1c79abe64612e94861bf9b664836">table_step</a> () const</td></tr>
 <tr class="memitem:af3b6b1899c6b83fe559228bc63720d94" id="r_af3b6b1899c6b83fe559228bc63720d94"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af3b6b1899c6b83fe559228bc63720d94">table_nodes</a> () const</td></tr>
 <tr class="memitem:a159e16f8738c3aa10760a94e69d14656" id="r_a159e16f8738c3aa10760a94e69d14656"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a159e16f8738c3aa10760a94e69d14656">table_du</a> () const</td></tr>
@@ -132,13 +132,13 @@ k1 = 1 / tau,  k2 = 1 / tau + 1 / rho
 <p><b>Table.</b> Once per detector, for each polarisation, on a grid uniform in <span class="tt"><a class="el" href="namespacetttrlib.html#ac46132a4fc6d872584fdf6661ec39c01" title="d/dx log(x) = 1/x.">log</a> k</span> (spacing <span class="tt">du</span>): the window CDF and the density at every table edge and their <span class="tt">d/dlog k</span>. A likelihood evaluation interpolates in <span class="tt"><a class="el" href="namespacetttrlib.html#ac46132a4fc6d872584fdf6661ec39c01" title="d/dx log(x) = 1/x.">log</a> k</span> (cubic Hermite, which also gives the gradient and Hessian) and in time (cubic Hermite of the CDF from its values and slopes), so a photon's own micro-time is scored. The time step of the table is <span class="tt">m</span> IRF bins, <span class="tt">m = <a class="el" href="namespacetttrlib.html#abad864e33d5364c91a432cb52c9c918a" title="Element-wise maximum of matrix and scalar (ReLU is max(z, 0.0)).">max</a>(1, floor(FWHM_IRF / (coarsen_n * dt)))</span> unless <span class="tt">coarsen</span> sets it: nothing is coarsened when the bins are already coarse relative to the IRF.</p>
 <p><b>Fit.</b> Start values from the photons (mean arrival time through the table's window first moment; the corrected anisotropy; background rate x duration when known), then a bounded Levenberg–Marquardt-damped Newton on <span class="tt">(<a class="el" href="namespacetttrlib.html#ac46132a4fc6d872584fdf6661ec39c01" title="d/dx log(x) = 1/x.">log</a> tau, <a class="el" href="namespacetttrlib.html#ac46132a4fc6d872584fdf6661ec39c01" title="d/dx log(x) = 1/x.">log</a> rho, gamma, r0, sigma)</span> with the analytic gradient and Hessian, then Newton steps with the exact model's gradient toward a stationary point. The reported likelihood is the exact model's.</p>
 <p><span class="tt">convolution_mode: "continuous"</span> (the default) uses the piecewise-constant IRF and fit-window normalization described above. <span class="tt">convolution_mode: "fit23"</span> uses fit23's native-bin discrete convolution and full fitted-range fluorescence normalization, and retains the supplied background bin values without renormalizing them. For valid physical parameters and sigma=0 its per-photon emissions equal fit23's forward-model bin values. Windows select photons without renormalizing that full-range model. Raw TAC sub-bins share their native IRF-bin mass uniformly; table coarsening is disabled in this mode. If the supplied background does not sum to one, the fit23-compatible mixture does not sum to one either. Normalize it before using it as a conditional emission distribution in a rate-based kinetic model.</p>
-<p>Both modes retain the per-photon API for coupling to <a class="el" href="classtttrlib_1_1BurstML.html" title="Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (FRET_burs...">BurstML</a>. Neither turns fit23's grouped P+2S objective into independent photon log probabilities, and this Newton optimizer need not reproduce fit23's optimization trajectory.</p>
+<p>Both modes retain the per-photon API for coupling to <a class="el" href="classtttrlib_1_1BurstML.html" title="Maximum-likelihood analysis of single-molecule FRET bursts from freely diffusing molecules (Gopich,...">BurstML</a>. Neither turns fit23's grouped P+2S objective into independent photon log probabilities, and this Newton optimizer need not reproduce fit23's optimization trajectory.</p>
 <p><b>Configuration</b> (JSON, one detector; the keys of a fused-pipeline fit entry are accepted as they are):</p>
 <ul>
 <li><span class="tt">dt</span> (ns per IRF bin), <span class="tt">period</span> (ns), <span class="tt">binning</span> (raw TAC channels per IRF bin, 1), <span class="tt">n</span> (bins per polarisation of the photon histogram; default the IRF's half length).</li>
 <li><span class="tt">irf</span> (<span class="tt">2 * nf</span> values, VV then VH), <span class="tt">background</span> (same, optional).</li>
 <li><span class="tt">polarization_resolved: false</span> selects a scalar decay observation: no anisotropy component, no G/leakage correction, every event counted once. With explicit <span class="tt">n</span>, scalar <span class="tt">n</span>-bin IRF/background arrays are also accepted; paired arrays are summed. Scalar results report NaN for anisotropy and rho.</li>
-<li><span class="tt">g</span>, <span class="tt">l1</span>, <span class="tt">l2</span>, or <span class="tt">setup</span> (fit23's setup vector <span class="tt">[dt, period, g, l1, l2, ...]</span>).</li>
+<li><span class="tt">g</span>, <span class="tt">l1</span>, <span class="tt">l2</span>, or <span class="tt">setup</span> (fit23's setup vector, <span class="tt">setup_vector("photonmle", ...)</span>; an entry of the configuration with the same name goes first).</li>
 <li>Windows in bins: <span class="tt">sb</span>, <span class="tt">eb</span> (VV), <span class="tt">vh_sb</span>, <span class="tt">vh_eb</span> (VH), <span class="tt">fit_start</span>, <span class="tt">fit_stop</span>; <span class="tt">shift</span> (VH bins, applied to the photons as the pipeline rolls the VH half); <span class="tt">mirror</span>; <span class="tt">channels</span> (routing channels, even positions VV, odd VH, for <span class="tt"><a class="el" href="#a82798872324c51e44534eba50113b3a7" title="Fit bursts read from a TTTR in place: burst b is photons [first[b], last[b]] (inclusive),...">fit_tttr</a></span>).</li>
 <li><span class="tt">x0</span>: <span class="tt">[tau, gamma, r0, rho]</span> (fit23 order), optional fifth <span class="tt">sigma</span>; <span class="tt">link</span>: fit23's <span class="tt">-1</span> = held, per slot; <span class="tt">rho_mode</span>: <span class="tt">"fit"</span> (default), <span class="tt">"perrin"</span> (fit23's derived rho), <span class="tt">"fixed"</span>; <span class="tt">free_r0</span>, <span class="tt">free_sigma</span> (false).</li>
 <li>Bounds: <span class="tt">tau_min</span> (1e-3), <span class="tt">tau_max</span> (the period), <span class="tt">rho_min</span> (0.01), <span class="tt">rho_max</span> (1e3), <span class="tt">gamma_max</span> (0.999), <span class="tt">sigma_max</span> (0.5), <span class="tt">r0_min</span> (-0.2), <span class="tt">r0_max</span> (0.6).</li>
@@ -284,6 +284,61 @@ k1 = 1 / tau,  k2 = 1 / tau + 1 / rho
       </table>
 </div><div class="memdoc">
 <p>The IRF's full width at half maximum, ns. </p>
+
+</div>
+</div>
+<a id="a930680914228a85a8eda1c1a2bbf15de" name="a930680914228a85a8eda1c1a2bbf15de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a930680914228a85a8eda1c1a2bbf15de">&#9670;&#160;</a></span>log_likelihood()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tttrlib::PhotonMLE::log_likelihood </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>params</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>micro</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n_micro</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">signed char *</td>          <td class="paramname"><span class="paramname"><em>pol</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n_pol</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>exact</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gives the log likelihood of the photons of one burst for given model parameters. </p>
+<p>It is the sum of <span class="tt"><a class="el" href="#a12d8304f907831d31559caa075ad7d5e" title="Per-photon log-probability at params (-inf-free: a photon outside the windows gets NaN)....">photon_log_prob</a></span> over the photons inside the fit windows; photons outside the windows and photons with a detector code other than 0, 1 or 2 are left out. Nothing is fitted. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">params</td><td>[tau, gamma, r0, rho] and, optional, sigma as fifth value (default 0): lifetime (nanoseconds), fraction of background, fundamental anisotropy, rotational correlation time (nanoseconds), fraction of scattered light. Fewer than 4 values raise an error </td></tr>
+    <tr><td class="paramname">micro</td><td>micro time of every photon (raw TAC channels; <span class="tt">binning</span> of them make one IRF bin); in Python one numpy array of int32 </td></tr>
+    <tr><td class="paramname">n_micro</td><td>number of photons; not given in Python </td></tr>
+    <tr><td class="paramname">pol</td><td>detector of every photon: 0 VV, 1 VH, 2 not known (scored with the sum of VV and VH); in Python one numpy array of int8 as long as <span class="tt">micro</span>, another length raises an error </td></tr>
+    <tr><td class="paramname">n_pol</td><td>length of <span class="tt">pol</span>; not given in Python </td></tr>
+    <tr><td class="paramname">exact</td><td>True (default): the model is computed in closed form; False: it is read from the table of the detector, which is faster and approximate </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the log likelihood (natural logarithm); 0 when no photon is inside the windows </dd></dl>
 
 </div>
 </div>

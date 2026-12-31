@@ -41,11 +41,38 @@ This example walks the workflow a photon-counting image goes through:
 4. **measure** -- a summed-area table answers arbitrary rectangle sums in
    constant time, and the histogram shows the value distribution.
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-92
+.. GENERATED FROM PYTHON SOURCE LINES 25-104
+
+
+
+.. image-sg:: /auto_examples/miscellaneous/images/sphx_glr_plot_image_kernels_001.png
+   :alt: frame with hot pixels, median filter, gaussian blur, Sobel magnitude, area resize, 48 x 48, drifted frame, found (3.0, -1.0) px
+   :srcset: /auto_examples/miscellaneous/images/sphx_glr_plot_image_kernels_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    median filter removed the impulse in 94 of 94 hot pixels
+    moment centroid of the left spot: (41.33, 55.71) -- true (41.3, 55.7)
+    drift estimate: (dx, dy) = (3.00, -1.00), SAD score 1.596
+    rectangle sum over the spot box: 21418 counts (direct: 21418)
+    bins above 800 counts: raw 0 (the median removed the impulse tail)
+    Sobel magnitude peak 766.1 at the spot rim; area-resized frame (48, 48) for a quick look
+
+
+
+
+
+
+|
 
 .. code-block:: Python
 
 
+    import matplotlib.pyplot as plt
     import numpy as np
 
     import tttrlib
@@ -112,6 +139,22 @@ This example walks the workflow a photon-counting image goes through:
     small = tttrlib.resize(clean, 48, 48, "area")
     print(f"Sobel magnitude peak {magnitude.max():.1f} at the spot rim; "
           f"area-resized frame {small.shape} for a quick look")
+
+    fig, axes = plt.subplots(2, 3, figsize=(10, 6.4))
+    for ax, image, title in zip(axes.flat, (counts, clean, background, magnitude, small, shifted), (
+            "frame with hot pixels", "median filter", "gaussian blur", "Sobel magnitude",
+            "area resize, 48 x 48", f"drifted frame, found ({dx:.1f}, {dy:.1f}) px")):
+        ax.imshow(image, cmap="magma", vmax=np.percentile(image, 99.8))
+        ax.set_title(title, fontsize=10)
+        ax.set_axis_off()
+    axes[0, 1].plot(cx, cy, "+", color="cyan", ms=12)
+    fig.tight_layout()
+    plt.show()
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.420 seconds)
 
 
 .. _sphx_glr_download_auto_examples_miscellaneous_plot_image_kernels.py:

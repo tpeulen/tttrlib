@@ -76,10 +76,37 @@ Diffusion per window is 2.4% of w0 and the kinetics stay continuous-time,
 so nothing in the reconstruction is load-bearing for the recovery.
 
 Method and provenance as in ``plot_fdc_2d.py`` (Ishii & Tahara 2013;
-Kondo et al. 2019). Full runtime 4 to 15 minutes, depending on the computer; the
-numbers above regenerate from the fixed seeds.
+Kondo et al. 2019). The script below uses one seed per point and takes some minutes.
+With all three seeds it gives the numbers above and takes 4 to 15 minutes, depending on the computer.
 
 .. GENERATED FROM PYTHON SOURCE LINES 63-214
+
+
+
+.. image-sg:: /auto_examples/correlation/images/sphx_glr_plot_fdc_2d_microsecond_fret_diffusion_001.png
+   :alt: 2D-FDC microsecond dynamics, diffusing molecules: tau_diff = 2 ms, 254 kcps, T3 at 40 MHz, freely diffusing single FRET molecules resolved from 200 ns to 10 us; ceiling = diffusion, the diluted regime needs the covariance (total variation drowns in its own noise pedestal)
+   :srcset: /auto_examples/correlation/images/sphx_glr_plot_fdc_2d_microsecond_fret_diffusion_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    true      200 ns -> fitted     163.7 ns
+    true      500 ns -> fitted     496.2 ns
+    true     1000 ns -> fitted    1043.0 ns
+    true     2000 ns -> fitted    2016.1 ns
+    true     5000 ns -> fitted    7149.1 ns
+    true    10000 ns -> fitted   10174.3 ns
+    true  5000000 ns -> fitted 2561029.6 ns
+
+
+
+
+
+
+|
 
 .. code-block:: Python
 
@@ -101,7 +128,7 @@ numbers above regenerate from the fixed seeds.
     TAUS = (3.2, 0.8)             # donor lifetimes of E = 0.2 / 0.8 at tau0 = 4 ns
     POP = (20, 20)                # expected molecules per species in the box
     T_STREAM = 5.0
-    SEEDS = (11, 23, 31)
+    SEEDS = (11,)             # (11, 23, 31) for the numbers in the table above
     RELAX = [200e-9, 500e-9, 1e-6, 2e-6, 5e-6, 10e-6, 5e-3]
 
 
@@ -201,7 +228,7 @@ numbers above regenerate from the fixed seeds.
         ax.loglog(RELAX[:6], fitted[:6, j], "o", ms=4, alpha=0.4,
                   color="tab:blue")
     ax.loglog(RELAX[:6], mean[:6], "o-", color="tab:blue",
-              label="fitted (mean of 3 seeds)")
+              label=f"fitted ({len(SEEDS)} seed(s) per point)")
     ax.loglog([RELAX[6]], [mean[6]], "x", ms=9, color="tab:red",
               label="5 ms relaxation: gated by diffusion")
     ax.axvspan(25e-9 * 3, 75e-9, color="tab:orange", alpha=0.2,
@@ -234,6 +261,11 @@ numbers above regenerate from the fixed seeds.
                  y=1.03)
     fig.tight_layout()
     plt.show()
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (1 minutes 51.171 seconds)
 
 
 .. _sphx_glr_download_auto_examples_correlation_plot_fdc_2d_microsecond_fret_diffusion.py:

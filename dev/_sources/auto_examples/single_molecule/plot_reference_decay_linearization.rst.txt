@@ -48,6 +48,12 @@ lifetime.
     import tttrlib
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 28-34
 
 A decay seen through a non-linear TAC
@@ -82,6 +88,12 @@ without that code) and the widths shrink by 4 % per ns along the TAC.
     counts = np.random.default_rng(1).poisson(expected).astype(float)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 55-61
 
 Estimate the code widths
@@ -112,6 +124,20 @@ exponential-shaped trend, fitted through the pre-pulse window.
     uncorrected.set_inl_order(0)
     uncorrected.compute()
     print(f"without the slow term the lifetime absorbs the trend: {uncorrected.get_lifetime():.3f} ns")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    lifetime 4.022 ns (simulated 4.000 ns)
+    missing codes found: 191 of 191
+    without the slow term the lifetime absorbs the trend: 2.961 ns
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 80-82
@@ -150,6 +176,17 @@ Compare with the simulated widths
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_reference_decay_linearization_001.png
+   :alt: plot reference decay linearization
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_reference_decay_linearization_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 109-114
 
 The table for the stochastic re-binning
@@ -165,6 +202,23 @@ output channels, the same table a flat-light calibration produces.
 
     ntac_fract = np.array(lin.get_ntac_fract(0, 4096))
     print(ntac_fract[:5], ntac_fract[-1])
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    [1.59372618 3.1784221  4.77560927 6.36439707 7.95957304] 4095.9999999999995
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.520 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_reference_decay_linearization.py:

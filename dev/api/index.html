@@ -85,7 +85,7 @@ $(function() {
 <div class="textblock"><p><a class="anchor" id="md__2home_2runner_2work_2tttrlib_2tttrlib_2README"></a></p>
 <p><a href="https://anaconda.org/tpeulen/tttrlib"><img src="https://anaconda.org/tpeulen/tttrlib/badges/version.svg" alt="Anaconda" style="pointer-events: none;" class="inline"/></a> <a href="https://pypi.org/project/tttrlib/"><img src="https://badge.fury.io/py/tttrlib.svg" alt="PyPI" style="pointer-events: none;" class="inline"/></a> <a href="https://github.com/Fluorescence-Tools/tttrlib/actions/workflows/ci.yml"><img src="https://github.com/Fluorescence-Tools/tttrlib/actions/workflows/ci.yml/badge.svg" alt="CI" style="pointer-events: none;" class="inline"/></a></p>
 <blockquote class="doxtable">
-<p>Quick links: <a href="https://fluorescence-tools.github.io/tttrlib/">Documentation</a> | <a href="https://fluorescence-tools.github.io/tttrlib/dev/auto_examples/index.html">Example gallery</a> | <a href="https://pypi.org/project/tttrlib/">Python package</a> | <a href="https://anaconda.org/tpeulen/tttrlib">Conda package</a> | <a href="https://doi.org/10.1093/bioinformatics/btaf025">Paper</a> | <a href="https://github.com/Fluorescence-Tools/tttrlib/issues">Issues</a> </p>
+<p>Quick links: <a href="https://tpeulen.github.io/tttrlib/">Documentation</a> | <a href="https://tpeulen.github.io/tttrlib/dev/auto_examples/index.html">Example gallery</a> | <a href="https://pypi.org/project/tttrlib/">Python package</a> | <a href="https://anaconda.org/tpeulen/tttrlib">Conda package</a> | <a href="https://doi.org/10.1093/bioinformatics/btaf025">Paper</a> | <a href="https://github.com/Fluorescence-Tools/tttrlib/issues">Issues</a> </p>
 </blockquote>
 <p><img src="https://github.com/Fluorescence-Tools/tttrlib/blob/main/doc/logos/mashup.png?raw=true" alt="tttrlib FLIM" title="tttrlib FLIM" class="inline"/></p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
@@ -127,15 +127,15 @@ Performance — faster than the GPU, on the CPU</h1>
 </table>
 <p><b>0.27.0 is a performance &amp; memory release</b>: CLSM fill + structure is 2.7× faster at −12% memory, and a 2.6 M-pixel FLIM image fills 5.3× faster at −40% memory, versus 0.26.2.</p>
 <p><sub>Apple M1 Pro, CPU only, identical input files. <b>Full results, per-task charts, cross-version tracking, methodology and honest trade-offs: <span class="tt">PERF.md</span>.</b></sub></p>
-<p>Single-detector setups are first-class: <span class="tt">FitNExp</span> is a native C++ single- or multi-exponential Poisson reconvolution fitter for one decay curve, with batched <span class="tt">fit_many</span> / per-pixel <span class="tt">fit_map</span> variants that thread across cores. For intensity-only imaging, <span class="tt"><a class="el" href="classCLSMImage.html">CLSMImage</a>(..., build_pixels=False)</span> does a single-pass "virtual fill" that beats dedicated PTU readers while staying byte-identical; the default builds the full photon-to-pixel structure for downstream lifetime/FCS/PDA analysis, and the simulator's coasting mode (<span class="tt">per_molecule_skip</span>) skips molecules far from the focus.</p>
+<p>Single-detector setups are first-class: <span class="tt">FitNExp</span> is a native C++ single- or multi-exponential Poisson reconvolution fitter for one decay curve, with batched <span class="tt">fit_many</span> / per-pixel <span class="tt">fit_map</span> variants that thread across cores. For intensity-only imaging, <span class="tt"><a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>(..., build_pixels=False)</span> does a single-pass "virtual fill" that beats dedicated PTU readers while staying byte-identical; the default builds the full photon-to-pixel structure for downstream lifetime/FCS/PDA analysis, and the simulator's coasting mode (<span class="tt">per_molecule_skip</span>) skips molecules far from the focus.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Reproducible workflows</h1>
 <p>The documentation includes executable examples and notebooks so analyses can be read, modified, and re-run with explicit parameters. Typical workflows start from a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> file, inspect metadata, select photons, and then compute derived results such as decays, correlations, bursts, or images.</p>
 <p>Start here:</p>
 <ul>
-<li><a href="https://fluorescence-tools.github.io/tttrlib/dev/getting-started.html">Getting started</a></li>
-<li><a href="https://fluorescence-tools.github.io/tttrlib/dev/auto_examples/index.html">Example gallery</a></li>
-<li><a href="https://fluorescence-tools.github.io/tttrlib/dev/user_guide.html">User guide</a></li>
+<li><a href="https://tpeulen.github.io/tttrlib/dev/getting-started.html">Getting started</a></li>
+<li><a href="https://tpeulen.github.io/tttrlib/dev/auto_examples/index.html">Example gallery</a></li>
+<li><a href="https://tpeulen.github.io/tttrlib/dev/user_guide.html">User guide</a></li>
 <li>Developer build notes</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
@@ -165,13 +165,15 @@ Conda / Mamba</h2>
 <div class="fragment"><div class="line">mamba install -c conda-forge -c bioconda tttrlib</div>
 </div><!-- fragment --><p>Windows users can install from the <span class="tt">tpeulen</span> channel:</p>
 <div class="fragment"><div class="line">mamba install -c tpeulen tttrlib</div>
-</div><!-- fragment --><p>We recommend <a href="https://github.com/conda-forge/miniforge">Miniforge</a> with the <span class="tt">mamba</span> solver for new scientific Python environments.</p>
+</div><!-- fragment --><p>The conda channels hold releases only (the last one is 0.26.2). A pre-release is on PyPI: install it with <span class="tt">pip install --pre <a class="el" href="namespacetttrlib.html" title="Continuous-time Markov kinetics, without a photon in sight.">tttrlib</a></span>, also inside a conda environment. On Windows it is a conda package as well, under the label <span class="tt">rc</span>: <span class="tt">mamba install -c tpeulen/label/rc -c conda-forge <a class="el" href="namespacetttrlib.html" title="Continuous-time Markov kinetics, without a photon in sight.">tttrlib</a></span>.</p>
+<p>We recommend <a href="https://github.com/conda-forge/miniforge">Miniforge</a> with the <span class="tt">mamba</span> solver for new scientific Python environments.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 From source</h2>
 <div class="fragment"><div class="line">git clone https://github.com/fluorescence-tools/tttrlib.git</div>
 <div class="line">cd tttrlib</div>
-<div class="line">pip install -e .</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<div class="line">pip install .</div>
+</div><!-- fragment --><p>You need a C++17 compiler, CMake and the HDF5 development files; see BUILDING.md.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 R</h2>
 <div class="fragment"><div class="line">mamba install -c conda-forge -c tpeulen r-tttrlib</div>
 </div><!-- fragment --><p>Native R vectors, S4 API. Linux/macOS. Full instructions, usage, and from-source build: <b><a href="doc/r-package.rst">doc/r-package.rst</a></b>.</p>
@@ -180,11 +182,13 @@ Java / ImageJ</h2>
 <p>The Java binding ships as an ImageJ/Fiji plugin — a single cross-platform JAR you drop into <span class="tt">plugins/</span>. See the ImageJ / Fiji plugin section below and <b><a href="doc/imagej-plugin.rst">doc/imagej-plugin.rst</a></b>.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 JavaScript / Node.js</h2>
-<div class="fragment"><div class="line">npm install tttrlib</div>
-</div><!-- fragment --><p>A Node-API addon (Node ≥ 12.17) covering the same surface as Python. Photon arrays are TypedArrays and 64-bit values are <span class="tt">BigInt</span>, so macro times stay exact. Full instructions, conventions and limitations: <b><a href="doc/javascript-package.rst">doc/javascript-package.rst</a></b>. A small web viewer built on it lives in <span class="tt">examples/js/ptu-webapp/</span>.</p>
+<div class="fragment"><div class="line">npm install tttrlib          # a release</div>
+<div class="line">npm install tttrlib@next     # a pre-release</div>
+</div><!-- fragment --><p>The package is not on npm yet; until it is, build it from source. A Node-API addon (Node ≥ 12.17) covering the same surface as Python. Photon arrays are TypedArrays and 64-bit values are <span class="tt">BigInt</span>, so macro times stay exact. Full instructions, conventions and limitations: <b><a href="doc/javascript-package.rst">doc/javascript-package.rst</a></b>. A small web viewer built on it lives in <span class="tt">examples/js/ptu-webapp/</span>.</p>
 <p>Legacy 32-bit platforms and Python 2.7 are not supported.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 Minimal examples</h1>
+<p>The examples read the two files of <a href="https://tpeulen.github.io/tttrlib/dev/getting-started.html">Getting started</a>, saved as <span class="tt">photon_stream.ptu</span> and <span class="tt">image.ptu</span>. Detectors 0 and 2 are those of that file: <span class="tt">data.get_used_routing_channels()</span> gives the numbers of yours.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 Read TTTR data</h2>
 <div class="fragment"><div class="line"><span class="keyword">import</span> tttrlib</div>
@@ -206,7 +210,7 @@ Cross-correlate photon streams</h2>
 <div class="fragment"><div class="line"><span class="keyword">import</span> tttrlib</div>
 <div class="line"> </div>
 <div class="line">data = tttrlib.TTTR(<span class="stringliteral">&quot;photon_stream.ptu&quot;</span>)</div>
-<div class="line">correlator = tttrlib.Correlator(channels=([1], [2]), tttr=data)</div>
+<div class="line">correlator = tttrlib.Correlator(channels=([0], [2]), tttr=data)</div>
 <div class="line"> </div>
 <div class="line">taus = correlator.x_axis</div>
 <div class="line">correlation_amplitude = correlator.correlation</div>
@@ -236,7 +240,7 @@ Run a minimal burst search</h2>
 <div class="line"><span class="comment"># Burst variance analysis on the same boundaries (NumPy array in/out): the proximity ratio</span></div>
 <div class="line"><span class="comment"># n_A / (n_A + n_D) over slices of 5 photons, classified against each burst&#39;s static bound</span></div>
 <div class="line">bva = <a class="code hl_class" href="classtttrlib_1_1BurstVariance.html">tttrlib.BurstVariance</a>(tttr)</div>
-<div class="line">bva.set_stream_a([1]); bva.set_stream_b([0])          <span class="comment"># acceptor, donor</span></div>
+<div class="line">bva.set_stream_a([2]); bva.set_stream_b([0])          <span class="comment"># acceptor, donor</span></div>
 <div class="line">bva.compute(bursts, bva.PHOTONS, 5, 0.0, 0.0, 0.0, 1, 2, 0)</div>
 <div class="line">pr_mean, pr_sd = bva.mean, bva.sd                       <span class="comment"># NumPy arrays</span></div>
 <div class="line">classes = <a class="code hl_function" href="classtttrlib_1_1BurstVariance.html#a4808ca2b731c4962e84b673449974e48">tttrlib.BurstVariance.classify</a>(pr_sd, bva.static_bound())  <span class="comment"># 1 / 0 / -1</span></div>
@@ -316,7 +320,7 @@ and molecular modeling." Bioinformatics 41 (2): btaf025 (2025). <a href="https:/
 </blockquote>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
 License</h1>
-<p>Copyright 2007-2026 tttrlib developers. Licensed under the BSD-3-Clause license. </p>
+<p>Copyright 2007-2026 tttrlib developers. Licensed under the MIT license. <span class="tt">NOTICE</span> names the parts under other licences. </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->

@@ -104,11 +104,11 @@ static double *&#160;</td><td class="memItemRight" valign="bottom"><b>rgc_map</b
 <tr class="memitem:ae4dc5738593d6689ae5382d51e052d82" id="r_ae4dc5738593d6689ae5382d51e052d82"><td class="memItemLeft" align="right" valign="top"><a id="ae4dc5738593d6689ae5382d51e052d82" name="ae4dc5738593d6689ae5382d51e052d82"></a>
 static double *&#160;</td><td class="memItemRight" valign="bottom"><b>temporal_combine</b> (const double *stack, int n_frames, int ny, int nx, const char *mode)</td></tr>
 <tr class="memitem:a6438c0caaab5fa7619a2b362df132b6f" id="r_a6438c0caaab5fa7619a2b362df132b6f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6438c0caaab5fa7619a2b362df132b6f">get_photon_positions</a> (<a class="el" href="classCLSMImage.html">CLSMImage</a> *clsm, <a class="el" href="classTTTR.html">TTTR</a> *tttr, int **out_frame, int **out_line, double **out_x_exact, double **out_y_line, int **out_event_idx, int *n_photons)</td></tr>
-<tr class="memdesc:a6438c0caaab5fa7619a2b362df132b6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get per-photon positions from a <a class="el" href="classCLSMImage.html">CLSMImage</a> (exact fractional x).  <br /></td></tr>
+<tr class="memdesc:a6438c0caaab5fa7619a2b362df132b6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get per-photon positions from a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> (exact fractional x).  <br /></td></tr>
 <tr class="memitem:a06d6d0784b30443c6fbfeb5dff35706f" id="r_a06d6d0784b30443c6fbfeb5dff35706f"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06d6d0784b30443c6fbfeb5dff35706f">write</a> (<a class="el" href="classTTTR.html">TTTR</a> *tttr_reassigned, int nx, int ny, int magnification, const char *output_filename, int pixel_duration=-1, int line_duration=-1, int frame_marker_delay=0)</td></tr>
 <tr class="memdesc:a06d6d0784b30443c6fbfeb5dff35706f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write reassigned photons to a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> file with magnified raster.  <br /></td></tr>
 <tr class="memitem:aad8e6495a6187bc01b440878256b7aed" id="r_aad8e6495a6187bc01b440878256b7aed"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad8e6495a6187bc01b440878256b7aed">shift_vectors</a> (const double *data, int dim0, int dim1, int dim2, bool channels_last, double **output, int *out_dim1, int *out_dim2, int usf=10, int ref_idx=-1, double filter_sigma=0.0, int n_det=-1)</td></tr>
-<tr class="memdesc:aad8e6495a6187bc01b440878256b7aed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shift vectors of an array-detector cube (BrightEyes-ISM ShiftVectors).  <br /></td></tr>
+<tr class="memdesc:aad8e6495a6187bc01b440878256b7aed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shift vectors of an array-detector cube.  <br /></td></tr>
 <tr class="memitem:ab5f2c35b36d4b3c2171751bc5259ffe4" id="r_ab5f2c35b36d4b3c2171751bc5259ffe4"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5f2c35b36d4b3c2171751bc5259ffe4">apr_reconstruction</a> (const double *data, int dim0, int dim1, int dim2, bool channels_last, double **output, int *out_dim1, int *out_dim2, int *out_dim3, int usf=10, int ref_idx=-1, double filter_sigma=0.0, int n_det=-1)</td></tr>
 <tr class="memdesc:ab5f2c35b36d4b3c2171751bc5259ffe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adaptive Pixel Reassignment (APR-ISM) reconstruction.  <br /></td></tr>
 <tr class="memitem:adbe51179afcb2130d14221b47fba1eb0" id="r_adbe51179afcb2130d14221b47fba1eb0"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbe51179afcb2130d14221b47fba1eb0">s2ism_reconstruction</a> (const double *data, int n_ch, int ny, int nx, const double *psf, int psf_nz, int psf_nch, int psf_ny, int psf_nx, double **output, int *out_dim1, int *out_dim2, int *out_dim3, int max_iter=100, double threshold=1e-3, bool auto_stop=false, bool init_from_sum=false)</td></tr>
@@ -217,7 +217,7 @@ static double *&#160;</td><td class="memItemRight" valign="bottom"><b>temporal_c
 </div><div class="memdoc">
 
 <p>Adaptive Pixel Reassignment (APR-ISM) reconstruction. </p>
-<p>Estimates a shift vector per detector element (see shift_vectors), registers every channel image with its vector and sums them. Mirrors BrightEyes-ISM APR_lib.APR.</p>
+<p>Estimates a shift vector per detector element (see shift_vectors), registers every channel image with its vector and sums them. Castello et al., Nat. Methods 16, 175 (2019).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">output</td><td>(1, ny, nx) reassigned sum; caller owns the memory. </td></tr>
@@ -325,7 +325,7 @@ static double *&#160;</td><td class="memItemRight" valign="bottom"><b>temporal_c
 </div><div class="memdoc">
 
 <p>Focus-ISM: separate in-focus signal from out-of-focus background. </p>
-<p>After an APR pass, every pixel's micro-image (its distribution over the detector array) is fitted with two Gaussians sharing the array centre &ndash; a narrow in-focus one whose width is calibrated from the fingerprint of a central patch, and a wider free one for the background. Mirrors BrightEyes-ISM FocusISM_lib.focusISM / pixel_fit_2.</p>
+<p>After an APR pass, every pixel's micro-image (its distribution over the detector array) is fitted with two Gaussians sharing the array centre &ndash; a narrow in-focus one whose width is calibrated from the fingerprint of a central patch, and a wider free one for the background. Tortarolo et al., Nat. Commun. 13, 7723 (2022).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">sigma_bound</td><td>Lower bound of the background width, in units of the in-focus width </td></tr>
@@ -397,11 +397,11 @@ static double *&#160;</td><td class="memItemRight" valign="bottom"><b>temporal_c
 </table>
 </div><div class="memdoc">
 
-<p>Get per-photon positions from a <a class="el" href="classCLSMImage.html">CLSMImage</a> (exact fractional x). </p>
+<p>Get per-photon positions from a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> (exact fractional x). </p>
 <p>This exposes the photon position stream that for_each_mask_photon uses internally, making exact-x photon positions available for reassignment.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">clsm</td><td><a class="el" href="classCLSMImage.html">CLSMImage</a> containing the photons (must be filled) </td></tr>
+    <tr><td class="paramname">clsm</td><td><a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> containing the photons (must be filled) </td></tr>
     <tr><td class="paramname">tttr</td><td><a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object for macro time access </td></tr>
     <tr><td class="paramname">out_frame</td><td>Output frame indices (n_photons), caller must free() </td></tr>
     <tr><td class="paramname">out_line</td><td>Output line indices (n_photons), caller must free() </td></tr>
@@ -496,7 +496,7 @@ static double *&#160;</td><td class="memItemRight" valign="bottom"><b>temporal_c
 <p>For each photon, sample a new (x, y) position from the RGC-weighted distribution within the search radius. Micro times and routing channels are preserved unchanged.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">clsm</td><td><a class="el" href="classCLSMImage.html">CLSMImage</a> containing the photons (must be filled) </td></tr>
+    <tr><td class="paramname">clsm</td><td><a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a> containing the photons (must be filled) </td></tr>
     <tr><td class="paramname">tttr</td><td><a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object for macro time access </td></tr>
     <tr><td class="paramname">magnification</td><td>Magnification factor M </td></tr>
     <tr><td class="paramname">fwhm</td><td>PSF FWHM in native pixels </td></tr>
@@ -800,7 +800,7 @@ static double *&#160;</td><td class="memItemRight" valign="bottom"><b>temporal_c
 </table>
 </div><div class="memdoc">
 
-<p>Shift vectors of an array-detector cube (BrightEyes-ISM ShiftVectors). </p>
+<p>Shift vectors of an array-detector cube. </p>
 <p>Phase cross-correlates every detector element against a reference element and returns the shift that registers it onto that reference. The images are Hann-apodized and optionally denoised first, and the correlation peak is refined to 1/usf of a pixel.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -1051,7 +1051,7 @@ static double *&#160;</td><td class="memItemRight" valign="bottom"><b>temporal_c
 </div><div class="memdoc">
 
 <p>Write reassigned photons to a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> file with magnified raster. </p>
-<p>Decodes each photon's magnified flat position from the reassigned <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> macro times, synthesizes frame/line markers for the (M*nx) x (M*ny) raster, and writes the stream to disk. The container type is inferred from the output filename extension (PTU, HT3, ...); ImgHdr geometry tags are emitted so the file reads back as a <a class="el" href="classCLSMImage.html">CLSMImage</a>.</p>
+<p>Decodes each photon's magnified flat position from the reassigned <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> macro times, synthesizes frame/line markers for the (M*nx) x (M*ny) raster, and writes the stream to disk. The container type is inferred from the output filename extension (PTU, HT3, ...); ImgHdr geometry tags are emitted so the file reads back as a <a class="el" href="classCLSMImage.html" title="An image of a laser scanning microscope made from TTTR data: frames of lines of pixels,...">CLSMImage</a>.</p>
 <p>Timing model:</p><ul>
 <li>frame f starts at frame_base = f * (my*line_duration + frame_marker_delay)</li>
 <li>line l starts at line_base = frame_base + l * line_duration</li>

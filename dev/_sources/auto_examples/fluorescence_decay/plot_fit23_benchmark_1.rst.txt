@@ -31,6 +31,17 @@ and the recovered fluorescence lifetimes are compared.
 
 .. GENERATED FROM PYTHON SOURCE LINES 13-139
 
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_fit23_benchmark_1_001.png
+   :alt: Example decay, $\tau_{recov}$ for 20 photons, Photon count dependence
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_fit23_benchmark_1_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. code-block:: Python
 
     import tttrlib
@@ -159,6 +170,11 @@ and the recovered fluorescence lifetimes are compared.
     ax[2].set_xlabel(r'Nbr of photons')
     plt.show()
 
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 2.037 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_fit23_benchmark_1.py:

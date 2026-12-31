@@ -46,31 +46,28 @@ Import required libraries
     import matplotlib.pyplot as plt
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 24-27
 
 Load data
 ---------
-Use TTTRLIB_DATA\\bh\\bh_spc132_sm_dna\\*.spc explicitly (no complicated lookup).
+One file of a measurement of DNA with single molecules.
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-48
+.. GENERATED FROM PYTHON SOURCE LINES 27-39
 
 .. code-block:: Python
 
-    import os
     from pathlib import Path
+    import sys
+    sys.path[:0] = [str(p) for p in Path(__file__).resolve().parents if (p / "_example_data.py").is_file()]
+    from _example_data import get_data_path
 
-    data_root = os.environ.get('TTTRLIB_DATA')
-    if not data_root:
-        print("TTTRLIB_DATA is not set. Please set it to your tttr-data root.")
-        raise SystemExit(0)
-
-    sm_folder = Path(data_root) / 'bh' / 'bh_spc132_sm_dna'
-    spc_files = sorted(sm_folder.glob('*.spc'))
-    if not spc_files:
-        print(f"No SPC files found in {sm_folder}")
-        raise SystemExit(0)
-
-    test_file = str(spc_files[0])
+    test_file = str(get_data_path("bh/bh_spc132_sm_dna/m000.spc"))
     fmt = 'SPC-130'
     print(f"Loading file: {Path(test_file).name}")
 
@@ -78,14 +75,27 @@ Use TTTRLIB_DATA\\bh\\bh_spc132_sm_dna\\*.spc explicitly (no complicated lookup)
     print(f"Total events: {len(data)}")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-53
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Loading file: m000.spc
+    Total events: 174438
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 40-44
 
 Define donor and acceptor channels
 -----------------------------------
 Define channels with routing channels and microtime ranges
 Adjust these values based on your instrument configuration
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-70
+.. GENERATED FROM PYTHON SOURCE LINES 44-61
 
 .. code-block:: Python
 
@@ -107,13 +117,19 @@ Adjust these values based on your instrument configuration
     # Channel system is now the primary approach for channel selection
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-74
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 62-65
 
 Burst search using BurstFilter with channels
 -----------------------------------------------
 Create BurstFilter instance
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-108
+.. GENERATED FROM PYTHON SOURCE LINES 65-99
 
 .. code-block:: Python
 
@@ -152,13 +168,27 @@ Create BurstFilter instance
     print(f"Found {len(bursts_np)} bursts")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 109-112
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Loaded 2 channels: ('acceptor', 'donor')
+    Burst search parameters (JSON): {"burst_parameters": {"min_photons_per_burst": 15, "window_photons": 10, "window_time": 0.001}, "background_parameters": {"background_time_window": 10.0, "background_threshold": 0.0}}
+    Found 412 bursts
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 100-103
 
 Filter and merge bursts
 -----------------------
 Print burst statistics before filtering
 
-.. GENERATED FROM PYTHON SOURCE LINES 112-153
+.. GENERATED FROM PYTHON SOURCE LINES 103-144
 
 .. code-block:: Python
 
@@ -204,12 +234,40 @@ Print burst statistics before filtering
             print(f"  Mean size: {np.mean(sizes):.1f} photons")
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 154-156
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Burst statistics before filtering:
+      Number of bursts: 412
+      Min size: 15.0 photons
+      Max size: 822.0 photons
+      Mean size: 63.0 photons
+
+    Filtering bursts...
+    Bursts after size filtering: 300
+    Merging bursts with short gaps...
+    Merged to 231 bursts after merging
+
+    Final burst statistics:
+      Number of bursts: 231
+      Min size: 20.0 photons
+      Max size: 990.0 photons
+      Mean size: 103.9 photons
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 145-147
 
 Compute FRET efficiency using JSON data only
 --------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 156-195
+.. GENERATED FROM PYTHON SOURCE LINES 147-186
 
 .. code-block:: Python
 
@@ -253,12 +311,18 @@ Compute FRET efficiency using JSON data only
                 acceptor_count_rates.append(acceptor_rate)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 196-198
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 187-189
 
 Plotting
 --------
 
-.. GENERATED FROM PYTHON SOURCE LINES 198-231
+.. GENERATED FROM PYTHON SOURCE LINES 189-222
 
 .. code-block:: Python
 
@@ -295,6 +359,37 @@ Plotting
             print("  Try adjusting the burst search parameters or check your channel definitions.")
     else:
         print("No bursts found after filtering")
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_01_burst_analysis_001.png
+   :alt: Burst size distribution, FRET efficiency distribution
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_01_burst_analysis_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    Burst Analysis Summary:
+      Total bursts: 231
+      Mean burst size: 103.9 photons
+      Mean donor photons: 33.3
+      Mean acceptor photons: 16.4
+      Mean donor count rate: 14318 photons/s
+      Mean acceptor count rate: 5597 photons/s
+      Mean FRET efficiency (from count rates): 0.269
+      FRET efficiency range: 0.000 - 0.952
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.254 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_01_burst_analysis.py:

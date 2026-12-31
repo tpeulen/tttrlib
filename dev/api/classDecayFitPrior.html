@@ -128,12 +128,12 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a67a6da5b975931b52348028288f0a6f6" id="r_a67a6da5b975931b52348028288f0a6f6"><td class="memItemLeft" align="right" valign="top">static std::shared_ptr&lt; <a class="el" href="classDecayFitPrior.html">DecayFitPrior</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67a6da5b975931b52348028288f0a6f6">from_json</a> (const json &amp;state)</td></tr>
-<tr class="memitem:aacf332ea4e475d9299476c5045837911" id="r_aacf332ea4e475d9299476c5045837911"><td class="memItemLeft" align="right" valign="top"><a id="aacf332ea4e475d9299476c5045837911" name="aacf332ea4e475d9299476c5045837911"></a>
-static std::map&lt; std::string, <a class="el" href="#a8c9f4bb64c08b605b323108c81a1c1c2">Factory</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>kinds_table</b> ()</td></tr>
-<tr class="memitem:a3040982ba6f4d1ba818c045bb8e47bd4" id="r_a3040982ba6f4d1ba818c045bb8e47bd4"><td class="memItemLeft" align="right" valign="top"><a id="a3040982ba6f4d1ba818c045bb8e47bd4" name="a3040982ba6f4d1ba818c045bb8e47bd4"></a>
-static void&#160;</td><td class="memItemRight" valign="bottom"><b>register_kind</b> (const std::string &amp;<a class="el" href="#af76ef90cb1abdcf94912ac7bb6bd662c">kind</a>, <a class="el" href="#a8c9f4bb64c08b605b323108c81a1c1c2">Factory</a> factory)</td></tr>
-<tr class="memitem:a3e45e86e05db4b4c4592f7d677c89381" id="r_a3e45e86e05db4b4c4592f7d677c89381"><td class="memItemLeft" align="right" valign="top"><a id="a3e45e86e05db4b4c4592f7d677c89381" name="a3e45e86e05db4b4c4592f7d677c89381"></a>
-static std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>kinds</b> ()</td></tr>
+<tr class="memitem:aacf332ea4e475d9299476c5045837911" id="r_aacf332ea4e475d9299476c5045837911"><td class="memItemLeft" align="right" valign="top">static std::map&lt; std::string, <a class="el" href="#a8c9f4bb64c08b605b323108c81a1c1c2">Factory</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aacf332ea4e475d9299476c5045837911">kinds_table</a> ()</td></tr>
+<tr class="memdesc:aacf332ea4e475d9299476c5045837911"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the table that maps the name of a kind of prior to the function that builds it.  <br /></td></tr>
+<tr class="memitem:a3040982ba6f4d1ba818c045bb8e47bd4" id="r_a3040982ba6f4d1ba818c045bb8e47bd4"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3040982ba6f4d1ba818c045bb8e47bd4">register_kind</a> (const std::string &amp;<a class="el" href="#af76ef90cb1abdcf94912ac7bb6bd662c">kind</a>, <a class="el" href="#a8c9f4bb64c08b605b323108c81a1c1c2">Factory</a> factory)</td></tr>
+<tr class="memdesc:a3040982ba6f4d1ba818c045bb8e47bd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a kind of prior, or replaces one with the same name.  <br /></td></tr>
+<tr class="memitem:a3e45e86e05db4b4c4592f7d677c89381" id="r_a3e45e86e05db4b4c4592f7d677c89381"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e45e86e05db4b4c4592f7d677c89381">kinds</a> ()</td></tr>
+<tr class="memdesc:a3e45e86e05db4b4c4592f7d677c89381"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the names of all kinds of prior that <span class="tt"><a class="el" href="#a67a6da5b975931b52348028288f0a6f6">from_json</a></span> can build.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -156,7 +156,7 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>One <span class="tt"><a class="el" href="#af76ef90cb1abdcf94912ac7bb6bd662c">kind</a></span> of prior: builds it from its JSON state. </p>
-<p><span class="tt"><a class="el" href="#a67a6da5b975931b52348028288f0a6f6">from_json</a></span> dispatches on the <span class="tt"><a class="el" href="#af76ef90cb1abdcf94912ac7bb6bd662c">kind</a></span> key through this table; the nine built-ins are entries, <span class="tt">register_kind</span> adds one more (a plugin, a project-specific prior), <span class="tt">kinds()</span> lists them. <span class="tt">"callable"</span> is registered too, as a factory that explains why it cannot be evaluated natively. </p>
+<p><span class="tt"><a class="el" href="#a67a6da5b975931b52348028288f0a6f6">from_json</a></span> dispatches on the <span class="tt"><a class="el" href="#af76ef90cb1abdcf94912ac7bb6bd662c">kind</a></span> key through this table; the nine built-ins are entries, <span class="tt"><a class="el" href="#a3040982ba6f4d1ba818c045bb8e47bd4" title="Adds a kind of prior, or replaces one with the same name.">register_kind</a></span> adds one more (a plugin, a project-specific prior), <span class="tt"><a class="el" href="#a3e45e86e05db4b4c4592f7d677c89381" title="Gives the names of all kinds of prior that from_json can build.">kinds()</a></span> lists them. <span class="tt">"callable"</span> is registered too, as a factory that explains why it cannot be evaluated natively. </p>
 
 </div>
 </div>
@@ -215,6 +215,62 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a3e45e86e05db4b4c4592f7d677c89381" name="a3e45e86e05db4b4c4592f7d677c89381"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e45e86e05db4b4c4592f7d677c89381">&#9670;&#160;</a></span>kinds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; DecayFitPrior::kinds </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the names of all kinds of prior that <span class="tt"><a class="el" href="#a67a6da5b975931b52348028288f0a6f6">from_json</a></span> can build. </p>
+<dl class="section return"><dt>Returns</dt><dd>sorted names, in Python a tuple of str: the kinds of the library and the kinds that plugins added. "callable" is in the list, but building it raises an error: it stands for a Python function </dd></dl>
+
+</div>
+</div>
+<a id="aacf332ea4e475d9299476c5045837911" name="aacf332ea4e475d9299476c5045837911"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacf332ea4e475d9299476c5045837911">&#9670;&#160;</a></span>kinds_table()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt; std::string, <a class="el" href="#a8c9f4bb64c08b605b323108c81a1c1c2">Factory</a> &gt; &amp; DecayFitPrior::kinds_table </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the table that maps the name of a kind of prior to the function that builds it. </p>
+<p><span class="tt"><a class="el" href="#a67a6da5b975931b52348028288f0a6f6">from_json</a></span> looks a prior up here by its key "kind". In Python the result is a handle without functions; use <span class="tt"><a class="el" href="#a3e45e86e05db4b4c4592f7d677c89381" title="Gives the names of all kinds of prior that from_json can build.">kinds()</a></span> for the names. </p><dl class="section return"><dt>Returns</dt><dd>the table of the library: uniform, normal, truncated_normal, half_normal, lognormal, exponential, gamma, beta, product, callable, and the kinds added with <span class="tt"><a class="el" href="#a3040982ba6f4d1ba818c045bb8e47bd4" title="Adds a kind of prior, or replaces one with the same name.">register_kind</a></span> </dd></dl>
+
+</div>
+</div>
 <a id="a06ab1c2a8fff2bc8e06be569cc974571" name="a06ab1c2a8fff2bc8e06be569cc974571"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a06ab1c2a8fff2bc8e06be569cc974571">&#9670;&#160;</a></span>lnpdf()</h2>
 
@@ -268,6 +324,44 @@ Static Public Attributes</h2></td></tr>
 <p>Value maximising the density — the reference point of the generic deviance residual. Defaults to 0 for distributions without a useful mode. </p>
 
 <p>Reimplemented in <a class="el" href="classBetaPrior.html#acf05ba58fa1b6c9f53f568b27570a413">BetaPrior</a>, <a class="el" href="classExponentialPrior.html#a59c9354e85507c05d0f3e673c87fade2">ExponentialPrior</a>, <a class="el" href="classGammaPrior.html#a8201edfd19402b91866c195a3ad9d9bd">GammaPrior</a>, <a class="el" href="classHalfNormalPrior.html#a79bda9b1b9286c689338f5e6f0feecb6">HalfNormalPrior</a>, <a class="el" href="classLogNormalPrior.html#aa87db89a3b2c646b4a3dc5ebc4ce6beb">LogNormalPrior</a>, <a class="el" href="classNormalPrior.html#a43bc6fd0c6efeda12a9f5e3c111fa2fc">NormalPrior</a>, <a class="el" href="classTruncatedNormalPrior.html#a3027dfabb4ea4c993ecc2cb89847ac28">TruncatedNormalPrior</a>, and <a class="el" href="classUniformPrior.html#ab09e51a9a90393dbb591086f3f215f6d">UniformPrior</a>.</p>
+
+</div>
+</div>
+<a id="a3040982ba6f4d1ba818c045bb8e47bd4" name="a3040982ba6f4d1ba818c045bb8e47bd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3040982ba6f4d1ba818c045bb8e47bd4">&#9670;&#160;</a></span>register_kind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DecayFitPrior::register_kind </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a8c9f4bb64c08b605b323108c81a1c1c2">Factory</a></td>          <td class="paramname"><span class="paramname"><em>factory</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds a kind of prior, or replaces one with the same name. </p>
+<p>After the call <span class="tt"><a class="el" href="#a67a6da5b975931b52348028288f0a6f6">from_json</a></span> builds priors with this "kind". The function is made for C++ code: Python has no object to give as factory. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">kind</td><td>name of the kind; an empty name raises an error </td></tr>
+    <tr><td class="paramname">factory</td><td>function that builds the prior from its JSON state; an empty function raises an error </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

@@ -42,6 +42,12 @@ the micro time, the macro time, and the routing channel numbers.
          if (p / "tttr-data").is_dir()), "."))
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 24-25
 
 Read data of the CLSM image and fill CLSM image with photon information.
@@ -59,6 +65,12 @@ Read data of the CLSM image and fill CLSM image with photon information.
     image = tttrlib.CLSMImage(data, **settings)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 34-35
 
 The CLSM image of this example has 40 frames and 256x256 pixles.
@@ -71,6 +83,17 @@ The CLSM image of this example has 40 frames and 256x256 pixles.
     im = image.intensity.sum(axis=0)
     plt.imshow(im)
     plt.show()
+
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_crop_001.png
+   :alt: plot crop
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_crop_001.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 41-43
@@ -90,6 +113,22 @@ shape of the new CLSM image.
     im = image.intensity.sum(axis=0)
     plt.imshow(im)
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_crop_002.png
+   :alt: plot crop
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_crop_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.394 seconds)
 
 
 .. _sphx_glr_download_auto_examples_flim_plot_crop.py:

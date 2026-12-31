@@ -64,6 +64,12 @@ and ``tiff_metadata(path)`` reports it without decoding any pixels.
     from examples._example_data import get_data_path
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 46-55
 
 Build FLIM images from a TTTR measurement
@@ -101,6 +107,20 @@ pixels. From the filled image we derive two per-pixel images:
     print("mean micro time :", mean_micro_time.shape, mean_micro_time.dtype)
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    intensity stack : (40, 256, 256) uint32
+    intensity sum   : (256, 256) uint32
+    mean micro time : (256, 256) float32
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 76-81
 
 Write the images to TIFF
@@ -121,6 +141,20 @@ stays floating point and the integer intensities stay integer.
 
     for f in sorted(out_dir.glob("*.tif")):
         print(f"{f.name:24s} {os.path.getsize(f):>8d} bytes")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    intensity_stack.tif       1711204 bytes
+    intensity_sum.tif           89848 bytes
+    mean_micro_time.tif        277034 bytes
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 91-95
@@ -148,6 +182,22 @@ the multi-page stack returns a 3-D array. The round-trip is exact.
     print("stack on disk          :",
           (info.n_frames, info.height, info.width),
           tttrlib.tiff_dtype(str(out_dir / "intensity_stack.tif")))
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    stack round-trip exact : True
+    sum   round-trip exact : True
+    tau   round-trip exact : True
+    read-back dtypes       : uint32 uint32 float32
+    stack on disk          : (40, 256, 256) uint32
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 111-118
@@ -184,6 +234,22 @@ anonymous pages, and ImageJ opens it as a hyperstack with a channel slider.
     print("pages on disk    :", tttrlib.tiff_info(str(hyperstack_path)).n_frames)
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    per-channel stack: (40, 2, 256, 256) uint32
+    axes on disk     : TCYX (40, 2, 256, 256) uint32
+    shape preserved  : True
+    round-trip exact : True
+    pages on disk    : 80
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 138-142
 
 Visualise what was exported
@@ -218,6 +284,17 @@ files - the figure below is rendered from the data ``imread`` returned.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_export_flim_tiff_001.png
+   :alt: Intensity (sum of frames) intensity_sum.tif, Intensity stack, frame 0 intensity_stack.tif (40 pages), Mean micro time mean_micro_time.tif
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_export_flim_tiff_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 165-167
 
 That's it: the FLIM intensity and lifetime images are now standard TIFF files
@@ -228,6 +305,23 @@ on disk (``%s``) that open in any viewer - no ImageJ required.
 .. code-block:: Python
 
     print("TIFF files written to:", out_dir)
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    TIFF files written to: /tmp/tttrlib_flim_tiff_t82au_88
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 1.631 seconds)
 
 
 .. _sphx_glr_download_auto_examples_flim_plot_export_flim_tiff.py:

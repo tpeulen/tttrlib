@@ -60,6 +60,12 @@ The whole acquisition comes from tttrlib's photon simulator:
     import tttrlib
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 40-42
 
 Geometry, and the timescales that matter
@@ -163,6 +169,23 @@ Geometry, and the timescales that matter
     print(f"per element (blinking): {blinking_cube.sum(axis=(0, 2, 3)).astype(int)}")
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    pixel dwell        : 0.128
+    mean bright / dark : 0.0167 / 0.0111  (8 on-off cycles per dwell)
+
+    blinking : 5.831e+04 photons
+    static   : 9.45e+04 photons
+    per element (blinking): [ 2318  7149  2341  7235 21932  7191  2203  5929  2009]
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 136-138
 
 Reconstruct
@@ -191,6 +214,19 @@ Reconstruct
     def profile(img):
         band = np.clip(img, 0, None)[N // 2 - 1:N // 2 + 2].mean(axis=0)
         return (band - band.min()) / (band.max() - band.min() + 1e-12)
+
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    peak SOFISM  blinking 5955   static 44.06   ratio 135x
+
 
 
 
@@ -246,6 +282,22 @@ to SOFISM; the static sample is the control.
                  fontsize=13)
     plt.tight_layout()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/ism/images/sphx_glr_plot_sofism_simulation_001.png
+   :alt: SOFISM on a sample simulated with tttrlib's photon simulator, Confocal (channel sum), APR-ISM, SOFISM, Two emitters 200 nm apart, SOFISM of a NON-blinking sample (control, same colour scale: no fluctuations, no signal), SOFI contrast needs independent blinking
+   :srcset: /auto_examples/ism/images/sphx_glr_plot_sofism_simulation_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.736 seconds)
 
 
 .. _sphx_glr_download_auto_examples_ism_plot_sofism_simulation.py:

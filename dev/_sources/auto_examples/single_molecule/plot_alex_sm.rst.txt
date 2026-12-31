@@ -67,6 +67,12 @@ Imports
     import tttrlib
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 45-52
 
 ALEX / detector configuration
@@ -88,6 +94,12 @@ detector = routing channel 1.
     GREEN_WINDOW = (300, 3700)
     RED_WINDOW = (4300, 7700)
     CH_DONOR, CH_ACCEPTOR = 0, 1
+
+
+
+
+
+
 
 
 
@@ -154,6 +166,12 @@ smeared across the window edges to mimic the laser rise/fall.
         d.header.tttr_record_type = SM_RECORD_TYPE
         d.header.set_tag("MeasDesc_GlobalResolution", MACRO_RESOLUTION, TY_FLOAT8)
         d.write(path)
+
+
+
+
+
+
 
 
 
@@ -232,6 +250,12 @@ donor-brighter window "green".
     simulate_alex_sm(sm_path, populations)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 189-191
 
 Load the ``.sm`` file, fold the alternation, and auto-detect the windows
@@ -273,6 +297,24 @@ Load the ``.sm`` file, fold the alternation, and auto-detect the windows
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_alex_sm_001.png
+   :alt: Folded phase with auto-detected windows
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_alex_sm_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Loaded 95948 photons, macro resolution 1.250e-08 s
+    Auto windows: green (381, 3619) true (300, 3700), red (4411, 7509) true (4300, 7700)
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 223-228
 
 Burst search and per-burst ALEX streams
@@ -310,6 +352,19 @@ the auto-detected excitation windows. Photons in the guard bands are dropped.
                   where=(green_tot + i_aa) > 0)
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Photon retention after guard bands: 0.878
+    Found 600 bursts
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 253-257
 
 The E-S ALEX histogram
@@ -336,6 +391,26 @@ doubly-labelled).
     print(f"  low-E  : {E[E < 0.5].mean():.3f} (injected 0.20)")
     print(f"  high-E : {E[E >= 0.5].mean():.3f} (injected 0.80)")
     print(f"  S mean : {S.mean():.3f} (injected 0.55)")
+
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_alex_sm_002.png
+   :alt: ALEX E-S histogram
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_alex_sm_002.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Recovered populations:
+      low-E  : 0.202 (injected 0.20)
+      high-E : 0.796 (injected 0.80)
+      S mean : 0.567 (injected 0.55)
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 274-280
@@ -368,6 +443,29 @@ so it is used here only to demonstrate loading and an intensity trace.
         plt.show()
     else:
         print("\nTTTRLIB_DATA not set or sm/data.sm missing; skipping real file.")
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_alex_sm_003.png
+   :alt: sm/data.sm intensity trace
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_alex_sm_003.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    sm/data.sm: 2060245 photons over 60.0 s, channels [0 1]
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.654 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_alex_sm.py:

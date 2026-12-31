@@ -40,18 +40,18 @@ microtime histograms, and I/O performance benchmarking.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="A file carries more than photons: the clock, the instrument settings, and for some formats any number of named tags. tttrlib.TTTRHeader reads and edits them. Which formats have which entries is on the pages in /file-formats.">
+    <div class="sphx-glr-thumbcontainer" tooltip="To open TTTR files import the tttrlib library.">
 
 .. only:: html
 
-  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_header_thumb.png
+  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_files_thumb.png
     :alt:
 
-  :doc:`/auto_examples/tttr/plot_tttr_header`
+  :doc:`/auto_examples/tttr/plot_tttr_files`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">TTTR-Header</div>
+      <div class="sphx-glr-thumbnail-title">Working with TTTR files</div>
     </div>
 
 
@@ -69,6 +69,23 @@ microtime histograms, and I/O performance benchmarking.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Micro time histograms</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A file carries more than photons: the clock, the instrument settings, and for some formats any number of named tags. tttrlib.TTTRHeader reads and edits them. Which formats have which entries is on the pages in /file-formats.">
+
+.. only:: html
+
+  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_header_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/tttr/plot_tttr_header`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">TTTR-Header</div>
     </div>
 
 
@@ -174,57 +191,6 @@ microtime histograms, and I/O performance benchmarking.
     </div>
 
 
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Rebuild a TTTR in the other record mode.">
-
-.. only:: html
-
-  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_t2_t3_conversion_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/tttr/t2_t3_conversion`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Convert PicoQuant T2 <-> T3 record modes</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="To open TTTR files import the tttrlib library.">
-
-.. only:: html
-
-  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_files_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/tttr/plot_tttr_files`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Working with TTTR files</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="This script demonstrates the delta encoding compression feature for TTTR data, showing how to reduce memory usage for large photon event datasets.">
-
-.. only:: html
-
-  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_compression_example_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/tttr/compression_example`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">TTTR compression examples</div>
-    </div>
-
-
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -236,15 +202,13 @@ microtime histograms, and I/O performance benchmarking.
    :hidden:
 
    /auto_examples/tttr/plot_tttr_transcode
-   /auto_examples/tttr/plot_tttr_header
+   /auto_examples/tttr/plot_tttr_files
    /auto_examples/tttr/plot_tttr_microtime_histogram
+   /auto_examples/tttr/plot_tttr_header
    /auto_examples/tttr/plot_tttr_read_benchmark
    /auto_examples/tttr/plot_tttr_write
    /auto_examples/tttr/plot_pto_bundle_files
    /auto_examples/tttr/plot_tttr_file_conversion
    /auto_examples/tttr/plot_tttr_spcqc
    /auto_examples/tttr/plot_write_read_roundtrip_simulated
-   /auto_examples/tttr/t2_t3_conversion
-   /auto_examples/tttr/plot_tttr_files
-   /auto_examples/tttr/compression_example
 

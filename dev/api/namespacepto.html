@@ -117,9 +117,9 @@ Classes</h2></td></tr>
 <tr class="memitem:StoreOptions" id="r_StoreOptions"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpto_1_1StoreOptions.html">StoreOptions</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How a store is written: which codec, if any, and how hard.  <a href="structpto_1_1StoreOptions.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ColumnInfo" id="r_ColumnInfo"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpto_1_1ColumnInfo.html">ColumnInfo</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What StoreReader::info reports about one column.  <a href="structpto_1_1ColumnInfo.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What <span class="tt">StoreReader::info</span> reports about one column.  <a href="structpto_1_1ColumnInfo.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SegmentInfo" id="r_SegmentInfo"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpto_1_1SegmentInfo.html">SegmentInfo</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One segment of a column's values, as StoreReader::segment reports it.  <a href="structpto_1_1SegmentInfo.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One segment of a column's values, as <span class="tt">StoreReader::segment</span> reports it.  <a href="structpto_1_1SegmentInfo.html#details">More...</a><br /></td></tr>
 <tr class="memitem:StoreWriter" id="r_StoreWriter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpto_1_1StoreWriter.html">StoreWriter</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a store column by column, in memory bounded by one segment per open column.  <a href="classpto_1_1StoreWriter.html#details">More...</a><br /></td></tr>
 <tr class="memitem:StoreReader" id="r_StoreReader"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpto_1_1StoreReader.html">StoreReader</a></td></tr>
@@ -233,7 +233,7 @@ std::vector&lt; <a class="el" href="structpto_1_1DataStoreInfo.html">DataStoreIn
 std::size_t&#160;</td><td class="memItemRight" valign="bottom"><b>live_data_store_bytes</b> ()</td></tr>
 <tr class="memdesc:a2e5e9bedea2dd18d8077c25a64a28559"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total bytes held by every live store. <br /></td></tr>
 <tr class="memitem:a6ecbea89d58a1aeab694afd17a241784" id="r_a6ecbea89d58a1aeab694afd17a241784"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ecbea89d58a1aeab694afd17a241784">simd_tier</a> ()</td></tr>
-<tr class="memdesc:a6ecbea89d58a1aeab694afd17a241784"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SIMD instruction set the expression engine evaluates with.  <br /></td></tr>
+<tr class="memdesc:a6ecbea89d58a1aeab694afd17a241784"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SIMD instruction set that expressions and range selectors run in.  <br /></td></tr>
 <tr class="memitem:abc64592d1dc5818e14081c9e5f60b384" id="r_abc64592d1dc5818e14081c9e5f60b384"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc64592d1dc5818e14081c9e5f60b384">set_simd_tier</a> (const char *name)</td></tr>
 <tr class="memdesc:abc64592d1dc5818e14081c9e5f60b384"><td class="mdescLeft">&#160;</td><td class="mdescRight">Choose the tier by name.  <br /></td></tr>
 <tr class="memitem:ad8e306068f60ec3ebda810dfcde3dc16" id="r_ad8e306068f60ec3ebda810dfcde3dc16"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8e306068f60ec3ebda810dfcde3dc16">register_codec</a> (const <a class="el" href="structpto_1_1Codec.html">Codec</a> &amp;codec)</td></tr>
@@ -336,8 +336,8 @@ File links</h2></td></tr>
 <li><span class="tt">pto.link.mtime</span> (Int): its modification time, seconds since 1970, when known;</li>
 <li><span class="tt">pto.link.uri</span> (Text, optional): where the file came from &ndash; a URI the link falls back to when the local file is gone.</li>
 </ul>
-<p><b>Remote targets.</b> <span class="tt">pto.link.path</span> may itself be a URI (<span class="tt">scheme://...</span>, e.g. <span class="tt">mmfdb://artifact/42</span>). ptolib does not fetch anything: an application registers a resolver per scheme (<a class="el" href="#aa446c217f8a47a686061fa43751dfda8">register_link_resolver</a>) that fetches the object into its own cache and returns the local path; ptolib then checks the recorded size (and SHA-256 when verifying) exactly as for a file. Credentials belong to the resolver, never to the container or the URI. An unregistered scheme or a failing resolver is an error naming the URI.</p>
-<p><a class="el" href="classpto_1_1File.html#a669a688a736fb27e4f0c19fc96b0e93b">File::pack</a> replaces a link by the target's bytes and keeps the record under <span class="tt">pto.packed.*</span> (same four names), so <a class="el" href="classpto_1_1File.html#ac8c191e434378adc466d150fcce9982a">File::unpack</a> can write the file back out and restore the link. </p>
+<p><b>Remote targets.</b> <span class="tt">pto.link.path</span> may itself be a URI (<span class="tt">scheme://...</span>, e.g. <span class="tt">mmfdb://artifact/42</span>). ptolib does not fetch anything: an application registers a resolver per scheme (<span class="tt"><a class="el" href="#aa446c217f8a47a686061fa43751dfda8" title="Register (or replace) the resolver for scheme (case-insensitive). Process-wide.">register_link_resolver</a></span>) that fetches the object into its own cache and returns the local path; ptolib then checks the recorded size (and SHA-256 when verifying) exactly as for a file. Credentials belong to the resolver, never to the container or the URI. An unregistered scheme or a failing resolver is an error naming the URI.</p>
+<p><span class="tt"><a class="el" href="classpto_1_1File.html#a669a688a736fb27e4f0c19fc96b0e93b" title="Replace a link by its target&#39;s bytes, streamed into the container.">File::pack</a></span> replaces a link by the target's bytes and keeps the record under <span class="tt">pto.packed.*</span> (same four names), so <span class="tt"><a class="el" href="classpto_1_1File.html#ac8c191e434378adc466d150fcce9982a" title="Write a packed object&#39;s bytes back out and make it a link again.">File::unpack</a></span> can write the file back out and restore the link. </p>
 </td></tr>
 <tr class="memitem:a556b1a8fc8efd6dddb5d299a3ae43cb0" id="r_a556b1a8fc8efd6dddb5d299a3ae43cb0"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a556b1a8fc8efd6dddb5d299a3ae43cb0">LinkStatus</a> { <a class="el" href="#a556b1a8fc8efd6dddb5d299a3ae43cb0aa60852f204ed8028c1c58808b746d115">Ok</a> = 0
 , <a class="el" href="#a556b1a8fc8efd6dddb5d299a3ae43cb0a2aee0be2678ee90fd327cc186826438e">Missing</a> = 1
@@ -858,7 +858,7 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>sha256_hex</b>
         </tr>
       </table>
 </div><div class="memdoc">
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a9097cb8be71b5e2027929692ba25ffbd" title="Add a DataStore as an object, encoded as dstore.">pto_add_store</a>, written with StoreOptions: the object stays encoded <span class="tt">dstore</span>, and the compression is inside it, per column, so the directory and every partial read still work. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a9097cb8be71b5e2027929692ba25ffbd" title="Add a DataStore as an object, encoded as dstore.">pto_add_store</a>, written with <span class="tt"><a class="el" href="structpto_1_1StoreOptions.html" title="How a store is written: which codec, if any, and how hard.">StoreOptions</a></span>: the object stays encoded <span class="tt">dstore</span>, and the compression is inside it, per column, so the directory and every partial read still work. </dd></dl>
 
 </div>
 </div>
@@ -934,7 +934,7 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>sha256_hex</b>
 
 <p>Bundle files and directories into an open container, one object each. </p>
 <p>The way a measurement scattered over a directory becomes one file: the instrument file, its settings sidecar, the analysis that produced the burst table, the protocol PDF and the note somebody left. Each keeps its name, so <a class="el" href="classpto_1_1File.html#abd326ba84bb22ef9d94b27dc5bc79988">File::disassemble</a> puts the directory back as it was.</p>
-<dl class="section user"><dt>What it does that a loop over \ref File::attach does not</dt><dd><ul>
+<dl class="section user"><dt>What it does that a loop over File::attach does not</dt><dd><ul>
 <li><b>A directory means everything under it</b>, recursively, with each object named by its path relative to that directory &ndash; <span class="tt">raw/m001.ptu</span>, not <span class="tt">m001.ptu</span> &ndash; so two files of the same name in different folders stay two files. Entries are visited in sorted order, so the same directory bundles to the same object order twice running.</li>
 <li><b>A <span class="tt">.set</span> is tied to the <span class="tt">.spc</span> it belongs to</b> with kPtoSidecarTag, which is what makes the pair readable afterwards: a Becker &amp; Hickl reader handed the <span class="tt">.spc</span> alone silently reads half a header.</li>
 </ul>
@@ -1181,7 +1181,7 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>sha256_hex</b>
         </tr>
       </table>
 </div><div class="memdoc">
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="#afbdcb8494907040be300a0f785617de0" title="Replace a dstore object&#39;s payload from a store, in place where it fits.">pto_update_store</a>, with <a class="el" href="structpto_1_1StoreOptions.html">StoreOptions</a>. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#afbdcb8494907040be300a0f785617de0" title="Replace a dstore object&#39;s payload from a store, in place where it fits.">pto_update_store</a>, with <span class="tt"><a class="el" href="structpto_1_1StoreOptions.html" title="How a store is written: which codec, if any, and how hard.">StoreOptions</a></span>. </dd></dl>
 
 </div>
 </div>
@@ -1511,7 +1511,7 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>sha256_hex</b>
 </div><div class="memdoc">
 
 <p>Resolve a member path inside an open container. </p>
-<p>An object whose name is the whole member path wins (the newest, as <a class="el" href="classpto_1_1File.html#a57a2cb6372d8d292bf3ec16345dfb7da">File::find</a>); otherwise the shortest leading <span class="tt">/</span>-prefix of the member path that names an object, with the remainder in AddressTarget::rest &ndash; the same shortest-prefix rule as <a class="el" href="#aada8f5662151dcff06da78d1b7c50eda">split_address</a>, one level down.</p>
+<p>An object whose name is the whole member path wins (the newest, as <a class="el" href="classpto_1_1File.html#a57a2cb6372d8d292bf3ec16345dfb7da">File::find</a>); otherwise the shortest leading <span class="tt">/</span>-prefix of the member path that names an object, with the remainder in <span class="tt">AddressTarget::rest</span> &ndash; the same shortest-prefix rule as <a class="el" href="#aada8f5662151dcff06da78d1b7c50eda">split_address</a>, one level down.</p>
 <dl class="section return"><dt>Returns</dt><dd>false, with <span class="tt">why</span> filled when given, if no prefix names an object. </dd></dl>
 
 </div>
@@ -1532,7 +1532,7 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>sha256_hex</b>
 </div><div class="memdoc">
 
 <p>Choose the tier by name. </p>
-<p>For tests, which check every tier against the scalar one, and for benchmarks. Returns false, changing nothing, for a name that is not one of the four or a tier this CPU cannot run. Not for use while another thread is evaluating: the choice is read at the start of each evaluation. </p>
+<p>For tests, which check every tier against the scalar one, and for benchmarks. Returns false, changing nothing, for a name that is not one of these or a tier this CPU cannot run. Not for use while another thread is evaluating: the choice is read at the start of each evaluation. </p>
 
 </div>
 </div>
@@ -1551,8 +1551,9 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>sha256_hex</b>
       </table>
 </div><div class="memdoc">
 
-<p>The SIMD instruction set the expression engine evaluates with. </p>
-<p><span class="tt">"avx2"</span>, <span class="tt">"sse2"</span>, <span class="tt">"neon"</span> or <span class="tt">"scalar"</span>. Chosen once, at the first evaluation, from what the CPU reports: the header is compiled for the baseline of its architecture and carries the wider tiers beside it, so one binary runs everywhere and still uses AVX2 where it exists. Every tier produces the same bits, so this is a statement about speed and never about which rows a gate selects. </p>
+<p>The SIMD instruction set that expressions and range selectors run in. </p>
+<p><span class="tt">"avx512"</span>, <span class="tt">"avx2"</span>, <span class="tt">"avx"</span>, <span class="tt">"sse2"</span>, <span class="tt">"neon"</span> or <span class="tt">"scalar"</span>. Chosen once, at the first evaluation, from what the CPU and the operating system report: the library is compiled for the baseline of its architecture and carries the wider tiers beside it, so one binary runs everywhere and still uses AVX-512 where it exists. Every tier produces the same bits, so this is a statement about speed and never about which rows a gate selects.</p>
+<p>The wider tiers need GCC or Clang. MSVC cannot compile a function for another instruction set than its file, so a build with it runs in <span class="tt">"sse2"</span>, or in what <span class="tt">/arch</span> names for the whole library. macOS stops at <span class="tt">"avx2"</span>. </p>
 
 </div>
 </div>
@@ -1853,7 +1854,7 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>sha256_hex</b>
         </tr>
       </table>
 </div><div class="memdoc">
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a39e28347620dfda2dbe43abd9d39cbd5" title="Write a store, and everything under it, to filename.">write_store</a>, with the codec and transforms <a class="el" href="structpto_1_1StoreOptions.html">StoreOptions</a> names. False, with the reason on stderr, if the codec is not registered. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a39e28347620dfda2dbe43abd9d39cbd5" title="Write a store, and everything under it, to filename.">write_store</a>, with the codec and transforms <span class="tt"><a class="el" href="structpto_1_1StoreOptions.html" title="How a store is written: which codec, if any, and how hard.">StoreOptions</a></span> names. False, with the reason on stderr, if the codec is not registered. </dd></dl>
 
 </div>
 </div>
@@ -1906,7 +1907,7 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>sha256_hex</b>
         </tr>
       </table>
 </div><div class="memdoc">
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="#af1b93cbca178f2ff228ae5be7b31146d" title="Write a store into an already-open file, at its current position.">write_store_at</a>, with <a class="el" href="structpto_1_1StoreOptions.html">StoreOptions</a>. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#af1b93cbca178f2ff228ae5be7b31146d" title="Write a store into an already-open file, at its current position.">write_store_at</a>, with <span class="tt"><a class="el" href="structpto_1_1StoreOptions.html" title="How a store is written: which codec, if any, and how hard.">StoreOptions</a></span>. </dd></dl>
 
 </div>
 </div>

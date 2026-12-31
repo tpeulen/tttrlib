@@ -36,6 +36,32 @@ The input parameter vector is:
 
 .. GENERATED FROM PYTHON SOURCE LINES 18-82
 
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_fit25_001.png
+   :alt: plot fit25
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_fit25_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    fit25 lifetime selection
+    ========================
+    candidates: [0.5 1.  2.  4. ]
+    selected tau: 2.0 ns
+    twoIstar: 0.823
+    winning candidate: index 2
+
+
+
+
+
+
+|
+
 .. code-block:: Python
 
 
@@ -102,6 +128,11 @@ The input parameter vector is:
     # answer — and the registry reports it directly.
     named = tttrlib.results_as_dict('fit25', list(outcome.results))
     print(f"winning candidate: index {named['selected_index']}")
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.101 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_fit25.py:

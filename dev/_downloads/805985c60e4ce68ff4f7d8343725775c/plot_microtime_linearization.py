@@ -12,6 +12,7 @@ The linearization can be applied in two ways:
 Based on the Seidel Software taclin algorithm (version 2008-01-28).
 """
 
+import matplotlib.pyplot as plt
 import numpy as np
 import tttrlib
 
@@ -124,6 +125,24 @@ else:
 # Get microtime histogram after linearization
 hist_after, bins_after = tttr.get_microtime_histogram()
 print(f"Microtime histogram after linearization: {len(hist_after)} bins")
+
+# The table moves photons by up to 6.5 channels at the upper end. Channel 8 is also shifted by 5.
+corrected = tttr.micro_times
+fig, (ax_table, ax_moved) = plt.subplots(1, 2, figsize=(10, 3.8))
+ax_table.plot(lt_ch0 - np.arange(256))
+ax_table.set_xlabel("micro time channel")
+ax_table.set_ylabel("correction in the table (channels)")
+for ch in (0, 8):
+    of_channel = routing_channels == ch
+    # photons that are moved beyond channel 255 continue at channel 0
+    moved = (corrected[of_channel].astype(int) - micro_times[of_channel].astype(int)) % 256
+    ax_moved.plot(micro_times[of_channel], moved,
+                  ".", ms=3, label=f"routing channel {ch}")
+ax_moved.set_xlabel("micro time channel")
+ax_moved.set_ylabel("applied correction (channels)")
+ax_moved.legend()
+fig.tight_layout()
+plt.show()
 
 # %%
 # Example 2: Linearization with Environment Variable Seed

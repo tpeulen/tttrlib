@@ -21,16 +21,50 @@
 Minimal Microtime Range Selection Example
 =========================================
 
-This example demonstrates microtime range selection for burst analysis without plotting.
+Select photons by their micro time and search for bursts among them.
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-69
+.. GENERATED FROM PYTHON SOURCE LINES 7-80
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_microtime_selection_minimal_001.png
+   :alt: plot microtime selection minimal
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_microtime_selection_minimal_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Total events: 183657
+    Microtime range: 461 - 3663
+
+    Selected microtime ranges:
+      Range 1: 0 - 1000 channels
+      Range 2: 2000 - 3000 channels
+      Range 3: 3500 - 4095 channels
+
+    Selected 123383 photons (67.18% of total)
+    Filtered data contains 123383 events
+
+    Bursts in the selected photons: 223
+
+
+
+
+
+
+|
 
 .. code-block:: Python
 
     import sys
     from pathlib import Path
-    import tttrlib
+
+    import matplotlib.pyplot as plt
     import numpy as np
+    import tttrlib
 
     def select_photons_by_microtime(tttr_data, ranges):
         """Select photons that fall within specified microtime ranges."""
@@ -86,9 +120,23 @@ This example demonstrates microtime range selection for burst analysis without p
 
     # Perform burst search
     bursts = burst_filter.find_bursts()
-    print(f"\nBurst search completed on filtered data")
+    print(f"\nBursts in the selected photons: {len(bursts)}")
 
-    print("\nMicrotime selection example completed successfully!")
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    bins = np.arange(0, 4097, 16)
+    ax.hist(micro_times, bins=bins, color="0.8", label="all photons")
+    ax.hist(filtered_data.micro_times, bins=bins, color="tab:blue", label="selected")
+    ax.set_yscale("log")
+    ax.set_xlabel("micro time channel")
+    ax.set_ylabel("photons")
+    ax.legend()
+    fig.tight_layout()
+    plt.show()
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 1.043 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_microtime_selection_minimal.py:

@@ -80,11 +80,11 @@ Classes
    :widths: 30 70
 
    * - :ref:`CorrelationCurveSettings <api-CorrelationCurveSettings>`
-     - C++ includes: CorrelatorCurve.h
+     - The lag axis of a correlation curve: how many lag times it has, how they ...
    * - :ref:`Correlator <api-Correlator>`
-     - C++ includes: Correlator.h
+     - Computes the correlation curve of two photon streams (FCS): the auto- ...
    * - :ref:`CorrelatorCurve <api-CorrelatorCurve>`
-     - C++ includes: CorrelatorCurve.h
+     - A correlation curve: the lag times, the correlation as counted and the ...
    * - :ref:`CorrelatorPhotonStream <api-CorrelatorPhotonStream>`
      - ``CorrelatorPhotonStream`` class gathers event times and weights.
    * - :ref:`FfcsFilter <api-FfcsFilter>`
@@ -95,21 +95,21 @@ Classes
 CorrelationCurveSettings
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-C++ includes: CorrelatorCurve.h
+The lag axis of a correlation curve: how many lag times it has, how they are spaced and how long one clock tick is.
 
 .. list-table::
    :widths: 30 70
 
    * - ``correlation_method``
-     -
+     - Name of the correlation method that the lag times are made for. "felekyan" has lag times of its own; every other name, and the empty string, gives the multi-tau lag times. ``Correlator::set_correlation_method`` writes it. Default: empty string.
    * - ``get_ncorr``\ ()
-     - CorrelationCurveSettings::get_ncorr The number of points in a correlation curve.
+     - The number of points in a correlation curve.
    * - ``macro_time_duration``
-     - Time calibration the duration of a single macro time unit.
+     - Duration of one clock tick of the lag axis (seconds). ``CorrelatorCurve::get_x_axis`` multiplies the lag times by it. A ``Correlator`` sets it from the macro time resolution of its ``TTTR`` data, divided by the number of micro time channels when the micro times are used. Default: 1.0, the lag times are then in clock ticks.
    * - ``n_bins``
-     - The number of bins (correlation channels) per cascade.
+     - Number of lag times in one cascade. Default: 17.
    * - ``n_casc``
-     - The number of cascades that coarsen the data.
+     - Number of cascades. From one cascade to the next the spacing of the lag times doubles (with the method "felekyan" the first two cascades have the same spacing). Default: 25.
 
 `C++ page of CorrelationCurveSettings <../api/structCorrelationCurveSettings.html>`__
 
@@ -118,7 +118,7 @@ C++ includes: CorrelatorCurve.h
 Correlator
 ~~~~~~~~~~
 
-C++ includes: Correlator.h
+Computes the correlation curve of two photon streams (FCS): the auto-correlation of one stream or the cross-correlation of two.
 
 .. list-table::
    :widths: 30 70
@@ -126,31 +126,31 @@ C++ includes: Correlator.h
    * - ``correlation``
      -
    * - ``correlation_method_names``\ ()
-     - Registered method names, sorted: the built-in table plus every kernel a drop-in plugin contributed (``tttrlib_correlation_method_v1``).
+     - Registered method names, sorted: the built-in table plus every kernel a drop-in plugin contributed (\`tttrlib_correlation_method_v1\`).
    * - ``correlation_methods``\ ()
      - The registered methods by name (built-ins installed on first use).
    * - ``curve``
      -
    * - ``dt``\ ()
-     - Correlator::dt Computes the the time difference in macro time units the first and the last event.
+     - Compute the time difference in macro time units between the first and the last event.
    * - ``get_corr``\ ()
-     - Correlator::get_corr Get the (unnormalized) correlation.
+     - Get the (unnormalized) correlation.
    * - ``get_corr_normalized``\ ()
-     - Correlator::get_corr_normalized Get the normalized correlation.
+     - Get the normalized correlation.
    * - ``get_curve``\ ()
-     - Correlator::get_curve get correlation
+     - Get the correlation curve.
    * - ``get_macrotimes``\ ()
-     - Correlator::get_macrotimes get event times of first and second correlation channel
+     - Get event times of the first and second correlation channel.
    * - ``get_tttr``\ ()
-     - Correlator::get_tttr
+     - Gives the two TTTR objects that are correlated (in Python also \`correlator.tttr\`).
    * - ``get_weights``\ ()
-     - Correlator::get_weights Returns ------- weights in first and second correlation channel
+     - Get weights used for correlation.
    * - ``get_x_axis``\ ()
-     - Correlator::get_x_axis Get correlation bins (axis)
+     - Get correlation bins (axis).
    * - ``has_correlation_method``\ ()
-     - Whether ``name`` is a built-in or plugin method.
+     - Whether \`name\` is a built-in or plugin method.
    * - ``joined_correlation_method_names``\ ()
-     -
+     - Gives the names of all correlation methods as one text.
    * - ``method``
      -
    * - ``n_bins``
@@ -162,21 +162,23 @@ C++ includes: Correlator.h
    * - ``p2``
      -
    * - ``register_correlation_method``\ ()
-     - Add or replace a method. Not thread-safe against concurrent ``run()``.
+     - Add or replace a method. Not thread-safe against concurrent \`run()\`.
    * - ``run``\ ()
-     - Correlator::run compute the correlation
+     - compute the correlation
    * - ``set_events``\ ()
-     - Correlator::set_events Parameters ---------- \* \`time\` : events of the first correlation channel \* \`n_t1\` : The number of time events in the first channel \* \`w1\` : A vector of weights for the time events of the first channel \* \`n_weights_ch1\` : The number of weights of the first channel \* \`t2\` : A vector of the time events of the second channel \* \`n_t2\` : The number of time events in the second channel \* \`w2\` : A vector of weights for the time events of the second channel \* \`n_weights_ch2\` : The number of weights of the second channel
+     - Set time events and weights for the first and second correlation channels.
    * - ``set_filter``\ ()
-     - Correlator::set_filter Updates the weights. Non-zero weights are assigned a filter value that is defined by a filter map and the micro time of the event.
+     - Update weights based on a filter map and event information.
    * - ``set_macrotimes``\ ()
-     - Correlator::set_macrotimes Parameters ---------- \* \`t1\` : time events in the the first correlation channel \* \`n_t1\` : The number of time events in the first channel \* \`t1\` : time events in the the second correlation channel \* \`n_t2\` : The number of time events in the second channel
+     - Add macrotimes information to the event stream.
    * - ``set_microtimes``\ ()
-     - Correlator::set_microtimes Add microtime information to event stream.
+     - Add microtime information to the event stream.
    * - ``set_tttr``\ ()
-     - Correlator::set_tttr Sets the time and the weights using TTTR objects.
+     - Sets the time and the weights using TTTR objects.
    * - ``set_weights``\ ()
-     - Correlator::set_weights Set weights used for correlation.
+     - Set weights used for correlation.
+   * - ``set_x_axis``\ ()
+     - Use lags of your own.
    * - ``species_matrix_correlation``\ ()
      - Correlate a whole species weight matrix in ONE pass over the photon stream (the batched form of filtered FCS).
    * - ``times``
@@ -199,27 +201,25 @@ C++ includes: Correlator.h
 CorrelatorCurve
 ~~~~~~~~~~~~~~~
 
-C++ includes: CorrelatorCurve.h
+A correlation curve: the lag times, the correlation as counted and the normalized correlation.
 
 .. list-table::
    :widths: 30 70
 
    * - ``get_corr``\ ()
-     - CorrelatorCurve::get_corr
+     - Get the non-normalized correlation values.
    * - ``get_corr_normalized``\ ()
-     - CorrelatorCurve::get_corr_normalized
+     - Get the normalized correlation values.
    * - ``get_x_axis``\ ()
-     - CorrelatorCurve::get_x_axis Get the x-axis of the correlation.
+     - Get the x-axis of the correlation.
    * - ``n_bins``
      -
    * - ``n_casc``
      -
-   * - ``set_x_axis``\ ()
-     - CorrelatorCurve::set_x_axis Set the x-axis to arbitray bin values.
    * - ``settings``
      - Stores the settings of the correlation curve, i.e., the number of correlation bins.
    * - ``size``\ ()
-     - CorrelatorCurve::size
+     - Get the size of the correlation curve.
    * - ``x``
      -
    * - ``y``
@@ -238,37 +238,37 @@ CorrelatorPhotonStream
    :widths: 30 70
 
    * - ``clear``\ ()
-     - CorrelatorPhotonStream::clear
+     - Clear the CorrelatorPhotonStream.
    * - ``coarsen``\ ()
-     - CorrelatorPhotonStream::coarsen Coarsens the time events
+     - Coarsen the time events.
    * - ``dt``\ ()
-     - CorrelatorPhotonStream::dt
+     - Compute the time difference in macro time units between the first and last event.
    * - ``empty``\ ()
-     - CorrelatorPhotonStream::empty
+     - Check if the CorrelatorPhotonStream is empty.
    * - ``get_time_axis_calibration``\ ()
-     - CorrelatorPhotonStream::get_time_axis_calibration Returns ------- The calibration of the time axis in seconds. The time axis calibration is the duration of a sync signal (macro time clock).
+     - Get the calibration of the time axis.
    * - ``get_tttr``\ ()
-     - CorrelatorPhotonStream::get_tttr
+     - Get the TTTR object associated with the CorrelatorPhotonStream.
    * - ``make_fine``\ ()
-     - CorrelatorPhotonStream::make_fine
+     - Make time events fine by adding micro time to macro time.
    * - ``make_fine_times``\ ()
-     - CorrelatorPhotonStream::make_fine_times Changes the time events by adding the micro time to the macro time
+     - Make time events fine by adding micro time to macro time.
    * - ``mean_count_rate``\ ()
-     - CorrelatorPhotonStream::mean_count_rate
+     - Compute the mean count rate in the correlation stream.
    * - ``resize``\ ()
-     - CorrelatorPhotonStream::resize Parameters ---------- \* \`n\` : \* \`x\` : initial value of the weights
+     - Resize the CorrelatorPhotonStream.
    * - ``set_events``\ ()
-     - CorrelatorPhotonStream::set_events
+     - Set time events and weights.
    * - ``set_time_axis_calibration``\ ()
-     - CorrelatorPhotonStream::set_time_axis_calibration Set time axis calibration. The time axis calibration if the duration of between two sync signals (macro time clock)
+     - Set the time axis calibration.
    * - ``set_tttr``\ ()
-     - CorrelatorPhotonStream::set_tttr
+     - Set the TTTR object for the CorrelatorPhotonStream.
    * - ``set_weights``\ ()
-     - CorrelatorPhotonStream::set_weights
+     - Set weights using a filter for time events.
    * - ``size``\ ()
-     - CorrelatorPhotonStream::size
+     - Get the size of the CorrelatorPhotonStream.
    * - ``sum_of_weights``\ ()
-     - CorrelatorPhotonStream::sum_of_weights
+     - Compute the sum of weights in the correlation stream.
    * - ``times``
      - The array containing the time points of the first correlation channel.
    * - ``weights``
@@ -293,19 +293,19 @@ Species filters of filtered FCS.
    * - ``channels``
      -
    * - ``from_dict``\ ()
-     -
+     - Make an FfcsFilter from a dict as ``to_dict`` gives it.
    * - ``from_legacy_jef``\ ()
      - Read a SoftCorr/FLF ``.jef`` filter file (big-endian).
    * - ``identity_check``\ ()
      - ``F @ P`` over all channels (identity for consistent filters and patterns); None without patterns.
    * - ``load``\ ()
-     -
+     - Read an FfcsFilter from a JSON file written by ``save``.
    * - ``n_species``
      -
    * - ``save``\ ()
-     -
+     - Write the filters to a JSON file; ``load`` reads it back.
    * - ``to_dict``\ ()
-     -
+     - Give the filters as a dict of plain Python values, ready for JSON.
    * - ``weights``\ ()
      - Per-photon weights, array ``(n_species, n_photons)``. Photons of a channel without filter, or beyond its last bin, get weight 0.
 

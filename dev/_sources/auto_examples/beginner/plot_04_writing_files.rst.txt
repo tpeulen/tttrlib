@@ -31,7 +31,36 @@ This example demonstrates three common write operations:
 The example uses the real demo data bundle; set ``TTTRLIB_DATA`` as described
 in ``test/test_settings.py`` before building the documentation.
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-88
+.. GENERATED FROM PYTHON SOURCE LINES 15-105
+
+
+
+.. image-sg:: /auto_examples/beginner/images/sphx_glr_plot_04_writing_files_001.png
+   :alt: plot 04 writing files
+   :srcset: /auto_examples/beginner/images/sphx_glr_plot_04_writing_files_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Loading PTU demo data …
+    Total PTU events: 3,506,476
+    Wrote first 100 events to /tmp/tttrlib_examples/output_subset.ptu
+    Loading SPC-130 demo data …
+    Total SPC events: 183,657
+    Wrote full SPC dataset copy to /tmp/tttrlib_examples/output_spc_copy.spc
+    Borrowing PTU header for conversion …
+    Converted SPC data to PTU container at /tmp/tttrlib_examples/output_spc_as_ptu.ptu
+    Converted file payload: 183,657 photons, 183,657 micro times, 183,657 routing channels
+
+
+
+
+
+
+|
 
 .. code-block:: Python
 
@@ -40,6 +69,9 @@ in ``test/test_settings.py`` before building the documentation.
 
     import sys
     from pathlib import Path
+
+    import matplotlib.pyplot as plt
+    import numpy as np
     import tttrlib
     # Make the `examples` package importable when this script is run directly,
     # from any working directory.
@@ -108,6 +140,25 @@ in ``test/test_settings.py`` before building the documentation.
         f" {len(converted.micro_times):,} micro times,"
         f" {len(converted.routing_channels):,} routing channels",
     )
+
+    # ---------------------------------------------------------------------------
+    # The photons are the same in both files: the decays lie on top of each other.
+    # ---------------------------------------------------------------------------
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    for tttr, style, label in ((tttr_spc, dict(lw=3, color="0.75"), "original, SPC-130"),
+                               (converted, dict(lw=0.9, color="tab:blue"), "converted, PTU")):
+        decay = np.bincount(tttr.micro_times // 16)
+        ax.semilogy(np.arange(decay.size) * 16, np.maximum(decay, 0.5), label=label, **style)
+    ax.set_xlabel("micro time channel")
+    ax.set_ylabel("photons")
+    ax.legend()
+    fig.tight_layout()
+    plt.show()
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.225 seconds)
 
 
 .. _sphx_glr_download_auto_examples_beginner_plot_04_writing_files.py:

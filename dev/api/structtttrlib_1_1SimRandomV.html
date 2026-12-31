@@ -101,8 +101,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a95127889df8dc9689315f4d64f12483e" id="r_a95127889df8dc9689315f4d64f12483e"><td class="memItemLeft" align="right" valign="top"><a id="a95127889df8dc9689315f4d64f12483e" name="a95127889df8dc9689315f4d64f12483e"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>seed_lane</b> (int k, uint32_t key)</td></tr>
 <tr class="memdesc:a95127889df8dc9689315f4d64f12483e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seed lane <span class="tt">k</span> with SplitMix32, so nearby keys decorrelate. <br /></td></tr>
-<tr class="memitem:aba7fd208cc433395def6f9ab5ac260c8" id="r_aba7fd208cc433395def6f9ab5ac260c8"><td class="memItemLeft" align="right" valign="top"><a id="aba7fd208cc433395def6f9ab5ac260c8" name="aba7fd208cc433395def6f9ab5ac260c8"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>seed</b> (uint32_t base)</td></tr>
+<tr class="memitem:aba7fd208cc433395def6f9ab5ac260c8" id="r_aba7fd208cc433395def6f9ab5ac260c8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba7fd208cc433395def6f9ab5ac260c8">seed</a> (uint32_t base)</td></tr>
+<tr class="memdesc:aba7fd208cc433395def6f9ab5ac260c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seeds all lanes from one number: lane k gets the key base + k x 0x85EBCA6B (see seed_lane).  <br /></td></tr>
 <tr class="memitem:a06fa371df7e5b8962d5e4d4ea947b236" id="r_a06fa371df7e5b8962d5e4d4ea947b236"><td class="memItemLeft" align="right" valign="top"><a id="a06fa371df7e5b8962d5e4d4ea947b236" name="a06fa371df7e5b8962d5e4d4ea947b236"></a>
 <a class="el" href="structtttrlib_1_1simd_1_1u32v.html">simd::u32v</a>&#160;</td><td class="memItemRight" valign="bottom"><b>next</b> ()</td></tr>
 <tr class="memdesc:a06fa371df7e5b8962d5e4d4ea947b236"><td class="mdescLeft">&#160;</td><td class="mdescRight">One xoshiro128+ step across all lanes. <br /></td></tr>
@@ -132,7 +132,41 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_spare_</b> = fals
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><span class="tt"><a class="el" href="namespacetttrlib.html#a2afeb81ce76820fd740a5280ea37feb7" title="Lanes advanced together by SimRandomV; 8 with AVX2, otherwise 4.">kSimdLanes</a></span> independent xoshiro128+ generators advanced together. </p>
 <p>Lane <span class="tt">k</span> is its own generator with its own state, so lanes may be seeded from whatever key the caller uses (per molecule, per window) exactly as the scalar engine does. What differs from the scalar path is only the normal <em>transform</em>, not the notion of a per-molecule stream. </p>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="aba7fd208cc433395def6f9ab5ac260c8" name="aba7fd208cc433395def6f9ab5ac260c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba7fd208cc433395def6f9ab5ac260c8">&#9670;&#160;</a></span>seed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::SimRandomV::seed </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>base</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Seeds all lanes from one number: lane k gets the key base + k x 0x85EBCA6B (see seed_lane). </p>
+<p>Call it before the first <a class="el" href="#a45d8556d8571332d8f45f8163a68dea7" title="kSimdLanes normals, for bindings and tests.">draw()</a>: a generator that was never seeded does not give random numbers. The same base gives the same numbers, whatever was drawn before: <a class="el" href="#a45d8556d8571332d8f45f8163a68dea7" title="kSimdLanes normals, for bindings and tests.">draw()</a> computes two sets of normals and keeps the second for its next call, and <a class="el" href="#aba7fd208cc433395def6f9ab5ac260c8" title="Seeds all lanes from one number: lane k gets the key base + k x 0x85EBCA6B (see seed_lane).">seed()</a> drops a set that is kept. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">base</td><td>the seed, 0 to 2^32 - 1 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li>/home/runner/work/tttrlib/tttrlib/modules/simulation/include/<a class="el" href="SimSimd_8h_source.html">SimSimd.h</a></li>
 </ul>
 </div><!-- contents -->

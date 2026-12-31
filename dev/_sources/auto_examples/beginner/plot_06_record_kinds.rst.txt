@@ -54,6 +54,12 @@ and on a TTTR with settings of your own (``CLSMImage.classify_records``).
     from examples._example_data import get_data_path
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 34-36
 
 Load the scan --------------------------------------------------------------
@@ -65,6 +71,12 @@ The .set file beside the .spc tells tttrlib that the pixel clock was on.
 
     filename = get_data_path("imaging/bh/spcm/FocalCheck_A1_20x_8xzoom_750nm_m1.spc")
     tttr = tttrlib.TTTR(str(filename))
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 40-43
@@ -90,6 +102,18 @@ settings from the header, and get_record_kinds applies them to every record.
     }
     counts = {names[code]: int(np.count_nonzero(kinds == code)) for code in names}
     print(counts)
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    {'photon': 1389556, 'pixel': 7674529, 'line start': 10261, 'line stop': 0, 'frame': 21, 'other marker': 0}
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 58-60
@@ -122,6 +146,22 @@ Every record between the first two line-start markers, at its macro time.
     ax_bar.set_title("Records of each kind in the file")
     fig.tight_layout()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/beginner/images/sphx_glr_plot_06_record_kinds_001.png
+   :alt: One scan line: photons between the pixel clock ticks, Records of each kind in the file
+   :srcset: /auto_examples/beginner/images/sphx_glr_plot_06_record_kinds_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.890 seconds)
 
 
 .. _sphx_glr_download_auto_examples_beginner_plot_06_record_kinds.py:

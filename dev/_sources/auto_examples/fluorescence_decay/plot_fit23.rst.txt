@@ -83,6 +83,12 @@ defined in the glossary (:term:`Anisotropy`).
     import tttrlib
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 65-68
 
 First, we define our instrument response function (IRF) and the data array. Both,
@@ -105,6 +111,12 @@ of the parallel and perpendicular detection channels.
          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 2, 2, 2, 2, 3, 0, 1, 0,
          1, 1, 1, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
     )
+
+
+
+
+
+
 
 
 
@@ -132,6 +144,12 @@ of scattered light).
         convolution_stop=31)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 100-103
 
 The setup and the IRF build the model once; it is immutable, so the same
@@ -151,6 +169,12 @@ instance fits any number of decays. The measurement itself lives in a
     problem.data = tttrlib.VectorDouble(np.asarray(data, dtype=float).tolist())
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 112-115
 
 The link vector says what the optimiser may move: ``0`` free, ``-1`` held.
@@ -166,6 +190,12 @@ scatter fraction and the fundamental anisotropy are held.
     x0 = [tau, gamma, r0, rho]
     constraints = tttrlib.DecayFitConstraints(tttrlib.VectorInt32([0, -1, -1, 0]))
     outcome = fit23.fit(x0, constraints, problem)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 122-125
@@ -194,6 +224,31 @@ left on ``problem.model``.
     print("=======")
     print("tau: {:.2f}".format(r['x'][0]))
     print("rho: {:.2f}".format(r['x'][3]))
+
+
+
+.. image-sg:: /auto_examples/fluorescence_decay/images/sphx_glr_plot_fit23_001.png
+   :alt: plot fit23
+   :srcset: /auto_examples/fluorescence_decay/images/sphx_glr_plot_fit23_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Results
+    =======
+    tau: 1.73
+    rho: 8.69
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.094 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_fit23.py:

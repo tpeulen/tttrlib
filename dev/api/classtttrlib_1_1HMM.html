@@ -182,7 +182,7 @@ static std::vector&lt; std::vector&lt; int &gt; &gt;&#160;</td><td class="memIte
 <li>**Sparse unique- \(\Delta t\) cache.** \( A^{\Delta t} \) and the expected-transition tensor \( \rho(\Delta t) \) are built once per <em>observed</em> inter-photon gap (via the associative pair-power / binary exponentiation recursion), not densely for every tick up to the maximum gap.</li>
 <li>**Deferred \(\rho\) contraction.** The forward/backward hot loop stays \( O(N n^2) \) by accumulating a per-slot transition weight <span class="tt">W</span>; the \( O(n_{slots} n^4) \) contraction \( \xi = \sum W \cdot \rho \) is done once in the serial reduction rather than per photon.</li>
 </ol>
-<p>Bursts are processed in parallel with OpenMP; each thread keeps thread-local Baum-Welch accumulators (no false sharing) that are reduced serially. EM is accelerated with SQUAREM (Varadhan &amp; Roland 2008, scheme S3), reaching the identical EM fixed point in far fewer maps.</p>
+<p>Bursts are processed in parallel with <span class="tt">std::thread</span>, one thread per processor core and at most one per burst; <span class="tt">OMP_NUM_THREADS</span> and <span class="tt">TTTRLIB_NUM_THREADS</span> have no effect here. Each thread keeps its own Baum-Welch accumulators (no false sharing) that are reduced serially. EM is accelerated with SQUAREM (Varadhan &amp; Roland 2008, scheme S3), which needs far fewer maps. The likelihood of a hidden Markov model can have several maxima, and the accelerated and the plain fit can end at different ones from the same start: see <span class="tt"><a class="el" href="#a004c42223c9c2aa4ff8d3fcd03e9dfa7" title="Baum-Welch (EM) optimisation of an HMM model.">optimize</a></span>.</p>
 <dl class="section warning"><dt>Warning</dt><dd><b>One molecule per burst is assumed, and violating it manufactures exactly the signal this class exists to detect.</b></dd></dl>
 <p>A burst holding two molecules is a <em>superposition of two independent chains</em>, not one chain, and a single-chain model has only one way to explain interleaved photons from two sources: rapid switching. Measured on two <b>static</b> species (E = 0.25 and 0.75, so the truth contains no dynamics at all and every reported transition is an artifact), median over 8 datasets:</p>
 <table class="markdownTable">
@@ -263,7 +263,8 @@ static std::vector&lt; std::vector&lt; int &gt; &gt;&#160;</td><td class="memIte
 
 <p>One E-step: log-likelihood, sufficient statistics and score. </p>
 <p>The contract for an external consumer. Everything returned is already computed inside an EM map and then discarded, so this costs exactly one forward-backward pass and no more.</p>
-<p>The point is that the statistics summarise the dataset at the <em>model's</em> dimension rather than the data's, so a host — a joint structural model, say — can drive its own optimiser or sampler over an <a class="el" href="classtttrlib_1_1HMM.html" title="Photon-by-photon Hidden Markov Model engine.">HMM</a> submodel without re-touching photon data. The score comes free from the same pass by Fisher's identity, which is the difference between gradient-based inference in a host being practical and being a finite-difference sketch. </p>
+<p>The point is that the statistics summarise the dataset at the <em>model's</em> dimension rather than the data's, so a host — a joint structural model, say — can drive its own optimiser or sampler over an <a class="el" href="classtttrlib_1_1HMM.html" title="Photon-by-photon Hidden Markov Model engine.">HMM</a> submodel without re-touching photon data. The score comes free from the same pass by Fisher's identity, which is the difference between gradient-based inference in a host being practical and being a finite-difference sketch.</p>
+<p>When the model gives a burst probability 0, <span class="tt">loglik</span> is \(-\infty\), and the statistics are those of the bursts the model can explain. </p>
 
 </div>
 </div>
@@ -489,16 +490,22 @@ static std::vector&lt; std::vector&lt; int &gt; &gt;&#160;</td><td class="memIte
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">init</td><td>Initial model (not modified). </td></tr>
-    <tr><td class="paramname">max_iter</td><td>Maximum EM-map evaluations. </td></tr>
-    <tr><td class="paramname">tol</td><td>Convergence threshold on the increment of the objective &ndash; the <em>penalised</em> one (<span class="tt">loglik + <a class="el" href="namespacetttrlib.html#ac46132a4fc6d872584fdf6661ec39c01" title="d/dx log(x) = 1/x.">log</a> p</span>) whenever restraints are supplied, since that is the quantity EM is climbing there. </td></tr>
+    <tr><td class="paramname">max_iter</td><td>Maximum EM-map evaluations; <span class="tt">n_iter</span> of the result is never larger. </td></tr>
+    <tr><td class="paramname">tol</td><td>Convergence threshold (default 1e-7): the fit has converged when one plain EM step raises the objective by less than this. It is a limit on the rise, not on the distance to the maximum. The objective is the <em>penalised</em> one (<span class="tt">loglik + <a class="el" href="namespacetttrlib.html#ac46132a4fc6d872584fdf6661ec39c01" title="d/dx log(x) = 1/x.">log</a> p</span>) whenever restraints are supplied, since that is the quantity EM is climbing there. </td></tr>
     <tr><td class="paramname">min_trans</td><td>Floor for off-diagonal transitions (keeps the chain irreducible). </td></tr>
-    <tr><td class="paramname">accelerate</td><td>Use SQUAREM extrapolation (identical fixed point, fewer maps). </td></tr>
+    <tr><td class="paramname">accelerate</td><td>Use SQUAREM extrapolation: fewer maps. After every two plain EM steps an extrapolated model is tried. It is taken only when all its probabilities are positive and the objective is not below that of the two plain steps, so the objective never falls, and the stop rule is that of plain EM. From the same start the fit can still end at another model than plain EM, higher or lower: at another local maximum, or on a flat stretch where a step gains less than <span class="tt">tol</span>. Compare several starts when it matters. </td></tr>
     <tr><td class="paramname">single_precision</td><td>Approximate fast mode: run the A^Δt/ρ caches and the forward-backward hot loop in float32 to roughly halve their memory bandwidth (model parameters and Baum-Welch reductions stay double). The log-likelihood then carries float32 round-off (~1e-2), so the convergence threshold is floored at 1e-3; use for exploratory fits on very large datasets, not for final numbers. </td></tr>
     <tr><td class="paramname">emission</td><td>Optional <b>parameterised</b> emission. When supplied, the M-step re-fits the spec's decay parameters from the expected counts instead of freeing every column of <span class="tt">obs</span>, and the spec is updated in place so the fitted lifetimes can be read back. Required on a product alphabet — see the warning on <span class="tt"><a class="el" href="#abef18fdf7e683d0a0d432281533b9229" title="Fit an n_states model, keeping the best of n_restarts runs.">fit</a></span>. Restraints and constraints on <span class="tt">obs</span> do not apply, because the family is itself the constraint; SQUAREM is disabled, because an extrapolated table need not be reachable from any parameters. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The optimised model with loglik / logpost / n_iter / n_phot / converged set. <span class="tt">logpost == loglik</span> unless restraints were given.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The optimised model with loglik / logpost / n_iter / n_phot / converged set. <span class="tt">logpost == loglik</span> unless restraints were given. With <span class="tt">max_iter = 1</span> the log-likelihood is that of <span class="tt">init</span>: \(-\infty\) when <span class="tt">init</span> cannot explain a burst. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>when <span class="tt">init</span> gives a burst probability 0 (a photon that no state the model can be in there emits), or when constraints or a parameterised emission lead to such a model. The message names the first burst and photon. EM cannot repair such a model, because a probability of exactly 0 stays 0. Exact zeros are allowed as long as another state explains the photons.</td></tr>
+  </table>
+  </dd>
+</dl>
 <p>EM to a fixed point. With <span class="tt">restraints</span>, MAP instead of MLE.</p>
 <p>Both null is plain Baum-Welch — the classic H2MM algorithm, unchanged.</p>
 <p><b><span class="tt">restraints</span> are scored, <span class="tt">constraints</span> are imposed.</b> Restraints add Dirichlet pseudo-counts to the M-step and contribute <span class="tt"><a class="el" href="namespacetttrlib.html#ac46132a4fc6d872584fdf6661ec39c01" title="d/dx log(x) = 1/x.">log</a> p</span> to the objective, so the fit trades them against the likelihood. Constraints pin entries exactly and never enter the objective at all. Supplying restraints switches <b>every convergence test to the penalised objective</b> <span class="tt">logL + <a class="el" href="namespacetttrlib.html#ac46132a4fc6d872584fdf6661ec39c01" title="d/dx log(x) = 1/x.">log</a> p</span>. That last part is not optional: under a prior the EM fixed point belongs to the penalised map, so testing the marginal likelihood would stop in the wrong place and would make a monotonicity check pass while the algorithm climbed a different hill.</p>
@@ -592,7 +599,7 @@ when unconstrained" is true by construction instead of by testing. </p>
     <tr><td class="paramname">gamma_out</td><td><span class="tt">(N, n_states)</span> row-major float32 matrix (NumPy-owned). </td></tr>
     <tr><td class="paramname">gamma_rows</td><td>N, the photon count. </td></tr>
     <tr><td class="paramname">gamma_cols</td><td><span class="tt">n_states</span>. </td></tr>
-    <tr><td class="paramname">n_underflow</td><td>Photons whose forward scale underflowed to zero; their rows carry no information and are returned uniform (<span class="tt">1/n</span>). Non-zero means the model assigns (near-)zero probability to part of the data — treat the decode with suspicion. </td></tr>
+    <tr><td class="paramname">n_underflow</td><td>Photons of the bursts to which the model gives probability 0; their rows carry no information and are returned uniform (<span class="tt">1/n</span>). Non-zero means that the model cannot have produced the data: do not use the decode. </td></tr>
   </table>
   </dd>
 </dl>
@@ -723,6 +730,12 @@ when unconstrained" is true by construction instead of by testing. </p>
   </table>
   </dd>
 </dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>when the model gives a burst probability 0: there is no path to draw. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -769,7 +782,7 @@ when unconstrained" is true by construction instead of by testing. </p>
     <tr><td class="paramname">seed</td><td>Seed of the counter-based per-photon RNG. Output is reproducible and <b>independent of the thread count</b>. </td></tr>
     <tr><td class="paramname">output</td><td>Per-photon state index, length N (NumPy-owned). </td></tr>
     <tr><td class="paramname">n_output</td><td>Length of output. </td></tr>
-    <tr><td class="paramname">n_underflow</td><td>Photons whose \(\gamma\) row underflowed (drawn uniformly). </td></tr>
+    <tr><td class="paramname">n_underflow</td><td>Photons of the bursts to which the model gives probability 0 (drawn uniformly). </td></tr>
   </table>
   </dd>
 </dl>
@@ -1062,7 +1075,7 @@ when unconstrained" is true by construction instead of by testing. </p>
     <tr><td class="paramname">model</td><td>A (usually optimised) model. </td></tr>
     <tr><td class="paramname">output</td><td>Per-photon state index, length N (NumPy-owned). </td></tr>
     <tr><td class="paramname">n_output</td><td>Length of output. </td></tr>
-    <tr><td class="paramname">icl</td><td>Integrated Complete Likelihood \( -2\log L_{path} + k\ln N \). </td></tr>
+    <tr><td class="paramname">icl</td><td>Integrated Complete Likelihood \( -2\log L_{path} + k\ln N \); \(+\infty\) when the model gives a burst probability 0. Such a burst still gets states: a very small number stands for 0 in it. </td></tr>
   </table>
   </dd>
 </dl>

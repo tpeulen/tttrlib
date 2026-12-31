@@ -35,6 +35,32 @@ efficiency.
 
 .. GENERATED FROM PYTHON SOURCE LINES 17-78
 
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_pda_synthetic_001.png
+   :alt: P(S1,S2), 1D proximity-ratio projection
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_pda_synthetic_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Synthetic PDA
+    =============
+    S1/S2 shape: (61, 61)
+    S1/S2 probability sum: 0.999988
+    projection bins: 31
+    projection probability sum: 0.997794
+
+
+
+
+
+
+|
+
 .. code-block:: Python
 
 
@@ -98,6 +124,11 @@ efficiency.
     print(f"S1/S2 probability sum: {s1s2.sum():.6f}")
     print(f"projection bins: {len(projection_x)}")
     print(f"projection probability sum: {projection_y.sum():.6f}")
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.212 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_pda_synthetic.py:

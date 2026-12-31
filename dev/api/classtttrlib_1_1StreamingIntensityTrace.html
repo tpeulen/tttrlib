@@ -99,19 +99,19 @@ $(function() {
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a527eea70073b848366169c4bf1b84ce5" id="r_a527eea70073b848366169c4bf1b84ce5"><td class="memItemLeft" align="right" valign="top"><a id="a527eea70073b848366169c4bf1b84ce5" name="a527eea70073b848366169c4bf1b84ce5"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>StreamingIntensityTrace</b> (double time_window_length=1.0, double macro_time_resolution=1.0)</td></tr>
-<tr class="memitem:a909199cb1f5a51334310786041b04b6d" id="r_a909199cb1f5a51334310786041b04b6d"><td class="memItemLeft" align="right" valign="top"><a id="a909199cb1f5a51334310786041b04b6d" name="a909199cb1f5a51334310786041b04b6d"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_photon</b> (uint64_t macro_time, double weight=1.0)</td></tr>
-<tr class="memitem:ade79384ba1a1b5b5b5b12cc9a6763df2" id="r_ade79384ba1a1b5b5b5b12cc9a6763df2"><td class="memItemLeft" align="right" valign="top"><a id="ade79384ba1a1b5b5b5b12cc9a6763df2" name="ade79384ba1a1b5b5b5b12cc9a6763df2"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_photons</b> (const uint64_t *macro_times, int n)</td></tr>
-<tr class="memitem:a9507abb8b72b9ab687c92b00428a28aa" id="r_a9507abb8b72b9ab687c92b00428a28aa"><td class="memItemLeft" align="right" valign="top"><a id="a9507abb8b72b9ab687c92b00428a28aa" name="a9507abb8b72b9ab687c92b00428a28aa"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_photons</b> (const uint64_t *macro_times, const double *weights, int n)</td></tr>
+<tr class="memitem:a909199cb1f5a51334310786041b04b6d" id="r_a909199cb1f5a51334310786041b04b6d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a909199cb1f5a51334310786041b04b6d">push_photon</a> (uint64_t macro_time, double weight=1.0)</td></tr>
+<tr class="memdesc:a909199cb1f5a51334310786041b04b6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds one photon to the bin of its macro time.  <br /></td></tr>
+<tr class="memitem:ade79384ba1a1b5b5b5b12cc9a6763df2" id="r_ade79384ba1a1b5b5b5b12cc9a6763df2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade79384ba1a1b5b5b5b12cc9a6763df2">push_photons</a> (const uint64_t *macro_times, int n)</td></tr>
+<tr class="memdesc:ade79384ba1a1b5b5b5b12cc9a6763df2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a chunk of photons, each with the weight 1.  <br /></td></tr>
+<tr class="memitem:a9507abb8b72b9ab687c92b00428a28aa" id="r_a9507abb8b72b9ab687c92b00428a28aa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9507abb8b72b9ab687c92b00428a28aa">push_photons</a> (const uint64_t *macro_times, const double *weights, int n)</td></tr>
+<tr class="memdesc:a9507abb8b72b9ab687c92b00428a28aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a chunk of photons, each with its own weight.  <br /></td></tr>
 <tr class="memitem:a9de1698f51a98e8c16dec8ed1644fd78" id="r_a9de1698f51a98e8c16dec8ed1644fd78"><td class="memItemLeft" align="right" valign="top"><a id="a9de1698f51a98e8c16dec8ed1644fd78" name="a9de1698f51a98e8c16dec8ed1644fd78"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>clear</b> ()</td></tr>
 <tr class="memitem:add9072faf22ae869b38203a5cf385600" id="r_add9072faf22ae869b38203a5cf385600"><td class="memItemLeft" align="right" valign="top"><a id="add9072faf22ae869b38203a5cf385600" name="add9072faf22ae869b38203a5cf385600"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_max_bins</b> (size_t m)</td></tr>
 <tr class="memdesc:add9072faf22ae869b38203a5cf385600"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keep at most <span class="tt">m</span> bins, dropping the oldest. 0 = unbounded. <br /></td></tr>
-<tr class="memitem:ae0d5815a4f2b38a86b7fab9697c2447e" id="r_ae0d5815a4f2b38a86b7fab9697c2447e"><td class="memItemLeft" align="right" valign="top"><a id="ae0d5815a4f2b38a86b7fab9697c2447e" name="ae0d5815a4f2b38a86b7fab9697c2447e"></a>
-size_t&#160;</td><td class="memItemRight" valign="bottom"><b>max_bins</b> () const</td></tr>
+<tr class="memitem:ae0d5815a4f2b38a86b7fab9697c2447e" id="r_ae0d5815a4f2b38a86b7fab9697c2447e"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0d5815a4f2b38a86b7fab9697c2447e">max_bins</a> () const</td></tr>
+<tr class="memdesc:ae0d5815a4f2b38a86b7fab9697c2447e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largest number of bins that are kept, as set with <a class="el" href="#add9072faf22ae869b38203a5cf385600" title="Keep at most m bins, dropping the oldest. 0 = unbounded.">set_max_bins()</a>.  <br /></td></tr>
 <tr class="memitem:aad2fa5c73112bb2b5c46679070e8c20f" id="r_aad2fa5c73112bb2b5c46679070e8c20f"><td class="memItemLeft" align="right" valign="top"><a id="aad2fa5c73112bb2b5c46679070e8c20f" name="aad2fa5c73112bb2b5c46679070e8c20f"></a>
 std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>counts</b> () const</td></tr>
 <tr class="memdesc:aad2fa5c73112bb2b5c46679070e8c20f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The counts of the retained bins, oldest first. <br /></td></tr>
@@ -128,8 +128,8 @@ double&#160;</td><td class="memItemRight" valign="bottom"><b>bin_width</b> () co
 <tr class="memitem:a1a0eccc368cfad9c69f7a81f5a9ed773" id="r_a1a0eccc368cfad9c69f7a81f5a9ed773"><td class="memItemLeft" align="right" valign="top"><a id="a1a0eccc368cfad9c69f7a81f5a9ed773" name="a1a0eccc368cfad9c69f7a81f5a9ed773"></a>
 long long&#160;</td><td class="memItemRight" valign="bottom"><b>clocks_per_bin</b> () const</td></tr>
 <tr class="memdesc:a1a0eccc368cfad9c69f7a81f5a9ed773"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bin width in macro-time clocks. <br /></td></tr>
-<tr class="memitem:a6cb777b046b7d436e4775c6b53b1be25" id="r_a6cb777b046b7d436e4775c6b53b1be25"><td class="memItemLeft" align="right" valign="top"><a id="a6cb777b046b7d436e4775c6b53b1be25" name="a6cb777b046b7d436e4775c6b53b1be25"></a>
-long long&#160;</td><td class="memItemRight" valign="bottom"><b>photon_count</b> () const</td></tr>
+<tr class="memitem:a6cb777b046b7d436e4775c6b53b1be25" id="r_a6cb777b046b7d436e4775c6b53b1be25"><td class="memItemLeft" align="right" valign="top">long long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cb777b046b7d436e4775c6b53b1be25">photon_count</a> () const</td></tr>
+<tr class="memdesc:a6cb777b046b7d436e4775c6b53b1be25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of photons pushed since the start or the last clear().  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Live intensity trace on the bins of compute_intensity_trace, optionally only the newest bins. </p>
@@ -157,6 +157,182 @@ long long&#160;</td><td class="memItemRight" valign="bottom"><b>photon_count</b>
 </table>
 </div><div class="memdoc">
 <p>Absolute index of the first retained bin — the bins dropped by the rolling window are counted, not forgotten. </p>
+
+</div>
+</div>
+<a id="ae0d5815a4f2b38a86b7fab9697c2447e" name="ae0d5815a4f2b38a86b7fab9697c2447e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0d5815a4f2b38a86b7fab9697c2447e">&#9670;&#160;</a></span>max_bins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t tttrlib::StreamingIntensityTrace::max_bins </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Largest number of bins that are kept, as set with <a class="el" href="#add9072faf22ae869b38203a5cf385600" title="Keep at most m bins, dropping the oldest. 0 = unbounded.">set_max_bins()</a>. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of bins; default 0, which keeps every bin </dd></dl>
+
+</div>
+</div>
+<a id="a6cb777b046b7d436e4775c6b53b1be25" name="a6cb777b046b7d436e4775c6b53b1be25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cb777b046b7d436e4775c6b53b1be25">&#9670;&#160;</a></span>photon_count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">long long tttrlib::StreamingIntensityTrace::photon_count </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of photons pushed since the start or the last clear(). </p>
+<p>Every photon counts 1, whatever its weight, also when its bin is no longer kept. </p><dl class="section return"><dt>Returns</dt><dd>number of photons </dd></dl>
+
+</div>
+</div>
+<a id="a909199cb1f5a51334310786041b04b6d" name="a909199cb1f5a51334310786041b04b6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a909199cb1f5a51334310786041b04b6d">&#9670;&#160;</a></span>push_photon()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingIntensityTrace::push_photon </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>macro_time</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>weight</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds one photon to the bin of its macro time. </p>
+<p>The index of the bin is macro_time / <a class="el" href="#a1a0eccc368cfad9c69f7a81f5a9ed773" title="Bin width in macro-time clocks.">clocks_per_bin()</a>, rounded down. Bins between the last bin and this one are filled with 0; with <a class="el" href="#add9072faf22ae869b38203a5cf385600" title="Keep at most m bins, dropping the oldest. 0 = unbounded.">set_max_bins()</a> only those that are kept. A photon older than the oldest bin that is kept raises an error. In Python the weight may be left out. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">macro_time</td><td>macro time of the photon (clock ticks) </td></tr>
+    <tr><td class="paramname">weight</td><td>value that is added to the bin; default 1.0 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9507abb8b72b9ab687c92b00428a28aa" name="a9507abb8b72b9ab687c92b00428a28aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9507abb8b72b9ab687c92b00428a28aa">&#9670;&#160;</a></span>push_photons() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingIntensityTrace::push_photons </td>
+          <td>(</td>
+          <td class="paramtype">const uint64_t *</td>          <td class="paramname"><span class="paramname"><em>macro_times</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double *</td>          <td class="paramname"><span class="paramname"><em>weights</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds a chunk of photons, each with its own weight. </p>
+<p>This is the C++ entry for a chunk. From Python use push_np (any array-like) or push_arrays (numpy arrays); both hand the whole chunk over in one call. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">macro_times</td><td>macro times of the photons (clock ticks) </td></tr>
+    <tr><td class="paramname">weights</td><td>value that each photon adds to its bin; a null pointer means 1 for every photon </td></tr>
+    <tr><td class="paramname">n</td><td>number of photons </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ade79384ba1a1b5b5b5b12cc9a6763df2" name="ade79384ba1a1b5b5b5b12cc9a6763df2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade79384ba1a1b5b5b5b12cc9a6763df2">&#9670;&#160;</a></span>push_photons() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingIntensityTrace::push_photons </td>
+          <td>(</td>
+          <td class="paramtype">const uint64_t *</td>          <td class="paramname"><span class="paramname"><em>macro_times</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds a chunk of photons, each with the weight 1. </p>
+<p>This is the C++ entry for a chunk. From Python use push_np (any array-like) or push_arrays (numpy arrays); both hand the whole chunk over in one call. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">macro_times</td><td>macro times of the photons (clock ticks) </td></tr>
+    <tr><td class="paramname">n</td><td>number of photons </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

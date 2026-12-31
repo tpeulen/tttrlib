@@ -17,6 +17,9 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
 import tttrlib
 # Make the `examples` package importable when this script is run directly,
 # from any working directory.
@@ -85,3 +88,17 @@ print(
     f" {len(converted.micro_times):,} micro times,"
     f" {len(converted.routing_channels):,} routing channels",
 )
+
+# ---------------------------------------------------------------------------
+# The photons are the same in both files: the decays lie on top of each other.
+# ---------------------------------------------------------------------------
+fig, ax = plt.subplots(figsize=(6.5, 3.8))
+for tttr, style, label in ((tttr_spc, dict(lw=3, color="0.75"), "original, SPC-130"),
+                           (converted, dict(lw=0.9, color="tab:blue"), "converted, PTU")):
+    decay = np.bincount(tttr.micro_times // 16)
+    ax.semilogy(np.arange(decay.size) * 16, np.maximum(decay, 0.5), label=label, **style)
+ax.set_xlabel("micro time channel")
+ax.set_ylabel("photons")
+ax.legend()
+fig.tight_layout()
+plt.show()

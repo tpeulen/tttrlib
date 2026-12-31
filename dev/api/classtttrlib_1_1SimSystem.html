@@ -97,69 +97,467 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:af9cea623385c7ce4dc3e428f2302cf2a" id="r_af9cea623385c7ce4dc3e428f2302cf2a"><td class="memItemLeft" align="right" valign="top"><a id="af9cea623385c7ce4dc3e428f2302cf2a" name="af9cea623385c7ce4dc3e428f2302cf2a"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>add_species</b> (const <a class="el" href="structtttrlib_1_1SimSpecies.html">SimSpecies</a> &amp;s)</td></tr>
-<tr class="memitem:a106f2c36bae32e4a4e635fe288432b51" id="r_a106f2c36bae32e4a4e635fe288432b51"><td class="memItemLeft" align="right" valign="top"><a id="a106f2c36bae32e4a4e635fe288432b51" name="a106f2c36bae32e4a4e635fe288432b51"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_species</b> () const</td></tr>
-<tr class="memitem:acb5a591c38318fbccde2aa73820eafa6" id="r_acb5a591c38318fbccde2aa73820eafa6"><td class="memItemLeft" align="right" valign="top"><a id="acb5a591c38318fbccde2aa73820eafa6" name="acb5a591c38318fbccde2aa73820eafa6"></a>
-const std::vector&lt; <a class="el" href="structtttrlib_1_1SimSpecies.html">SimSpecies</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>species</b> () const</td></tr>
+<tr class="memitem:af9cea623385c7ce4dc3e428f2302cf2a" id="r_af9cea623385c7ce4dc3e428f2302cf2a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9cea623385c7ce4dc3e428f2302cf2a">add_species</a> (const <a class="el" href="structtttrlib_1_1SimSpecies.html">SimSpecies</a> &amp;s)</td></tr>
+<tr class="memdesc:af9cea623385c7ce4dc3e428f2302cf2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a species, that is one state a molecule can be in, and gives its index.  <br /></td></tr>
+<tr class="memitem:a106f2c36bae32e4a4e635fe288432b51" id="r_a106f2c36bae32e4a4e635fe288432b51"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a106f2c36bae32e4a4e635fe288432b51">n_species</a> () const</td></tr>
+<tr class="memdesc:a106f2c36bae32e4a4e635fe288432b51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of species added so far.  <br /></td></tr>
+<tr class="memitem:acb5a591c38318fbccde2aa73820eafa6" id="r_acb5a591c38318fbccde2aa73820eafa6"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structtttrlib_1_1SimSpecies.html">SimSpecies</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb5a591c38318fbccde2aa73820eafa6">species</a> () const</td></tr>
+<tr class="memdesc:acb5a591c38318fbccde2aa73820eafa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The species in the order they were added.  <br /></td></tr>
 <tr class="memitem:afac1e7cce085b358d0577b348a2cb3ff" id="r_afac1e7cce085b358d0577b348a2cb3ff"><td class="memItemLeft" align="right" valign="top"><a id="afac1e7cce085b358d0577b348a2cb3ff" name="afac1e7cce085b358d0577b348a2cb3ff"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_rate_matrices</b> (std::vector&lt; double &gt; k_rad, std::vector&lt; double &gt; k_nrad)</td></tr>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>set_rate_matrices</b> (std::vector&lt; double &gt; <a class="el" href="#a53367ca9a9e1f8d27f0b49e3da49c7f0">k_rad</a>, std::vector&lt; double &gt; <a class="el" href="#aba21f1804c607debfa85812ace420391">k_nrad</a>)</td></tr>
 <tr class="memdesc:afac1e7cce085b358d0577b348a2cb3ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">N×N transition rate matrices (row-major, i→j). Sizes must be n_species²·. <br /></td></tr>
-<tr class="memitem:a53367ca9a9e1f8d27f0b49e3da49c7f0" id="r_a53367ca9a9e1f8d27f0b49e3da49c7f0"><td class="memItemLeft" align="right" valign="top"><a id="a53367ca9a9e1f8d27f0b49e3da49c7f0" name="a53367ca9a9e1f8d27f0b49e3da49c7f0"></a>
-const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>k_rad</b> () const</td></tr>
-<tr class="memitem:aba21f1804c607debfa85812ace420391" id="r_aba21f1804c607debfa85812ace420391"><td class="memItemLeft" align="right" valign="top"><a id="aba21f1804c607debfa85812ace420391" name="aba21f1804c607debfa85812ace420391"></a>
-const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>k_nrad</b> () const</td></tr>
+<tr class="memitem:a53367ca9a9e1f8d27f0b49e3da49c7f0" id="r_a53367ca9a9e1f8d27f0b49e3da49c7f0"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53367ca9a9e1f8d27f0b49e3da49c7f0">k_rad</a> () const</td></tr>
+<tr class="memdesc:a53367ca9a9e1f8d27f0b49e3da49c7f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rates of the transitions that the excitation light drives, as given to <a class="el" href="#afac1e7cce085b358d0577b348a2cb3ff" title="N×N transition rate matrices (row-major, i→j). Sizes must be n_species²·.">set_rate_matrices()</a>.  <br /></td></tr>
+<tr class="memitem:aba21f1804c607debfa85812ace420391" id="r_aba21f1804c607debfa85812ace420391"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba21f1804c607debfa85812ace420391">k_nrad</a> () const</td></tr>
+<tr class="memdesc:aba21f1804c607debfa85812ace420391"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rates of the transitions that happen by themselves, with and without light, as given to <a class="el" href="#afac1e7cce085b358d0577b348a2cb3ff" title="N×N transition rate matrices (row-major, i→j). Sizes must be n_species²·.">set_rate_matrices()</a>.  <br /></td></tr>
 <tr class="memitem:a417c29adca0bdb03ed8777e264e6d778" id="r_a417c29adca0bdb03ed8777e264e6d778"><td class="memItemLeft" align="right" valign="top"><a id="a417c29adca0bdb03ed8777e264e6d778" name="a417c29adca0bdb03ed8777e264e6d778"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_background</b> (std::vector&lt; double &gt; q_bg)</td></tr>
 <tr class="memdesc:a417c29adca0bdb03ed8777e264e6d778"><td class="mdescLeft">&#160;</td><td class="mdescRight">Background count rate per detection channel. <br /></td></tr>
-<tr class="memitem:a36329b1351a8e5d200c4f3652816b972" id="r_a36329b1351a8e5d200c4f3652816b972"><td class="memItemLeft" align="right" valign="top"><a id="a36329b1351a8e5d200c4f3652816b972" name="a36329b1351a8e5d200c4f3652816b972"></a>
-const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>background</b> () const</td></tr>
+<tr class="memitem:a36329b1351a8e5d200c4f3652816b972" id="r_a36329b1351a8e5d200c4f3652816b972"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36329b1351a8e5d200c4f3652816b972">background</a> () const</td></tr>
+<tr class="memdesc:a36329b1351a8e5d200c4f3652816b972"><td class="mdescLeft">&#160;</td><td class="mdescRight">Background count rate of each detection channel, as given to <a class="el" href="#a417c29adca0bdb03ed8777e264e6d778" title="Background count rate per detection channel.">set_background()</a>.  <br /></td></tr>
 <tr class="memitem:afcd1d9d49e1f82bcf989279a6720132a" id="r_afcd1d9d49e1f82bcf989279a6720132a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcd1d9d49e1f82bcf989279a6720132a">set_background_decay</a> (const <a class="el" href="classtttrlib_1_1SimDecay.html">SimDecay</a> &amp;d)</td></tr>
-<tr class="memitem:a254f6c55dec2dcfd9adbc897297e9d20" id="r_a254f6c55dec2dcfd9adbc897297e9d20"><td class="memItemLeft" align="right" valign="top"><a id="a254f6c55dec2dcfd9adbc897297e9d20" name="a254f6c55dec2dcfd9adbc897297e9d20"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_background_decays</b> (std::vector&lt; <a class="el" href="classtttrlib_1_1SimDecay.html">SimDecay</a> &gt; d)</td></tr>
-<tr class="memitem:a1d065bcf882ccaa56280059feaf8efd8" id="r_a1d065bcf882ccaa56280059feaf8efd8"><td class="memItemLeft" align="right" valign="top"><a id="a1d065bcf882ccaa56280059feaf8efd8" name="a1d065bcf882ccaa56280059feaf8efd8"></a>
-const std::vector&lt; <a class="el" href="classtttrlib_1_1SimDecay.html">SimDecay</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>background_decays</b> () const</td></tr>
-<tr class="memitem:a7ef152e9e903d16f5a6ccdd1fa4d6096" id="r_a7ef152e9e903d16f5a6ccdd1fa4d6096"><td class="memItemLeft" align="right" valign="top"><a id="a7ef152e9e903d16f5a6ccdd1fa4d6096" name="a7ef152e9e903d16f5a6ccdd1fa4d6096"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_box</b> (double box_xy, double box_z)</td></tr>
-<tr class="memitem:a8340d6987b83482d318f38d64e5da1a9" id="r_a8340d6987b83482d318f38d64e5da1a9"><td class="memItemLeft" align="right" valign="top"><a id="a8340d6987b83482d318f38d64e5da1a9" name="a8340d6987b83482d318f38d64e5da1a9"></a>
-double&#160;</td><td class="memItemRight" valign="bottom"><b>box_xy</b> () const</td></tr>
-<tr class="memitem:a3496db8862c430e753196b30e37dde2a" id="r_a3496db8862c430e753196b30e37dde2a"><td class="memItemLeft" align="right" valign="top"><a id="a3496db8862c430e753196b30e37dde2a" name="a3496db8862c430e753196b30e37dde2a"></a>
-double&#160;</td><td class="memItemRight" valign="bottom"><b>box_z</b> () const</td></tr>
+<tr class="memitem:a254f6c55dec2dcfd9adbc897297e9d20" id="r_a254f6c55dec2dcfd9adbc897297e9d20"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a254f6c55dec2dcfd9adbc897297e9d20">set_background_decays</a> (std::vector&lt; <a class="el" href="classtttrlib_1_1SimDecay.html">SimDecay</a> &gt; d)</td></tr>
+<tr class="memdesc:a254f6c55dec2dcfd9adbc897297e9d20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the decay patterns from which the micro times of background photons are drawn, one per detection channel.  <br /></td></tr>
+<tr class="memitem:a1d065bcf882ccaa56280059feaf8efd8" id="r_a1d065bcf882ccaa56280059feaf8efd8"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="classtttrlib_1_1SimDecay.html">SimDecay</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d065bcf882ccaa56280059feaf8efd8">background_decays</a> () const</td></tr>
+<tr class="memdesc:a1d065bcf882ccaa56280059feaf8efd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The decay patterns of the background photons, as given to <a class="el" href="#afcd1d9d49e1f82bcf989279a6720132a">set_background_decay()</a> or <a class="el" href="#a254f6c55dec2dcfd9adbc897297e9d20" title="Sets the decay patterns from which the micro times of background photons are drawn,...">set_background_decays()</a>.  <br /></td></tr>
+<tr class="memitem:a7ef152e9e903d16f5a6ccdd1fa4d6096" id="r_a7ef152e9e903d16f5a6ccdd1fa4d6096"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ef152e9e903d16f5a6ccdd1fa4d6096">set_box</a> (double <a class="el" href="#a8340d6987b83482d318f38d64e5da1a9">box_xy</a>, double <a class="el" href="#a3496db8862c430e753196b30e37dde2a">box_z</a>)</td></tr>
+<tr class="memdesc:a7ef152e9e903d16f5a6ccdd1fa4d6096"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the size of the simulated volume: an ellipsoid around the origin, where the focus is.  <br /></td></tr>
+<tr class="memitem:a8340d6987b83482d318f38d64e5da1a9" id="r_a8340d6987b83482d318f38d64e5da1a9"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8340d6987b83482d318f38d64e5da1a9">box_xy</a> () const</td></tr>
+<tr class="memdesc:a8340d6987b83482d318f38d64e5da1a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Half axis of the simulated volume along x and y (see set_box).  <br /></td></tr>
+<tr class="memitem:a3496db8862c430e753196b30e37dde2a" id="r_a3496db8862c430e753196b30e37dde2a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3496db8862c430e753196b30e37dde2a">box_z</a> () const</td></tr>
+<tr class="memdesc:a3496db8862c430e753196b30e37dde2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Half axis of the simulated volume along z (see set_box).  <br /></td></tr>
 <tr class="memitem:abc542c3c6274c56ea4867cc488c558f3" id="r_abc542c3c6274c56ea4867cc488c558f3"><td class="memItemLeft" align="right" valign="top"><a id="abc542c3c6274c56ea4867cc488c558f3" name="abc542c3c6274c56ea4867cc488c558f3"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_population</b> (int species, double expected_count)</td></tr>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>set_population</b> (int <a class="el" href="#acb5a591c38318fbccde2aa73820eafa6">species</a>, double expected_count)</td></tr>
 <tr class="memdesc:abc542c3c6274c56ea4867cc488c558f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open-volume FCS: expected number of molecules of a species (surface-flux injection). <br /></td></tr>
-<tr class="memitem:ae57c8f25a45d7b320905882351b27a21" id="r_ae57c8f25a45d7b320905882351b27a21"><td class="memItemLeft" align="right" valign="top"><a id="ae57c8f25a45d7b320905882351b27a21" name="ae57c8f25a45d7b320905882351b27a21"></a>
-const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>population</b> () const</td></tr>
+<tr class="memitem:ae57c8f25a45d7b320905882351b27a21" id="r_ae57c8f25a45d7b320905882351b27a21"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; double &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae57c8f25a45d7b320905882351b27a21">population</a> () const</td></tr>
+<tr class="memdesc:ae57c8f25a45d7b320905882351b27a21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mean number of molecules in the box for each species, as given to <a class="el" href="#abc542c3c6274c56ea4867cc488c558f3" title="Open-volume FCS: expected number of molecules of a species (surface-flux injection).">set_population()</a>.  <br /></td></tr>
 <tr class="memitem:a799aa8056095ff97dfd1afa3e3600b9f" id="r_a799aa8056095ff97dfd1afa3e3600b9f"><td class="memItemLeft" align="right" valign="top"><a id="a799aa8056095ff97dfd1afa3e3600b9f" name="a799aa8056095ff97dfd1afa3e3600b9f"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>add_fluorophore</b> (double x, double y, double z, int species, bool mobile=false)</td></tr>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>add_fluorophore</b> (double x, double y, double z, int <a class="el" href="#acb5a591c38318fbccde2aa73820eafa6">species</a>, bool mobile=false)</td></tr>
 <tr class="memdesc:a799aa8056095ff97dfd1afa3e3600b9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add one explicit discrete emitter. <br /></td></tr>
 <tr class="memitem:a4d2003abdaf6b1c5eadd60ca6dfb49a9" id="r_a4d2003abdaf6b1c5eadd60ca6dfb49a9"><td class="memItemLeft" align="right" valign="top"><a id="a4d2003abdaf6b1c5eadd60ca6dfb49a9" name="a4d2003abdaf6b1c5eadd60ca6dfb49a9"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_positions</b> (const double *xyz, int n, const int *species, const uint8_t *mobile)</td></tr>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>set_positions</b> (const double *xyz, int n, const int *<a class="el" href="#acb5a591c38318fbccde2aa73820eafa6">species</a>, const uint8_t *mobile)</td></tr>
 <tr class="memdesc:a4d2003abdaf6b1c5eadd60ca6dfb49a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add many discrete emitters (xyz length 3n; species/mobile length n, mobile may be null). <br /></td></tr>
 <tr class="memitem:adae36a80676e886c1a6a283ffb0d5955" id="r_adae36a80676e886c1a6a283ffb0d5955"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adae36a80676e886c1a6a283ffb0d5955">set_emitter_grid</a> (const int *data, int nch, int nz, int ny, int nx, double dx, double dy, double dz, double x0, double y0, double z0)</td></tr>
 <tr class="memdesc:adae36a80676e886c1a6a283ffb0d5955"><td class="mdescLeft">&#160;</td><td class="mdescRight">Populate discrete emitters from a multi-channel INT grid ("single emitters").  <br /></td></tr>
 <tr class="memitem:a625541356483cb336b4e216eb852a27e" id="r_a625541356483cb336b4e216eb852a27e"><td class="memItemLeft" align="right" valign="top"><a id="a625541356483cb336b4e216eb852a27e" name="a625541356483cb336b4e216eb852a27e"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_emitter_grid</b> (const std::vector&lt; int &gt; &amp;data, int nch, int nz, int ny, int nx, double dx, double dy, double dz, double x0, double y0, double z0)</td></tr>
 <tr class="memdesc:a625541356483cb336b4e216eb852a27e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binding-friendly overload taking a flat (channel-outermost) int vector. <br /></td></tr>
-<tr class="memitem:a5534addcd4e86421ced3e1e03067d0db" id="r_a5534addcd4e86421ced3e1e03067d0db"><td class="memItemLeft" align="right" valign="top"><a id="a5534addcd4e86421ced3e1e03067d0db" name="a5534addcd4e86421ced3e1e03067d0db"></a>
-const std::vector&lt; <a class="el" href="structtttrlib_1_1SimEmitter.html">SimEmitter</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>emitters</b> () const</td></tr>
-<tr class="memitem:aebe262dd05a144b5f4301860558fd5b4" id="r_aebe262dd05a144b5f4301860558fd5b4"><td class="memItemLeft" align="right" valign="top"><a id="aebe262dd05a144b5f4301860558fd5b4" name="aebe262dd05a144b5f4301860558fd5b4"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_flow_field</b> (const <a class="el" href="classtttrlib_1_1SimVectorGrid.html">SimVectorGrid</a> &amp;f)</td></tr>
-<tr class="memitem:a5bd4e640a675b078e5dae80ca9fb4dee" id="r_a5bd4e640a675b078e5dae80ca9fb4dee"><td class="memItemLeft" align="right" valign="top"><a id="a5bd4e640a675b078e5dae80ca9fb4dee" name="a5bd4e640a675b078e5dae80ca9fb4dee"></a>
-const <a class="el" href="classtttrlib_1_1SimVectorGrid.html">SimVectorGrid</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>flow_field</b> () const</td></tr>
-<tr class="memitem:ac1ac6e7ad98fe9d2deb337c364abae8f" id="r_ac1ac6e7ad98fe9d2deb337c364abae8f"><td class="memItemLeft" align="right" valign="top"><a id="ac1ac6e7ad98fe9d2deb337c364abae8f" name="ac1ac6e7ad98fe9d2deb337c364abae8f"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_flow</b> () const</td></tr>
+<tr class="memitem:a5534addcd4e86421ced3e1e03067d0db" id="r_a5534addcd4e86421ced3e1e03067d0db"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structtttrlib_1_1SimEmitter.html">SimEmitter</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5534addcd4e86421ced3e1e03067d0db">emitters</a> () const</td></tr>
+<tr class="memdesc:a5534addcd4e86421ced3e1e03067d0db"><td class="mdescLeft">&#160;</td><td class="mdescRight">The fluorophores with a given start position, as added with <a class="el" href="#a799aa8056095ff97dfd1afa3e3600b9f" title="Add one explicit discrete emitter.">add_fluorophore()</a> or <a class="el" href="#adae36a80676e886c1a6a283ffb0d5955" title="Populate discrete emitters from a multi-channel INT grid (&quot;single emitters&quot;).">set_emitter_grid()</a>.  <br /></td></tr>
+<tr class="memitem:aebe262dd05a144b5f4301860558fd5b4" id="r_aebe262dd05a144b5f4301860558fd5b4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebe262dd05a144b5f4301860558fd5b4">set_flow_field</a> (const <a class="el" href="classtttrlib_1_1SimVectorGrid.html">SimVectorGrid</a> &amp;f)</td></tr>
+<tr class="memdesc:aebe262dd05a144b5f4301860558fd5b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the velocity field that carries the mobile molecules along, on top of diffusion.  <br /></td></tr>
+<tr class="memitem:a5bd4e640a675b078e5dae80ca9fb4dee" id="r_a5bd4e640a675b078e5dae80ca9fb4dee"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classtttrlib_1_1SimVectorGrid.html">SimVectorGrid</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5bd4e640a675b078e5dae80ca9fb4dee">flow_field</a> () const</td></tr>
+<tr class="memdesc:a5bd4e640a675b078e5dae80ca9fb4dee"><td class="mdescLeft">&#160;</td><td class="mdescRight">The velocity field, as given to <a class="el" href="#aebe262dd05a144b5f4301860558fd5b4" title="Sets the velocity field that carries the mobile molecules along, on top of diffusion.">set_flow_field()</a>.  <br /></td></tr>
+<tr class="memitem:ac1ac6e7ad98fe9d2deb337c364abae8f" id="r_ac1ac6e7ad98fe9d2deb337c364abae8f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1ac6e7ad98fe9d2deb337c364abae8f">has_flow</a> () const</td></tr>
+<tr class="memdesc:ac1ac6e7ad98fe9d2deb337c364abae8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Says whether a velocity field is set.  <br /></td></tr>
 <tr class="memitem:ae1bd298d4cd6121662b7cc82d7ab365b" id="r_ae1bd298d4cd6121662b7cc82d7ab365b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1bd298d4cd6121662b7cc82d7ab365b">set_occlusion</a> (const <a class="el" href="classtttrlib_1_1SimGrid.html">SimGrid</a> &amp;occ)</td></tr>
-<tr class="memitem:a85eabed8484e34e44c490e95b63093df" id="r_a85eabed8484e34e44c490e95b63093df"><td class="memItemLeft" align="right" valign="top"><a id="a85eabed8484e34e44c490e95b63093df" name="a85eabed8484e34e44c490e95b63093df"></a>
-const <a class="el" href="classtttrlib_1_1SimGrid.html">SimGrid</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>occlusion</b> () const</td></tr>
-<tr class="memitem:a1e5514f2fb91b50a366383985f982d92" id="r_a1e5514f2fb91b50a366383985f982d92"><td class="memItemLeft" align="right" valign="top"><a id="a1e5514f2fb91b50a366383985f982d92" name="a1e5514f2fb91b50a366383985f982d92"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_occlusion</b> () const</td></tr>
+<tr class="memitem:a85eabed8484e34e44c490e95b63093df" id="r_a85eabed8484e34e44c490e95b63093df"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classtttrlib_1_1SimGrid.html">SimGrid</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85eabed8484e34e44c490e95b63093df">occlusion</a> () const</td></tr>
+<tr class="memdesc:a85eabed8484e34e44c490e95b63093df"><td class="mdescLeft">&#160;</td><td class="mdescRight">The occlusion mask, as given to <a class="el" href="#ae1bd298d4cd6121662b7cc82d7ab365b">set_occlusion()</a>.  <br /></td></tr>
+<tr class="memitem:a1e5514f2fb91b50a366383985f982d92" id="r_a1e5514f2fb91b50a366383985f982d92"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e5514f2fb91b50a366383985f982d92">has_occlusion</a> () const</td></tr>
+<tr class="memdesc:a1e5514f2fb91b50a366383985f982d92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Says whether an occlusion mask is set.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Defines what is in the simulated volume. </p>
-<p>State/species transitions use N×N (row-major, i→j) rate matrices: <span class="tt">k_rad</span> is intensity-dependent (scaled by excitation at runtime — FRET/photo-induced) and <span class="tt">k_nrad</span> is spontaneous. <span class="tt">n_species()</span> must equal the matrix dimension. </p>
+<p>State/species transitions use N×N (row-major, i→j) rate matrices: <span class="tt"><a class="el" href="#a53367ca9a9e1f8d27f0b49e3da49c7f0" title="Rates of the transitions that the excitation light drives, as given to set_rate_matrices().">k_rad</a></span> is intensity-dependent (scaled by excitation at runtime — FRET/photo-induced) and <span class="tt"><a class="el" href="#aba21f1804c607debfa85812ace420391" title="Rates of the transitions that happen by themselves, with and without light, as given to set_rate_matr...">k_nrad</a></span> is spontaneous. <span class="tt"><a class="el" href="#a106f2c36bae32e4a4e635fe288432b51" title="Number of species added so far.">n_species()</a></span> must equal the matrix dimension. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="af9cea623385c7ce4dc3e428f2302cf2a" name="af9cea623385c7ce4dc3e428f2302cf2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9cea623385c7ce4dc3e428f2302cf2a">&#9670;&#160;</a></span>add_species()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::SimSystem::add_species </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structtttrlib_1_1SimSpecies.html">SimSpecies</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds a species, that is one state a molecule can be in, and gives its index. </p>
+<p>The population, the emitters and the rate matrices name a species by this index. The species is copied: a later change of <span class="tt">s</span> does not reach the system. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>the species: diffusion coefficient, brightness per channel, decay pattern, anisotropy </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>index of the species, counted from 0 in the order of the calls </dd></dl>
+
+</div>
+</div>
+<a id="a36329b1351a8e5d200c4f3652816b972" name="a36329b1351a8e5d200c4f3652816b972"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36329b1351a8e5d200c4f3652816b972">&#9670;&#160;</a></span>background()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; double &gt; &amp; tttrlib::SimSystem::background </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Background count rate of each detection channel, as given to <a class="el" href="#a417c29adca0bdb03ed8777e264e6d778" title="Background count rate per detection channel.">set_background()</a>. </p>
+<dl class="section return"><dt>Returns</dt><dd>one rate per channel (counts per time unit of <a class="el" href="structtttrlib_1_1SimIntegrator.html#a6c21addb3940fcae2b880ae91f3a6b8e">SimIntegrator.dt</a>; kHz when that unit is the millisecond); empty when not set. A channel without a value has no background </dd></dl>
+
+</div>
+</div>
+<a id="a1d065bcf882ccaa56280059feaf8efd8" name="a1d065bcf882ccaa56280059feaf8efd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d065bcf882ccaa56280059feaf8efd8">&#9670;&#160;</a></span>background_decays()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="classtttrlib_1_1SimDecay.html">SimDecay</a> &gt; &amp; tttrlib::SimSystem::background_decays </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The decay patterns of the background photons, as given to <a class="el" href="#afcd1d9d49e1f82bcf989279a6720132a">set_background_decay()</a> or <a class="el" href="#a254f6c55dec2dcfd9adbc897297e9d20" title="Sets the decay patterns from which the micro times of background photons are drawn,...">set_background_decays()</a>. </p>
+<dl class="section return"><dt>Returns</dt><dd>list of <a class="el" href="classtttrlib_1_1SimDecay.html" title="A decay pattern: the probability of each micro time bin, from which the simulation draws the micro ti...">SimDecay</a>: one pattern for all channels, or one per channel; empty when not set, and then background photons have the micro time 0 </dd></dl>
+
+</div>
+</div>
+<a id="a8340d6987b83482d318f38d64e5da1a9" name="a8340d6987b83482d318f38d64e5da1a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8340d6987b83482d318f38d64e5da1a9">&#9670;&#160;</a></span>box_xy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tttrlib::SimSystem::box_xy </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Half axis of the simulated volume along x and y (see set_box). </p>
+<dl class="section return"><dt>Returns</dt><dd>half axis (µm); default 2.0 </dd></dl>
+
+</div>
+</div>
+<a id="a3496db8862c430e753196b30e37dde2a" name="a3496db8862c430e753196b30e37dde2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3496db8862c430e753196b30e37dde2a">&#9670;&#160;</a></span>box_z()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tttrlib::SimSystem::box_z </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Half axis of the simulated volume along z (see set_box). </p>
+<dl class="section return"><dt>Returns</dt><dd>half axis (µm); default 4.0 </dd></dl>
+
+</div>
+</div>
+<a id="a5534addcd4e86421ced3e1e03067d0db" name="a5534addcd4e86421ced3e1e03067d0db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5534addcd4e86421ced3e1e03067d0db">&#9670;&#160;</a></span>emitters()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="structtttrlib_1_1SimEmitter.html">SimEmitter</a> &gt; &amp; tttrlib::SimSystem::emitters </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The fluorophores with a given start position, as added with <a class="el" href="#a799aa8056095ff97dfd1afa3e3600b9f" title="Add one explicit discrete emitter.">add_fluorophore()</a> or <a class="el" href="#adae36a80676e886c1a6a283ffb0d5955" title="Populate discrete emitters from a multi-channel INT grid (&quot;single emitters&quot;).">set_emitter_grid()</a>. </p>
+<p>Each one has x, y, z (µm), the index of its species and the flag mobile. </p><dl class="section return"><dt>Returns</dt><dd>list of <a class="el" href="structtttrlib_1_1SimEmitter.html" title="A single point fluorophore instance.">SimEmitter</a>, in the order they were added </dd></dl>
+
+</div>
+</div>
+<a id="a5bd4e640a675b078e5dae80ca9fb4dee" name="a5bd4e640a675b078e5dae80ca9fb4dee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bd4e640a675b078e5dae80ca9fb4dee">&#9670;&#160;</a></span>flow_field()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classtttrlib_1_1SimVectorGrid.html">SimVectorGrid</a> &amp; tttrlib::SimSystem::flow_field </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The velocity field, as given to <a class="el" href="#aebe262dd05a144b5f4301860558fd5b4" title="Sets the velocity field that carries the mobile molecules along, on top of diffusion.">set_flow_field()</a>. </p>
+<dl class="section return"><dt>Returns</dt><dd>the field (µm per time unit of <a class="el" href="structtttrlib_1_1SimIntegrator.html#a6c21addb3940fcae2b880ae91f3a6b8e">SimIntegrator.dt</a>); an empty field when none is set </dd></dl>
+
+</div>
+</div>
+<a id="ac1ac6e7ad98fe9d2deb337c364abae8f" name="ac1ac6e7ad98fe9d2deb337c364abae8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1ac6e7ad98fe9d2deb337c364abae8f">&#9670;&#160;</a></span>has_flow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::SimSystem::has_flow </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Says whether a velocity field is set. </p>
+<dl class="section return"><dt>Returns</dt><dd>true when a field is set that is not empty, also when its velocity is 0 everywhere </dd></dl>
+
+</div>
+</div>
+<a id="a1e5514f2fb91b50a366383985f982d92" name="a1e5514f2fb91b50a366383985f982d92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e5514f2fb91b50a366383985f982d92">&#9670;&#160;</a></span>has_occlusion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tttrlib::SimSystem::has_occlusion </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Says whether an occlusion mask is set. </p>
+<dl class="section return"><dt>Returns</dt><dd>true after <a class="el" href="#ae1bd298d4cd6121662b7cc82d7ab365b">set_occlusion()</a> was called, also with an empty grid </dd></dl>
+
+</div>
+</div>
+<a id="aba21f1804c607debfa85812ace420391" name="aba21f1804c607debfa85812ace420391"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba21f1804c607debfa85812ace420391">&#9670;&#160;</a></span>k_nrad()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; double &gt; &amp; tttrlib::SimSystem::k_nrad </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Rates of the transitions that happen by themselves, with and without light, as given to <a class="el" href="#afac1e7cce085b358d0577b348a2cb3ff" title="N×N transition rate matrices (row-major, i→j). Sizes must be n_species²·.">set_rate_matrices()</a>. </p>
+<p>The value at i x <a class="el" href="#a106f2c36bae32e4a4e635fe288432b51" title="Number of species added so far.">n_species()</a> + j is the rate from species i to species j. </p><dl class="section return"><dt>Returns</dt><dd><a class="el" href="#a106f2c36bae32e4a4e635fe288432b51" title="Number of species added so far.">n_species()</a> x <a class="el" href="#a106f2c36bae32e4a4e635fe288432b51" title="Number of species added so far.">n_species()</a> rates, row after row (per time unit of <a class="el" href="structtttrlib_1_1SimIntegrator.html#a6c21addb3940fcae2b880ae91f3a6b8e">SimIntegrator.dt</a>); empty when not set, and then there are no such transitions </dd></dl>
+
+</div>
+</div>
+<a id="a53367ca9a9e1f8d27f0b49e3da49c7f0" name="a53367ca9a9e1f8d27f0b49e3da49c7f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53367ca9a9e1f8d27f0b49e3da49c7f0">&#9670;&#160;</a></span>k_rad()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; double &gt; &amp; tttrlib::SimSystem::k_rad </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Rates of the transitions that the excitation light drives, as given to <a class="el" href="#afac1e7cce085b358d0577b348a2cb3ff" title="N×N transition rate matrices (row-major, i→j). Sizes must be n_species²·.">set_rate_matrices()</a>. </p>
+<p>The value at i x <a class="el" href="#a106f2c36bae32e4a4e635fe288432b51" title="Number of species added so far.">n_species()</a> + j is the rate from species i to species j. The engine multiplies it by the excitation intensity at the place of the molecule. </p><dl class="section return"><dt>Returns</dt><dd><a class="el" href="#a106f2c36bae32e4a4e635fe288432b51" title="Number of species added so far.">n_species()</a> x <a class="el" href="#a106f2c36bae32e4a4e635fe288432b51" title="Number of species added so far.">n_species()</a> rates, row after row (per time unit of <a class="el" href="structtttrlib_1_1SimIntegrator.html#a6c21addb3940fcae2b880ae91f3a6b8e">SimIntegrator.dt</a>, at the excitation intensity 1); empty when not set, and then there are no such transitions </dd></dl>
+
+</div>
+</div>
+<a id="a106f2c36bae32e4a4e635fe288432b51" name="a106f2c36bae32e4a4e635fe288432b51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a106f2c36bae32e4a4e635fe288432b51">&#9670;&#160;</a></span>n_species()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::SimSystem::n_species </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of species added so far. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of species; the rate matrices have this many rows and columns </dd></dl>
+
+</div>
+</div>
+<a id="a85eabed8484e34e44c490e95b63093df" name="a85eabed8484e34e44c490e95b63093df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85eabed8484e34e44c490e95b63093df">&#9670;&#160;</a></span>occlusion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classtttrlib_1_1SimGrid.html">SimGrid</a> &amp; tttrlib::SimSystem::occlusion </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The occlusion mask, as given to <a class="el" href="#ae1bd298d4cd6121662b7cc82d7ab365b">set_occlusion()</a>. </p>
+<p>Where the mask is 0 a molecule moves freely; where it is 1 or more a molecule cannot go. A value between 0 and 1 stops a step with that probability. Outside the grid the mask is 0. </p><dl class="section return"><dt>Returns</dt><dd>the mask (positions in µm); an empty grid when none is set </dd></dl>
+
+</div>
+</div>
+<a id="ae57c8f25a45d7b320905882351b27a21" name="ae57c8f25a45d7b320905882351b27a21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae57c8f25a45d7b320905882351b27a21">&#9670;&#160;</a></span>population()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; double &gt; &amp; tttrlib::SimSystem::population </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mean number of molecules in the box for each species, as given to <a class="el" href="#abc542c3c6274c56ea4867cc488c558f3" title="Open-volume FCS: expected number of molecules of a species (surface-flux injection).">set_population()</a>. </p>
+<dl class="section return"><dt>Returns</dt><dd>one mean number per species index, up to the largest index that was set (molecules); 0 for a species in between that was not set; empty when no population is set </dd></dl>
+
+</div>
+</div>
 <a id="afcd1d9d49e1f82bcf989279a6720132a" name="afcd1d9d49e1f82bcf989279a6720132a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afcd1d9d49e1f82bcf989279a6720132a">&#9670;&#160;</a></span>set_background_decay()</h2>
 
@@ -182,7 +580,78 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_occlusion</b> () 
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Micro-time (FLIM) decay pattern for background photons (e.g. scatter/IRF or a flat "dark" distribution) so background carries a realistic micro-time instead of 0. <span class="tt"><a class="el" href="#afcd1d9d49e1f82bcf989279a6720132a">set_background_decay</a></span> broadcasts one pattern to all channels; <span class="tt">set_background_decays</span> gives one per channel. Empty vector =&gt; background micro-time 0. </p>
+<p>Micro-time (FLIM) decay pattern for background photons (e.g. scatter/IRF or a flat "dark" distribution) so background carries a realistic micro-time instead of 0. <span class="tt"><a class="el" href="#afcd1d9d49e1f82bcf989279a6720132a">set_background_decay</a></span> broadcasts one pattern to all channels; <span class="tt"><a class="el" href="#a254f6c55dec2dcfd9adbc897297e9d20" title="Sets the decay patterns from which the micro times of background photons are drawn,...">set_background_decays</a></span> gives one per channel. Empty vector =&gt; background micro-time 0. </p>
+
+</div>
+</div>
+<a id="a254f6c55dec2dcfd9adbc897297e9d20" name="a254f6c55dec2dcfd9adbc897297e9d20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a254f6c55dec2dcfd9adbc897297e9d20">&#9670;&#160;</a></span>set_background_decays()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::SimSystem::set_background_decays </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="classtttrlib_1_1SimDecay.html">SimDecay</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the decay patterns from which the micro times of background photons are drawn, one per detection channel. </p>
+<p>A list with exactly one pattern is used for all channels. A channel without a pattern, or with an empty one, gets the micro time 0 for its background photons. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">d</td><td>list of <a class="el" href="classtttrlib_1_1SimDecay.html" title="A decay pattern: the probability of each micro time bin, from which the simulation draws the micro ti...">SimDecay</a>; element j belongs to channel j </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7ef152e9e903d16f5a6ccdd1fa4d6096" name="a7ef152e9e903d16f5a6ccdd1fa4d6096"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ef152e9e903d16f5a6ccdd1fa4d6096">&#9670;&#160;</a></span>set_box()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::SimSystem::set_box </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>box_xy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>box_z</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the size of the simulated volume: an ellipsoid around the origin, where the focus is. </p>
+<p>The molecules of a population (set_population) start inside the ellipsoid, new ones enter through its surface, and a molecule that leaves it is removed. Without a population the box is not used: emitters at given positions are not held inside it. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">box_xy</td><td>half axis of the ellipsoid along x and y (µm); default 2.0 </td></tr>
+    <tr><td class="paramname">box_z</td><td>half axis of the ellipsoid along z (µm); default 4.0 </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -255,6 +724,39 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_occlusion</b> () 
 
 </div>
 </div>
+<a id="aebe262dd05a144b5f4301860558fd5b4" name="aebe262dd05a144b5f4301860558fd5b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebe262dd05a144b5f4301860558fd5b4">&#9670;&#160;</a></span>set_flow_field()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::SimSystem::set_flow_field </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtttrlib_1_1SimVectorGrid.html">SimVectorGrid</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>f</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the velocity field that carries the mobile molecules along, on top of diffusion. </p>
+<p>A species follows the field multiplied by its v_scale. A field on a grid must cover the whole box when a population is set, and the fastest step per time window must stay below a quarter of the grid spacing; <a class="el" href="classtttrlib_1_1SimEngine.html" title="Assembles a sample, an excitation grid and per-channel detection grids, and runs the simulation,...">SimEngine</a> raises an error otherwise. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">f</td><td>the field (µm per time unit of <a class="el" href="structtttrlib_1_1SimIntegrator.html#a6c21addb3940fcae2b880ae91f3a6b8e">SimIntegrator.dt</a>); an empty field means no flow </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ae1bd298d4cd6121662b7cc82d7ab365b" name="ae1bd298d4cd6121662b7cc82d7ab365b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae1bd298d4cd6121662b7cc82d7ab365b">&#9670;&#160;</a></span>set_occlusion()</h2>
 
@@ -278,6 +780,34 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_occlusion</b> () 
 </table>
 </div><div class="memdoc">
 <p>Occlusion mask: 0 = freely accessible, 1 = impermeable. Stored as <em>occlusion</em> (not accessibility) because <a class="el" href="classtttrlib_1_1SimGrid.html#aedbf3c35730b517f4d06bc972eb925e1">SimGrid::at</a> returns 0 outside the lattice, so "outside the mask" must read as free — the inverted spelling would put an invisible wall around the mask. </p>
+
+</div>
+</div>
+<a id="acb5a591c38318fbccde2aa73820eafa6" name="acb5a591c38318fbccde2aa73820eafa6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb5a591c38318fbccde2aa73820eafa6">&#9670;&#160;</a></span>species()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="structtttrlib_1_1SimSpecies.html">SimSpecies</a> &gt; &amp; tttrlib::SimSystem::species </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The species in the order they were added. </p>
+<dl class="section return"><dt>Returns</dt><dd>list of <a class="el" href="structtttrlib_1_1SimSpecies.html" title="Photophysical properties of one species/state.">SimSpecies</a>; in Python a tuple of copies, so a change of an element does not reach the system </dd></dl>
 
 </div>
 </div>

@@ -43,6 +43,12 @@ instrument is inspected.
          if (p / "tttr-data").is_dir()), "."))
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 25-30
 
 Read the TTTR Stream
@@ -63,6 +69,12 @@ saved the CLSM data to PQ HT3 files.
     tttr_leica = tttrlib.TTTR(fn_leica_sp8)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 38-43
 
 CLSM marker (Custom setup)
@@ -78,6 +90,12 @@ event type equals to 1 (photons have an event type of 0).
     e = tttr_custom.get_event_type()
     c = tttr_custom.get_routing_channel()
     special_events = np.where(e == 1)
+
+
+
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 48-51
@@ -98,6 +116,17 @@ the 2 the end of a line.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_marker_001.png
+   :alt: plot marker
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_marker_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 59-63
 
 CLSM marker (Leica)
@@ -115,6 +144,12 @@ dataset.
     m = tttr_leica.micro_times
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 69-73
 
 The routing channels are inspected to determine the actual channel
@@ -130,6 +165,24 @@ Look for used channels
     print(y)
     plt.plot(y)
     plt.show()
+
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_marker_002.png
+   :alt: plot marker
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_marker_002.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    [      0 3009504       0       0       0       0       0       0       0
+           0       0       0       0       0       0   95325]
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 79-100
@@ -164,6 +217,17 @@ fluctuates.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_marker_003.png
+   :alt: plot marker
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_marker_003.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 104-107
 
 To make sure that the routing channel 1 is indeed a detection channels,
@@ -180,6 +244,17 @@ times.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_marker_004.png
+   :alt: plot marker
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_marker_004.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 113-117
 
 Next, to identify if in addition to the channel number 15 the markers are identified
@@ -194,6 +269,17 @@ event type 1).
     y = np.bincount(c[np.where(e == 1)])
     plt.plot(y)
     plt.show()
+
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_marker_005.png
+   :alt: plot marker
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_marker_005.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 122-130
@@ -215,6 +301,17 @@ time value of 1 is always succeeded by a micro time value of 2.
     m_ch_15 = m[np.where(c == 15)]
     plt.plot(m_ch_15)
     plt.show()
+
+
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_marker_006.png
+   :alt: plot marker
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_marker_006.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 136-150
@@ -243,6 +340,17 @@ On closer inspection, however, steps in the macro time are visible.
     plt.show()
 
 
+
+
+.. image-sg:: /auto_examples/flim/images/sphx_glr_plot_marker_007.png
+   :alt: plot marker
+   :srcset: /auto_examples/flim/images/sphx_glr_plot_marker_007.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 155-167
 
 To sum up, in the Leica SP8 PTU files
@@ -268,6 +376,11 @@ how the frame and line marker are integrated into the event data stream.
 The encoding of the frame and line markers of the custom setup is more widespread. Thus, it is
 the default when reading CLSM data. Moreover, the meta data (which was not discussed here)
 contains additional (optional) information on how to read/process the photon stream.
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.905 seconds)
 
 
 .. _sphx_glr_download_auto_examples_flim_plot_marker.py:

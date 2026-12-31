@@ -106,27 +106,27 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a1e27e0a34b171a13ff05895badf00884" id="r_a1e27e0a34b171a13ff05895badf00884"><td class="memItemLeft" align="right" valign="top"><a id="a1e27e0a34b171a13ff05895badf00884" name="a1e27e0a34b171a13ff05895badf00884"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>StreamingCLSMImage</b> (std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; prototype, <a class="el" href="classCLSMSettings.html">CLSMSettings</a> settings=<a class="el" href="classCLSMSettings.html">CLSMSettings</a>(), int mode=LIVE, std::vector&lt; int &gt; channels=std::vector&lt; int &gt;())</td></tr>
-<tr class="memitem:ace3a1f6155a0027b1a41649ae6c4e9fd" id="r_ace3a1f6155a0027b1a41649ae6c4e9fd"><td class="memItemLeft" align="right" valign="top"><a id="ace3a1f6155a0027b1a41649ae6c4e9fd" name="ace3a1f6155a0027b1a41649ae6c4e9fd"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_event</b> (uint64_t macro_time, uint16_t micro_time, int8_t routing_channel, int8_t event_type)</td></tr>
-<tr class="memitem:a9368412cff2c975eaf443c8c1d27945c" id="r_a9368412cff2c975eaf443c8c1d27945c"><td class="memItemLeft" align="right" valign="top"><a id="a9368412cff2c975eaf443c8c1d27945c" name="a9368412cff2c975eaf443c8c1d27945c"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>push_events</b> (const uint64_t *macro_times, const uint16_t *micro_times, const int8_t *routing_channels, const int8_t *event_types, int n)</td></tr>
+<tr class="memitem:ace3a1f6155a0027b1a41649ae6c4e9fd" id="r_ace3a1f6155a0027b1a41649ae6c4e9fd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace3a1f6155a0027b1a41649ae6c4e9fd">push_event</a> (uint64_t macro_time, uint16_t micro_time, int8_t routing_channel, int8_t event_type)</td></tr>
+<tr class="memdesc:ace3a1f6155a0027b1a41649ae6c4e9fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Feeds one event of the stream: a photon or a marker.  <br /></td></tr>
+<tr class="memitem:a9368412cff2c975eaf443c8c1d27945c" id="r_a9368412cff2c975eaf443c8c1d27945c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9368412cff2c975eaf443c8c1d27945c">push_events</a> (const uint64_t *macro_times, const uint16_t *micro_times, const int8_t *routing_channels, const int8_t *event_types, int n)</td></tr>
+<tr class="memdesc:a9368412cff2c975eaf443c8c1d27945c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Feeds a chunk of events; the four arrays hold one value per event.  <br /></td></tr>
 <tr class="memitem:a0a71b4f552220df627587321aaeed4b7" id="r_a0a71b4f552220df627587321aaeed4b7"><td class="memItemLeft" align="right" valign="top"><a id="a0a71b4f552220df627587321aaeed4b7" name="a0a71b4f552220df627587321aaeed4b7"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>push_tttr</b> (std::shared_ptr&lt; <a class="el" href="classTTTR.html">TTTR</a> &gt; chunk)</td></tr>
 <tr class="memdesc:a0a71b4f552220df627587321aaeed4b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Feed every event of a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> chunk, as an acquisition would deliver it. <br /></td></tr>
 <tr class="memitem:aaa881f8001afab9832f49e18610dd7b5" id="r_aaa881f8001afab9832f49e18610dd7b5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa881f8001afab9832f49e18610dd7b5">flush</a> ()</td></tr>
-<tr class="memitem:abdafdc946d189e4558d248f9d871ff5e" id="r_abdafdc946d189e4558d248f9d871ff5e"><td class="memItemLeft" align="right" valign="top"><a id="abdafdc946d189e4558d248f9d871ff5e" name="abdafdc946d189e4558d248f9d871ff5e"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>get_mode</b> () const</td></tr>
-<tr class="memitem:ae7d2fe244ac68a9603542d0c632a91d4" id="r_ae7d2fe244ac68a9603542d0c632a91d4"><td class="memItemLeft" align="right" valign="top"><a id="ae7d2fe244ac68a9603542d0c632a91d4" name="ae7d2fe244ac68a9603542d0c632a91d4"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>set_mode</b> (int mode)</td></tr>
+<tr class="memitem:abdafdc946d189e4558d248f9d871ff5e" id="r_abdafdc946d189e4558d248f9d871ff5e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abdafdc946d189e4558d248f9d871ff5e">get_mode</a> () const</td></tr>
+<tr class="memdesc:abdafdc946d189e4558d248f9d871ff5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The mode that decides which image <a class="el" href="#a20cc91e44fd83973b2f30a599ef6a6b7">get_intensity()</a> gives.  <br /></td></tr>
+<tr class="memitem:ae7d2fe244ac68a9603542d0c632a91d4" id="r_ae7d2fe244ac68a9603542d0c632a91d4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7d2fe244ac68a9603542d0c632a91d4">set_mode</a> (int mode)</td></tr>
+<tr class="memdesc:ae7d2fe244ac68a9603542d0c632a91d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chooses which image <a class="el" href="#a20cc91e44fd83973b2f30a599ef6a6b7">get_intensity()</a> gives; allowed at any time, also between chunks.  <br /></td></tr>
 <tr class="memitem:a5e49cb2a3217159b14b47c240d5a045d" id="r_a5e49cb2a3217159b14b47c240d5a045d"><td class="memItemLeft" align="right" valign="top"><a id="a5e49cb2a3217159b14b47c240d5a045d" name="a5e49cb2a3217159b14b47c240d5a045d"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>clear</b> ()</td></tr>
 <tr class="memdesc:a5e49cb2a3217159b14b47c240d5a045d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop the accumulated sum, the current frame, and the frame count. <br /></td></tr>
-<tr class="memitem:abef75f098bf86a0921502abb15088941" id="r_abef75f098bf86a0921502abb15088941"><td class="memItemLeft" align="right" valign="top"><a id="abef75f098bf86a0921502abb15088941" name="abef75f098bf86a0921502abb15088941"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>frames_completed</b> () const</td></tr>
-<tr class="memitem:ac987a8ef40c4ea10f90862460d0555be" id="r_ac987a8ef40c4ea10f90862460d0555be"><td class="memItemLeft" align="right" valign="top"><a id="ac987a8ef40c4ea10f90862460d0555be" name="ac987a8ef40c4ea10f90862460d0555be"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_lines</b> () const</td></tr>
-<tr class="memitem:ad0230e9f234af37e88f57cd7429a079a" id="r_ad0230e9f234af37e88f57cd7429a079a"><td class="memItemLeft" align="right" valign="top"><a id="ad0230e9f234af37e88f57cd7429a079a" name="ad0230e9f234af37e88f57cd7429a079a"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>n_pixel</b> () const</td></tr>
+<tr class="memitem:abef75f098bf86a0921502abb15088941" id="r_abef75f098bf86a0921502abb15088941"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abef75f098bf86a0921502abb15088941">frames_completed</a> () const</td></tr>
+<tr class="memdesc:abef75f098bf86a0921502abb15088941"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of frames that were completed and added to the sum since the start or the last <a class="el" href="#a5e49cb2a3217159b14b47c240d5a045d" title="Drop the accumulated sum, the current frame, and the frame count.">clear()</a>.  <br /></td></tr>
+<tr class="memitem:ac987a8ef40c4ea10f90862460d0555be" id="r_ac987a8ef40c4ea10f90862460d0555be"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac987a8ef40c4ea10f90862460d0555be">n_lines</a> () const</td></tr>
+<tr class="memdesc:ac987a8ef40c4ea10f90862460d0555be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of lines of the image, taken from the first completed frame.  <br /></td></tr>
+<tr class="memitem:ad0230e9f234af37e88f57cd7429a079a" id="r_ad0230e9f234af37e88f57cd7429a079a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0230e9f234af37e88f57cd7429a079a">n_pixel</a> () const</td></tr>
+<tr class="memdesc:ad0230e9f234af37e88f57cd7429a079a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of pixels in a line of the image, taken from the first completed frame.  <br /></td></tr>
 <tr class="memitem:aee953a43ac0b74c7f12eaa740c8ad2fa" id="r_aee953a43ac0b74c7f12eaa740c8ad2fa"><td class="memItemLeft" align="right" valign="top"><a id="aee953a43ac0b74c7f12eaa740c8ad2fa" name="aee953a43ac0b74c7f12eaa740c8ad2fa"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>events_in_current_frame</b> () const</td></tr>
 <tr class="memdesc:aee953a43ac0b74c7f12eaa740c8ad2fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Events buffered for the frame currently being scanned. <br /></td></tr>
@@ -165,6 +165,34 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>get_integrated</b> (u
 </table>
 </div><div class="memdoc">
 <p>Close the frame still being filled. The last frame of an acquisition has no following frame marker, so without this it is never reconstructed. </p>
+
+</div>
+</div>
+<a id="abef75f098bf86a0921502abb15088941" name="abef75f098bf86a0921502abb15088941"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abef75f098bf86a0921502abb15088941">&#9670;&#160;</a></span>frames_completed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::StreamingCLSMImage::frames_completed </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of frames that were completed and added to the sum since the start or the last <a class="el" href="#a5e49cb2a3217159b14b47c240d5a045d" title="Drop the accumulated sum, the current frame, and the frame count.">clear()</a>. </p>
+<p>A frame is complete when the next frame marker arrives or when <a class="el" href="#aaa881f8001afab9832f49e18610dd7b5">flush()</a> is called. A frame with another number of lines or pixels than the first completed frame is dropped: it is not counted and not added. </p><dl class="section return"><dt>Returns</dt><dd>number of frames </dd></dl>
 
 </div>
 </div>
@@ -235,6 +263,229 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>get_integrated</b> (u
 </table>
 </div><div class="memdoc">
 <p>The image for the current mode: the frame being scanned (LIVE) or the sum over completed frames (INTEGRATING). Shape (n_lines, n_pixel). </p>
+
+</div>
+</div>
+<a id="abdafdc946d189e4558d248f9d871ff5e" name="abdafdc946d189e4558d248f9d871ff5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdafdc946d189e4558d248f9d871ff5e">&#9670;&#160;</a></span>get_mode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::StreamingCLSMImage::get_mode </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The mode that decides which image <a class="el" href="#a20cc91e44fd83973b2f30a599ef6a6b7">get_intensity()</a> gives. </p>
+<dl class="section return"><dt>Returns</dt><dd>0 (LIVE): the frame being scanned; 1 (INTEGRATING): the sum over the completed frames. Default 0 </dd></dl>
+
+</div>
+</div>
+<a id="ac987a8ef40c4ea10f90862460d0555be" name="ac987a8ef40c4ea10f90862460d0555be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac987a8ef40c4ea10f90862460d0555be">&#9670;&#160;</a></span>n_lines()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::StreamingCLSMImage::n_lines </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of lines of the image, taken from the first completed frame. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of lines; 0 before the first frame is complete </dd></dl>
+
+</div>
+</div>
+<a id="ad0230e9f234af37e88f57cd7429a079a" name="ad0230e9f234af37e88f57cd7429a079a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0230e9f234af37e88f57cd7429a079a">&#9670;&#160;</a></span>n_pixel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tttrlib::StreamingCLSMImage::n_pixel </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of pixels in a line of the image, taken from the first completed frame. </p>
+<dl class="section return"><dt>Returns</dt><dd>number of pixels per line; 0 before the first frame is complete </dd></dl>
+
+</div>
+</div>
+<a id="ace3a1f6155a0027b1a41649ae6c4e9fd" name="ace3a1f6155a0027b1a41649ae6c4e9fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace3a1f6155a0027b1a41649ae6c4e9fd">&#9670;&#160;</a></span>push_event()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingCLSMImage::push_event </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>macro_time</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>micro_time</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int8_t</td>          <td class="paramname"><span class="paramname"><em>routing_channel</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int8_t</td>          <td class="paramname"><span class="paramname"><em>event_type</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Feeds one event of the stream: a photon or a marker. </p>
+<p>A frame marker closes the open frame, adds it to the sum and opens the next frame. Events before the first frame marker are dropped. The events of the open frame are kept until the frame closes. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">macro_time</td><td>macro time of the event (clock ticks) </td></tr>
+    <tr><td class="paramname">micro_time</td><td>micro time of the event (micro time channels) </td></tr>
+    <tr><td class="paramname">routing_channel</td><td>routing channel of the event </td></tr>
+    <tr><td class="paramname">event_type</td><td>event type of the event, as a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object holds it (photon or marker) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9368412cff2c975eaf443c8c1d27945c" name="a9368412cff2c975eaf443c8c1d27945c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9368412cff2c975eaf443c8c1d27945c">&#9670;&#160;</a></span>push_events()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingCLSMImage::push_events </td>
+          <td>(</td>
+          <td class="paramtype">const uint64_t *</td>          <td class="paramname"><span class="paramname"><em>macro_times</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint16_t *</td>          <td class="paramname"><span class="paramname"><em>micro_times</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int8_t *</td>          <td class="paramname"><span class="paramname"><em>routing_channels</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int8_t *</td>          <td class="paramname"><span class="paramname"><em>event_types</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Feeds a chunk of events; the four arrays hold one value per event. </p>
+<p>This is the C++ entry for a chunk. From Python use push_tttr with a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object that holds the chunk. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">macro_times</td><td>macro times of the events (clock ticks) </td></tr>
+    <tr><td class="paramname">micro_times</td><td>micro times of the events (micro time channels) </td></tr>
+    <tr><td class="paramname">routing_channels</td><td>routing channels of the events </td></tr>
+    <tr><td class="paramname">event_types</td><td>event types of the events, as a <a class="el" href="classTTTR.html" title="Time-Tagged Time-Resolved (TTTR) data class.">TTTR</a> object holds them </td></tr>
+    <tr><td class="paramname">n</td><td>number of events </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae7d2fe244ac68a9603542d0c632a91d4" name="ae7d2fe244ac68a9603542d0c632a91d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7d2fe244ac68a9603542d0c632a91d4">&#9670;&#160;</a></span>set_mode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tttrlib::StreamingCLSMImage::set_mode </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>mode</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Chooses which image <a class="el" href="#a20cc91e44fd83973b2f30a599ef6a6b7">get_intensity()</a> gives; allowed at any time, also between chunks. </p>
+<p>The switch drops nothing: the sum over the completed frames grows in both modes. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mode</td><td>1 (INTEGRATING) for the sum over the completed frames; every other value means 0 (LIVE), the frame being scanned </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

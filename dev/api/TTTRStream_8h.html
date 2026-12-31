@@ -178,7 +178,7 @@ std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>d
 <div class="line">}</div>
 <div class="line">t.<a class="code hl_function" href="classTTTR.html#a10d89dd42468ae1d16f6790022c0fa29">set_header</a>(<span class="keyword">new</span> <a class="code hl_class" href="classTTTRHeader.html">TTTRHeader</a>(<span class="stringliteral">&quot;run.ptu&quot;</span>, info.container_type));</div>
 <div class="line">t.<a class="code hl_function" href="classTTTR.html#a599a93e1fc29c28a32d1de5d4aaff312">apply_container_channels</a>(info.container_type);</div>
-<div class="ttc" id="aclassTTTRHeader_html"><div class="ttname"><a href="classTTTRHeader.html">TTTRHeader</a></div><div class="ttdef"><b>Definition</b> TTTRHeader.h:44</div></div>
+<div class="ttc" id="aclassTTTRHeader_html"><div class="ttname"><a href="classTTTRHeader.html">TTTRHeader</a></div><div class="ttdoc">The header of a TTTR file: a list of tags (name, index, value, type) with the settings of the measure...</div><div class="ttdef"><b>Definition</b> TTTRHeader.h:54</div></div>
 <div class="ttc" id="aclassTTTR_html"><div class="ttname"><a href="classTTTR.html">TTTR</a></div><div class="ttdoc">Time-Tagged Time-Resolved (TTTR) data class.</div><div class="ttdef"><b>Definition</b> TTTR.h:253</div></div>
 <div class="ttc" id="aclassTTTR_html_a10d89dd42468ae1d16f6790022c0fa29"><div class="ttname"><a href="classTTTR.html#a10d89dd42468ae1d16f6790022c0fa29">TTTR::set_header</a></div><div class="ttdeci">void set_header(TTTRHeader *v)</div><div class="ttdoc">Set the header for the TTTR object.</div></div>
 <div class="ttc" id="aclassTTTR_html_a599a93e1fc29c28a32d1de5d4aaff312"><div class="ttname"><a href="classTTTR.html#a599a93e1fc29c28a32d1de5d4aaff312">TTTR::apply_container_channels</a></div><div class="ttdeci">void apply_container_channels(int container_type)</div><div class="ttdoc">Apply the channel conventions a container keeps outside its records.</div></div>
@@ -261,7 +261,7 @@ std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>d
 
 <p>True if a buffer of these records can be decoded on its own. </p>
 <p>The encodings that cannot are not gaps in the dispatch table; each needs something that is not in the record stream. A CZ ConfoCor3 record carries no channel &ndash; the header does. A BrightEyes word means nothing without the instrument's sample clock. FLIM LABS records are read out of a JSON envelope that says which of the two layouts they are. SM interleaves word widths.</p>
-<dl class="section note"><dt>Note</dt><dd>CZ-CONFOCOR3 <em>is</em> decodable here, and its channel comes back as whatever the caller left in the array, because the record does not carry one. See TTTR::backfill_cz_routing_channels. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>CZ-CONFOCOR3 <em>is</em> decodable here, and its channel comes back as 0, because the record does not carry one. See TTTR::backfill_cz_routing_channels. </dd></dl>
 
 </div>
 </div>

@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/pda';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fluorescence-tools.github.io/tttrlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tpeulen.github.io/tttrlib/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
@@ -81,6 +81,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.27.0a1" />
+    <meta name="docbuild:last-update" content="2026-12-31, commit 059d9347b"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -473,6 +474,7 @@
 <li class="toctree-l1"><a class="reference internal" href="streaming.html">Live analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Numerical kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">Other names</a></li>
 </ul>
 </div>
 </nav></div>
@@ -582,7 +584,7 @@
 <td><p>Burst-wise photon-partition likelihood for K-channel PDA.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#api-pdacallback"><span class="std std-ref">PdaCallback</span></a></p></td>
-<td><p>C++ includes: PdaCallback.h</p></td>
+<td><p>The function that <code class="docutils literal notranslate"><span class="pre">Pda.get_1dhistogram</span></code> uses to turn the photon counts of two channels into the x value of the 1D histogram.</p></td>
 </tr>
 </tbody>
 </table>
@@ -603,13 +605,13 @@
 <td><p>Convert a number or string to an integer, or return 0 if no arguments are given. If x is a number, return x.__int__(). For floating point numbers, this truncates towards zero.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">S1S2_pF</span></code>()</p></td>
-<td><p>Pda::S1S2_pF calculating p(G,R), several ratios using the same same P(F)</p></td>
+<td><p>Calculates p(G,R) for several ratios using the same P(F).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">S1S2_pF_optimized</span></code>()</p></td>
 <td><p>Calculates p(G,R) for several ratios using the same P(F) (optimized).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">append</span></code>()</p></td>
-<td><p>Pda::append Appends a species.</p></td>
+<td><p>Appends a species to the Pda object.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">background_ch1</span></code></p></td>
 <td></td>
@@ -618,40 +620,40 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear_probability_ch1</span></code>()</p></td>
-<td><p>Pda::clear_probability_ch1 Clears the model and removes all species.</p></td>
+<td><p>Clears the model and removes all species from the Pda object.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_experimental_histograms</span></code>()</p></td>
-<td><p>Pda::compute_experimental_histograms Parameters ———- * `tttr_data[in]` : * `s1s2[out]` : * `dim1[out]` : * `dim2[out]` : * `ps[out]` : * `dim_ps[out]` : * `channels_1` : routing channel numbers that are used for the first channel in the S1S2 matrix. Photons with this channel number are counted and increment values in the S1S2 matrix. * `channels_2` : routing channel numbers that are used for the second channel in the S1S2 matrix.Photons with this channel number are counted and increment values in the S1S2 matrix. * `maximum_number_of_photons` : The maximum number of photons in the computed S1S2 matrix * `minimum_number_of_photons` : The minimum number of photons in a time window and in the S1S2 matrix * `minimum_time_window_length` : The minimum length of a time windows in units of milli seconds.</p></td>
+<td><p>Computes experimental histograms.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">conv_pF</span></code>()</p></td>
-<td><p>Pda::conv_pF Convolves the Fluorescence matrix F1F2 with the background to yield the signal matrix S1S2</p></td>
+<td><p>Convolves the fluorescence matrix F1F2 with the background to yield the signal matrix S1S2.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">evaluate</span></code>()</p></td>
-<td><p>Pda::evaluate Computes the S1S2 histogram.</p></td>
+<td><p>Computes the S1S2 histogram.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">getPF</span></code>()</p></td>
-<td><p>Pda::getPF Set the probability P(F)</p></td>
+<td><p>Get the probability P(F).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_1dhistogram</span></code>()</p></td>
-<td><p>Pda::get_1dhistogram Returns a one dimensional histogram of the 2D counting array of the two channels.</p></td>
+<td><p>Computes a 1D histogram from the 2D counting array of the two channels.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_1dhistogram_per_species</span></code>()</p></td>
 <td><p>One projected 1D histogram per species, each at amplitude 1.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_S1S2_matrix</span></code>()</p></td>
-<td><p>Pda::get_S1S2_matrix Returns the S1S2 matrix that contains the photon counts in the two channels</p></td>
+<td><p>Returns the S1S2 matrix that contains the photon counts in the two channels.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_amplitudes</span></code>()</p></td>
-<td><p>Pda::get_amplitudes Returns the amplitudes of the species</p></td>
+<td><p>Returns the amplitudes of the species.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_implementation</span></code>()</p></td>
 <td><p>Get the current PDA implementation.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_probabilities_ch1</span></code>()</p></td>
-<td><p>Pda::get_probabilities_ch1 Returns the amplitudes of the species</p></td>
+<td><p>Returns the amplitudes of the species.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_probability_spectrum_ch1</span></code>()</p></td>
-<td><p>Pda::get_probability_spectrum_ch1 Get the theoretical probability spectrum of detecting a photon in the first channel</p></td>
+<td><p>Get the theoretical probability spectrum of detecting a photon in the first channel.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hist2d_nmax</span></code></p></td>
 <td></td>
@@ -672,7 +674,7 @@
 <td></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">poisson_0toN</span></code>()</p></td>
-<td><p>Pda::poisson_0toN Writes a Poisson distribution with an average lam, for 0..N into a vector starting at a specified index.</p></td>
+<td><p>Writes a Poisson distribution with an average lam for 0..N into a vector starting at a specified index.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">probabilities_ch1</span></code></p></td>
 <td></td>
@@ -681,22 +683,22 @@
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">setPF</span></code>()</p></td>
-<td><p>Pda::setPF Set the probability P(F)</p></td>
+<td><p>Set the probability P(F).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_amplitudes</span></code>()</p></td>
-<td><p>Pda::set_amplitudes Sets the amplitudes of the species.</p></td>
+<td><p>Sets the amplitudes of the species.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_callback</span></code>()</p></td>
-<td><p>Pda::set_callback Set the callback (cb) for the computation of a 1D histogram.</p></td>
+<td><p>Set the callback (cb) for the computation of a 1D histogram.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_implementation</span></code>()</p></td>
 <td><p>Set the PDA implementation.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_probabilities_ch1</span></code>()</p></td>
-<td><p>Pda::set_probabilities_ch1 Sets the theoretical probabilities for detecting a the species in the first channel.</p></td>
+<td><p>Sets the theoretical probabilities for detecting a species in the first channel.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_probability_spectrum_ch1</span></code>()</p></td>
-<td><p>Pda::set_probability_spectrum_ch1 Set the theoretical probability spectrum of detecting a photon in the first channel</p></td>
+<td><p>Set the theoretical probability spectrum of detecting a photon in the first channel</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">species_amplitudes</span></code></p></td>
 <td></td>
@@ -722,10 +724,10 @@
 <td><p>Background box currently in use, one entry per channel.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_bursts</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of bursts the object was made with.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_n_channels</span></code>()</p></td>
-<td></td>
+<td><p>Gives the number of detection channels of every burst.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_background_correction</span></code>()</p></td>
 <td><p>Exact, untruncated log background correction for one burst.</p></td>
@@ -737,7 +739,7 @@
 <td><p>The full (n_points x n_bursts) grid of log likelihoods.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">log_multinomial_pmf</span></code>()</p></td>
-<td><p>Log multinomial probability of <code class="docutils literal notranslate"><span class="pre">counts</span></code> under probabilities <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p></td>
+<td><p>Log multinomial probability of `counts` under probabilities `p`.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">total_log_likelihood</span></code>()</p></td>
 <td><p>Sum over bursts of log L, for a grid of probability vectors.</p></td>
@@ -749,7 +751,7 @@
 </section>
 <section id="pdacallback">
 <span id="api-pdacallback"></span><h3>PdaCallback<a class="headerlink" href="#pdacallback" title="Link to this heading">#</a></h3>
-<p>C++ includes: PdaCallback.h</p>
+<p>The function that <code class="docutils literal notranslate"><span class="pre">Pda.get_1dhistogram</span></code> uses to turn the photon counts of two channels into the x value of the 1D histogram.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -757,7 +759,7 @@
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">run</span></code>()</p></td>
-<td><p>PdaCallback::run</p></td>
+<td><p>Gives the x value of the 1D histogram for one pair of photon counts.</p></td>
 </tr>
 </tbody>
 </table>
@@ -863,7 +865,7 @@
 
   <p class="copyright">
     
-      © Copyright 2021 - 2026, tttrlib developers (BSD).
+      © Copyright 2018 - 2026, tttrlib developers. MIT license.
       <br/>
     
   </p>
@@ -882,6 +884,11 @@
   
   
     <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-31, commit 059d9347b.
+  <br/>
+</p></div>
       
         <div class="footer-item">
 <p class="theme-version">

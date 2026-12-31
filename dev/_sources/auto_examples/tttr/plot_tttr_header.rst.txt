@@ -30,13 +30,16 @@ Accessing header data
 =====================
 A ``TTTR`` object has the attribute ``header``, a :class:`tttrlib.TTTRHeader`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-29
+.. GENERATED FROM PYTHON SOURCE LINES 14-32
 
 .. code-block:: Python
 
 
     import os
     from pathlib import Path
+
+    import matplotlib.pyplot as plt
+    import numpy as np
     import tttrlib
 
     # Use TTTRLIB_DATA if set, otherwise fall back to repository layout
@@ -50,7 +53,13 @@ A ``TTTR`` object has the attribute ``header``, a :class:`tttrlib.TTTRHeader`.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-38
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 33-41
 
 The most important attributes of the header are the :py:attr:`micro_time_resolution`
 and :py:attr:`macro_time_resolution`. Becker&Hickl Spc132 files files contain
@@ -61,7 +70,7 @@ that can be accessed via the :py:attr:`json` attribute of a header object. The
 :py:attr:`json` attribute of a header object is a JSON string. Setting the :py:attr:`json`
 attribute modifies the header / meta data of a TTTR object.
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-42
+.. GENERATED FROM PYTHON SOURCE LINES 41-45
 
 .. code-block:: Python
 
@@ -70,11 +79,17 @@ attribute modifies the header / meta data of a TTTR object.
     data = tttrlib.TTTR(str(DATA_ROOT / 'pq/ptu/pq_ptu_hh_t3.ptu'), 'PTU')
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-44
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 46-47
 
 the header can be accesses by the method get_header or as a property
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-50
+.. GENERATED FROM PYTHON SOURCE LINES 47-53
 
 .. code-block:: Python
 
@@ -85,7 +100,19 @@ the header can be accesses by the method get_header or as a property
     print(header_dict)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-60
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    {'MeasDesc_ContainerType': 0, 'MeasDesc_RecordType': 4, 'Tag Version': '1.0.00', 'tags': [{'idx': -1, 'name': 'File_GUID', 'type': 1073872895, 'value': '{D3D2D9C0-5B48-4D94-98CE-A5E2EA3558E6}'}, {'idx': -1, 'name': 'File_CreatingTime', 'type': 553648136, 'value': 1539705731.9470003}, {'idx': -1, 'name': 'Measurement_SubMode', 'type': 268435464, 'value': 1}, {'idx': -1, 'name': 'File_Comment', 'type': 1073872895, 'value': ''}, {'idx': -1, 'name': 'TTResult_StopReason', 'type': 268435464, 'value': 1}, {'idx': -1, 'name': 'Fast_Load_End', 'type': 4294901768, 'value': None}, {'idx': -1, 'name': 'CreatorSW_Name', 'type': 1073872895, 'value': 'SymPhoTime 64'}, {'idx': -1, 'name': 'CreatorSW_Version', 'type': 1073872895, 'value': '2.3'}, {'idx': -1, 'name': 'CreatorSW_SVNBuild', 'type': 268435464, 'value': 4724}, {'idx': -1, 'name': 'CreatorSW_Modules', 'type': 268435464, 'value': 0}, {'idx': -1, 'name': 'ImgHdr_Dimensions', 'type': 268435464, 'value': 1}, {'idx': -1, 'name': 'ImgHdr_Ident', 'type': 268435464, 'value': 3}, {'idx': -1, 'name': 'UsrPulseCfg', 'type': 1073872895, 'value': 'Standard'}, {'idx': -1, 'name': 'UsrPulseCfgIdx', 'type': 268435464, 'value': 0}, {'idx': 0, 'name': 'UsrHeadName', 'type': 1073872895, 'value': '488.0nm (A488)'}, {'idx': 1, 'name': 'UsrHeadName', 'type': 1073872895, 'value': 'Disabled'}, {'idx': -1, 'name': 'Sep2_SerialNo', 'type': 1073872895, 'value': '1024780'}, {'idx': -1, 'name': 'Sep2_FirmwareVersion', 'type': 1073872895, 'value': '1.05.419'}, {'idx': -1, 'name': 'Sep2_SCM_000_SerialNo', 'type': 1073872895, 'value': '1023107'}, {'idx': -1, 'name': 'Sep2_SOM_100_SerialNo', 'type': 1073872895, 'value': '1025961'}, {'idx': -1, 'name': 'Sep2_SOM_100_BaseOscFreq', 'type': 536870920, 'value': 80000000.0}, {'idx': -1, 'name': 'Sep2_SOM_100_Divider', 'type': 268435464, 'value': 1}, {'idx': -1, 'name': 'Sep2_SOM_100_PreSync', 'type': 268435464, 'value': 0}, {'idx': -1, 'name': 'Sep2_SOM_100_SyncMask', 'type': 268435464, 'value': 1}, {'idx': -1, 'name': 'Sep2_SOM_100_InvSyncMask', 'type': 8, 'value': True}, {'idx': 0, 'name': 'Sep2_SOM_100_Seq_BurstLen', 'type': 268435464, 'value': 1}, {'idx': 0, 'name': 'Sep2_SOM_100_Seq_EnaOutput', 'type': 8, 'value': True}, {'idx': 0, 'name': 'Sep2_SOM_100_Seq_EnaSync', 'type': 8, 'value': True}, {'idx': 1, 'name': 'Sep2_SOM_100_Seq_BurstLen', 'type': 268435464, 'value': 0}, {'idx': 1, 'name': 'Sep2_SOM_100_Seq_EnaOutput', 'type': 8, 'value': False}, {'idx': 1, 'name': 'Sep2_SOM_100_Seq_EnaSync', 'type': 8, 'value': False}, {'idx': 2, 'name': 'Sep2_SOM_100_Seq_BurstLen', 'type': 268435464, 'value': 0}, {'idx': 2, 'name': 'Sep2_SOM_100_Seq_EnaOutput', 'type': 8, 'value': False}, {'idx': 2, 'name': 'Sep2_SOM_100_Seq_EnaSync', 'type': 8, 'value': False}, {'idx': 3, 'name': 'Sep2_SOM_100_Seq_BurstLen', 'type': 268435464, 'value': 0}, {'idx': 3, 'name': 'Sep2_SOM_100_Seq_EnaOutput', 'type': 8, 'value': False}, {'idx': 3, 'name': 'Sep2_SOM_100_Seq_EnaSync', 'type': 8, 'value': False}, {'idx': 4, 'name': 'Sep2_SOM_100_Seq_BurstLen', 'type': 268435464, 'value': 0}, {'idx': 4, 'name': 'Sep2_SOM_100_Seq_EnaOutput', 'type': 8, 'value': False}, {'idx': 4, 'name': 'Sep2_SOM_100_Seq_EnaSync', 'type': 8, 'value': False}, {'idx': 5, 'name': 'Sep2_SOM_100_Seq_BurstLen', 'type': 268435464, 'value': 0}, {'idx': 5, 'name': 'Sep2_SOM_100_Seq_EnaOutput', 'type': 8, 'value': False}, {'idx': 5, 'name': 'Sep2_SOM_100_Seq_EnaSync', 'type': 8, 'value': False}, {'idx': 6, 'name': 'Sep2_SOM_100_Seq_BurstLen', 'type': 268435464, 'value': 0}, {'idx': 6, 'name': 'Sep2_SOM_100_Seq_EnaOutput', 'type': 8, 'value': False}, {'idx': 6, 'name': 'Sep2_SOM_100_Seq_EnaSync', 'type': 8, 'value': False}, {'idx': 7, 'name': 'Sep2_SOM_100_Seq_BurstLen', 'type': 268435464, 'value': 0}, {'idx': 7, 'name': 'Sep2_SOM_100_Seq_EnaOutput', 'type': 8, 'value': False}, {'idx': 7, 'name': 'Sep2_SOM_100_Seq_EnaSync', 'type': 8, 'value': False}, {'idx': -1, 'name': 'Sep2_SLM_200_SerialNo', 'type': 1073872895, 'value': '1025949'}, {'idx': -1, 'name': 'Sep2_SLM_200_TriggerIndex', 'type': 268435464, 'value': 7}, {'idx': -1, 'name': 'Sep2_SLM_200_FineIntensity', 'type': 268435464, 'value': 65}, {'idx': -1, 'name': 'Sep2_SLM_200_CW_PulseDisable', 'type': 8, 'value': False}, {'idx': -1, 'name': 'Sep2_SLM_200_HeadType', 'type': 1073872895, 'value': 'LASER'}, {'idx': -1, 'name': 'Sep2_SLM_300_SerialNo', 'type': 1073872895, 'value': '1025947'}, {'idx': -1, 'name': 'Sep2_SLM_300_TriggerIndex', 'type': 268435464, 'value': 7}, {'idx': -1, 'name': 'Sep2_SLM_300_FineIntensity', 'type': 268435464, 'value': 0}, {'idx': -1, 'name': 'Sep2_SLM_300_CW_PulseDisable', 'type': 8, 'value': False}, {'idx': -1, 'name': 'Sep2_SLM_300_HeadType', 'type': 1073872895, 'value': 'LASER'}, {'idx': -1, 'name': 'Measurement_Mode', 'type': 268435464, 'value': 3}, {'idx': -1, 'name': 'HW_Type', 'type': 1073872895, 'value': 'HydraHarp'}, {'idx': -1, 'name': 'HW_SerialNo', 'type': 1073872895, 'value': '1011034'}, {'idx': -1, 'name': 'HW_Version', 'type': 1073872895, 'value': '2.0'}, {'idx': -1, 'name': 'HW_ExternalRefClock', 'type': 8, 'value': False}, {'idx': -1, 'name': 'HW_Modules', 'type': 268435464, 'value': 4}, {'idx': 0, 'name': 'HWModule_TypeCode', 'type': 268435464, 'value': 1000}, {'idx': 0, 'name': 'HWModule_VersCode', 'type': 268435464, 'value': 18153480}, {'idx': 1, 'name': 'HWModule_TypeCode', 'type': 268435464, 'value': 1010}, {'idx': 1, 'name': 'HWModule_VersCode', 'type': 268435464, 'value': 33620490}, {'idx': 2, 'name': 'HWModule_TypeCode', 'type': 268435464, 'value': 1040}, {'idx': 2, 'name': 'HWModule_VersCode', 'type': 268435464, 'value': 18219530}, {'idx': 3, 'name': 'HWModule_TypeCode', 'type': 268435464, 'value': 1040}, {'idx': 3, 'name': 'HWModule_VersCode', 'type': 268435464, 'value': 18153994}, {'idx': -1, 'name': 'HW_Markers', 'type': 268435464, 'value': 4}, {'idx': 0, 'name': 'HWMarkers_Enabled', 'type': 8, 'value': True}, {'idx': 0, 'name': 'HWMarkers_RisingEdge', 'type': 8, 'value': True}, {'idx': 1, 'name': 'HWMarkers_Enabled', 'type': 8, 'value': True}, {'idx': 1, 'name': 'HWMarkers_RisingEdge', 'type': 8, 'value': False}, {'idx': 2, 'name': 'HWMarkers_Enabled', 'type': 8, 'value': True}, {'idx': 2, 'name': 'HWMarkers_RisingEdge', 'type': 8, 'value': False}, {'idx': 3, 'name': 'HWMarkers_Enabled', 'type': 8, 'value': True}, {'idx': 3, 'name': 'HWMarkers_RisingEdge', 'type': 8, 'value': False}, {'idx': -1, 'name': 'HWMarkers_HoldOff', 'type': 268435464, 'value': 0}, {'idx': -1, 'name': 'HW_BaseResolution', 'type': 536870920, 'value': 9.999999960041972e-13}, {'idx': -1, 'name': 'MeasDesc_BinningFactor', 'type': 268435464, 'value': 4}, {'idx': -1, 'name': 'MeasDesc_Resolution', 'type': 536870920, 'value': 3.999999984016789e-12}, {'idx': -1, 'name': 'HWSync_CFDLevel', 'type': 268435464, 'value': 300}, {'idx': -1, 'name': 'HWSync_CFDZeroCross', 'type': 268435464, 'value': 10}, {'idx': -1, 'name': 'HWSync_Offset', 'type': 268435464, 'value': -12000}, {'idx': -1, 'name': 'HWSync_Divider', 'type': 268435464, 'value': 8}, {'idx': -1, 'name': 'HW_InpChannels', 'type': 268435464, 'value': 5}, {'idx': 0, 'name': 'HWInpChan_CFDLevel', 'type': 268435464, 'value': 20}, {'idx': 0, 'name': 'HWInpChan_CFDZeroCross', 'type': 268435464, 'value': 10}, {'idx': 0, 'name': 'HWInpChan_Offset', 'type': 268435464, 'value': 0}, {'idx': 0, 'name': 'HWInpChan_Enabled', 'type': 8, 'value': True}, {'idx': 0, 'name': 'HWInpChan_ModuleIdx', 'type': 268435464, 'value': 2}, {'idx': 1, 'name': 'HWInpChan_CFDLevel', 'type': 268435464, 'value': 180}, {'idx': 1, 'name': 'HWInpChan_CFDZeroCross', 'type': 268435464, 'value': 10}, {'idx': 1, 'name': 'HWInpChan_Offset', 'type': 268435464, 'value': 0}, {'idx': 1, 'name': 'HWInpChan_Enabled', 'type': 8, 'value': True}, {'idx': 1, 'name': 'HWInpChan_ModuleIdx', 'type': 268435464, 'value': 2}, {'idx': 2, 'name': 'HWInpChan_CFDLevel', 'type': 268435464, 'value': 20}, {'idx': 2, 'name': 'HWInpChan_CFDZeroCross', 'type': 268435464, 'value': 10}, {'idx': 2, 'name': 'HWInpChan_Offset', 'type': 268435464, 'value': -3900}, {'idx': 2, 'name': 'HWInpChan_Enabled', 'type': 8, 'value': True}, {'idx': 2, 'name': 'HWInpChan_ModuleIdx', 'type': 268435464, 'value': 3}, {'idx': 3, 'name': 'HWInpChan_CFDLevel', 'type': 268435464, 'value': 180}, {'idx': 3, 'name': 'HWInpChan_CFDZeroCross', 'type': 268435464, 'value': 10}, {'idx': 3, 'name': 'HWInpChan_Offset', 'type': 268435464, 'value': 0}, {'idx': 3, 'name': 'HWInpChan_Enabled', 'type': 8, 'value': True}, {'idx': 3, 'name': 'HWInpChan_ModuleIdx', 'type': 268435464, 'value': 3}, {'idx': -1, 'name': 'TTResult_SyncRate', 'type': 268435464, 'value': 79999640}, {'idx': 0, 'name': 'TTResult_InputRate', 'type': 268435464, 'value': 105440}, {'idx': 1, 'name': 'TTResult_InputRate', 'type': 268435464, 'value': 0}, {'idx': 2, 'name': 'TTResult_InputRate', 'type': 268435464, 'value': 85280}, {'idx': 3, 'name': 'TTResult_InputRate', 'type': 268435464, 'value': 0}, {'idx': -1, 'name': 'MeasDesc_GlobalResolution', 'type': 536870920, 'value': 1.2500056250253126e-08}, {'idx': -1, 'name': 'TTResult_NumberOfRecords', 'type': 268435464, 'value': 4667819}, {'idx': -1, 'name': 'MeasDesc_AcquisitionTime', 'type': 268435464, 'value': 36000000}, {'idx': -1, 'name': 'TTResult_StopAfter', 'type': 268435464, 'value': 20497}, {'idx': -1, 'name': 'TTResultFormat_TTTRRecType', 'type': 268435464, 'value': 16843524}, {'idx': -1, 'name': 'TTResultFormat_BitsPerRecord', 'type': 268435464, 'value': 32}, {'idx': 1, 'name': 'MeasDesc_NumberMicrotimes', 'type': 268435464, 'value': 32768}]}
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 54-63
 
 Time calibration data
 =====================
@@ -97,7 +124,7 @@ handled, meaning there is no need to worry. The ``macro_time`` and the
 
 The macro and micro time resolution is accessed as follows.
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-64
+.. GENERATED FROM PYTHON SOURCE LINES 63-67
 
 .. code-block:: Python
 
@@ -106,12 +133,18 @@ The macro and micro time resolution is accessed as follows.
     micro_time_resolution = data.header.micro_time_resolution
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-67
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 68-70
 
 The number of micro time channels can be accessed as displayed below.
 The header can be accesses by the method get_header or as an property.
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-79
+.. GENERATED FROM PYTHON SOURCE LINES 70-82
 
 .. code-block:: Python
 
@@ -128,7 +161,19 @@ The header can be accesses by the method get_header or as an property.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-91
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    3125
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 83-94
 
 Note, the effective number of micro time channels, i.e., the number of micro time
 channels can be smaller than the actual number of micro time channels. For
@@ -142,7 +187,7 @@ Each TTTR object has an attribute that is an instance of the TTTRHeader class.
 This instance makes the meta-data contained in the TTTR file accessible.
 TTTRHeader objects can also be created independently of TTTR objects.
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-95
+.. GENERATED FROM PYTHON SOURCE LINES 94-98
 
 .. code-block:: Python
 
@@ -151,14 +196,20 @@ TTTRHeader objects can also be created independently of TTTR objects.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 96-100
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 99-103
 
 Modifying meta-data
 ===================
 The data containted in a TTTRHeader instance can be accesses as JSON string. The
 `JSON <https://www.json.org>`_ string.
 
-.. GENERATED FROM PYTHON SOURCE LINES 100-103
+.. GENERATED FROM PYTHON SOURCE LINES 103-106
 
 .. code-block:: Python
 
@@ -166,17 +217,78 @@ The data containted in a TTTRHeader instance can be accesses as JSON string. The
     header = tttrlib.TTTRHeader()
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 104-106
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 107-109
 
 The JSON string must contain a ``tags`` list. The ``tags`` list is a list of dictionarys
 in which each dictionary corresponds to a meta-data field in the header. For instance,
 
-.. GENERATED FROM PYTHON SOURCE LINES 106-108
+.. GENERATED FROM PYTHON SOURCE LINES 109-112
 
 .. code-block:: Python
 
 
     print(header.json) # '{\n "tags": []\n}'
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    {
+     "MeasDesc_ContainerType": 0,
+     "MeasDesc_RecordType": -1,
+     "tags": []
+    }
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 113-116
+
+Using the calibration
+=====================
+With the resolution of the micro time, the decay gets a time axis in nanoseconds.
+
+.. GENERATED FROM PYTHON SOURCE LINES 116-127
+
+.. code-block:: Python
+
+
+    photons = data.micro_times[data.event_types == 0]
+    decay = np.bincount(photons)
+    time_ns = np.arange(decay.size) * micro_time_resolution * 1e9
+
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    ax.semilogy(time_ns, np.maximum(decay, 0.5), lw=0.8)
+    ax.set_xlabel("micro time (ns)")
+    ax.set_ylabel("photons")
+    fig.tight_layout()
+    plt.show()
+
+
+
+.. image-sg:: /auto_examples/tttr/images/sphx_glr_plot_tttr_header_001.png
+   :alt: plot tttr header
+   :srcset: /auto_examples/tttr/images/sphx_glr_plot_tttr_header_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.228 seconds)
 
 
 .. _sphx_glr_download_auto_examples_tttr_plot_tttr_header.py:

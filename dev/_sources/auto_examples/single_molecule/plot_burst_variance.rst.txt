@@ -50,6 +50,12 @@ static and dynamic bursts and classifies them.
     rng = np.random.default_rng(7)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 30-34
 
 Simulate bursts
@@ -82,6 +88,12 @@ dynamic bursts switch between 0.2 and 0.8 every 40 photons.
     dynamic = np.asarray(dynamic)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 55-60
 
 Slice and reduce
@@ -100,6 +112,12 @@ alignment offset, min photons per slice, min slices, ddof.
     bv.compute(bounds, bv.PHOTONS, 10, 0.0, 0.0, 0.0, 1, 2, 1)
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 66-69
 
 The static bound and the classes
@@ -114,6 +132,19 @@ The static bound and the classes
     classes = tttrlib.BurstVariance.classify(bv.sd, bound)
     print("static bursts classified dynamic: %.3f" % np.mean(classes[~dynamic] == 0))
     print("dynamic bursts classified dynamic: %.3f" % np.mean(classes[dynamic] == 0))
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    static bursts classified dynamic: 0.050
+    dynamic bursts classified dynamic: 1.000
+
+
 
 
 .. GENERATED FROM PYTHON SOURCE LINES 75-77
@@ -136,6 +167,22 @@ Plot
     ax.set_ylabel("SD of the slice proximity ratio")
     ax.legend()
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/single_molecule/images/sphx_glr_plot_burst_variance_001.png
+   :alt: plot burst variance
+   :srcset: /auto_examples/single_molecule/images/sphx_glr_plot_burst_variance_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.372 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_burst_variance.py:

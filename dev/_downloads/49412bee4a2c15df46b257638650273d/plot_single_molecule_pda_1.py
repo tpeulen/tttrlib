@@ -76,7 +76,7 @@ we simply compute a Poisson distribution for p(F).
     import scipy.stats
     mu = 20 # expectation value for the number of photons
     dist = scipy.stats.poisson(mu)
-    x = np.arange(0, n_photons)
+    x = np.arange(0, n_photons + 1)  # pF needs hist2d_nmax + 1 values
     pF = dist.pmf(x)
     pda.setPF(pF)
 
@@ -109,7 +109,7 @@ relates to the FRET efficiency by
 
 .. math::
 
-    p_G = \left( 1 + \alpha + \frac{\gamma E}{(1-E)} \right)^{-1} \text{ with } \gamma = \frac{g_R \Phi_A}{g_R \Phi_D}
+    p_G = \left( 1 + \alpha + \frac{\gamma E}{(1-E)} \right)^{-1} \text{ with } \gamma = \frac{g_R \Phi_A}{g_G \Phi_D}
 
 where :math:`g_G`, :math:`g_R` are the detection efficiencies in the green and
 red detection channel, respectively. :math:`\Phi_A`, :math:`\Phi_D` are the
@@ -167,7 +167,9 @@ potential division by zero need to be handled.
 .. code-block:: python
 
     def fret_efficiency(ch1, ch2, phiD=0.8, phiA=0.32, det_ratio=0.32):
-        return 1.0 / (1. + phiD / phiA * det_ratio * ch2 / ch1)
+        # ch1: green counts, ch2: red counts, det_ratio: g_R / g_G
+        gamma = phiA / phiD * det_ratio
+        return 1.0 / (1.0 + gamma * ch1 / ch2)
 
     pda.histogram_function = fret_efficiency
     x_eff, y_eff = pda.get_1dhistogram(
@@ -510,7 +512,7 @@ pda.background_ch2 = 5.0
 # For a real analysis pF needs to be estimated from the experiment.
 mu = 20 # expectation value for the number of photons
 dist = scipy.stats.poisson(mu)
-x = np.arange(0, n_photons)
+x = np.arange(0, n_photons + 1)  # pF needs hist2d_nmax + 1 values
 pF = dist.pmf(x)
 pda.setPF(pF)
 
@@ -559,7 +561,9 @@ x_pr, y_pr = pda.get_1dhistogram(
 # set to 10 (hist2d_nmin) and the histogram starts be be computed from the
 # first channel.
 def fret_efficiency(ch1, ch2, phiD=0.8, phiA=0.32, det_ratio=0.32):
-    return 1.0 / (1. + phiD / phiA * det_ratio * ch2 / ch1)
+    # ch1: green counts, ch2: red counts, det_ratio: g_R / g_G
+    gamma = phiA / phiD * det_ratio
+    return 1.0 / (1.0 + gamma * ch1 / ch2)
 
 
 pda.histogram_function = fret_efficiency

@@ -51,8 +51,9 @@ Method and provenance as in ``plot_fdc_2d.py``: Ishii & Tahara, J. Phys.
 Chem. B 117(39), 11414-11422 and 11423-11432 (2013), doi:10.1021/jp406861u,
 doi:10.1021/jp406864e; Kondo et al., Proc. Natl. Acad. Sci. USA 116(23),
 11247-11252 (2019), doi:10.1073/pnas.1821207116 — the µs-ms single-molecule
-application whose acquisition geometry this example imitates. Full runtime up to 20
-minutes, depending on the computer; the numbers above regenerate from the fixed seeds.
+application whose acquisition geometry this example imitates. The script below uses one
+seed per point and takes some minutes. With all three seeds it gives the numbers above and
+takes up to 20 minutes, depending on the computer.
 """
 
 import matplotlib.pyplot as plt
@@ -71,7 +72,7 @@ E1, E2 = 0.2, 0.8         # the two FRET states
 TAUS = (TAU0 * (1 - E1), TAU0 * (1 - E2))     # 3.2 / 0.8 ns
 RATE_CPS = 500_000.0      # one immobilized molecule, donor channel
 T_STREAM = 5.0            # seconds
-SEEDS = (11, 23, 31)
+SEEDS = (11,)             # (11, 23, 31) for the numbers in the table above
 RELAX = np.array([0.2e-6, 0.5e-6, 1e-6, 2e-6, 5e-6, 10e-6])
 
 
@@ -169,13 +170,13 @@ for j in range(len(SEEDS)):
     ax.loglog(RELAX * 1e9, fitted[:, j] * 1e9, "o", ms=4, alpha=0.4,
               color="tab:blue")
 ax.loglog(RELAX * 1e9, mean * 1e9, "o-", color="tab:blue",
-          label="fitted (mean of 3 seeds)")
+          label=f"fitted ({len(SEEDS)} seed(s) per point)")
 ax.axvspan(25, 75, color="tab:red", alpha=0.15,
            label="below window span (75 ns)")
 ax.set_xlabel("true relaxation (ns)")
 ax.set_ylabel("fitted relaxation (ns)")
 ax.set_title("single FRET molecule, T3 mode\n"
-             f"errors {err.min():.0f}-{err.max():.0f} % (all < 25 %)")
+             f"errors {err.min():.0f}-{err.max():.0f} %")
 ax.legend(fontsize=8)
 
 ax = axes[1]

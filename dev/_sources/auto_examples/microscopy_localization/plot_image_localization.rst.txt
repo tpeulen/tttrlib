@@ -38,6 +38,12 @@ the workflow to real data.
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 18-23
 
 Create a placeholder image
@@ -68,6 +74,12 @@ isolated point source.
 
 
 
+
+
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 41-46
 
 Select a region of interest
@@ -83,6 +95,12 @@ both in ROI coordinates and in global image coordinates.
 
     roi = (slice(32, 54), slice(42, 66))
     roi_image = image[roi]
+
+
+
+
+
+
 
 
 
@@ -123,6 +141,24 @@ fitted parameter vector, the ROI offset, and optionally the fitted model image.
 
 
 
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Fit status: 1
+    Success: True
+    Fitted center: x=53.41, y=41.79
+    Fitted sigma: 2.60 px
+    Fitted amplitude: 900.4
+    Fitted background: 18.0
+    Residual RMS: 8.52 counts
+
+
+
+
 .. GENERATED FROM PYTHON SOURCE LINES 82-86
 
 Inspect the fit
@@ -155,6 +191,22 @@ the cropped ROI.
         ax.set_ylabel("y / px")
 
     plt.show()
+
+
+
+.. image-sg:: /auto_examples/microscopy_localization/images/sphx_glr_plot_image_localization_001.png
+   :alt: ROI, Gaussian model, Residual
+   :srcset: /auto_examples/microscopy_localization/images/sphx_glr_plot_image_localization_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. rst-class:: sphx-glr-timing
+
+   **Total running time of the script:** (0 minutes 0.212 seconds)
 
 
 .. _sphx_glr_download_auto_examples_microscopy_localization_plot_image_localization.py:
