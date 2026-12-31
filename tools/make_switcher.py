@@ -10,9 +10,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
-DEFAULT_BASE_URL = "https://fluorescence-tools.github.io/tttrlib"
+#: The site of the repository that builds: tpeulen for development and pre-releases,
+#: Fluorescence-Tools for final releases.
+OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER", "tpeulen").lower()
+DEFAULT_BASE_URL = f"https://{OWNER}.github.io/tttrlib"
 
 
 def build_entries(versions: list, base_url: str) -> list:

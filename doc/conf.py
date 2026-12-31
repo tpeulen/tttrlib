@@ -329,8 +329,11 @@ if html_theme == "pydata_sphinx_theme":
     # published at the gh-pages root (CORS-enabled, so it also works on the
     # readthedocs mirror). DOCS_VERSION is set by CI (dev / X.Y.Z / stable) and
     # selects the active entry.
+    # Development and pre-releases are published by tpeulen, final releases by
+    # Fluorescence-Tools: each site lists its own versions.
+    _DOCS_OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER", "tpeulen").lower()
     html_theme_options["switcher"] = {
-        "json_url": "https://tpeulen.github.io/tttrlib/switcher.json",
+        "json_url": f"https://{_DOCS_OWNER}.github.io/tttrlib/switcher.json",
         "version_match": os.environ.get("DOCS_VERSION", "dev"),
         # Don't fetch/validate switcher.json at build time: it is published to
         # gh-pages by the same job *after* the Sphinx build, so a build-time
