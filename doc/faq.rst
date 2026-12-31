@@ -49,4 +49,4 @@ See :ref:`citing-tttrlib`.
 Which license does it have?
 ---------------------------
 
-MIT. You may use it in commercial programs.
+The MIT license. You may use tttrlib in commercial programs. See :doc:`license`.

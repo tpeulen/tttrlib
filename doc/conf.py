@@ -57,7 +57,7 @@ except Exception as _e:  # never fail the docs build on asset copy
 # ---------------------------------------------------------------------------
 project = "tttrlib"
 author = "tttrlib developers"
-copyright = f"2021 - {datetime.now().year}, tttrlib developers (MIT)"
+copyright = f"2018 - {datetime.now().year}, tttrlib developers. MIT license"
 
 # Version (don’t hard-fail on RTD/CI/bootstrap)
 version = release = "0.0.0"

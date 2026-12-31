@@ -56,7 +56,7 @@
 
   <properties>
     <package-name>io.github.fluorescencetools.tttrlib.imagej</package-name>
-    <license.licenseName>bsd_3</license.licenseName>
+    <license.licenseName>mit</license.licenseName>
     <license.copyrightOwners>Thomas-Otavio Peulen</license.copyrightOwners>
     <!--
       The tttrlib SWIG Java proxies and the JNI native are produced by the CMake
