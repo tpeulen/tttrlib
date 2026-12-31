@@ -259,7 +259,8 @@ if BUILD_TIER >= 4:
                     blacklisted.append(line)
 
         # Build ignore_pattern from helpers + basenames in blacklist
-        ignore_pat = r"^_"
+        # Only plot_*.py are pages: the other files are helpers and command line programs without a picture.
+        ignore_pat = r"^_|(?:^|[\\/])(?!plot_)[^\\/]+\.py$"
         if blacklisted:
             escaped = [re.escape(n) for n in blacklisted]  # basenames only
             # match basename at end of path on Win/Linux: (^|[\\/])NAME$

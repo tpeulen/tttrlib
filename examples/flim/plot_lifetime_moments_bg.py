@@ -97,5 +97,6 @@ plt.show()
 # more than a nanosecond. At the edge of the cell the background is a smaller part of the
 # photons, 32 % instead of 36 %, and the lifetime comes out too low there. The eGFP itself
 # has 2.6 ns everywhere. For such data a fit of the decay is the better choice, see
-# :ref:`sphx_glr_auto_examples_flim_plot_mle_lifetime.py`. Leave ``background_fraction`` out if every pixel has the same number
-# of background photons, and give this number per channel as ``background``.
+# :ref:`sphx_glr_auto_examples_flim_plot_mle_lifetime.py`.
+# Leave ``background_fraction`` out if every pixel has the same number of background photons,
+# and give this number per channel as ``background``.
