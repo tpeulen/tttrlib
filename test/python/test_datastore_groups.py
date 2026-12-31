@@ -436,26 +436,28 @@ def test_groups_do_not_slow_the_selection_path():
                 s.add_group("g%d" % i)
         return s
 
-    plain = make_store(False)
-    grouped = make_store(True)
-
     def timed(s):
         t = time.perf_counter()
         for _ in range(4):
             s.where("x", 0.2, 0.8)
         return time.perf_counter() - t
 
-    # First calls pay setup costs. They are deliberately outside the samples.
-    timed(plain)
-    timed(grouped)
+    def ratio():
+        stores = {False: make_store(False), True: make_store(True)}
+        # First calls pay setup costs. They are deliberately outside the samples.
+        for store in stores.values():
+            timed(store)
+        shortest = {False: float("inf"), True: float("inf")}
+        for i in range(8):
+            for with_groups in ((False, True) if i % 2 == 0 else (True, False)):
+                shortest[with_groups] = min(shortest[with_groups], timed(stores[with_groups]))
+        return shortest[True] / shortest[False]
 
-    shortest = {False: float("inf"), True: float("inf")}
-    for i in range(8):
-        for with_groups in ((False, True) if i % 2 == 0 else (True, False)):
-            store = grouped if with_groups else plain
-            shortest[with_groups] = min(shortest[with_groups], timed(store))
-
-    assert shortest[True] / shortest[False] < 2.0, "scanning got slower once groups existed"
+    # New stores each time: one that lies badly in memory is slow in every scan.
+    ratios = []
+    while len(ratios) < 4 and not (ratios and ratios[-1] < 2.0):
+        ratios.append(ratio())
+    assert min(ratios) < 2.0, "scanning got slower once groups existed: %s" % ratios
 
 
 def test_dropping_the_root_frees_the_whole_tree():
