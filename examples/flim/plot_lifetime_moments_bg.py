@@ -36,9 +36,22 @@ def histogram(tttr):
 
 
 decay = histogram(data)
+background_level = decay[3000:4500].mean()
+print("Background: %.0f %% of the photons" % (100 * background_level * n_channels / decay.sum()))
+
+#%%
+# An image of these late photons alone shows where the background is: there is more of it in
+# the cell than beside it. So we take the background as a fixed part of the photons of a
+# pixel, and measure this part in the cell.
+image = tttrlib.CLSMImage(data, channels=detector)
+intensity = image.intensity.sum(axis=0)
+cell = intensity > np.percentile(intensity, 60)
+late = tttrlib.CLSMImage(data, channels=detector, micro_time_ranges=[(3000, 4499)])
+late = late.intensity.sum(axis=0)
 background = np.ones(n_channels)
-background_fraction = decay[3000:4500].mean() * n_channels / decay.sum()
-print("Background: %.0f %% of the photons" % (100 * background_fraction))
+background_fraction = late[cell].sum() / 1500 * n_channels / intensity[cell].sum()
+print("Late photons per pixel: %.1f in the cell, %.1f outside" % (late[cell].mean(), late[~cell].mean()))
+print("Background in the cell: %.0f %% of the photons" % (100 * background_fraction))
 
 #%%
 # The file of the instrument response has a weak background as well. We take only the
@@ -49,15 +62,12 @@ irf_photons = irf_photons[np.flatnonzero((irf_times > 100) & (irf_times < 600))]
 
 #%%
 # The image without and with the correction
-image = tttrlib.CLSMImage(data, channels=detector)
 parameter = dict(
     tttr_data=data, tttr_irf=irf_photons, minimum_number_of_photons=100, stack_frames=True)
 tau_raw = image.get_mean_lifetime(**parameter)[0]
 tau = image.get_mean_lifetime(
     background=background, background_fraction=background_fraction, **parameter)[0]
 
-intensity = image.intensity.sum(axis=0)
-cell = intensity > np.percentile(intensity, 60)
 print("Median lifetime in the cell: %.2f ns, with the correction %.2f ns"
       % (np.median(tau_raw[cell]), np.median(tau[cell])))
 
@@ -73,7 +83,7 @@ ax[0, 1].set_title("Photons")
 shown = ax[1, 0].imshow(np.ma.masked_where(~cell, tau), cmap="viridis", vmin=1, vmax=4)
 ax[1, 0].set_title("Mean lifetime / ns, corrected")
 fig.colorbar(shown, ax=ax[1, 0])
-bins = np.linspace(0, 8, 81)
+bins = np.linspace(0, 14, 141)
 ax[1, 1].hist(tau_raw[cell], bins=bins, alpha=0.6, label="without correction")
 ax[1, 1].hist(tau[cell], bins=bins, alpha=0.6, label="with correction")
 ax[1, 1].set_xlabel("mean lifetime / ns")
@@ -83,5 +93,9 @@ fig.tight_layout()
 plt.show()
 
 #%%
-# The background fraction is the one of the whole image. Pixels outside the cell have a
-# larger one, so they are left out here.
+# The background shifts the mean strongly, so the lifetimes of single pixels scatter by
+# more than a nanosecond. At the edge of the cell the background is a smaller part of the
+# photons, 32 % instead of 36 %, and the lifetime comes out too low there. The eGFP itself
+# has 2.6 ns everywhere. For such data a fit of the decay is the better choice, see
+# :ref:`sphx_glr_auto_examples_flim_plot_mle_lifetime.py`. Leave ``background_fraction`` out if every pixel has the same number
+# of background photons, and give this number per channel as ``background``.
