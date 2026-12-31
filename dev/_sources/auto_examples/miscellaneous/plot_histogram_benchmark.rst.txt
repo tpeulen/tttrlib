@@ -61,22 +61,22 @@ optimized for general use cases.
 
     Testing linear histograms
     -------------------------
-    time(numpy) = 0.0663110883333502
-    time(tttrlib) = 0.008697884999984732
-    tttrlib speedup: 7.62
-    time(numpy) = 0.04845220366667036
-    time(tttrlib) = 0.03372447733333198
-    tttrlib speedup: 1.44
-    time(numpy) = 0.04370496599998811
-    time(tttrlib) = 0.06858227366668264
-    tttrlib speedup: 0.64
+    time(numpy) = 0.03758085933335072
+    time(tttrlib) = 0.004628488333347984
+    tttrlib speedup: 8.12
+    time(numpy) = 0.04972214933335787
+    time(tttrlib) = 0.020313129333317193
+    tttrlib speedup: 2.45
+    time(numpy) = 0.029170028999980484
+    time(tttrlib) = 0.07505179299998115
+    tttrlib speedup: 0.39
 
 
     Testing 2D Histogram linear spacing
     ---------------------------------------
-    time(numpy) (ms) = 0.6059290845000191
-    time(tttrlib) (ms) = 0.17032602449995693
-    tttrlib speedup: 3.56
+    time(numpy) (ms) = 0.670281191000015
+    time(tttrlib) (ms) = 0.12083878499998946
+    tttrlib speedup: 5.55
 
 
 
@@ -228,7 +228,7 @@ optimized for general use cases.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.831 seconds)
+   **Total running time of the script:** (0 minutes 2.642 seconds)
 
 
 .. _sphx_glr_download_auto_examples_miscellaneous_plot_histogram_benchmark.py:

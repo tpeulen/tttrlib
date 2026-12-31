@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**01:22.535** total execution time for 17 files **from auto_examples/flim**:
+**01:12.631** total execution time for 17 files **from auto_examples/flim**:
 
 .. container::
 
@@ -33,53 +33,53 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_auto_examples_flim_plot_segmentation_based_decays.py` (``plot_segmentation_based_decays.py``)
-     - 00:20.124
+     - 00:19.804
      - 0.0
    * - :ref:`sphx_glr_auto_examples_flim_plot_imaging_representations.py` (``plot_imaging_representations.py``)
-     - 00:16.775
+     - 00:14.790
      - 0.0
    * - :ref:`sphx_glr_auto_examples_flim_plot_flim_pie.py` (``plot_flim_pie.py``)
-     - 00:13.289
+     - 00:13.299
      - 0.0
    * - :ref:`sphx_glr_auto_examples_flim_plot_transform.py` (``plot_transform.py``)
-     - 00:08.104
+     - 00:06.447
      - 0.0
    * - :ref:`sphx_glr_auto_examples_flim_plot_mle_lifetime.py` (``plot_mle_lifetime.py``)
-     - 00:07.335
+     - 00:04.428
      - 0.0
    * - :ref:`sphx_glr_auto_examples_flim_plot_lifetime_moments_bg.py` (``plot_lifetime_moments_bg.py``)
-     - 00:03.506
+     - 00:02.763
      - 0.0
    * - :ref:`sphx_glr_auto_examples_flim_plot_tutorial_python.py` (``plot_tutorial_python.py``)
-     - 00:02.944
+     - 00:02.553
      - 0.0
    * - :ref:`sphx_glr_auto_examples_flim_plot_read_clsm_data.py` (``plot_read_clsm_data.py``)
-     - 00:01.785
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_flim_plot_marker.py` (``plot_marker.py``)
-     - 00:01.520
+     - 00:01.504
      - 0.0
    * - :ref:`sphx_glr_auto_examples_flim_plot_export_flim_tiff.py` (``plot_export_flim_tiff.py``)
-     - 00:01.501
+     - 00:01.437
      - 0.0
    * - :ref:`sphx_glr_auto_examples_flim_plot_lifetime_moments.py` (``plot_lifetime_moments.py``)
-     - 00:01.242
+     - 00:01.120
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_flim_plot_rebin.py` (``plot_rebin.py``)
-     - 00:00.988
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_flim_plot_phasor_decay_stack.py` (``plot_phasor_decay_stack.py``)
-     - 00:00.939
+   * - :ref:`sphx_glr_auto_examples_flim_plot_marker.py` (``plot_marker.py``)
+     - 00:01.035
      - 0.0
    * - :ref:`sphx_glr_auto_examples_flim_plot_phasor.py` (``plot_phasor.py``)
-     - 00:00.833
+     - 00:00.895
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_flim_plot_rebin.py` (``plot_rebin.py``)
+     - 00:00.802
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_flim_plot_phasor_decay_stack.py` (``plot_phasor_decay_stack.py``)
+     - 00:00.544
      - 0.0
    * - :ref:`sphx_glr_auto_examples_flim_plot_pixel_masks.py` (``plot_pixel_masks.py``)
-     - 00:00.815
+     - 00:00.452
      - 0.0
    * - :ref:`sphx_glr_auto_examples_flim_plot_crop.py` (``plot_crop.py``)
-     - 00:00.451
+     - 00:00.388
      - 0.0
    * - :ref:`sphx_glr_auto_examples_flim_plot_intensity_image.py` (``plot_intensity_image.py``)
-     - 00:00.381
+     - 00:00.369
      - 0.0

@@ -133,7 +133,7 @@ The curves are not merely close — they agree to machine precision.
 
  .. code-block:: none
 
-    largest relative difference: 5.71e-16
+    largest relative difference: 5.45e-16
 
 
 
@@ -203,13 +203,13 @@ absolute time — that is hardware — but how the ratio moves.
 
  .. code-block:: none
 
-      1 rates: the spectral method takes 5.9 times as long
-      2 rates: the spectral method takes 4.3 times as long
-      4 rates: the spectral method takes 6.8 times as long
-      8 rates: the spectral method takes 11.5 times as long
-     16 rates: the spectral method takes 19.3 times as long
-     32 rates: the spectral method takes 28.5 times as long
-     64 rates: the spectral method takes 37.0 times as long
+      1 rates: the spectral method takes 4.3 times as long
+      2 rates: the spectral method takes 3.4 times as long
+      4 rates: the spectral method takes 4.9 times as long
+      8 rates: the spectral method takes 7.8 times as long
+     16 rates: the spectral method takes 11.1 times as long
+     32 rates: the spectral method takes 14.7 times as long
+     64 rates: the spectral method takes 17.9 times as long
 
 
 
@@ -257,7 +257,7 @@ broad response, too, whose tail wraps around the period:
 
  .. code-block:: none
 
-    compact response: 5.7e-16   broad (wrapping) response: 1.9e-15
+    compact response: 5.4e-16   broad (wrapping) response: 1.9e-15
 
 
 
@@ -378,7 +378,7 @@ the numerics differ — and only one of the two is usable.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.944 seconds)
+   **Total running time of the script:** (0 minutes 0.623 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_convolution_methods.py:

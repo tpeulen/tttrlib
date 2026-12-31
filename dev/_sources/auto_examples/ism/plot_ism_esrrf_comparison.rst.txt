@@ -246,7 +246,7 @@ The reconstructions
 
  .. code-block:: none
 
-    APR-ISM photons: 444919 -> 445956
+    APR-ISM photons: 444997 -> 445897
 
 
 
@@ -306,11 +306,11 @@ Modulation depth per line pair
 
     modulation depth per separation
                      400    330    270    220    180    145    115
-    Confocal (channel sum)     0.81   0.51   0.14   0.11   0.12   0.16   0.11
-    APR-ISM                    1.00   0.98   0.91   0.74   0.50   0.20   0.12
-    SOFISM                     1.00   0.98   0.96   0.91   0.67   0.38   0.52
-    eSRRF                      0.98   0.90   0.29   0.66   0.49   0.25   0.11
-    eSRRF on APR-ISM           1.00   1.00   0.99   0.99   0.95   0.94   0.38
+    Confocal (channel sum)     0.80   0.52   0.14   0.10   0.13   0.16   0.12
+    APR-ISM                    1.00   0.98   0.91   0.74   0.49   0.20   0.11
+    SOFISM                     1.00   0.98   0.96   0.93   0.72   0.30   0.52
+    eSRRF                      0.98   0.90   0.35   0.49   0.54   0.21   0.12
+    eSRRF on APR-ISM           1.00   1.00   0.99   0.99   0.96   0.91   0.34
 
 
 
@@ -489,7 +489,7 @@ The comparison
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.199 seconds)
+   **Total running time of the script:** (0 minutes 4.740 seconds)
 
 
 .. _sphx_glr_download_auto_examples_ism_plot_ism_esrrf_comparison.py:

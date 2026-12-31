@@ -301,13 +301,13 @@ detector by luck alone.
 
     detection AUC (0.5 = chance), mean +- s.e. over seeds:
       at 5.3% coincidence:
-        duration    0.536 +- 0.040   (single runs ranged 0.41-0.65)
-        n_photons   0.535 +- 0.038   (single runs ranged 0.43-0.63)
-        peak_rate   0.490 +- 0.027   (single runs ranged 0.39-0.57)
+        duration    0.536 +- 0.039   (single runs ranged 0.42-0.64)
+        n_photons   0.535 +- 0.037   (single runs ranged 0.43-0.63)
+        peak_rate   0.501 +- 0.037   (single runs ranged 0.39-0.63)
       at 17.7% coincidence:
         duration    0.542 +- 0.005   (single runs ranged 0.52-0.55)
-        n_photons   0.547 +- 0.005   (single runs ranged 0.52-0.56)
-        peak_rate   0.535 +- 0.006   (single runs ranged 0.52-0.56)
+        n_photons   0.548 +- 0.005   (single runs ranged 0.52-0.56)
+        peak_rate   0.531 +- 0.008   (single runs ranged 0.51-0.56)
 
 
 
@@ -488,7 +488,7 @@ combined :math:`S`, which none of the brightness statistics above can see.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 26.386 seconds)
+   **Total running time of the script:** (0 minutes 20.208 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_hmm_coincidence.py:

@@ -152,7 +152,7 @@ Compute RGC Spatial Prior & Perform Photon Reassignment
 
     Computing RGC spatial prior map...
     Reassigning photon stream...
-    Reassigned 1,892,834 photons in 17.41 s
+    Reassigned 1,892,834 photons in 15.83 s
     Photon Conservation ($N_{in} == N_{out}$): True (1,892,834 photons)
 
 
@@ -210,7 +210,7 @@ Visual Inspection: Side-by-Side Comparison
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 33.537 seconds)
+   **Total running time of the script:** (0 minutes 33.330 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_clsm_superres_esrrf.py:

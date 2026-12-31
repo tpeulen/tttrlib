@@ -265,7 +265,7 @@ With all three seeds it gives the numbers above and takes 4 to 15 minutes, depen
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 39.908 seconds)
+   **Total running time of the script:** (1 minutes 48.705 seconds)
 
 
 .. _sphx_glr_download_auto_examples_correlation_plot_fdc_2d_microsecond_fret_diffusion.py:
