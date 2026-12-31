@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:11.589** total execution time for 7 files **from auto_examples/beginner**:
+**00:20.165** total execution time for 7 files **from auto_examples/beginner**:
 
 .. container::
 
@@ -33,23 +33,23 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_auto_examples_beginner_plot_03_selections.py` (``plot_03_selections.py``)
-     - 00:08.087
+     - 00:13.715
      - 0.0
    * - :ref:`sphx_glr_auto_examples_beginner_plot_05_microscopy.py` (``plot_05_microscopy.py``)
-     - 00:01.813
+     - 00:03.135
      - 0.0
    * - :ref:`sphx_glr_auto_examples_beginner_plot_06_record_kinds.py` (``plot_06_record_kinds.py``)
-     - 00:00.579
+     - 00:00.909
      - 0.0
    * - :ref:`sphx_glr_auto_examples_beginner_plot_01_reading_files.py` (``plot_01_reading_files.py``)
-     - 00:00.374
+     - 00:00.903
      - 0.0
    * - :ref:`sphx_glr_auto_examples_beginner_plot_00_tttr_files.py` (``plot_00_tttr_files.py``)
-     - 00:00.320
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_beginner_plot_02_basic_operations.py` (``plot_02_basic_operations.py``)
-     - 00:00.210
+     - 00:00.670
      - 0.0
    * - :ref:`sphx_glr_auto_examples_beginner_plot_04_writing_files.py` (``plot_04_writing_files.py``)
-     - 00:00.206
+     - 00:00.427
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_beginner_plot_02_basic_operations.py` (``plot_02_basic_operations.py``)
+     - 00:00.407
      - 0.0

@@ -326,7 +326,7 @@ Visual check: the micro time histogram survives the SPC-130 trip
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.606 seconds)
+   **Total running time of the script:** (0 minutes 1.067 seconds)
 
 
 .. _sphx_glr_download_auto_examples_tttr_plot_tttr_file_conversion.py:

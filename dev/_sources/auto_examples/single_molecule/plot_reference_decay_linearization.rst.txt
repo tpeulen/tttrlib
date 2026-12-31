@@ -218,7 +218,7 @@ output channels, the same table a flat-light calibration produces.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.269 seconds)
+   **Total running time of the script:** (0 minutes 0.558 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_reference_decay_linearization.py:

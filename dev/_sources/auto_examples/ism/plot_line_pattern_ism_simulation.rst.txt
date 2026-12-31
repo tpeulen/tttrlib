@@ -32,7 +32,7 @@ and the difference of the two.
 
 
 .. image-sg:: /auto_examples/ism/images/sphx_glr_plot_line_pattern_ism_simulation_001.png
-   :alt: Ground Truth Target, Profile (Pearson R = 1.000), Agreement Residual (MAE = 0.000), Standard CLSM, Profile (Pearson R = 0.470), Agreement Residual (MAE = 0.294), Pure eSRRF, Profile (Pearson R = 0.235), Agreement Residual (MAE = 0.197), APR-ISM, Profile (Pearson R = 0.443), Agreement Residual (MAE = 0.257), Focus-ISM, Profile (Pearson R = 0.425), Agreement Residual (MAE = 0.182), Combined eSRRF+ISM, Profile (Pearson R = 0.204), Agreement Residual (MAE = 0.195)
+   :alt: Ground Truth Target, Profile (Pearson R = 1.000), Agreement Residual (MAE = 0.000), Standard CLSM, Profile (Pearson R = 0.448), Agreement Residual (MAE = 0.309), Pure eSRRF, Profile (Pearson R = 0.462), Agreement Residual (MAE = 0.147), APR-ISM, Profile (Pearson R = 0.450), Agreement Residual (MAE = 0.240), Focus-ISM, Profile (Pearson R = 0.450), Agreement Residual (MAE = 0.155), Combined eSRRF+ISM, Profile (Pearson R = 0.262), Agreement Residual (MAE = 0.173)
    :srcset: /auto_examples/ism/images/sphx_glr_plot_line_pattern_ism_simulation_001.png
    :class: sphx-glr-single-img
 
@@ -322,7 +322,7 @@ and the difference of the two.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.934 seconds)
+   **Total running time of the script:** (0 minutes 7.465 seconds)
 
 
 .. _sphx_glr_download_auto_examples_ism_plot_line_pattern_ism_simulation.py:

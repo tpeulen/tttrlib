@@ -23,108 +23,6 @@ microtime histograms, and I/O performance benchmarking.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Save the content of a PTU file in an SPC file">
-
-.. only:: html
-
-  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_transcode_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/tttr/plot_tttr_transcode`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">TTTR writing / Transcode</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="To open TTTR files import the tttrlib library.">
-
-.. only:: html
-
-  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_files_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/tttr/plot_tttr_files`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Working with TTTR files</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="The micro time histogram (the TCSPC decay) is built from the micro time of every photon. By default the histogram spans the full TAC range reported by the device header (``header.number_of_micro_time_channels``). TAC cards usually report many more channels than a single excitation period actually covers, so the decay carries a long, empty (or noise-only) tail beyond 1 / rep_rate.">
-
-.. only:: html
-
-  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_microtime_histogram_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/tttr/plot_tttr_microtime_histogram`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Micro time histograms</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="A file carries more than photons: the clock, the instrument settings, and for some formats any number of named tags. tttrlib.TTTRHeader reads and edits them. Which formats have which entries is on the pages in /file-formats.">
-
-.. only:: html
-
-  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_header_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/tttr/plot_tttr_header`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">TTTR-Header</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Reads files of several formats with tttrlib and, where the package is installed and can read the format, with phconvert. The time is given per megabyte, so that files of different size can be compared. The first read of a file also measures the disk; every file is therefore read once before the clock starts.">
-
-.. only:: html
-
-  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_read_benchmark_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/tttr/plot_tttr_read_benchmark`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Time to read TTTR files</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Here it is illustrated how TTTR data of CLSM experiments can be created and written.  Data of an existing CLSM experiment is read, masked, and the masked data is written to  a file that can be processed by any other software processing the original TTTR data.">
-
-.. only:: html
-
-  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_write_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/tttr/plot_tttr_write`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">TTTR writing / Modify CLSM files</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="A measurement is rarely one file. There is the instrument file, the settings sidecar it cannot be read without, the burst table somebody computed from it, the protocol, and a note about what went wrong on the third repeat. They travel as a folder, get zipped to be sent, and arrive with the sidecar missing.">
 
 .. only:: html
@@ -159,6 +57,74 @@ microtime histograms, and I/O performance benchmarking.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="To open TTTR files import the tttrlib library.">
+
+.. only:: html
+
+  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_files_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/tttr/plot_tttr_files`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Working with TTTR files</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A file carries more than photons: the clock, the instrument settings, and for some formats any number of named tags. tttrlib.TTTRHeader reads and edits them. Which formats have which entries is on the pages in /file-formats.">
+
+.. only:: html
+
+  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_header_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/tttr/plot_tttr_header`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">TTTR-Header</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The micro time histogram (the TCSPC decay) is built from the micro time of every photon. By default the histogram spans the full TAC range reported by the device header (``header.number_of_micro_time_channels``). TAC cards usually report many more channels than a single excitation period actually covers, so the decay carries a long, empty (or noise-only) tail beyond 1 / rep_rate.">
+
+.. only:: html
+
+  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_microtime_histogram_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/tttr/plot_tttr_microtime_histogram`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Micro time histograms</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Reads files of several formats with tttrlib and, where the package is installed and can read the format, with phconvert. The time is given per megabyte, so that files of different size can be compared. The first read of a file also measures the disk; every file is therefore read once before the clock starts.">
+
+.. only:: html
+
+  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_read_benchmark_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/tttr/plot_tttr_read_benchmark`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Time to read TTTR files</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Read a measurement from an SPC-QC module (SPC-QC-104/004, SPC-QC-106/006), inspect what its records carry, and convert it to and from the other TTTR containers.">
 
 .. only:: html
@@ -171,6 +137,40 @@ microtime histograms, and I/O performance benchmarking.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Becker & Hickl SPC-QC files and conversion</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Save the content of a PTU file in an SPC file">
+
+.. only:: html
+
+  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_transcode_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/tttr/plot_tttr_transcode`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">TTTR writing / Transcode</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Here it is illustrated how TTTR data of CLSM experiments can be created and written.  Data of an existing CLSM experiment is read, masked, and the masked data is written to  a file that can be processed by any other software processing the original TTTR data.">
+
+.. only:: html
+
+  .. image:: /auto_examples/tttr/images/thumb/sphx_glr_plot_tttr_write_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/tttr/plot_tttr_write`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">TTTR writing / Modify CLSM files</div>
     </div>
 
 
@@ -201,14 +201,14 @@ microtime histograms, and I/O performance benchmarking.
 .. toctree::
    :hidden:
 
-   /auto_examples/tttr/plot_tttr_transcode
-   /auto_examples/tttr/plot_tttr_files
-   /auto_examples/tttr/plot_tttr_microtime_histogram
-   /auto_examples/tttr/plot_tttr_header
-   /auto_examples/tttr/plot_tttr_read_benchmark
-   /auto_examples/tttr/plot_tttr_write
    /auto_examples/tttr/plot_pto_bundle_files
    /auto_examples/tttr/plot_tttr_file_conversion
+   /auto_examples/tttr/plot_tttr_files
+   /auto_examples/tttr/plot_tttr_header
+   /auto_examples/tttr/plot_tttr_microtime_histogram
+   /auto_examples/tttr/plot_tttr_read_benchmark
    /auto_examples/tttr/plot_tttr_spcqc
+   /auto_examples/tttr/plot_tttr_transcode
+   /auto_examples/tttr/plot_tttr_write
    /auto_examples/tttr/plot_write_read_roundtrip_simulated
 

@@ -2,22 +2,13 @@
 
 .. _sphx_glr_auto_examples_streaming:
 
-Streaming / Real-Time Analysis Examples
-=======================================
+.. _streaming_examples:
 
-These examples demonstrate tttrlib's streaming consumers, which accept photons
-one at a time and maintain incremental state for real-time analysis.
+Live analysis
+-------------
 
-Files
------
-
-- ``plot_streaming_correlation.py`` — Online multi-tau FCS correlation
-- ``plot_streaming_bursts.py`` — Sliding-window burst detection
-- ``plot_streaming_flim.py`` — Incremental TCSPC decay histogram and FLIM phasor
-
-A combined Jupyter notebook tutorial is at ``doc/streaming_tutorial.ipynb``.
-
-All examples use synthetic data and run without test files.
+Correlation, burst search and lifetime image while the photons arrive. The photons are
+simulated, no data are needed. Guide: :doc:`/live-analysis`.
 
 
 .. raw:: html
@@ -50,23 +41,6 @@ All examples use synthetic data and run without test files.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Online fluorescence decay histogramming and phasor computation for FLIM using tttrlib.StreamingDecayHistogram and tttrlib.StreamingPhasor.">
-
-.. only:: html
-
-  .. image:: /auto_examples/streaming/images/thumb/sphx_glr_plot_streaming_flim_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/streaming/plot_streaming_flim`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Streaming FLIM Phasor and Decay</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="Online FCS correlation of a live photon stream using tttrlib.StreamingCorrelator.">
 
 .. only:: html
@@ -82,6 +56,23 @@ All examples use synthetic data and run without test files.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Online fluorescence decay histogramming and phasor computation for FLIM using tttrlib.StreamingDecayHistogram and tttrlib.StreamingPhasor.">
+
+.. only:: html
+
+  .. image:: /auto_examples/streaming/images/thumb/sphx_glr_plot_streaming_flim_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/streaming/plot_streaming_flim`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Streaming FLIM Phasor and Decay</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -93,6 +84,6 @@ All examples use synthetic data and run without test files.
    :hidden:
 
    /auto_examples/streaming/plot_streaming_bursts
-   /auto_examples/streaming/plot_streaming_flim
    /auto_examples/streaming/plot_streaming_correlation
+   /auto_examples/streaming/plot_streaming_flim
 

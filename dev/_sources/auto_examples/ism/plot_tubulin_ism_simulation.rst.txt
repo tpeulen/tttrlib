@@ -170,8 +170,8 @@ record; everything else exploits the per-element displacement.
 
  .. code-block:: none
 
-    confocal sum: 2212577 photons
-    APR-ISM     : 2228967 photons (+0.74 %)
+    confocal sum: 2213445 photons
+    APR-ISM     : 2229667 photons (+0.73 %)
 
 
 
@@ -215,7 +215,7 @@ Side by side.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.627 seconds)
+   **Total running time of the script:** (0 minutes 4.164 seconds)
 
 
 .. _sphx_glr_download_auto_examples_ism_plot_tubulin_ism_simulation.py:

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:14.424** total execution time for 10 files **from auto_examples/tttr**:
+**00:24.901** total execution time for 10 files **from auto_examples/tttr**:
 
 .. container::
 
@@ -33,32 +33,32 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_auto_examples_tttr_plot_tttr_write.py` (``plot_tttr_write.py``)
-     - 00:07.641
+     - 00:13.707
      - 0.0
    * - :ref:`sphx_glr_auto_examples_tttr_plot_tttr_read_benchmark.py` (``plot_tttr_read_benchmark.py``)
-     - 00:04.805
+     - 00:06.964
      - 0.0
    * - :ref:`sphx_glr_auto_examples_tttr_plot_tttr_file_conversion.py` (``plot_tttr_file_conversion.py``)
-     - 00:00.606
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_tttr_plot_tttr_transcode.py` (``plot_tttr_transcode.py``)
-     - 00:00.251
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_tttr_plot_tttr_spcqc.py` (``plot_tttr_spcqc.py``)
-     - 00:00.222
+     - 00:01.067
      - 0.0
    * - :ref:`sphx_glr_auto_examples_tttr_plot_pto_bundle_files.py` (``plot_pto_bundle_files.py``)
-     - 00:00.210
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_tttr_plot_tttr_files.py` (``plot_tttr_files.py``)
-     - 00:00.202
+     - 00:00.659
      - 0.0
    * - :ref:`sphx_glr_auto_examples_tttr_plot_write_read_roundtrip_simulated.py` (``plot_write_read_roundtrip_simulated.py``)
-     - 00:00.189
+     - 00:00.480
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_tttr_plot_tttr_spcqc.py` (``plot_tttr_spcqc.py``)
+     - 00:00.456
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_tttr_plot_tttr_files.py` (``plot_tttr_files.py``)
+     - 00:00.451
      - 0.0
    * - :ref:`sphx_glr_auto_examples_tttr_plot_tttr_microtime_histogram.py` (``plot_tttr_microtime_histogram.py``)
-     - 00:00.182
+     - 00:00.431
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_tttr_plot_tttr_transcode.py` (``plot_tttr_transcode.py``)
+     - 00:00.356
      - 0.0
    * - :ref:`sphx_glr_auto_examples_tttr_plot_tttr_header.py` (``plot_tttr_header.py``)
-     - 00:00.115
+     - 00:00.331
      - 0.0

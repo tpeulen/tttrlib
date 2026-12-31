@@ -24,57 +24,6 @@ structure is known. Guide: :doc:`/superres-guide`.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="s2ISM (Zunino et al., Nat. Photonics (2025)) is not a reassignment method. It treats the detector array as N_{ch} images of one object seen through N_{ch} different PSFs and inverts them jointly by multi-image Richardson-Lucy:">
-
-.. only:: html
-
-  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_s2ism_sectioning_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/ism/plot_s2ism_sectioning`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">s2ISM: super-resolution and optical sectioning at once</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="A 5x5 SPAD array looks at a synthetic microtubule phantom. Each detector element sees the object through its own displaced PSF, and the reconstructions below undo that displacement in different ways:">
-
-.. only:: html
-
-  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_tubulin_ism_simulation_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/ism/plot_tubulin_ism_simulation`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Image scanning microscopy on a simulated tubulin network</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="SOFISM -- super-resolution optical fluctuation image scanning microscopy (Sroda et al., Optica 7, 1308 (2020)) -- multiplies two independent resolution mechanisms. ISM reassigns each detector element&#x27;s image by half its offset; SOFI replaces the mean signal by a second-order cumulant of the temporal fluctuations, whose effective PSF is the product of two elements&#x27; PSFs. A pair of elements acts as one virtual detector midway between them, so the pair&#x27;s correlation image is reassigned by \vec{v}_{ij} = (\vec{v}_i + \vec{v}_j)/2.">
-
-.. only:: html
-
-  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_sofism_simulation_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/ism/plot_sofism_simulation`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">SOFISM on a sample simulated with tttrlib's photon simulator</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="The super-resolution families in tttrlib.CLSMSuperRes sharpen an image for different reasons, and they behave differently when pushed:">
 
 .. only:: html
@@ -107,6 +56,57 @@ structure is known. Guide: :doc:`/superres-guide`.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="s2ISM (Zunino et al., Nat. Photonics (2025)) is not a reassignment method. It treats the detector array as N_{ch} images of one object seen through N_{ch} different PSFs and inverts them jointly by multi-image Richardson-Lucy:">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_s2ism_sectioning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/plot_s2ism_sectioning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">s2ISM: super-resolution and optical sectioning at once</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="SOFISM -- super-resolution optical fluctuation image scanning microscopy (Sroda et al., Optica 7, 1308 (2020)) -- multiplies two independent resolution mechanisms. ISM reassigns each detector element&#x27;s image by half its offset; SOFI replaces the mean signal by a second-order cumulant of the temporal fluctuations, whose effective PSF is the product of two elements&#x27; PSFs. A pair of elements acts as one virtual detector midway between them, so the pair&#x27;s correlation image is reassigned by \vec{v}_{ij} = (\vec{v}_i + \vec{v}_j)/2.">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_sofism_simulation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/plot_sofism_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SOFISM on a sample simulated with tttrlib's photon simulator</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A 5x5 SPAD array looks at a synthetic microtubule phantom. Each detector element sees the object through its own displaced PSF, and the reconstructions below undo that displacement in different ways:">
+
+.. only:: html
+
+  .. image:: /auto_examples/ism/images/thumb/sphx_glr_plot_tubulin_ism_simulation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/ism/plot_tubulin_ism_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Image scanning microscopy on a simulated tubulin network</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -117,9 +117,9 @@ structure is known. Guide: :doc:`/superres-guide`.
 .. toctree::
    :hidden:
 
-   /auto_examples/ism/plot_s2ism_sectioning
-   /auto_examples/ism/plot_tubulin_ism_simulation
-   /auto_examples/ism/plot_sofism_simulation
    /auto_examples/ism/plot_ism_esrrf_comparison
    /auto_examples/ism/plot_line_pattern_ism_simulation
+   /auto_examples/ism/plot_s2ism_sectioning
+   /auto_examples/ism/plot_sofism_simulation
+   /auto_examples/ism/plot_tubulin_ism_simulation
 

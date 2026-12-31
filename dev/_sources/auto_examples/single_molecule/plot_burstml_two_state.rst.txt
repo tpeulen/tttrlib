@@ -268,7 +268,7 @@ parameters trade against each other along a likelihood valley. On real data
 
  .. code-block:: none
 
-    fit: 6.5 s, 1034 iterations, status 3, logL 68222.5, BIC -136344.5
+    fit: 16.2 s, 1034 iterations, status 3, logL 68222.5, BIC -136344.5
       n0[1]   fitted  188.384   simulated  150.000
       n0[2]   fitted  358.207   simulated  300.000
       tau[1]  fitted    3.000   simulated    0.800
@@ -286,7 +286,7 @@ parameters trade against each other along a likelihood valley. On real data
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.434 seconds)
+   **Total running time of the script:** (0 minutes 19.607 seconds)
 
 
 .. _sphx_glr_download_auto_examples_single_molecule_plot_burstml_two_state.py:

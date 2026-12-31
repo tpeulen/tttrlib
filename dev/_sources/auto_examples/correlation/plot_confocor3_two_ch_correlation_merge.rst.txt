@@ -337,9 +337,9 @@ Compare the new merge method with the old manual approach
 
 
     Performance comparison:
-    Old method: 0.108939 seconds
-    New method: 0.724214 seconds
-    Speedup: 0.15x
+    Old method: 0.165296 seconds
+    New method: 1.062457 seconds
+    Speedup: 0.16x
     Both methods produce identical results
 
 
@@ -348,7 +348,7 @@ Compare the new merge method with the old manual approach
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.423 seconds)
+   **Total running time of the script:** (0 minutes 6.718 seconds)
 
 
 .. _sphx_glr_download_auto_examples_correlation_plot_confocor3_two_ch_correlation_merge.py:

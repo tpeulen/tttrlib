@@ -7,11 +7,7 @@
 Single-molecule
 ---------------
 
-Application of ``tttrlib`` to single-molecule data.
-
-The examples below cover burst search, FRET burst summaries, microtime
-selection, intensity traces, and PDA workflows. Sphinx-Gallery generates the
-example list automatically from the scripts in this directory.
+Burst searches, burst tables, FRET, PDA, intensity traces and hidden Markov models.
 
 
 .. raw:: html
@@ -27,35 +23,137 @@ example list automatically from the scripts in this directory.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="#.. plot:: ../examples/single_molecule/single_molecule_mcs.py">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates burst analysis using the BurstFilter class in tttrlib. It covers: - Loading TTTR data - Selecting donor and acceptor channels - Optional PIE/ALEX micro-time gating - Performing burst search using BurstFilter - Filtering bursts by size, duration, and background - Merging short gaps between bursts - Computing FRET efficiency - Visualizing burst size and FRET distributions">
 
 .. only:: html
 
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_single_molecule_mcs_thumb.png
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_01_burst_analysis_thumb.png
     :alt:
 
-  :doc:`/auto_examples/single_molecule/plot_single_molecule_mcs`
+  :doc:`/auto_examples/single_molecule/plot_01_burst_analysis`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Intensity traces</div>
+      <div class="sphx-glr-thumbnail-title">Burst Analysis Example with BurstFilter</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Photon Distribution Analysis (PDA) starts from a probability distribution for the total fluorescence photons, P(F), and predicts how those photons split between two detection channels. This small example is intentionally synthetic: it shows the object contract before moving to data-backed single-molecule PDA examples.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Micro-second ALEX (alternating laser excitation) rapidly switches a green (donor) and a red (acceptor) laser. Combined with two detectors this yields three photon streams per burst:">
 
 .. only:: html
 
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_pda_synthetic_thumb.png
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_alex_sm_thumb.png
     :alt:
 
-  :doc:`/auto_examples/single_molecule/plot_pda_synthetic`
+  :doc:`/auto_examples/single_molecule/plot_alex_sm`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">PDA from a synthetic photon distribution</div>
+      <div class="sphx-glr-thumbnail-title">ALEX analysis of Shimon Weiss lab .sm files</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every burst-analysis quantity that is corrected for background — burst size, FRET efficiency, stoichiometry — needs the background rate first, and the cleanest place to read it is the inter-photon time distribution: for a Poisson background the gaps are exponential with rate \lambda, and the bursts, being much brighter, only ever shorten gaps. So the long gaps belong to the background alone.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_background_rate_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_background_rate`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Estimating the background count rate from inter-photon times</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates burst analysis using the BurstFilter class with JSON parameter serialization support. Parameters can be saved to and loaded from JSON files.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burst_analysis_json_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_burst_analysis_json`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Burst Analysis with JSON Parameter Support</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates burst analysis using the BurstFilter class with photon masking. Photon masking allows you to pre-filter photons by channel, microtime, or other criteria before performing burst analysis.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burst_analysis_with_filter_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_burst_analysis_with_filter`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Burst Analysis with BurstFilter Class and Photon Masking</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A burst table is a point cloud — one row per burst, one column per feature (FRET efficiency E, stoichiometry S, donor lifetime, size, …). Two questions recur: how many populations are there and which burst belongs to which. tttrlib ships the two standard answers as compiled kernels, ported bit-for-bit from ChiSurf and validated against scikit-learn:">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burst_feature_clustering_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_burst_feature_clustering`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Clustering burst features: k-means and HDBSCAN</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Burst detection is a foreground/background segmentation problem, and tttrlib ships several answers to it:">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burst_search_comparison_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_burst_search_comparison`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Benchmarking burst searches against a simulated ground truth</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates advanced burst selection techniques using tttrlib, combining automatic (GMM) and manual (Gaussian fitting) approaches for single-molecule FRET data analysis.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burst_selection_advanced_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_burst_selection_advanced`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Advanced Burst Selection Analysis</div>
     </div>
 
 
@@ -95,57 +193,6 @@ example list automatically from the scripts in this directory.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="    1. The minimum window length minimum_window_length     2. The minimum number of photons in a time window minimum_number_of_photons_in_time_window">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_single_molecule_burst_selection_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_single_molecule_burst_selection`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Burst selection routines</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="tttrlib&#x27;s hmm_ functions are the log-domain hidden-Markov recursions over a caller-supplied frame-probability matrix log_frameprob of shape (T × K): forward pass, a fused backward / posteriors / ξ sweep, and Viterbi. Emissions are the caller&#x27;s business — a Gaussian mixture, a Poisson rate, a lookup table — which is exactly what lets one lattice serve every model. (This is not* the photon-stream HMM in spectroscopy/hmm; that one has Δt-dependent transitions and a scaled recursion. This one is a uniform-bin lattice, and it is bit-identical to hmmlearn&#x27;s _hmmc.)">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_lattice_two_state_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_hmm_lattice_two_state`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">The HMM lattice on a two-state intensity trace</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Every burst-analysis quantity that is corrected for background — burst size, FRET efficiency, stoichiometry — needs the background rate first, and the cleanest place to read it is the inter-photon time distribution: for a Poisson background the gaps are exponential with rate \lambda, and the bursts, being much brighter, only ever shorten gaps. So the long gaps belong to the background alone.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_background_rate_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_background_rate`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Estimating the background count rate from inter-photon times</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="Search for bursts in a part of a measurement. BurstFilter takes a TTTR object, so the photons are selected first, with a TTTRSelection, and copied to a new object.">
 
 .. only:: html
@@ -158,159 +205,6 @@ example list automatically from the scripts in this directory.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">BurstFilter with TTTRSelection Example</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Select photons by their micro time and search for bursts among them.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_microtime_selection_minimal_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_microtime_selection_minimal`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Minimal Microtime Range Selection Example</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="A burst table is a point cloud — one row per burst, one column per feature (FRET efficiency E, stoichiometry S, donor lifetime, size, …). Two questions recur: how many populations are there and which burst belongs to which. tttrlib ships the two standard answers as compiled kernels, ported bit-for-bit from ChiSurf and validated against scikit-learn:">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burst_feature_clustering_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_burst_feature_clustering`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Clustering burst features: k-means and HDBSCAN</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="A TAC linearization table is normally measured with uncorrelated light (room light, a lamp): every TAC code then collects photons in proportion to its width. Older data often have no such measurement, but a decay of a reference dye (Rh110, fluorescein) recorded with the same TAC settings. This example obtains the code widths from that decay with tttrlib.ReferenceDecayLinearization.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_reference_decay_linearization_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_reference_decay_linearization`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">TAC linearization from a reference-dye decay</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="tttrlib.fit_vb is the mean-field variational Bayes fit of the photon-stream HMM (``spectroscopy/hmm``): Dirichlet factors over the initial distribution, the transition matrix and the emission table, iterated with the same forward-backward engine as the maximum-likelihood fit. Unlike HMM.optimize it returns a posterior -- means with standard deviations -- and the evidence lower bound (ELBO), which is the model-selection score priors ask for where BIC counts parameters instead.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_variational_bayes_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_hmm_variational_bayes`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Variational Bayes for the photon-stream HMM: posterior and ELBO</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to perform photon-level enhanced Super-Resolution Radial Fluctuations (eSRRF) on Confocal Laser Scanning Microscopy (CLSM) datasets using tttrlib.CLSMSuperRes.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_clsm_superres_esrrf_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_clsm_superres_esrrf`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">CLSM Super-Resolution (eSRRF) Photon Reassignment Example</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="A single-molecule count trace is &quot;the rate stays what it was, plus process noise&quot; — until a molecule crosses the focus and the rate jumps. A Kalman filter with identity transition and observation matrices tracks the background rate; a burst then shows up as an innovation the filter did not expect, and its Mahalanobis distance">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_kalman_burst_detection_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_kalman_burst_detection`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Kalman-filter burst detection on a count trace</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Photon distribution analysis ============================">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_single_molecule_pda_1_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_single_molecule_pda_1`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Photon distribution analysis - 1</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="This example uses simulated CLSM stripe patterns to illustrate physical and algorithmic limitations of eSRRF photon reassignment:">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_clsm_superres_limitations_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_clsm_superres_limitations`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">CLSM Super-Resolution (eSRRF) Method Limitations Demonstration</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates burst analysis using the BurstFilter class with JSON parameter serialization support. Parameters can be saved to and loaded from JSON files.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burst_analysis_json_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_burst_analysis_json`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Burst Analysis with JSON Parameter Support</div>
     </div>
 
 
@@ -333,290 +227,35 @@ example list automatically from the scripts in this directory.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="A burst-averaged FRET efficiency cannot tell a molecule that sat at E = 0.5 from one that switched between 0.2 and 0.8 during the transit. The two-channel kernel density estimator (2CDE, Tomov et al., Biophys. J. 2012, doi:10.1016/j.bpj.2011.11.4025) is a per-burst feature that does: around every photon a kernel density of the donor and of the acceptor stream is evaluated (a Laplace or Gaussian kernel of width \tau, typically 50–100 µs), and">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to perform photon-level enhanced Super-Resolution Radial Fluctuations (eSRRF) on Confocal Laser Scanning Microscopy (CLSM) datasets using tttrlib.CLSMSuperRes.">
 
 .. only:: html
 
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_two_cde_thumb.png
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_clsm_superres_esrrf_thumb.png
     :alt:
 
-  :doc:`/auto_examples/single_molecule/plot_two_cde`
+  :doc:`/auto_examples/single_molecule/plot_clsm_superres_esrrf`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">2CDE: within-burst dynamics without a kinetic model</div>
+      <div class="sphx-glr-thumbnail-title">CLSM Super-Resolution (eSRRF) Photon Reassignment Example</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Everything else in this gallery hands the HMM a prepared photon list. This example runs the pipeline a real measurement goes through — diffusing molecules through a confocal volume, a TTTR file, a burst search, burst selection, and only then the fit — and does it in the regime where burst-wise analysis cannot answer the question.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example uses simulated CLSM stripe patterns to illustrate physical and algorithmic limitations of eSRRF photon reassignment:">
 
 .. only:: html
 
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_burst_pipeline_thumb.png
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_clsm_superres_limitations_thumb.png
     :alt:
 
-  :doc:`/auto_examples/single_molecule/plot_hmm_burst_pipeline`
+  :doc:`/auto_examples/single_molecule/plot_clsm_superres_limitations`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">A full burst pipeline: simulate, search, select, resolve</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates FRET burst analysis using the new BurstFilter class in tttrlib. The BurstFilter class provides a cleaner interface for burst analysis similar to FRETBursts, with support for multi-channel FRET analysis.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_fret_burst_analysis_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_fret_burst_analysis`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">FRET Burst Analysis with BurstFilter Class</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates burst analysis using the BurstFilter class with photon masking. Photon masking allows you to pre-filter photons by channel, microtime, or other criteria before performing burst analysis.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burst_analysis_with_filter_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_burst_analysis_with_filter`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Burst Analysis with BurstFilter Class and Photon Masking</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Intensity alone cannot tell a dark acceptor from real FRET: both lower the acceptor fraction. Only energy transfer also shortens the donor lifetime. This example builds two states that are deliberately identical in intensity — both emit donor and acceptor in a 50:50 ratio — and separates them on the micro-time axis alone.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_lifetime_posterior_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_hmm_lifetime_posterior`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Lifetime-resolved HMM: separating a dark state from real FRET</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to implement microtime range selection for burst analysis. While the BurstFilter class doesn&#x27;t currently have built-in microtime selection, this example shows how to achieve the same functionality by pre-filtering the TTTR data.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_microtime_selection_example_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_microtime_selection_example`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Microtime Range Selection Example</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Photon-by-photon hidden Markov modelling (H2MM, Pirchi et al., J. Phys. Chem. B 2016) fits a hidden Markov model directly to the arrival times and detection channels of individual photons inside single-molecule bursts. Unlike a burst-wise FRET histogram — which averages each burst to a single efficiency and blurs any sub-burst kinetics — H2MM resolves state transitions on the inter-photon timescale, down to microseconds.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_analysis_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_hmm_analysis`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Photon-by-photon HMM (H2MM) of smFRET dynamics</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="The emission table can be generated from physics rather than fitted freely — and then the physics itself refined against the photon data. This example runs a three-state system where each state is a distance distribution, and recovers both the distances and the transition rates from a deliberately wrong start.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_distance_refinement_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_hmm_distance_refinement`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Refining distances and kinetics together (3-state)</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="HMM.fit returns a point estimate and nothing about its uncertainty. HMM.sample gives a calibrated posterior, but it needs priors and costs sweeps. Between them sits the non-parametric bootstrap: bursts are conditionally independent given the model, so resampling them with replacement and refitting gives a frequentist interval with no prior at all.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_bootstrap_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_hmm_bootstrap`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Error bars on a maximum-likelihood fit, by resampling bursts</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates burst analysis using the BurstFilter class in tttrlib. It covers: - Loading TTTR data - Selecting donor and acceptor channels - Optional PIE/ALEX micro-time gating - Performing burst search using BurstFilter - Filtering bursts by size, duration, and background - Merging short gaps between bursts - Computing FRET efficiency - Visualizing burst size and FRET distributions">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_01_burst_analysis_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_01_burst_analysis`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Burst Analysis Example with BurstFilter</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to linearize microtimes using lookup tables. The linearization corrects for non-linear response of Time-to-Amplitude Converters (TAC).">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_microtime_linearization_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_microtime_linearization`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Microtime Linearization</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Photon distribution analysis as described in https://pubs.acs.org/doi/abs/10.1021/jp057257">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_single_molecule_pda_2_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_single_molecule_pda_2`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Photon distribution analysis - 2</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Fitting an HMM tells you how many states there are. Using it means deciding which state each photon belongs to — and which decoder is right depends on the question.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_state_channels_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_hmm_state_channels`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">HMM state decoding: faithful distributions and how to store them</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="A fit that converges and returns the right E can still be built on the wrong decay model, and nothing in the usual output says so. This example shows a model-free check that does: the phasor of each state&#x27;s decay, computed from the data and from the model and compared.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_phasor_diagnostic_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_hmm_phasor_diagnostic`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">A phasor check on a converged fit</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Micro-second ALEX (alternating laser excitation) rapidly switches a green (donor) and a red (acceptor) laser. Combined with two detectors this yields three photon streams per burst:">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_alex_sm_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_alex_sm`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">ALEX analysis of Shimon Weiss lab .sm files</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="This is the photophysically realistic case. Three conformational states with Gaussian distance distributions, a multi-exponential donor quenched homogeneously by transfer, and an acceptor that blinks on a 10 µs timescale — faster than a burst, so blinking happens within the observation.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_blinking_acceptor_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_hmm_blinking_acceptor`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">A blinking acceptor, and why intensity alone cannot see it</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="The HMM models one molecule per burst. Freely-diffusing data violate that at any finite concentration, and the violation is not a mild bias: a burst holding two molecules is a superposition of two independent chains, and a single-chain model has exactly one way to explain interleaved photons from two sources — rapid switching. Coincidence manufactures the very signal the method exists to detect.">
-
-.. only:: html
-
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_coincidence_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/single_molecule/plot_hmm_coincidence`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Two molecules in one burst: the confound you cannot filter out</div>
+      <div class="sphx-glr-thumbnail-title">CLSM Super-Resolution (eSRRF) Method Limitations Demonstration</div>
     </div>
 
 
@@ -639,35 +278,392 @@ example list automatically from the scripts in this directory.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates advanced burst selection techniques using tttrlib, combining automatic (GMM) and manual (Gaussian fitting) approaches for single-molecule FRET data analysis.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates FRET burst analysis using the new BurstFilter class in tttrlib. The BurstFilter class provides a cleaner interface for burst analysis similar to FRETBursts, with support for multi-channel FRET analysis.">
 
 .. only:: html
 
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burst_selection_advanced_thumb.png
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_fret_burst_analysis_thumb.png
     :alt:
 
-  :doc:`/auto_examples/single_molecule/plot_burst_selection_advanced`
+  :doc:`/auto_examples/single_molecule/plot_fret_burst_analysis`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Advanced Burst Selection Analysis</div>
+      <div class="sphx-glr-thumbnail-title">FRET Burst Analysis with BurstFilter Class</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Burst detection is a foreground/background segmentation problem, and tttrlib ships several answers to it:">
+    <div class="sphx-glr-thumbcontainer" tooltip="Photon-by-photon hidden Markov modelling (H2MM, Pirchi et al., J. Phys. Chem. B 2016) fits a hidden Markov model directly to the arrival times and detection channels of individual photons inside single-molecule bursts. Unlike a burst-wise FRET histogram — which averages each burst to a single efficiency and blurs any sub-burst kinetics — H2MM resolves state transitions on the inter-photon timescale, down to microseconds.">
 
 .. only:: html
 
-  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_burst_search_comparison_thumb.png
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_analysis_thumb.png
     :alt:
 
-  :doc:`/auto_examples/single_molecule/plot_burst_search_comparison`
+  :doc:`/auto_examples/single_molecule/plot_hmm_analysis`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Benchmarking burst searches against a simulated ground truth</div>
+      <div class="sphx-glr-thumbnail-title">Photon-by-photon HMM (H2MM) of smFRET dynamics</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This is the photophysically realistic case. Three conformational states with Gaussian distance distributions, a multi-exponential donor quenched homogeneously by transfer, and an acceptor that blinks on a 10 µs timescale — faster than a burst, so blinking happens within the observation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_blinking_acceptor_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_hmm_blinking_acceptor`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A blinking acceptor, and why intensity alone cannot see it</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="HMM.fit returns a point estimate and nothing about its uncertainty. HMM.sample gives a calibrated posterior, but it needs priors and costs sweeps. Between them sits the non-parametric bootstrap: bursts are conditionally independent given the model, so resampling them with replacement and refitting gives a frequentist interval with no prior at all.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_bootstrap_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_hmm_bootstrap`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Error bars on a maximum-likelihood fit, by resampling bursts</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Everything else in this gallery hands the HMM a prepared photon list. This example runs the pipeline a real measurement goes through — diffusing molecules through a confocal volume, a TTTR file, a burst search, burst selection, and only then the fit — and does it in the regime where burst-wise analysis cannot answer the question.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_burst_pipeline_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_hmm_burst_pipeline`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A full burst pipeline: simulate, search, select, resolve</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The HMM models one molecule per burst. Freely-diffusing data violate that at any finite concentration, and the violation is not a mild bias: a burst holding two molecules is a superposition of two independent chains, and a single-chain model has exactly one way to explain interleaved photons from two sources — rapid switching. Coincidence manufactures the very signal the method exists to detect.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_coincidence_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_hmm_coincidence`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Two molecules in one burst: the confound you cannot filter out</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The emission table can be generated from physics rather than fitted freely — and then the physics itself refined against the photon data. This example runs a three-state system where each state is a distance distribution, and recovers both the distances and the transition rates from a deliberately wrong start.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_distance_refinement_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_hmm_distance_refinement`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Refining distances and kinetics together (3-state)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="tttrlib&#x27;s hmm_ functions are the log-domain hidden-Markov recursions over a caller-supplied frame-probability matrix log_frameprob of shape (T × K): forward pass, a fused backward / posteriors / ξ sweep, and Viterbi. Emissions are the caller&#x27;s business — a Gaussian mixture, a Poisson rate, a lookup table — which is exactly what lets one lattice serve every model. (This is not* the photon-stream HMM in spectroscopy/hmm; that one has Δt-dependent transitions and a scaled recursion. This one is a uniform-bin lattice, and it is bit-identical to hmmlearn&#x27;s _hmmc.)">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_lattice_two_state_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_hmm_lattice_two_state`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The HMM lattice on a two-state intensity trace</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Intensity alone cannot tell a dark acceptor from real FRET: both lower the acceptor fraction. Only energy transfer also shortens the donor lifetime. This example builds two states that are deliberately identical in intensity — both emit donor and acceptor in a 50:50 ratio — and separates them on the micro-time axis alone.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_lifetime_posterior_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_hmm_lifetime_posterior`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Lifetime-resolved HMM: separating a dark state from real FRET</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A fit that converges and returns the right E can still be built on the wrong decay model, and nothing in the usual output says so. This example shows a model-free check that does: the phasor of each state&#x27;s decay, computed from the data and from the model and compared.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_phasor_diagnostic_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_hmm_phasor_diagnostic`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A phasor check on a converged fit</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Fitting an HMM tells you how many states there are. Using it means deciding which state each photon belongs to — and which decoder is right depends on the question.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_state_channels_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_hmm_state_channels`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">HMM state decoding: faithful distributions and how to store them</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="tttrlib.fit_vb is the mean-field variational Bayes fit of the photon-stream HMM (``spectroscopy/hmm``): Dirichlet factors over the initial distribution, the transition matrix and the emission table, iterated with the same forward-backward engine as the maximum-likelihood fit. Unlike HMM.optimize it returns a posterior -- means with standard deviations -- and the evidence lower bound (ELBO), which is the model-selection score priors ask for where BIC counts parameters instead.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_hmm_variational_bayes_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_hmm_variational_bayes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Variational Bayes for the photon-stream HMM: posterior and ELBO</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A single-molecule count trace is &quot;the rate stays what it was, plus process noise&quot; — until a molecule crosses the focus and the rate jumps. A Kalman filter with identity transition and observation matrices tracks the background rate; a burst then shows up as an innovation the filter did not expect, and its Mahalanobis distance">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_kalman_burst_detection_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_kalman_burst_detection`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Kalman-filter burst detection on a count trace</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to linearize microtimes using lookup tables. The linearization corrects for non-linear response of Time-to-Amplitude Converters (TAC).">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_microtime_linearization_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_microtime_linearization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Microtime Linearization</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to implement microtime range selection for burst analysis. While the BurstFilter class doesn&#x27;t currently have built-in microtime selection, this example shows how to achieve the same functionality by pre-filtering the TTTR data.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_microtime_selection_example_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_microtime_selection_example`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Microtime Range Selection Example</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Select photons by their micro time and search for bursts among them.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_microtime_selection_minimal_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_microtime_selection_minimal`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Minimal Microtime Range Selection Example</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Photon Distribution Analysis (PDA) starts from a probability distribution for the total fluorescence photons, P(F), and predicts how those photons split between two detection channels. This small example is intentionally synthetic: it shows the object contract before moving to data-backed single-molecule PDA examples.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_pda_synthetic_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_pda_synthetic`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">PDA from a synthetic photon distribution</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A TAC linearization table is normally measured with uncorrelated light (room light, a lamp): every TAC code then collects photons in proportion to its width. Older data often have no such measurement, but a decay of a reference dye (Rh110, fluorescein) recorded with the same TAC settings. This example obtains the code widths from that decay with tttrlib.ReferenceDecayLinearization.">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_reference_decay_linearization_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_reference_decay_linearization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">TAC linearization from a reference-dye decay</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="    1. The minimum window length minimum_window_length     2. The minimum number of photons in a time window minimum_number_of_photons_in_time_window">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_single_molecule_burst_selection_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_single_molecule_burst_selection`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Burst selection routines</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="#.. plot:: ../examples/single_molecule/single_molecule_mcs.py">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_single_molecule_mcs_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_single_molecule_mcs`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Intensity traces</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Photon distribution analysis ============================">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_single_molecule_pda_1_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_single_molecule_pda_1`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Photon distribution analysis - 1</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Photon distribution analysis as described in https://pubs.acs.org/doi/abs/10.1021/jp057257">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_single_molecule_pda_2_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_single_molecule_pda_2`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Photon distribution analysis - 2</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A burst-averaged FRET efficiency cannot tell a molecule that sat at E = 0.5 from one that switched between 0.2 and 0.8 during the transit. The two-channel kernel density estimator (2CDE, Tomov et al., Biophys. J. 2012, doi:10.1016/j.bpj.2011.11.4025) is a per-burst feature that does: around every photon a kernel density of the donor and of the acceptor stream is evaluated (a Laplace or Gaussian kernel of width \tau, typically 50–100 µs), and">
+
+.. only:: html
+
+  .. image:: /auto_examples/single_molecule/images/thumb/sphx_glr_plot_two_cde_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/single_molecule/plot_two_cde`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2CDE: within-burst dynamics without a kinetic model</div>
     </div>
 
 
@@ -681,42 +677,42 @@ example list automatically from the scripts in this directory.
 .. toctree::
    :hidden:
 
-   /auto_examples/single_molecule/plot_single_molecule_mcs
-   /auto_examples/single_molecule/plot_pda_synthetic
+   /auto_examples/single_molecule/plot_01_burst_analysis
+   /auto_examples/single_molecule/plot_alex_sm
+   /auto_examples/single_molecule/plot_background_rate
+   /auto_examples/single_molecule/plot_burst_analysis_json
+   /auto_examples/single_molecule/plot_burst_analysis_with_filter
+   /auto_examples/single_molecule/plot_burst_feature_clustering
+   /auto_examples/single_molecule/plot_burst_search_comparison
+   /auto_examples/single_molecule/plot_burst_selection_advanced
    /auto_examples/single_molecule/plot_burst_variance
    /auto_examples/single_molecule/plot_burstfilter_dynamic_enhanced
-   /auto_examples/single_molecule/plot_single_molecule_burst_selection
-   /auto_examples/single_molecule/plot_hmm_lattice_two_state
-   /auto_examples/single_molecule/plot_background_rate
    /auto_examples/single_molecule/plot_burstfilter_with_selection
-   /auto_examples/single_molecule/plot_microtime_selection_minimal
-   /auto_examples/single_molecule/plot_burst_feature_clustering
-   /auto_examples/single_molecule/plot_reference_decay_linearization
-   /auto_examples/single_molecule/plot_hmm_variational_bayes
-   /auto_examples/single_molecule/plot_clsm_superres_esrrf
-   /auto_examples/single_molecule/plot_kalman_burst_detection
-   /auto_examples/single_molecule/plot_single_molecule_pda_1
-   /auto_examples/single_molecule/plot_clsm_superres_limitations
-   /auto_examples/single_molecule/plot_burst_analysis_json
    /auto_examples/single_molecule/plot_burstml_two_state
-   /auto_examples/single_molecule/plot_two_cde
-   /auto_examples/single_molecule/plot_hmm_burst_pipeline
-   /auto_examples/single_molecule/plot_fret_burst_analysis
-   /auto_examples/single_molecule/plot_burst_analysis_with_filter
-   /auto_examples/single_molecule/plot_hmm_lifetime_posterior
-   /auto_examples/single_molecule/plot_microtime_selection_example
-   /auto_examples/single_molecule/plot_hmm_analysis
-   /auto_examples/single_molecule/plot_hmm_distance_refinement
-   /auto_examples/single_molecule/plot_hmm_bootstrap
-   /auto_examples/single_molecule/plot_01_burst_analysis
-   /auto_examples/single_molecule/plot_microtime_linearization
-   /auto_examples/single_molecule/plot_single_molecule_pda_2
-   /auto_examples/single_molecule/plot_hmm_state_channels
-   /auto_examples/single_molecule/plot_hmm_phasor_diagnostic
-   /auto_examples/single_molecule/plot_alex_sm
-   /auto_examples/single_molecule/plot_hmm_blinking_acceptor
-   /auto_examples/single_molecule/plot_hmm_coincidence
+   /auto_examples/single_molecule/plot_clsm_superres_esrrf
+   /auto_examples/single_molecule/plot_clsm_superres_limitations
    /auto_examples/single_molecule/plot_complete_burst_analysis_pipeline
-   /auto_examples/single_molecule/plot_burst_selection_advanced
-   /auto_examples/single_molecule/plot_burst_search_comparison
+   /auto_examples/single_molecule/plot_fret_burst_analysis
+   /auto_examples/single_molecule/plot_hmm_analysis
+   /auto_examples/single_molecule/plot_hmm_blinking_acceptor
+   /auto_examples/single_molecule/plot_hmm_bootstrap
+   /auto_examples/single_molecule/plot_hmm_burst_pipeline
+   /auto_examples/single_molecule/plot_hmm_coincidence
+   /auto_examples/single_molecule/plot_hmm_distance_refinement
+   /auto_examples/single_molecule/plot_hmm_lattice_two_state
+   /auto_examples/single_molecule/plot_hmm_lifetime_posterior
+   /auto_examples/single_molecule/plot_hmm_phasor_diagnostic
+   /auto_examples/single_molecule/plot_hmm_state_channels
+   /auto_examples/single_molecule/plot_hmm_variational_bayes
+   /auto_examples/single_molecule/plot_kalman_burst_detection
+   /auto_examples/single_molecule/plot_microtime_linearization
+   /auto_examples/single_molecule/plot_microtime_selection_example
+   /auto_examples/single_molecule/plot_microtime_selection_minimal
+   /auto_examples/single_molecule/plot_pda_synthetic
+   /auto_examples/single_molecule/plot_reference_decay_linearization
+   /auto_examples/single_molecule/plot_single_molecule_burst_selection
+   /auto_examples/single_molecule/plot_single_molecule_mcs
+   /auto_examples/single_molecule/plot_single_molecule_pda_1
+   /auto_examples/single_molecule/plot_single_molecule_pda_2
+   /auto_examples/single_molecule/plot_two_cde
 

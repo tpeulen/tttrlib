@@ -174,7 +174,7 @@ and the recovered fluorescence lifetimes are compared.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.612 seconds)
+   **Total running time of the script:** (0 minutes 3.000 seconds)
 
 
 .. _sphx_glr_download_auto_examples_fluorescence_decay_plot_fit23_benchmark_1.py:

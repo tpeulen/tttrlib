@@ -24,74 +24,6 @@ including gated, sliced, and normalized correlation variants.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Introduction ------------ Fluorescence Correlation Spectroscopy (FCS) in cells often suffers from artifacts caused by bright aggregates or vesicles, depletion of fluorophores or bleaching of a fluorescent background. A common practice is to record multiple FCS curves and reject manually FCS curves. When recording TTTR data that is later correlated the processing of the data, i.e., the computation of FCS curves and the sorting based on certain criteria Ries2010 can be automated to greatly simplify and accelerate the data analysis.">
-
-.. only:: html
-
-  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_sliced_correlation_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/correlation/plot_sliced_correlation`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Correlation of sliced TTTR objects</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Introduction ============">
-
-.. only:: html
-
-  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_estimate_noise_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/correlation/plot_estimate_noise`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Estimating the noise of the correlation curves</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="The background in the fluorescence intensity traces affects the computed fluorescence correlation functions. In single-molecule spectroscopy the background is mainly caused by scattered light. Thus, by discriminating photons with small micro times a large fraction of the background can be eliminated.">
-
-.. only:: html
-
-  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_gated_correlation_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/correlation/plot_gated_correlation`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Micro time gated correlation</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="The example below illustrates how a full correlation can be computed. Note, in the example the full correlation is computed for a sample that was measured in a pulsed excitation experiment. However, the same procedure can be applied to cw data.">
-
-.. only:: html
-
-  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_full_correlation_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/correlation/plot_full_correlation`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Full correlation</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="The raw FCS data format of the Zeiss Confocor3 is relatively simple. Zeiss Confocor3 raw files store time-difference between photons. A relatively small header is followed by a set of 32-bit integers that contain the time difference to the previous registered photon. Photons registered by different channels are stored in separate files.">
 
 .. only:: html
@@ -104,74 +36,6 @@ including gated, sliced, and normalized correlation variants.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Confocor3 two channel cross-correlation</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="An alternative approach is to calculate the FCS curve by software on the basis of the directly recorded asynchronous photon count data. The straightforward approach would be to generate a continuous file of fluorescence intensity values in consecutive time bins of fixed bin width, and to use this file for a conventional autocorrelation calculation. But then again, one encounters the same unreasonably large amount of data as when directly recording fluorescence intensity values in a synchronous data acquisition mode.">
-
-.. only:: html
-
-  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_normal_correlation_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/correlation/plot_normal_correlation`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Normal multi-tau correlation</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Overview -------- The background in the fluorescence intensity affects the computed fluorescence correlation curves. To mitigate the effect of the background on the correlation curves, low count rate regions in a photon stream can be discriminated before correlation.">
-
-.. only:: html
-
-  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_correlation_cr_filter_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/correlation/plot_correlation_cr_filter`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Count rate filtered correlation</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Two-dimensional fluorescence lifetime correlation spectroscopy (2D-FLCS) measures the joint distribution of the two micro-times of photon pairs separated by a chosen macro-time lag. Off-diagonal weight in that matrix means the emitter changed its decay between the two photons, so the lag dependence of the coupling measures the interconversion rate directly -- no filter patterns to know in advance, no second detector.">
-
-.. only:: html
-
-  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_fdc_2d_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/correlation/plot_fdc_2d`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">2D fluorescence-decay correlation (2D-FDC / 2D-FLCS)</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Can 2D-FLC resolve fast dynamics — hundreds of nanoseconds — on a single molecule? Here the experiment is reshaped the way the µs regime demands: the macro-time clock is the laser period (T3-mode TCSPC, 25 ns at 40 MHz), the sample is one immobilized FRET molecule&#x27;s donor channel at 500 kcps, and the two conformational states differ in FRET efficiency (E = 0.2 / 0.8, i.e. donor lifetimes 3.2 ns and 0.8 ns at tau0 = 4 ns) with equal exchange rates, so the relaxation time is 1/(k01+k10).">
-
-.. only:: html
-
-  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_fdc_2d_microsecond_fret_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/correlation/plot_fdc_2d_microsecond_fret`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Microsecond dynamics: 2D-FDC on a single FRET molecule, T3-mode TTTR</div>
     </div>
 
 
@@ -194,6 +58,91 @@ including gated, sliced, and normalized correlation variants.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Overview -------- The background in the fluorescence intensity affects the computed fluorescence correlation curves. To mitigate the effect of the background on the correlation curves, low count rate regions in a photon stream can be discriminated before correlation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_correlation_cr_filter_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/correlation/plot_correlation_cr_filter`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Count rate filtered correlation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Introduction ============">
+
+.. only:: html
+
+  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_estimate_noise_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/correlation/plot_estimate_noise`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Estimating the noise of the correlation curves</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two-dimensional fluorescence lifetime correlation spectroscopy (2D-FLCS) measures the joint distribution of the two micro-times of photon pairs separated by a chosen macro-time lag. Off-diagonal weight in that matrix means the emitter changed its decay between the two photons, so the lag dependence of the coupling measures the interconversion rate directly -- no filter patterns to know in advance, no second detector.">
+
+.. only:: html
+
+  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_fdc_2d_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/correlation/plot_fdc_2d`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2D fluorescence-decay correlation (2D-FDC / 2D-FLCS)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A methods benchmark, run entirely on simulated experiments whose answer is known before the analysis starts. Two questions, both about the dynamics the matrix measures — the coupling statistic D(dT) (total variation between the pair distribution and the product of its marginals) should decay with the system&#x27;s relaxation time:">
+
+.. only:: html
+
+  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_fdc_2d_dynamics_resolution_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/correlation/plot_fdc_2d_dynamics_resolution`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How fast, and how complex: 2D-FDC dynamics resolution on ground truth</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Can 2D-FLC resolve fast dynamics — hundreds of nanoseconds — on a single molecule? Here the experiment is reshaped the way the µs regime demands: the macro-time clock is the laser period (T3-mode TCSPC, 25 ns at 40 MHz), the sample is one immobilized FRET molecule&#x27;s donor channel at 500 kcps, and the two conformational states differ in FRET efficiency (E = 0.2 / 0.8, i.e. donor lifetimes 3.2 ns and 0.8 ns at tau0 = 4 ns) with equal exchange rates, so the relaxation time is 1/(k01+k10).">
+
+.. only:: html
+
+  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_fdc_2d_microsecond_fret_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/correlation/plot_fdc_2d_microsecond_fret`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Microsecond dynamics: 2D-FDC on a single FRET molecule, T3-mode TTTR</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="The immobilized-molecule benchmark (``plot_fdc_2d_microsecond_fret.py``) answers the physics question but not the experiment most people run: freely diffusing single molecules at single-molecule concentration. This example repeats the microsecond recovery with open-volume diffusion, tau_diff = w0^2/(4 D) = 2 ms (w0 = 0.3 um, D = 11.25 um2/s), surface-flux injected at ~40 molecules in a 1.5 x 3 um box (~0.15 molecules in the focus on average, 254 kcps donor-channel count rate) -- the same two FRET states E = 0.2 / 0.8 (tau_D 3.2 / 0.8 ns), T3 macro clock at the 25 ns laser period.">
 
 .. only:: html
@@ -206,6 +155,40 @@ including gated, sliced, and normalized correlation variants.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Microsecond 2D-FDC with FREELY DIFFUSING molecules (tau_D = 2 ms)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The example below illustrates how a full correlation can be computed. Note, in the example the full correlation is computed for a sample that was measured in a pulsed excitation experiment. However, the same procedure can be applied to cw data.">
+
+.. only:: html
+
+  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_full_correlation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/correlation/plot_full_correlation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Full correlation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The background in the fluorescence intensity traces affects the computed fluorescence correlation functions. In single-molecule spectroscopy the background is mainly caused by scattered light. Thus, by discriminating photons with small micro times a large fraction of the background can be eliminated.">
+
+.. only:: html
+
+  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_gated_correlation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/correlation/plot_gated_correlation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Micro time gated correlation</div>
     </div>
 
 
@@ -228,18 +211,35 @@ including gated, sliced, and normalized correlation variants.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="A methods benchmark, run entirely on simulated experiments whose answer is known before the analysis starts. Two questions, both about the dynamics the matrix measures — the coupling statistic D(dT) (total variation between the pair distribution and the product of its marginals) should decay with the system&#x27;s relaxation time:">
+    <div class="sphx-glr-thumbcontainer" tooltip="An alternative approach is to calculate the FCS curve by software on the basis of the directly recorded asynchronous photon count data. The straightforward approach would be to generate a continuous file of fluorescence intensity values in consecutive time bins of fixed bin width, and to use this file for a conventional autocorrelation calculation. But then again, one encounters the same unreasonably large amount of data as when directly recording fluorescence intensity values in a synchronous data acquisition mode.">
 
 .. only:: html
 
-  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_fdc_2d_dynamics_resolution_thumb.png
+  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_normal_correlation_thumb.png
     :alt:
 
-  :doc:`/auto_examples/correlation/plot_fdc_2d_dynamics_resolution`
+  :doc:`/auto_examples/correlation/plot_normal_correlation`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">How fast, and how complex: 2D-FDC dynamics resolution on ground truth</div>
+      <div class="sphx-glr-thumbnail-title">Normal multi-tau correlation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Introduction ------------ Fluorescence Correlation Spectroscopy (FCS) in cells often suffers from artifacts caused by bright aggregates or vesicles, depletion of fluorophores or bleaching of a fluorescent background. A common practice is to record multiple FCS curves and reject manually FCS curves. When recording TTTR data that is later correlated the processing of the data, i.e., the computation of FCS curves and the sorting based on certain criteria Ries2010 can be automated to greatly simplify and accelerate the data analysis.">
+
+.. only:: html
+
+  .. image:: /auto_examples/correlation/images/thumb/sphx_glr_plot_sliced_correlation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/correlation/plot_sliced_correlation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Correlation of sliced TTTR objects</div>
     </div>
 
 
@@ -253,17 +253,17 @@ including gated, sliced, and normalized correlation variants.
 .. toctree::
    :hidden:
 
-   /auto_examples/correlation/plot_sliced_correlation
-   /auto_examples/correlation/plot_estimate_noise
-   /auto_examples/correlation/plot_gated_correlation
-   /auto_examples/correlation/plot_full_correlation
    /auto_examples/correlation/plot_confocor3_two_ch_correlation
-   /auto_examples/correlation/plot_normal_correlation
-   /auto_examples/correlation/plot_correlation_cr_filter
-   /auto_examples/correlation/plot_fdc_2d
-   /auto_examples/correlation/plot_fdc_2d_microsecond_fret
    /auto_examples/correlation/plot_confocor3_two_ch_correlation_merge
-   /auto_examples/correlation/plot_fdc_2d_microsecond_fret_diffusion
-   /auto_examples/correlation/plot_lifetime_fcs
+   /auto_examples/correlation/plot_correlation_cr_filter
+   /auto_examples/correlation/plot_estimate_noise
+   /auto_examples/correlation/plot_fdc_2d
    /auto_examples/correlation/plot_fdc_2d_dynamics_resolution
+   /auto_examples/correlation/plot_fdc_2d_microsecond_fret
+   /auto_examples/correlation/plot_fdc_2d_microsecond_fret_diffusion
+   /auto_examples/correlation/plot_full_correlation
+   /auto_examples/correlation/plot_gated_correlation
+   /auto_examples/correlation/plot_lifetime_fcs
+   /auto_examples/correlation/plot_normal_correlation
+   /auto_examples/correlation/plot_sliced_correlation
 

@@ -6,8 +6,7 @@
 Miscellaneous
 -------------
 
-Various utility examples such as 1D/2D histograms and performance benchmarks
-that support broader analysis workflows and development.
+Histograms, image filters, the registry of functions and speed comparisons.
 
 
 
@@ -21,23 +20,6 @@ that support broader analysis workflows and development.
     <div class="sphx-glr-thumbnails">
 
 .. thumbnail-parent-div-open
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Make a 2D Histogram">
-
-.. only:: html
-
-  .. image:: /auto_examples/miscellaneous/images/thumb/sphx_glr_plot_histogram_2D_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/miscellaneous/plot_histogram_2D`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Make a 2D Histogram</div>
-    </div>
-
 
 .. raw:: html
 
@@ -58,52 +40,18 @@ that support broader analysis workflows and development.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Two small image kernels sit in tttrlib for the pixel-side of photon analysis -- defining regions of interest on an intensity or lifetime map, and drawing their outlines:">
+    <div class="sphx-glr-thumbcontainer" tooltip="Make a 2D Histogram">
 
 .. only:: html
 
-  .. image:: /auto_examples/miscellaneous/images/thumb/sphx_glr_plot_watershed_marching_squares_thumb.png
+  .. image:: /auto_examples/miscellaneous/images/thumb/sphx_glr_plot_histogram_2D_thumb.png
     :alt:
 
-  :doc:`/auto_examples/miscellaneous/plot_watershed_marching_squares`
+  :doc:`/auto_examples/miscellaneous/plot_histogram_2D`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Region segmentation: watershed and iso-contours</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="A microscope records the sample convolved with its point spread function (PSF), plus photon noise. Deconvolution tries to invert that. Two estimators are in tttrlib:">
-
-.. only:: html
-
-  .. image:: /auto_examples/miscellaneous/images/thumb/sphx_glr_plot_richardson_lucy_deconvolution_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/miscellaneous/plot_richardson_lucy_deconvolution`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Richardson-Lucy deconvolution of an image</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="tttrlib carries a family of 2-D image kernels -- median / min / max / midpoint filters, fast gaussian blur, Sobel and Laplace-8 derivatives, area / bilinear / bicubic resampling, affine warping, summed-area tables, value histograms, intensity moments, and frame-drift estimation. They are plain header-only C++ under the hood (concepts re-expressed from the MIT-licensed Simd library), exposed here as NumPy in / NumPy out calls.">
-
-.. only:: html
-
-  .. image:: /auto_examples/miscellaneous/images/thumb/sphx_glr_plot_image_kernels_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/miscellaneous/plot_image_kernels`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Image kernels: filter, find, and measure</div>
+      <div class="sphx-glr-thumbnail-title">Make a 2D Histogram</div>
     </div>
 
 
@@ -126,6 +74,23 @@ that support broader analysis workflows and development.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="tttrlib carries a family of 2-D image kernels -- median / min / max / midpoint filters, fast gaussian blur, Sobel and Laplace-8 derivatives, area / bilinear / bicubic resampling, affine warping, summed-area tables, value histograms, intensity moments, and frame-drift estimation. They are plain header-only C++ under the hood (concepts re-expressed from the MIT-licensed Simd library), exposed here as NumPy in / NumPy out calls.">
+
+.. only:: html
+
+  .. image:: /auto_examples/miscellaneous/images/thumb/sphx_glr_plot_image_kernels_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/miscellaneous/plot_image_kernels`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Image kernels: filter, find, and measure</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Everything tttrlib can do is in one registry (``tttrlib.registry()``): every algorithm, fit model, objective, prior, correlation method and pipeline operation registers itself there -- next to its own code -- when the library loads, and so does every capability a drop-in plugin brings. Nothing is listed by hand, so nothing can drift from what the code actually offers.">
 
 .. only:: html
@@ -141,6 +106,40 @@ that support broader analysis workflows and development.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A microscope records the sample convolved with its point spread function (PSF), plus photon noise. Deconvolution tries to invert that. Two estimators are in tttrlib:">
+
+.. only:: html
+
+  .. image:: /auto_examples/miscellaneous/images/thumb/sphx_glr_plot_richardson_lucy_deconvolution_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/miscellaneous/plot_richardson_lucy_deconvolution`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Richardson-Lucy deconvolution of an image</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two small image kernels sit in tttrlib for the pixel-side of photon analysis -- defining regions of interest on an intensity or lifetime map, and drawing their outlines:">
+
+.. only:: html
+
+  .. image:: /auto_examples/miscellaneous/images/thumb/sphx_glr_plot_watershed_marching_squares_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/miscellaneous/plot_watershed_marching_squares`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Region segmentation: watershed and iso-contours</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -151,11 +150,11 @@ that support broader analysis workflows and development.
 .. toctree::
    :hidden:
 
-   /auto_examples/miscellaneous/plot_histogram_2D
    /auto_examples/miscellaneous/plot_histogram_1D
-   /auto_examples/miscellaneous/plot_watershed_marching_squares
-   /auto_examples/miscellaneous/plot_richardson_lucy_deconvolution
-   /auto_examples/miscellaneous/plot_image_kernels
+   /auto_examples/miscellaneous/plot_histogram_2D
    /auto_examples/miscellaneous/plot_histogram_benchmark
+   /auto_examples/miscellaneous/plot_image_kernels
    /auto_examples/miscellaneous/plot_registry_composition
+   /auto_examples/miscellaneous/plot_richardson_lucy_deconvolution
+   /auto_examples/miscellaneous/plot_watershed_marching_squares
 
