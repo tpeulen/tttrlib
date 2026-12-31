@@ -4092,6 +4092,12 @@ void CLSMImage::get_mean_lifetime(
             m1_bg += i * background[i];
         }
     }
+    // Without a background m0_bg is 0 and every lifetime was "not a number".
+    if (background_fraction > 0.0 && !(m0_bg > 0.0)) {
+        throw std::invalid_argument(
+            "get_mean_lifetime: background_fraction needs the shape of the background "
+            "(background, or m0_bg and m1_bg)");
+    }
     if (is_verbose()) {
         std::clog << "-- BG m0: " << m0_bg << std::endl;
         std::clog << "-- BG m1: " << m1_bg << std::endl;

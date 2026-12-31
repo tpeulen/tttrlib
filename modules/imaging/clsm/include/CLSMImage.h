@@ -1174,7 +1174,8 @@ public:
      *                                empty vector).
      * @param m0_bg                   The zero moment of the background (optional, default is 0.0).
      * @param m1_bg                   The first moment of the background (optional, default is 0.0).
-     * @param background_fraction     Background fraction used for discrimination
+     * @param background_fraction     Fraction of the photons that is background. It needs `background`, a
+     *                                histogram over the laser period, or its moments.
      *                                (default is -1.0, which disables discrimination).
      */
     void get_mean_lifetime(

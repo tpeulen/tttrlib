@@ -220,6 +220,23 @@ class TestCLSM(unittest.TestCase):
         empty = tttrlib.CLSMImage(source=template, channels=used, fill=False)
         self.assertEqual(int(empty.intensity.sum()), 0)
 
+    def test_a_background_fraction_needs_a_background(self):
+        """Every lifetime was "not a number", without a message."""
+        _load_global_data()
+        image = tttrlib.CLSMImage(tttr_data=ht3_data, fill=True, **ht3_reading_parameter)
+        with self.assertRaises((ValueError, RuntimeError)):
+            image.get_mean_lifetime(tttr_data=ht3_data, background_fraction=0.1)
+        kw = dict(tttr_data=ht3_data, stack_frames=True, minimum_number_of_photons=1)
+        raw = image.get_mean_lifetime(**kw)
+        shape = np.zeros(1000)
+        shape[500] = 1.0
+        tau = image.get_mean_lifetime(background=shape, background_fraction=0.25, **kw)
+        # the mean time m becomes (m - 0.25 * 500) / 0.75; the default response has its mean at 1
+        dt = ht3_data.header.micro_time_resolution * 1e9
+        lit = image.intensity.sum(axis=0) > 1
+        mean = raw[0][lit] / dt + 1
+        np.testing.assert_allclose(tau[0][lit], ((mean - 125.0) / 0.75 - 1) * dt, rtol=1e-9, atol=1e-9)
+
     def test_open_clsm_ptu_read_header(self):
         missing = [f for f in pq_test_files if not os.path.exists(f)]
         if missing:

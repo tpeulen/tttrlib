@@ -34,6 +34,8 @@ by what a user notices, not by time.
 - **Fixed: an image made from a template image takes the detectors you name.** `CLSMImage(source=image,
   channels=[0, 2])` ignored `channels` and `micro_time_ranges` and held all photons of the template. With a
   template that is split by channel, give one channel for each part; another number is an error.
+- **Fixed: `get_mean_lifetime` with a `background_fraction` but no background is an error.** All pixels were
+  "not a number".
 - **ptolib 0.5.0**, the first public version. A damaged `.pto` or `.dstore` file gives an error; before, it could
   end the process or ask for any amount of memory. Files and their contents are read as before.
 - **Fixed: asking for the type of a missing file (`inferTTTRFileType`) prints nothing.** Each of eight checks wrote
