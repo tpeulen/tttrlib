@@ -925,6 +925,11 @@ def test_radial_psf_is_faster_and_resolution_independent():
     t_lat, n_lat = timed(False)
     t_rad, n_rad = timed(True)
     assert n_lat > 3000 and n_rad > 3000
+    # A shared machine can be busy during one of the runs; the shortest time of each counts.
+    for _ in range(2):
+        if t_lat > 1.5 * t_rad:
+            break
+        t_lat, t_rad = min(t_lat, timed(False)[0]), min(t_rad, timed(True)[0])
     assert t_lat > 1.5 * t_rad, (
         f"the radial table should be much cheaper at fine spacing: "
         f"lattice {t_lat:.2f}s vs radial {t_rad:.2f}s")
