@@ -275,6 +275,7 @@ if BUILD_TIER >= 4:
             "doc_module": "tttrlib",
             "examples_dirs": [str(PROJECT_ROOT / "examples")] if (PROJECT_ROOT / "examples").exists() else [],
             "gallery_dirs": ["auto_examples"],
+            "within_subsection_order": "FileNameSortKey",
             "filename_pattern": r"plot_.*\.py$",
             "ignore_pattern": ignore_pat,     # <-- blacklist in effect
             "plot_gallery": os.environ.get("TTTRLIB_DOCS_EXECUTE_EXAMPLES", "0").lower() in {"1", "true", "yes", "on"},
