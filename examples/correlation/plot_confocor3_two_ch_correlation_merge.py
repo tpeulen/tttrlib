@@ -38,7 +38,7 @@ fns = sorted([str(p) for p in (get_data_root() / 'cz/fcs').glob('5a6ce6a348a08e3
 
 tttr_data = [tttrlib.TTTR(fn, 'CZ-RAW') for fn in fns]
 if len(tttr_data) < 2:
-    raise SystemExit(
+    raise RuntimeError(
         "Confocor3 demo data were not found. Set TTTRLIB_DATA to a data bundle "
         "containing cz/fcs/*Ch*.raw files to execute this example."
     )

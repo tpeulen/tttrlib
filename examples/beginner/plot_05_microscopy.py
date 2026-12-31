@@ -42,7 +42,7 @@ try:
         "imaging/zeiss/lsm980_pq/Training_2021-03-04.sptw/Cell_GFP/Cell1_T_0_P_0_Idx_4.ptu"
     )
 except FileNotFoundError as exc:
-    raise SystemExit(
+    raise RuntimeError(
         "Demo CLSM data not found. Set TTTRLIB_DATA to the directory containing "
         "the reference data bundle (see test/test_settings.py)."
     ) from exc
@@ -95,7 +95,7 @@ mean_micro = clsm_image.get_mean_micro_time(
 )
 
 if mean_micro.size == 0:
-    raise SystemExit("Mean micro-time image is empty; check that the data file contains CLSM frames.")
+    raise RuntimeError("Mean micro-time image is empty; check that the data file contains CLSM frames.")
 
 frame0_micro = mean_micro[0]
 frame0_micro = np.clip(frame0_micro, 0.0, None)

@@ -36,14 +36,12 @@ def get_data_paths():
     """
     data_root = os.environ.get('TTTRLIB_DATA')
     if not data_root:
-        print("TTTRLIB_DATA is not set. Please set it to the root of your tttr-data repository.")
-        raise SystemExit(0)
+        raise FileNotFoundError("TTTRLIB_DATA is not set. Please set it to the root of your tttr-data repository.")
 
     sm_dna_folder = os.path.join(data_root, "bh", "bh_spc132_sm_dna")
     spc_files = sorted(Path(sm_dna_folder).glob("*.spc"))
     if not spc_files:
-        print(f"No SPC files found in {sm_dna_folder}")
-        raise SystemExit(0)
+        raise FileNotFoundError(f"No SPC files found in {sm_dna_folder}")
     return [str(f) for f in spc_files]
 
 # %%

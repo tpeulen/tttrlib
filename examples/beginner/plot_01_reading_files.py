@@ -36,7 +36,7 @@ from examples._example_data import get_data_path
 try:
     data_path = get_data_path("pq/ptu/pq_ptu_hh_t3.ptu")
 except FileNotFoundError as e:
-    raise SystemExit(
+    raise RuntimeError(
         "Demo data not found. Set the environment variable TTTRLIB_DATA to the "
         "directory with the reference data or adjust test/settings.json."
     ) from e
@@ -59,7 +59,7 @@ print(f"First 10 macro times: {macro[:10]}")
 print(f"First 10 channels: {routing[:10]}")
 
 if num_events == 0:
-    raise SystemExit("The selected TTTR file contains no events.")
+    raise RuntimeError("The selected TTTR file contains no events.")
 
 # %%
 # Routing-channel histogram ----------------------------------------------------

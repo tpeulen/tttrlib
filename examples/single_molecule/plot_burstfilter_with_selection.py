@@ -13,22 +13,13 @@ import matplotlib.pyplot as plt
 # %%
 # Load data
 # ---------
-# Find a sample file using TTTRLIB_DATA
-import os
+# One file of a measurement of DNA with single molecules.
 from pathlib import Path
+import sys
+sys.path[:0] = [str(p) for p in Path(__file__).resolve().parents if (p / "_example_data.py").is_file()]
+from _example_data import get_data_path
 
-data_root = os.environ.get('TTTRLIB_DATA')
-if not data_root:
-    print("TTTRLIB_DATA is not set. Please set it to the root of your tttr-data repository.")
-    raise SystemExit(0)
-
-sm_dna_folder = Path(data_root) / 'bh' / 'bh_spc132_sm_dna'
-spc_files = sorted(sm_dna_folder.glob('*.spc'))
-if not spc_files:
-    print(f"No SPC files found in {sm_dna_folder}")
-    raise SystemExit(0)
-
-file_path = str(spc_files[0])
+file_path = str(get_data_path("bh/bh_spc132_sm_dna/m000.spc"))
 print(f"Loading file: {Path(file_path).name}")
 data = tttrlib.TTTR(file_path, "SPC-130")
 print(f"Total events: {len(data)}")
