@@ -66,7 +66,6 @@ these authors wrote stay under it (licenses/tttrlib-contributions-BSD-3-Clause.t
     examples/single_molecule/plot_complete_burst_analysis_pipeline.py
     examples/single_molecule/plot_fret_burst_analysis.py
     examples/single_molecule/plot_microtime_selection_example.py
-    examples/single_molecule/plot_microtime_selection_example_fixed.py
 
 
 Code ported into tttrlib's own sources

@@ -69,11 +69,13 @@ fit = scipy.optimize.minimize(
 irf_bg = fit.x
 
 
-fig, ax = p.subplots(nrows=2, ncols=1, sharex=True, sharey=False)
-ax[1].semilogy(time_axis, irf, label="IRF")
-ax[1].semilogy(
-    time_axis[x_min:x_max],
+fig, ax = p.subplots()
+ax.semilogy(time_axis * 1e9, irf, label="IRF")
+ax.semilogy(
+    time_axis[x_min:x_max] * 1e9,
     np.ones_like(time_axis)[x_min:x_max] * irf_bg, label="IRF Bg"
 )
-ax[1].legend()
+ax.set_xlabel("time / ns")
+ax.set_ylabel("photons")
+ax.legend()
 p.show()

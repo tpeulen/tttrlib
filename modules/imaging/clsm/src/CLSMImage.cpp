@@ -627,11 +627,21 @@ CLSMImage::CLSMImage(
     }
 
     if (source != nullptr) {
-        // Copy‐constructor path remains unchanged
         if (is_verbose()) {
             std::clog << "-- Copying data from other object" << std::endl;
         }
-        copy(*source, fill);
+        // The photons of the source are those that the source was filled with. A selection
+        // needs a fill of its own; only the frames, lines and pixels come from the source.
+        const bool select = fill && (!channels.empty() || !micro_time_ranges.empty());
+        if (select && source->n_channels > 1 && channels.size() != static_cast<size_t>(source->n_channels)) {
+            throw std::invalid_argument(
+                "CLSMImage: the source is split by channel; give one channel for each of its " +
+                std::to_string(source->n_channels) + " parts");
+        }
+        copy(*source, fill && !select);
+        if (select) {
+            this->fill(tttr_data, channels, false, micro_time_ranges);
+        }
     } else {
         if (is_verbose()) {
             std::clog << "-- Initializing new CLSM image..." << std::endl;

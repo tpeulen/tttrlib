@@ -54,8 +54,9 @@ n_ph = int(len(data) / n_chunks)
 # of coarsening steps for the multi-tau correlation algorithm and create
 # a new correlator instance.
 print("Used routing channels:", data.used_routing_channels)
-ch1 = [0]
-ch2 = [2]
+# The file has photons of the detectors 1 and 3.
+ch1 = [1]
+ch2 = [3]
 corr_settings = {
     "n_bins": 5,
     "n_casc": 30
@@ -64,7 +65,7 @@ correlator = tttrlib.Correlator(**corr_settings)
 
 # use start-stop to create new TTTR objects that are correlated
 correlations = list()
-for i in range(0, len(data), n_ph):
+for i in range(0, n_chunks * n_ph, n_ph):
     tttr_slice = data[i: i + n_ph]
     tttr_ch1 = tttr_slice[tttr_slice.get_selection_by_channel(ch1)]
     tttr_ch2 = tttr_slice[tttr_slice.get_selection_by_channel(ch2)]
@@ -76,9 +77,8 @@ for i in range(0, len(data), n_ph):
 correlations = np.array(correlations)
 
 #%%
-# Finally,
-# Plot the all correlations
-# plot the unsliced correlation
+# Finally, we plot the correlation of all photons, and those of the parts with
+# their mean and standard deviation.
 correlator = tttrlib.Correlator(
     tttr=data,
     channels=(ch1, ch2),
@@ -88,14 +88,15 @@ correlator = tttrlib.Correlator(
 means = correlations.mean(axis=0)
 stds = correlations.std(axis=0)
 x_axis = correlator.x_axis
+shown = x_axis > 1e-8  # shorter times show the dead time and noise
 fig, ax = plt.subplots(nrows=1, ncols=2, sharey=True, sharex=True)
-ax[0].semilogx(x_axis, correlator.correlation, label="All photons", color="green")
-ax[0].semilogx(x_axis, means, label="Mean", color="blue")
-ax[0].fill_between(x_axis, means-stds, means+stds, alpha=.5)
+ax[0].semilogx(x_axis[shown], correlator.correlation[shown], label="All photons", color="green")
+ax[0].semilogx(x_axis[shown], means[shown], label="Mean", color="blue")
+ax[0].fill_between(x_axis[shown], (means - stds)[shown], (means + stds)[shown], alpha=.5)
 ax[0].set_title('Correlation all data')
 ax[1].set_title('Correlation of slices')
 for y in correlations:
-    ax[1].semilogx(x_axis, y)
+    ax[1].semilogx(x_axis[shown], y[shown])
 ax[0].set_ylim([0.9, 3.5])
 ax[0].set_xlabel(r'corr. time (s) ')
 ax[1].set_xlabel(r'corr. time (s) ')

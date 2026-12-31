@@ -58,14 +58,12 @@ Example Categories
    fluorescence_decay/index
    image_correlation/index
    miscellaneous/index
-   release_highlights/index
    single_molecule/index
    tttr/index
 
 **Getting Started:**
 
 * :ref:`Beginner Tutorials <sphx_glr_auto_examples_beginner>` - start here if you're new to tttrlib.
-* :ref:`Release Highlights <sphx_glr_auto_examples_release_highlights>` - what's new in recent versions.
 
 **Analysis Workflows:**
 

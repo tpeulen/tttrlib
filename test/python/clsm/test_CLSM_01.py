@@ -195,6 +195,31 @@ class TestCLSM(unittest.TestCase):
             0.0
         )
 
+    def test_a_template_image_takes_the_selection(self):
+        """The channels were ignored: every image from a template had all its photons."""
+        _load_global_data()
+        template = tttrlib.CLSMImage(tttr_data=ht3_data, **ht3_reading_parameter)
+        used = [int(c) for c in ht3_data.used_routing_channels]
+        parameter = {k: v for k, v in ht3_reading_parameter.items() if k not in ("channels", "fill")}
+        total = 0
+        for channel in used:
+            image = tttrlib.CLSMImage(source=template, channels=[channel])
+            direct = tttrlib.CLSMImage(tttr_data=ht3_data, channels=[channel], fill=True, **parameter)
+            np.testing.assert_array_equal(image.intensity, direct.intensity)
+            total += int(image.intensity.sum())
+        everything = tttrlib.CLSMImage(tttr_data=ht3_data, fill=True, **parameter)
+        self.assertGreater(total, 0)
+        self.assertEqual(total, int(everything.intensity.sum()))
+        # micro times alone are a selection as well
+        ranges = [(0, 1000)]
+        early = tttrlib.CLSMImage(source=template, channels=used, micro_time_ranges=ranges)
+        direct = tttrlib.CLSMImage(
+            tttr_data=ht3_data, channels=used, fill=True, micro_time_ranges=ranges, **parameter)
+        np.testing.assert_array_equal(early.intensity, direct.intensity)
+        # without a fill the pixels stay empty
+        empty = tttrlib.CLSMImage(source=template, channels=used, fill=False)
+        self.assertEqual(int(empty.intensity.sum()), 0)
+
     def test_open_clsm_ptu_read_header(self):
         missing = [f for f in pq_test_files if not os.path.exists(f)]
         if missing:

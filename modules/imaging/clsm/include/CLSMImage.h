@@ -1479,7 +1479,8 @@ public:
      * @param[in] tttr_data Pointer to TTTR object containing the raw data.
      * @param[in] settings CLSMSettings object specifying parameters for image construction.
      * @param[in] source A CLSMImage object used as a template. All frames and lines are copied,
-     * and empty pixels are created. If fill is set to true (default), the content of the pixels is copied.
+     * and empty pixels are created. If fill is set to true (default), the pixels get the photons of the
+     * channels and micro time ranges. Without channels and ranges, the content of the pixels is copied.
      * @param[in] fill If set to true (default), the lines are filled with pixels containing either
      * the photons of the specified channels or the photons from the source CLSMImage instance.
      * @param[in] channels The channel number of the events used to fill the pixels.

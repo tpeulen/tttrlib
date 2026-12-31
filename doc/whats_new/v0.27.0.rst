@@ -157,6 +157,9 @@ Images
 * **Leica SP5 images** use the frame markers that share a record with the last line, so all
   frames are found (230 instead of 1 in the test file). ``marker_frame_start`` is
   ``[4, 6]``. Build such images again.
+* **Images from a template image.** ``CLSMImage(source=image, channels=[0, 2])`` ignored the channels and the
+  micro time ranges: every image had all photons of the template, so a green and a red image were the same.
+  Repeat ratios and lifetimes from such images. Images made from the file itself were right.
 * **Image correlation of images that are not square.** ``CLSMImage.compute_ics`` read the lines with the wrong
   step: wide frames were scrambled, tall ones could give NaN. Square images were right. Repeat the others.
 * ``image.intensity`` **holds more than 65535 photons per pixel**, as ``uint32``. ``get_intensity()`` still
