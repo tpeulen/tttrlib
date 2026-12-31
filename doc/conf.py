@@ -278,7 +278,7 @@ if BUILD_TIER >= 4:
             "ignore_pattern": ignore_pat,     # <-- blacklist in effect
             "plot_gallery": os.environ.get("TTTRLIB_DOCS_EXECUTE_EXAMPLES", "0").lower() in {"1", "true", "yes", "on"},
             "image_scrapers": ("matplotlib",),
-            "reset_modules": ("matplotlib",),
+            "reset_modules": ("matplotlib", "gallery_hooks.set_example_file"),
             "remove_config_comments": True,
             "run_stale_examples": False,
             "abort_on_example_error": False,
