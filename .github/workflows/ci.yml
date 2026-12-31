@@ -2249,6 +2249,10 @@ jobs:
           python -m pip install scikit-build-core numpy swig
           python -m pip install sphinx sphinx-copybutton sphinx-design sphinxext-opengraph numpydoc nbsphinx matplotlib ipython sphinxcontrib-bibtex sphinx-gallery pydata-sphinx-theme scikit-image phconvert numba imagecodecs
           python -m pip install .[examples]
+      # The docs, their examples and the reference describe this commit, never a
+      # released tttrlib that pip found elsewhere.
+      - name: The installed tttrlib is the one of this commit
+        run: python tools/check_docs_library.py
       # Same key as build_and_test and download_test_data: this is the same ~1.5 GB
       # from the same manifest, and a separate key meant downloading and storing
       # it a second time.

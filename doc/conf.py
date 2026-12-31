@@ -326,6 +326,10 @@ html_use_index = False
 html_theme_options = {"navigation_depth": 3}
 if html_theme == "pydata_sphinx_theme":
     html_theme_options["show_toc_level"] = 2
+    # The footer names the date and, on the web page, the commit of the build.
+    _commit = os.environ.get("GITHUB_SHA", "")[:9]
+    html_last_updated_fmt = "%Y-%m-%d" + (f", commit {_commit}" if _commit else "")
+    html_theme_options["footer_end"] = ["last-updated", "theme-version"]
     # Version switcher: a "Version" dropdown in the header that lists every
     # published docs version (development + releases), read from switcher.json
     # published at the gh-pages root (CORS-enabled, so it also works on the
