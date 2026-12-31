@@ -5,8 +5,8 @@
 [![CI](https://github.com/Fluorescence-Tools/tttrlib/actions/workflows/ci.yml/badge.svg)](https://github.com/Fluorescence-Tools/tttrlib/actions/workflows/ci.yml)
 
 > Quick links:
-> [Documentation](https://fluorescence-tools.github.io/tttrlib/) |
-> [Example gallery](https://fluorescence-tools.github.io/tttrlib/dev/auto_examples/index.html) |
+> [Documentation](https://tpeulen.github.io/tttrlib/) |
+> [Example gallery](https://tpeulen.github.io/tttrlib/dev/auto_examples/index.html) |
 > [Python package](https://pypi.org/project/tttrlib/) |
 > [Conda package](https://anaconda.org/tpeulen/tttrlib) |
 > [Paper](https://doi.org/10.1093/bioinformatics/btaf025) |
@@ -100,9 +100,9 @@ results such as decays, correlations, bursts, or images.
 
 Start here:
 
-- [Getting started](https://fluorescence-tools.github.io/tttrlib/dev/getting-started.html)
-- [Example gallery](https://fluorescence-tools.github.io/tttrlib/dev/auto_examples/index.html)
-- [User guide](https://fluorescence-tools.github.io/tttrlib/dev/user_guide.html)
+- [Getting started](https://tpeulen.github.io/tttrlib/dev/getting-started.html)
+- [Example gallery](https://tpeulen.github.io/tttrlib/dev/auto_examples/index.html)
+- [User guide](https://tpeulen.github.io/tttrlib/dev/user_guide.html)
 - [Developer build notes](BUILDING.md)
 
 ## Technical features
@@ -205,7 +205,7 @@ Legacy 32-bit platforms and Python 2.7 are not supported.
 ## Minimal examples
 
 The examples read the two files of
-[Getting started](https://fluorescence-tools.github.io/tttrlib/dev/getting-started.html),
+[Getting started](https://tpeulen.github.io/tttrlib/dev/getting-started.html),
 saved as `photon_stream.ptu` and `image.ptu`. Detectors 0 and 2 are those of that
 file: `data.get_used_routing_channels()` gives the numbers of yours.
 

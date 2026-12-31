@@ -1,6 +1,6 @@
 # Documentation for tttrlib
 
-The sources of https://fluorescence-tools.github.io/tttrlib/. Start with `index.rst`.
+The sources of https://tpeulen.github.io/tttrlib/. Start with `index.rst`.
 
 ## Layout
 

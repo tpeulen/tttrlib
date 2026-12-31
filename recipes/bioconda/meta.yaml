@@ -86,7 +86,7 @@ about:
     - licenses/xxHash-BSD-2-Clause.txt
     - licenses/zlib-Zlib.txt
     - licenses/zstd-BSD-3-Clause.txt
-  doc_url: https://tttrlib.readthedocs.io
+  doc_url: https://tpeulen.github.io/tttrlib/
   dev_url: https://github.com/fluorescence-tools/tttrlib
 
 extra:

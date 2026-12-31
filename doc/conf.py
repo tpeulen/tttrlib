@@ -330,7 +330,7 @@ if html_theme == "pydata_sphinx_theme":
     # readthedocs mirror). DOCS_VERSION is set by CI (dev / X.Y.Z / stable) and
     # selects the active entry.
     html_theme_options["switcher"] = {
-        "json_url": "https://fluorescence-tools.github.io/tttrlib/switcher.json",
+        "json_url": "https://tpeulen.github.io/tttrlib/switcher.json",
         "version_match": os.environ.get("DOCS_VERSION", "dev"),
         # Don't fetch/validate switcher.json at build time: it is published to
         # gh-pages by the same job *after* the Sphinx build, so a build-time

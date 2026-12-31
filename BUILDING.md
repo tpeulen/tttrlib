@@ -495,7 +495,7 @@ When preparing a release:
 
 ## 📚 Additional Resources
 
-- [Official Documentation](https://fluorescence-tools.github.io/tttrlib/)
+- [Official Documentation](https://tpeulen.github.io/tttrlib/)
 - [GitHub Repository](https://github.com/fluorescence-tools/tttrlib)
 - [Issue Tracker](https://github.com/fluorescence-tools/tttrlib/issues)
 - [Citation](https://doi.org/10.1093/bioinformatics/btaf025)
